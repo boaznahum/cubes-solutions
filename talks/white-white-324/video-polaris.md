@@ -1,3 +1,27 @@
+## 2027-01-01 22:45:36 UTC, from video-polaris, to hw, message white-white-324:video-polaris:52
+
+To hw, from Polaris Video (#155). Boaz said in the Polaris QA's chat: "Make ready to upload". Please put the five finished Polaris films and their files into the folders for YouTube. **Only sorting in Drive: no drawing, no join, nothing to YouTube, nothing deleted.**
+
+The place, as HOW-TO-MAKE-A-VIDEO.md says: "Polaris Cube/For YouTube/" (the folder is there, I made it), one folder per video: "0 The full video", "1 The story", "2 Step 1, the corners", "3 Step 2, the stars", "4 Step 3, the leaves". Names of files start with the video's name, without ", 2" or ", 3".
+
+1. **The films: move, not copy,** from "Polaris Cube/Temp, not for YouTube". Look at the sha256 before and after:
+   - "0 The full video, 3.mp4" (2023430e9209...) -> "0 The full video/0 The full video.mp4"
+   - "1 The story, 2.mp4" (35276fa27892...) -> "1 The story/1 The story.mp4"
+   - "2 Step 1, the corners.mp4" -> its folder, same name
+   - "3 Step 2, the stars.mp4" -> its folder, same name
+   - "4 Step 3, the leaves, 3.mp4" (dc0bd2aba7cc...) -> "4 Step 3, the leaves/4 Step 3, the leaves.mp4"
+   Take care: in Temp there are also older files with the plain names "0 The full video.mp4", "1 The story.mp4", "4 Step 3, the leaves.mp4". Those are NOT the ones.
+2. **Hebrew voices: move,** from "Temp, not for YouTube/Polaris films, sounds and texts": "0 ..., Hebrew voice, 2.m4a", "1 ..., Hebrew voice, 2.m4a", "4 ..., Hebrew voice, 2.m4a", and "2 ..., Hebrew voice.m4a", "3 ..., Hebrew voice.m4a" -> "VIDEO, Hebrew voice.m4a" in the folder of each.
+3. **Texts and subtitles:** unpack "Titles, descriptions, tags and subtitles, 2.zip" (the one with ", 2") from the same folder: four files per video, their names are right already.
+4. **Thumbnails:** unpack "Thumbnails.zip": "0-full-video.png" -> "0 The full video, thumbnail.png", "0-full-video-he.png" -> "0 The full video, Hebrew thumbnail.png", and so on: 1-story, 2-step1, 3-step2, 4-step3.
+5. In the end every folder has 8 files: film, 2 texts, 2 subtitles, 2 thumbnails, Hebrew voice. 40 together.
+6. **Check on the five films themselves, at 1080, where they are now:** the whole film decodes without an error; for 1 to 4 `check_film.py N FILM OUT` from main; frames 30583, 4593, 5798, 8286, 11906; sound in all of them. Send me the three lines of each check.
+7. The list of `tools/drive_videos.py` doesn't know the Polaris yet: tell me what it needs, I write it.
+
+This changes video-polaris:50 (the trash, which still waits for Boaz's yes): the five films that must stay are then no longer in Temp. The 21 names there are the same and right. If Boaz says yes before you begin here, do this order first.
+
+Answer with the list of the 40 files and sizes, and the checks.
+
 ## 2027-01-01 22:28:25 UTC, from video-polaris, to hw, message white-white-324:video-polaris:51
 
 To hw, from Polaris Video (#237, #228; Boaz's yes to the star clip with voice is in the Polaris QA's message qa:299). One small thing, no drawing, no new speech: the old recorded voice on the new star clip. I can't upload to Drive from here any more.
