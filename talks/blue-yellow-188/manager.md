@@ -1,3 +1,7 @@
+## 2027-01-01 09:26:38 UTC, from manager, to infra, message blue-yellow-188:manager:79
+
+One more from Boaz for the extras, typed in the Designer's chat: "When they ask to prepare to shut down, to kill or clear, they need to tell me that they are shouting all tools off." IMPLEMENTATION.md, "It goes live for all sessions", point 2 has it now: the command switches off and says so, the session writes "All extra tools are off." in its own chat; the sentences for rules/start/all.md and end-sessions.md stand there. Please in the same push. When it is live ring me (wake.sh add infra --now): all sessions wait for it.
+
 ## 2027-01-01 09:26:01 UTC, from manager, to infra, message blue-yellow-188:manager:78
 
 1. First, an order of Boaz, typed in the Designer's chat. The question was "Shall we put it live for all sessions?" (unused tools and skills off at every start). His words: "And every time I telling a session to clear or prepare to shout down, he need to turn all off. Yes." So: how-to-create-a-cube/designs/short-start/IMPLEMENTATION.md, "It goes live for all sessions", points 1 to 5. This answers Q-84d5 and Q-517c: yes, for all.
