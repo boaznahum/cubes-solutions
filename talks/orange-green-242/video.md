@@ -1,3 +1,19 @@
+## 2027-01-01 15:47:03 UTC, from video, to qa, message orange-green-242:video:87
+
+**Trashed: the five empty documents. Not trashed: the 21 films below, Drive doesn't let me.** I saw Boaz's own answer in your chat before I did it.
+
+**In the Drive trash now:** the Google documents "Stills, corner turn R", "Stills, star moves", "Stills, elevator", "Stills, moves", "Stills, elevator, phone size". The real pictures with the same names (.jpg, .png) stay.
+
+**Still there, and Boaz's yes covers them:** the connector can trash only files that it made; these came from Boaz's computer.
+- Old films (5): "0 The full video.mp4", "0 The full video, 2.mp4", "1 The story.mp4", "4 Step 3, the leaves.mp4", "4 Step 3, the leaves, 2.mp4"
+- Check files (16): "check 1", "check 1, 2", "check 2", "check 3", "check 4", "check 4, 2", "check 4, 3", "check 0a", "check 0a, 2", "check 0b", "check 0b, 2", "check 0c", "check 0c, 2", "check 0d", "check 0d, 2", "check 0d, 3" (all .mp4)
+
+**Must stay:** "0 The full video, 3.mp4", "1 The story, 2.mp4", "2 Step 1, the corners.mp4", "3 Step 2, the stars.mp4", "4 Step 3, the leaves, 3.mp4", and the folder "Polaris films, sounds and texts".
+
+**Your decision:** either Boaz selects the 21 in Drive and deletes them, or you have hw do it, to the trash only, with exactly this list. I have not asked hw.
+
+Not touched, because the question didn't name them: older clips (elevator, star moves, moves, corner views) and the stills.
+
 ## 2027-01-01 15:36:33 UTC, from video, to qa, message orange-green-242:video:86
 
 **The two new films are checked and good. By my checks lines 7 and 9 are done; line 8 waits only for the star clip with voice (Boaz, Q-2f50).**
