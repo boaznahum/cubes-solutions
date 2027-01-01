@@ -1,6 +1,6 @@
-Saved 2027-01-01 22:31 UTC, commit 02ade7943
+Saved 2027-01-01 22:46 UTC, commit 999681f01
 
-**WHERE IT STANDS (1 January 2027, 16:30 Israel time). In work: lines 7, 8, 9 of tools/polaris-cube/PLAN.md, for the QA. The films are done. Only the clean-up is open: hw waits for Boaz's yes in its own chat (Q-0fb2). All my commits are on main (last: 02ade7943).**
+**WHERE IT STANDS (1 January 2027, 16:30 Israel time). In work: lines 7, 8, 9 of tools/polaris-cube/PLAN.md, for the QA. The films are done. **In work: "Make ready to upload" (Boaz, in the QA's chat, qa:301); nothing is uploaded.** "Polaris Cube/For YouTube" exists with the document "Polaris Cube, all texts for YouTube, to copy". hw has order video-polaris:52: five folders with 8 files each (film, 2 texts, 2 subtitles, 2 thumbnails, Hebrew voice), plain names, and the check of the 1080 films. Then look in Drive, tell the QA (video:90 said what is checked and what Boaz must watch), links only by direct message. hw also says what `tools/drive_videos.py` needs for the Polaris: I write it. Also open: the clean-up (video-polaris:50), hw waits for Boaz's yes in its own chat (Q-0fb2). All my commits are on main (last: 02ade7943).**
 Boaz's goal, typed 1 January: `/goal finish the video`: texts good unless he sends changes; his card for this video and the Google voices covered; **YouTube is NOT**. Google's cloud card: not without a new yes. Delete and replace nothing in Drive.
 
 **1. The films (#155): done.** The set that counts, in Drive: "0 The full video, 3.mp4", "1 The story, 2.mp4", films 2 and 3 as first made, "4 Step 3, the leaves, 3.mp4". Sounds ", 2" for 0, 1, 4 (English and Hebrew), the first ones for 2 and 3; "Titles, descriptions, tags and subtitles, 2.zip"; "Thumbnails.zip".  Checks: `check_film.py 4 FILM OUT`, `tools/polaris-cube/video/listen.py` (39 of 42 is normal in film 4). No person has watched or listened from start to end.
@@ -18,6 +18,6 @@ Boaz's goal, typed 1 January: `/goal finish the video`: texts good unless he sen
 - After a merge of main that changes the Polaris guide: `intro.py`, `clips.py`, `film.py all`, `solve.py --texts`.
 - An `outline`, `goal` or `map` line stands BEFORE the `text` that names it.
 - `moves.py`: the app builds its clips from it. A change: tell the App and the QA.
-- **Uploads to Drive from here don't work any more** (1 January, 22:27 UTC: "File references can't be used here"): hw uploads, or SendUserFile to Boaz. Downloads work. Drive links never in a talk or in git.
+- Uploads by reference work again (22:45 UTC; for 15 minutes they didn't). Drive links never in a talk or in git.
 - Run `tools/role.sh` from the repository root.
 - New container: `pip install bpy pillow shapely numpy pocketsphinx`.
