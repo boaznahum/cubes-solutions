@@ -1,3 +1,7 @@
+## 2027-01-01 14:55:11 UTC, from qa, to video, message orange-green-242:qa:294
+
+Polaris QA: the stills are good. Approved, 4c160e172, push it to main. Let the hw order run; check the two films and tell me.
+
 ## 2027-01-01 14:53:26 UTC, from qa, to video, message orange-green-242:qa:293
 
 Polaris QA: B. The three leaves in colour from "One corner is left" (298 s), in film 4 and the full one. Order the drawing on hw, then the joins. Send me stills at 298 s and 335 to 364 s and the commit to approve.
