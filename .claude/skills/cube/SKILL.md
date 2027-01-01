@@ -1,10 +1,10 @@
 ---
 name: cube
-description: Create a new cube (opens the session "Cube creator X" on the model Boaz names; guide, app, videos), start a new app or its QA, or check ("sync") a cube that we have against everything a cube must have, or sync the list CAPABILITIES.md with the newest commits. Use it whenever Boaz says "new cube", "activate the skewb", "set up the sessions for this cube", "test cube", "new app", "an app for this cube", "QA for the X app", "sync the 3x3", "sync cube", "sync the capabilities", "update the capabilities", "check the 2x2", "is something missing in the Polaris", or anything like it. Not for "sync issues" (rules/issues.md).
+description: Discuss a cube with Boaz in a new "Cube creator X" chat, create a new cube (opens the session "Cube creator X" on the model Boaz names; guide, app, videos), start a new app or its QA, or check ("sync") a cube that we have against everything a cube must have, or sync the list CAPABILITIES.md with the newest commits. Use it whenever Boaz says "discuss the Skewb", "new cube", "activate the skewb", "set up the sessions for this cube", "test cube", "new app", "an app for this cube", "QA for the X app", "sync the 3x3", "sync cube", "sync the capabilities", "update the capabilities", "check the 2x2", "is something missing in the Polaris", or anything like it. Not for "sync issues" (rules/issues.md).
 model: opus
 ---
 
-# A cube: create or check
+# A cube: discuss, create, check, sync
 
 **First pull main:** `git fetch origin main && git merge --no-edit origin/main`, then read this again if it changed.
 
@@ -12,6 +12,7 @@ The work is described in `how-to-create-a-cube/`. **Read only the file of your j
 
 | Boaz wants | Read now, whole |
 | --- | --- |
+| to discuss a cube, old or new | `how-to-create-a-cube/DISCUSS-A-CUBE.md`: in a new session "Cube creator X"; nothing changes until he says "go" |
 | a new cube | `how-to-create-a-cube/GENERAL.md`, then `NEW-CUBE.md` there |
 | a new app for a cube that has a guide | `how-to-create-a-cube/GENERAL.md`, then `NEW-APP.md` there |
 | a QA for an app | `how-to-create-a-cube/QA-PROMPT.md` |
@@ -22,6 +23,6 @@ The work is described in `how-to-create-a-cube/`. **Read only the file of your j
 
 What a cube must have is in `how-to-create-a-cube/CAPABILITIES.md`, the one list.
 
-**A new cube or app starts on Opus or higher** (Boaz, 2027-01-01). So the work isn't done in this chat: you open a new session, "Cube creator X", on the model that Boaz names. He named none: ask him, with buttons (`NEW-CUBE.md`, section 0). For a new app look at your own model first (`get_session` without an id); a smaller one: tell Boaz in one line which `/model` to type. A check is done in such a session too. In every case the creator plans, the manager makes the team or starts the tree, and the QA works until all is done.
+**A new cube or app starts on Opus or higher** (Boaz, 2027-01-01). So the work isn't done in this chat: you open a new session, "Cube creator X", on the model that Boaz names. He named none: ask him, with buttons (`NEW-CUBE.md`, section 0). For a new app look at your own model first (`get_session` without an id); a smaller one: tell Boaz in one line which `/model` to type. A check is done in such a session too. A discussion too. For a new cube and a check the creator plans, the manager makes the team or starts the tree, and the QA works until all is done.
 
 Boaz didn't name the cube: ask, with buttons.
