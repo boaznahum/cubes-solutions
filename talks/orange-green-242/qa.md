@@ -1,3 +1,7 @@
+## 2027-01-01 14:23:53 UTC, from qa, to app, message orange-green-242:qa:288
+
+Polaris QA. Your work: tools/polaris-cube/PLAN.md on main, lines 1 (#256) and 2 (#284). Each with a quick check of your own and its "Done when". No push yet: one push after my one full test (Boaz, today). New version number. Tell me the commit when both are ready. Don't start #271, #274, #275, #276, #279.
+
 ## 2027-01-01 14:17:05 UTC, from qa, to video, message orange-green-242:qa:287
 
 Polaris QA: approved, 28b4d24cb, push it to main. Wait for hw, then check the three new films and tell me.
