@@ -21,6 +21,7 @@ import { menu } from '../../shared/menu.js';
 import { none } from '../../shared/none.js';
 import { byHand } from '../../shared/byhand.js';
 import { address, myCubes, row, store, sum } from '../../shared/cubes.js';
+import { added, called, tiles, toNamed } from '../../shared/photos.js';
 import { Bar } from '../../shared/bar.js';
 import { list } from '../../shared/moves.js';
 import { MOVES, small } from './moves.js';
@@ -44,7 +45,7 @@ const page = fetch('../../guides/skewb/index.html', { cache: 'no-cache' }).then(
 }).catch(() => say('The guide could not be read. Check your connection and open the page again.'));
 
 // ---- 1. photos
-let photos = [], open = null;                                      // photo: {img, small, q, sure}
+let photos = [], open = null;                                      // photo: {n: its number, img, small, q, sure, again: what is wrong with it} (#209)
 async function add(file) {
   const im = new Image(), url = URL.createObjectURL(file);
   im.src = url;
@@ -55,17 +56,11 @@ async function add(file) {
   g.drawImage(im, 0, 0, c.width, c.height);
   const p = { small: c, img: { data: g.getImageData(0, 0, c.width, c.height).data, w: c.width, h: c.height } };
   await pause(20);
-  photos.push(Object.assign(p, findFace(p.img)));
+  photos = added(photos, Object.assign(p, findFace(p.img)));
 }
-function thumbs() {
-  $('thumbs').replaceChildren(...photos.map((p, i) => {
-    const b = document.createElement('button'), c = document.createElement('canvas'), s = document.createElement('span');
-    c.width = 240; c.height = Math.round(240 * p.img.h / p.img.w);
-    net(c, p); const state = !p.sure ? 'Tap: show the corners' : p.again ? p.again === true ? 'Take it again' : p.again : 'Found'; s.textContent = T(state);
-    b.className = p.sure && !p.again ? '' : 'bad'; b.setAttribute('aria-label', T(`Photo ${i + 1}: ${state}`)); b.append(c, s); b.onclick = () => corners(p);
-    return b;
-  }), ...Array.from({ length: coming }, () => { const e = document.createElement('i'); e.setAttribute('aria-hidden', 'true'); return e; }));
-}
+function thumbs() { tiles($('thumbs'), photos, coming, { T: T, net, open: corners, away, state: p => (!p.sure ? ['Tap: show the corners'] : p.again ? [p.again] : ['Found', true]) }); }
+/** Takes a photo away. While others are still being read the page only shows it; it looks at them all when they are there. */
+function away(p) { photos = photos.filter(o => o !== p); if (coming) thumbs(); else look(); }
 /** While the app works on the photos a line stays at the bottom of the screen: how far it is, an empty place for each photo that is still to come, and at the end a sand clock (Boaz, issues 62 and 66). */
 let coming = 0;
 function busyWith(text, part = 0, sand = false) { const e = $('problem'); told = text; e.textContent = T(text); e.classList.toggle('busy', !!text); e.classList.toggle('sand', sand); e.style.setProperty('--part', `${Math.round(part * 100)}%`); }
@@ -94,17 +89,17 @@ async function look() {
   const run = look.run = (look.run || 0) + 1; busyWith(''); forth(null);
   photos.forEach(p => { p.again = false; });
   thumbs();
-  const tell = t => { told = t; $('problem').textContent = T(t); };
-  if (photos.some(p => !p.sure)) return tell('Tap the red photos and show me the corners.');
+  const tell = t => { told = t; $('problem').textContent = T(t); toNamed($('thumbs'), $('problem')); };
+  const lost = photos.filter(p => !p.sure); if (lost.length) return tell(`Tap ${called(lost)} and show me the corners.`);
   if (photos.length < 6) return tell(photos.length ? `${6 - photos.length} more to go.` : '');
-  if (photos.length > 6) return tell('There are more than six photos. Tap the extra ones and remove them.');
+  if (photos.length > 6) return tell('There are more than six photos. Remove the extra ones with the trash icon.');
   busyWith('Analyzing your Skewb…', 1, true); const since = performance.now(); await new Promise(r => requestAnimationFrame(() => setTimeout(r)));      // on the screen before the work begins, and long enough to read
   const r = assemble(photos.map(p => readFace(p.img, p.q))); await pause(Math.max(0, 600 - (performance.now() - since)));
   if (run !== look.run) return; busyWith(''); if ($('photos').hidden) return;
-  if (r.error === 'twice') { r.photos.forEach(i => { photos[i].again = 'The same face'; }); thumbs(); return tell('The two red photos show the same face. Remove one of them and add the face that is missing.'); }
+  if (r.error === 'twice') { r.photos.forEach(i => { photos[i].again = 'The same face'; }); thumbs(); return tell(`${called(photos.filter(p => p.again), true)} show the same face. Remove one of them and add the face that is missing.`); }
   if (r.error) {
-    photos.forEach((p, i) => { p.again = r.photos.includes(i); }); thumbs();
-    return tell(`The six photos don't fit together.${r.photos.length ? ' The red ones fit least: tap them, remove them, and take them again.' : ''} Look that no lamp or window shines on the face, and that nothing was turned between the photos.`);
+    photos.forEach((p, i) => { p.again = r.photos.includes(i) && 'Take it again'; }); thumbs(); const least = photos.filter(p => p.again);
+    return tell(`The six photos don't fit together.${least.length ? ` ${called(least, true)} ${least.length > 1 ? 'fit least: remove them and take them again' : 'fits least: remove it and take it again'}.` : ''} Look that no lamp or window shines on the face, and that nothing was turned between the photos.`);
   }
   tell('');
   const only = {}; forth(r.cubes.length === 1 ? () => check(r.cubes[0], r.unsures[0], null, only) : which(r.cubes, r.unsures)); onward();
@@ -132,7 +127,7 @@ $('files').onchange = $('shot').onchange = async e => {
   if (bad.length) $('problem').textContent = bad.join(' ');
 };
 function corners(p) {
-  open = p; p.was = { q: p.q.map(q => [...q]), moved: p.moved }; screen('corners');
+  open = p; p.was = { q: p.q.map(q => [...q]), moved: p.moved }; screen('corners'); $('corners').querySelector('h2').textContent = T(`Photo ${p.n}: Put the four dots on the corners of the face`);
   const c = $('big'), lens = $('lens'); c.width = p.img.w; c.height = p.img.h; net(c, p, true); lens.hidden = true;
   let held = -1, off = [0, 0];
   const at = e => { const r = c.getBoundingClientRect(); return [(e.clientX - r.left) * c.width / r.width, (e.clientY - r.top) * c.height / r.height]; }, put = ([x, y]) => [Math.max(0, Math.min(c.width, x + off[0])), Math.max(0, Math.min(c.height, y + off[1]))];
@@ -150,7 +145,7 @@ $('cornersOk').onclick = () => {
   screen('photos'); same && onward ? onward() : look();
 };
 $('cornersBack').onclick = () => { Object.assign(open, open.was); screen('photos'); thumbs(); };      // the dots as they were (#231)
-$('remove').onclick = () => { photos = photos.filter(p => p !== open); screen('photos'); look(); };
+$('remove').onclick = () => { screen('photos'); away(open); };
 $('no').onclick = () => { if (note) note.was = { cube, unsure, fresh, saved }; again ? again() : screen('photos'); };
 
 // ---- 2. Is this your Skewb? The reader can put a square right
