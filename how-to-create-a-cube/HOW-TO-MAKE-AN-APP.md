@@ -226,6 +226,8 @@ An app shows it as a circle of 28 px at the top left, in Hebrew too: `#logo` in 
 
 **The one in `tools/contact.py`,** and no other; it is typed there only, and `python3 tools/contact.py --write` copies it into the apps' menu. "About" in the menu asks for comments, fixes and ideas, with this address (`apps/shared/menu.js`, both languages); the page with all apps does too, says that the apps are safe, and "Is your cube not here? Write to me". All places: `HOW-TO-MAKE-A-GUIDE.md`, section 1.
 
+**Credit in "About"** (Boaz, 2027-01-01: "If you take from a free library, we need to give credit in the about"): whatever an app takes from a free library, a sound for example, stands in "About" with its name, its maker, its licence and a link, in both languages. Check the licence before it goes in: the site is public.
+
 ## 1. What Boaz wants from an app
 
 - **No AI while it runs, and no server.** A plain web page on this site. Photos never leave the phone.
