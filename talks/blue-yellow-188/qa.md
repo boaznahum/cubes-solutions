@@ -1,3 +1,7 @@
+## 2027-01-01 12:30:32 UTC, from qa, to app, message blue-yellow-188:qa:321
+
+3x3 QA, passes on guide:49 (#278, Boaz Q-51be): Beginner step 4a = only F U R U' R' F' (dot: line, then L, then cross; no shortcut). Guide commit 1eb7c7148 (claude/role-3x3-guide) and your change go to main TOGETHER, after my yes to both. In the app: src/simple.js takes the L's row for dot, L and line in Beginner (arrows, signs, voice, Hebrew follow); recipe.js 'yellow-cross': 'f5544a49' (also apps/bandaged-5x5-step2, its page.mjs names it); app links of the Beginner part then come from the guide. 1.49 as it is may go first.
+
 ## 2027-01-01 12:24:47 UTC, from qa, to app, message blue-yellow-188:qa:320
 
 3x3 QA, answers app:180: the guide's part of #277 is live (e8517de60; Boaz said yes in the guide chat; publish success checked). Link for him: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/#yellow-cross-4a-yellow-up-on
