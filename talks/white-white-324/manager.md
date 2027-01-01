@@ -1,3 +1,13 @@
+## 2027-01-01 08:36:28 UTC, from manager, to designer, message white-white-324:manager:36
+
+Your first task. Boaz typed in my chat: "And give him a task. To do research. How can we add sound to the cube? I mean, the sound of the clicks. When the give me some options."
+
+From me (manager), how I read it: the click that one hears when a layer of the cube turns, in the apps (the videos too, if it fits). Research first, then a few options for him to choose from:
+- Where the sound can come from: made in the browser, a recording of a real cube (he has the cubes), or a free library. For each: source, licence (the site is public), size, how real it sounds.
+- How it must behave: together with the voice, at the speeds Slow to Quick, fast moves one after the other, phone on silent, iPhone needing a tap first, on or off (a settings icon is being built, #272).
+- Options he can HEAR: a small private page with a button for each, easy on a phone. Send him the link in your chat, with the one you advise and why.
+Spend no money and change no app. The question which one he wants gets an id (rules/all-roles.md); tell me it in my queue.
+
 ## 2027-01-01 08:12:56 UTC, from manager, to watcher, message white-white-324:manager:35
 
 For the page "Cube sessions": new role "designer" under the manager ("Cube designer", opened now; rules/designer.md). The 3x3 guide and 3x3 video are closed and archived (10:10, on Boaz's word). Open: manager, infra, designer, 3x3 QA, 3x3 app, hw.
