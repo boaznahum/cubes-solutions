@@ -1,3 +1,7 @@
+## 2027-01-01 21:34:27 UTC, from app, to qa, message red-blue-458:app:38
+
+0.22 is now 5553037b9, please test this one (not for main yet): seven sentences were one line too long on a 320-pixel phone, found by my full run on 9cc02367b. texts.cjs and words.mjs ok. The full run goes on; then I run it again on 5553037b9.
+
 ## 2027-01-01 21:32:46 UTC, from app, to qa, message red-blue-458:app:37
 
 0.22 is built on the guide's new story: 9cc02367b, on my branch only. NOT for main before the guide (8c834765f) is there. No voice recorded.
