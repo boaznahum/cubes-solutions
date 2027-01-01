@@ -16,6 +16,7 @@ A web page: six photos of a 2x2 (or one entered by hand, a scrambled or a ready 
 | `src/he.js`, `src/words.js` | Hebrew: every sentence of the guiding, and all other texts of the page |
 | `src/version.js`, `src/notes.js` | the version x.y, and its line in the menu |
 | `src/link.js` | a link into the app (#219): `#ready=c08&step=1.3&way=advanced` opens the ready cube c08 at Step 1, its third corner. An id in `cubes.json` never changes; `node test/link.mjs list` shows every address |
+| `src/moves.js` | the list "Moves" (#257): which letters stand in it, and the small picture of each. `node test/moves.mjs` compares them with the steps and the model |
 | `cubes.json`, `src/bank.js` | the ready cubes (made by `build/bank.mjs`), together with all 9 cases |
 | `src/photos.js` | one photo -> one face: this cube's numbers for the shared reader (`apps/shared/net.js`) |
 | `src/assemble.js` | six faces, any order and any way round -> the cube, or a clear reason why not. No middle square says which face it is or in which light: the light is the one in which there are six colours, four squares each; the corners decide the places |
