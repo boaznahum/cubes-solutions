@@ -1,27 +1,26 @@
-Saved 2027-01-01 00:05 UTC, commit 6ccf3c065
+Saved 2027-01-01 09:33 UTC, commit e5ece1e82
 
-# polaris-guide: memory (1 January 2027, at the shut-down)
+# polaris-guide: memory (1 January 2027, 11:35 Israel time, before a clear)
 
-**Shut down on 1 January** (Boaz, in the QA's chat: "Guide is done close it", "shut it down because I will not do it tonight"). The issues stay open for his review. All is on main.
+**The guide is finished and live, nothing is in work.** aa0b54fb1 and 0153f784f on main, approved by the QA. New work only when Boaz gives some, through the QA (qa:283).
 
-**The guide is finished and live, nothing is in work.** Boaz's `/goal finish the guide` is met: aa0b54fb1 on main, approved by the QA (qa:269), all 121 live files the same, comment in #222.
-
-## Done last (31 December)
-- 0153f784f live: the box of the app names the six photos (app 2.0, #236).
-- Step 1's 14 example pictures keep only the hidden faces that matter (`faces_for` in figures.py), the puzzle is nearly equally large on a phone; `tools/polaris-cube/step1_in_page.py` puts them in the page.
-- Both cheat sheets: larger pictures on paper. Larger text too (8.6pt) needs a second page on Letter: don't.
-- README, HANDOFF, AUDIT: the old parts say that they are history.
+## Done today
+- Role taken again; the context test for the Designer sent (white-white-324, guide-polaris:23), report to the QA (guide:129).
+- manager:37 done: main merged, the new rules about the extra tools read, this memory saved.
+- No change to the guide. The branch is the same as main.
 
 ## Waits for others
-- Boaz's review: #235 #228 #227 #222 #220 #218 #194 #120 (#120 also: new photos, if he still wants them). Videos (#155): Video.
-- #217 and #221 too: both have `live-check` since 1 January.
+- Boaz's review (`live-check`): #235 #228 #227 #222 #221 #220 #218 #217 #194 #120 (#120 also: new photos, if he still wants them). Videos (#155): Video.
 
 ## How the guide is built
 - model.py: LETTERS R L B F r f (B = ULB, F = DLF). Pictures: tools/polaris-cube/real3d_guide.py, never figures.py alone. all_cases.py solves by the page's own list.
+- Step 1's example pictures: `faces_for` in figures.py keeps only the hidden faces that matter; tools/polaris-cube/step1_in_page.py puts them in the page.
 - A new single drawing takes about 160 s here (4 cores); the store /tmp/polaris-real doesn't have all of them. First `missing_drawings.py NAMES`, then draw in the background with --out DIR.
 - Checks: check_all.sh in the background (2 to 3 minutes); sheet_look.cjs shows both sheets as they print; live_same.py COMMIT after the push.
+- Cheat sheets: text larger than now (8.6pt) needs a second page on Letter: don't.
 - Links into the app: `<span class="inapp">` in the figcaption; after a change tools/polaris-cube/app_links.cjs OUT (ONLY=ready and ONLY=learn side by side). No link: corner 2 at the bottom back left.
 - The app takes sentences from the guide: apps/polaris-cube/build/from_guide.py --check (without --check it WRITES). Changed words: tell the QA for the App.
 
 ## Always
-No timers, no listener: `role.sh news` at the start, when rung, before a turn ends; after each talk.sh send ring the one it names. No stop for a /clear: save after each task. Opus, effort medium. Push only the commit that the QA approved (main moved: merge and ask again). Commands under a minute. Times in Israel time.
+- `git merge origin/main` says "unrelated histories": the clone is shallow. `git fetch --shallow-since=2026-12-26 origin main claude/role-polaris-guide`, then merge.
+- No timers, no listener: `role.sh news` at the start, when rung, before a turn ends; after each talk.sh send ring the one it names. Opus, effort medium. Push only the commit that the QA approved (main moved: merge and ask again). Commands under a minute. Times in Israel time.
