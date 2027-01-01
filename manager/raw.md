@@ -58,3 +58,7 @@ last: 1798813485
     #256: - [ ] polaris app: live, Boaz looks. To check: 2.5, "Choose a cube": Back is at the top and stays while the list moves
     #284: - [ ] polaris app: live, Boaz looks. To check: 2.5, a ready cube, Step 1, where it says "like a 2x2": the 8 corners flash cyan
     Not heard by anyone: two new clips of "first four corners" (one Hebrew). The lines of my earlier message (17 older issues) and Q-1c9b still wait.
+
+## new 2027-01-01 21:34 UTC, from bandaged-3x3-tiles-guide
+    CLEAR REQUEST: bandaged-3x3-tiles-guide is ready. Tell Boaz once; the list is role.sh clears, write it nowhere.
+    - **[Clear Bandaged 3x3 guide]** (01 January, 23:34) Ready. Open https://claude.ai/code/session_01YRgLpa5VxF3TmfUXEK37ri and type /clear.
