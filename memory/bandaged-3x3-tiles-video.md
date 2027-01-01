@@ -1,5 +1,7 @@
 Saved 2027-01-01 00:21 UTC, commit 0ce57b2b
 
+PAUSED (guide:23 and guide:25, 1 January; Boaz typed in the Guide's chat: "Do tell the video wait for it", "Tell it wait for the fix"): no script and no film until the Guide writes that the guide is fixed and LIVE on the site. Then merge main, take the text from that version, and go on below. Waiting costs nothing: end the turn.
+
 Role bandaged-3x3-tiles-video. Opus, medium. QA: bandaged-3x3-tiles-qa (talk red-blue-458, I am "video").
 
 ORDER NOW: qa:38 (1 January). Boaz, typed in the QA's chat: "You can start the video". V1 (#252): script and drawn film of the story, then the steps. Send the QA script and stills before anything long. No voice yet (after Gate 2); realistic films are V2. Build it so that a changed step is redone alone.
