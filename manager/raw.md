@@ -101,3 +101,6 @@ last: 1798749229
     Polaris QA: the Polaris app session is ready to close (nothing off main, memory saved, #236 closed by Boaz). Auto mode refused my archive; asked Boaz in my chat. Role polaris-app not freed yet.
     
     Question for Boaz (from the app): [Polaris QA] The red 'under construction' flag is off the Polaris app. Should it also go from the Polaris guide in the list of guides?
+
+## new 2027-01-01 00:11 UTC, from polaris-qa
+    Polaris QA: the Polaris app session is archived (Boaz's yes in my chat), role polaris-app freed. This ends my earlier note that archive was refused.
