@@ -7,3 +7,7 @@ last: 1798795589
 
 ## new 2027-01-01 09:30 UTC, from infra
     ANSWERED Q-517c: "Yes", for all sessions, and with it Q-b81c: `pages` may go on without asking only for the page "Cube sessions" (the QAs' rows, the watcher, the manager), then off again. 87464c8ff is at the 3x3 QA; I ring you when it is live.
+
+## new 2027-01-01 09:30 UTC, from infra
+    CLEAR REQUEST: infra is ready. Add this line under "Clear requests" in QUESTIONS.md:
+    - **[Clear Cube infra]** (01 January, 11:30) Ready. Open https://claude.ai/code/session_01YRgLpYcaB3Vj7JjuNynimj and type /clear.
