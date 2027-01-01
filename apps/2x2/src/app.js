@@ -25,7 +25,8 @@ import { ABOUT, NOTES } from './notes.js';
 import { menu } from '../../shared/menu.js';
 import { none } from '../../shared/none.js';
 import { byHand } from '../../shared/byhand.js';
-import { address, myCubes, row, store, sum, trash } from '../../shared/cubes.js';
+import { address, myCubes, row, store, sum } from '../../shared/cubes.js';
+import { added, called, tiles, toNamed } from '../../shared/photos.js';
 import { SIDES, TURNS, check as sound, cubes as canBe, heldNow, WORDS as HAND_WORDS, upTo } from './hand.js';
 
 const $ = id => document.getElementById(id), KEEP = '2x2', SCREENS = ['photos', 'library', 'bank', 'mix', 'hand', 'corners', 'which', 'none', 'check', 'lost', 'guide'];
@@ -55,26 +56,9 @@ async function add(file) {
   g.drawImage(im, 0, 0, c.width, c.height);
   const p = { small: c, img: { data: g.getImageData(0, 0, c.width, c.height).data, w: c.width, h: c.height } };
   await pause(20);
-  Object.assign(p, findFace(p.img, undefined, photos)); p.n = 1; while (photos.some(o => o.n === p.n)) p.n++;
-  photos = [...photos, p].sort((a, b) => a.n - b.n);
+  photos = added(photos, Object.assign(p, findFace(p.img, undefined, photos)));
 }
-function thumbs() {
-  $('thumbs').replaceChildren(...photos.map(p => {
-    const tile = document.createElement('div'), foot = document.createElement('div'), n = document.createElement('b'), b = document.createElement('button'), c = document.createElement('canvas'), s = document.createElement('span');
-    c.width = 240; c.height = Math.round(240 * p.img.h / p.img.w);
-    net(c, p); const state = !p.sure ? 'Tap: show the corners' : p.again || 'Found'; s.textContent = T(state);
-    tile.className = p.sure && !p.again ? '' : 'bad'; b.setAttribute('aria-label', T(`Photo ${p.n}: ${state}`)); b.append(c, s); b.onclick = () => corners(p);
-    n.textContent = p.n; foot.append(n, trash(T(`Remove photo ${p.n}`), () => away(p))); tile.append(b, foot);
-    return tile;
-  }), ...Array.from({ length: coming }, () => { const e = document.createElement('i'); e.setAttribute('aria-hidden', 'true'); return e; }));
-}
-/** The photos that the text speaks of are brought on the screen, above the text that stays at its bottom. They keep their order: the text names them by number (Boaz, 2026-12-28). */
-function toRed() {
-  const red = [...$('thumbs').querySelectorAll('.bad')].map(e => e.getBoundingClientRect()); if (!red.length) return;
-  const top = red[0].top - 8, hidden = red[red.length - 1].bottom + 8 - (innerHeight - $('problem').offsetHeight); scrollBy(0, top < 0 ? top : Math.max(0, Math.min(top, hidden)));
-}
-/** "photo 3", "photos 2 and 5", "photos 1, 2 and 5" */
-const called = l => { const n = l.map(p => p.n); return n.length === 1 ? `photo ${n[0]}` : `photos ${n.slice(0, -1).join(', ')} and ${n[n.length - 1]}`; };
+function thumbs() { tiles($('thumbs'), photos, coming, { T, net, open: corners, away, state: p => (!p.sure ? ['Tap: show the corners'] : p.again ? [p.again] : ['Found', true]) }); }
 /** Takes a photo away. While others are still being read the page only shows it; it looks at them all when they are there. */
 function away(p) { photos = photos.filter(o => o !== p); if (coming) thumbs(); else look(); }
 /** While the app works on the photos a line stays at the bottom of the screen: how far it is, an empty place for each photo that is still to come, and at the end a sand clock (Boaz, issues 62 and 66). */
@@ -107,18 +91,18 @@ async function look() {
   const run = look.run = (look.run || 0) + 1; busyWith(''); forth(null);
   photos.forEach(p => { p.again = false; });
   thumbs();
-  const tell = t => { told = t; $('problem').textContent = T(t); toRed(); };
+  const tell = t => { told = t; $('problem').textContent = T(t); toNamed($('thumbs'), $('problem')); };
   const lost = photos.filter(p => !p.sure); if (lost.length) { thumbs(); return tell(`Tap ${called(lost)} and show me the corners.`); }
   if (photos.length < 6) return tell(photos.length ? `${6 - photos.length} more to go.` : '');
   if (photos.length > 6) return tell('There are more than six photos. Remove the extra ones with the trash icon.');
   busyWith('Analyzing your cube…', 1, true); const since = performance.now(); await new Promise(r => requestAnimationFrame(() => setTimeout(r)));      // on the screen before the work begins, and long enough to read
   const r = assemble(photos.map(p => readFace(p.img, p.q))); await pause(Math.max(0, 600 - (performance.now() - since)));
   if (run !== look.run) return; busyWith(''); if ($('photos').hidden) return;
-  if (r.error === 'twice') { r.photos.forEach(i => { photos[i].again = 'The same face?'; }); thumbs(); return tell(`P${called(photos.filter(p => p.again)).slice(1)} seem to show the same face. Is it so? Then remove one and add the face that is missing. If not, take both again.`); }
+  if (r.error === 'twice') { r.photos.forEach(i => { photos[i].again = 'The same face?'; }); thumbs(); return tell(`${called(photos.filter(p => p.again), true)} seem to show the same face. Is it so? Then remove one and add the face that is missing. If not, take both again.`); }
   if (r.error === 'moved') return tell("Some stickers seem to be in wrong places. Then this cube can't be solved until they are put right. Or was a layer turned between the photos, or was the light very different? Then take all six again, in the same light.");
   if (r.error) {
     photos.forEach((p, i) => { p.again = r.photos.includes(i) && 'Take it again'; }); thumbs(); const least = photos.filter(p => p.again);
-    return tell(`The six photos don't fit together.${least.length ? ` P${called(least).slice(1)} ${least.length > 1 ? 'fit least: remove them and take them again' : 'fits least: remove it and take it again'}.` : ''} Look that no lamp or window shines on the face, and that no layer was turned between the photos.`);
+    return tell(`The six photos don't fit together.${least.length ? ` ${called(least, true)} ${least.length > 1 ? 'fit least: remove them and take them again' : 'fits least: remove it and take it again'}.` : ''} Look that no lamp or window shines on the face, and that no layer was turned between the photos.`);
   }
   tell('');
   const only = {}; forth(r.cubes.length === 1 ? () => check(r.cubes[0], r.unsure, r.moved, null, only) : which(r.cubes, r.unsures, r.front)); onward();
