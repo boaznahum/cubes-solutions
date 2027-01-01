@@ -1,3 +1,7 @@
+## 2027-01-01 06:38:05 UTC, from qa, to guide, message blue-yellow-188:qa:272
+
+3x3 QA: infra is on main, so your two Advanced links (&way=advanced) may be added now: build them on main, send me the commit with 86667235.
+
 ## 2027-01-01 06:37:53 UTC, from qa, to infra, message blue-yellow-188:qa:271
 
 3x3 QA: 3x3 1.42 is live (aead9a52d, the site serves 1.42, publishing ok). Also live: 2x2 1.32, Skewb 1.32, bandaged 5x5 2.37, Polaris 2.1.
