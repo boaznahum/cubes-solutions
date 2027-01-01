@@ -19,9 +19,9 @@ function way(move) {
 export const turning = move => { if (!'xyz'.includes(move[0])) return [{ pts: way(move) }]; const { axis } = PLANE[move[0]]; return whole([0, 1, 2].map(i => (i === axis ? HALF : 0)), Math.sign(quarters(move))); };
 /** Where a square is seen: on the cube, or on its floating face. */
 const seenAt = id => PLACE[id].map((v, i) => (SPIN[id][i] ? SPIN[id][i] * (HALF + LIFT + (hidden(id) ? OUT : 0)) : v)), far = (a, b) => Math.hypot(...a.map((v, i) => v - b[i]));
-/** The arrow of a corner from its place to another one (both as squares): on the cube if both are seen there, else on a floating face; on one face if it can, else the short way. Empty: there is no corner, or it is there already. */
-export function goes(from, to) {
-  let [A, B] = [from, to].map(l => l.filter(id => kind(id) === 'corner')); const [a1, b1] = [A, B].map(l => l.filter(id => !hidden(id))); if (a1.length && b1.length) [A, B] = [a1, b1]; if (!A.length || !B.length || A.some(id => B.includes(id))) return [];
+/** The arrow of a corner from its place to another one (both as squares): on the cube if both are seen there, else on a floating face; on one face if it can, else the short way. faces: the hidden ones that are drawn (view.js). Empty: there is no corner, or it is there already. */
+export function goes(from, to, faces = 'LBD') {
+  let [A, B] = [from, to].map(l => l.filter(id => kind(id) === 'corner' && (!hidden(id) || faces.includes(id[0])))); const [a1, b1] = [A, B].map(l => l.filter(id => !hidden(id))); if (a1.length && b1.length) [A, B] = [a1, b1]; if (!A.length || !B.length || A.some(id => B.includes(id))) return [];
   const cost = (a, b) => (a[0] === b[0] ? 0 : 10) + far(seenAt(a), seenAt(b)), [a, b] = A.flatMap(x => B.map(y => [x, y])).sort((x, y) => cost(...x) - cost(...y))[0], p = seenAt(a), q = seenAt(b);
   const n = SPIN[a].map((v, i) => v + SPIN[b][i]), same = a[0] === b[0], mid = PLACE[a].map((v, i) => (v + PLACE[b][i]) / 2), out = same ? mid.map((v, i) => (SPIN[a][i] ? 0 : v * .45)) : n.map(v => v * .55);      // bowed to the outside of its face; over an edge: away from the cube
   const c = p.map((v, i) => (v + q[i]) / 2 + out[i]), at = t => p.map((v, i) => v * (1 - t) ** 2 + 2 * c[i] * t * (1 - t) + q[i] * t * t);

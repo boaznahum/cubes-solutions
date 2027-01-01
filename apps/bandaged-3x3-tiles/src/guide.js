@@ -120,9 +120,9 @@ export function marks(part, cube, E, made = 0, line = -1) {
   if (p.kind === 'hold' || ['picture', 'seek'].includes(p.kind) && !(p.kind === 'picture' && whole)) return [...cyan, pink(singleOf(cube))];
   return p.side && p.kind !== 'picture' ? [...cyan, pink(armOf(cube, p.side))] : [];
 }
-/** The arrow from the piece to its place, before the first turn (#265). line: in a lesson the sentence; null: as it is when all of them are said */
-export function flight(part, E, line = -1) {
-  const all = marks(part, part.before, E, 0, line), [[from, more], [to, two]] = ['orange', 'cyan'].map(c => all.filter(m => m.colour === c)); return from && to && !more && !two ? goes(from.ids, to.ids) : [];
+/** The arrow from the piece to its place, before the first turn (#265). line: in a lesson the sentence; -1: the last one. faces: the hidden ones that are drawn */
+export function flight(part, E, line = -1, faces) {
+  const all = marks(part, part.before, E, 0, line), [[from, more], [to, two]] = ['orange', 'cyan'].map(c => all.filter(m => m.colour === c)); return from && to && !more && !two ? goes(from.ids, to.ids, faces) : [];
 }
 const ORDER = { advanced: ['yellow-green-red', 'yellow-blue-red', 'white-green-red', 'white-blue-red', 'yellow-green-orange'], beginner: ['yellow-green-red', 'white-blue-red', 'yellow-blue-red', 'white-green-red'] };
 /** The corners that are in colour on this page; null: the whole cube is */
