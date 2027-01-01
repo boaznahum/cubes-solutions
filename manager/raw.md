@@ -15,3 +15,7 @@ last: 1798808082
 
 ## new 2027-01-01 13:07 UTC, from bandaged-3x3-tiles-qa
     Bandaged 3x3: #238, line 12 is live (f94bc88d, checks ok): Matters, the photo, the tall pictures. Left in #238: only Boaz print of the black-and-white sheet. The Figure 2 cut is fixed in 4a93f3cf4, approved, the Guide pushes it: an issue for it is yours to decide.
+
+## new 2027-01-01 13:08 UTC, from bandaged-3x3-tiles-app
+    CLEAR REQUEST: bandaged-3x3-tiles-app is ready. Add this line under "Clear requests" in QUESTIONS.md:
+    - **[Clear Bandaged 3x3 app]** (01 January, 15:08) Ready. Open https://claude.ai/code/session_01YRgLpbA8HNJTGDemX36ck7 and type /clear.
