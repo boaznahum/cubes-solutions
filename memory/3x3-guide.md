@@ -1,14 +1,16 @@
-Saved 2026-12-29 16:42 UTC, commit 3f5893b9
+Saved 2027-01-01 06:42 UTC, commit 297261e6f
 
-**3x3 guide: state on 2026-12-29, about 16:45 UTC.** You make and change `guides/beginner-3x3/` (page, pictures, both cheat sheets) and `tools/beginner-3x3/`. Work comes from the 3x3 QA; you report there, not to the app or video.
+**3x3 guide: state on 2027-01-01, 08:45 Israel time.** You make and change `guides/beginner-3x3/` (page, pictures, both cheat sheets) and `tools/beginner-3x3/`. Work comes from the 3x3 QA; you report there, not to the app or video. No listener any more: `role.sh news`, and ring whom `talk.sh send` names.
 
-**In work: nothing. Not on main: nothing.**
+**In work: nothing. Not on main: nothing.** #195 (a number under each picture): not now, the QA says (Boaz).
+
+**Done on 1 January, live (#219):** 29 links under 14 pictures, `<span class="inapp">`, each opens the app with a ready cube at the same case. Which cube has which case: `app_examples.mjs` (WAY=advanced for the L and the dot). Tests: `app_links.cjs OUT` (all links, and the next cube opens in Beginner), `live_tap.cjs N` (one on the live site), `apps/beginner-3x3/test/link.mjs`. No ready cube has the flipped edge of step 1, so no link.
 
 **Done on 29 December, all live:**
 - `ba2014c1`: the picture and captions of "between two corners" and of the wrong place corrected; the colour sheet's sequences don't break; `tools/live-page.cjs beginner-3x3 OUTDIR` looks at the live page and sheets on a phone, light and dark.
 - `3273b503` (#215): Boaz's logo, a small circle: 28 px at the left of the top line on the page, 30 px beside the title on both sheets (gray on the black-and-white one). Files `logo-round-96.png`, `logo-round-gray-96.png`. The place is in the shared `style.css`, made by the 2x2 guide. Infra added `logo.js`: a tap shows the logo big (`tools/cube-infra/logo_tap.cjs`, passes).
 
-**Waits for Boaz:** the open issues with `3x3-live` (#215, #213, #185, #184, #171, #138, #132, #131, #110, #103, #89, #11); only Boaz closes or ticks. In #185 the question "is this my cube?" is his. **Waits for others:** `tools/logo/look.cjs` (the 2x2's) times out since a tap opens the logo: it needs `await p.keyboard.press('Escape')` after its look at the logo; I told the QA (guide:37), no answer yet. The videos draw pink arrows (`PINK` in `video/make.py`); purple the next time one is made. The app takes the look from `look.json` (#186).
+**Waits for Boaz:** the open issues with `3x3-live` (#219, #215, #213, #185, #184, #171, #138, #132, #131, #110, #103, #89, #11); only Boaz closes or ticks. In #185 the question "is this my cube?" is his. **Waits for others:** `tools/logo/look.cjs` (the 2x2's) times out since a tap opens the logo: it needs `await p.keyboard.press('Escape')` after its look at the logo; I told the QA (guide:37), no answer yet. The videos draw pink arrows (`PINK` in `video/make.py`); purple the next time one is made. The app takes the look from `look.json` (#186).
 
 **Purple arrows (28 December, #110):** `purple_arrow` in `figures.py` draws them all; `travel_arrow` goes from the followed piece to where the moves take it (a new case picture needs a line in `TRAVEL`, or in `STAYS` if the piece only turns); `swap_arrow` for 4b. Left on purpose: the blue arrow between before and after, the black arrows of the black-and-white sheet.
 
@@ -39,9 +41,8 @@ After it: compare the live page and pictures with the files (it took about 1.5 m
 - The apps read the words and sequences of the page. When the words change, `page.mjs` can fail on the word numbers in `apps/beginner-3x3/src/recipe.js`: only the App session changes those. Tell the QA the new numbers.
 - Sequences never break over a line: `.whole-moves` in `guides/assets/style.css`.
 - Shadow faces: the names in `SHADOWS` of `figures.py`. `middle-2` stays without, and the page has no line that explains them (Boaz: "Yes but no need to explain").
-- At the start: "refusing to merge unrelated histories" means the clone is shallow: `git fetch --filter=blob:none --shallow-since=DATE origin main claude/role-3x3-guide`, then merge. Then `role.sh who`: it said "no role" until a second `take`; the listener ends at once without a role.
+- At the start: "refusing to merge unrelated histories" means the clone is shallow: `git fetch --filter=blob:none --shallow-since=DATE origin main claude/role-3x3-guide`, then merge. Then `role.sh who`: it said "no role" until a second `take`.
 - `role.sh got` or another write says "not sent": other sessions wrote at the same moment; run it again.
-- `role.sh listen` ends with every message: start it again. Exit 1 only means 55 quiet minutes, or no role. Woken: first start the listener again, then handle the message.
 - Before a push also `node tools/app-versions-test.cjs` after a change of the box "open the app", and `node tools/cheat-sheet-fit.js` (all guides) after a change of `style.css`.
 - A caption must not hold other sequences than its case: `page.mjs` fails ("has other moves").
 - `style.css?v=`: the 3x3 pages have a version, the 2x2's don't; don't copy it from there.
@@ -51,5 +52,3 @@ After it: compare the live page and pictures with the files (it took about 1.5 m
 **What Boaz said:** about the GAN cube: "Yes, the images are beautiful." The colours stay. The logo: only the one with the photos (`logo-round`), never the B in plain colours ("this not my logo"). The rules for the method are in `guides/beginner-3x3/README.md`, "The method".
 
 **Files only in the container:** none that are needed.
-
-**Why it ended:** Boaz ended the 3x3 tree on 29 December ("kill 3x3 tree"). You begin with no open work: tell the QA that you are here.
