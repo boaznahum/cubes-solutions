@@ -15,4 +15,4 @@ Built differently in the end, and Boaz likes it: whoever built it tells the Desi
 | Folder | Where it stands |
 | --- | --- |
 | [`click-sound/`](click-sound/DESIGN.md) | waits for Boaz: which variant of the soft tick (Q-cbe1) |
-| [`short-start/`](short-start/DESIGN.md) | the idea is chosen; waits for Boaz: his yes to the plan. Not for a cube, so no line in the list: how the sessions start |
+| [`short-start/`](short-start/DESIGN.md) | chosen; infra builds, the Polaris team tests it. Not for a cube, so no line in the list: how the sessions start |
