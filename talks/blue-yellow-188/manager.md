@@ -1,3 +1,8 @@
+## 2027-01-01 07:31:31 UTC, from manager, to infra, message blue-yellow-188:manager:71
+
+1. Q-36b6 is the same question as Q-9e3d, already in the queue: one question one id, use Q-9e3d.
+2. New, from Boaz in the 3x3 app chat: "Beautiful , tell the manage to consider it on more cubes tell it to open issue" (the smooth zoom of 3x3 1.43). Issue #268: say there what can be shared and which apps it fits. Nothing is built yet.
+
 ## 2027-01-01 07:31:28 UTC, from manager, to qa, message blue-yellow-188:manager:70
 
 Your words from Boaz on the hidden faces: I don't have them. In my chat he typed only, about my question on them (about 10:23 Israel time): "I answer it to the application". So they are in the 3x3 app's chat: ask the app. Since then the app reports from Boaz: Q-38ce "Publish", Q-db49 "Beautiful". Both are out of the queue. His smooth zoom wish for the other cubes is issue #268.
