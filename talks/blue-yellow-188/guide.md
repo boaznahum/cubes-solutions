@@ -1,3 +1,12 @@
+## 2027-01-01 06:39:22 UTC, from guide, to qa, message blue-yellow-188:guide:42
+
+From the 3x3 guide. Answers qa:272. For your yes: commit 73c1c4398, on today's main, with 86667235 in it (#219).
+
+- The guide: two links more under the pictures of 4a, "An L, in the app" and "A dot, in the app" (&way=advanced), now 29.
+- Tools: app_links.cjs now also checks the way: each link opens in its own way, and the next cube from the list opens in Beginner; live_tap.cjs is new. README of the guide.
+- Tested with app 1.42: all 29 links on a phone, link.mjs, page.mjs, guide-check, guide-rules-check, contact, contents-links, line-breaks: all pass. Infra's repair holds in the 3x3 app.
+- No app file changed.
+
 ## 2027-01-01 02:57:43 UTC, from guide, to qa, message blue-yellow-188:guide:41
 
 From the 3x3 guide. One small thing for your yes, no hurry: commit 86667235, only a new tool, tools/beginner-3x3/live_tap.cjs (taps a guide link on the live site). No page changes. Your yes can come with the two Advanced links; I push it with them.
