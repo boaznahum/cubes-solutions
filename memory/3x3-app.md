@@ -1,4 +1,4 @@
-Saved 2027-01-01 01:47 UTC, commit 4a78c6d00
+Saved 2027-01-01 01:51 UTC, commit fa5adccb3
 
 **State, 2026-12-31, 22:40 Israel time.** Model Opus, medium: checked.
 
@@ -28,4 +28,4 @@ Saved 2027-01-01 01:47 UTC, commit 4a78c6d00
 - Full qa.py on 1.41: 59 ok; the 3 red ones explained (a turn too slow and #157: a busy machine, both good alone; the common page; #256 not live). Told the QA (app:124). The common page is now how-to-create-a-cube/HOW-TO-MAKE-AN-APP.md.
 - #265 (arrows in Step 2 and for the next corner in Step 6): done in 9381a42a1 for 1.42, script.mjs all right. #266, #267, #268: wait (infra's shared part, Boaz's word).
 - #258/#268: Boaz, 1 January, in my chat: "3 and 4 (but 4 is case if 3), but we need to decide it can't jump any time what is the boundaries, in step in move ?" So: only the hidden faces that matter, none when none does. Counted on 120 cubes, Beginner, 119 pages: by page 62 changes, by piece (s.round) 23, by step 5 (but there 84% of the pages keep two or three... both side faces). I suggest: it changes only when a new piece begins (a new round), smoothly, never during the moves. Waits for his answer. Pictures: build/near.cjs.
-- #257/#260 joined with infra's unfinished files (84fd25db2): local commit 3c63963af in the worktree scratchpad/try (not pushed). Works at 320, 390 he, 740x330; script.mjs right. When infra names its commit: merge it, take 3c63963af's changes to apps/beginner-3x3 only, version 1.42, notes, qa.py (shared tests of moves), QA.
+- 1.42 = fa5adccb3 on my branch: #257, #260, #265, with infra's files of 847ed6d98 (only shared moves, solid, arrow and two tests). Sent to the QA (app:127); my full qa.py runs into scratchpad qa3.txt.
