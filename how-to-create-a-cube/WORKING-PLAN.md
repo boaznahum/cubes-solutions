@@ -4,7 +4,7 @@ Boaz, 2027-01-01 (#269): "The skill create a working plan for the cube team. If 
 
 | Who | What |
 | --- | --- |
-| **The creator** ("Cube creator NAME", Opus or higher) | looks, asks Boaz once, writes the plan; later changes the plan when the QA needs it. It builds nothing |
+| **The creator** ("Cube creator NAME", on the model that Boaz chose) | looks, asks Boaz once, writes the plan; later changes the plan when the QA needs it. It builds nothing |
 | **The manager** | makes the team of a new cube, or starts the tree of an existing one, and gives the plan to the QA |
 | **The QA** | gives each line to Guide, App or Video, checks what comes back, and goes on until every line is done |
 
