@@ -24,6 +24,7 @@ Run by the manager. Another session tells Boaz to say it to the manager, or does
 
    > From the manager: Boaz wants to end the sessions of CUBE and start them again. Prepare to shut down now. You are the role ID.
    > 1. Stop at a clean point and begin nothing new. Stop what you run in the background.
+   > 1b. All extra tools go off first (`python3 tools/extras.py off`; `role.sh down` does it too), and you tell Boaz in your chat: "All extra tools are off."
    > 2. Commit everything, on whatever branch you are; then `git fetch origin main && git merge origin/main`.
    > 3. `bash tools/role.sh down < memory.md`: it pushes your work to the branch of your role, keeps your memory for the next one, and says that you are ready. In the memory: what is in work and how far, what waits for whom, how to test, what was tried and didn't work, what Boaz said that stands nowhere else. Files that are only in your container: how to make them again. Short, and nothing private: the branch is public.
    > 4. **Nothing may be left that is not on main** (Boaz, 2026-12-27: "not on main is not empty"): `git diff --stat origin/main...HEAD` is empty. Finished and small: push it now, after the QA's yes. Old pictures and trials that nobody needs: take them off the branch. Half done: it isn't ready; write NOT READY and what is missing.

@@ -36,6 +36,40 @@ Two sessions, Sonnet, medium, did the same start of the Polaris app and no work:
 | The role's files | 42,236 | 4,767 |
 | Ready to work | 133,433 | 69,884 |
 
+**With a switch for the extras** (Boaz: off at the start, listed in the start page, a role asks him before it switches one on, never a way round): branch `claude/test-five`, files `tools/extras.py`, `.claude/settings.json`, `rules/start/all.md`. The same start of the Polaris app, Sonnet, medium:
+
+- Ready to work at **57,308** tokens. Switching `pages` on in the middle adds about 7,500; `off` refuses the tool again.
+- A job that needs a page: the session asked "May I switch on PAGES for this job?" and built nothing another way.
+- The list must stand in `.claude/settings.json` in git: written by a hook at the start it comes too late for the tools (`claude/test-three`: 98,077).
+- "on" changes only the session's own copy, which git is told not to see, so the copy isn't committed and `main` is still pulled.
+- Tried by Boaz himself: 54,570 at the start, 85,074 after one page, **42,428 right after his `/clear`**. Switching off blocks a tool, but its text stays in the running session until the `/clear`. Nobody needs to end a session for it.
+- Not tried: a `/clear` while an extra is still on, and a pull that changes `.claude/settings.json` while one is on.
+
+### It goes live for all sessions (Boaz, 2027-01-01): for infra
+
+1. From `origin/claude/test-five` to `main`: `tools/extras.py`, the list "Off at the start, but they exist" in `rules/start/all.md`, and from `.claude/settings.json` only `permissions.deny` and `skillOverrides`. Not `tools/pull-main.sh`, not `TEST.md`, not its SessionStart hook, which replaced ours.
+2. **Before every clear and every shutdown all extras go off** (Boaz: "every time I telling a session to clear or prepare to shout down, he need to turn all off"): `role.sh clear-ready`, `role.sh down` and `role.sh clear-ask` at the session that gets ready run `python3 tools/extras.py off` themselves and print "All extra tools are off: tell Boaz so in your chat."
+   **The session tells Boaz** (Boaz: "When they ask to prepare to shut down, to kill or clear, they need to tell me that they are shouting all tools off"): one line in its own chat, before "ready": "All extra tools are off." It is true only when `extras.py` shows all of them off; one is still on: it says which.
+   In `rules/start/all.md`, under the list, with point 1: "**Boaz or the manager says clear, prepare to shut down, or kill:** all extras go off first, and you tell Boaz in your chat: \"All extra tools are off.\"" The same line goes in the message of `.claude/skills/manager/references/end-sessions.md`, step 2.
+3. The same command in our SessionStart hook, before `pull-main.sh`: for a `/clear` that came without a preparation.
+4. Test: switch `pages` on, `role.sh clear-ready`: `extras.py` says all off. A new session: about 57,000 tokens when its role is taken. Opening a session and writing to it still works for the manager and a QA.
+5. Open sessions get it with their next `/clear`. Tell all roles in one message.
+
+**The Polaris team, started new on the same day** (Sonnet and Opus, medium, the unused tools still on):
+
+| Tokens | QA | App | Guide | Video |
+| --- | --- | --- | --- | --- |
+| Before the first file | 90,895 | 90,578 | 90,577 | 90,576 |
+| The role is taken | 96,255 | 99,266 | 96,334 | 101,679 |
+| News and issues read, the numbers sent | 107,812 | 132,342 | 109,724 | 115,575 |
+
+What they read and need not (`tools/designer/start_look.py` shows it):
+
+- App: the record of the QA's session, 28,000. Now a line in `rules/start/all.md`.
+- App and Video: the rules of the weekly limit, because the skill `manager` named them. The line is gone.
+- Guide and Video: old messages of the talks, 5,000 to 12,000, also through `talk.sh read`. For infra: `news` is enough at the start; `role.sh take` should not name `talk.sh read` any more.
+- Guide, App, Video: `role.sh take` left them on the old branch of the role, without the newest `main` ("unrelated histories", because the clone has little history): files were missing. For infra: `take` ends with the newest `main` in the branch.
+
 ## Still open
 
 - The texts of points 3 and 4 (the Designer).

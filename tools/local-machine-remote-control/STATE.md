@@ -130,6 +130,17 @@ Hooks in `~/.claude/settings.json` (`Notification`; `PreToolUse` for `AskUserQue
 for permission. The script's copy in git is [`call-boaz.ps1`](call-boaz.ps1): change it here, then copy it there. Its last calls: `~/.claude/hooks/call-boaz.log`.
 The name is the one of `/rename` or `--name`, so give sessions clear names, and a question's button box a clear header: it is read aloud.
 
+## Tests of the apps (Boaz, 2027-01-01)
+
+Always in WSL2, never in Windows ("No no use wsl2!!!!"), and only when no video, picture or voice is in work or waits. Nothing has to be installed:
+
+- `~/bench-3x3/node_modules/playwright`: Playwright 1.58 that starts Ubuntu's own `google-chrome`. A test run alone: `NODE_PATH=~/bench-3x3/node_modules`.
+- `all.py` and `qa.py` ask `npm root -g`: `npm_config_prefix=~/bench-3x3/prefix` leads them there.
+- numpy and Pillow: `~/code/cubesolve/.venv/bin` first in `PATH`.
+- The checkout on Ubuntu's own disk, not `/mnt/d`: `git clone --depth 1 -b BRANCH` from GitHub, then `git fetch --depth 1 origin +main:refs/remotes/origin/main` (the test "version" needs it).
+- `~/infra-run.sh LOG NAME ...` does all this for the Polaris app in `~/infra-tests`. Several at once with different names: 9 tests at a time went well.
+- Times: the 12 tests of `tools/beginner-3x3/bench.py` 102 s with 3 at a time (the cloud 107 s), 70 s with 10. 18 tests of the Polaris app 1227 s, all of it the one test "guiding, on its side: walk".
+
 ## How to make a video here
 
 From the `video` folder of the guide (PowerShell):
