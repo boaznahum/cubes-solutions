@@ -2,6 +2,7 @@
 
     python3 make.py part1-story.txt --check       # checks the moves and guesses the length; nothing is spoken
     python3 make.py part1-story.txt               # the drawn cube, quick, to judge the story: part1-story.mp4
+    ... --silent                                  # no voice, but each sentence stays as long as it will need: to judge the story
     python3 make.py part1-story.txt --sound       # only the voice, into sound/
     ... --old-sound                               # the voice as saved in sound/ (a computer without the voice)
 
@@ -71,8 +72,9 @@ def spot(base, faces):
     if not faces:
         return base
     left, right, up, down = C.reach(faces, 1)
-    s = min(base[2], 54, 455 / (up + down))
-    return base[0] + (left - right) / 2 * s, 107 + up * s, s
+    small = base == SMALL                  # the goal beside the cube: half as large, in the upper corner
+    s = min(base[2], 54, (240 if small else 490) / (up + down))
+    return base[0] + (left - right) / 2 * s, (112 if small else 97) + up * s, s
 
 
 def draw_cube(im, d, state, colour, move=None, part=0.0, new=frozenset(), place=ONE, label="", faces=(), far=C.FAR, go=None):
@@ -82,8 +84,8 @@ def draw_cube(im, d, state, colour, move=None, part=0.0, new=frozenset(), place=
     still = not move or part <= 0
     cyan = [t for t in go[1] if t[3] in go[0]] if go else ()
     C.draw(d, state, colour, move, part, new, cyan, ox, oy, s, faces, far)
-    for b in sorted(go[0]) if go and still else ():
-        C.arrow(d, *(C.middle(t, faces, far, ox, oy, s) for t in C.way(b, state, go[1], faces)), s)
+    if go and still:
+        C.arrows(d, [C.way(b, state, go[1], faces, far, ox, oy, s) for b in sorted(go[0])], s)
     small = font(max(16 if faces else 13, round(s / SS * 0.29)))
     d.text((ox - 2.15 * s, oy + 2.45 * s), "front", font=small, fill=MUTED, anchor="mm")
     for name in faces if far == C.FAR else ():
@@ -92,7 +94,7 @@ def draw_cube(im, d, state, colour, move=None, part=0.0, new=frozenset(), place=
         d.text((x + dx * s, y + dy * s), name, font=small, fill=MUTED, anchor="mm")
     if label:
         left, right = C.reach(faces, s)[:2]
-        d.text((ox + (right - left) / 2, 87 * SS if faces else oy - 3.5 * s), label, font=font(24), fill=C.INK, anchor="mm")
+        d.text((ox + (right - left) / 2, oy - 3.4 * s), label, font=font(24), fill=C.INK, anchor="mm")
 
 
 def frame(sc, move=None, part=0.0):
@@ -130,7 +132,7 @@ def render(sc, move, part):
     return im.resize((OW, OH), Image.LANCZOS).tobytes()
 
 
-SOLVE = ["solve.txt"]                     # one whole solve, a line per step: "start MOVES", "1 MOVES", ...; the command "solve FILE" takes another
+SOLVE = ["solve.txt"]                     # one whole solve, a line per sub-step (solve.py); the command "solve FILE" takes another
 
 
 def solve_lines():
@@ -142,26 +144,37 @@ def solve_lines():
     return out
 
 
+def of_step(step):
+    """The lines of a step: 2.1 is itself, 2 is all from 2.1 to 2.4."""
+    return [x for x in solve_lines() if x == step or x.startswith(step + ".")] or sys.exit(f"{SOLVE[0]} has no line {step!r}")
+
+
 def solve_line(step):
-    lines = solve_lines()
-    return lines[step] if step in lines else sys.exit(f"{SOLVE[0]} has no line {step!r}")
+    return " ".join(solve_lines()[x] for x in of_step(step))
 
 
 def start(what):
-    """solved, solve (the scramble of solve.txt) or solve_step2 (its cube after step 2), then turns."""
+    """solved, solve (the scramble of solve.txt), solve_step2.1 or solve_hold (its cube after that), then turns."""
     name, _, turns = what.partition(" ")
     st = C.START
-    if name != "solved":
+    if name.startswith("solve_"):
+        lines = list(solve_lines())
+        last = of_step(name[6:].removeprefix("step"))[-1]
+        st = C.run(" ".join(solve_lines()[x] for x in lines[:lines.index(last) + 1]))
+    elif name == "solve":
         st = C.run(solve_line("start"))
-        if name != "solve":
-            for step, moves in solve_lines().items():
-                if step != "start":
-                    st = C.run(moves, st)
-                    if name == "solve_step" + step:
-                        break
-            else:
-                sys.exit(f"cannot show {what!r}")
+    elif name != "solved":
+        sys.exit(f"cannot show {what!r}")
     return C.run(turns, st)
+
+
+LOOKS = {"top": (0, 1, 0), "front": (0, 0, 1), "right": (1, 0, 0), **C.HIDDEN}
+
+
+def one_tile(state, words):
+    side, _, who = words.strip().partition(" ")
+    b = C.blocks(who)
+    return next((t for t in state if t[3] in b and t[1] == LOOKS[side]), None) or sys.exit(f"no tile of {who} on the {side}")
 
 
 def soft(t):
@@ -217,7 +230,9 @@ def fade(a, b):
 
 def show_shadows(emit, sc, faces):
     """The named hidden faces (left, back, bottom) float out from behind the cube, seen through it; none: back in."""
-    base, t0 = BESIDE if sc["goal"] else ONE, 0
+    if sc["goal"]:
+        sys.exit("shadows before the goal, not while it is there")
+    base, t0 = ONE, 0
     sc["go"] = None
     if sc["faces"] and faces != sc["faces"]:
         place = sc["place"]
@@ -233,19 +248,21 @@ def show_shadows(emit, sc, faces):
 def show_goal(emit, sc, step, secs, colour, keep):
     """The cube splits in two; on the right the step's new blocks fade in at their goal places; the goal shrinks; then the same
     blocks get their colour on the left (Boaz's idea for the bandaged 5x5, 2026-12-21). keep: the left cube's colours stay."""
-    if sc["faces"]:
-        sys.exit("shadows off before a goal")
+    if sc["goal"]:
+        sys.exit("the goal before this one is still there")
+    at = lambda base: spot(base, sc["faces"])  # noqa: E731
+    one, left, right, beside, little = (at(x) for x in (ONE, LEFT, RIGHT, BESIDE, SMALL))
     end, old = C.run(solve_line(step), sc["state"]), sc["colour"]
     new = colour - old or frozenset(b for b in C.BLOCKS if [t for t in end if t[3] == b] != [t for t in sc["state"] if t[3] == b])
     sc["new"], sc["go"] = frozenset(), None
-    copy = dict(state=sc["state"], colour=old)
-    t0 = film(emit, 1, lambda t: frame({**sc, "place": between(ONE, LEFT, t), "goal": {**copy, "place": between(ONE, RIGHT, t)}}))
-    goal = dict(state=end, colour=colour, new=new, label="the goal", place=RIGHT)
-    sc["place"], sc["goal"] = LEFT, {**copy, "place": RIGHT}
+    copy = dict(state=sc["state"], colour=old, faces=sc["faces"])
+    t0 = film(emit, 1, lambda t: frame({**sc, "place": between(one, left, t), "goal": {**copy, "place": between(one, right, t)}}))
+    goal = dict(state=end, colour=colour, new=new, label="the goal", place=right, faces=sc["faces"])
+    sc["place"], sc["goal"] = left, {**copy, "place": right}
     bare, full = frame({**sc, "goal": {**goal, "colour": old, "new": frozenset()}}), frame({**sc, "goal": goal})
     t0 += film(emit, 0.6, fade(frame(sc), bare)) + film(emit, secs * 0.55, fade(bare, full)) + hold(emit, full, secs * 0.45)
-    t0 += film(emit, 1, lambda t: frame({**sc, "place": between(LEFT, BESIDE, t), "goal": {**goal, "place": between(RIGHT, SMALL, t)}}))
-    sc["place"], sc["goal"] = BESIDE, {**goal, "place": SMALL}
+    t0 += film(emit, 1, lambda t: frame({**sc, "place": between(left, beside, t), "goal": {**goal, "place": between(right, little, t)}}))
+    sc["place"], sc["goal"] = beside, {**goal, "place": little}
     before = frame(sc)
     sc["colour"], sc["new"] = old if keep else colour, new
     return t0 + film(emit, 0.8, fade(before, frame(sc))) + hold(emit, frame(sc), 0.6)
@@ -263,12 +280,11 @@ def merge(emit, sc):
     goal = sc["goal"]
     if sc["state"] != goal["state"]:
         sys.exit("the cube did not reach the goal picture")
-    if sc["faces"]:
-        sys.exit("shadows off before the cube and its goal merge")
+    one, beside, little = (spot(x, sc["faces"]) for x in (ONE, BESIDE, SMALL))
     t0 = hold(emit, frame(sc), 0.7)
-    t0 += film(emit, 1.2, lambda t: frame({**sc, "place": between(BESIDE, ONE, t), "goal": {**goal, "place": between(SMALL, ONE, t)}}))
-    both = frame({**sc, "place": ONE, "goal": {**goal, "place": ONE, "label": ""}})
-    sc["place"], sc["goal"], sc["new"] = ONE, None, frozenset()
+    t0 += film(emit, 1.2, lambda t: frame({**sc, "place": between(beside, one, t), "goal": {**goal, "place": between(little, one, t)}}))
+    both = frame({**sc, "place": one, "goal": {**goal, "place": one, "label": ""}})
+    sc["place"], sc["goal"], sc["new"] = one, None, frozenset()
     return t0 + film(emit, 0.5, fade(both, frame(sc)))
 
 
@@ -374,6 +390,8 @@ def play(script, emit=None, voiced=True, lengths=None):
                     sc["new"] = frozenset(t[3] for t in C.in_the_way(sc["state"], arg.split()[1]))
                     if not sc["new"]:
                         stop(f"nothing is in the way of {arg.split()[1]}")
+                elif arg.startswith("tile "):      # one tile: outline tile front yellow-blue-red, right single corner
+                    sc["new"] = frozenset(one_tile(sc["state"], x) for x in arg[5:].split(","))
                 else:
                     sc["new"] = C.blocks(arg)
             elif cmd == "follow":          # follow yellow green red: F R F' ... = what these moves will do with these blocks
@@ -409,21 +427,28 @@ def play(script, emit=None, voiced=True, lengths=None):
                     for i in range(k):
                         emit(step((i + 1) / (k + 1)), 1)
                     emit(new, n - k)
-            elif cmd in ("do", "play"):
-                if cmd == "do":            # written under the cube, one by one, after we have said it
-                    moves = sc["moves"] = arg.split()
-                    if any(mv[0] == "B" for mv in moves) and "back" not in sc["faces"]:
-                        stop("B turns the back: shadows back before it")
+            elif cmd in ("do", "move", "hold", "play"):
+                if cmd == "play":          # a step of the solve, quickly, the moves not written
+                    step, _, total = arg.partition(" ")
+                    moves, sc["moves"] = solve_line(step).split(), []
+                    ends = [round(float(total) * FPS * (i + 1) / len(moves)) for i in range(len(moves))]
+                    each = [b - a for a, b in zip([0] + ends, ends)]
+                    if not moves or min(each) < 3:
+                        stop(f"{len(moves)} moves in {total} seconds can't be seen")
+                else:                      # do: written under the cube, one by one, after we have said it; move: not written; hold: the whole cube
+                    moves = {"orange": ["c"], "white": ["c'"]}[arg] if cmd == "hold" else arg.split()
+                    for mv in moves:
+                        face = {"B": "back", "L": "left"}.get(mv[0])
+                        if face and face not in sc["faces"]:
+                            stop(f"{mv[0]} turns the {face}: shadows {face} before it")
+                        if mv[0] == "c" and cmd != "hold":
+                            stop("for the whole cube: hold orange, hold white, x or y")
+                    sc["moves"] = moves if cmd == "do" else []
                     sc["at"] = -1
                     log.append((secs, cmd, arg))
                     secs = finish()
                     log.append((secs, "turns", arg))      # when they really begin: after the voice
-                    each = [max(2, round(speed * FPS))] * len(moves)
-                else:                      # a whole step of the solve, quickly, the moves not written
-                    step, _, total = arg.partition(" ")
-                    moves, sc["moves"] = solve_line(step).split(), []
-                    ends = [round(float(total) * FPS * (i + 1) / len(moves)) for i in range(len(moves))]
-                    each = [max(1, b - a) for a, b in zip([0] + ends, ends)]
+                    each = [max(2, round(max(speed, {"c": 2.0, "x": 1.4, "y": 1.4}.get(mv[0], 0)) * FPS)) for mv in moves]      # the whole cube: slow enough to see
                 sc["go"] = None
                 for sc["at"], mv in enumerate(moves):
                     after, n = C.run(mv, sc["state"]), each[sc["at"]]
@@ -436,7 +461,7 @@ def play(script, emit=None, voiced=True, lengths=None):
                     if [t for t in sc["state"] if t[3] in promise[0]] != [t for t in promise[1] if t[3] in promise[0]]:
                         stop("these moves do not bring the blocks where follow said")
                     promise = None
-                if sc["goal"] and cmd == "play":
+                if sc["goal"] and cmd == "play" and sc["state"] == sc["goal"]["state"]:
                     secs += merge(emit, sc)
             else:
                 stop(f"unknown command {cmd!r}")
@@ -476,7 +501,8 @@ def main():
     out = os.path.splitext(script)[0] + ".mp4"
     track, table = saved_sound(script)
     old = json.load(open(table, encoding="utf-8")) if "--old-sound" in sys.argv else None
-    length, said, _ = play(script, lambda pic, n: FRAMES.append((pic, n)), lengths=old)
+    length, said, _ = play(script, lambda pic, n: FRAMES.append((pic, n)), lengths=old,
+                           voiced="guess" if "--silent" in sys.argv else True)
     total = sum(n for _, n in FRAMES) / FPS
     if abs(total - length) > 0.1:
         sys.exit(f"the pictures last {total:.2f} s, the voice counts on {length:.2f} s")

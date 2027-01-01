@@ -1,69 +1,73 @@
-"""The bandaged 3x3 with 2x1 tiles, as the videos need it: its tiles, the allowed turns, the names of its blocks, and its flat drawing.
-
-The only file here that knows the puzzle. UNTIL THE GUIDE'S MODEL IS APPROVED (G1a, #241) it takes the tiles from the QA's
-../scramble.py, so that make.py can be tried. Then: START and run() from guides/bandaged-3x3-tiles/model.py, the names from
-words.json, HEX from look.json (G1b, #242), and STEPS from the guide's steps. Nothing else here should change; check.py says so.
+"""The bandaged 3x3 with 2x1 tiles (the Bicube), as the videos need it: its tiles, the allowed turns, the names of its blocks, and its
+flat drawing. The only file here that knows the puzzle: all of it comes from the guide's model.py and figures.py, so that a change
+there is a change here. check.py compares the two.
 
 A state is a tuple of tiles, always in the same order; a tile is (colour, the side it looks to, its one or two places, its block).
-x: right, y: up, z: to the reader; places from -1 to 1. The hold never changes: white up, blue in front, red left.
+x: right, y: up, z: to the reader; places from -1 to 1, always as the reader holds the cube: after a turn of the whole cube U is
+still the top, as on the page. "c" turns the whole cube a third round the single corner, which stays in its place: from the hold of
+step 1 to that of steps 2 and 3 (the same as y' x'); "c'" goes back.
 """
 import math
 import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.append(os.path.join(HERE, ".."))
-import explore as E  # noqa: E402
-import scramble as S  # noqa: E402
+sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "guides", "bandaged-3x3-tiles"))
+import figures as G  # noqa: E402
+import model as M  # noqa: E402
 
-BODY, INK, GREY, PINK, CYAN, PURPLE = "#26262a", "#1f1f1c", "#a9a7a0", "#ff1f9c", "#00b8e6", "#a22be0"
-HEX = {"white": "#f0f2f1", "yellow": "#efe545", "blue": "#3f6fc4", "green": "#4fb94f", "orange": "#ff8440", "red": "#d54145"}      # by eye
-NAMES = dict(U="white", D="yellow", F="blue", B="green", R="orange", L="red")
-FACES = {f: (ax, side - 1) for f, (ax, side) in E.FACES.items()}
-C30 = math.cos(math.radians(30))
-HIDDEN = {"left": (-1, 0, 0), "back": (0, 0, -1), "bottom": (0, -1, 0)}
-FAR = 3.25                                 # how far out a shadow face floats, as in the 3x3 guide
-STEPS = {}                                 # step -> the names of the blocks in colour; from the guide, when it is there (G3)
+BODY, INK, GREY, PINK, CYAN, PURPLE = "#1d1d20", "#1f1f1c", "#a9a7a0", G.PINK, G.CYAN, G.PURPLE      # the grey a little darker than the page's: no white behind it here
+HEX, HIDDEN, FAR, C30 = G.HEX, G.HIDDEN, G.OUT_BY, G.C30
+FACES = dict(M.m3.FACES)
 
-_block = {p: i for i, b in enumerate(E.BL) for p in b}
-START = tuple((NAMES[f], n, tuple(tuple(c - 1 for c in p) for p in ps), _block[ps[0]]) for f, n, ps in S.tiles_solved())
-BLOCKS = frozenset(t[3] for t in START)
-
-
-def _name(b):
-    """A block by its colours: a centre's (red yellow, blue ...), or those of its corner (yellow green red)."""
-    corner = [p for p in E.BL[b] if E.KIND[p] == "corner"]
-    if corner:
-        at = tuple(c - 1 for c in corner[0])
-        return frozenset(c for c, _, ps, _ in START if at in ps)
-    centres = [p for p in E.BL[b] if E.KIND[p] == "centre"]
-    return frozenset(E.name(p) for p in centres)
-
-
-NAME = {b: _name(b) for b in BLOCKS}
-
-
-def block(words):
-    """The block with these colours, in any order; it stops if there is none."""
-    for b, name in NAME.items():
-        if name == frozenset(words.split()):
-            return b
-    sys.exit(f"no block {words!r}; there are: " + ", ".join(sorted(" ".join(sorted(n)) for n in NAME.values())))
+START = tuple((c, tuple(n), tuple(tuple(p) for p in ps), M.BLOCK_OF[homes[0]]) for (c, n, ps), (_, homes) in zip(M.tiles(M.SOLVED), M.TILES))
+BLOCKS = frozenset(M.BLOCKS)
+GROUPS = {"all": BLOCKS, "none": (), "centres": M.ARMS.values(), "step1": G.FRAME, **{f"step2.{k}": [*G.FRAME, *M.LAYER_ORDER[:k]] for k in (1, 2, 3, 4)},
+          "step2": [*G.FRAME, *M.LAYER_ORDER], "step3": BLOCKS, "red corners": M.LAYER_ORDER, "top corners": set(M.PAIRS) - set(M.LAYER_ORDER),
+          "single corner": ["single"], "red and yellow centre": ["fixed"], **{f"{M.COLOUR[f]} centre": [b] for f, b in M.ARMS.items()}}      # what is in colour in a step: as in the guide's pictures
 
 
 def blocks(words):
-    """all, none, a step of the guide, or blocks by their colours with commas between them."""
-    if words in ("all", "none"):
-        return BLOCKS if words == "all" else frozenset()
-    return frozenset(block(w) for w in (STEPS[words] if words in STEPS else words.split(",")))
+    """Blocks by the page's names, with commas between them: white-blue-red, white centre, single corner; or a group: all, step2.1 ..."""
+    out = set()
+    for w in (x.strip() for x in words.split(",")):
+        if w not in GROUPS and w not in M.PAIRS:
+            sys.exit(f"no block {w!r}; there are: " + ", ".join([*GROUPS, *M.PAIRS]))
+        out |= set(GROUPS.get(w, [w]))
+    return frozenset(out)
+
+
+def name(b):
+    """As the page calls it."""
+    return next((w for w, g in GROUPS.items() if list(g) == [b]), b + " corner")
+
+
+WHOLE = {"x": (0, -math.pi / 2), "y": (1, -math.pi / 2), "c": (None, 2 * math.pi / 3)}      # x turns the way of R, y the way of U
 
 
 def turn_of(move):
-    """(axis, the side that turns, quarter turns; plus = against the clock seen from the axis' end)."""
-    if move[:1] not in FACES or move[1:] not in ("", "2", "'"):
-        sys.exit(f"no move {move!r}: the cube is never turned as a whole, and has only U D F B R L")
+    """(what it turns round, the angle, the side that turns or None for the whole cube)."""
+    times = {"": 1, "2": 2, "'": -1}.get(move[1:])
+    if move[:1] not in {**FACES, **WHOLE} or times is None or move == "c2":
+        sys.exit(f"no move {move!r}")
+    if move[0] in WHOLE:
+        ax, a = WHOLE[move[0]]
+        return ax, a * times, None
     ax, side = FACES[move[0]]
-    return ax, side, -side * {"": 1, "2": 2, "'": -1}[move[1:]]
+    return ax, -side * times * math.pi / 2, side
+
+
+def spin(v, ax, a):
+    """Round an axis, or (None) round the line through the single corner at the top front right."""
+    c, s = math.cos(a), math.sin(a)
+    if ax is None:
+        m, k = sum(v) / 3 * (1 - c), s / math.sqrt(3)
+        x, y, z = v
+        return [x * c + k * (z - y) + m, y * c + k * (x - z) + m, z * c + k * (y - x) + m]
+    i, j = [(1, 2), (2, 0), (0, 1)][ax]
+    v = list(v)
+    v[i], v[j] = v[i] * c - v[j] * s, v[i] * s + v[j] * c
+    return v
 
 
 def in_the_way(state, face):
@@ -77,22 +81,15 @@ class Blocked(Exception):
 
 
 def run(moves, state=START):
-    """The cube after these moves; Blocked if a tile is in the way."""
+    """The cube after these moves, in the letters of the hold; Blocked if a tile is in the way."""
     for move in moves.split():
-        ax, side, quarters = turn_of(move)
-        stop = in_the_way(state, move[0])
+        ax, a, side = turn_of(move)
+        stop = side is not None and in_the_way(state, move[0])
         if stop:
-            raise Blocked(f"{move}: a tile is in the way: " + ", ".join(sorted({f"the {t[0]} one of {' '.join(sorted(NAME[t[3]]))}" for t in stop})))
-        go = lambda v: tuple(round(c) for c in spin(v, ax, quarters * math.pi / 2))  # noqa: E731
-        state = tuple((c, go(n), tuple(go(p) for p in ps), b) if ps[0][ax] == side else (c, n, ps, b) for c, n, ps, b in state)
+            raise Blocked(f"{move}: a tile is in the way: " + ", ".join(sorted({name(t[3]) for t in stop})))
+        go = lambda v: tuple(round(c) for c in spin(v, ax, a))  # noqa: E731
+        state = tuple((c, go(n), tuple(go(p) for p in ps), b) if side is None or ps[0][ax] == side else (c, n, ps, b) for c, n, ps, b in state)
     return state
-
-
-def spin(v, ax, a):
-    i, j = [(1, 2), (2, 0), (0, 1)][ax]
-    v = list(v)
-    v[i], v[j] = v[i] * math.cos(a) - v[j] * math.sin(a), v[i] * math.sin(a) + v[j] * math.cos(a)
-    return v
 
 
 # --- the drawing: the 3x3 guide's view, from the front and right, a little above ---
@@ -155,16 +152,18 @@ def outline(d, q, s, fill):
 
 
 def draw(d, state, colour, move, part, pink, cyan, ox, oy, s, faces=(), far=0.0):
-    """colour, pink: blocks; cyan: tiles, wherever they are, whose places get a cyan outline (not in a turn)."""
-    ax, turning_side, quarters = turn_of(move) if move and part > 0 else (0, None, 0)
-    angle = quarters * math.pi / 2 * part
-    slabs = [([-1, 0, 1], False)] if turning_side is None else sorted([([turning_side], True), ([c for c in (-1, 0, 1) if c != turning_side], False)])
+    """colour, pink: blocks (pink: or single tiles); cyan: tiles, wherever they are, whose places get a cyan outline (not in a turn)."""
+    going = bool(move) and part > 0
+    ax, angle, turning_side = turn_of(move) if going else (0, 0, None)
+    angle *= part
+    slabs = [([-1, 0, 1], going)] if turning_side is None else sorted([([turning_side], True), ([c for c in (-1, 0, 1) if c != turning_side], False)])
+    cut = ax or 0                          # the layers lie along this axis
 
     def slab(cs, turning, put, shown):
         """put(points, side): on the screen. shown(side): is it drawn in this round?"""
         a = angle if turning else 0
         lo, hi = [-1.5] * 3, [1.5] * 3
-        lo[ax], hi[ax] = min(cs) - 0.5, max(cs) + 0.5
+        lo[cut], hi[cut] = min(cs) - 0.5, max(cs) + 0.5
         for k in range(3):
             for sign in (-1, 1):
                 n = [sign if i == k else 0 for i in range(3)]
@@ -173,9 +172,9 @@ def draw(d, state, colour, move, part, pink, cyan, ox, oy, s, faces=(), far=0.0)
                     d.polygon(put(q, n, a), fill=BODY)
         late = []
         for t in state:
-            if t[2][0][ax] in cs and shown(spin(t[1], ax, a), True):
+            if t[2][0][cut] in cs and shown(spin(t[1], ax, a), True):
                 d.polygon(put(shape(t, 0.05), t[1], a), fill=HEX[t[0]] if t[3] in colour else GREY)
-                if t[3] in pink:
+                if t[3] in pink or t in pink:
                     late.append(t)
         for t in late:                     # over all tiles, or the next one would cover it
             outline(d, put(shape(t, 0.07), t[1], a), s, PINK)
@@ -189,45 +188,52 @@ def draw(d, state, colour, move, part, pink, cyan, ox, oy, s, faces=(), far=0.0)
             slab(cs, turning, floating, lambda m, outside: outside and float_out(m, faces, far) > 0)
     for cs, turning in slabs:              # far to near
         slab(cs, turning, lambda q, n, a: [on_screen(spin(c, ax, a), ox, oy, s) for c in q], lambda m, outside: sum(m) > 1e-6)
-    for t in cyan if turning_side is None else ():
+    for t in () if going else cyan:
         if seen(t[1], faces):
             g = float_out(t[1], faces, far)
             outline(d, [on_screen([x + g * k for x, k in zip(c, t[1])], ox, oy, s) for c in shape(t, 0.19)], s, CYAN)      # inside a pink one
 
 
-def middle(tile, faces, far, ox, oy, s):
-    g = float_out(tile[1], faces, far)
-    return on_screen([sum(p[k] for p in tile[2]) / len(tile[2]) + (0.5 + g) * tile[1][k] for k in range(3)], ox, oy, s)
+def spot(tiles, faces, far, ox, oy, s):
+    """The middle of the best tile to point at, chosen as the guide does: a long one, rather on the cube than on a shadow face. None: nobody sees them."""
+    order = [*(HIDDEN[f] for f in faces), *G.VIEW]
+    there = [t for t in tiles if tuple(t[1]) in order]
+    if not there:
+        return None
+    _, n, ps, _ = max(there, key=lambda t: (len(t[2]), order.index(tuple(t[1]))))
+    g = float_out(n, faces, far)
+    return on_screen([sum(p[k] for p in ps) / len(ps) + (0.5 + g) * n[k] for k in range(3)], ox, oy, s)
 
 
-def way(b, before, after, faces):
-    """Where the arrow of this block begins and ends: on one tile seen before and after the moves, or on two of its tiles.
-    It stops if the reader can't see the block, or its new place: then a shadow face is missing."""
-    old, new = ([t for t in st if t[3] == b] for st in (before, after))
-    for x, y in zip(old, new):
-        if seen(x[1], faces) and seen(y[1], faces):
-            return x, y
+def way(b, before, after, faces, far=FAR, ox=0, oy=0, s=1):
+    """Where the arrow of this block begins and ends. It stops if the reader can't see the block, or its new place: a shadow face is missing."""
     ends = []
-    for where, ts in (("is", old), ("goes", new)):
-        there = [t for t in ts if seen(t[1], faces)]
-        if not there:
-            need = sorted({f for t in ts for f, n in HIDDEN.items() if n == tuple(t[1])})
-            sys.exit(f"nobody sees where {' '.join(sorted(NAME[b]))} {where}: shadows {' or '.join(need)}")
-        ends.append(there[0])
-    return tuple(ends)
+    for where, st in (("is", before), ("goes", after)):
+        ts = [t for t in st if t[3] == b]
+        ends.append(spot(ts, faces, far, ox, oy, s))
+        if not ends[-1]:
+            sys.exit(f"nobody sees where {name(b)} {where}: shadows " + " or ".join(sorted({f for t in ts for f, n in HIDDEN.items() if n == tuple(t[1])})))
+    return ends
 
 
-def arrow(d, a, b, s):
-    """A thick purple arrow with a white edge, as in the guides."""
-    far = math.hypot(b[0] - a[0], b[1] - a[1])
-    if far < 0.3 * s:                      # it only turns on its place
-        return
-    ux, uy = (b[0] - a[0]) / far, (b[1] - a[1]) / far
-    for grow, fill in ((0.05 * s, "#ffffff"), (0, PURPLE)):
-        w, h, long = 0.07 * s + grow, 0.22 * s + grow, 0.42 * s
-        tx, ty = b[0] - ux * long, b[1] - uy * long
-        d.line((a[0], a[1], tx, ty), fill=fill, width=round(2 * w))
-        d.ellipse((a[0] - w, a[1] - w, a[0] + w, a[1] + w), fill=fill)
-        bx, by = b[0] + ux * grow * 1.6, b[1] + uy * grow * 1.6
-        tx, ty = tx - ux * grow, ty - uy * grow
-        d.polygon([(bx, by), (tx - uy * h, ty + ux * h), (tx + uy * h, ty - ux * h)], fill=fill)
+def arrows(d, ways, s):
+    """The guide's arrows: purple with a white edge, a little bent; of three or more, each bends away from the middle of them all."""
+    mid = [sum(c) / len(ways) for c in zip(*(a for a, _ in ways))] if len(ways) > 2 else None
+    for (x0, y0), (x1, y1) in ways:
+        dist = math.hypot(x1 - x0, y1 - y0)
+        if dist < 0.3 * s:
+            continue
+        bow = 0.22
+        if mid and ((x0 + x1) / 2 - mid[0]) * (y1 - y0) - ((y0 + y1) / 2 - mid[1]) * (x1 - x0) < 0:
+            bow = -bow
+        qx, qy = (x0 + x1) / 2 + (y1 - y0) * bow, (y0 + y1) / 2 - (x1 - x0) * bow
+        pts = [((1 - t) ** 2 * x0 + 2 * t * (1 - t) * qx + t * t * x1, (1 - t) ** 2 * y0 + 2 * t * (1 - t) * qy + t * t * y1) for t in (k / 24 for k in range(25))]
+        w = 0.17 * s
+        t, head = math.atan2(y1 - pts[-4][1], x1 - pts[-4][0]), 2.8 * w
+        stay = [p for p in pts if math.dist(p, pts[-1]) > 0.75 * head]
+        for grow, fill in ((0.3 * w, "#ffffff"), (0, PURPLE)):
+            d.line(stay, fill=fill, width=round(w + 2 * grow), joint="curve")
+            r = w / 2 + grow
+            d.ellipse((x0 - r, y0 - r, x0 + r, y0 + r), fill=fill)
+            tip, h = (x1 + 2 * grow * math.cos(t), y1 + 2 * grow * math.sin(t)), head + 3.6 * grow
+            d.polygon([tip] + [(tip[0] + h * math.cos(t + e), tip[1] + h * math.sin(t + e)) for e in (2.6, -2.6)], fill=fill)
