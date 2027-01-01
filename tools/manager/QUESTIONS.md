@@ -35,15 +35,17 @@ Answered: (the live 3x3, 29 December, typed to the 3x3 app: "good now tell the m
 
 ## Blocks others
 
-Nothing.
+3a. *Question.* **[Cube infra]** (31 December, 22:33) Blocks: infra. #225 and #219 for the 2x2, Skewb and bandaged apps need a QA's yes before publishing, and their three QAs are closed. A: the 3x3 QA approves them (infra's advice, mine too: it just passed the same two in the 3x3). B: I open the three QAs.
+
 
 ## Clear requests
 
 
-- **[Clear Cube infra]** (31 December, 19:53) Ready. Open https://claude.ai/code/session_01YRgLpa3nkcvXXHL6YuQfDF and type /clear.
+- **[Clear Cube manager]** (31 December, 22:27) Ready. Open https://claude.ai/code/session_01YRgLpchH4D31L1PUdXnt6Z and type /clear.
+- **[Clear Cube infra]** (31 December, 22:33) Ready. Open https://claude.ai/code/session_01YRgLpa3nkcvXXHL6YuQfDF and type /clear.
 - **[Clear Polaris video]** (31 December, 17:28) Ready. Open https://claude.ai/code/session_01YRgLpa8NajzTKMLX7W7fgf and type /clear.
 - **[Clear Polaris QA]** (31 December, 19:16) Ready. Open https://claude.ai/code/session_01YRgLpcfe64aYHWc8fkQtoy and type /clear.
-- **[Clear Polaris app]** (31 December, 19:44) Ready. Open https://claude.ai/code/session_01YRgLpZ5zviQ7jM1y2sYG2r and type /clear.
+- **[Clear Polaris app]** (31 December, 22:30) Ready. Open https://claude.ai/code/session_01YRgLpZ5zviQ7jM1y2sYG2r and type /clear.
 - **[Clear Bandaged 3x3 QA]** (31 December, 22:05) Ready. Open https://claude.ai/code/session_01YRgLpc9AmKmPqfr5fGPVYC and type /clear.
 - **[Clear Bandaged 3x3 guide]** (31 December, 22:24) Ready. Open https://claude.ai/code/session_01YRgLpZoBvLyNms6idjkvvi and type /clear.
 ## Pending
@@ -89,6 +91,8 @@ Done before: None. (The weekly limit, 16:01 UTC, Boaz: "Don't switch": the ten m
 **[Guides] Arrow colour: decided** (28 December, 05:46 UTC: "new ones now, the other guides after the two cubes"): purple with a white edge, as in the apps. Void Cube, Void Cube Pyraminx, Star Square-1: live (06:00 UTC, said in #119, #114, #118); the branch claude/wizardly-heisenberg-rv6qki may go only if Boaz says. **Now** (Boaz, 28 December, 13:09 UTC: "If the cube is idle, yes, do the arrows"): the arrows of all other guides, purple; asked of the QAs and infra.
 
 ## The queue: answers, notifications, questions, tasks
+
+2t. *Notification.* **[3x3 app]** (31 December, 22:31) 1.39 is live: links that open a ready cube at a step (#219) and the speed "Quick" (#225). The 3x3 guide has no such links yet (its Guide is closed). https://boaznahum.github.io/cubes-solutions/apps/beginner-3x3/
 
 2q. *Notification.* **[All apps]** (31 December, 17:53) #226 is live in all five apps: a green "?" with help in English and Hebrew. https://boaznahum.github.io/cubes-solutions/apps/beginner-3x3/
 

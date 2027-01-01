@@ -16,6 +16,7 @@ import { Speed } from '../../shared/auto.js';
 import { wayBack } from '../../shared/back.js';
 import { Bar } from '../../shared/bar.js';
 import { about, packed, ready } from './bank.js';
+import { asked as linkOf, pageOf } from './link.js';
 import { keepLasting, openLasting } from './lasting.js';
 import { T, page as words, turnPage } from './words.js';
 import { VERSION } from './version.js';
@@ -243,10 +244,9 @@ $('mixGo').onclick = () => begin(held(mixed), 'scramble');
 $('mixBack').onclick = $('bankBack').onclick = $('mineBack').onclick = () => screen('photos');
 const pictures = (list, cubes) => [...list.querySelectorAll('canvas')].forEach((e, i) => new Drawing(e, true).show(cubes[i]));
 let bank = null;
+const loaded = async () => { await page; if (!rules) return false; try { bank = bank || await (await fetch('cubes.json')).json(); return true; } catch { say('The cubes could not be loaded. Check your connection and try again.'); return false; } };
 $('choose').onclick = async () => {
-  await page;
-  if (!rules) return;
-  try { bank = bank || await (await fetch('cubes.json')).json(); } catch { say('The cubes could not be loaded. Check your connection and try again.'); return; }
+  if (!await loaded()) return;
   screen('bank');
   const cubes = bank.map(ready);
   $('list').replaceChildren(...bank.map((c, i) => row(T(c.name), T(about(cubes[i], rules.beginner)), () => begin(cubes[i], 'bank'))));
@@ -258,7 +258,8 @@ const drawing = new Drawing($('cube')), voice = new Voice(line);
 // The steps are made from parts (way.js).
 let parts = [], from = 'photos', steps = [], at = 0, busy = false, moving = false, turned = 0;      // turned: turns of this screen that the drawing has made; moving: it makes one now
 const wayNow = () => parts[parts.length - 1].way;
-const build = () => { steps = made(parts, rules, from); bar.jumped = -1; };
+const build = () => { steps = made(parts, rules, from); bar.jumped = linkedAt = -1; };
+let linkedAt = -1;                                                  // the page that a link opened: there the line says that it is an example (#219)
 const lookOf = s => `${s.title} ${packed(s.after)}`;
 /** A cube that was kept before 2026-12-25 has all squares by name. */
 const lookNow = t => { try { const [title, c] = JSON.parse(t); return `${title} ${packed(new Cube(c))}`; } catch { return t; } };
@@ -298,10 +299,19 @@ async function begin(cube, source, last = null, still = false, id = null) {
   if (!still) opener.opened(); screen('guide');
   if (still) { keep(); halt(); line('Press Next to go on.'); } else go(at);
 }
+/** A link (link.js, #219). The reader's own cube stays in "My cubes". No such cube: the list; no such step: its first page. Here again with another link: that one. */
+async function linked(hash = location.hash) {
+  const a = linkOf(hash); if (!a) return; if (!$('guide').hidden) halt(); if (!await loaded()) return;
+  const c = bank.find(c => c.id === a.ready); if (!c) return $('choose').click();
+  addEventListener('click', () => voice.unlock(), { once: true, capture: true });
+  from = 'bank'; parts = [first(ready(c).colours, a.way)]; mine = own.idFor({ parts }); build(); at = Math.max(0, pageOf(steps, a.step)); linkedAt = at; if (at) bar.jumped = at;
+  opener.opened(); say(''); screen('guide'); go(at);
+}
+addEventListener('hashchange', () => linked());
 /** The two ways, and the small line under the heading. */
 function ways() {
   const s = steps[at], then = pending(parts, steps, at); document.querySelectorAll('[data-way]').forEach(b => b.setAttribute('aria-pressed', b.dataset.way === wayNow()));
-  $('part').textContent = then ? T(`${then === 'advanced' ? 'Advanced' : 'Beginner'} starts after ${['cross', 'corners', 'middle'].includes(s.stage) ? 'this piece' : 'these moves'}.`) : at === bar.jumped ? T('Your cube must look like this now.') : [s.name, s.sum].filter(Boolean).map(T).join(' · ');
+  $('part').textContent = then ? T(`${then === 'advanced' ? 'Advanced' : 'Beginner'} starts after ${['cross', 'corners', 'middle'].includes(s.stage) ? 'this piece' : 'these moves'}.`) : at === linkedAt ? T('This is an example.') : at === bar.jumped ? T('Your cube must look like this now.') : [s.name, s.sum].filter(Boolean).map(T).join(' · ');
 }
 function paint(s) {
   const [n, title1, anchor] = STAGES[s.stage] || [], name = inColour(title1, s.base);
@@ -355,7 +365,7 @@ let leaving = false;
 // Fast forward: a tap on >>, at any moment, stops the voice and runs at three times the speed, over as many pages as it takes, to the start of the next sub-step (way.js).
 // There the page begins as always. Next and >> are two buttons, each always in its own place (Boaz, issue 83).
 const runOn = () => go(at + 1, 0, !starts(parts, steps, at + 1));
-const speed = new Speed({ box: $('pace'), turned: to => { pace = to; write(SPEED, { time: Date.now(), pace }); quiet(); } });      // below Auto
+const speed = new Speed({ box: $('pace'), PACE, turned: to => { pace = to; write(SPEED, { time: Date.now(), pace }); quiet(); } });      // below Auto
 
 /** Shows step i. One thing after the other: a sentence, then the turn it speaks of, then the next sentence. */
 async function go(i, done = 0, fast = false) {               // done: turns of this step that the reader has made already; fast: it runs to the next sub-step
@@ -465,9 +475,10 @@ let spoken = 'en'; try { spoken = localStorage.getItem(LANG) || spoken; } catch 
 language(spoken);
 
 // Opened again: the first screen, with "My cubes". A reload, or an address with a cube: that cube, where it was.
-const [what, given] = [location.hash.slice(1).split('=')[0], decodeURIComponent(location.hash).split('=')[1]];
+const opened = location.hash, [what, given] = [location.hash.slice(1).split('=')[0], decodeURIComponent(location.hash).split('=')[1]];
 screen('photos');
 openLasting([...own.keys, SOUND, SPEED], (key, t) => { const old = read(key); let k = null; try { k = JSON.parse(t); } catch { return; } if (!k || old && (old.time || 0) >= (k.time || 0)) return; own.put(key, t); if (key === SOUND) { voice.turn(k.on); speaker(); } if (key === SPEED && PACE.reader[k.pace]) { pace = k.pace; quiet(); } if (!$('library').hidden && !document.querySelector('.naming')) library(); });
+if (what === 'ready') linked(opened);
 if (what === 'cube') page.then(() => { const k = rules && long(given); if (k) begin(null, k.from, k, true); });
 if (what === 'check') try { const hand = given.endsWith('.hand'); check(new Cube(colours(given.slice(0, 54))), [], [], hand ? reenter : null, null, hand); } catch { /* not a cube */ }
 if (what === 'hand') { const m = /^([WYBRGO-]{54})([0-5])$/.exec(given || ''); if (m && !read(HAND)?.c) write(HAND, { c: Object.fromEntries(CELLS.map((id, i) => [id, m[1][i]]).filter(([, k]) => k !== '-')), side: +m[2], turned: false }); enter(); }

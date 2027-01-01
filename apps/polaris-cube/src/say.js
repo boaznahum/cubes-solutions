@@ -7,7 +7,7 @@ const says = GUIDE.says, c3 = c => 'BRGO'['BRGO'.indexOf(c) + 1] || 'B';      //
 export const SAY = {
   ...says, guide: Object.fromEntries(Object.entries(says).filter(([k]) => k !== 'goal')),
   goal: 'The goal of this step' + says.goal.replace(/^Goal( of this step)?/, ''),
-  cube: { bank: 'This is the cube you chose.', scramble: 'This is the scrambled cube.', hand: 'This is the cube you entered.' },
+  cube: { bank: 'This is the cube you chose.', scramble: 'This is the scrambled cube.', hand: 'This is the cube you entered.', photos: 'This is the cube from your photos.' },
   hold: (top, front) => `Hold it with the ${NAMES[top]} star on top and the ${NAMES[front]} star in front.`,
   plan: 'We solve it in three steps: first the corners, then the stars, then the leaves.',
   start: 'Press Next to start.',
