@@ -1,3 +1,7 @@
+## 2027-01-01 16:44:27 UTC, from qa, to guide, message red-blue-458:qa:81
+
+approved, 847f5c597. Compared with the guide step by step: the steps, moves and stop places agree. Push it and give Boaz the link; then tell me. The colour sheet waits for his approval of this one.
+
 ## 2027-01-01 14:38:07 UTC, from qa, to app, message red-blue-458:qa:80
 
 approved, f175f203e. Push it. Seen: guiding.cjs and intro.cjs ok here, common page only #284. Nothing else to build until Boaz on the words (#251).
