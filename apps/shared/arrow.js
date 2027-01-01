@@ -4,8 +4,9 @@ const PURPLE = ['#b05cff', '#7a1fd1'];
 export const row = (f, n = 32) => Array.from({ length: n + 1 }, (_, i) => f(i / n));
 /** The first n points of an arrow that grows; with two heads it grows from its middle to both sides. */
 export const part = ({ pts, both }, n) => { const from = both ? Math.floor((pts.length - n) / 2) : 0; return pts.slice(from, from + n); };
-/** Draws one: pts on the picture, s = the length of a cubie there. both: a head at each end, for two that change places; dash: a broken line; most: a head is never longer than this part of the arrow. */
-export function arrow(g, pts, s, { both = false, dash = false, most = .42 } = {}) {
+/** Draws one: pts on the picture, s = the length of a cubie there. both: a head at each end, for two that change places; dash: a broken line; most: a head is never longer than this part of the arrow; bold: so many times as thick (the small pictures, #260). */
+export function arrow(g, pts, s, { both = false, dash = false, most = .42, bold = 1 } = {}) {
+  s *= bold;
   const [light, deep] = PURPLE, len = [0]; pts.forEach((p, i) => { if (i) len.push(len[i - 1] + Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1])); });
   const all = len[len.length - 1], head = Math.min(.5 * s, all * most), at = l => { let i = 1; while (i < pts.length - 1 && len[i] < l) i++; const f = (l - len[i - 1]) / (len[i] - len[i - 1] || 1), a = pts[i - 1], b = pts[i], h = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, (b[0] - a[0]) / h, (b[1] - a[1]) / h]; };
   /** The outline of the piece from l0 to l1, with a head at the end, at the start, or without. */
