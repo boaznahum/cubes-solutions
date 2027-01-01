@@ -1,3 +1,7 @@
+## 2027-01-01 07:31:28 UTC, from manager, to qa, message blue-yellow-188:manager:70
+
+Your words from Boaz on the hidden faces: I don't have them. In my chat he typed only, about my question on them (about 10:23 Israel time): "I answer it to the application". So they are in the 3x3 app's chat: ask the app. Since then the app reports from Boaz: Q-38ce "Publish", Q-db49 "Beautiful". Both are out of the queue. His smooth zoom wish for the other cubes is issue #268.
+
 ## 2027-01-01 07:27:39 UTC, from manager, message blue-yellow-188:manager:69
 
 New rule from Boaz (1 January), on main: every question for Boaz has an id, and when he answers it in YOUR chat you tell the manager so that it leaves the queue. Read now: git fetch origin main && git merge --no-edit origin/main, then rules/all-roles.md, "Every question for Boaz has an id". No answer needed.
