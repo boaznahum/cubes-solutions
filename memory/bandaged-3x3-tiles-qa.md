@@ -1,12 +1,10 @@
-Saved 2027-01-01 02:38 UTC, commit 904ee1f08
+Saved 2027-01-01 13:29 UTC, commit 6a8401762
 
-# Memory of bandaged-3x3-tiles-qa, 1 January 2027, shut down (Boaz: "Kill all cubes")
-State: guide live (model, method, page, pictures, sheets: #241-#246, Boaz looks). App 0.7 live (A1-A4: #247-#250, #254, #256). Video: 8 silent drawn films in Drive (My-Videos-ai / Bandaged 3x3 2x1 Tiles / Temp, not for YouTube), nobody watched one whole in motion.
-Nothing half done; all of the team's work is on main. App and Video archived and freed.
-Waits:
-- Boaz: are the films' story, steps and speed right (#252, blocked)?
-- Gate 2 (PLAN.md): then voice A5 (#251) and realistic films V2 (#253).
-- #270: the guide links to the app when the app is finished; no guide session till then (Boaz).
-- Infra: the newer All apps wishes (#257-#260, #263, #265-#268) not in our app.
-How to test: export NODE_PATH=$(npm root -g); python3 apps/bandaged-3x3-tiles/test/qa.py (about 10 min, background, on a git worktree). Cheat sheet as printed: tools/bandaged-3x3-tiles/sheet_shot.cjs. Video: tools/bandaged-3x3-tiles/video/check.py.
+# Memory of bandaged-3x3-tiles-qa, 1 January 2027, about 13:30 UTC
+Boaz (my chat): "Ok make goal to finish app today with all issues in bandaged the cube creator update the list" -> table at the top of tools/bandaged-3x3-tiles/PLAN.md. "Ask guide to give first priority to be cheat page" -> done, Guide has it.
+Open: App (session_01YRgLpbA8HNJTGDemX36ck7) and Guide (session_01YRgLpa5VxF3TmfUXEK37ri). Video not opened (#252 waits for Boaz).
+App: 0.11 live. 0.12 (79c7e3cd8) + 0.13 (57b2e7770) wait for my yes: qa.py on 0.13 ran in my background (scratchpad/qa13.log); App says only "version" + the two known parts fail. 0.14 (63038766d, #267) ready to test after; App runs its qa.py. App goes on with #231. #276 and #279 wait for Boaz (Q-8da9, asked by the manager). Known parts that fail: "has no test" lines (MINE, plan line 11: #271 #272 #274 #275 #276 #279 #281 #282) and "common page".
+Test an app commit: git worktree add --detach W COMMIT; NODE_PATH=$(npm root -g) python3 apps/bandaged-3x3-tiles/test/qa.py (10-15 min, run_in_background). Tell "approved, COMMIT"; the worker pushes; then bash tools/checks.sh.
+Guide: dc8fc80f0 (black-and-white sheet, two pages) approved, Guide pushes and gives Boaz the link; follow-up asked: hidden faces on the loop and top circle pictures of that sheet. Then #270 waits for the voice.
+Line 11 (my tests) still to write. Manager: #239/#240 I decided close; Boaz is asked in the manager chat. To the manager: one collected message of issue statuses after each live version.
 He likes: one thing at a time, tables, a picture when he asks.
