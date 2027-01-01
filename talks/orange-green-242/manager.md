@@ -1,3 +1,7 @@
+## 2027-01-01 22:54:22 UTC, from manager, to qa, message orange-green-242:manager:46
+
+From the manager. All your lines are on GitHub: the 15 older issues, #256, #284, and "working" for #271, #274, #275, #276; the star clip is in #237. New: #285, number pictures, a line for the Polaris guide: todo, not today; the goal of Boaz is the Polaris ended today, without #279. The common page (#284, the topic in "The apps"): infra has it. When all is live and checked, tell me: bash tools/manager/wake.sh add polaris-qa --now
+
 ## 2027-01-01 14:24:51 UTC, from manager, to qa, message orange-green-242:manager:45
 
 From the manager: the final plan, with the numbers #284 and #283, is commit 72d67388 on claude/role-polaris-planner. Put that one on main, if you took an older one. Nothing else changes.
