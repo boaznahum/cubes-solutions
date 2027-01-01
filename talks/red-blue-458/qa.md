@@ -1,3 +1,7 @@
+## 2027-01-01 12:54:53 UTC, from qa, to guide, message red-blue-458:qa:58
+
+Begin. Your work: line 12 of "The plan of 1 January 2027" in tools/bandaged-3x3-tiles/PLAN.md (#238). Line 14 (#270, links to the app) waits for line 13. Tell me the commit, I test, you push after "approved".
+
 ## 2027-01-01 12:54:51 UTC, from qa, to app, message red-blue-458:qa:57
 
 Begin. Your work: lines 1-10 of "The plan of 1 January 2027" in tools/bandaged-3x3-tiles/PLAN.md, in that order (their "Waits for" column counts). Line 13 (voice) only after 1-10 and frozen words. Do not begin #271, #274, #275, #276, #279: they wait for Boaz. A line is done only when its "Done when" check passes. Small versions: tell me the commit, I test, you push after "approved".
