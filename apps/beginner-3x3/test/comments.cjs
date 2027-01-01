@@ -163,6 +163,10 @@ const TESTS = {
     await p.evaluate(() => { location.hash = 'ready=nothing'; }); await p.waitForSelector('#bank:not([hidden])', { timeout: 5000 }).catch(() => bad.push('no such cube: the list is not there')); const kept = await p.evaluate(() => Object.values(localStorage).join().match(/"from":"bank"/g)?.length || 0); if (kept < 2) bad.push(`${kept} cubes are kept, not 2`);
     return [!bad.length && !p.errors.length, [...bad, ...p.errors].join('; ') || 'a fresh link, a second one, a reload, no such cube'];
   } },
+  223: { says: 'after switching apps the page reloads and the step begins again', test: async ({ page }) => {      // the page is dropped in the middle of a sequence: test/reload.cjs
+    const url = (await page()).url().split(/[?#]/)[0], out = await new Promise(r => require('child_process').execFile('node', [require('path').join(__dirname, 'reload.cjs'), ...(url.includes('localhost') ? [] : [url])], { timeout: 170000 }, (_, o) => r(o))), lines = out.trim().split('\n'), bad = lines.filter(l => !l.startsWith('ok'));
+    return [lines.length > 15 && !bad.length, bad.join('; ').slice(0, 300) || `${lines.length} checks: a reload goes on at the same turn`];
+  } },
   225: { says: 'a fourth speed, between normal and fast', test: async ({ page }) => { const p = await page(), l = []; await ready(p, 0); for (let k = 0; k < 4; k++) { l.push(await p.getAttribute('#speed', 'data-now')); await p.click('#speed'); } return [l.join() === 'normal,quick,fast,slow' && !p.errors.length, `the button: ${l}`]; } },
   255: { says: 'a cube with a lamp shining on most stickers is not recognized', test: async ({ page }) => photoSet(page, 'black-shine') },
   134: { says: 'photos with reflections give a wrong cube', test: async ({ page }) => {      // the six photos of the issue, through the whole page: all six faces right, and it asks which of the eight cubes it is (test/photo_sets.cjs looks at the other sets)
