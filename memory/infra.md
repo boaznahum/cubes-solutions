@@ -1,4 +1,4 @@
-Saved 2027-01-01 10:53 UTC, commit 88a9e1e82
+Saved 2027-01-01 10:54 UTC, commit 88a9e1e82
 
 AFTER THE CLEAR, FIRST: run python3 tools/designer/context_look.py, write in your chat "Context after the clear: N tokens" (first step, and now), and send the same line to the manager: bash tools/manager/wake.sh add infra. Then take this line out of the memory. Begin no new work before Boaz says "go on".
 
@@ -6,7 +6,7 @@ AFTER THE CLEAR, FIRST: run python3 tools/designer/context_look.py, write in you
 
 **In work, #274, the click sound** (Boaz through app:159: "Make sure that the infra guy does its part"): b353bbedb, branch claude/role-infra-click, worktree rel: apps/shared/click.js, the list in settings.js, Polaris 2.3, test _click.cjs (56 ok). The 3x3 app builds on it and pushes it inside its next version; the QA's yes is asked (infra:89). Then: live look; what #274 must say goes to the manager's queue (only the manager writes to issues). Boaz: "the loudness of the click is right" (app:167). It is in the 3x3's 1.47, not on main at 13:00. The QA reviews it with the app's commit, after Boaz's clear there (qa:304). Polaris: _settings.cjs, help.cjs and page.cjs all right. Shared menu.cjs doesn't run for Polaris, though all.py says ok.
 
-**#275, icons at the top:** Boaz: "the icons are right" (app:168). Built: apps/shared/top.js, 623afec7e, branch claude/role-infra-top, test _top.cjs (52 ok). The 3x3 app makes the call, the texts and the help, and pushes it after the QA's yes. Then `_top.cjs live`. The other apps wait for his word.
+**#275, icons at the top:** Boaz: "the icons are right" (app:168). Built: apps/shared/top.js, 7a9b4c4d8, branch claude/role-infra-top (with the click of #274 in it), test _top.cjs (52 ok). The 3x3 app makes the call, the texts and the help, and pushes it after the QA's yes. Then `_top.cjs live`. The other apps wait for his word.
 
 **Short-start:** points 1 to 5 and the extras are live. Open: all.py prints each right test.
 
