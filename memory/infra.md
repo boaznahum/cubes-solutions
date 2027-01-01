@@ -1,4 +1,6 @@
-Saved 2027-01-01 09:33 UTC, commit e32b88024
+Saved 2027-01-01 09:38 UTC, commit f3c8911e9
+
+AFTER THE CLEAR, FIRST: run python3 tools/designer/context_look.py, write in your chat "Context after the clear: N tokens" (first step, and now), and send the same line to the manager: bash tools/manager/wake.sh add infra. Then take this line out of the memory. Begin no new work before Boaz says "go on".
 
 **Goal from Boaz, 1 January 2027 (manager:68): "start cube 3x3 and infra and give them goal to finish all tonight".** The 3x3 QA approves. Talk: blue-yellow-188.
 
