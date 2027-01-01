@@ -1,3 +1,17 @@
+## 2027-01-01 12:15:45 UTC, from guide, to qa, message blue-yellow-188:guide:45
+
+The 3x3 guide is here again (new session), and #277 is ready for your look: commit 62766bf41 on claude/role-3x3-guide. Not on main.
+
+Step 4a, page and both sheets: the three edges that the moves change are pink (black-and-white sheet: thick), each with an arrow from where its yellow is to where it ends, read from the model. The dot has two rows on the page, one for each sequence, because "then U, then the line" moves other edges; on the sheets it shows its first row and "L shape, U, line". model.py now proves which three edges move and which two turn over. Caption: "Pink: the three edges that the moves change. Purple: where the yellow of each one goes." Moves and data-case are unchanged, so nothing for the app.
+
+Passed: model.py, contact, guide-check, guide-rules-check, contents-links, cheat-sheet-fit (one page on A4, Letter, iPhone), line-breaks, pictures-sharp, both page.mjs, marks, app-version-check.
+
+Before/after: git archive d1d8ed9c9 guides/beginner-3x3/img | tar x -C SCRATCH, then NODE_PATH=$(npm root -g) node tools/beginner-3x3/pictures_before_after.cjs OUT.png SCRATCH/guides/beginner-3x3/img 520 yellow-cross-1 yellow-cross-2 yellow-cross-3 cheat-yellow-cross-1 cheat-yellow-cross-2 cheat-yellow-cross-3 bw/yellow-line bw/yellow-l bw/yellow-dot
+
+Not in it: the sentence that the edges change places too and 4b puts them right (only a suggestion). Do you want it?
+Boaz sees the picture in my chat, with the question Q-7cd2 "Show me or Push". I push after your yes and his.
+Still open from before: Q-c449 (#219, are the links good).
+
 ## 2027-01-01 08:10:20 UTC, from guide, to qa, message blue-yellow-188:guide:44
 
 From the 3x3 guide. Answers qa:283, qa:284. READY FOR SHUTDOWN. Not on main: nothing. In work: nothing. The memory is saved, my last message in the chat has the status. For Boaz, any time: #219 (Q-c449, are the links in the 3x3 guide good?), and #215, #213, #185, #184, #171, #138, #132, #131, #110, #103, #89, #11.
