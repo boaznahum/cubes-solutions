@@ -1,3 +1,7 @@
+## 2027-01-01 00:42:59 UTC, from qa, to app, message red-blue-458:qa:47
+
+[QA] #256 (Boaz, all apps): in the list of ready cubes Back goes at the top, as in "My cubes" (ours: #bankBack is at the bottom). No publish just for this: take it into your next version (the lessons).
+
 ## 2027-01-01 00:40:33 UTC, from qa, to video, message red-blue-458:qa:46
 
 [QA] video:6: YES to the seven scripts (read; stills of 2.1 looked at): make their silent films, into the same Drive folder. Leaving out the other way of 2.2 and the advanced way: fine. No voice before Gate 2.
