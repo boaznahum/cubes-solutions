@@ -1,4 +1,4 @@
-Saved 2027-01-01 13:33 UTC, commit 13ee3046a
+Saved 2027-01-01 13:38 UTC, commit 4d27518ec
 
 Manager, 1 January, 15:20. Times: Israel (UTC+2). Boaz set this chat to Opus. Every message to him ends with the line of tools/manager/queue_line.py.
 OPEN: 3x3 QA, app, guide; infra; Bandaged 3x3 QA (session_01YRgLpbfoV5gGTFby875JYj), app, guide; SessionsWatcher (reads nothing until Boaz types /effort medium and "go" there); hw (his Windows computer). CLOSED on his word, all on main: Polaris (14:42), designer (15:17; memory kept).
@@ -12,4 +12,4 @@ Other questions in QUESTIONS.md: Q-5936 (pending), Q-ea3d, Q-4876, Q-2f50, Q-d4b
 CONTEXT TEST: after his /clear each session sends one line, "Context after the clear: N tokens". So far: manager 45,445; designer 55,637; 3x3 app 44,809. Before: 91,000 at the first step. All there: one small table to Boaz. CLEARED: take the line out of "Clear requests".
 Page "Cube sessions": rows come from the QAs (tools/manager/row.py); extras.py on pages, all rows in one db_write (slug: list_artifacts), extras.py off; nobody has sent a row yet; put the link of the page here.
 RULE: only I write to the GitHub issues; tools/manager/issue_line.py changes one app's line. Infra also has: manager:86, signs #266 for 2x2, Skewb, both bandaged, manager:67 (shared tests). STATE.md must come down to 4,000 characters (nobody has it now).
-Asked 15:33: shorten STATE.md (16,863 characters) to 4,000? Boaz got two posts in the chat: short start, and how roles talk.
+Two posts for Boaz are in the chat (short start, how roles talk). 15:40, on his word: session "Token saver" (Opus, no role, my child) works on saving tokens, also STATE.md and QUESTIONS.md; it reports with send_message.
