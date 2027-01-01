@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Cube click sounds</title>
+<meta name="claude:search" content="A listening page for the sound of a turning puzzle cube. A cube turns on the screen; buttons play four click sounds, or one cut from your own recording, at each speed of the app, with or without the spoken guide. Blue page with a 3D cube. Also: turn sound, click test, sound options.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1220);--ink:light-dark(#10182b,#eef2fb);--soft:light-dark(#55607a,#aab5cf);--line:light-dark(#d5dbe8,#2b3550);--hero:#0a47b8;--go:#ffd500}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+main>*,header>*{max-width:760px;margin-inline:auto}
+header{background:var(--hero);color:#fff;padding:18px 16px 20px}
+h1{font-size:clamp(28px,7vw,40px);line-height:1.05;margin-block:0 4px;font-weight:700}h2{font-size:23px;line-height:1.15;margin-block:34px 8px}
+p{margin-block:0 10px}main{padding:18px 16px 48px}
+#stage{height:min(58vw,250px);display:grid;place-items:center;perspective:900px}
+#cube{--c:min(13vw,56px);width:0;height:0;position:relative;transform-style:preserve-3d;transform:rotateX(-27deg) rotateY(-34deg)}
+#cube div{position:absolute;transform-style:preserve-3d}
+#cube i{position:absolute;width:var(--c);height:var(--c);left:calc(var(--c)/-2);top:calc(var(--c)/-2);background:#0b0d12;border-radius:12%;backface-visibility:hidden}
+#cube i[style*=color]::after{content:"";position:absolute;inset:6%;border-radius:14%;background:currentColor}
+button,.file{font:inherit;color:inherit;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:none;padding:10px 14px;cursor:pointer}
+:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px}header .row{margin-block:8px 0}header button{border-color:#ffffff70;flex:1 1 auto;padding-inline:10px}
+[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}header [aria-pressed=true]{background:#fff;color:#0a3c9c;border-color:#fff}
+#kinds{display:grid;gap:10px}#kinds button{text-align:start;display:grid;grid-template-columns:44px 1fr;gap:2px 12px;align-items:center;padding:12px}
+#kinds b{font-size:19px;font-weight:700}#kinds span{grid-column:2;color:inherit;opacity:.82}#kinds em{font-style:normal;font-weight:500;font-size:14px;background:var(--go);color:#151100;border-radius:6px;padding:2px 7px;margin-inline-start:6px;white-space:nowrap}
+#kinds svg{grid-row:1/3;width:44px;height:44px}#kinds circle{fill:var(--go)}#kinds path{fill:#151100}
+.file{display:inline-flex;align-items:center;font-weight:500}.file:focus-within{outline:3px solid var(--go)}.file input{position:absolute;opacity:0;width:1px;height:1px}
+#said{min-height:24px;font-weight:500}dl{margin:0}dt{font-weight:700;margin-top:12px}dd{margin:0;color:var(--soft)}a{color:inherit}
+</style></head><body>
+<header><h1>How should a turn sound?</h1><p>Tap a sound. The cube turns with it, as fast as in the app.</p>
+<div id="stage"><div id="cube" role="img" aria-label="A cube with a turning layer"></div></div>
+<div class="row" id="speeds" aria-label="Speed"></div>
+<div class="row"><button id="talk" aria-pressed="false">With the voice</button><button id="low" aria-pressed="false">Clicks quieter</button><button id="stop">Stop</button></div></header>
+<main><h2 style="margin-top:4px">The sounds</h2><div id="kinds"></div>
+<h2>Or your own cube</h2>
+<p>Record a few turns on your phone in a quiet room, with a second between them: a sound recording or a short video. Choose the file here and hear the clicks from it on this cube. The file stays on your phone.</p>
+<label class="file"><input type="file" id="file" accept="audio/*,video/*">Choose a recording</label><p id="said" role="status"></p>
+<h2>Where the sound can come from</h2>
+<dl><dt>Made in the browser: the four above</dt><dd>Free, no licence, about 4 KB of code, nothing to load. Each turn sounds a little different, and it fits every speed. Close to a cube, but not a recording.</dd>
+<dt>Recorded from your cube</dt><dd>The real thing, and it is yours. Five or six clicks, an estimated 20 to 40 KB for all. Each cube could have its own sound. It needs one quiet recording.</dd>
+<dt>From a sound library</dt><dd>Ready recordings exist. The ones I found are sold, or I could not check their licence. I would not put one on a public site before that is clear.</dd></dl>
+<h2>How it would work in the app</h2>
+<dl><dt>When</dt><dd>One click as the layer closes. At fast forward (») the clicks are softer, so that they don't rattle.</dd>
+<dt>With the voice</dt><dd>The clicks stay under it and never stop it. Try "With the voice" above.</dd>
+<dt>Phone on silent</dt><dd>On an iPhone, clicks alone should keep quiet, while the voice still speaks. When both play together, the clicks may be heard too. Try it here with the switch on silent.</dd>
+<dt>First tap</dt><dd>A phone allows sound only after a tap. The apps already have that for the voice.</dd>
+<dt>On or off</dt><dd>A switch "Turn sound" in the new settings, kept on the phone. My advice: on from the start, and quiet.</dd></dl>
+</main>
+<script src="sound.js"></script>
+<script>{
+const $=i=>document.getElementById(i),SPEEDS=[['Slow',.6],['Normal',1],['Quick',1.3],['Fast',1.7],['»',3]],
+LIST=[['speed','Speed cube','A light slide, then a clean plastic clack.',1],['classic','Old cube','Scratchy, and a deep, loose clunk.'],['magnet','Magnetic cube','It lets go with a tick and snaps shut, high and sharp.'],['soft','Soft tick','One short, round tick and nothing else. Least like a cube, least in the way.']];
+let speed=1,kind='speed',ctx,out,run=0,own=[],n=0,playing=[];const voice=new Audio('voice.mp3'),cache={};voice.preload='auto';
+const row=(k,t,d,best)=>`<button data-k="${k}" aria-pressed="false"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22"/><path d="M17 12v20l16-10z"/></svg><b>${t}${best?'<em>My advice</em>':''}</b><span>${d}</span></button>`;
+$('kinds').innerHTML=LIST.map(a=>row(...a)).join('');$('speeds').innerHTML=SPEEDS.map(([t,v])=>`<button data-v="${v}" aria-pressed="${v===1}"${v===3?' aria-label="Fast forward"':''}>${t}</button>`).join('');
+// the cube
+const cubies=[],F=[['rotateY(90deg)',0,1,'#c41e3a'],['rotateY(-90deg)',0,-1,'#ff6a00'],['rotateX(-90deg)',1,1,'#fff'],['rotateX(90deg)',1,-1,'#ffd500'],['',2,1,'#0b9b4d'],['rotateY(180deg)',2,-1,'#1766e0']];
+for(let x=-1;x<2;x++)for(let y=-1;y<2;y++)for(let z=-1;z<2;z++){const el=document.createElement('div'),p=[x,y,z];el.innerHTML=F.map(([r,a,s,c])=>`<i style="transform:${r} translateZ(calc(var(--c)/2));${p[a]===s?'color:'+c:''}"></i>`).join('');$('cube').append(el);cubies.push({el,m:new DOMMatrix([1,0,0,0,0,1,0,0,0,0,1,0,x,y,z,1])})}
+const put=(c,m)=>{const s=$('cube').querySelector('i').offsetWidth,a=[...m.toFloat64Array()];a[12]*=s;a[13]*=s;a[14]*=s;c.el.style.transform=`matrix3d(${a.map(v=>v.toFixed(5))})`},all=()=>cubies.forEach(c=>put(c,c.m));all();addEventListener('resize',all);
+const spin=(ax,deg)=>new DOMMatrix().rotateAxisAngle(ax===0?1:0,ax===1?1:0,0,deg),MOVES=[[0,1,90],[1,-1,-90],[0,1,-90],[1,-1,90]],still=matchMedia('(prefers-reduced-motion:reduce)');
+// the sound
+function begin(){if(!ctx){ctx=new(window.AudioContext||webkitAudioContext)();out=ctx.createGain();const soft=ctx.createDynamicsCompressor();out.connect(soft).connect(ctx.destination)}ctx.resume()}
+function buffer(ms){const key=kind==='own'?'own'+n%own.length:kind+Math.round(ms)+'/'+n%5;if(!cache[key]){const d=kind==='own'?own[n%own.length]:turnSound(kind,ms,n%5+1,ctx.sampleRate),b=ctx.createBuffer(1,d.length,ctx.sampleRate);b.getChannelData(0).set(d);cache[key]=b}return cache[key]}
+function click(ms){const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=buffer(ms);s.playbackRate.value=kind==='own'?.97+Math.random()*.06:1;g.gain.value=(speed===3?.45:1)*($('low').ariaPressed==='true'?.35:.8)*(.85+Math.random()*.15);s.connect(g).connect(out);s.start(ctx.currentTime+(kind==='own'?Math.max(0,(ms*CLICK_AT-40)/1000):0));playing.push(s);s.onended=()=>{playing=playing.filter(x=>x!==s)};n++}
+const frame=()=>new Promise(requestAnimationFrame),rest=ms=>new Promise(r=>setTimeout(r,ms));
+async function turn(mine,[ax,at,deg]){const ms=850/speed,k=ax===0?'m41':'m42',layer=cubies.filter(c=>Math.round(c.m[k])===at),t=performance.now();click(ms);
+ for(let f=0;f<1&&mine===run;){await frame();f=Math.min(1,(performance.now()-t)/ms);const a=still.matches?(f<.94?0:deg):deg*f*f*(3-2*f);layer.forEach(c=>put(c,spin(ax,a).multiply(c.m)))}
+ layer.forEach(c=>{c.m=spin(ax,deg).multiply(c.m);const a=c.m.toFloat64Array().map(Math.round);c.m=new DOMMatrix([...a]);put(c,c.m)});await rest(260/speed)}
+function halt(){run++;voice.pause();playing.forEach(s=>{try{s.stop()}catch{}});document.querySelectorAll('[data-k]').forEach(b=>b.ariaPressed='false')}
+let last=Promise.resolve();
+async function play(k){halt();const mine=run;kind=k;begin();document.querySelectorAll('[data-k]').forEach(b=>b.ariaPressed=String(b.dataset.k===k));
+ if($('talk').ariaPressed==='true'){voice.currentTime=0;voice.playbackRate={.6:.75,1:1,1.3:1.12,1.7:1.25,3:1.25}[speed];voice.play().catch(()=>{})}
+ const before=last;last=(async()=>{await before;for(let i=0;i<8&&mine===run;i++)await turn(mine,MOVES[i%4]);if(mine===run)halt()})()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k)play(b.dataset.k);if(b.dataset.v){speed=+b.dataset.v;document.querySelectorAll('[data-v]').forEach(x=>x.ariaPressed=String(x===b));play(kind)}if(b.id==='stop')halt();if(b.id==='talk'||b.id==='low'){b.ariaPressed=String(b.ariaPressed!=='true');play(kind)}});
+$('file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;begin();$('said').textContent='Reading the recording …';
+ try{const a=await ctx.decodeAudioData(await f.arrayBuffer()),got=clicksIn(a.getChannelData(0),a.sampleRate);if(!got.length){$('said').textContent='No click found in it. Record a little closer to the cube.';return}
+ halt();own=got;for(const k in cache)if(k.startsWith('own'))delete cache[k];if(!document.querySelector('[data-k=own]'))$('kinds').insertAdjacentHTML('beforeend',row('own','Your cube','From your recording.'));
+ $('said').textContent=got.length===1?'One click found. Listen: "Your cube" is now in the list.':got.length+' clicks found. Listen: "Your cube" is now in the list.';play('own')}
+ catch{$('said').textContent='This phone cannot read that file. Try a sound recording instead of a video, or the other way round.'}e.target.value=''});
+}</script></body></html>

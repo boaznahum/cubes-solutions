@@ -6,7 +6,7 @@ Everything that a new cube needs, and the check of an old one (Boaz, 2027-01-01,
 | --- | --- |
 | [`GENERAL.md`](GENERAL.md) | **read first:** the general instructions, and what Boaz adds to them |
 | [`CAPABILITIES.md`](CAPABILITIES.md) | **what every cube must have:** guide, app, videos. The one list |
-| [`designs/`](designs/README.md) | for a feature of that list: its design, and how the teams build it. Written by the Designer |
+| [`designs/`](designs/README.md) | a folder for each feature that the Designer made: its design, and how the teams build it. The list links to it |
 | [`HOW-TO-MAKE-A-GUIDE.md`](HOW-TO-MAKE-A-GUIDE.md) | how we work, the story, the page, the pictures, the cheat sheets, English and Hebrew, the checks before a push |
 | [`HOW-TO-MAKE-AN-APP.md`](HOW-TO-MAKE-AN-APP.md) | the common page for all apps |
 | [`HOW-TO-MAKE-A-VIDEO.md`](HOW-TO-MAKE-A-VIDEO.md) | the videos, and the files that come with them |
