@@ -225,6 +225,8 @@ Q-47d1. *Question.* **[All apps]** (1 January, 03:00) More Polaris features you 
 
 Q-e0dc. *Question.* **[All apps]** (1 January, 09:44) #266 (small signs on pieces: done, wrong, safe) and #267 (help lessons during a step): may infra build them? Yes or no.
 
+Q-5936. *Question.* **[Cube infra]** (1 January, 10:32) The smooth zoom (#271): shall infra build it for the others, the 2x2 first, you look, then the rest one by one? It fits the 2x2 (easiest), both bandaged cubes and the Skewb (most work); the Polaris has its own. Only after 1.43 is live. Yes or no.
+
 Answered: (2x, 1 January: "Infra may begin": #263, #231, #257, #260; the 3x3 is the model for #230 and #259.)
 
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
