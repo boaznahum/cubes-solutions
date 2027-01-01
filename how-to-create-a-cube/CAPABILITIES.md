@@ -127,9 +127,9 @@
 | The phone may empty **every** canvas in the background, and the camera sends the page there at each photo (#196). When the page is back all is drawn again: the floating faces that were kept, the small cubes of the lists, the six photos, the big one with its corners, the photo in "Which one is your cube?". Keep a photo as its points in the memory, not only as a canvas. Test: empty them all and compare point for point (`apps/2x2/test/picture_lost.cjs`) | yes | yes | yes | yes | yes | todo: a test in its QA (#196); it works, as the line above |
 | A phone without WebGL still gets a cube, drawn flat | no: Boaz, 2026-12-26, #121 | yes | no: as in the 3x3 app, #121 | no: as in the 3x3 app, #121 | no: as in the 3x3 app, #121 | no: as in the 3x3 app, #121 |
 | **The voice** | | | | | | |
-| A recorded voice for every sentence, never the phone's own; a sentence without a clip is only a subtitle | yes | yes | yes | yes | yes | #251 |
-| The speaker at the top right: off at once, the step goes on with the text; the choice holds for every cube and the next visit (#8, #13) | yes | yes | yes | yes | yes | #251 |
-| Off also while "The voice is loading …" (#21) | yes | yes | yes | yes | yes | #251 |
+| A recorded voice for every sentence, never the phone's own; a sentence without a clip is only a subtitle | yes | yes | yes | yes | yes | yes |
+| The speaker at the top right: off at once, the step goes on with the text; the choice holds for every cube and the next visit (#8, #13) | yes | yes | yes | yes | yes | yes |
+| Off also while "The voice is loading …" (#21) | yes | yes | yes | yes | yes | yes |
 | **Behind it** | | | | | | |
 | A reload goes on with the same cube at the same step; an update never loses a cube or stops the page | yes | yes | yes | yes | yes | yes |
 | Only the guide's rules, read from its page; a check fails when its words change (#282) | yes | yes | yes | yes | yes | yes |

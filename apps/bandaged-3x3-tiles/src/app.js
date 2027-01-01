@@ -8,7 +8,7 @@ import { PAINT, lookIs } from './render.js';
 import { scramble } from './scramble.js';
 import { byColours, turnTo, upTo } from './hand.js';
 import { engine } from './engine.js';
-import { cornerName, dimmed, flight, homes, marks, page, placeName, signsAt, standing, stepName } from './guide.js';
+import { cornerName, dimmed, flight, heard, homes, marks, page, placeName, signsAt, standing, stepName } from './guide.js';
 import { GUIDE, solvedFrom } from './solved.js';
 import { T, page as words, turnPage } from './words.js';
 import { VERSION } from './version.js';
@@ -24,7 +24,7 @@ import { tutorial } from '../../shared/tutorial.js';
 import { wayBack } from '../../shared/back.js';
 import { Bar } from '../../shared/bar.js';
 import { Speed } from '../../shared/auto.js';
-import { Voice } from '../../shared/voice.js';
+import { LOADING, Voice } from '../../shared/voice.js';
 import { PACE, timeFor } from './pace.js';
 import { asked as linkOf, pageOf as pageOfStep } from './link.js';
 import { LESSONS, lesson } from './lesson.js';
@@ -221,7 +221,10 @@ async function choose() {
 $('choose').onclick = choose;
 
 // ---- 3. the guiding: a page for each part of the solution. One thing after the other: a sentence, the outline that it speaks of, and then the turns. For now without a voice (#251): each sentence waits as long as it takes to read it
-const drawing = new Drawing($('cube')), voice = new Voice(line); voice.on = false; drawing.signed = set.now.signs; drawing.sound = click;      // a click for each turn of a layer (#274); with the voice (#251): only while it is on
+const drawing = new Drawing($('cube')), voice = new Voice(line), SOUND = KEEP + '-sound'; voice.on = (own.read(SOUND) || { on: true }).on; drawing.signed = set.now.signs;
+/** A click for each turn of a layer (#274), only while the speaker is on */
+drawing.sound = { slide: ms => voice.on && click.slide(ms), click: quiet => voice.on && click.click(quiet), stop: () => click.stop() };
+addEventListener('click', () => voice.unlock(), { once: true, capture: true });      // a phone lets a page speak only after a tap
 drawing.free = () => { const o = $('cubebox').getBoundingClientRect(); return [$('pace'), $('movesBtn'), lessons.box].filter(e => e && e.offsetWidth).map(e => e.getBoundingClientRect()).map(r => [r.left - o.left, r.top - o.top, r.right - o.left, r.bottom - o.top]); };      // the buttons on the picture (#258)
 /** The words of a page; without the signs nothing explains them */
 const pageOf = (p, lang) => { const r = page(p, lang), seen = l => l.filter(x => x[2] !== 'signs' || set.now.signs); return { ...r, lines: seen(r.lines), then: seen(r.then) }; };
@@ -253,6 +256,7 @@ let newText = true, inHand = false, letGo = 0;      // newText: the next sentenc
 /** A sentence with its label: [label or '', words] */
 function written([name, t]) { const e = document.createElement('p'); if (name) { const b = document.createElement('b'); b.textContent = `${name}: `; e.append(b); } e.append(t); return e; }
 function line(said) {
+  $('told').querySelector('.loading')?.remove(); if (said === LOADING) { const e = written(['', T(LOADING)]); e.className = 'loading'; $('told').append(e); roll(); return; }
   const box = $('told'), e = written(said); if (newText) { box.replaceChildren(); newText = false; } else if (box.lastElementChild?.textContent === e.textContent && !box.lastElementChild.className) return;
   box.append(e); while (box.children.length > PACE.oldLines) box.firstElementChild.remove(); roll();
 }
@@ -270,8 +274,11 @@ for (const [event, on] of [['touchstart', true], ['touchend', false], ['touchcan
 function whole() { const p = parts[at], { lines, then } = pageOf(p, words.lang); newText = false; $('told').replaceChildren(...(turned && turned === p.moves.length ? then : lines).map(written)); roll.run++; $('told').scrollTop = $('told').scrollHeight; }
 // How fast it goes (#212, #225): the reader's choice, one button for the text, the pauses and the turns. It is kept for the next visit.
 const SPEED = KEEP + '-pace'; let pace = own.read(SPEED)?.pace; if (!(pace in PACE.spoken)) pace = 'normal';
-const tempo = () => PACE.reader[pace]; voice.speed = tempo; voice.held = () => inHand; voice.time = ([name, t]) => timeFor(name + t); voice.key = ([, t]) => t;
+const tempo = () => PACE.reader[pace]; voice.speed = tempo; voice.held = () => inHand; voice.time = ([name, t]) => timeFor(name + t); voice.key = heard;
 function quiet() { drawing.rate = bar.rush ? PACE.fast : tempo(); speed.show(pace); Speed.spoken(voice.audio, PACE.spoken[pace]); }
+/** The speaker at the top. Off or on in the middle: it goes on from the sentence that is there. On when the page is over: it is said again. The choice holds for every cube, also the next time. */
+function speaker() { const b = $('sound'); b.className = voice.on ? '' : 'muted'; b.title = T(voice.on ? 'Turn the voice off' : 'Turn the voice on'); b.setAttribute('aria-label', b.title); }
+$('sound').onclick = () => { voice.turn(!voice.on); if (!voice.on) click.stop(); own.write(SOUND, { time: Date.now(), on: voice.on }); speaker(); bar.show(bar.waits); if (voice.on && !busy) go(at, waits || 0); };
 // The buttons under the drawing: ../../shared/bar.js
 const bar = new Bar({ T, voice, now: () => ({ steps: parts, at, busy, turned }), number: i => number(parts[i]), go: i => (waits !== null && i === at ? go(at, waits) : go(i)), next, runOn: () => runOn(), hurried: () => { leaving = false; quiet(); }, auto: { box: $('pace'), PACE } }), { auto } = bar;
 list({ moves: MOVES, small, bar, cube: () => cubeAt(parts[at], turned), keep: () => kept() });      // the button "Moves" (#257)
@@ -394,7 +401,7 @@ $('tutorialBack').onclick = $('mixBack').onclick = $('bankBack').onclick = $('mi
 // ---- the language: kept for the next visit
 const LANG = KEEP + '-lang';
 function language(l) {
-  turnPage(l); const other = l === 'he' ? ['en', 'English', 'EN'] : ['he', 'עברית', 'עב']; for (const b of [$('lang'), $('lang2')]) [b.lang, b.title, b.textContent] = [other[0], other[1], b === $('lang') ? other[1] : other[2]]; $('lang2').setAttribute('aria-label', other[1]); quiet(); say(noticed); $('problem').textContent = T(told); thumbs(); if (!$('check').hidden) checked(); 
+  turnPage(l); voice.load(l === 'he' ? 'voice/he/index.json' : 'voice/index.json'); speaker(); const other = l === 'he' ? ['en', 'English', 'EN'] : ['he', 'עברית', 'עב']; for (const b of [$('lang'), $('lang2')]) [b.lang, b.title, b.textContent] = [other[0], other[1], b === $('lang') ? other[1] : other[2]]; $('lang2').setAttribute('aria-label', other[1]); quiet(); say(noticed); $('problem').textContent = T(told); thumbs(); if (!$('check').hidden) checked(); 
 }
 $('lang').onclick = $('lang2').onclick = () => { const l = words.lang === 'he' ? 'en' : 'he'; try { localStorage.setItem(LANG, l); } catch { /* not allowed here */ } language(l); if ($('guide').hidden) return; if (busy || waits === null && turned < parts[at].moves.length) go(at, turned < parts[at].moves.length ? turned : 0); else { paint(); whole(); picture(); } };
 let spoken = 'en'; try { spoken = localStorage.getItem(LANG) || spoken; } catch { /* not allowed here */ }
