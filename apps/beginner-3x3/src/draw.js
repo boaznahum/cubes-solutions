@@ -6,6 +6,7 @@ import { drawn } from './arrows.js';
 import { CELLS, PLACE, PLACES, SPIN, carry, quarters, spec, square, squares } from './cube.js';
 import { C30, OUT, floating, outlines, scene, solid } from './render.js';
 import { arrow } from '../../shared/arrow.js';
+import { solid as body } from '../../shared/solid.js';
 import { Moving, inside } from '../../shared/drawing.js';
 
 const PLACE_OF = Object.fromEntries(PLACES.flatMap(p => squares(p).map(id => [id, p])));
@@ -27,11 +28,12 @@ export const carried = (marks, move) => marks.map(m => {
 export class Drawing extends Moving {
   /** small: only the cube, without the hidden faces (the pictures in the list) */
   constructor(canvas, small = false) { super(canvas, small, PACE.flash); this.matters = null; this.stays = null; }
+  room = 1;                                                           // a small picture: so much larger than the cube, for an arrow that stands out from it (the list of moves)
   again() { if (this.kept) this.kept.key = null; super.again(); }      // the phone may have emptied what is kept too
   size() {
     const w = this.wide = this.el.clientWidth || this.wide || 360, r = window.devicePixelRatio || 1, h = w * (this.small ? 1.12 : 1.02);
     if (this.el.width !== Math.round(w * r) || this.el.height !== Math.round(h * r)) { this.el.width = Math.round(w * r); this.el.height = Math.round(h * r); }
-    this.s = this.el.width / (this.small ? 5.5 : 10.44); this.ox = this.el.width / 2; this.oy = this.el.height * (this.small ? .5 : .445);
+    this.s = this.el.width / (this.small ? 5.5 * this.room : 10.44); this.ox = this.el.width / 2; this.oy = this.el.height * (this.small ? .5 : .445);
   }
   at([x, y, z]) { return [this.ox + (x - z) * C30 * this.s, this.oy + ((x + z) / 2 - y) * this.s]; }
 
@@ -67,7 +69,7 @@ export class Drawing extends Moving {
       if (!turning && M.length) layer(() => outlines(S, M));
     }
     layer(() => solid(S, shown, M, turning));
-    if (!turning) for (const a of this.arrows) arrow(g, a.pts.map(p => this.at(p)), this.s * (a.bold || 1), a);
+    if (!turning) for (const a of this.arrows) if (a.axis) body(g, p => this.at(p), a); else arrow(g, a.pts.map(p => this.at(p)), this.s, a);
     if (this.small) return;
     this.names([['left', [-1.5 - OUT, 1.86, -.36]], ['back', [-.36, 1.86, -1.5 - OUT]], ['front', [-2.2, -2.52, 1.5]], ['right', [1.5, -2.52, -2.2]], ['bottom', [2.75, -1.5 - OUT, .55]]].map(([t, p]) => [T(t), p]), .37 * this.s);
   }

@@ -2,6 +2,7 @@
 // An arrow is a row of points in space; draw.js puts them on the picture.
 import { PLACE, SPIN, quarters, square } from './cube.js';
 import { row } from '../../shared/arrow.js';
+import { whole } from '../../shared/solid.js';
 const OUT = 2.75;      // so far out the hidden faces float, as in render.js
 const LIFT = .1, out = id => PLACE[id].map((v, i) => v + SPIN[id][i] * (.5 + LIFT));      // the middle of a square, a little above it
 const N = { U: [0, 1, 0], D: [0, -1, 0], F: [0, 0, 1], R: [1, 0, 0], B: [0, 0, -1], L: [-1, 0, 0] };
@@ -32,11 +33,8 @@ function layer(move, from, times = 1) {
   const trim = !c ? 0 : from.length === 3 ? .23 : .1, first = way < 0 ? Math.min(start - trim, Math.PI * .76) : Math.max(start + trim, -Math.PI * .26), last = end - way * trim;      // (behind the edge of the cube nothing is seen)
   return row(f => { const t = first + (last - first) * f; return put(t, (1.5 + LIFT) / (Math.abs(Math.cos(t)) ** 8 + Math.abs(Math.sin(t)) ** 8) ** (1 / 8)); });
 }
-/** The whole cube turns (#260): the axis out of the side that is seen, and a ring round it, open at the front, where its head is. axis: to the middle of that side; far: where the axis ends, in parts of it. */
-export function ring(move) {
-  const { a, b, axis: i, sign } = PLANE[{ x: 'R', y: 'U', z: 'F' }[move[0]]], axis = [0, 0, 0], way = Math.sign(sign * quarters(move)); axis[i] = 1.5;
-  return [{ pts: row(f => { const t = Math.PI / 4 + way * (-245 + 285 * f) * Math.PI / 180, p = []; p[a] = Math.cos(t); p[b] = Math.sin(t); p[i] = 1.95; return p; }, 60), axis, far: 1.85 }];
-}
+/** The whole cube turns (#260): the axis out of the side that is seen, and a ring round it, whose head comes to the front. */
+export const ring = move => { const { axis } = PLANE[{ x: 'R', y: 'U', z: 'F' }[move[0]]]; return whole([0, 1, 2].map(i => (i === axis ? 1.5 : 0)), Math.sign(quarters(move))); };
 /** From p to q, pulled to c on the way. */
 const curve = (p, c, q) => row(t => p.map((v, i) => v * (1 - t) ** 2 + 2 * c[i] * t * (1 - t) + q[i] * t * t));
 /** A corner goes from one place to another along a face that both have; a hidden face: on its picture, which floats beside the cube (#265). */
@@ -53,7 +51,7 @@ const KIND = {
   swap: (a, b) => [{ pts: half(a, b), both: true }],
   round: (...l) => l.map((a, i) => ({ pts: bow(a, l[(i + 1) % l.length], 'U', -.12, .1) })),
   in: side => [{ pts: curve([0, 1.6, 1.1], side > 0 ? [.25, 1.1, 1.9] : [-.55, 1.2, 1.9], [side, -.05, 1.6]) }],
-  layer: (move, from, times) => [{ pts: layer(move, from, times) }],
+  layer: (move, from, times) => 'xyz'.includes(move[0]) ? ring(move) : [{ pts: layer(move, from, times) }],
   pop: () => [{ pts: curve([1.62, .1, 1], [1.75, 2.1, .55], [.12, 1.6, -.9]), dash: true }],
   roll: (at, face) => [{ pts: roll(at, face) }],
   rise: face => [{ pts: rise(face) }],
