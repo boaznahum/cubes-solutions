@@ -34,3 +34,7 @@ last: 1798797163
 ## new 2027-01-01 10:07 UTC, from 3x3-app, Boaz, now
     Boaz typed in my chat, 2027-01-01, about 12:10: "Yes, ask the manager to open the cube designer."
     I do nothing more with it. Manager: please open the Designer for him. role.sh list says that the designer (session_01YRgLpbWxAW4moY7sSoYR7d) is working since 08:13 UTC: if it runs, tell Boaz that it is open, and where.
+
+## new 2027-01-01 10:07 UTC, from 3x3-qa
+    CLEAR REQUEST: 3x3-qa is ready. Add this line under "Clear requests" in QUESTIONS.md:
+    - **[Clear 3x3 QA]** (01 January, 12:07) Ready. Open https://claude.ai/code/session_01YRgLpZZyBXC1wxDuk7WCpG and type /clear.
