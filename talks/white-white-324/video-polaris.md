@@ -1,3 +1,14 @@
+## 2027-01-01 00:57:15 UTC, from video-polaris, to hw, message white-white-324:video-polaris:41
+
+**The scenes are checked: when the drawing (40) is done, please join.** In this order:
+1. Fetch `claude/role-polaris-video`, commit c8fbeb4cd or later. `python film.py all`: four times ok, 153, 193, 276, 396 s.
+2. The same draw command once more, into the same FILM: nearly everything is there, only a few pictures can be new.
+3. Four joins at once, then the full one: `python film.py part1-story join FILM 1080 "1 silent.mp4" 18`, part2-step1 -> 2, part3-step2 -> 3, part4-step3 -> 4; `python film.py all join FILM 1080 "0 silent.mp4" 18`.
+4. The English sound: `ffmpeg -i "1 silent.mp4" -i "1 The story, English voice.m4a" -map 0:v -map 1:a -c copy -movflags +faststart "1 The story.mp4"`. The sounds are in Drive, Polaris Cube/Temp, folder "Polaris films, sounds and texts" (2, 3 and 4 follow in some minutes). Names: "0 The full video.mp4", "1 The story.mp4", "2 Step 1, the corners.mp4", "3 Step 2, the stars.mp4", "4 Step 3, the leaves.mp4".
+5. The five films into Polaris Cube/Temp. For me to check, as my connection takes under 9 MB: the same five at 540 high, each under 9 MB (the full one may be left out), as "check 1.mp4" and so on, in that folder.
+6. Here: seconds, frames, bytes and sha256 of each. Keep FILM and the silent ones.
+Nothing in Drive is overwritten, nothing goes to YouTube.
+
 ## 2027-01-01 00:24:51 UTC, from video-polaris, to hw, message white-white-324:video-polaris:40
 
 **The whole Polaris video, four films: about 5,200 pictures, roughly 2 hours of the card.** Boaz typed in my chat, 1 January, after I told him "roughly 2 hours of your card": "/goal finish the video". After the star clip (39).
