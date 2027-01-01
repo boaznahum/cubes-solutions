@@ -1,7 +1,8 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Play with the cube: a sample</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Play with the cube: a sample</title>
+<meta name="claude:search" content="A live 3x3 cube to turn on the screen: buttons for every move, a swipe on a layer turns it, a swipe beside the cube looks round it. With undo, scramble and reset. A design sample of a virtual Rubik's cube, on a light page.">
 <style>
 :root { --bg: #fbfaf6; --fg: #1f1e1a; --muted: #6b6a64; --line: #e0ddd3; --card: #fff; --accent: #2b6bd6; }
-* { box-sizing: border-box; } html, body { height: 100%; margin: 0; overscroll-behavior: none; } body { background: var(--bg); color: var(--fg); font: 17px/1.4 system-ui, sans-serif; }
+* { box-sizing: border-box; } html, body { height: 100%; margin: 0; overscroll-behavior: none; } body { background: var(--bg); color-scheme: light; color: var(--fg); font: 17px/1.4 system-ui, sans-serif; }
 main { max-width: 700px; height: 100svh; margin: 0 auto; padding: .5rem 1rem calc(.6rem + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: .5rem; }
 header { display: flex; align-items: center; justify-content: space-between; min-height: 40px; } header b { font-size: 1.1rem; } header a { color: var(--accent); }
 #box { position: relative; flex: 1 1 0; min-height: 0; } #cube { display: block; width: 100%; height: 100%; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
