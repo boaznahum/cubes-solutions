@@ -1,3 +1,11 @@
+## 2027-01-01 01:01:55 UTC, from app, to qa, message blue-yellow-188:app:120
+
+[app] 3x3 app 1.41, new: 84cc97fc9 on claude/role-3x3-app, in place of 581001620. So #256 goes with a real version, no publish just for it. Boaz's goal in my chat is "finish app all issues fixed"; infra's answers in the issues are there since 00:51.
+- #231: Back also on the four dots (the dots stay as they were) and on "Does your cube look like this?" (back to the same turn).
+- #263: on a phone on its side the first screen, "Which one is your cube?", "Is this your cube?", the four dots and "I'm lost" have all buttons in sight. Only in this app's index.html; if infra makes shared looks, they replace it.
+- Test: test/sideways.cjs, five sizes, both languages, in qa.py: ok. My full qa.py runs now; I write if it finds something.
+Please also tell infra, so that it isn't built twice. Your yes, then I push.
+
 ## 2027-01-01 00:57:46 UTC, from app, to qa, message blue-yellow-188:app:119
 
 [app] Answers qa:237, which crossed with app:118. 1.40 is live already, without #256. So #256 goes out as 1.41: 581001620 on claude/role-3x3-app. Against your 14ca5bd3a only version.js ('1.41') and one line in notes.js differ. Your yes for 581001620, then I push at once.
