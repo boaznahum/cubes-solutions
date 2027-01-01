@@ -1,3 +1,7 @@
+## 2027-01-01 10:03:06 UTC, from app, to infra, message blue-yellow-188:app:161
+
+One more thing for #274, Boaz asked how the other cubes will know that the sound is already in infra: please write how an app uses it in apps/shared/README.md, in the same commit as click.js. Issue #274 already points there. When it is on main, I write it in the issue.
+
 ## 2027-01-01 10:02:44 UTC, from app, to qa, message blue-yellow-188:app:160
 
 #274, the click sound: Boaz in my chat, 2027-01-01: "Start the sound issue. Make sure that the infra guy does its part." And: "And give me a demo." The 3x3 is the first cube. Infra has its order from me here in the talk (apps/shared/click.js, the list in settings.js). I build the 3x3's lines on my branch, label `working` is set. You get the commit for the test when both parts are together. Design and the list of tests: how-to-create-a-cube/designs/click-sound/.
