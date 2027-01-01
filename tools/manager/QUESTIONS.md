@@ -6,7 +6,7 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 - **Everything goes in the queue, until Boaz says "next q", no matter what** (Boaz, 2026-12-27, 14:29 UTC: "everything goes to queue from now, till i ask next q, no matter what"). Questions, answers and results of other sessions, "it is live", "it is broken", links, pictures: each one is an item here, and none is told by itself. It replaces the older rule that a notification goes before a question. When the program wants an answer and Boaz wrote nothing: "Nothing to do now." and the queue line, no news in it. What Boaz asks or orders in the chat is still answered at once, but only that.
 - **The order (Boaz, 2026-12-27, 14:45 UTC: "answers first priority, then notifications, then questions, above all the pending"):** the pending one, then answers, then notifications, then questions, then tasks. Among the questions: first what stops a session, then small ones, then what needs a picture or a review. News of the same thing becomes one item; what is no longer true goes out.
 - **A message to Boaz ends with one short line: only the kinds that aren't empty, in the order of the priority, in bold on its own line, nothing more: "🔴 **5 questions, 2 tasks**", "🔴 **1 pending, 1 answer, 4 questions**"; nothing at all: "🔴 **Queue empty**".** (Boaz, 2026-12-27, 15:23 UTC: "we have too many categories, there is no space on the line"; before: all five, also with 0, and the sum.) An answer is what Boaz asked for, from me or from another session; a notification is news, also with something to look at; a question needs an answer of Boaz; **a task is something that only Boaz can do** (Boaz, 2026-12-27: "add to q my pending task, seems it is a new category"), like taking photos. A task comes last, because Boaz does it at a time of their own; it stays until it is done. Every item below says which it is. No question in it, no open question again.
-- **"Clear requests"** (Boaz, 2026-12-29): a session is saved and ready for his `/clear` (it goes on working meanwhile, 2026-12-31); one line each under that heading, with the link to its chat. Counted in the last line after "pending"; "next" gives it after the pending one. It is a task: it stays until the session says "CLEARED".
+- **"Clear requests"** (Boaz, 2026-12-29): a session is saved and ready for his `/clear` (it goes on working meanwhile, 2026-12-31); `bash tools/role.sh clears` prints them, one line each, with the link to its chat. Counted in the last line after "pending"; "next" gives it after the pending one. It is a task: it is out of the list by itself when he has cleared.
 - **"Blocks others" comes above "pending"** (Boaz, 2026-12-28: "make it blocks others, distinguish from other pending"). What stops the work of a session until Boaz answers stands under "Blocks others" and says whom ("Blocks: ..."). "Pending" waits for Boaz but stops nobody. The line: "🔴 **2 block others, 2 pending, 1 task**", counted by `queue_line.py`, never by hand. The map "Cube sessions" shows "Blocked by you" only for what is under "Blocks others".
 - **A question that was asked and has no answer yet is "pending"** (Boaz, 2026-12-27: "dont pop from queue", say that a question is pending). As long as one is pending, no other question is taken from the queue. The last line begins with it: "🔴 **1 pending, 1 notification, 2 questions**". The pending one stands below under "Pending", not in the numbered list.
 - **One numbered batch** (Boaz, 2026-12-28): the manager gives Boaz all questions of all cubes in one numbered list, Boaz answers them in one message, and each QA gets one message with its answers. It replaces "one question at a time" below; what is said there about "pending", "next" and tasks stays.
@@ -14,7 +14,7 @@ Boaz, 2026-12-27: "Please create a queue of questions, just say x questions in q
 - **Long or simple?** (Boaz, 27 December, 22:40 UTC: "if tasks are long then call them long-term tasks simple tasks are tasks"): only a simple thing of a few minutes is a task; a try of several steps on a real puzzle is long-term.
 - **Long-term tasks are not popped from the queue** (Boaz, 2026-12-27: "it's a long-term task. I don't want to add it to the queue"). A *task* is something Boaz does in a few minutes. A *long-term task* takes longer or has no hurry (review a guide, listen to videos): it stands in its own list below and never comes with "next". **It is counted in the last line, after the tasks** (Boaz, 2026-12-28: "I need to see them just that I need explicitly ask to pop next"): "🔴 **3 tasks, 7 long-term**". Only "next long task" shows the first of them, "long tasks" the list; it stays until it is done.
 - **"Next a", "next n", "next q", "next t"** (Boaz, 2026-12-27: "next n"): the first answer, notification, question or task. "Next", "next item", "next item from queue": the first item of all, by the priority (pending, answers, notifications, questions, tasks), at once and alone: no question back which kind, no list, nothing before it (Boaz, 2026-12-27: "When I say next item from queue, just bring me the next item. According to the priority").
-- **"Next c"** (Boaz, 2026-12-29: "When I say next 2 c your show me from queue"): show the first line under "Clear requests" (its link, type `/clear`); "next 2 c": the first two. It stays until checked. **Boaz says "done":** run `bash tools/role.sh clear-check ID` for each one shown (also when its line went out already with "CLEARED"). YES: take the line out, say the clear time and the request time. NO or UNSURE: keep the line and say what was found. Never take Boaz's "done" alone.
+- **"Next c"** (Boaz, 2026-12-29: "When I say next 2 c your show me from queue"): show the first line of `bash tools/role.sh clears` (its link, type `/clear`); "next 2 c": the first two. It stays until checked. **Boaz says "done":** run `bash tools/role.sh clear-check ID` for each one shown. YES: say the clear time and the request time. NO or UNSURE: say what was found. Never take Boaz's "done" alone.
 - **What is popped and what stays** (Boaz, 2026-12-29: "if only my eyes are needed then pop. If I need to answer or do a task then you don't pop and continue to nag me"). "Pop" is taking an item out of the queue, not a box on the screen. Only to be seen (answers, notifications): popped once shown. Needs an answer or a task (blocks others, pending, questions, tasks, long-term): stays, and I keep reminding Boaz until it is answered or done.
 - **"Next q" ("next", "ask me"):** give the first one alone, a question or news, with its picture or link, short, with its prefix. Answered: (#140, 28 December, about 20:30 UTC, Boaz: "wait, refresh": wait for the Polaris tests and green; to Cube infra.)
 Answered: take it out here, pass the answer on, say how many are left.
@@ -45,13 +45,7 @@ Answered: (Q-ef3f, 1 January, in the guide's chat: "Yes, push step 4a together w
 
 ## Clear requests
 
-- **[Clear Cube infra]** (1 January, 11:38) Ready. Open https://claude.ai/code/session_01YRgLpYcaB3Vj7JjuNynimj and type /clear.
-- **[Clear video server]** (1 January, 11:38) Ready. On your Windows computer, in its Claude window, type /clear.
-- **[Clear 3x3 QA]** (1 January, 14:13) Ready. Open https://claude.ai/code/session_01YRgLpZZyBXC1wxDuk7WCpG and type /clear.
-- **[Clear 3x3 app]** (1 January, 14:42) Ready. Open https://claude.ai/code/session_01YRgLpYYNREjEqFyjy3zX7B and type /clear.
-- **[Clear 3x3 guide]** (1 January, 14:45) Ready. Open https://claude.ai/code/session_01YRgLpZk9Mn3kpzFeUeXGtY and type /clear.
-- **[Clear SessionsWatcher]** (1 January, 09:28) Ready. Open https://claude.ai/code/session_01YRgLpbjL45Pn46JaxfxZiM and type /clear.
-
+The list makes itself: `bash tools/role.sh clears`. Write no lines here (2027-01-01).
 
 ## Pending
 
@@ -111,13 +105,23 @@ Done before: None. (The weekly limit, 16:01 UTC, Boaz: "Don't switch": the ten m
 
 ## The queue: answers, notifications, questions, tasks
 
+3z. *Notification.* **[Bandaged 3x3 app]** (1 January, 15:54) 0.16 is live. New since 0.11: signs on the corners, Settings, "Moves", a lesson beside the cube, "Back" on every page, clearer arrows (#266, #272, #257, #267, #231, #265, #260, #259). https://boaznahum.github.io/cubes-solutions/apps/bandaged-3x3-tiles/
+
+3y. *Notification.* **[3x3]** (1 January, 15:26) 1.50 and the guide's new step 4a are live: in Beginner one sequence for the whole yellow cross (#278), with the new arrows (#277). https://boaznahum.github.io/cubes-solutions/apps/beginner-3x3/#ready=c04&step=4a.1
+
+Answered: (Q-8da9, 1 January, in the Bandaged 3x3 QA's chat: #276 "Yes, start with this"; #279 "No, I want to do it first in the 3 on 3".)
+
+3w. *Question.* **[Bandaged 3x3]** Q-ad4d (1 January, 15:13) May #239 (the whole app) and #240 (all the films) be closed? The QA read both: all in them stands in smaller issues. Yes or no.
+
+3v. *Task.* **[Bandaged 3x3 guide]** (1 January, 15:07) Print the black-and-white sheet of the Bandaged 3x3 once: can you read the small letters? (#238)
+
 3u. *Question.* **[All sessions]** Q-d863 (1 January, 14:48) You said in the 3x3 guide's chat that the saved memory of a session should hold only what is open, and be empty when all work is done. For all sessions, or only for the 3x3 guide? My suggestion: for all.
 
 3s. *Question.* **[Bandaged 5x5 app]** Q-4876 (1 January, 14:33) Its yellow cross follows the 3x3 guide. Shall its Beginner, too, use only `F U R U' R' F'` for all cases, as in the 3x3 (#278)? Yes or no. Its team is closed.
 
 3t. *Question.* **[Polaris video]** Q-2f50 (1 January, 14:35) The star clip with voice (#237, #228) is 7.8 MB, too large for the Drive connection: through your computer, or a bit smaller?
 
-3q. *Question.* **[All cubes]** Q-ea3d (1 January, 14:12) Arrows that show only the piece you follow, not all the pieces that the sequence moves (as in #277): also in the 3x3 step 4b (the swap moves corners too), the 3x3 app steps 2 and 6, the pictures of the cases in the Bandaged 3x3 guide, and a little in the 2x2 app. Shall they show all the pieces too, or stay? My suggestion: step 4b of the 3x3 first, the others stay.
+3q. *Question.* **[All cubes]** Q-ea3d (1 January, 14:12) Arrows that show only the piece you follow, not all the pieces that the sequence moves (as in #277): also in the 3x3 step 4b (the swap moves corners too), the 3x3 app steps 2 and 6, the pictures of the cases in the Bandaged 3x3 guide, and a little in the 2x2 app. Shall they show all the pieces too, or stay? My suggestion: step 4b of the 3x3 first, the others stay. The same for the outlines: the loop of the Bandaged 3x3 moves five corners, and only the one of the step has a pink outline. All five, or stay?
 
 3r. *Notification.* **[3x3 guide]** (1 January, 14:24) The new pictures of the yellow cross are live (#277): https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/#yellow-cross-4a-yellow-up-on
 
@@ -263,6 +267,7 @@ Answered: (2x, 1 January: "Infra may begin": #263, #231, #257, #260; the 3x3 is 
 
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 
+- **[3x3 app] Play with the cube** (#279, 1 January: "I want to do it first in the 3 on 3, but I need to leave it as an open. I want to remember that I need to do it.") Say "start play with the cube": the 3x3 team opens and builds it. The design is ready.
 - **[Review and publish the new videos]** (yours, told to hw, 28 December, about 22:18 UTC: "keep it on the list") As hw reports it: 2x2 (#167), Drive "2x2/For YouTube": 5 videos, English and Hebrew with the Hebrew voice; you said yes to the four parts, the Hebrew voices may not be heard yet. 3x3 GAN (#110), Drive "3x3/For YouTube": only the main video, the full film; the parts are never uploaded (Boaz, 1 January). 3x3 folder: https://drive.google.com/drive/folders/1xGlZQwbPLxuMqYCPmntmPzkRkOWk_Gct . After an upload: "published".
 - **[3x3 app] Review part 3, the letters A, B, C, E, F** (moved here by Boaz, 28 December). App https://boaznahum.github.io/cubes-solutions/apps/beginner-3x3/ . Prepare: a solved cube, R2 U2; three sides photographed at the window, three under a lamp. A: "Add photos", all six: a line at the bottom "Reading photo 3 of 6…", then "Analyzing your cube…" (#62, #65). B: colors read right despite two lights (#107). C: "Which one is your cube?" (maybe the yellow and blue layout) shows yours, or goes straight to it (#60, #55, #57). E: "Is this your cube?", a wrong color on a small square: orange frame, "Yes, start" gone, back when put right (#6). F: Android, "Take a photo" opens the camera (#7). "Good" ticks the 3x3 line of an "All apps" issue and takes `3x3-app` off, or closes an issue of the 3x3 alone; wrong: to the 3x3 QA; never bring up #134. Still after it: 4. Guided with the voice: #1, #2, #3, #4, #38, #82, #101, #103. 5. Voice off: #94, #182, #157, #21. 6. Leave and come back: #100, #196, #46, #54, #45, #79.
 - **[Five Axis 5x5 guide]** (#111, 20:07 UTC) With the puzzle in the hand: do 1a, step 2, step 4a, and in 4b A, B and B backwards work as the page says? (A backwards and the parity were tried on 18 December.) Link: guides/shengshou-five-axis-5x5/.

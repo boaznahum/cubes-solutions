@@ -23,7 +23,7 @@ import figures as F  # noqa: E402
 import model as M  # noqa: E402
 
 OUT = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else GUIDE
-VERSION = "0101bw2"                 # in the page's picture links: a new one when the pictures change
+VERSION = "0101bw4"                 # in the page's picture links: a new one when the pictures change
 S = 30                              # one sticker, in the pictures' own units
 FAR = 3.05                          # how far out a hidden face floats
 SHADE = {(0, 1, 0): "#f3f3f3", (0, 0, 1): "#e6e6e6", (1, 0, 0): "#d9d9d9"}
@@ -268,13 +268,15 @@ def step3():
 # ---- step 4: from above
 def step4a():
     out = []
-    for name, title, up, seq, words in (("line", "Line, left to right", {"UL", "UR"}, M.FRU, M.FRU), ("l", "L, left and back", {"UL", "UB"}, M.FUR, M.FUR),
-                                        ("dot", "Dot", set(), M.FUR + " U " + M.FRU, "")):
-        st = next(st for st in F.ll_states() if F.shape(st) == up and len(F.shape(M.run(seq, st))) == 4)
+    seq = M.FUR                                              # the Beginner way: the same every time, dot -> line -> L -> cross
+    st = next(st for st in F.ll_states() if not F.shape(st) and len(F.shape(M.run(f"{seq} U {seq} {seq}", st))) == 4)
+    for name, title, turn, up in (("dot", "Dot", "", set()), ("line", "Line, left to right", seq + " U", {"UL", "UR"}),
+                                  ("l", "L, left and back", seq, {"UL", "UB"})):
+        st = M.run(turn, st)
+        assert F.shape(st) == up
         p = Top(st)
         p.show(UP, UP)
-        one = M.FUR if name == "dot" else seq                # the dot: its first row of moves, then it is the line
-        end, ways = M.run(one, st), F.moved_edges(st, one)
+        end, ways = M.run(seq, st), F.moved_edges(st, seq)
         yellow = lambda s, at: next(n for n in M.normals(at) if M.col(s, at, n) == "yellow")
         for k in CROSS:
             p.show(M.pos(k), yellow(st, M.pos(k)), bold=M.pos(k) in ways)
@@ -289,7 +291,7 @@ def step4a():
             p.arrow((x0, y0), (x1, y1), bow, (.1, 0) if near else (.4, .1), fine=True)
         p.over += signs
         p.front()
-        out.append(figure(title, (words or "as L, U, as line", p.save(f"yellow-{name}.svg", f"Yellow cross, seen from above. {title}. {seq}."))))
+        out.append(figure(title, (seq, p.save(f"yellow-{name}.svg", f"Yellow cross, seen from above. {title}. {seq}."))))
     return out
 
 
@@ -416,7 +418,7 @@ PAGE = """<!doctype html>
   </div>
   <div class="two">
   <section>
-    <h2>4a. Yellow cross</h2><p class="say">From above. <code>U</code> until it looks like this.</p>
+    <h2>4a. Yellow cross</h2><p class="say">From above. <code>U</code> until it looks like this. Again, until the cross.</p>
     <div class="row top">@S4A@</div>
   </section>
   <section>

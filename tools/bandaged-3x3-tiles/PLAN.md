@@ -1,5 +1,21 @@
 # Bandaged 3x3 with 2x1 tiles: the work plan
 
+## Boaz's goal, 1 January 2027: the app is finished today
+
+Boaz, in the QA's chat: "Ok make goal to finish app today with all issues in bandaged the cube creator update the list". All open issues of this app, also the ones that waited for his word. The list, from `python3 tools/cube-check.py bandaged-3x3-tiles`, in the order to build (numbers of the table below):
+
+| Order | Issues | Line |
+| --- | --- | --- |
+| 1 | #280, #263 (0.11, in test) | 1, 2 |
+| 2 | #272, #266; #257; #267 | 3, 4, 5 |
+| 3 | #231: "Back" in "I'm lost" and on the corners page, and Back from "Is this your cube?" when nothing is kept | new |
+| 4 | #260, #265, #259; #258, #268; #271 | 6, 7 |
+| 5 | #275, #274, #276 | waited for his word |
+| 6 | #230; #281; #282 | 8, 9, 10 |
+| not today | #279, free play: **stays open, to remember.** Boaz, 1 January: "No, I want to do it first in the 3 on 3, but I need to leave it as an open. I want to remember that I need to do it." After the 3x3 app has it | waits |
+| 8 | #251, the voice, with the words frozen | 13 |
+| after | #270, the guide links to the app | 14 |
+
 ## The plan of 1 January 2027: what the check found
 
 By the Designer, on Boaz's order, with [`CHECK-A-CUBE.md`](../../how-to-create-a-cube/CHECK-A-CUBE.md). Live on that day: the guide, both cheat sheets, app 0.10. The plan of 31 December is below, as history; its sections 1, 5 and 6 (the puzzle, Boaz's answers, the photos) still hold.

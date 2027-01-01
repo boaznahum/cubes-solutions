@@ -110,7 +110,7 @@
 | A menu at the top left, in place of "← The guide": the guide, all apps (the page `apps/`, #159), release notes, about. Release notes: the current version, then each version, its features and fixes in one line at most; every new version adds its line (#135, #136, #137); "About" begins with "Made by Boaz Nahum and Claude" (Boaz, 2026-12-26: "Give me credit", "Boaz and Claude", #161); shared code (#141): `apps/shared/menu.js`, and each app's texts in `src/notes.js` | yes | yes | yes | yes | yes | yes |
 | The line at the top says which step it is, and is never cut on a phone (#28) | yes | yes | yes | yes | yes | yes |
 | Pink outline with white edges on the piece that moves, from the first turn to the last, also while a layer turns; **every** piece that changes places has one, not only the one that the step is about (#3). Pink since 2026-12-28 (Boaz, #156), before that orange; the colours: `apps/shared/marks.js`; in the code its mark is still called `orange`. Test: `apps/shared/test/outlines.cjs APP` | yes | yes | yes | yes | yes | todo: the loop moves five corners, and only one has an outline |
-| Cyan outline on the place; it stays from the explanation to the last turn, in every step, also while a layer turns, and goes with the turns that carry it; at the end the piece stands in it (#9, #75). On a cube with pieces that are stuck together too: the outline is round the place, whatever lies there at that moment. Test: `apps/shared/test/outlines.cjs APP` | yes | yes | todo: `outlines.cjs`: gone in 23 of 32 turns; to look (#280) | yes | yes | todo: it goes out at the first turn, and step 1 has none (#280) |
+| Cyan outline on the place; it stays from the explanation to the last turn, in every step, also while a layer turns, and goes with the turns that carry it; at the end the piece stands in it (#9, #75). On a cube with pieces that are stuck together too: the outline is round the place, whatever lies there at that moment. Test: `apps/shared/test/outlines.cjs APP` | yes | yes | todo: `outlines.cjs`: gone in 23 of 32 turns; to look (#280) | yes | yes | yes |
 | The outline that is named flashes softly while its sentence is said, pink for the piece, cyan for its place, then stands still; not if the phone is set to reduce motion. No English sentence ends in ": pink" or ": cyan": "the edge, highlighted in pink". Hebrew keeps its words, and flashes too (Boaz, 2026-12-28: "Of course", #202) | yes | yes | yes | yes | yes | yes |
 | Purple arrows before the first turn of a sequence, of a set-up move and of a turn of the whole cube; gone when it begins (#2, #3, #14, #63) | yes | yes | yes | yes | yes | yes |
 | A layer is named by its role first, then its colour: "the first layer, the white one", "the second layer", "the last layer, the yellow one"; not "top" or "bottom", which change when the cube is turned over (#1) | yes | yes | no: it has no layers | yes | no: it has no layers | no: after Step 1 the cube is held one way to the end, and the guide says "bottom layer" and "top layer" |
@@ -135,23 +135,23 @@
 | Only the guide's rules, read from its page; a check fails when its words change | yes | yes | yes | yes | yes | todo: its tables are copied from `model.py` and compared (`test/same_solution.py`); nothing reads the page, and no check fails when its words change (#282) |
 | One QA command, and one test for each issue (#18) | yes | yes | yes | yes | yes | yes |
 | **From the Polaris app, common to all** (Boaz, 2027-01-01) |  |  |  |  |  |  |
-| A "Moves" button: every move with its letter, and a clear Back to the step (#257) | yes | yes | yes | yes | yes | #257 |
-| Hidden faces drawn near the cube, the cube as large as the buttons allow (#258) | yes | #258 | #258 | #258 | yes | #258 |
-| Says with arrows what the moves will do before they turn, then all moves on one page (#259) | yes | #259 | #259 | #259 | yes | #259 |
-| Clearer arrows: an axis and ring when the whole cube turns, thicker in the small pictures (#260) | yes | yes | yes | yes | yes | #260 |
+| A "Moves" button: every move with its letter, and a clear Back to the step (#257) | yes | yes | yes | yes | yes | yes |
+| Hidden faces drawn near the cube, the cube as large as the buttons allow (#258) | yes | #258 | #258 | #258 | yes | yes |
+| Says with arrows what the moves will do before they turn, then all moves on one page (#259) | yes | #259 | #259 | #259 | yes | yes |
+| Clearer arrows: an axis and ring when the whole cube turns, thicker in the small pictures (#260) | yes | yes | yes | yes | yes | yes |
 | Six photos on one page: camera, gallery, four dots (#261) | yes | yes | yes | yes | yes | yes |
 | A "Save" button on "Is this your cube?" (#262) | yes | yes | yes | yes | yes | yes |
-| On a phone held sideways all fits: the first screen, the photos, "Is this your cube?" (#263) | yes | yes | yes | yes | yes | #263 |
-| An arrow from the piece to its place, before the moves (#265) | yes | #265 | #265 | #265 | yes | #265 |
-| Small signs on pieces: done, wrong, safe (#266) | yes | #266 | #266 | #266 | yes | #266 |
+| On a phone held sideways all fits: the first screen, the photos, "Is this your cube?" (#263) | yes | yes | yes | yes | yes | yes |
+| An arrow from the piece to its place, before the moves (#265) | yes | #265 | #265 | #265 | yes | yes |
+| Small signs on pieces: done, wrong, safe (#266) | yes | #266 | #266 | #266 | yes | yes |
 | The lock and the tick on a piece travel with it while the cube turns (Boaz, 2027-01-01, #276; not to be started before his word) | todo | todo | todo | todo | todo | todo |
-| Help lessons beside the cube during a step, which return to it (#267) | yes | #267 | #267 | #267 | yes | #267 |
-| A settings icon, with a switch for the signs on pieces, on by default (#272) | yes | #272 | #272 | #272 | yes | #272 |
+| Help lessons beside the cube during a step, which return to it (#267) | yes | #267 | #267 | #267 | yes | yes |
+| A settings icon, with a switch for the signs on pieces, on by default (#272) | yes | #272 | #272 | #272 | yes | yes |
 | A click when a layer turns: in the settings a switch for on and off, and while it is on, a choice of nine soft sounds (Boaz, 2027-01-01, #274) ([design](designs/click-sound/DESIGN.md), [how to build it](designs/click-sound/IMPLEMENTATION.md)) | yes | todo | todo | todo | todo | todo |
 | Free play: a pencil on every page of the guiding opens the cube to turn it, with buttons and with the fingers; Back goes on with the solution from there, at the first step that isn't solved (Boaz, 2027-01-01, #279). **Nobody begins before he says so** ([design](designs/free-play/DESIGN.md), [how to build it](designs/free-play/IMPLEMENTATION.md)) | todo | todo | todo | todo | todo | todo |
 | Icons at the top of the guiding in place of the links "I'm lost", "Start again", "Back" and "Home", with the settings icon beside them (Boaz, 2027-01-01, #275) | yes | todo | todo | todo | todo | todo |
-| The cube shows the best view for each step (#268) | yes | #268 | #268 | #268 | yes | #268 |
-| A smooth zoom when the hidden faces appear or disappear, without a jump (#271) | yes | #271 | #271 | #271 | #271 | #271 |
+| The cube shows the best view for each step (#268) | yes | #268 | #268 | #268 | yes | yes |
+| A smooth zoom when the hidden faces appear or disappear, without a jump (#271) | yes | #271 | #271 | #271 | #271 | yes |
 
 ## The videos
 

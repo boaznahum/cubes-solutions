@@ -6,7 +6,7 @@ A web page: six photos of a 3x3 in (or one entered by hand, a scrambled or a rea
 | --- | --- |
 | `src/engine.js` | **the solution**: the guide's six steps and nothing else. The app and the stress test both use it. It gets no cube that it can turn |
 | `src/page.js` | reads the 32 cases from the guide's page itself (its `data-case` marks, put there by `tools/beginner-3x3/marks.py`), so changed moves are followed at once |
-| `src/simple.js` | the beginner mode, one sequence for one job: nothing is turned on the back in the white cross (the whole cube turns first); white corners are taken down only at the front right; the yellow cross has the sequence of the line for the dot, the L and the line |
+| `src/simple.js` | the beginner mode, one sequence for one job: nothing is turned on the back in the white cross (the whole cube turns first); white corners are taken down only at the front right; the yellow cross has one sequence, that of the L, for the dot, the line and the L (#278) |
 | `src/look.js` | how the real cube looks, a copy of `guides/beginner-3x3/look.json`: `node build/look.mjs` writes it, `--check` compares |
 | `src/recipe.js` | a mark of each step's words; if they change, a check fails until someone has looked at `engine.js` |
 | `src/hand.js` | entered by hand (#190): the sides, how the cube is turned to each, and whether what is there so far can be a 3x3. The page itself: `apps/shared/byhand.js` |

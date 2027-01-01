@@ -47,8 +47,8 @@ listening() { [ $((SECONDS - ${started:=$SECONDS})) -lt "${LISTEN_SECONDS:-3300}
 pause() { sleep "${LISTEN_STEP:-30}"; }
 
 put() {     # FILE, the text of the commit, and the function that prints the new file (the old one is in $old)
-  local file=$1 blob script commit
-  for _ in 1 2 3 4 5; do                             # again if another session pushed in between
+  local file=$1 blob script commit try
+  for try in 1 2 3 4 5 6 7 8 9 10 11 12; do          # again if another session pushed in between; each time a longer random pause, so that many at once don't meet again
     get; old=$(git show "$ref:$file" 2>/dev/null)
     blob=$("$3" | git hash-object -w --stdin)
     script=$(git hash-object -w "$self")
@@ -57,9 +57,9 @@ put() {     # FILE, the text of the commit, and the function that prints the new
     commit=$(git commit-tree "$(git write-tree)" -p "$ref" -m "$2" ${TALK_TRAILER:+-m "$TALK_TRAILER"})
     rm -f "$GIT_INDEX_FILE"; unset GIT_INDEX_FILE
     git push -q origin "$commit:refs/heads/$branch" 2>/dev/null && { echo "sent: $file"; return 0; }
-    sleep $((RANDOM % 4 + 1))
+    [ "$try" = 12 ] || sleep "$((RANDOM % (try < 6 ? try + 1 : 6))).$((RANDOM % 10))"
   done
-  echo "not sent"; return 1
+  echo "NOT SENT: $file. Twelve tries, the branch $branch took none. Do it again."; return 1
 }
 
 runs() {    # the computer at home only: its model and effort to runs/hw.md, when they change. Read by the manager's watcher and page,

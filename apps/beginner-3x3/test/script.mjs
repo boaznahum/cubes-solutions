@@ -41,6 +41,7 @@ function arrows(steps, way) {
         if (!true_) wrong(`${way}: the arrow ${kind} ${a} ${b} is not what ${layer ? next.move : s.sequence.join(' ')} does`);
       }
       if (s.rule && s.rule.case === 'cross-up' && !layer && (act.arrows.length !== 3 || ['UF', 'UR', 'UB', 'UL'].filter(at => was.piece(at) !== now.piece(at)).some(at => !act.arrows.some(x => x[1] === at)))) wrong('the yellow cross: not an arrow for each of the three edges that move');
+      if (way === 'beginner' && s.rule && s.rule.case === 'cross-up' && !layer && s.sequence.join(' ') !== "F U R U' R' F'") wrong('the yellow cross in Beginner: another row than F U R U\' R\' F\' (#278)');
       if (s.rule && s.rule.case === 'cross-up' && !layer && drawn(act.arrows).filter(a => a.over).length !== 2) wrong('the yellow cross: not two edges that turn over');
       const key = layer ? `${way} ${act.arrows[0][2] ? s.stage : 'the whole cube'} layer` : `${way} ${s.rule.case} ${act.arrows.map(a => a.join('-')).join(' ')}`; arrowed[key] = (arrowed[key] || 0) + 1;
     }

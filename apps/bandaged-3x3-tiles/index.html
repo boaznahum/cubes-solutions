@@ -74,9 +74,9 @@ main:has(:is(#check, #hand):not([hidden])) { padding-bottom: 0; } main:has(#chec
 .guiding #helpBtn { position: relative; } @media (max-width: 374px) { .guiding #menuBtn { width: 34px; margin-inline-start: -6px; } .guiding #helpBtn { width: 28px; } .guiding #helpBtn i { width: 24px; height: 24px; font-size: 16px; } .guiding #helpBtn::after { content: ""; position: absolute; inset: 0; inset-inline-end: -22px; } }      /* four links beside it: closer together, and the version stays (#98, #128). A tap on the version is a tap on the "?" */
 #head { display: flex; align-items: center; gap: .5rem; } .how { display: flex; flex: 1; } .how button { flex: 1; border-radius: 0; padding: .2rem .4rem; min-height: 40px; font-size: .9rem; } .how button:first-child { border-start-start-radius: 10px; border-end-start-radius: 10px; } .how button:last-child { border-start-end-radius: 10px; border-end-end-radius: 10px; } .how [aria-pressed=true] { background: var(--fg); color: var(--bg); }
 #count { min-width: 3.8em; text-align: center; color: var(--muted); font-size: .8rem; white-space: nowrap; direction: ltr; } #lang2 { flex: none; width: 48px; min-height: 40px; padding: 0; display: grid; place-items: center; }
-#stage { display: flex; flex-direction: column; height: calc(100vh - 3.2rem); height: calc(100svh - 3.2rem); min-height: 25rem; } #stage > * { flex: none; } #stage > #cubebox { flex: 1 1 0; min-height: 0; container-type: size; display: flex; align-items: center; justify-content: center; } #guide #cube { width: min(100cqw, 98cqh, 520px); max-width: none; aspect-ratio: 1 / 1.02; }
+#stage { display: flex; flex-direction: column; height: calc(100vh - 3.2rem); height: calc(100svh - 3.2rem); min-height: 25rem; } #stage > * { flex: none; } #stage > #cubebox { flex: 1 1 0; min-height: 0; container-type: size; display: flex; align-items: center; justify-content: center; } #guide #cube { width: 100cqw; height: 100cqh; max-width: none; } /* the picture fills its room; how large the cube is: src/view.js (#258) */
 #guide h2 { border: 0; margin: .3rem 0 0; padding: 0; font-size: 1.15rem; line-height: 1.5; height: 1.5em; white-space: nowrap; }
-#moves { direction: ltr; margin: 0; height: 1.6em; white-space: nowrap; text-align: center; font-size: min(1.15rem, 5vw); font-weight: 600; } #moves.many { font-size: min(1rem, 3.7vw); } #moves span { display: inline-block; padding: 0 .22em; border-radius: 6px; } #moves .was { color: var(--muted); font-weight: 400; } #moves .now { background: var(--accent); color: var(--bg); }
+#row { direction: ltr; margin: 0; height: 1.6em; white-space: nowrap; text-align: center; font-size: min(1.15rem, 5vw); font-weight: 600; } #row.many { font-size: min(1rem, 3.7vw); } #row span { display: inline-block; padding: 0 .22em; border-radius: 6px; } #row .was { color: var(--muted); font-weight: 400; } #row .now { background: var(--accent); color: var(--bg); }
 /* the sentences roll from the bottom up in the same place: those of this page dark, those before it pale; an empty box above them, so that the first one comes from below too */
 #told { height: 8.8em; margin: .1rem 0; font-size: .97rem; line-height: 1.35; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; } #told::-webkit-scrollbar { display: none; } #told::before { content: ''; display: block; height: 100%; } #told p { margin: 0; } #told p + p { margin-top: .22rem; } #told .old { color: var(--muted); opacity: .75; }
 #bar button:disabled { cursor: default; }
@@ -93,6 +93,22 @@ main:has(#guide:not([hidden])) { padding-bottom: 0; } @media (max-width: 340px) 
 #lost h2 { border: 0; margin: .3rem 0; padding: 0; } #lost p { margin: .3rem 0; } #lost .cube { max-width: min(100%, 48svh); }
 /* a phone on its side: the cube on the left, the rest on the right */
 @media (max-height: 480px) and (min-width: 560px) { main.guiding { max-width: 900px; } #stage { display: grid; min-height: 0; grid-template: auto auto minmax(0, 1fr) auto auto / minmax(0, 1fr) minmax(0, 1.2fr); column-gap: 1rem; } #stage > * { grid-column: 2; } #stage > #cubebox { grid-column: 1; grid-row: 1 / -1; } #stage > #bar :is(#first, #back, #pause, #fast, #skip) { width: clamp(2.75rem, 6vw, 3.5rem); } #guide h2 { font-size: 1rem; } #told { height: auto; min-height: 0; font-size: .87rem; line-height: 1.3; } }
+/* the four dots, and "Does your cube look like this?": the picture gives way, so that the buttons are on the screen */
+main:has(> #corners:not([hidden])) > #name { display: none; } main:has(> :is(#corners, #lost):not([hidden])) { padding-bottom: 0; } main:has(> :is(#corners, #lost):not([hidden])) .crumb { margin: 0; } :is(#corners, #lost) .top h2 { border: 0; margin: 0; padding: 0; font-size: 1.1rem; line-height: 1.25; }
+#corners #big { display: block; margin: .5rem auto; width: auto; max-width: 100%; max-height: calc(100svh - 13rem); } #corners .row { margin: .5rem 0; } #corners .row button, #lost .row button { padding: .5rem .4rem; font-size: .95rem; }
+#lost p { margin: .2rem 0; font-size: .95rem; line-height: 1.3; } #lost .row { margin: .4rem 0; } #lost .quiet { margin: 0; } #lost > .cube { display: block; margin-inline: auto; max-width: min(100%, calc(100svh - 21.5rem)); }
+/* the other screens on a phone held sideways (#263): the two texts side by side, the ways in one row, "My cubes" beside "Tutorial", the photos in one row; then the picture on the left, the rest on the right */
+@media (max-height: 480px) and (min-width: 560px) {
+  main:has(> :is(#photos, #check, #corners, #lost):not([hidden])) { max-width: 900px; padding-bottom: 0; } main:has(> #photos:not([hidden])) #name { font-size: 1.3rem; margin: .2rem 0 .3rem; }
+  #photos:not([hidden]) { display: grid; grid-template-columns: 1.25fr 1fr; column-gap: 1rem; } #photos > * { grid-column: 1 / 3; } #photos > .lead { grid-area: 1 / 1; } #photos > .lead + p { grid-area: 1 / 2; } #photos > :is(.lead, .lead + p) { margin: 0 0 .5rem; font-size: .93rem; line-height: 1.35; }
+  #ways > * { min-height: 54px; } #photos > #mine { grid-area: 3 / 1; margin-top: .5rem; } #photos > #tutorialLink { grid-area: 3 / 2; margin: .5rem auto 0; } #thumbs { grid-template-columns: repeat(6, 1fr); margin: .6rem 0; } #thumbs:empty { margin: 0; } #problem:empty { margin: 0; } #safe { margin-top: .6rem; }
+  :is(#check, #corners, #lost):not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); grid-template-rows: repeat(6, auto) 1fr; column-gap: 1rem; align-content: start; } :is(#check, #corners, #lost) > * { grid-column: 2; }
+  :is(#check, #lost) > .cube, #corners > canvas { grid-area: 1 / 1 / 8 / 2; align-self: start; justify-self: center; } :is(#check, #lost) > .cube { max-width: min(100%, calc(100svh - 4rem)); } #corners #big { width: auto; max-width: 100%; max-height: calc(100svh - 4rem); } #lost p { font-size: .92rem; line-height: 1.3; } #lost .row { margin: .3rem 0; } #lost .row button { padding: .5rem .4rem; font-size: .93rem; } #lost .quiet { margin: 0; }
+  main:has(> :is(#photos, #check, #corners, #lost):not([hidden])) .crumb { margin: 0; }
+  main:has(> #corners:not([hidden])) #name { display: none; } #corners h2 { border: 0; margin: 0 0 .5rem; padding: 0; }
+  /* photos are there: no texts any more, and "Go on" stands beside "My cubes", not over the photos */
+  main:has(#thumbs > *) > #name, #photos:has(#thumbs > *) > :is(.lead, .lead + p, #safe), #photos:has(#onward:not([hidden])) > #tutorialLink { display: none; } #photos > #onward { grid-area: 3 / 2; position: static; width: auto; margin: .5rem 0 0; }
+}
 #mixMoves { direction: ltr; font-size: 1.5rem; font-weight: 700; display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0 1rem; } #mix .cube { max-width: min(100%, 40svh); }
 </style>
 <script>
@@ -167,7 +183,7 @@ early.id = ''; early.before = history.state && history.state.tap || ''; document
   <section id="hand" hidden></section>
 
   <section id="corners" hidden>
-    <h2>Put the four dots on the corners of the face</h2>
+    <div class="top"><button id="cornersBack">Back</button><h2>Put the four dots on the corners of the face</h2></div>
     <canvas id="big"></canvas>
     <div class="row"><button id="remove">Remove photo</button><button id="cornersOk" class="go">Done</button></div>
   </section>
@@ -182,7 +198,7 @@ early.id = ''; early.before = history.state && history.state.tap || ''; document
   </section>
 
   <section id="lost" hidden>
-    <h2>Does your cube look like this?</h2>
+    <div class="top"><button id="lostBack">Back</button><h2>Does your cube look like this?</h2></div>
     <p id="lostHold"></p>
     <canvas id="lostCube" class="cube" role="img" aria-label="How your cube should look, from the front and right, the hidden faces next to it"></canvas>
     <p id="lostWhen" aria-live="polite"></p>
@@ -197,7 +213,7 @@ early.id = ''; early.before = history.state && history.state.tap || ''; document
     <h2 id="title"></h2>
     <div id="told" aria-live="polite"></div>
     <div id="cubebox"><canvas id="cube" class="cube" role="img" aria-label="Your cube now, from the front and right, the hidden faces next to it"></canvas><div id="pace" data-own></div></div>
-    <p id="moves"></p>
+    <p id="row"></p>
     <nav class="row" id="bar"><button id="first"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5.5v13l-7-6.5zM12.5 5.5v13l-7-6.5zM3 5.5h2v13H3z"/></svg></button><button id="back" aria-label="Back"><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button id="pause" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button><button id="next" class="go" aria-label="Next"><span>Next</span><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button><button id="fast" aria-label="Fast forward"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l7 7-7 7M13 5l7 7-7 7"/></svg></button><button id="skip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5v13l7-6.5zM11.5 5.5v13l7-6.5zM19 5.5h2v13h-2z"/></svg></button></nav>
     </div>
   </section>
