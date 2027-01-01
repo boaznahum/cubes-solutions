@@ -90,15 +90,25 @@ i.green { background: #1f7a43; } i.blue { background: #2362a8; } i.grey { backgr
 #lines .case { all: unset; cursor: pointer; display: block; min-height: 1.9rem; } #lines .now { font-weight: 600; } #lines .case:focus-visible { outline: 3px solid var(--accent); }
 @media (max-height: 620px) { #guide #stage h2 { height: 2.3rem; line-height: 2.3rem; } #guide #stage h2:not(.big) { font-size: 1.15rem; } #rolled { margin: 0; font-size: 1rem; height: 2.7em; } #stage #bar { padding: .3rem 0; margin: .2rem 0 0; } #guide #cube { max-width: clamp(130px, calc((100svh - 21.5rem) / 1.02), 460px); } }
 /* a phone on its side: the cube on the left, the rest on the right */
+:is(#lost, #corners) h2 { border: 0; margin: 0; padding: 0; font-size: 1.15rem; line-height: 1.3; } #lost .row button { padding: .35rem .5rem; line-height: 1.2; }      /* with Back (#231) the buttons are still on the screen */
 @media (max-height: 480px) and (min-width: 560px) {
   main.guiding { max-width: 900px; }
+  /* before the guiding (#263): the two texts side by side, the ways in one row, the photos in one row */
+  main:has(> :is(#photos, #check, #which, #corners, #lost):not([hidden])) { max-width: 900px; } main:has(> #photos:not([hidden])) #name { font-size: 1.3rem; margin: .2rem 0 .3rem; } main:has(> #corners:not([hidden])) #name { display: none; }
+  #photos:not([hidden]) { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1rem; } #photos > * { grid-column: 1 / 3; } #photos > .lead { grid-column: 1; } #photos > .lead + p { grid-column: 2; } #photos > :is(.lead, .lead + p) { margin: 0 0 .5rem; font-size: .93rem; line-height: 1.35; } #ways > * { min-height: 54px; } #mine, #goOn { margin-top: .5rem; } #thumbs { grid-template-columns: repeat(6, 1fr); margin: .6rem 0; }
+  /* "Which one is your cube?": Back beside the heading, the pictures in one row */
+  #faces { grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; } #faces canvas { max-width: min(100%, calc(100svh - 11rem)); } #which p { margin: .2rem 0; font-size: .93rem; line-height: 1.3; }
+  #which:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; align-items: center; } #which > * { grid-column: 1 / 3; } #which > h2 { grid-area: 1 / 1; } #which > .row { grid-area: 1 / 2; margin: 0; } #which > #faces { margin: .4rem 0; }
+  /* "Is this your cube?", the four dots, "Does your cube look like this?": the picture on the left, the rest on the right */
+  :is(#check, #corners, #lost):not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); grid-template-rows: repeat(6, auto) 1fr; column-gap: 1rem; align-content: start; } :is(#check, #corners, #lost) > * { grid-column: 2; } :is(#check > .cube, #lost > .cube, #corners > #big) { grid-area: 1 / 1 / 8 / 2; align-self: start; justify-self: center; }
+  :is(#check, #lost) > .cube { max-width: min(100%, calc(100svh - 4rem)); } #corners #big { width: auto; max-width: 100%; max-height: calc(100svh - 4rem); } #lost p { font-size: .92rem; line-height: 1.3; } :is(#lost, #check) .row { margin: .3rem 0; }
   #stage { display: grid; min-height: 0; grid-template: auto auto auto auto minmax(0, 1fr) auto / minmax(0, 1fr) minmax(0, 1.2fr); column-gap: 1rem; }
   #stage > * { grid-column: 2; } #rolled { height: 4.05em; } #guide #stage > #cubebox { grid-column: 1; grid-row: 1 / -1; align-self: start; } #guide #cube { max-width: calc((100svh - 3.4rem) / 1.02); }
   #bar :is(#first, #back, #pause, #fast, #skip) { width: clamp(2.5rem, 6.4vw, 3.5rem); }      /* the row has half of the screen */
 }
 #palette { margin-top: .5rem; display: flex; gap: .4rem; justify-content: center; } #palette[hidden] { display: none; } #palette button { width: 46px; height: 46px; min-height: 0; padding: 0; border: 2px solid var(--line); }
 #palette [aria-pressed=true] { outline: 3px solid var(--accent); outline-offset: 2px; }
-#which h2 { border: 0; margin: .3rem 0; padding: 0; } #which p { margin: .3rem 0; } #which .row { margin: .5rem 0; }
+:is(#which, #check) h2 { border: 0; margin: .3rem 0; padding: 0; } #which p { margin: .3rem 0; } #which .row { margin: .5rem 0; }
 #faces { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; width: min(100%, 460px, 100vh - 17rem); margin: .5rem auto; } #faces button { padding: 0; } #faces canvas { display: block; width: 100%; max-width: var(--pic, 999px); margin: 0 auto; aspect-ratio: 1; }
 #warn span { display: block; } #warn span + span { margin-top: .4rem; } #checkCube { cursor: pointer; }
 /* three in one row, also on a small phone; the tick: this cube is in "My cubes" */
@@ -108,7 +118,7 @@ i.green { background: #1f7a43; } i.blue { background: #2362a8; } i.grey { backgr
 .own { display: flex; align-items: center; gap: .3rem; } .own .pick { flex: 1; min-width: 0; overflow-wrap: anywhere; } .own .link { flex: none; width: 44px; padding: 0; display: grid; place-items: center; } .own svg { width: 1.5rem; }
 .own p { flex: 1; min-width: 0; margin: 0; overflow-wrap: anywhere; } .own p b { display: block; text-align: match-parent; } .own p ~ button { flex: none; padding-inline: .7rem; }
 /* Back above a long list, and it stays there while the list moves (#204) */
-.top { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: .8rem; padding: .4rem 0; background: var(--bg); } .top button { flex: none; min-height: 44px; padding: .4rem 1rem; } #library .top h2 { margin: 0; min-width: 0; }
+.top { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: .8rem; padding: .4rem 0; background: var(--bg); } .top button { flex: none; min-height: 44px; padding: .4rem 1rem; } .top h2 { border: 0; padding: 0; margin: 0; min-width: 0; }
 body #menu li b { width: 2.4em; }      /* room for 2.20 and its like in the release notes; the rest of the menu: ../shared/menu.js */
  #library h2, #mix h2 { border: 0; margin: .3rem 0; padding: 0; }
 .naming { display: flex; flex-wrap: wrap; gap: .5rem; width: 100%; } .naming input { font: inherit; font-size: max(1rem, 16px); flex: 1 1 100%; min-width: 0; min-height: 48px; padding: .5rem .8rem; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--fg); } .naming button { flex: 1; }

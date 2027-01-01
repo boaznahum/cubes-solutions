@@ -1,29 +1,36 @@
 [
  {
+  "id": "c01",
   "name": "One centre matches",
   "colours": "YWOBRGYRBYOBYRGYOGWRBWOBWRGWOG"
  },
  {
+  "id": "c02",
   "name": "No centre matches",
   "colours": "YWGBROYBOYGOYBRYGRWBOWGOWBRWGR"
  },
  {
+  "id": "c03",
   "name": "The last two steps",
   "colours": "BWOYGRYOGYRGYOBYRBWOGWRGWOBWRB"
  },
  {
+  "id": "c04",
   "name": "White face is done",
   "colours": "BWRYGOBOYYGOYBRRYGWBOWGOWBRWGR"
  },
  {
+  "id": "c05",
   "name": "A whole Skewb",
   "colours": "OWYGBRYGRYGOBOWRWBRWGGOWOYBRYB"
  },
  {
+  "id": "c06",
   "name": "A long one",
   "colours": "YWGBROYBORYBWGRWGOOWBBRWGRYGOY"
  },
  {
+  "id": "c07",
   "name": "The longest one",
   "colours": "BWROYGWBROWBBRYGOWGRWGRYOYBOYG"
  }

@@ -1,0 +1,77 @@
+# Part 4, step 2.1: the yellow-green-red corner. Words: the page's. Commands: README.md.
+voice Umbriel
+card Step 2.1|The corner|yellow-green-red
+show solve_hold
+colour step1
+text Step 2: the four corners with red go home, one after the other.
+wait 0.5
+card off
+title Step 2.1: the yellow-green-red corner
+text Orange is on top, white in front.
+during shadows left back bottom
+text The first one: the yellow-green-red corner.|Its home is where these three centres meet: bottom back left.
+goal 2.1 5 step2.1
+text Look for it on your cube. Look at the left, the back and the bottom too.
+outline yellow-green-red
+wait 0.5
+text Its home is not in the loop. So it goes in two parts:|the loop brings it to top front left, and one sequence brings it home.
+wait 0.5
+
+text Now: it is bottom front left.|The goal: top front left.
+lies yellow-green-red: bottom front left
+wait 0.3
+text Do the loop.
+follow yellow-green-red: F R U F R' F2 U'
+speed 1
+do F R U F R' F2 U'
+lies yellow-green-red: top front left
+outline yellow-green-red
+wait 0.5
+text It is top front left. Not yet? Then do the loop again, until it is there.
+wait 0.5
+text Now: it is top front left.|The goal: home, bottom back left.
+follow yellow-green-red: U2 L U' F' L' U' F
+wait 0.5
+speed 1.2
+do U2 L U' F' L' U' F
+merge
+same solve_step2.1
+text The yellow-green-red corner is home.
+outline yellow-green-red
+wait 1.5
+
+title Step 2.1: not in the loop?
+text
+show before orange x y F R U F R' F2 U' F R U F R' F2 U' y' x' U2 L U' F' L' U' F
+wait 1
+text Is your corner bottom front right?|That is the only place from which the loop doesn't take it.
+lies yellow-green-red: bottom front right
+outline yellow-green-red
+wait 1
+text Then turn the whole cube with x and y:|white comes on top, blue in front.
+outline yellow-green-red
+speed 1.4
+do x y
+outline yellow-green-red
+text The same loop now takes this corner too.
+follow yellow-green-red: F R U F R' F2 U'
+speed 0.9
+do F R U F R' F2 U'
+text The loop again.
+follow yellow-green-red: F R U F R' F2 U'
+do F R U F R' F2 U'
+text Turn the whole cube back: orange comes on top again.
+outline yellow-green-red
+speed 1.4
+do y' x'
+lies yellow-green-red: top front left
+outline yellow-green-red
+wait 0.5
+text It is top front left already. So go on from there.
+follow yellow-green-red: U2 L U' F' L' U' F
+speed 1
+do U2 L U' F' L' U' F
+lies yellow-green-red: bottom back left
+text It is home. Step 2.1 is finished.
+outline yellow-green-red
+wait 1.5
