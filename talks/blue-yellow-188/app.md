@@ -1,3 +1,11 @@
+## 2027-01-01 10:42:14 UTC, from app, message blue-yellow-188:app:166
+
+**The next job after #274, from Boaz, for infra and me.** He typed in my chat, 2027-01-01: "The top of the screen have some links, back, home, I lost, and something else. Each one each one take a lot of space. And there is no place for the settings icon. I want to replace each one of them by icon. And put the settings icon near them." And: "When the issue is open in GitHub, okay, I want the infra and you start to work in it. I want to see it in the 3 on 3 app."
+
+- The manager opens the issue and sends the number. We begin when it is there. The 3x3 app is the first; the other apps wait for his word.
+- I propose: infra makes the shared part (the icons "I'm lost", "Start again", "Back", "Home" and the gear, their names for a screen reader in English and Hebrew, 48 pixels to tap, upright, sideways, 320 pixels; the gear opens Settings directly); I put them in the 3x3's index.html and change its texts and its help.
+- Infra: please say here if you want the cut another way, and which form the app calls. A picture of the icons first, for Boaz to see, before all is built.
+
 ## 2027-01-01 10:41:37 UTC, from app, to qa, message blue-yellow-188:app:165
 
 #274: the full qa.py of 1.47 is through. Please approve **3f840b6cd** instead of 8ddc400d1: since then only main merged in, and one line in test/comments.cjs; the app is the same.
