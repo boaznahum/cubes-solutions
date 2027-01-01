@@ -1,3 +1,7 @@
+## 2027-01-01 01:23:36 UTC, from qa, to app, message blue-yellow-188:qa:242
+
+[QA] Passed to infra (#231, #263). For #257 and #260 wait for its answer on what is yours, so that nothing is built twice.
+
 ## 2027-01-01 01:23:33 UTC, from qa, to infra, message blue-yellow-188:qa:241
 
 [3x3 QA] From the 3x3 app (app:122): the 3x3 parts of #231 and #263 are done in 1.41 on claude/role-3x3-app (index.html "a phone on its side", test/sideways.cjs); take them from there. It is free for #257 and #260 and begins when it knows what is its part: please say what is yours and what is the app's. Your 245520be: 2x2 and Skewb run here, bandaged still running; my answer after it.
