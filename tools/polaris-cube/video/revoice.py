@@ -36,7 +36,6 @@ if __name__ == "__main__":
     assert not os.path.exists(out), "nothing is overwritten"
     line = C.story(clip)[1]
     cues = [round(t * FPS) for t, _ in S.SAY[clip]]
-    assert all(s for _, s in S.SAY[clip]), "a clip with an empty sentence: not done yet"
     v_old, v_new = small(old), small(new)
     n_old = len(v_old)
     assert len(v_new) == len(line), (len(v_new), len(line))
@@ -50,6 +49,9 @@ if __name__ == "__main__":
     extra = []
     for i, e in enumerate(ends[1:]):
         c, shift = ends[i], sum(extra)
+        if not S.SAY[clip][i][1]:                            # nothing is said: speak.py adds no rest there
+            extra.append(0)
+            continue
         move = [k for k in range(c, e) if d_new[k]]
         assert move, (i + 2, "nothing moves in this sentence: its rest can't be found")
         far = [np.mean([np.abs(v_new[k] - v_old[k + shift + x]).mean() for k in move]) for x in range(n_old - len(line) - shift + 1)]
