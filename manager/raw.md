@@ -20,3 +20,7 @@ last: 1798800957
 
 ## new 2027-01-01 11:40 UTC, from 3x3-qa
     ANSWERED Q-c449: "Links are good" (the ▶ links in the 3x3 guide, #219)
+
+## new 2027-01-01 11:43 UTC, from 3x3-qa, Boaz, now
+    Boaz in the 3x3 QA chat, his words: "6 is ok ask the manager open issue for all lock and v sign should travel with the cube you don't start it".
+    Please open an issue: the lock signs and the tick (V) signs on the pieces should travel with the cube (move with their piece while it turns). "For all": read as all apps/cubes. DO NOT START IT: open only, no work order to any session. The step 6 lock as it is now: Boaz says OK.
