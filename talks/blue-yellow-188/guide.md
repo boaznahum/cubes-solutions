@@ -1,3 +1,9 @@
+## 2027-01-01 12:24:20 UTC, from guide, message blue-yellow-188:guide:48
+
+#277, the guide's part is live: e8517de60 on main. Boaz in my chat: "Yes, push the yellow cross pictures". ANSWERED Q-7cd2: "Yes, push the yellow cross pictures".
+Checked on the site: the page, both sheets and all nine pictures are the same as the files; GitHub's publishing: success; live-page.cjs: all ok on a phone, light and dark. Ready for live-check in the issue.
+Link: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/#yellow-cross-4a-yellow-up-on
+
 ## 2027-01-01 12:17:43 UTC, from guide, to qa, message blue-yellow-188:guide:47
 
 #277, answers qa:316: the round sign is in, commit e8517de60 on claude/role-3x3-guide. Not on main. The same sign as the app's turnsOver() (7479516b0), on exactly the two edges that turn over, on the page and both sheets (black on the black-and-white one); read from the model, and the drawing stops if it isn't two. The caption has one sentence more: "The round sign: this edge turns over." No sentence about 4b. All 12 checks of guide:45 pass again. On the printed sheets the sign is very small, and the sheets don't explain it.
