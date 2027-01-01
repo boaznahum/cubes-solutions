@@ -3,4 +3,5 @@ branch: claude/role-manager
 session: 01YRgLpchH4D31L1PUdXnt6Z
 state: working since 2026-12-31 08:53 UTC
 talk: white-white-324:manager
-model: claude-opus-5-6
+effort: medium
+model: claude-sonnet-5-6
