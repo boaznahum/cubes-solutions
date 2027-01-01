@@ -1,6 +1,6 @@
-Saved 2027-01-01 22:28 UTC, commit 02ade7943
+Saved 2027-01-01 22:29 UTC, commit 02ade7943
 
-**WHERE IT STANDS (1 January 2027, 16:30 Israel time). In work: lines 7, 8, 9 of tools/polaris-cube/PLAN.md, for the QA. The films are done. I wait for hw (video-polaris:50 and 51) and for the QA's approval of 02ade7943 (revoice.py, role branch), then push it to main.**
+**WHERE IT STANDS (1 January 2027, 16:30 Israel time). In work: lines 7, 8, 9 of tools/polaris-cube/PLAN.md, for the QA. The films are done. I wait for hw (video-polaris:50 and 51), then tell the QA (PLAN line 16). All my commits are on main (last: 02ade7943).**
 Boaz's goal, typed 1 January: `/goal finish the video`: texts good unless he sends changes; his card for this video and the Google voices covered; **YouTube is NOT**. Google's cloud card: not without a new yes. Delete and replace nothing in Drive.
 
 **1. The films (#155): done.** The set that counts, in Drive: "0 The full video, 3.mp4", "1 The story, 2.mp4", films 2 and 3 as first made, "4 Step 3, the leaves, 3.mp4". Sounds ", 2" for 0, 1, 4 (English and Hebrew), the first ones for 2 and 3; "Titles, descriptions, tags and subtitles, 2.zip"; "Thumbnails.zip".  Checks: `check_film.py 4 FILM OUT`, `tools/polaris-cube/video/listen.py` (39 of 42 is normal in film 4). No person has watched or listened from start to end.
