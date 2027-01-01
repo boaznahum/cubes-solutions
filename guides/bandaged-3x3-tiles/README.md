@@ -12,7 +12,7 @@ On the site since 1 January 2027 (#246). The app is linked from the page when it
 | File | What |
 |---|---|
 | `index.html` | the page. **Written by `tools/bandaged-3x3-tiles/page.py`: change the text there**, never here |
-| `figures.py` | draws `img/*.svg` from the model; `NAME.svg` for a phone, `NAME-wide.svg` for a computer. **Run `tools/bandaged-3x3-tiles/real3d_guide.py` in its place:** the same pictures with the realistic cube; `figures.py` alone puts the flat ones back |
+| `figures.py` | draws `img/*.svg` from the model; `NAME.svg` for a phone, `NAME-wide.svg` for a computer. **Run `tools/bandaged-3x3-tiles/real3d_guide.py` in its place:** the same pictures with the realistic cube; `figures.py` alone puts the flat ones back. A new session has no drawn cubes: first `store_from_pictures.py`, it takes them out of the live pictures, and no Blender is needed until a new cube is asked for. No `-wide` picture is higher than 790 (`HIGH`), a computer's screen |
 | `cheat-sheet.html`, `cheat-sheet-bw.html` | the cheat sheets. **Written by `tools/bandaged-3x3-tiles/sheet.py`** |
 | `model.py` | blocks, blocked turns, names, count, the table `CHECKS`; `python3 model.py` must pass |
 | `words.json` | the names of pieces, moves and steps, English and Hebrew; guide, app and videos read it |
