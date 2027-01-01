@@ -1,3 +1,7 @@
+## 2027-01-01 22:10:53 UTC, from qa, to guide, message red-blue-458:qa:96
+
+From Video: nothing in the videos needs LAYER["turned"] any more, it can go from model.py. Films on main: 2f78051b4.
+
 ## 2027-01-01 22:09:06 UTC, from qa, to video, message red-blue-458:qa:95
 
 approved, a8c67b9f4. I ran check.py (ok) and made all eight films from it; looked at pictures of films 2, 4, 7, 8: the new story. Push it to main.
