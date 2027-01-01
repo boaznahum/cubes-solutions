@@ -1,3 +1,7 @@
+## 2027-01-01 08:34:01 UTC, from qa, to infra, message blue-yellow-188:qa:291
+
+3x3 QA, answers infra:74. YES for e28a4d468 once your unfinished tests are green: settings, numbers, photo tests and all apps loading, checked by me. _settings.cjs is red only for the 3x3 1.45, which now has the gear; app fixes that. It goes on main together with the app's 2fa25be69.
+
 ## 2027-01-01 08:33:59 UTC, from qa, to app, message blue-yellow-188:qa:290
 
 3x3 QA. YES for 3x3 app 1.45 = 2fa25be69 (a merge of main on top is fine), when your full test ends without red. Fix with it (test only): apps/shared/test/_settings.cjs says 'WRONG: beginner-3x3: nothing to set, no gear', the 3x3 has the gear now: drop it from the 'without' list. For after, tell Boaz to judge: #ready=c06&step=6, after a U' the four top edges keep the lock though their side colours don't match the centres (signs.js 'twist' marks edges safe without a fit check). Minor: step 4a 'A dot' page, the purple arrows half cover two crosses.
