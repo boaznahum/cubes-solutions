@@ -70,8 +70,8 @@ def referee(step, was, now, hit, way, again=False):
         if way == "guide":
             return "" if len(b) == 4 else "no yellow cross"
         line = len(b) == 2 and b[0][0] == -b[1][0] and b[0][2] == -b[1][2]
-        ok = {"dot": len(b) == 2 and not line, "L": line, "line": len(b) == 4}[hit["shape"]]
-        return "" if ok and len(a) < 4 else "not dot to L, L to line, line to cross"
+        ok = {"dot": line, "line": len(b) == 2 and not line, "L": len(b) == 4}[hit["shape"]]      # one sequence, that of the L (#278)
+        return "" if ok and len(a) < 4 else "not dot to line, line to L, L to cross"
     if case == "sides":
         return "" if M.fits(now, P("UR")) and M.fits(now, P("UB")) else "the back edge does not fit"
     if case == "swap":
