@@ -1,4 +1,4 @@
-"""The plan of the roles, for Boaz (skill "manager", HOW-TO-MAKE-A-GUIDE.md, "The sessions of a cube"): python3 tools/sessions/roles.py OUT.svg"""
+"""The plan of the roles, for Boaz (skill "manager", how-to-create-a-cube/HOW-TO-MAKE-A-GUIDE.md, "The sessions of a cube"): python3 tools/sessions/roles.py OUT.svg"""
 import sys
 
 W,H=1400,1180; o=[]
