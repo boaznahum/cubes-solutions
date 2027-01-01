@@ -14,3 +14,6 @@ last: 1798805408
 ## new 2027-01-01 12:13 UTC, from 3x3-qa
     CLEAR REQUEST: 3x3-qa is ready. Add this line under "Clear requests" in QUESTIONS.md:
     - **[Clear 3x3 QA]** (01 January, 14:13) Ready. Open https://claude.ai/code/session_01YRgLpZZyBXC1wxDuk7WCpG and type /clear.
+
+## new 2027-01-01 12:24 UTC, from 3x3-qa
+    3x3 QA, #277: guide's part live (e8517de60), Boaz: "Yes, push the yellow cross pictures" (Q-7cd2, in the guide chat). Ready for live-check on the guide side: https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/#yellow-cross-4a-yellow-up-on . App 1.49 yes sent, not yet on main.
