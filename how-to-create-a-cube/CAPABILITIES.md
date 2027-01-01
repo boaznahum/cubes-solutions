@@ -135,7 +135,7 @@
 | Only the guide's rules, read from its page; a check fails when its words change | yes | yes | yes | yes | yes | todo: its tables are copied from `model.py` and compared (`test/same_solution.py`); nothing reads the page, and no check fails when its words change (#282) |
 | One QA command, and one test for each issue (#18) | yes | yes | yes | yes | yes | yes |
 | **From the Polaris app, common to all** (Boaz, 2027-01-01) |  |  |  |  |  |  |
-| A "Moves" button: every move with its letter, and a clear Back to the step (#257) | yes | yes | yes | yes | yes | #257 |
+| A "Moves" button: every move with its letter, and a clear Back to the step (#257) | yes | yes | yes | yes | yes | yes |
 | Hidden faces drawn near the cube, the cube as large as the buttons allow (#258) | yes | #258 | #258 | #258 | yes | #258 |
 | Says with arrows what the moves will do before they turn, then all moves on one page (#259) | yes | #259 | #259 | #259 | yes | #259 |
 | Clearer arrows: an axis and ring when the whole cube turns, thicker in the small pictures (#260) | yes | yes | yes | yes | yes | #260 |

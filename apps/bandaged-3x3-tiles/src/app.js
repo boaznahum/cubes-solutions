@@ -13,6 +13,8 @@ import { T, page as words, turnPage } from './words.js';
 import { VERSION } from './version.js';
 import { ABOUT, NOTES } from './notes.js';
 import { menu } from '../../shared/menu.js';
+import { list } from '../../shared/moves.js';
+import { MOVES, small } from './moves.js';
 import { settings } from '../../shared/settings.js';
 import { byHand } from '../../shared/byhand.js';
 import { address, myCubes, row, store } from '../../shared/cubes.js';
@@ -227,7 +229,7 @@ function paint() {
   const p = parts[at], { title } = pageOf(p, words.lang), sum = l => l.reduce((n, x) => n + x.moves.length, 0), total = sum(parts), done = sum(parts.slice(0, at)) + turned;
   document.querySelector('main').classList.toggle('lesson', !!p.says); const [n, of] = p.says ? [at + 1, parts.length] : [done, total];      // a lesson counts its pages, a solution its turns
   $('title').textContent = title; $('count').textContent = `${n}/${of}`; $('count').setAttribute('aria-label', T(`${p.says ? 'Page' : 'Turn'} ${n} of ${of}`)); document.querySelectorAll('[data-way]').forEach(b => b.setAttribute('aria-pressed', b.dataset.way === wayNow()));
-  $('moves').className = p.moves.length > 10 ? 'many' : ''; $('moves').replaceChildren(...p.moves.map((m, i) => { const e = document.createElement('span'); e.textContent = m; e.className = i < turned ? 'was' : i === turned ? 'now' : ''; return e; }));
+  $('row').className = p.moves.length > 10 ? 'many' : ''; $('row').replaceChildren(...p.moves.map((m, i) => { const e = document.createElement('span'); e.textContent = m; e.className = i < turned ? 'was' : i === turned ? 'now' : ''; return e; }));
   const to = bar.ahead(); $('skip').disabled = !to; $('skip').title = T(p.says ? 'Next page' : !to || to.s.end ? 'Skip to the solved cube' : `Skip to step ${number(to.s)}`); $('back').disabled = $('first').disabled = !at; $('back').title = T('Back'); $('first').title = T(p.says ? 'Back to the start of the page. Twice: the previous page' : 'Back to the start of the step. Twice: the previous step'); for (const b of ['back', 'first', 'skip']) $(b).setAttribute('aria-label', $(b).title); $('fast').setAttribute('aria-label', T('Fast forward'));
 }
 const picture = (marked = marks(parts[at], cubeAt(parts[at], turned), known.E, turned), n) => { const cube = cubeAt(parts[at], turned); drawing.signs = turned && turned < parts[at].moves.length ? [] : signs(parts[at], cube, known.E); drawing.show(dimmed(parts[at], cube, known.E, n), marked); };      // n: the sentence, in a lesson
@@ -256,6 +258,7 @@ const tempo = () => PACE.reader[pace]; voice.speed = tempo; voice.held = () => i
 function quiet() { drawing.rate = bar.rush ? PACE.fast : tempo(); speed.show(pace); Speed.spoken(voice.audio, PACE.spoken[pace]); }
 // The buttons under the drawing: ../../shared/bar.js
 const bar = new Bar({ T, voice, now: () => ({ steps: parts, at, busy, turned }), number: i => number(parts[i]), go: i => (waits !== null && i === at ? go(at, waits) : go(i)), next, runOn: () => runOn(), hurried: () => { leaving = false; quiet(); }, auto: { box: $('pace'), PACE } }), { auto } = bar;
+list({ moves: MOVES, small, bar, cube: () => cubeAt(parts[at], turned), keep: () => kept() });      // the button "Moves" (#257)
 const speed = new Speed({ box: $('pace'), PACE, turned: to => { pace = to; own.write(SPEED, { time: Date.now(), pace }); quiet(); } });
 /** >>: fast over as many pages as it takes, to the start of the next sub-step */
 const runOn = () => (waits !== null ? go(at, waits, true) : go(at + 1, 0, !starts(parts, at + 1)));

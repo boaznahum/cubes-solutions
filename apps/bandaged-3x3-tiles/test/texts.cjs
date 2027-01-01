@@ -12,7 +12,7 @@ const { open } = require('./site.cjs');
         const { title, lines, then } = page(part, lang), key = JSON.stringify([title, lines, then, part.moves.length]); if (seen.has(key)) continue; seen.add(key);
         $('title').textContent = title; if ($('title').offsetHeight > 1.7 * parseFloat(getComputedStyle($('title')).fontSize)) wrong.add('two lines: ' + title);
         for (const l of [lines, then]) { $('told').replaceChildren(...l.map(([name, t]) => { const e = document.createElement('p'), b = document.createElement('b'); b.textContent = name && name + ': '; e.append(b, t); return e; })); tall($('told'), 'text'); }
-        $('moves').className = part.moves.length > 10 ? 'many' : ''; $('moves').replaceChildren(...part.moves.map(m => Object.assign(document.createElement('span'), { textContent: m }))); if ($('moves').scrollWidth > $('moves').clientWidth) wrong.add(`moves too wide: ${part.moves.join(' ')}`);
+        $('row').className = part.moves.length > 10 ? 'many' : ''; $('row').replaceChildren(...part.moves.map(m => Object.assign(document.createElement('span'), { textContent: m }))); if ($('row').scrollWidth > $('row').clientWidth) wrong.add(`moves too wide: ${part.moves.join(' ')}`);
       }
       return [seen.size, [...wrong]];
     }, lang);

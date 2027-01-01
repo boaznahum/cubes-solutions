@@ -1,11 +1,11 @@
 // The button "Moves" (#257): it opens the list, and every way back leads to the same step; the guiding stands still meanwhile; nothing is cut off.   NODE_PATH=$(npm root -g) node apps/shared/test/moves_page.cjs APP [live]
-const [app, where] = process.argv.slice(2), own = require(`../../${app}/test/site.cjs`); let bad = 0; const say = (ok, t) => { if (!ok) bad++; console.log(`${ok ? 'ok' : 'WRONG'}: ${t}`); };
+const [app, where] = process.argv.slice(2), own = require('./_site.cjs')(app); let bad = 0; const say = (ok, t) => { if (!ok) bad++; console.log(`${ok ? 'ok' : 'WRONG'}: ${t}`); };
 (async () => {
   const s = await own.open(where === 'live' ? 'live' : '', false);
   for (const [w, h, he] of [[390, 664, false], [320, 568, true], [740, 330, false]]) {
     const at = `${w} x ${h}${he ? ', Hebrew' : ''}`, p = await s.page('', { viewport: { width: w, height: h }, hasTouch: true, isMobile: true }); if (he) await p.click('#lang');
-    await own.ready(p, 5); await p.waitForTimeout(1200); await p.click('#next').catch(() => {}); await p.waitForTimeout(600);
-    if (await p.evaluate(() => !document.querySelector('#pause')?.classList.contains('on'))) await p.click('#pause').catch(() => {});
+    await own.ready(p, 5); if (!await p.locator('#movesBtn').count()) { say(false, `${at}: this app has no button "Moves"`); await p.context().close(); continue; } await p.waitForTimeout(1200); await p.click('#next').catch(() => {}); await p.waitForTimeout(600);
+    if (await p.evaluate(() => !document.querySelector('#pause')?.classList.contains('on'))) await p.click('#pause').catch(() => {}); await p.waitForTimeout(1000);      // the turn that is under way is made to its end first
     const now = () => p.evaluate(() => [document.querySelector('#guide h2, #title')?.textContent, location.hash, document.getElementById('guide').hidden].join('|')), before = await now();
     const box = await p.evaluate(() => { const r = e => document.querySelector(e)?.getBoundingClientRect(), m = r('#movesBtn'), over = [...document.querySelectorAll('#guide button')].filter(b => b.id !== 'movesBtn' && b.offsetParent).filter(b => { const q = b.getBoundingClientRect(); return q.left < m.right - 1 && q.right > m.left + 1 && q.top < m.bottom - 1 && q.bottom > m.top + 1; }).map(b => b.id || b.textContent); return { seen: m.width >= 44 && m.height >= 44 && m.left >= 0 && m.right <= innerWidth && m.bottom <= innerHeight, over }; });
     say(box.seen && !box.over.length, `${at}: the button is whole and on no other${box.over.length ? ': ' + box.over : ''}`);

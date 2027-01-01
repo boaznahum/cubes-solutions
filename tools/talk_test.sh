@@ -166,4 +166,12 @@ send qa guide "long-one $(printf 'z%.0s' {1..5000})" > /dev/null
 has "a later look: whole, never cut" "$(printf 'z%.0s' {1..5000})" "$(again)"
 third=$(look); has "the first look: a long message is cut" "cut here" "$third"; [ ${#third} -le 2400 ] && ok "the first look: and then it is short too" || bad "the first look, cut: ${#third} characters"
 
+# many at once (1 January 2027: five tries were not enough): three sessions send four messages each, none is lost
+for r in qa app guide; do (for i in 1 2 3 4; do send $r "" "crowd-$r-$i" 2>&1 | grep "NOT SENT"; done) & done > "$tmp/crowd"; wait
+git -C "$tmp/seed" fetch -q origin claude/step2-video-inbox; lost=0; for r in qa app guide; do for i in 1 2 3 4; do git -C "$tmp/seed" show "FETCH_HEAD:talks/t-1/$r.md" | grep -q "crowd-$r-$i" || lost=$((lost + 1)); done; done
+[ "$lost" = 0 ] && [ ! -s "$tmp/crowd" ] && ok "many at once: all twelve are there" || bad "many at once: $lost lost; $(cat "$tmp/crowd")"
+# the inbox takes nothing: said loudly
+printf '#!/bin/sh\nexit 1\n' > "$tmp/origin.git/hooks/pre-receive"; chmod +x "$tmp/origin.git/hooks/pre-receive"; sed 's/^    \[ "$try" = 12 \].*/    :/' "$here/talk.sh" > "$tmp/talk.sh"
+has "the inbox takes nothing: loud" "NOT SENT" "$(echo x | as qa bash "$tmp/talk.sh" send t-1 qa 2>&1)"
+
 [ $fails = 0 ] && echo "all passed" || { echo "$fails failed"; exit 1; }
