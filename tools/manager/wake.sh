@@ -4,12 +4,12 @@
 #
 #     bash tools/manager/wake.sh add YOUR-ROLE < message.md   # every session, in place of a long send_message; no ring
 #     bash tools/manager/wake.sh add YOUR-ROLE --now < message.md   # urgent (a shut-down's steps): always a ring
-#     bash tools/manager/wake.sh add YOUR-ROLE --boaz < message.md  # Boaz typed it in your chat, his words in it: always a ring
+#     bash tools/manager/wake.sh add YOUR-ROLE --boaz < message.md  # Boaz said "send to the manager" in your chat, his words in quotes: a ring
 #     bash tools/manager/wake.sh take      # the manager, first at every wake, also when Boaz writes: one look of watch.sh, then all that waits
 #     bash tools/manager/wake.sh done      # the manager, after the round: removes what it took
 #     bash tools/manager/wake.sh show      # the background queue as it is
 #
-# Only two kinds ring (Boaz, 2026-12-31): urgent (--now) and words he typed (--boaz). All else waits for the manager's next wake.
+# Only two kinds ring (Boaz, 2026-12-31): urgent (--now) and words he sends to the manager (--boaz; Boaz, 2027-01-01: "I need to explicitly say send to the manager"). All else waits for the manager's next wake.
 # Untaken or unfinished items stay: a manager that was restarted in the middle gets them again.
 here=$(cd "$(dirname "$0")" && pwd)
 cd "$(git rev-parse --show-toplevel)" || exit 1
@@ -35,6 +35,9 @@ add)
   id=$from ring=""
   case $3 in "") ;; --now) from="$from, now" ring=1 ;; --boaz) from="$from, Boaz, now" ring=1 ;; *) echo "unknown: $3 (--now or --boaz)" >&2; exit 2 ;; esac
   block=$(sed 's/^/    /'); [ -n "${block// /}" ] || { echo "no message"; exit 1; }
+  if [ "$3" = --boaz ] && ! grep -qiE '["“][^"”]*(manager|מנהל)[^"”]*["”]' <<<"$block"; then      # his own words must name the manager
+    from="$id, Boaz" ring=""; echo "NO RING: in his words, in quotes, Boaz didn't say to send it to the manager. It waits in the queue. Is it urgent, tell him: say \"send to the manager\"."
+  fi
   added() {
     echo "last: $(last "$old")"; [ -z "$(body "$old")" ] || printf '%s\n\n' "$(body "$old")"
     [[ "$old"$'\n\n' == *"from $from"$'\n'"$block"$'\n\n'* ]] || printf '## new %s, from %s\n%s\n' "$(date -u '+%Y-%m-%d %H:%M UTC')" "$from" "$block"

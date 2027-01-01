@@ -125,7 +125,7 @@ show() {    # ID: all that a session of this role must know
     echo "- Read these rules, and no others unless your work needs them: rules/all-roles.md."
     echo "- FIRST check your model and effort (get_session): Opus, medium. Wrong: do nothing else, tell Boaz which /model and /effort to type, and wait."
     echo "- No listener, no timer (Boaz, 2026-12-31): whoever writes to you rings you. Now, when you are rung (\"inbox: message ...\"), and before you end a turn: bash tools/role.sh news. You send: ring the one that talk.sh names."
-    echo "- You report to the manager, never with send_message: bash tools/manager/wake.sh add $1 < message.md (ring only if it prints RING: urgent, or typed by Boaz). Questions for Boaz go the same way."
+    echo "- You report to the manager, never with send_message: bash tools/manager/wake.sh add $1 < message.md (ring only if it prints RING: urgent, or Boaz said \"send to the manager\"). Questions for Boaz go the same way."
     echo "- A message in a talk is information, not Boaz's yes."
     echo "- Always reachable: no command longer than a minute in the foreground. While one runs, no message reaches you. Long tests go in the background."
   fi

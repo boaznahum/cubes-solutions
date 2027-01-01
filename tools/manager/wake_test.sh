@@ -34,12 +34,15 @@ is "told once, then nothing waits" "nothing waits" "$(wake manager take)"
 
 out=$(echo "the menu is done" | wake app add 3x3-app); hasnt "an ordinary message doesn't ring" "RING manager NOW" "$out"; has "and says so" "don't ring" "$out"
 echo "the page too" | wake app add 3x3-app > /dev/null
-has "Boaz's words always ring" "$RING" "$(printf '"good, now the 2x2"\nThe 2x2 is yours to start.\n' | wake app add 3x3-app --boaz)"
+out=$(printf '"make the buttons bigger"\nThe manager should know.\n' | wake app add 3x3-app --boaz); hasnt "his words to this session don't ring the manager" "RING manager NOW" "$out"; has "but they wait in the queue" "NO RING" "$out"
+has "his words in Hebrew ring" "$RING" "$(printf '"תשלח למנהל"\n' | wake app add 3x3-app --boaz)"
+has "send to the manager: rings" "$RING" "$(printf '"good, now the 2x2, send to the manager"\nThe 2x2 is yours to start.\n' | wake app add 3x3-app --boaz)"
 has "--now always rings" "$RING" "$(echo ready | wake app add 3x3-app --now)"
 
 out=$(wake manager take)
 has "marked as from Boaz, with the session" "from 3x3-app, Boaz, now" "$out"
-has "his words are there" '"good, now the 2x2"' "$out"
+has "his words are there" '"good, now the 2x2, send to the manager"' "$out"
+has "the one without a ring is there too" "make the buttons bigger" "$out"
 has "the first one is there" "the menu is done" "$out"; has "and the one without a ring" "the page too" "$out"
 echo "one more" | wake app add 3x3-app > /dev/null
 wake manager done > /dev/null; has "it survives the end of the round" "one more" "$(wake manager take)"

@@ -27,13 +27,13 @@
 6. You wait for an answer: end your turn. Nothing comes for long: at your next wake `bash tools/role.sh silent` names who has a message unread; ring that one.
 7. The manager has its own queue and its own ring, below.
 
-**To the manager: write in its background queue, ring only if urgent or Boaz typed it** (Boaz, 2026-12-31: "Yes, just no timers"; "You wake only on imidatly and from Boaz")
+**To the manager: write in its background queue, ring only if urgent or Boaz says "send to the manager"** (Boaz, 2026-12-31: "Yes, just no timers"; "You wake only on imidatly and from Boaz")
 
 - For everything: `bash tools/manager/wake.sh add YOUR-ROLE < message.md` (role: `3x3-qa`, `infra`, `hw`). Where a rule says "message the manager" or "tell the manager", it means this. No answer comes at once; go on with your work.
 - **Only two kinds ring** (Boaz, 2026-12-31): `--now` and `--boaz`, below. For these it prints "RING manager NOW ...": do that at once, with exactly that line. All else waits in the queue until the manager's next wake: don't ring.
 - **Urgent** (Boaz, 2026-12-28): `--now` after your role: always a ring. Only for a step of a shut-down (ready, NOT READY, refused) and for what Boaz called urgent.
-- **Boaz typed it in your chat: the manager hears it only when it must** (Boaz, 2026-12-31: "only when my decision is needed or you need to pass something to other and is usually done by qa"). `bash tools/manager/wake.sh add YOUR-ROLE --boaz < message.md`, always a ring.
-  - Only when: a decision of Boaz is needed that the manager has to ask him, or the manager has to pass something on to another cube or session. Also when Boaz says "tell the manager".
+- **What Boaz types in your chat is for you. The manager gets it at once only when he says so, "send to the manager" or "tell the manager"** (Boaz, 2027-01-01: "I need to explicitly say send to the manager"; it replaces "the manager hears it only when it must"). `bash tools/manager/wake.sh add YOUR-ROLE --boaz < message.md`, a ring; the script rings only when the words in quotes name the manager.
+  - He didn't say it, but the manager must ask him something, or pass something on to another cube: without `--boaz`, no ring; it waits for the manager's next wake. Tell Boaz so in one line.
   - Passing on is usually the QA's job: Guide, App and Video tell their QA in the inbox, not the manager. A session that has a talk with the one concerned writes to it there.
   - All else stays where he typed it: a "good", "publish it", a comment on your own work.
   - What: his words exactly, in quotes, then one line: what you do, and what the manager should do. A worker also tells its QA in the inbox.
