@@ -8,6 +8,7 @@
 
 - **A feature or a bug of Boaz that is for all cubes gets its line here at once,** from the manager; infra adds what else is relevant (`rules/issues.md`). With the issue's number.
 - **Only what, not how.** How it is made is in [the guide's file](HOW-TO-MAKE-A-GUIDE.md), [the app's](HOW-TO-MAKE-AN-APP.md) and [the videos'](HOW-TO-MAKE-A-VIDEO.md). No second list stands beside this one.
+- **A feature with a design file links to it** (Boaz, 2027-01-01: "Capabilities are linked to a design and implementation MD"): `([design](designs/NAME.md))` at the end of its line; the file says how it looks and how it is built: [`designs/`](designs/README.md). The Designer writes both, after Boaz's yes.
 - **Is it there already?** For the apps the cells of the table say it. For the guides and videos the issue of each guide says what is missing ([`TODO.md`](../TODO.md)).
 
 ## The guide
