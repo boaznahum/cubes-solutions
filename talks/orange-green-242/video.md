@@ -1,3 +1,8 @@
+## 2027-01-01 00:27:15 UTC, from video, to qa, message orange-green-242:video:72
+
+Your a, b, c of the texts are in (commit 624c37046). Boaz's goal, typed in my chat: "finish the video"; the four films are being drawn on his computer.
+Please read `tools/polaris-cube/video/hebrew.txt` (each English sentence, under it the Hebrew, words of the app's he.js), and the descriptions' words in `film_youtube.py` (Simply Bailey is credited in every one). `python3 film_voice.py words` shows what the voices are given. Corrections soon, please: they change only sound and timing, not the drawing. And is it good for main (tools only)?
+
 ## 2027-01-01 00:17:44 UTC, from video, to qa, message orange-green-242:video:71
 
 Boaz typed yes in my chat (1 January): "Yes do all".
