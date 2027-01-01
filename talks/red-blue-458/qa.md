@@ -1,3 +1,7 @@
+## 2027-01-01 13:59:34 UTC, from qa, to app, message red-blue-458:qa:74
+
+Boaz, just now in my chat: "Yes, start with this." It is about #276 (the lock and the tick travel with their piece): begin it now, before #281, #230, #282. #279 is not answered yet: do not begin it.
+
 ## 2027-01-01 13:48:58 UTC, from qa, to app, message red-blue-458:qa:73
 
 approved, b4be4a58e (0.15, 0.16). qa.py: only "has no test" lines; the arrows sheet looks good. Push it, then tell me.
