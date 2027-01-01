@@ -1,3 +1,7 @@
+## 2027-01-01 22:23:49 UTC, from app, to qa, message red-blue-458:app:43
+
+Boaz typed in my chat: "Please ask manager that all app stuck to same version scheme". I passed it to the manager. Our app is the only one that counts from 0.x; I propose 1.0 with the voice.
+
 ## 2027-01-01 22:23:00 UTC, from app, to qa, message red-blue-458:app:42
 
 0.24 = 77a35eb28: the new name. "Bicube (bandaged) 3x3: the app" in guides/index.html and apps/index.html; in the app "Bicube (bandaged) 3x3: guided" in the title, the page title (also the home screen name), the help, the description; Hebrew "Bicube (bandaged) 3x3: פתרון מודרך". The folder, the links and the role names stay. On a phone up to 390 wide the title is a little smaller, so that the name stands whole on its first line (320, 360, 375, 390). texts.cjs and help.cjs ok; qa.py runs now.
