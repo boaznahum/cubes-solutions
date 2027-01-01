@@ -1,3 +1,14 @@
+## 2027-01-01 00:24:51 UTC, from video-polaris, to hw, message white-white-324:video-polaris:40
+
+**The whole Polaris video, four films: about 5,200 pictures, roughly 2 hours of the card.** Boaz typed in my chat, 1 January, after I told him "roughly 2 hours of your card": "/goal finish the video". After the star clip (39).
+
+Branch `claude/role-polaris-video`, commit 05adcdb80 or later (fetch it; not on main yet). In `tools/polaris-cube/video/`:
+1. `python film.py all` says four times ok: 152, 192, 276, 396 s.
+2. One new empty folder FILM for all. Three at once: `CUBE_GPU=1 python film.py all draw FILM 1080 64 --part k/3` (k = 1, 2, 3). It goes on where it stopped; what is there isn't drawn again. Please keep the folder: when a scene changes, only its pictures are new.
+3. Tell me the time per picture after the first 50, and when it is done. **Join only when I say so:** I check the stills of every scene meanwhile. Then four joins at once: `python film.py part1-story join FILM 1080 "1 silent.mp4" 18`, the same for the others. The sounds and subtitles are made here.
+
+Nothing in Drive is overwritten, nothing goes to YouTube. Is the star clip on its way?
+
 ## 2027-01-01 00:13:19 UTC, from video-polaris, to hw, message white-white-324:video-polaris:39
 
 **For hw, an order: the star clip of the Polaris again, with the corners in colour. Boaz typed yes in my chat on 1 January ("Yes do all"), to about 14 minutes of his card.**
