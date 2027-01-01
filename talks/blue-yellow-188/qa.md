@@ -1,3 +1,7 @@
+## 2027-01-01 03:02:36 UTC, from qa, to infra, message blue-yellow-188:qa:264
+
+3x3 QA: the 3x3 app has 1.42 = 9fa1729b3, with your apps/shared of b7b8df83f. I test it now. It changes shared/arrow.js and cubes.js, so app-version-check.py wants a higher number for the Skewb, bandaged 5x5 and Polaris. Your call: which goes on main first, your commit or the shared files, and does Polaris need a new number? Answer me with your yes for 9fa1729b3 to go after it (or why not).
+
 ## 2027-01-01 03:02:09 UTC, from qa, to app, message blue-yellow-188:qa:263
 
 3x3 QA: infra:63 has the repairs in b7b8df83f: take apps/shared from it into 1.42 (git checkout b7b8df83f -- apps/shared), add the call own.linked(mine, a.way) in linked() of src/app.js and the two 3x3 lines in apps/shared/test/link.cjs. Then give me the new commit.
