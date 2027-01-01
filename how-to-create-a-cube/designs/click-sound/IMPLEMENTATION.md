@@ -28,6 +28,7 @@ In `src/draw.js`, `play()`: the loop that asks `over()` for `f` and draws the la
 2. Before the loop: the slide begins, unless the whole cube is turned (`x`, `y`, `z`; Polaris: `hold` and `cube`; Skewb: `whole(m)`).
 3. In the loop, once: the click at `f >= .94`. `this.rate` is the speed of the app: at `PACE.fast` the quieter click.
 4. Where `run !== this.run` ends the turn: the slide stops, no click.
+5. The sound is given to the drawing only while the voice is on (the speaker button). Voice off: no click. Voice on again: as the settings say (Boaz, 2027-01-01).
 
 The timing of a turn (`PACE`) stays as it is.
 
@@ -42,6 +43,7 @@ Before a `yes` stands in the table:
 - `soft6`: its slide stops when the turn is broken off.
 - The settings with the open list: upright at 320 pixels, sideways, English and Hebrew, all nine can be reached.
 - With the voice: every sentence is said to its end.
+- Voice off: no click. Voice on again: the click is back if the switch is on, and stays away if it is off.
 - Without `AudioContext`: a whole step runs, no error.
 - **By hand, on a real iPhone and an Android phone:** the click comes as the layer closes, also with wireless headphones as well as they allow; the phone on silent; after a phone call. None of this has been tried yet.
 
