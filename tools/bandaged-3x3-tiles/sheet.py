@@ -194,14 +194,16 @@ def two_pages():
 
 
 TWO = """
-  .cheat-card, .pair {{ margin-bottom: 10px; }} .pair {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 10px; }} .pair .cheat-card {{ margin: 0; }}
+  .cheat-card, .pair {{ margin-bottom: 10px; }} .pair {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 10px; }} .pair .cheat-card {{ margin: 0; align-content: start; }}
   .side {{ display: grid; grid-template-columns: minmax(110px, 2fr) 3fr; gap: 0 12px; align-items: center; }} .side h2, .ring > p:first-of-type {{ grid-column: 1 / -1; }} .home p code {{ display: block; width: fit-content; margin: 2px 0; }}
+  @media screen {{ .side.ring {{ grid-template-columns: 1fr; }} .cheat-card.ring img {{ width: 100%; max-width: 270px; }} }}
   @media screen and (max-width: 560px) {{ .side {{ grid-template-columns: 1fr; }} .cheat-card.side img, .home .side img {{ max-width: 270px; }} .home .side {{ margin-bottom: 16px; }} }}
   @media print {{
     .cheat-card, .pair {{ margin-bottom: 6px; }} .pair {{ grid-template-columns: 1fr 1fr; gap: 6px; break-inside: avoid; }}
     .cheat-card.stuck {{ margin: 0 0 6px; }} .cases {{ display: block; }} .cases .case p {{ min-height: 0; font-size: 8.5pt; margin: 2px 0; }} .cases .case {{ margin-bottom: 4px; break-inside: avoid; }}
-    .cubes, .blue .cubes {{ grid-template-columns: repeat(9, 1fr); gap: 2px 6px; }} .cubes div {{ font-size: 8pt; }} .cheat-card .cubes img {{ max-width: 100%; }} .cheat-card .cubes code {{ font-size: 6.6pt; line-height: 1.2; }}
-    .cheat-card {{ font-size: 8.8pt; line-height: 1.32; }} .cheat-card code {{ font-size: 8.4pt; }} .cheat-card img {{ max-width: 100%; }} .side {{ grid-template-columns: 40mm 1fr; }} .home .side {{ grid-template-columns: 46mm 1fr; margin-bottom: 4px; }} .home .side p {{ font-size: 9.5pt; }} .home .side code {{ font-size: 10pt; }}
+    .cubes, .blue .cubes {{ grid-template-columns: repeat(9, 1fr); gap: 2px 5px; }} .cubes div {{ font-size: 8pt; }} .cheat-card .cubes img {{ max-width: 100%; }} .cheat-card .cubes code {{ font-size: 6.6pt; line-height: 1.2; }}
+    .cheat-card {{ font-size: 8.8pt; line-height: 1.32; }} .cheat-card code {{ font-size: 8.4pt; }} .cheat-card img {{ max-width: 100%; }} .side {{ grid-template-columns: 31mm 1fr; }} .side.ring {{ grid-template-columns: 42mm 1fr; }} .ring h2 {{ grid-column: 1; }} .ring > p:first-of-type {{ grid-column: 2; margin: 0; white-space: nowrap; }} .home .side {{ grid-template-columns: 46mm 1fr; margin-bottom: 4px; }} .home .side p {{ font-size: 9.5pt; }} .home .side code {{ font-size: 10pt; }}
+    body.cheat {{ padding-right: 1px; }}                /* else the paper cuts half of the right border */
     .adv .all {{ columns: 2; }} .adv code {{ font-size: 8pt; }} .cheat-card.adv p {{ font-size: 8.5pt; }}
   }}""".replace("{{", "{").replace("}}", "}")
 
