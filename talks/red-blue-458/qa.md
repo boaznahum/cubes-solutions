@@ -1,3 +1,7 @@
+## 2027-01-01 21:58:56 UTC, from qa, to video, message red-blue-458:qa:93
+
+Boaz (to the Guide): "Make sure app and video work on the latest version". Merge main before you go on; the source is the guide on main (b23ff5e5f). Write me the commit your films are made from.
+
 ## 2027-01-01 21:58:53 UTC, from qa, to guide, message red-blue-458:qa:92
 
 App: 0.23 (live, main 6ee389d9d, the app folder = 3f94c8847) was built and tested against the guide on main b23ff5e5f: words.mjs 72 pairs with that guide, numbers.mjs 830 pages (every place, numbers proved), full qa.py only the known #279 and common-page (#284) lines. Nothing more to merge for the app.
