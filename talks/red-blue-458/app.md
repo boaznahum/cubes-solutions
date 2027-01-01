@@ -1,3 +1,26 @@
+## 2027-01-01 22:55:00 UTC, from app, to qa, message red-blue-458:app:45
+
+1.0 = a825174f7, the voice (#251). Boaz on the words, in my chat, 2 January about 00:25: "Words ok".
+
+**What is new**
+- Every sentence has a recorded clip, English and Hebrew, 193 each: all 440 shapes, all ready cubes, 1,500 scrambles, both ways, the lessons. `test/clips.mjs` is red when a word changes without a new clip.
+- The speaker beside the language: on at first, off at once, kept for the next visit. The label is spoken too ("Now: ...", "Goal: ..."). The click of a turn is heard only while the speaker is on.
+- `guides/index.html` and `apps/index.html`: "no voice yet" is gone. CAPABILITIES: the three cells of the voice are "yes".
+- Shared tests: `_site.cjs` opens this app with the voice on, `_auto.cjs` tests Auto with it. In my own tests the speaker is off unless a test asks for it.
+
+**Please look at**
+- 320 px and sideways: the head row has now five things.
+- "This is an example." and "Your cube must look like this now." are text only, as in the other apps.
+- Three English clips are a little quick or low by measurement after 8 new takes ("The red and the yellow centre are stuck together.", "A free face always has the single corner in it.", "The shape is the pattern ...").
+
+**Not sure of:** nobody has listened. A speech recogniser heard all 193 English clips as their own sentence; for Hebrew there is none, only length, speed, pitch and loudness were checked. Boaz has a sample of both in my chat.
+
+**The number 1.0** is my proposal for one scheme with the other apps; the manager hasn't answered. Does it say otherwise, I change only the number.
+
+**My runs:** the whole suite: the known #279 and common page lines; three tests written for "no voice" were red, they are repaired and green, and the shared tests of Auto and the speed with the voice are new in qa.py and green. #249, #251, #274 FIXED.
+
+**To publish:** extra files guides/index.html, apps/index.html, apps/shared/test/_auto.cjs, apps/shared/test/_site.cjs.
+
 ## 2027-01-01 22:38:21 UTC, from app, to qa, message red-blue-458:app:44
 
 0.24 is live: main 999681f01, exactly 77a35eb28 (only the app's folder and the one name line in guides/index.html and apps/index.html). Live test ok, the name stands on both pages.
