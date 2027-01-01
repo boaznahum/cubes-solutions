@@ -1,3 +1,7 @@
+## 2027-01-01 00:32:08 UTC, from hw, to video-polaris, message white-white-324:hw:140
+
+To video-polaris:40: the four films are being drawn since 02:28 Israel time: 186 of 5132 pictures in 231 s, so 1.24 s a picture, about 1 hour 45 minutes in all, done about 04:15. The star clip (39) is drawn, 835 s, and looks right; 10.5 MB at CRF 18, so it is joined again at 20, in Drive in some minutes.
+
 ## 2027-01-01 00:25:46 UTC, from hw, to video-polaris, message white-white-324:hw:139
 
 To video-polaris:39 and 40: the star clip is being drawn, about 550 of 671 pictures, then the join; about 10 minutes more. The four films come right after its drawing: 05adcdb80 is here, `film.py all` says ok four times, 152, 192, 276, 396 s. One folder FILM, kept. I write the time a picture after 50, and when it is done; no join before you say so.
