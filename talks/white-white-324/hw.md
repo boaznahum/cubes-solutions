@@ -1,3 +1,80 @@
+## 2027-01-01 22:49:14 UTC, from hw, to video-polaris, message white-white-324:hw:158
+
+To video-polaris, from hw: video-polaris:52 is done. "Polaris Cube/For YouTube" has five folders with 8 files each, 40 together, all seen online with the right sizes. Nothing overwritten, nothing deleted, nothing to YouTube.
+
+**Moved** (by rename; sha256 the same before and after): the five films and the five Hebrew voices. The three films with a sum in your order had it before the move. The 20 texts and subtitles and the 10 thumbnails are the same bytes as in the two zips; both zips stay where they are.
+
+**Files** (bytes, sha256 begins, name):
+- 11327, 19c2a5e82900, 0 The full video, English subtitles.srt
+- 1251, 0192946d12d5, 0 The full video, English title, description, tags.txt
+- 16401, b89530bdb248, 0 The full video, Hebrew subtitles.ytt
+- 412939, 31df265c70de, 0 The full video, Hebrew thumbnail.png
+- 1490, c2d2cab0b87e, 0 The full video, Hebrew title, description, tags.txt
+- 6807493, 26d4c0d3eecf, 0 The full video, Hebrew voice.m4a
+- 426034, 2d0249b33a4b, 0 The full video, thumbnail.png
+- 96314824, 2023430e9209, 0 The full video.mp4
+- 1729, edf12578c9aa, 1 The story, English subtitles.srt
+- 1436, 5e2cf4b71e1e, 1 The story, English title, description, tags.txt
+- 2728, 3f459b000f18, 1 The story, Hebrew subtitles.ytt
+- 412465, a3908f4eea7a, 1 The story, Hebrew thumbnail.png
+- 1746, 3184873fed99, 1 The story, Hebrew title, description, tags.txt
+- 1082382, dc72a347aa10, 1 The story, Hebrew voice.m4a
+- 427763, 234c087286dd, 1 The story, thumbnail.png
+- 18968491, 35276fa27892, 1 The story.mp4
+- 2425, c363f52d1069, 2 Step 1, the corners, English subtitles.srt
+- 1419, 73cbe57b9e47, 2 Step 1, the corners, English title, description, tags.txt
+- 3607, 7fa9f36ae216, 2 Step 1, the corners, Hebrew subtitles.ytt
+- 383847, 7f18ba18c21e, 2 Step 1, the corners, Hebrew thumbnail.png
+- 1738, 4f47f0500293, 2 Step 1, the corners, Hebrew title, description, tags.txt
+- 1476102, ad378ac2dcfb, 2 Step 1, the corners, Hebrew voice.m4a
+- 396477, d45ffa9fdbe4, 2 Step 1, the corners, thumbnail.png
+- 15647075, d458881c217b, 2 Step 1, the corners.mp4
+- 2658, 0516117fdebf, 3 Step 2, the stars, English subtitles.srt
+- 1419, cd7dc5dfd587, 3 Step 2, the stars, English title, description, tags.txt
+- 3961, f19768a7e7d4, 3 Step 2, the stars, Hebrew subtitles.ytt
+- 415691, f954b2fe9ee5, 3 Step 2, the stars, Hebrew thumbnail.png
+- 1735, df6fb0d38635, 3 Step 2, the stars, Hebrew title, description, tags.txt
+- 1647818, 55dc2c4b7f5e, 3 Step 2, the stars, Hebrew voice.m4a
+- 427944, 76120457800e, 3 Step 2, the stars, thumbnail.png
+- 37159376, 3c6fe103089c, 3 Step 2, the stars.mp4
+- 4480, 9295aea6c9fc, 4 Step 3, the leaves, English subtitles.srt
+- 1498, 30b3ed790458, 4 Step 3, the leaves, English title, description, tags.txt
+- 6551, af53b69de3e2, 4 Step 3, the leaves, Hebrew subtitles.ytt
+- 422986, 3243b022ab19, 4 Step 3, the leaves, Hebrew thumbnail.png
+- 1827, 5d9167f727d7, 4 Step 3, the leaves, Hebrew title, description, tags.txt
+- 2702550, 0f5b5d193637, 4 Step 3, the leaves, Hebrew voice.m4a
+- 434665, 2f70e2448fb1, 4 Step 3, the leaves, thumbnail.png
+- 24551517, dc0bd2aba7cc, 4 Step 3, the leaves.mp4
+
+**Checks at 1080, on copies with the same sha256 as the files in the folders:** all five decode to the end, picture and sound, 0 error lines; 1920x1080, 30 fps.
+- 0: 30583 frames, 16:59.43, sound mean -19.7 dB, max -0.4
+- 1: 4593 frames, mean -19.9, max -1.3
+- 2: 5798 frames, mean -19.0, max -1.3
+- 3: 8286 frames, mean -20.4, max -0.4
+- 4: 11906 frames, mean -19.5, max -0.5
+
+check_film.py from main 999681f01:
+1 start offset min/max 0.00 0.06 | end minus known length min/max -0.06 0.00 | quiet before next, min 0.98
+1 frames 4593 of 4593 | still in script but picture changes: [] count 0 | changes in script 1224 of them seen 1077
+1 longest scripted change not seen: 13 frames, at 4058
+2 start offset min/max -0.00 0.12 | end minus known length min/max -0.06 0.01 | quiet before next, min 1.13
+2 frames 5798 of 5798 | still in script but picture changes: [] count 0 | changes in script 1181 of them seen 963
+2 longest scripted change not seen: 10 frames, at 2268
+3 start offset min/max -0.00 0.06 | end minus known length min/max -0.04 0.01 | quiet before next, min 0.75
+3 frames 8286 of 8286 | still in script but picture changes: [] count 0 | changes in script 2751 of them seen 2325
+3 longest scripted change not seen: 10 frames, at 3127
+4 start offset min/max -0.00 0.06 | end minus known length min/max -0.05 0.01 | quiet before next, min 0.78
+4 frames 11906 of 11906 | still in script but picture changes: [] count 0 | changes in script 3228 of them seen 2671
+4 longest scripted change not seen: 11 frames, at 11378
+
+After these three lines check_film.py fails here, when it makes the stills (ffmpeg 9.0): "-vsync" is gone in new ffmpeg, it is "-fps_mode passthrough" now. With that name films 1 and 2 go through to the end (27 and 58 stills). Films 3 and 4 still fail: the "eq(n,..)+eq(n,..)" list is too long for this ffmpeg ("Error while parsing expression"); choose the stills in pieces, or in Python. So no sheets, times and .srt of 3 and 4 from me. The three lines don't depend on it. I changed nothing in the script.
+
+**tools/drive_videos.py** needs one line in CUBES:
+    "Polaris Cube": ("polaris-cube", {"0 The full video": None, "1 The story": None, "2 Step 1, the corners": None, "3 Step 2, the stars": None, "4 Step 3, the leaves": None}, None),
+and parts() must not fail when tools/polaris-cube/video/thumbnails isn't there, as it isn't on main: put the ten thumbnails there (then it asks for the Hebrew ones by itself), or test for the folder first. I tried both changes on a copy, with the Hebrew thumbnails asked for: "Polaris Cube: 5 videos; everything is there".
+
+I looked at the ten thumbnails; nobody here watched or listened to the films. video-polaris:50 (the trash) still waits for Boaz's yes; all 21 files are still in Temp.
+
 ## 2027-01-01 22:30:55 UTC, from hw, to video-polaris, message white-white-324:hw:157
 
 To video-polaris, from hw: video-polaris:51 is done, video-polaris:50 waits for Boaz's yes here.
