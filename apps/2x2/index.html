@@ -84,7 +84,7 @@ button, :where(#ways) label { font: inherit; border: 1px solid var(--line); back
 #where, #part { margin: 0; color: var(--muted); font-size: .95rem; height: 1.5em; line-height: 1.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } #where { margin-top: .4rem; }
 /* every line keeps its height, also when it is empty: the cube must not change its size or place from step to step */
 #guide h2 { margin: 0; height: 2.8rem; line-height: 2.8rem; border: 0; padding: 0; white-space: nowrap; } #guide h2.big { text-align: center; } #part { text-align: center; }
-@media (max-width: 345px) { #guide h2:not(.big) { font-size: 1.25rem; } }      /* "White-green-orange corner" on one line */
+@media (max-width: 345px) { #guide h2:not(.big) { font-size: 1.25rem; } #where { font-size: .86rem; } }      /* "White-green-orange corner" on one line */
 h2 .now { color: var(--accent); } h2 .seq { opacity: .4; }
 #rolled { height: 4.05em; margin: .1rem 0; font-size: 1.1rem; line-height: 1.35; } #rolled p { margin: 0; } #rolled:not(.off) #subtitle { height: 100%; } #rolled:not(.off) .old { display: none; }
 /* the voice is off: the sentences roll from the bottom up in the same place, the newest dark, the older ones pale; an empty box above them, so that the first one comes from below too */

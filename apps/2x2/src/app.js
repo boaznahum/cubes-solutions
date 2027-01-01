@@ -384,24 +384,25 @@ async function go(i, done = 0, fast = false, seen = true) {               // don
   const s = steps[i], mine = ++go.run, on = () => mine === go.run;
   const speak = async t => { while (true) { await bar.gate; if (!on()) return false; if (leaving) return true; if (bar.rush) { $('subtitle').textContent = ''; newText = true; $('rolled').querySelectorAll('.old').forEach(e => e.remove()); return true; } const h = bar.holds, ok = await voice.say([t]); if (!on()) return false; if (ok) return true; if (h === bar.holds && !bar.rush && !leaving) return false; } };
   const wait = async ms => { for (let t = 0; t < ms && !bar.rush && !leaving; t += 50 * tempo()) { await bar.gate; if (!on()) return false; await pause(50); } await bar.gate; return on(); };
+  const soon = p => { let t; return Promise.race([p, new Promise(r => { t = setInterval(() => leaving && r(on()), 30); })]).finally(() => clearInterval(t)); };      // the reader taps Next: what still comes on the cube isn't waited for
   const flashing = async (text, marks, saying) => { const colour = namedIn(text); if (!colour || matchMedia('(prefers-reduced-motion: reduce)').matches) return true; let over = false; saying.then(() => { over = true; }); return drawing.flash(cube, marks, colour, () => over || leaving || bar.rush, () => bar.paused); };
   let cube = inside(s, done), acts = s.acts;
   if (done) { let n = 0; acts = acts.slice(acts.findIndex(a => a.move && ++n === done) + 1); }
   drawing.stop(); paint(s); bar.says('Pause'); bar.show(false);
   drawing.matters = matters(s) || null; drawing.arrows = [];
   let drawn = marksAt(i, done);       // the outlines that are on the cube now
-  const placed = drawing.look(needed(steps)[i], cube, drawn, bar.rush || $('guide').hidden || matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : PACE.zoom).then(ok => { if (!ok || !on()) return false; if (seen && !(fast && acts.some(a => a.move))) drawing.show(cube, drawn); return true; });      // other hidden faces: only where a new piece begins (#258, #271). The words don't wait for it, all else that is drawn does
+  const placed = drawing.look(needed(steps)[i], cube, drawn, bar.rush || $('guide').hidden || matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : PACE.zoom, () => leaving || bar.rush).then(ok => { if (!ok || !on()) return false; if (seen && !(fast && acts.some(a => a.move))) drawing.show(cube, drawn); return true; });      // other hidden faces: only where a new piece begins (#258, #271). The words don't wait for it, all else that is drawn does
   const look = bar.looks(i);
   if (look) { $('subtitle').textContent = ''; if (!(await wait(PACE.autoLook))) return; }
   for (const a of acts) {
     if (a.move && s.together) title(s, done);
     if (a.marks) {
-      const saying = speak(a.say), [said, there] = await Promise.all([saying, wait(PACE.firstWords).then(async ok => ok && await placed && (a.arrows && same(drawn, a.marks) || await drawing.fade(cube, drawn, a.marks, namedIn(a.say) ? PACE.outlineNamed : PACE.outline)) && (!a.arrows || drawing.grow(cube, a.marks, a.arrows, PACE.arrow)) && flashing(a.say, a.marks, saying))]);
+      const saying = speak(a.say), [said, there] = await Promise.all([saying, wait(PACE.firstWords).then(async ok => ok && await placed && (a.arrows && same(drawn, a.marks) || await soon(drawing.fade(cube, drawn, a.marks, namedIn(a.say) ? PACE.outlineNamed : PACE.outline))) && (!a.arrows || drawing.grow(cube, a.marks, a.arrows, PACE.arrow)) && flashing(a.say, a.marks, saying))]);
       if (!said || !there || !on()) return;
       drawn = a.marks;
     } else if (typeof a === 'string' || a.say) {
       const t = a.say || a, grown = a.arrows && placed.then(ok => ok && drawing.grow(cube, drawn, a.arrows, a.move ? PACE.arrow / 2 : PACE.arrow)), saying = speak(t);      // nobody waits for the arrows; they stay until the first turn
-      if (drawn.some(m => m.colour === namedIn(t))) { await grown; if (!(await placed) || !on() || !(await flashing(t, drawn, saying))) return; }      // the outline that it names is there already
+      if (drawn.some(m => m.colour === namedIn(t))) { if (grown) await soon(grown); if (!(await placed) || !on() || !(await flashing(t, drawn, saying))) return; }      // the outline that it names is there already
       if (!(await saying)) return;
     }
     if (a.rest && !(await wait(PACE.beforeMoves))) return;

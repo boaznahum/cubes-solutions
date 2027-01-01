@@ -35,13 +35,13 @@ export class Drawing extends Moving {
   room = 1;                                                           // a small picture: so much larger than the puzzle, for arrows that stand out from it (the list of moves)
   /** The guiding (view.js, #258): the picture fills its room, and only these hidden faces are drawn. free(): the boxes of the buttons on it. null: all faces, in the shape of the picture. */
   faces = null; free = () => [];
-  /** Other faces from now on: the cube grows or shrinks to its new size, those faces go and these come, softly. True at the end.
+  /** Other faces from now on: the cube grows or shrinks to its new size, those faces go and these come, softly. True at the end; hurried(): the reader doesn't wait, so it is there at once.
    *  A phone must not draw the whole cube anew sixty times a second: it is drawn once, in its larger size, and these pictures are then only made smaller and paler (#258). */
-  async look(faces, cube, marks, ms) {
+  async look(faces, cube, marks, ms, hurried = () => false) {
     const old = this.faces; if (old === faces) return true;
     const was = old !== null && this.seat && { ...this.seat }, run = ++this.run; this.faces = faces; if (!was || !ms) return true;
     const film = this.film(old, was, cube, marks); if (!film) return true;
-    for (const over = this.clock(ms); ;) { const f = over(); if (f === 1) break; film(f * f * (3 - 2 * f)); await this.next(); if (run !== this.run) return false; }
+    for (const over = this.clock(ms); ;) { const f = over(); if (f === 1 || hurried()) break; film(f * f * (3 - 2 * f)); await this.next(); if (run !== this.run) return false; }
     this.show(cube, marks); return true;
   }
   /** The pictures on the way from the faces `old`, with the cube at `was`, to those of now: f => draws it, 0 to 1. */
