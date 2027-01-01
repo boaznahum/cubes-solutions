@@ -114,8 +114,6 @@ Done before: None. (The weekly limit, 16:01 UTC, Boaz: "Don't switch": the ten m
 
 3m. *Notification.* **[Cube infra]** (1 January, 09:29) #209 is live in all six apps. Everything of tonight's goal that doesn't wait for you is done.
 
-Q-e7ca. *Task.* **[3x3 QA]** (1 January, 10:28) Start the video server on your Windows computer, for the benchmark you asked for: open Claude there and type "video server".
-
 3c. *Task.* **[Bandaged 3x3 video]** (1 January, 04:40) The team is closed; app 0.7 is live and all its work is on main. When you have time: are the story, steps and speed right in the 8 drawn films in Drive (#252)?
 
 2z. *Notification.* **[Polaris video]** (1 January, 04:35) The team is closed with the five films unfinished (#155): your computer was still drawing (about 1,450 of 5,132 pictures at 02:58). The star clip with voice (#237) is too large for Drive: when the video is opened again, choose whether it comes through your computer or smaller.
@@ -229,6 +227,8 @@ Answered: (the manager's timer, 31 December: "if message arrive you wake up acco
 Answered: (the home computer, 31 December: it listens by itself, a wait that ends only with a message; no script needed.)
 
 2v. *Task.* **[Bandaged 3x3 guide]** (1 January, 02:25) Its chat is on high effort; the rule is medium. If you didn't choose that, type `/effort medium` in https://claude.ai/code/session_01YRgLpZoBvLyNms6idjkvvi
+
+Q-cbe1. *Question.* **[Designer]** (1 January, 10:40) Which sound when a layer turns: Speed cube, Old cube, Magnetic cube, Soft tick, or a recording of your own cube? The Designer advises Speed cube. Listen: https://claude.ai/artifact/DbnrUrQcbFPk3y35rmcw7J . The clips you asked for, with the cube turning, come in the Designer's chat.
 
 Q-47d1. *Question.* **[All apps]** (1 January, 03:00) More Polaris features you haven't decided on (you skipped it): (1) the whole Tutorial page, (2) "Turn it", a live cube on the first screen, (3) "Is this your cube?" keeps its buttons in view, (4) "take new photos" only when the cube came from photos. Which of them in all apps?
 
