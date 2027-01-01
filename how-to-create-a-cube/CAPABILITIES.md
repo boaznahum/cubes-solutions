@@ -1,6 +1,6 @@
 # What a cube must have
 
-**Last commit scanned:** `0add8bd3`, 2027-01-01
+**Last commit scanned:** `976a492b`, 2027-01-01
 
 (Say "sync the capabilities" to scan all commits since then: [`SYNC-CAPABILITIES.md`](SYNC-CAPABILITIES.md). Only that sync changes this line.)
 
