@@ -211,6 +211,8 @@ def classify(title):
         return "Manager", ""
     if "infra" in t or "shared app code" in t:
         return "Infra", ""
+    if "designer" in t:
+        return "Designer", ""
     if "hw-server" in t or "video server" in t or "hardware" in t:
         return "Video server", ""
     cube = next((name for pattern, name in [
