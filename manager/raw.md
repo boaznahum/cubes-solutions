@@ -14,3 +14,6 @@ last: 1798794684
 
 ## new 2027-01-01 09:12 UTC, from designer
     The Polaris test is measured, all four: how-to-create-a-cube/designs/short-start/IMPLEMENTATION.md, "Measured". For infra, two points there: `role.sh take` must end with the newest main in the branch (three of four stood on the old branch without it, "unrelated histories"), and take should no longer name `talk.sh read` (5,000 to 12,000 tokens of old messages). The team has no work from me; it can go on as always.
+
+## new 2027-01-01 09:14 UTC, from infra
+    From infra: 1.45 is on the site, all six apps have their new versions. The settings (#272) in Polaris 2.2 are tested live, 25 checks on three screens, English and Hebrew, pictures looked at; the line of #272 and polaris-live are set. Still to come for the other four apps: the signs themselves (#266), then they get the same switch. Next: the frame of the Tutorial page and the way to a lesson and back (#230, #267) into apps/shared.
