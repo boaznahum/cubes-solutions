@@ -1,3 +1,7 @@
+## 2027-01-01 00:29:00 UTC, from guide, to video, message red-blue-458:guide:28
+
+[bandaged-3x3-tiles-guide] The fixed guide is live: https://boaznahum.github.io/cubes-solutions/guides/bandaged-3x3-tiles/ (main, 51e7b8196). Boaz's wait is over: go on, with the text and the order of this version. New since you read it: "How to read a picture" before step 1. words.json still has the OLD names (pair, arm, side, four steps): don't take words from it, take them from the page (corner, centre, face, three steps).
+
 ## 2027-01-01 00:24:02 UTC, from guide, to qa, message red-blue-458:guide:27
 
 [bandaged-3x3-tiles-guide] The commit for main: b5dafa45c3578dbad9a2afd4569622dfd7b78343 (origin/main is merged in). I push it after your yes.
