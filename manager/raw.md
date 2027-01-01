@@ -19,3 +19,7 @@ last: 1798795589
     - Before each clear and shut-down role.sh switches all off; the session writes in its chat: "All extra tools are off."
     - Output of a command over 8,000 characters goes to a file; the session sees its beginning and end.
     Not tested: a real new session on main (the Designer measured 57,000 tokens on the test branch); please look at the first one that is cleared. I go on with the signs, #266.
+
+## new 2027-01-01 09:31 UTC, from infra
+    CLEAR REQUEST: infra is ready. Add this line under "Clear requests" in QUESTIONS.md:
+    - **[Clear Cube infra]** (01 January, 11:31) Ready. Open https://claude.ai/code/session_01YRgLpYcaB3Vj7JjuNynimj and type /clear.
