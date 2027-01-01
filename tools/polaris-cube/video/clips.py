@@ -33,7 +33,19 @@ def keep(clip):
     """The pieces in colour where the others are grey; None: all. What a step has finished keeps its colours (#228), as in the guide."""
     if clip == "corner":
         return None
-    return {q for q in P.OUTLINES if q[0] in ("star", "corner")} | {CLIPS[clip]["own"]}
+    out = {q for q in P.OUTLINES if q[0] in ("star", "corner")} | {CLIPS[clip]["own"]}
+    return out | leaves_home(after(P.matrices(60), CLIPS[clip]["before"])) if clip == "elevator" else out
+
+
+def leaves_home(pose):
+    """The leaves that lie at their own corner in their right place."""
+    out, half = set(), P.matrices(60)
+    for q in (q for q in P.OUTLINES if q[0] == "leaf"):
+        c = ("corner", q[1])
+        a = np.linalg.inv(half[c]) @ half[q]
+        if np.allclose(np.linalg.inv(pose[c]) @ pose[q], a, atol=1e-4):
+            out.add(q)
+    return out
 
 
 def look_from(clip):
@@ -134,7 +146,7 @@ def story(clip):
             hold((name, m, floats, m, mark), 1 / FPS)
         end, pose = (names[-1], m, floats, m, tuple(x for x in mark if x[2])), part(1)
         hold(end, 0.3)
-        pics[f"{number:02d}-after"] = pose, None, grey
+        pics[f"{number:02d}-after"] = pose, None, grey and not (clip == "elevator" and number == len(moves))      # all leaves are home then
         now = (f"{number:02d}-after", m, floats, None, marks)
         fade(end, now, 0.3)
         hold(now, REST)
@@ -230,6 +242,11 @@ class Joiner(I.Joiner):
                 line = GUIDE.grown(mask, max(1, round(w * k))) & ~mask & clear
                 im.paste(Image.new("RGBA", im.size, c + (255,)), (0, 0), Image.fromarray((line * round(255 * share)).astype("uint8")))
         return im
+
+    @staticmethod
+    def word(d, x, y, text, unit, shown=255):
+        """The name of a face, larger than in the long films: a clip is looked at on a phone."""
+        d.text((x, y), text, fill=(110, 109, 104, shown), font=G.bold(0.27 * unit), anchor="mm")
 
     def look(self, look, view):
         from PIL import ImageDraw, ImageFont
