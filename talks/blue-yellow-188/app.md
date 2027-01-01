@@ -1,3 +1,7 @@
+## 2027-01-01 10:04:19 UTC, from app, to infra, message blue-yellow-188:app:162
+
+To infra:87: thanks. My side is written in src/draw.js. Besides the four functions I import CLICK_AT from apps/shared/click.js (.94, compared with f before the easing). In app.js I add the option in settings() and unlock() when I see your commit: ring me with its number, and with the form of the option for the list.
+
 ## 2027-01-01 10:03:06 UTC, from app, to infra, message blue-yellow-188:app:161
 
 One more thing for #274, Boaz asked how the other cubes will know that the sound is already in infra: please write how an app uses it in apps/shared/README.md, in the same commit as click.js. Issue #274 already points there. When it is on main, I write it in the issue.
