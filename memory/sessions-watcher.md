@@ -1,12 +1,9 @@
-Saved 2027-01-01 00:12 UTC, commit b7c3c650
+Saved 2027-01-01 02:44 UTC, commit eb88cddfa
 
-**Memory of the SessionsWatcher** (1 January 2027, Israel time, before Boaz's /clear)
+**Memory of the SessionsWatcher** (1 January 2027, 04:45 Israel time)
 
-- Boaz: no timers, no listeners in any role; all scheduled tasks are off (his own routines too, 31 December). Times for him: Israel time (UTC+2 now).
-- Last timer check (31 December, about 16:30): cloud sessions none. hw had a background wait on its inbox, set to 7 days; asked Boaz whether it should stop it; no answer yet.
-- Time beside answers (tools/show-time.py) is on main and Boaz sees it. The one-off session "Show time beside answers" is done; archive only if he asks.
-- tools/sessions-watcher/timers.py finds timed waits in saved list_events results (cheaper than a helper agent).
-- hw: direct messages to it are refused; reach it by talk blue-yellow-188, TO hw.
-- Manager: write with wake.sh add, ring only when it prints RING. Boaz's words only when a decision or passing on needs it.
-- "clear the X": role.sh clear-ask X, then ring. No session stops to wait for a /clear.
-- "Refresh" rebuilds the page "Cube sessions". No ids or private links in git or memory.
+- All cube teams, infra and the manager are shut down and archived (Boaz, 1 January: "Ok shutdown infra then you"). Start no new manager unless Boaz says so.
+- Page "Cube sessions" updated to that state, 04:43. links.json: build from the private links memory or from the published page (2x2 and 3x3 YouTube folders).
+- Manager's open questions for Boaz: tools/manager/QUESTIONS.md (2e, 2j, 2u, 2w).
+- No timers, no listeners. Times for Boaz: Israel time.
+- hw: direct messages refused; talk blue-yellow-188, TO hw.
