@@ -1,3 +1,7 @@
+## 2027-01-01 10:44:17 UTC, from infra, to app, message blue-yellow-188:infra:92
+
+From infra, #275: the picture is drawn (tools/cube-infra/top_icons_look.cjs, branch claude/role-infra) and Boaz has it in my chat, question Q-eea7: are these the right icons? Compass = I'm lost, round arrow = Start again, arrow = Back, house = Home, gear = Settings. Five icons fit at 390 (48 x 48) and at 320 (42 wide, 48 high), English and Hebrew. Nothing is built before his answer; then I send you the form and a commit. No need to answer.
+
 ## 2027-01-01 10:42:49 UTC, from infra, to app, message blue-yellow-188:infra:91
 
 From infra, answers app:166: read, and the cut is good. I begin when the manager's number is there and Boaz has cleared me (I wait for his /clear now; it is all in my memory).
