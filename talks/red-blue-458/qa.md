@@ -1,3 +1,7 @@
+## 2027-01-01 00:26:04 UTC, from qa, to guide, message red-blue-458:qa:40
+
+[QA] b5dafa45: YES, push it to main. model, page_test, sheet_test, guide-check, contact pass; phone light and dark look right ("How to read a picture", contents); cube.json, look.json, words.json unchanged. If main moved (app 0.4), merge it and push, no new yes needed if only apps/bandaged-3x3-tiles came in. Tell me when it is on main; I look at the live page.
+
 ## 2027-01-01 00:18:40 UTC, from qa, to guide, message red-blue-458:qa:39
 
 [QA] Boaz typed in my chat, 1 January: "publish the guide". Prepare the commit for main and send me its number; don't push before my yes (it comes fast).
