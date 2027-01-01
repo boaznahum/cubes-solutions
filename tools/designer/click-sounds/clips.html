@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Click sound clips</title>
+<meta name="claude:search" content="Four short video clips of a turning puzzle cube, each with another click sound: speed cube, old cube, magnetic cube and soft tick. Tap a clip to hear it and choose A, B, C or D. Also: turn sound samples, cube click videos.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1220);--ink:light-dark(#10182b,#eef2fb)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,sans-serif}
+header{background:#0a47b8;color:#fff;padding:18px 16px}header>*,main{max-width:860px;margin-inline:auto}h1{font-size:30px;line-height:1.1;margin-block:0 6px}p{margin-block:0}
+main{padding:16px;display:grid;gap:26px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+figure{margin:0}video{width:100%;aspect-ratio:4/5;display:block;border-radius:12px;background:#fff}figcaption{margin-top:8px}b{font-size:20px}
+</style></head><body>
+<header><h1>Which click do you like?</h1><p>Turn the sound on and tap each clip. The moves are the same in all four: first slow, then fast.</p></header>
+<main>
+<figure><video src="A-speed-cube.mp4" poster="A.jpg" controls playsinline preload="metadata"></video><figcaption><b>A: Speed cube</b> (my advice)<br>A light slide, then a clean plastic clack.</figcaption></figure>
+<figure><video src="B-old-cube.mp4" poster="B.jpg" controls playsinline preload="metadata"></video><figcaption><b>B: Old cube</b><br>Scratchy, with a deep, loose clunk.</figcaption></figure>
+<figure><video src="C-magnetic-cube.mp4" poster="C.jpg" controls playsinline preload="metadata"></video><figcaption><b>C: Magnetic cube</b><br>It lets go with a tick and snaps shut.</figcaption></figure>
+<figure><video src="D-soft-tick.mp4" poster="D.jpg" controls playsinline preload="metadata"></video><figcaption><b>D: Soft tick</b><br>One short, round tick.</figcaption></figure>
+</main>
+<script>{const all=[...document.querySelectorAll('video')];all.forEach(v=>v.addEventListener('play',()=>all.forEach(o=>o!==v&&o.pause())))}</script>
+</body></html>

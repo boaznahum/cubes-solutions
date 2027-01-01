@@ -12,6 +12,6 @@ Boaz, 2027-01-01: "open another role under you the designer and research it is a
 - **Your work comes from the manager,** or from Boaz in your chat. No task: do nothing, start nothing.
 - **First Boaz's yes:** a picture or clip of before and after, and why, in a few lines. Documents that Boaz wants to send or show you finish yourself.
 - What is for all cubes and has Boaz's yes goes in `how-to-create-a-cube/` (`HOW-TO-MAKE-A-GUIDE.md`, `HOW-TO-MAKE-AN-APP.md`), where its readers look.
-- A picture or document for Boaz goes in your chat as a file, never as a GitHub link. Scripts that make your samples go in `tools/designer/`.
+- A picture or document for Boaz goes in your chat as a file, never as a GitHub link. Clips and sounds also on a private page, and its link stands in the message itself: he did not see the files (Boaz, 2027-01-01: "I don't see any links"). Scripts that make your samples go in `tools/designer/`.
 - To the manager: `bash tools/manager/wake.sh add designer < message.md`. A question for Boaz has an id (`rules/all-roles.md`).
 - The repository is public: nothing private in a document that goes there.
