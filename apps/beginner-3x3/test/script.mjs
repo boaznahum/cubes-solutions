@@ -13,7 +13,7 @@ import { sentences } from '../build/voice_list.mjs';
 import { broken } from './rules.mjs';
 const { cases } = readPage(fs.readFileSync(new URL('../../../guides/beginner-3x3/index.html', import.meta.url), 'utf8')), WAYS = { beginner: simple(cases), advanced: cases };
 const N = +(process.argv[2] || 60), show = process.argv[3], bad = {}, used = new Set(), all = new Set(sentences(cases)), sounds = all, wrong = t => { bad[t] = (bad[t] || 0) + 1; };
-const crosses = [];
+const crosses = []; let rows = 0;
 // The arrows: does the algorithm do what they show? And has each algorithm of these cases its arrows, before its first turn?
 const ARROWS = 'corner-in corner-out middle-in middle-out cross-up swap sides places places-none twist'.split(' '), arrowed = {};
 const near = (p, at) => [...at].some(f => Math.hypot(...PLACE[square(at, f)].map((v, i) => v + SPIN[square(at, f)][i] * .6 - p[i])) < 1), centre = p => 'UFR'.split('').find(f => Math.hypot(...PLACE[f + 22].map((v, i) => v * 1.6 - p[i])) < .2);
@@ -63,6 +63,12 @@ for (let n = 0; n < N; n++) {
   if (n % 3 === 2) { const s = script(held(cube), cases, 'advanced'), i = rnd(s.length); cube = s[i].cube; }
   for (const way of Object.keys(WAYS)) {
     const steps = script(held(cube), WAYS[way], way), end = steps[steps.length - 1];
+    // all moves of a row on one page, and what they will do is said before the first of them (#259); only Step 1 goes turn by turn
+    for (const s of steps) if (s.rule && ARROWS.includes(s.rule.case) && s.sequence?.length > 1 && s.turn.length) {
+      rows++; const first = s.acts.findIndex(a => a.move), last = s.acts.findLastIndex(a => a.move), own = s.turn.filter(m => !/^[xyz]/.test(m)).join(' ');
+      if (!s.together || !own.endsWith(s.sequence.join(' '))) wrong(`${way}: a row in pieces in ${s.stage} ${s.rule.case}: ${s.turn.join(' ')} of ${s.sequence.join(' ')}`);
+      if (s.acts.slice(first, last).some(a => typeof a === 'string' || a.marks || a.say && !a.move)) wrong(`${way}: words between the moves of a row in ${s.stage} ${s.rule.case}`);
+    }
     for (const t of broken(steps)) wrong(`${way}: ${t}`);
     arrows(steps, way);
     if (n % 3 !== 2) crosses.push(steps.filter(s => s.stage === 'cross').flatMap(s => s.turn).filter(m => m[0] !== 'y').length);
@@ -116,6 +122,7 @@ console.log(`${begun} cubes with a cross or a layer done already, in every colou
 for (const w of Object.keys(WAYS)) console.log(`${w}: for one cube ${total[w].map(v => Math.round(v / N)).join(' / ')} steps / times Next / turns`);
 console.log(`the white cross of a random cube: ${(crosses.reduce((a, b) => a + b) / crosses.length).toFixed(1)} turns, at most ${Math.max(...crosses)}`);
 if (Math.max(...crosses) > 25) wrong('the white cross needs too many turns');
+console.log(`${rows} rows of moves, each on one page`); if (!rows) wrong('no row of moves was looked at');
 console.log(`arrows, all true: ${Object.entries(arrowed).map(([k, v]) => `${k}: ${v}`).join(', ')}`);
 console.log(`${all.size} sentences with a sound file, ${[...all].filter(t => !used.has(t)).length} not used by these cubes: ${[...all].filter(t => !used.has(t)).slice(0, 12).join(' ')}`);
 console.log(Object.keys(bad).length ? Object.entries(bad).map(([t, n]) => `WRONG ${n} times: ${t}`).join('\n') : 'all right');
