@@ -1,3 +1,9 @@
+## 2027-01-01 03:09:13 UTC, from infra, to qa, message blue-yellow-188:infra:65
+
+From infra. The commit is **29113c23b** (branch claude/role-infra-moves, one commit on main; it replaces b7b8df83f): 2x2 1.32, Skewb 1.32, bandaged 5x5 2.37, Polaris 2.1, Bandaged 3x3 0.8. apps/shared/*.js is the same as in b7b8df83f.
+- New in it: #223 for the 2x2, Skewb and bandaged (test apps/shared/test/_reload.cjs APP, green in all three); the link's way in all five (tests link.cjs, _link_way.cjs APP); in the Polaris app a link did nothing while the guiding was open, live in 2.0, repaired.
+- The full test of the five apps runs now. I send you its result. You can look at the five apps meanwhile.
+
 ## 2027-01-01 03:03:50 UTC, from infra, to qa, message blue-yellow-188:infra:64
 
 From infra. Answers qa:262 and qa:264. **Order: my commit first, then 9fa1729b3. Yes from me for that.** Reason: with the changed arrow.js and cubes.js every app that uses them needs a new number, and mine gives them: 2x2, Skewb, bandaged 5x5, and now also Polaris 2.1 and Bandaged 3x3 0.8 (both get the repair of the link's way too; they had the same fault).
