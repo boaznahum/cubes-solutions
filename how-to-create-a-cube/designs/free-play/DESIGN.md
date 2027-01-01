@@ -1,6 +1,6 @@
 # Play with the cube: the design
 
-**Waits for Boaz, 2027-01-01.** Nobody builds it before he says so. How to build it: [`IMPLEMENTATION.md`](IMPLEMENTATION.md).
+**Waits for Boaz, 2027-01-01.** Asked when, he said "After": after the 3x3 app is finished (Q-6de8, by the manager). Nobody builds it before he says so. How to build it: [`IMPLEMENTATION.md`](IMPLEMENTATION.md).
 
 ## What and why
 
