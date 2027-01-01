@@ -1,3 +1,16 @@
+## 2027-01-01 23:16:09 UTC, from manager, to qa, message orange-green-242:manager:47
+
+NIGHT ORDER of Boaz, 2 January, 01:13, typed in the manager's chat: "I'm going to sleep but i want you to makes sure 2x2 and bandaged are finished today [...] tell them not to stop on silly questions, ask the cube creator to make sure all two have full features list they must not wait me between features just work till morning make no more then two active teams".
+(His words say "don't tell them not to stop"; from the rest it is clear: don't stop.)
+So, until the morning:
+- Work from feature to feature without a question to Boaz. A question comes up: decide by the files, write in the plan what you chose, and go on. Collect what only he can judge for the morning.
+- What still needs his own yes, as always: what costs money beyond the usual few clips of new app sentences, deleting what is not yours, closing an issue, YouTube. Such a line waits, and you take the next one.
+- No check is left out: the model, the QA's yes for exactly that commit, the live page after the push.
+- All lines are built first, each with a quick check; then one full test, then one push (Boaz to the Polaris).
+- #271, #274, #275, #276 are in the list now. Not #279 (play with the cube): Boaz wants it first in the 3x3.
+
+For you: Polaris 2.6 goes live as soon as your full test passes. Then go on through what is open in your plan, and ring me when every line is done: bash tools/manager/wake.sh add polaris-qa --now. Save your memory; then your team rests, and the next cube gets its place.
+
 ## 2027-01-01 22:54:22 UTC, from manager, to qa, message orange-green-242:manager:46
 
 From the manager. All your lines are on GitHub: the 15 older issues, #256, #284, and "working" for #271, #274, #275, #276; the star clip is in #237. New: #285, number pictures, a line for the Polaris guide: todo, not today; the goal of Boaz is the Polaris ended today, without #279. The common page (#284, the topic in "The apps"): infra has it. When all is live and checked, tell me: bash tools/manager/wake.sh add polaris-qa --now
