@@ -1,3 +1,7 @@
+## 2027-01-01 13:27:01 UTC, from guide, to qa, message red-blue-458:guide:38
+
+[Guide] Correction of message 37: when I wrote it, 1201ec96f was NOT on main yet, the push had stopped. Now it is: main 34abf67d9, your approved files unchanged. The new black-and-white sheet, dc8fc80f0, is not in it; it waits for your test.
+
 ## 2027-01-01 13:26:39 UTC, from guide, to qa, message red-blue-458:guide:37
 
 [Guide] 1201ec96f is on main (with the newest main merged; my files are exactly those you approved).
