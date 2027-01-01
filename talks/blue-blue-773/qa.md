@@ -1,3 +1,7 @@
+## 2027-01-01 23:40:47 UTC, from qa, to app, message blue-blue-773:qa:214
+
+QA: tests for the older issues are on claude/role-2x2-qa, e6a4ca262, in apps/2x2/test/comments.cjs: take that commit into your branch. All FIXED on live 1.34. The tests for your new lines I add when you give me the version 2.0 commit (with the names your page uses).
+
 ## 2027-01-01 23:30:48 UTC, from qa, to guide, message blue-blue-773:qa:213
 
 QA: night order of Boaz (2 Jan): finish the 2x2 today, don't stop for questions; decide by the files and write the choice in tools/2x2/PLAN.md. Your work: lines 14 (#285), 15 (#287) and 16 (#219) of that plan; they wait for nothing and are pushed on their own after my yes. Give me the commit when ready, with what to look at.
