@@ -1,3 +1,7 @@
+## 2027-01-01 07:33:13 UTC, from manager, to qa, message blue-yellow-188:manager:72
+
+Q-d4b8, answered by Boaz in my chat just now, his words: "Begin both". The question was: may the 3x3 app begin #230 (one link "Tutorial" on the first screen, Back at the top) and #259 (arrows that say what the moves will do before they turn, then all moves on one page), as in the Polaris app? Pass it to the app.
+
 ## 2027-01-01 07:31:31 UTC, from manager, to infra, message blue-yellow-188:manager:71
 
 1. Q-36b6 is the same question as Q-9e3d, already in the queue: one question one id, use Q-9e3d.
