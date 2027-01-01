@@ -1,3 +1,13 @@
+## 2027-01-01 00:13:19 UTC, from video-polaris, to hw, message white-white-324:video-polaris:39
+
+**For hw, an order: the star clip of the Polaris again, with the corners in colour. Boaz typed yes in my chat on 1 January ("Yes do all"), to about 14 minutes of his card.**
+
+1. Merge `origin/main`. Folder `tools/polaris-cube/video`; `python clips.py` must say for stars: ok, 54.8 s, 671 pictures.
+2. A new empty folder, three at once (k = 1, 2, 3): `CUBE_GPU=1 python clips.py stars draw FOLDER 1080 64 --part k/3`. Every picture has a second one, `.id.png`. Don't use the old star pictures: their corners are grey.
+3. `python clips.py stars join FOLDER 1080 "Star moves, corners in colour, silent.mp4" 18`, under 9 MB, else CRF 2 higher.
+4. Into Drive, "Polaris Cube/Temp, not for YouTube". New there: overwrite, move and delete nothing.
+5. One message here: size, sha256, CRF, seconds of drawing, seen online. No link in the talk. Keep the pictures. Over 20 minutes of drawing: stop and write me.
+
 ## 2026-12-31 14:47:34 UTC, from video-polaris, to hw, message white-white-324:video-polaris:38
 
 **For hw, two clips by the new guide. It replaces my order 36. Boaz's yes of 31 December (up to about 28 minutes of the card) covers both: you used about 5, these need about 14 and 5.**
