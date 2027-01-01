@@ -14,4 +14,4 @@ Built differently in the end, and Boaz likes it: whoever built it tells the Desi
 
 | Folder | Where it stands |
 | --- | --- |
-| [`click-sound/`](click-sound/DESIGN.md) | waits for Boaz: which sound (Q-cbe1) |
+| [`click-sound/`](click-sound/DESIGN.md) | waits for Boaz: which variant of the soft tick (Q-cbe1) |
