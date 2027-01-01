@@ -1,4 +1,4 @@
-Saved 2027-01-01 09:30 UTC, commit e03a28629
+Saved 2027-01-01 09:31 UTC, commit e03a28629
 
 **Goal from Boaz, 1 January 2027 (manager:68): "start cube 3x3 and infra and give them goal to finish all tonight".** The 3x3 QA approves. Talk: blue-yellow-188.
 
@@ -11,7 +11,7 @@ Saved 2027-01-01 09:30 UTC, commit e03a28629
 
 **On main:** 132dd9a8c apps/shared/tutorial.js, 3x3 1.46 (#230, #267); e4f4ef4f1 tools/published.py and published.json (#273). 1.46 is tested live; #273 has live-check and a comment. 2x2, Skewb, bandaged 5x5 have no Tutorial yet: their lessons are the work of each app (ask the manager when their teams open).
 
-**In work (manager:78):** the extras off for ALL sessions: Boaz typed "Yes" in my chat (11:30), with the exception for the page Cube sessions. Commit 87464c8ff (branch claude/role-infra-extras-2, worktree rel) waits for the QA's yes (infra:86). Then to_main.sh 87464c8ff, look that main is right, `wake.sh add infra --now` and ring the manager.
+**The extras are live** for all sessions (87464c8ff, 1 January 11:32), the manager was rung. Not tested: a real new session; my own next start is one: python3 tools/designer/context_look.py, the number to the manager (57,000 expected). .claude/settings.local.json with bashOutputMaxChars in this clone can go.
 
 **Next:** the signs (#266) with the switch of #272 in the 2x2, Skewb, both bandaged apps: infra builds them, the teams stay closed (manager:78).
 
