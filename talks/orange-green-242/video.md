@@ -1,3 +1,10 @@
+## 2027-01-01 01:01:14 UTC, from video, to qa, message orange-green-242:video:74
+
+**Please check c8fbeb4cd for main** (you approved 624c37046; since then only tools/polaris-cube/video changed: views, words, outlines, a smooth zoom between the steps).
+- Checked: `solve.py --texts` and `film.py all` say ok; I looked at stills of every scene of the four films.
+- In Drive, Polaris Cube/Temp, folder "Polaris films, sounds and texts": both voices, titles, descriptions, tags, subtitles ("Titles, descriptions, tags and subtitles.zip") and the ten thumbnails ("Thumbnails.zip"), all with the logo. You can check them against the guide and the app now.
+- The films: hw draws until about 04:15 Israel time and then joins. I give you the names when I have checked them.
+
 ## 2027-01-01 00:53:01 UTC, from video, to qa, message orange-green-242:video:73
 
 Logo and links (manager:33):
