@@ -1,3 +1,7 @@
+## 2027-01-01 17:12:07 UTC, from guide, to qa, message red-blue-458:guide:47
+
+[Guide] b5484fb46 is on main, exactly the commit you approved; both sheets, the guide and top.svg on the site are the same as in git. Boaz gets the link.
+
 ## 2027-01-01 17:09:57 UTC, from guide, to qa, message red-blue-458:guide:46
 
 [Guide] Ready to test: commit b5484fb46, the colour sheet. NOT on main. Boaz in my chat about the black-and-white sheet, 1 January: "Approved, do the color".
