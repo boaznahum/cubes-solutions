@@ -11,12 +11,12 @@ export const PARTS = {
   last: ["R2 B' R2", "R B R'", "U R U' B' R'", "F R2 B R2 F'", "U' R B' R' U", "R2 B U R' U' R'", "R F' U F U' R'", "F U' R U R' F'", "U R' F R F' U'"],
 };
 /** Steps 2 and 3, orange on top. */
-export const LAYER = { loop: "F R U F R' F2 U'", back: "U2 L U' F' L' U' F", front: "U F R U F' U2 R'", top: "R U R' F2 L F L' U' F", swap: "U L F2 R' F L' F2 R F' U'" };
+export const LAYER = { loop: "F R U F R' F2 U'", back: "U2 L U' F' L' U' F", front: "U F R U F' U2 R'", straight: "F' U L F U L' U2", top: "R U R' F2 L F L' U' F", swap: "U L F2 R' F L' F2 R F' U'" };
 /** The whole cube: to the hold of steps 2 and 3, and back */
 export const TO_ORANGE = "y' x'", TO_WHITE = 'x y';
 const [WGR, WGO, YGR, YGO, YBR, YBO, WBR] = ['white-green-red', 'white-green-orange', 'yellow-green-red', 'yellow-green-orange', 'yellow-blue-red', 'yellow-blue-orange', 'white-blue-red'];
 export const PAIRS = [WGR, WGO, YGR, YGO, YBR, YBO, WBR];
-/** A corner after the other: {sub, pair, by: what brings it on, goal: whose home is the place from which it goes home, last: the way home from there} */
+/** A corner after the other: {sub, pair, by: what brings it on, goal: whose home is its home gate (the place from which one move takes it home), or its own home: it needs no gate, last: the way home from the gate} */
 export const PLAN = [
   { stage: 'bottom', sub: '2.1', pair: YGR, by: 'loop', goal: WGO, last: 'back' }, { stage: 'bottom', sub: '2.2', pair: WBR, by: 'loop', goal: WGR, last: 'front' }, { stage: 'bottom', sub: '2.3', pair: YBR, by: 'loop', goal: YBR },
   { stage: 'bottom', sub: '2.4', pair: WGR, by: 'top', goal: YGO, last: 'swap' }, { stage: 'top', sub: '3', pair: WGO, by: 'top', goal: WGO }];
@@ -65,7 +65,7 @@ export function engine(solved) {
     const parts = []; let cube = start.copy();
     const part = (stage, kind, moves = [], more = {}) => { const before = cube.copy(); if (moves.length) cube.turn(moves.join(' ')); parts.push({ stage, kind, before, moves, ...more }); };
     const begin = (stage, more = {}) => { if (!parts.some(p => p.stage === stage && p.sub === more.sub && p.kind === 'begin')) part(stage, 'begin', [], more); };
-    // step 1: white, blue, orange; then the last moves
+    // step 1: the white, the blue, the orange centre; then the single corner
     if (!homeShape(cube)) {
       begin('shape');
       for (const { sub, side, to, by, pictures } of CENTRES) {
@@ -79,6 +79,7 @@ export function engine(solved) {
         if (loose.length) part('shape', 'free', loose, more);
         const m = [side, side + "'", side + '2'].find(x => pointsAt(cube.copy().turn(x), side) === to); part('shape', 'point', [m], more);
       }
+      if (!homeShape(cube)) parts[parts.length - 1].later = true;      // the three centres are right and the single corner isn't in its place yet: that is right
       if (!homeShape(cube)) { const s = PICTURES.last.get(shapeOf(cube)); if (!s) throw new Error('no picture for 1.4'); part('shape', 'picture', s.split(' '), { sub: '1.4' }); }
       if (!homeShape(cube)) throw new Error('step 1 does not end');
       part('shape', 'done');
@@ -93,13 +94,9 @@ export function engine(solved) {
       for (const { stage, sub, pair, by, goal, last } of PLAN) {
         if (atHome(cube, pair)) continue;
         if (stage === 'top' && parts.some(p => p.stage === 'bottom')) part('bottom', 'done');
-        begin(stage); const target = homeOf(cube, goal), first = sub === '2.1' ? 2 : 1, name = k => (last ? `${sub}.${k}` : sub);
-        if (stage === 'bottom') begin(stage, { sub, pair, from: whereIs(cube, pair), to: homeOf(cube, pair), goal: target });
-        if (sub === '2.1' && whereIs(cube, pair) === homeOf(cube, WBR)) {      // this place is not in the loop: with the whole cube turned it is
-          const here = { sub: '2.1.1', pair }; part(stage, 'hold', TO_WHITE.split(' '), { ...here, top: 'white', from: whereIs(cube, pair), to: whereIs(cube.copy().turn(TO_WHITE), pair) });
-          for (let n = 1; n < 3; n++) { go(stage, '2.1.1', 'loop', 'loop', LAYER.loop, pair, null); Object.assign(parts[parts.length - 1], { nr: n, of: 2 }); }
-          part(stage, 'hold', TO_ORANGE.split(' '), { ...here, top: 'orange', from: whereIs(cube, pair), to: whereIs(cube.copy().turn(TO_ORANGE), pair) });
-        }
+        begin(stage); const target = homeOf(cube, goal), first = sub === '2.1' ? 2 : 1, name = k => (last ? `${sub}.${k}` : sub), out = sub === '2.1' && whereIs(cube, pair) === homeOf(cube, WBR);      // out: the one place, beside its home, that is not in the loop: one move straight home
+        if (stage === 'bottom') begin(stage, { sub, pair, from: whereIs(cube, pair), to: homeOf(cube, pair), goal: target, out });
+        if (out) { go(stage, '2.1.1', 'home', 'straight', LAYER.straight, pair, homeOf(cube, pair)); continue; }
         for (let n = 0; whereIs(cube, pair) !== target; n++) { if (n > 5) throw new Error('it is not in the loop'); go(stage, name(first), 'loop', by, LAYER[by], pair, target); }
         if (last) go(stage, name(first + 1), 'home', last, LAYER[last], pair, homeOf(cube, pair));
       }

@@ -228,13 +228,13 @@ const pageOf = (p, lang) => { const r = page(p, lang), seen = l => l.filter(x =>
 let mine = null, parts = [], at = 0, busy = false, moving = false, turned = 0, waits = null, linkedAt = -1;      // linkedAt: the page that a link opened: there the text says that it is an example
 // mine: the kept cube; at: the page; turned: how many of its turns are made; moving: one is made now; waits: after a reload the page waits after so many turns, and goes on from there (#223)
 // The way: parts[0] of a kept cube has its colours and the way it began with; each change after it: {way, from: so many pages stay}. METHOD: pages are counted as this version counts them; a cube kept by an older one begins at its first page
-const METHOD = 2, wayNow = () => mine.parts[mine.parts.length - 1].way;
+const METHOD = 3, wayNow = () => mine.parts[mine.parts.length - 1].way;
 const waysText = l => l.map(p => p.way[0] + (p.from ?? '')).join('-'), waysFrom = (colours, t) => t.split('-').map((x, i) => ({ way: x[0] === 'a' ? 'advanced' : 'beginner', ...(i ? { from: +x.slice(1) } : { colours }) }));
 function build() { parts = mine.lesson ? lesson(mine.lesson, known.E, known.solved) : pagesOf(known.E, unpacked(begun(mine)), mine.parts); bar.jumped = -1; }
 /** Where the reader is, for a reload: also how many turns of the page are made */
 function kept() { if (mine.lesson) { if (!lessons.helping) address(`learn=${mine.lesson}&step=${parts[at].id}`); return; } mine = { ...mine, method: METHOD, at, turned }; own.save(mine); address(`cube=${begun(mine)}.${at * 100 + turned}.${waysText(mine.parts)}`); }
-/** The lesson that helps on this page (#267), beside the cube. Advanced has none: it knows no loop and no circle */
-const helpOn = p => (p.says || p.end || p.stage === 'advanced' || wayNow() === 'advanced' && p.stage !== 'shape' ? null : p.stage === 'shape' ? ['shape', 'The shape'] : p.stage === 'top' || p.name === 'top' || String(p.sub).startsWith('2.4') || p.then === 3 ? ['circle', 'The circle'] : ['loop', 'The loop']);
+/** The lesson that helps on this page (#267), beside the cube. Advanced has none: it knows no loop */
+const helpOn = p => (p.says || p.end || p.stage === 'advanced' || wayNow() === 'advanced' && p.stage !== 'shape' ? null : p.stage === 'shape' ? ['shape', 'The shape'] : p.stage === 'top' || p.name === 'top' || String(p.sub).startsWith('2.4') || p.then === 3 ? ['circle', 'The top loop'] : ['loop', 'The loop']);
 /** The head of the page: its title, its moves (the one that comes now in colour), how far it is, the way, the buttons */
 function paint() {
   const p = parts[at], { title } = pageOf(p, words.lang), sum = l => l.reduce((n, x) => n + x.moves.length, 0), total = sum(parts), done = sum(parts.slice(0, at)) + turned;

@@ -18,62 +18,58 @@ const SAY = {
   en: {
     title: {
       shape: 'Step 1: the shape', bottom: 'Step 2: the bottom layer', top: 'Step 3: the top layer', advanced: 'Step 2: straight home', end: 'Solved',
-      '1.1': 'Step 1.1: White', '1.2': 'Step 1.2: Blue', '1.3': 'Step 1.3: Orange', '1.4': 'Step 1.4: The last moves', '2.1.1': 'Step 2.1.1: into the loop',
-      loop: n => `Step ${n}: the loop`, circle: n => `Step ${n}: the top circle`, home: n => `Step ${n}: home`, corner: (w, p) => `Step ${p.sub}: ${w.corner(p.pair)}`, straight: (w, p) => `Corner ${p.sub} of 5: ${w.corner(p.pair)}`, hold: n => `Before step ${n}: orange on top`,
+      '1.1': 'Step 1.1: the white centre', '1.2': 'Step 1.2: the blue centre', '1.3': 'Step 1.3: the orange centre', '1.4': 'Step 1.4: the single corner', '2.1.1': 'Step 2.1.1: straight home',
+      loop: n => `Step ${n}: the loop`, circle: n => `Step ${n}: the top loop`, gate: n => `Step ${n}: to the home gate`, home: n => `Step ${n}: bring it home`, corner: (w, p) => `Step ${p.sub}: ${w.corner(p.pair)}`, straight: (w, p) => `Corner ${p.sub} of 5: ${w.corner(p.pair)}`, hold: n => `Before step ${n}: orange on top`,
     },
     now: 'Now', goal: 'Goal', todo: 'What to do',
     begin: {
-      shape: () => ['White on top, blue in front, orange on the right.', 'Goal: every tile lies as on the solved cube. The corners\' colours don\'t matter yet.', 'First three centres: white, blue, orange.'],
+      shape: () => ['White on top, blue in front, orange on the right.', 'Goal: every tile lies as on the solved cube. The corners\' colours don\'t matter yet.', 'First three centres: white, blue, orange. Then the single corner.'],
       bottom: () => ['Goal: the four corners with red are home, in the bottom layer.', 'One corner after the other goes home. The three corners without red don\'t matter yet.'],
-      top: () => ['Goal: the white-green-orange corner is home, and the cube is solved.', 'Only the three corners on top are left. When one of them comes home, all three do. So look at one only.'],
+      top: () => ['Goal: the white-green-orange corner is home, and the cube is solved.', 'Its home is in the top loop, so it needs no home gate: the top loop itself brings it home. The other two corners on top come home with it. So look at one corner only.'],
       advanced: () => ['Goal: all corners are home.', 'One corner after the other goes straight home, each with one sequence. By Jaap Scherphuis.'],
     },
     signs: 'Small signs: a tick is home, a cross is not home yet, a lock is finished.',
     story: {
-      '2.1': (w, p) => `Its home is not in the loop. So the loop brings it ${w.at(p.goal)}, and from there one sequence brings it home.`, '2.2': (w, p) => `Its home is not in the loop. So the loop brings it ${w.at(p.goal)}, and from there one sequence brings it home.`,
-      '2.3': () => 'Its home is in the loop. So the loop alone brings it home.', '2.4': (w, p) => `No loop now: it would move a corner that is home. The top circle brings it ${w.at(p.goal)}. From there one sequence brings it home.`,
+      '2.1': (w, p) => (p.out ? 'Two places are not in the loop, and it is in one of them. From here one move takes it straight home.' : `Its home is not in the loop. So it goes through the home gate, ${w.at(p.goal)}: the loop brings it there, and from there one move takes it home.`), '2.2': (w, p) => `Its home is not in the loop. Its home gate is ${w.at(p.goal)}: the loop brings it there, and from there one move takes it home.`,
+      '2.3': () => 'Its home is in the loop, so it needs no home gate: the loop itself brings it home.', '2.4': (w, p) => `No loop now: it would move a corner that is home. The top loop brings it to its home gate, ${w.at(p.goal)}. From there one move takes it home.`,
     },
-    is: (w, p) => `The corner is ${w.at(p.from)}.`, wants: (w, p) => `It is home, ${w.at(p.to)}.`,
+    is: (w, p) => `The corner is ${w.at(p.from)}.`, gate: 'This is the home gate.', out: 'This place is not in the loop.', wants: (w, p) => `It is home, ${w.at(p.to)}.`,
     points: (w, p) => `The ${w.centre(p.side)} centre points ${w.towards(p.at)}.`, stuck: (w, p) => `The ${w.centre(p.side)} centre points ${w.towards(p.at)}, and ${w.face(p.side)} doesn't turn.`,
     pointsTo: (w, p) => `It points ${w.towards(p.to)}.`, turns: (w, p) => `${big(w.face(p.side))} turns.`,
     point: (w, p) => `Turn ${w.face(p.side)} until its centre points ${w.towards(p.to)}.`, free: (w, p) => `Turn ${w.faces(p.moves)}, until ${w.face(p.side)} turns.`, seek: (w, p) => `Turn ${w.faces(p.moves)}, until the single corner lies as in the picture.`, seekGoal: () => 'From there, one sequence makes the cube ready.',
-    never: (w, p) => ({ '1.2': 'Blue can\'t be freed without turning white.', '1.3': 'Orange and green don\'t turn.', '1.4': 'The three centres are right, but not all other tiles.' })[p.sub], ready: () => 'The cube is ready: step 1 is finished.', these: () => 'Do these moves.',
+    never: (w, p) => ({ '1.2': 'Blue can\'t be freed without turning white.', '1.3': 'Orange and green don\'t turn.', '1.4': 'The three centres are right, but the single corner is not in its place.' })[p.sub], ready: () => 'The cube is ready: step 1 is finished.', these: (w, p) => (p.sub === '1.4' ? 'Do these moves.' : 'Do these moves. They also bring the single corner to its place.'), single: () => 'The single corner is in its place: step 1 is finished.', later: 'The single corner is not in its place yet: step 1.4 brings it.',
     hold: () => ['Every tile lies right. White is on top.', 'Orange on top, white in front, blue on the right.', 'Turn the whole cube, no face. The single corner stays there.'],
-    'hold white': (w, p) => [`The corner is ${w.at(p.from)}. This place is not in the loop.`, 'The corner is in the loop.', 'Turn the whole cube: white on top, blue in front. Now the loop runs through other places.'],
-    'hold orange': (w, p) => [`The corner is ${w.at(p.from)}. White is on top.`, 'Orange on top again, white in front.', 'Turn the whole cube back. The corner comes along.'],
-    until: (w, p) => (p.goal === p.home ? `It is home, ${w.at(p.goal)}.` : `It is ${w.at(p.goal)}.`), twice: (w, p) => `The corner is in the loop. This is loop ${p.nr} of 2.`,
-    loop: (w, p) => `Do the loop. It brings the corner ${w.at(p.to)}.`, top: (w, p) => `Do the top circle. It brings the corner ${w.at(p.to)}.`, home: () => 'This sequence brings it home.', on: (w, p) => `This sequence brings it ${w.at(p.to)}. From there the next one brings it home.`,
+    until: (w, p) => (p.goal === p.home ? `It is home, ${w.at(p.goal)}.` : `It is at the home gate, ${w.at(p.goal)}.`),
+    loop: (w, p) => `Do the loop. It brings the corner ${w.at(p.to)}.`, top: (w, p) => `Do the top loop. It brings the corner ${w.at(p.to)}.`, straight: () => 'This sequence brings it straight home.', home: () => 'This sequence brings it home.', on: (w, p) => `This sequence brings it ${w.at(p.to)}. From there the next one brings it home.`,
     after: { point: (w, p) => `The ${w.centre(p.side)} centre points ${w.towards(p.to)}.`, free: (w, p) => `${big(w.face(p.side))} turns.`, seek: () => 'The single corner lies right.', ready: () => 'The cube is ready.', hold: top => `${big(top)} is on top.`, at: (w, p) => `The corner is ${w.at(p.to)}.`, home: (w, p) => `The corner is ${w.at(p.to)}. It is home.` },
     done: { shape: () => ['Every tile lies as on the solved cube. Step 1 is finished.', 'From now on only corners change places.'], bottom: () => ['The four corners with red are home. The bottom layer is ready.'], end: () => ['Your cube is solved!'] },
   },
   he: {
     title: {
       shape: 'שלב 1: הצורה', bottom: 'שלב 2: השכבה התחתונה', top: 'שלב 3: השכבה העליונה', advanced: 'שלב 2: ישר הביתה', end: 'פתורה',
-      '1.1': 'שלב 1.1: לבן', '1.2': 'שלב 1.2: כחול', '1.3': 'שלב 1.3: כתום', '1.4': 'שלב 1.4: המהלכים האחרונים', '2.1.1': 'שלב 2.1.1: אל תוך הלולאה',
-      loop: n => `שלב ${n}: הלולאה`, circle: n => `שלב ${n}: הסבב העליון`, home: n => `שלב ${n}: הביתה`, corner: (w, p) => `שלב ${p.sub}: ${w.corner(p.pair)}`, straight: (w, p) => `פינה ${p.sub} מתוך 5: ${w.corner(p.pair)}`, hold: n => `לפני שלב ${n}: כתום למעלה`,
+      '1.1': 'שלב 1.1: המרכז הלבן', '1.2': 'שלב 1.2: המרכז הכחול', '1.3': 'שלב 1.3: המרכז הכתום', '1.4': 'שלב 1.4: הפינה הבודדת', '2.1.1': 'שלב 2.1.1: ישר הביתה',
+      loop: n => `שלב ${n}: הלולאה`, circle: n => `שלב ${n}: הלולאה העליונה`, gate: n => `שלב ${n}: אל שער הבית`, home: n => `שלב ${n}: מהשער הביתה`, corner: (w, p) => `שלב ${p.sub}: ${w.corner(p.pair)}`, straight: (w, p) => `פינה ${p.sub} מתוך 5: ${w.corner(p.pair)}`, hold: n => `לפני שלב ${n}: כתום למעלה`,
     },
     now: 'עכשיו', goal: 'המטרה', todo: 'מה עושים',
     begin: {
-      shape: () => ['לבן למעלה, כחול מקדימה, כתום מימין.', 'המטרה: כל אריח מונח כמו בקובייה הפתורה. צבעי הפינות עדיין לא חשובים.', 'קודם שלושה מרכזים: לבן, כחול, כתום.'],
+      shape: () => ['לבן למעלה, כחול מקדימה, כתום מימין.', 'המטרה: כל אריח מונח כמו בקובייה הפתורה. צבעי הפינות עדיין לא חשובים.', 'קודם שלושה מרכזים: לבן, כחול, כתום. אחר כך הפינה הבודדת.'],
       bottom: () => ['המטרה: ארבע הפינות עם אדום בבית, בשכבה התחתונה.', 'פינה אחרי פינה הולכת הביתה. שלוש הפינות בלי אדום עדיין לא חשובות.'],
-      top: () => ['המטרה: הפינה לבן-ירוק-כתום בבית, והקובייה פתורה.', 'נשארו רק שלוש הפינות למעלה. כשאחת מהן מגיעה הביתה, שלושתן מגיעות. לכן מסתכלים רק על אחת.'],
+      top: () => ['המטרה: הפינה לבן-ירוק-כתום בבית, והקובייה פתורה.', 'הבית שלה בתוך הלולאה העליונה, ולכן היא לא צריכה שער: הלולאה העליונה עצמה מביאה אותה הביתה. שתי הפינות האחרות למעלה מגיעות איתה. לכן מסתכלים רק על פינה אחת.'],
       advanced: () => ['המטרה: כל הפינות בבית.', 'פינה אחרי פינה הולכת ישר הביתה, כל אחת ברצף אחד. השיטה של Jaap Scherphuis.'],
     },
     signs: 'סימנים קטנים: וי, הפינה בבית. איקס, עדיין לא בבית. מנעול, הפינה גמורה.',
     story: {
-      '2.1': (w, p) => `הבית שלה לא בתוך הלולאה. לכן הלולאה מביאה אותה ${w.at(p.goal)}, ומשם רצף אחד מביא אותה הביתה.`, '2.2': (w, p) => `הבית שלה לא בתוך הלולאה. לכן הלולאה מביאה אותה ${w.at(p.goal)}, ומשם רצף אחד מביא אותה הביתה.`,
-      '2.3': () => 'הבית שלה בתוך הלולאה. לכן הלולאה לבדה מביאה אותה הביתה.', '2.4': (w, p) => `בלי הלולאה: היא תזיז פינה שכבר בבית. הסבב העליון מביא אותה ${w.at(p.goal)}, ומשם רצף אחד הביתה.`,
+      '2.1': (w, p) => (p.out ? 'שני מקומות אינם בלולאה, והיא באחד מהם. מכאן מהלך אחד מביא אותה ישר הביתה.' : `הבית שלה לא בתוך הלולאה. לכן היא עוברת דרך שער הבית, ${w.at(p.goal)}: הלולאה מביאה אותה לשם, ומשם מהלך אחד מביא אותה הביתה.`), '2.2': (w, p) => `הבית שלה לא בתוך הלולאה. שער הבית שלה ${w.at(p.goal)}: הלולאה מביאה אותה לשם, ומשם מהלך אחד מביא אותה הביתה.`,
+      '2.3': () => 'הבית שלה בתוך הלולאה, ולכן היא לא צריכה שער: הלולאה עצמה מביאה אותה הביתה.', '2.4': (w, p) => `בלי הלולאה: היא תזיז פינה שכבר בבית. הלולאה העליונה מביאה אותה אל שער הבית, ${w.at(p.goal)}, ומשם מהלך אחד מביא אותה הביתה.`,
     },
-    is: (w, p) => `הפינה נמצאת ${w.at(p.from)}.`, wants: (w, p) => `היא בבית, ${w.at(p.to)}.`,
+    is: (w, p) => `הפינה נמצאת ${w.at(p.from)}.`, gate: 'זה שער הבית.', out: 'המקום הזה לא בתוך הלולאה.', wants: (w, p) => `היא בבית, ${w.at(p.to)}.`,
     points: (w, p) => `המרכז ${w.centre(p.side)} מצביע ${w.towards(p.at)}.`, stuck: (w, p) => `המרכז ${w.centre(p.side)} מצביע ${w.towards(p.at)}, והפאה ${w.face(p.side)} לא מסתובבת.`,
     pointsTo: (w, p) => `הוא מצביע ${w.towards(p.to)}.`, turns: (w, p) => `הפאה ${w.face(p.side)} מסתובבת.`,
     point: (w, p) => `סובבו את הפאה ${w.face(p.side)} עד שהמרכז שלה מצביע ${w.towards(p.to)}.`, free: (w, p) => `סובבו את הפאה ${w.faces(p.moves)}, עד שהפאה ${w.face(p.side)} מסתובבת.`, seek: (w, p) => `סובבו את הפאה ${w.faces(p.moves)}, עד שהפינה הבודדת מונחת כמו בתמונה.`, seekGoal: () => 'משם, רצף אחד מסיים את הצורה.',
-    never: (w, p) => ({ '1.2': 'אי אפשר לשחרר את הפאה הכחולה בלי לסובב את הלבנה.', '1.3': 'הפאות הכתומה והירוקה לא מסתובבות.', '1.4': 'שלושת המרכזים נכונים, אבל לא כל שאר האריחים.' })[p.sub], ready: () => 'הצורה מוכנה: שלב 1 הסתיים.', these: () => 'עשו את המהלכים האלה.',
+    never: (w, p) => ({ '1.2': 'אי אפשר לשחרר את הפאה הכחולה בלי לסובב את הלבנה.', '1.3': 'הפאות הכתומה והירוקה לא מסתובבות.', '1.4': 'שלושת המרכזים נכונים, אבל הפינה הבודדת לא במקומה.' })[p.sub], ready: () => 'הצורה מוכנה: שלב 1 הסתיים.', these: (w, p) => (p.sub === '1.4' ? 'עשו את המהלכים האלה.' : 'עשו את המהלכים האלה. הם מביאים גם את הפינה הבודדת למקומה.'), single: () => 'הפינה הבודדת במקומה: שלב 1 הסתיים.', later: 'הפינה הבודדת עדיין לא במקומה: שלב 1.4 מביא אותה.',
     hold: () => ['כל אריח מונח נכון. לבן למעלה.', 'כתום למעלה, לבן מקדימה, כחול מימין.', 'סובבו את כל הקובייה, בלי לסובב אף פאה. הפינה הבודדת נשארת במקומה.'],
-    'hold white': (w, p) => [`הפינה נמצאת ${w.at(p.from)}. המקום הזה לא בתוך הלולאה.`, 'הפינה בתוך הלולאה.', 'סובבו את כל הקובייה: לבן למעלה, כחול מקדימה. עכשיו הלולאה עוברת במקומות אחרים.'],
-    'hold orange': (w, p) => [`הפינה נמצאת ${w.at(p.from)}. לבן למעלה.`, 'שוב כתום למעלה, לבן מקדימה.', 'סובבו את כל הקובייה בחזרה. הפינה באה איתה.'],
-    until: (w, p) => (p.goal === p.home ? `היא בבית, ${w.at(p.goal)}.` : `היא נמצאת ${w.at(p.goal)}.`), twice: (w, p) => `הפינה בתוך הלולאה. זאת לולאה ${p.nr} מתוך 2.`,
-    loop: (w, p) => `עשו את הלולאה. היא מביאה את הפינה ${w.at(p.to)}.`, top: (w, p) => `עשו את הסבב העליון. הוא מביא את הפינה ${w.at(p.to)}.`, home: () => 'הרצף הזה מביא אותה הביתה.', on: (w, p) => `הרצף הזה מביא אותה ${w.at(p.to)}. משם הרצף הבא מביא אותה הביתה.`,
+    until: (w, p) => (p.goal === p.home ? `היא בבית, ${w.at(p.goal)}.` : `היא בשער הבית, ${w.at(p.goal)}.`),
+    loop: (w, p) => `עשו את הלולאה. היא מביאה את הפינה ${w.at(p.to)}.`, top: (w, p) => `עשו את הלולאה העליונה. היא מביאה את הפינה ${w.at(p.to)}.`, straight: () => 'הרצף הזה מביא אותה ישר הביתה.', home: () => 'הרצף הזה מביא אותה הביתה.', on: (w, p) => `הרצף הזה מביא אותה ${w.at(p.to)}. משם הרצף הבא מביא אותה הביתה.`,
     after: { point: (w, p) => `המרכז ${w.centre(p.side)} מצביע ${w.towards(p.to)}.`, free: (w, p) => `הפאה ${w.face(p.side)} מסתובבת.`, seek: () => 'הפינה הבודדת מונחת נכון.', ready: () => 'הצורה מוכנה.', hold: top => `${COLOUR[top]} למעלה.`, at: (w, p) => `הפינה נמצאת ${w.at(p.to)}.`, home: (w, p) => `הפינה נמצאת ${w.at(p.to)}. היא בבית.` },
     done: { shape: () => ['כל אריח מונח כמו בקובייה הפתורה. שלב 1 הסתיים.', 'מעכשיו רק פינות מחליפות מקומות.'], bottom: () => ['ארבע הפינות עם אדום בבית. השכבה התחתונה מוכנה.'], end: () => ['הקובייה שלכם פתורה!'] },
   },
@@ -92,14 +88,14 @@ function told(part, lang) {
   const S = SAY[lang], t = S.title, w = said(lang), p = part, three = (now, goal, todo) => [[S.now, now], [S.goal, goal], [S.todo, todo]], plain = l => l.map(x => ['', x]);
   if (p.kind === 'done') return { title: t[p.stage], lines: plain(S.done[p.stage]()) };
   if (p.kind === 'begin') return p.pair ? { title: t.corner(w, p), lines: [[S.now, S.is(w, p)], [S.goal, S.wants(w, p)], ['', S.story[p.sub](w, p)]] } : { title: t[p.stage], lines: [...plain(S.begin[p.stage]()), ...(p.signs ? [['', S.signs, 'signs']] : [])] };
-  if (p.kind === 'hold') return { title: p.sub ? t[p.sub] : t.hold(p.then), lines: three(...(p.sub ? S[`hold ${p.top}`](w, p) : S.hold())), after: S.after.hold(p.top) + (p.pair ? ' ' + S.after.at(w, p) : '') };
+  if (p.kind === 'hold') return { title: t.hold(p.then), lines: three(...S.hold()), after: S.after.hold(p.top) };
   if (p.stage === 'shape') {
     const [now, goal, todo, after] = { free: [S.stuck, S.turns, S.free, S.after.free], point: [S.points, S.pointsTo, S.point, S.after.point], seek: [S.never, S.seekGoal, S.seek, S.after.seek], picture: [S.never, S.ready, S.these, S.after.ready] }[p.kind];
-    return { title: t[p.sub], lines: three(now(w, p), goal(w, p), todo(w, p)), after: after?.(w, p) };
+    return { title: t[p.sub], lines: three(now(w, p), (p.sub === '1.4' ? S.single : goal)(w, p), todo(w, p)), after: after(w, p) + (p.later ? ` ${S.later}` : '') };
   }
-  const after = (p.to === p.home ? S.after.home : S.after.at)(w, p);
-  if (p.kind === 'home') return { title: p.stage === 'advanced' ? t.straight(w, p) : t.home(p.sub), lines: three(S.is(w, p), S.until(w, p), (p.to === p.home ? S.home : S.on)(w, p)), after };
-  return { title: p.sub === '2.1.1' ? t[p.sub] : (p.name === 'top' ? t.circle : t.loop)(p.sub), lines: three(S.is(w, p), p.goal ? S.until(w, p) : S.twice(w, p), S[p.name](w, p)), after };
+  const gate = p.stage !== 'advanced' && p.goal !== p.home, after = (p.to === p.home ? S.after.home : S.after.at)(w, p) + (gate && p.to === p.goal ? ` ${S.gate}` : '');      // gate: the goal of this page is the home gate
+  if (p.kind === 'home') return { title: p.stage === 'advanced' ? t.straight(w, p) : t[p.sub] || t.home(p.sub), lines: three(S.is(w, p) + (p.stage === 'advanced' ? '' : ` ${p.name === 'straight' ? S.out : S.gate}`), S.until(w, p), (p.name === 'straight' ? S.straight : p.to === p.home ? S.home : S.on)(w, p)), after };
+  return { title: (gate ? t.gate : p.name === 'top' ? t.circle : t.loop)(p.sub), lines: three(S.is(w, p), S.until(w, p), S[p.name](w, p)), after };
 }
 /** Where the piece of this page goes: its squares, and a cube on which they have its tiles. A corner: its next place; a centre: the same arm, where it must point; the single corner: where it lies at the end. null: nothing goes anywhere */
 function goal(p, E) {
