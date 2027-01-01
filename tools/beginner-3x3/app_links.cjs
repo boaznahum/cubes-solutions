@@ -26,8 +26,11 @@ const serve = (q, r) => {
       try { await p.waitForFunction(() => !document.getElementById('guide').hidden, null, { timeout: 20000 }); await p.waitForTimeout(1500); } catch { bad.push(`${l.href} opens no page`); await c.close(); continue; }
       await p.screenshot({ path: path.join(out, `app-${String(l.i).padStart(2, '0')}.png`) });
       const text = await p.evaluate(() => document.getElementById('guide').innerText.replace(/\s+/g, ' ').slice(0, 160));
-      const ways = await p.evaluate(() => Object.values(localStorage).flatMap(v => [...v.matchAll(/"way":"(\w+)"/g)].map(m => m[1])));
-      if (ways.includes('advanced')) bad.push(`${l.text} (${l.href.replace(/.*#/, '#')}): the app keeps Advanced for the reader's next cube`);
+      const way = () => p.getAttribute('[data-way][aria-pressed=true]', 'data-way'), asked = /way=advanced/.test(l.href) ? 'advanced' : 'beginner';
+      if (await way() !== asked) bad.push(`${l.text}: opens in ${await way()}, not in ${asked}`);
+      await p.evaluate(() => document.getElementById('choose').click()); await p.waitForSelector('#list button');      // the reader's next cube, from the list
+      await p.evaluate(() => document.querySelector('#list button').click()); await p.waitForFunction(() => !document.getElementById('guide').hidden); await p.waitForTimeout(300);
+      if (await way() !== 'beginner') bad.push(`${l.text} (${l.href.replace(/.*#/, '#')}): the app keeps Advanced for the reader's next cube`);
       lines[l.i] = `${l.text} | ${l.href.replace(/.*#/, '#')} | ${text}`; await c.close();
     }
   };
