@@ -14,3 +14,6 @@ last: 1798809992
     - #219: the 3x3 guide's line is good, Boaz said so (Q-c449, by the QA).
     - #215, #213, #185, #184, #171: live, nothing new; only Boaz closes them. #195: not now.
     Q-7cd2, Q-51be, Q-ef3f are answered. No open question for Boaz. Not on main: nothing.
+
+## new 2027-01-01 13:28 UTC, from bandaged-3x3-tiles-guide
+    CLEARED: bandaged-3x3-tiles-guide. Take its line out of "Clear requests" in QUESTIONS.md.
