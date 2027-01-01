@@ -47,7 +47,7 @@
     "B2": {"side": "green", "en": "the back, a half turn", "he": "הפאה האחורית, חצי סיבוב"}
   },
   "steps": {
-    "shape": {"en": "Step 1: the shape", "he": "שלב 1: הצורה", "goal": {"en": "Every tile lies as on the solved cube. The colours of the pairs don't matter yet.", "he": "כל אריח מונח כמו בקובייה הפתורה. צבעי הזוגות עוד לא חשובים."}},
+    "shape": {"en": "Step 1: the shape", "he": "שלב 1: הצורה", "goal": {"en": "The long and the small tiles make the same pattern as on the solved cube. The colours of the pairs can still be mixed.", "he": "האריחים הארוכים והקטנים יוצרים אותה תבנית כמו בקובייה הפתורה. צבעי הזוגות עוד יכולים להיות מעורבבים."}},
     "white-green": {"en": "Step 2: the two white-green pairs", "he": "שלב 2: שני הזוגות הלבן-ירוק", "goal": {"en": "The white-green-red and the white-green-orange pair are home.", "he": "הזוג לבן-ירוק-אדום והזוג לבן-ירוק-כתום בבית."}},
     "yellow": {"en": "Step 3: two yellow pairs", "he": "שלב 3: שני זוגות צהובים", "goal": {"en": "The yellow-green-orange and the yellow-blue-red pair are home.", "he": "הזוג צהוב-ירוק-כתום והזוג צהוב-כחול-אדום בבית."}},
     "last": {"en": "Step 4: the last three pairs", "he": "שלב 4: שלושת הזוגות האחרונים", "goal": {"en": "The cube is solved.", "he": "הקובייה פתורה."}}
