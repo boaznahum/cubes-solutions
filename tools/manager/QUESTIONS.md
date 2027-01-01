@@ -45,11 +45,13 @@ Answered: (Q-ef3f, 1 January, in the guide's chat: "Yes, push step 4a together w
 
 ## Clear requests
 
-- **[Clear Cube infra]** (1 January, 11:38) Ready. Open https://claude.ai/code/session_01YRgLpYcaB3Vj7JjuNynimj and type /clear.
+- **[Clear Cube infra]** (1 January, 15:03) Ready. Open https://claude.ai/code/session_01YRgLpYcaB3Vj7JjuNynimj and type /clear.
 - **[Clear video server]** (1 January, 11:38) Ready. On your Windows computer, in its Claude window, type /clear.
+- **[Clear Cube manager]** (1 January, 15:20) Ready. Open https://claude.ai/code/session_01YRgLpbsPz4AqibcXk5y3jh and type /clear.
 - **[Clear 3x3 QA]** (1 January, 14:13) Ready. Open https://claude.ai/code/session_01YRgLpZZyBXC1wxDuk7WCpG and type /clear.
 - **[Clear 3x3 app]** (1 January, 14:42) Ready. Open https://claude.ai/code/session_01YRgLpYYNREjEqFyjy3zX7B and type /clear.
 - **[Clear 3x3 guide]** (1 January, 14:45) Ready. Open https://claude.ai/code/session_01YRgLpZk9Mn3kpzFeUeXGtY and type /clear.
+- **[Clear Bandaged 3x3 app]** (1 January, 15:08) Ready. Open https://claude.ai/code/session_01YRgLpbA8HNJTGDemX36ck7 and type /clear.
 - **[Clear SessionsWatcher]** (1 January, 09:28) Ready. Open https://claude.ai/code/session_01YRgLpbjL45Pn46JaxfxZiM and type /clear.
 
 
@@ -111,13 +113,17 @@ Done before: None. (The weekly limit, 16:01 UTC, Boaz: "Don't switch": the ten m
 
 ## The queue: answers, notifications, questions, tasks
 
+3w. *Question.* **[Bandaged 3x3]** Q-ad4d (1 January, 15:13) May #239 (the whole app) and #240 (all the films) be closed? The QA read both: all in them stands in smaller issues. Yes or no.
+
+3v. *Task.* **[Bandaged 3x3 guide]** (1 January, 15:07) Print the black-and-white sheet of the Bandaged 3x3 once: can you read the small letters? (#238)
+
 3u. *Question.* **[All sessions]** Q-d863 (1 January, 14:48) You said in the 3x3 guide's chat that the saved memory of a session should hold only what is open, and be empty when all work is done. For all sessions, or only for the 3x3 guide? My suggestion: for all.
 
 3s. *Question.* **[Bandaged 5x5 app]** Q-4876 (1 January, 14:33) Its yellow cross follows the 3x3 guide. Shall its Beginner, too, use only `F U R U' R' F'` for all cases, as in the 3x3 (#278)? Yes or no. Its team is closed.
 
 3t. *Question.* **[Polaris video]** Q-2f50 (1 January, 14:35) The star clip with voice (#237, #228) is 7.8 MB, too large for the Drive connection: through your computer, or a bit smaller?
 
-3q. *Question.* **[All cubes]** Q-ea3d (1 January, 14:12) Arrows that show only the piece you follow, not all the pieces that the sequence moves (as in #277): also in the 3x3 step 4b (the swap moves corners too), the 3x3 app steps 2 and 6, the pictures of the cases in the Bandaged 3x3 guide, and a little in the 2x2 app. Shall they show all the pieces too, or stay? My suggestion: step 4b of the 3x3 first, the others stay.
+3q. *Question.* **[All cubes]** Q-ea3d (1 January, 14:12) Arrows that show only the piece you follow, not all the pieces that the sequence moves (as in #277): also in the 3x3 step 4b (the swap moves corners too), the 3x3 app steps 2 and 6, the pictures of the cases in the Bandaged 3x3 guide, and a little in the 2x2 app. Shall they show all the pieces too, or stay? My suggestion: step 4b of the 3x3 first, the others stay. The same for the outlines: the loop of the Bandaged 3x3 moves five corners, and only the one of the step has a pink outline. All five, or stay?
 
 3r. *Notification.* **[3x3 guide]** (1 January, 14:24) The new pictures of the yellow cross are live (#277): https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/#yellow-cross-4a-yellow-up-on
 
