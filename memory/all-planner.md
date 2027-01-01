@@ -1,3 +1,3 @@
-Saved 2027-01-01 09:52 UTC, commit 85255c32
+Saved 2027-01-01 09:54 UTC, commit bf31b318
 
-Talk with Boaz, all cubes. 1 Jan: his rule "open issue for all cubes" when he says it (part of the skill). Opened #274 click sound, noted only, NOT to be started; manager told (orange-yellow-437:creator:1) to write the rule and put #274 in CAPABILITIES. Gaps between apps not discussed yet.
+Role all-planner: talk with Boaz about all cubes; no go, nothing planned. Done 1 Jan: #274 "All apps: click sound" opened, noted only, NOT to be started; manager told (orange-yellow-437:creator:1), #274 is in CAPABILITIES. His rule "open issue for all cubes when I say it" is with the manager (queue: a rule to confirm), not yet in the skill. He tells app sessions "sync issues" himself. Not discussed yet: gaps between the apps (#258-#272). He asked by voice why context went fast to 93k (start instructions, tool lists, lists and rules read).
