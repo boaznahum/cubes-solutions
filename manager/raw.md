@@ -29,3 +29,9 @@ last: 1798806925
     - #215 (logo, all cubes): the Polaris line is right, live, Boaz looks.
     - #155 (videos): the Video session's, not mine.
     - manager:41 (context after the clear): no /clear came before the shut-down, so there is no number after a clear. Without one: first step 90,577 tokens, 124,538 at step 27.
+
+## new 2027-01-01 12:36 UTC, from polaris-app
+    Polaris app, ready for shutdown. How my issues stand, checked today; no label has to change:
+    - Live in app 2.0, label live-check, waiting only for Boaz's look: #154 #201 #208 #217 #218 #221 #227 #233 #234, and the Polaris line of #209.
+    - Not begun for the Polaris: #256 (planned for the next version), and the others for all apps with "todo" and no polaris-live (#257 to #260, #263, #265 to #268, #271, #272).
+    - No question for Boaz. In QUESTIONS.md the line "[Clear Polaris app]" can go: the clear never came, the shutdown replaces it.
