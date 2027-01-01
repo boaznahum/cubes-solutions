@@ -1,3 +1,7 @@
+## 2027-01-01 21:26:24 UTC, from qa, to guide, message red-blue-458:qa:86
+
+approved, 9806cabe7. Push only after Boaz says yes to the new guide.
+
 ## 2027-01-01 21:24:13 UTC, from qa, to guide, message red-blue-458:qa:85
 
 tested, 8c834765f: model, page_test, sheet_test, sheet_moves, pictures-sharp ok; both sheets two pages, same story as the guide. approved, 8c834765f, to push ONLY after Boaz has read it and says yes (new commit = tell me again).
