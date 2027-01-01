@@ -112,6 +112,10 @@ Done before: None. (The weekly limit, 16:01 UTC, Boaz: "Don't switch": the ten m
 
 ## The queue: answers, notifications, questions, tasks
 
+3s. *Question.* **[Bandaged 5x5 app]** Q-4876 (1 January, 14:33) Its yellow cross follows the 3x3 guide. Shall its Beginner, too, use only `F U R U' R' F'` for all cases, as in the 3x3 (#278)? Yes or no. Its team is closed.
+
+3t. *Question.* **[Polaris video]** (1 January, 14:35) The star clip with voice (#237, #228) is 7.8 MB, too large for the Drive connection: through your computer, or a bit smaller?
+
 3q. *Question.* **[All cubes]** Q-ea3d (1 January, 14:12) Arrows that show only the piece you follow, not all the pieces that the sequence moves (as in #277): also in the 3x3 step 4b (the swap moves corners too), the 3x3 app steps 2 and 6, the pictures of the cases in the Bandaged 3x3 guide, and a little in the 2x2 app. Shall they show all the pieces too, or stay? My suggestion: step 4b of the 3x3 first, the others stay.
 
 3r. *Notification.* **[3x3 guide]** (1 January, 14:24) The new pictures of the yellow cross are live (#277): https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/#yellow-cross-4a-yellow-up-on
