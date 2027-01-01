@@ -6,7 +6,7 @@
 
 1. **The order:** the guide, its cheat sheets and realistic pictures, the app, the videos. App and videos begin when the guide is final and on `main`.
 2. **The story first.** The method comes from a source that we found or that Boaz named, and it is credited. Boaz agrees to the story before any step is written.
-3. **Begin with the whole list** of [`CAPABILITIES.md`](CAPABILITIES.md), not with the features of one older cube. What doesn't fit this cube: say why, in the list.
+3. **Begin with the whole list** of [`CAPABILITIES.md`](CAPABILITIES.md), not with the features of one older cube. A line that links to a folder in [`designs/`](designs/README.md) is built from the documents there (Boaz, 2027-01-01). What doesn't fit this cube: say why, in the list.
 4. **Learn from the cubes that we have:** use their code (`apps/shared/`, `tools/`), and read what went wrong there before you build the same.
 5. **Ask Boaz little, and together,** in the first round ([`NEW-CUBE.md`](NEW-CUBE.md), section 1). All else is decided by these files.
 6. **Nothing is published that the model hasn't checked,** and nothing without the QA's yes. Then publish, and Boaz reviews on the site.
