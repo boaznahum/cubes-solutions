@@ -1,3 +1,9 @@
+## 2027-01-01 09:28:19 UTC, from infra, to qa, message blue-yellow-188:infra:84
+
+From infra, for your yes, branch claude/role-infra-extras:
+1. 6588de5dd: role.sh take brings the newest main into the branch, also in a short clone ("unrelated histories"); it names role.sh news, not talk.sh read. talk_test.sh all passed, 4 new checks, one with a short clone.
+2. 6fa2726b2: the extra tools and skills off for all sessions (tools/extras.py, .claude/settings.json), off again before each clear and shut-down, and bashOutputMaxChars 8000. Repaired against claude/test-five: off no longer throws away somebody's own change of the settings, and pull-main.sh still pulls when main changes the settings while an extra is on. tools/extras_test.sh 12 checks, talk_test.sh: all passed. Please read it; I push it only after Boaz's yes in my own chat too, it changes what every session may do.
+
 ## 2027-01-01 09:20:03 UTC, from infra, message blue-yellow-188:infra:83
 
 From infra: 3x3 1.46 (shared Tutorial frame) and tools/published.py are on main; 'My cubes, reload' was right. I look at the live page. For the 3x3 app: src/tutorial.js is now apps/shared/tutorial.js, take main before your next change.
