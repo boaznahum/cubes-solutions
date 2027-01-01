@@ -50,6 +50,7 @@ Nothing.
 - **[Clear Polaris video]** (1 January, 11:39) Ready. Open https://claude.ai/code/session_01YRgLpagtBT3wgR2z9RX9AN and type /clear.
 - **[Clear video server]** (1 January, 11:38) Ready. On your Windows computer, in its Claude window, type /clear.
 - **[Clear 3x3 QA]** (1 January, 12:42) Ready. Open https://claude.ai/code/session_01YRgLpZZyBXC1wxDuk7WCpG and type /clear.
+- **[Clear 3x3 app]** (1 January, 12:58) Ready. Open https://claude.ai/code/session_01YRgLpYYNREjEqFyjy3zX7B and type /clear.
 - **[Clear SessionsWatcher]** (1 January, 09:28) Ready. Open https://claude.ai/code/session_01YRgLpbjL45Pn46JaxfxZiM and type /clear.
 
 
@@ -111,7 +112,7 @@ Done before: None. (The weekly limit, 16:01 UTC, Boaz: "Don't switch": the ten m
 
 ## The queue: answers, notifications, questions, tasks
 
-3o. *Question.* **[Cube designer]** Q-6de8 (1 January, 12:33) "Play with the cube" in the apps, in three steps: 1 buttons with the moves, 2 look round the cube with a finger beside it, 3 turn the layers with a finger. The design is ready. Shall the teams build it? Yes or no. The designer shows you the working sample: https://claude.ai/code/session_01YRgLpZGP1sXCBeemPmAeeZ
+Answered: (Q-6de8, free play, 1 January, in the 3x3 app's chat: "After": nobody builds it now, it comes after the 3x3 app is finished. To the designer.)
 
 3e. *Notification.* **[SessionsWatcher]** (1 January, 04:46) Its chat is on low effort; the rule is medium. If you didn't choose that, type `/effort medium` in https://claude.ai/code/session_01YRgLpbjL45Pn46JaxfxZiM
 
@@ -123,7 +124,9 @@ Done before: None. (The weekly limit, 16:01 UTC, Boaz: "Don't switch": the ten m
 
 3l. *Notification.* **[All apps]** (1 January, 09:30) Opened #271, as you asked in the 3x3 app: the smooth zoom for the other cubes. Infra says for which it fits.
 
-3n. *Notification.* **[3x3 app]** (1 January, 11:22) 1.46 is live: the Tutorial with "Skip" (#230), the signs on the pieces (#266), lessons from the help (#267), the switch in the settings (#272), #259. Two small things to look at: step 6, the four top edges keep the "finished" lock after a top turn; step 4, the arrows half cover two crosses. https://boaznahum.github.io/cubes-solutions/apps/beginner-3x3/
+3p. *Notification.* **[3x3 app]** (1 January, 13:30) 1.48 is live: the click when a layer turns (#274), icons at the top with the gear (#275), Back stays in sight in the list of ready cubes (#256). Not tried on a real phone. https://boaznahum.github.io/cubes-solutions/apps/beginner-3x3/
+
+3n. *Notification.* **[3x3 app]** (1 January, 11:22) 1.46 is live: the Tutorial with "Skip" (#230), the signs on the pieces (#266), lessons from the help (#267), the switch in the settings (#272), #259. One small thing to look at: step 4, the arrows half cover two crosses. https://boaznahum.github.io/cubes-solutions/apps/beginner-3x3/
 
 3m. *Notification.* **[Cube infra]** (1 January, 09:29) #209 is live in all six apps. Everything of tonight's goal that doesn't wait for you is done.
 
@@ -245,7 +248,7 @@ Q-d4b5. *Question.* **[Infra]** (1 January, 11:18) The YouTube link of the 2x2 v
 
 Q-47d1. *Question.* **[All apps]** (1 January, 03:00) More Polaris features you haven't decided on (you skipped it): (1) the whole Tutorial page, (2) "Turn it", a live cube on the first screen, (3) "Is this your cube?" keeps its buttons in view, (4) "take new photos" only when the cube came from photos. Which of them in all apps?
 
-Q-c449. *Question.* **[3x3 guide]** (1 January, 10:10) Are the links "▶" under the pictures good (#219)? They open the app with a ready cube at that step. https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/
+Answered: (Q-c449, #219, 1 January: "Links are good": the links in the 3x3 guide.)
 
 Answered: (2x, 1 January: "Infra may begin": #263, #231, #257, #260; the 3x3 is the model for #230 and #259.)
 

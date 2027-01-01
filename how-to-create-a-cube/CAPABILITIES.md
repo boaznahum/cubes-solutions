@@ -59,7 +59,7 @@
 | "Scramble a cube": the moves to do on a solved cube, and "Another" (#76) | yes | yes | yes | yes | yes | yes |
 | "My cubes" with names, there also when the list is empty; the last cube (#5, #20) | yes | yes | yes | yes | yes | yes |
 | In "My cubes", Back stands at the top of the list, not at the bottom (Boaz, 2026-12-28, #204) | yes | yes | yes | yes | yes | yes |
-| In the list of ready cubes too, and it stays there while the list moves (Boaz, 2027-01-01, #256) | todo | yes | yes | yes | todo | yes |
+| In the list of ready cubes too, and it stays there while the list moves (Boaz, 2027-01-01, #256) | yes | yes | yes | yes | todo | yes |
 | "Which one is your cube?": when the photos fit more than one cube, the app never chooses: it shows them all, on one screen, and the reader taps theirs; it comes only then. Up to four cubes: all at once. More: first the yellow and the blue face together, each layout once, then the next two faces, until one cube is left (Boaz, 2026-12-25). **On an odd cube (3x3, 5x5) a face is always named by its middle square**, which is the colour of the face, in the words and in the picture; never by the squares or tiles beside it: they are not all of one colour. An even cube (2x2, 4x4) has no middle square: ask Boaz how to name its faces, before you build it (Boaz, 2026-12-25) (#53, #55, #57, #58, #59, #60, #64) | yes | yes | yes | yes | yes | no: no two of its cubes look alike (`test/all_cubes.mjs`) |
 | The same question says first "Your photos are read. More than one cube fits them.", and has "None of these" beside "Back": a page with three things to do, then "Look again" or "New photos"; all of it on one screen, also at 320 x 568 (#145); shared code: `apps/shared/none.js` | yes | yes | yes | yes | yes | no: no two of its cubes look alike (`test/all_cubes.mjs`) |
 | "Save" on the page "Is this your cube?", in the row with "Back" and "Yes, start": it opens the field for the name, OK and Cancel lead back, and a saved cube shows ✅ on the button; it is in "My cubes" also when it is never started (#50, #51, #52) | yes | yes | yes | yes | yes | yes |
@@ -144,10 +144,11 @@
 | On a phone held sideways all fits: the first screen, the photos, "Is this your cube?" (#263) | yes | yes | yes | yes | yes | #263 |
 | An arrow from the piece to its place, before the moves (#265) | yes | #265 | #265 | #265 | yes | #265 |
 | Small signs on pieces: done, wrong, safe (#266) | yes | #266 | #266 | #266 | yes | #266 |
+| The lock and the tick on a piece travel with it while the cube turns (Boaz, 2027-01-01, #276; not to be started before his word) | todo | todo | todo | todo | todo | todo |
 | Help lessons beside the cube during a step, which return to it (#267) | yes | #267 | #267 | #267 | yes | #267 |
 | A settings icon, with a switch for the signs on pieces, on by default (#272) | yes | #272 | #272 | #272 | yes | #272 |
-| A click when a layer turns: in the settings a switch for on and off, and while it is on, a choice of nine soft sounds (Boaz, 2027-01-01, #274) ([design](designs/click-sound/DESIGN.md), [how to build it](designs/click-sound/IMPLEMENTATION.md)) | todo | todo | todo | todo | todo | todo |
-| Icons at the top of the guiding in place of the links "I'm lost", "Start again", "Back" and "Home", with the settings icon beside them (Boaz, 2027-01-01, #275) | todo | todo | todo | todo | todo | todo |
+| A click when a layer turns: in the settings a switch for on and off, and while it is on, a choice of nine soft sounds (Boaz, 2027-01-01, #274) ([design](designs/click-sound/DESIGN.md), [how to build it](designs/click-sound/IMPLEMENTATION.md)) | yes | todo | todo | todo | todo | todo |
+| Icons at the top of the guiding in place of the links "I'm lost", "Start again", "Back" and "Home", with the settings icon beside them (Boaz, 2027-01-01, #275) | yes | todo | todo | todo | todo | todo |
 | The cube shows the best view for each step (#268) | yes | #268 | #268 | #268 | yes | #268 |
 | A smooth zoom when the hidden faces appear or disappear, without a jump (#271) | yes | #271 | #271 | #271 | #271 | #271 |
 
