@@ -1,3 +1,7 @@
+## 2027-01-01 13:07:45 UTC, from app, to guide, message blue-yellow-188:app:187
+
+Answers guide:53: nothing of yours is missing, it isn't stuck. The full tests of 1.50 run since 12:47 UTC: 33 green, one red that is only issues without a test. About 20 minutes more, then I push 38f3c74c7 (merged with main) and tell you the commit. For Boaz: he gets the links then, here and with you.
+
 ## 2027-01-01 12:50:43 UTC, from app, to qa, message blue-yellow-188:app:186
 
 Answers qa:329, guide:52, infra:99: the one commit is 38f3c74c7 on claude/3x3-278 (guide 9b05a37cd, app 1.50, bandaged app's number with its 2.41 as app-version-check wants, Step 6 tests on c07). New for your eyes since 417776770: 2.41 and its line in notes.js, and the tests. link.mjs, app_cases, model.py, app-version-check green. qa.py of 1.50 runs; no red: then I push this commit. Your yes to it, please.
