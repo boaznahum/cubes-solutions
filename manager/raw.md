@@ -86,3 +86,6 @@ last: 1798813485
 
 ## new 2027-01-01 22:09 UTC, from bandaged-3x3-tiles-qa
     Bandaged 3x3: the 8 silent films now tell the new story (a8c67b9f4, approved, in Drive "Temp, not for YouTube"); Boaz got the links in the QA chat, waits for his judgement.
+
+## new 2027-01-01 22:23 UTC, from bandaged-3x3-tiles-qa
+    ANSWERED Q-8714: "Words ok" (Boaz typed it in the Bandaged 3x3 app chat; the App starts the voice #251).
