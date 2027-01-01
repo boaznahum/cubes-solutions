@@ -2,8 +2,9 @@
 import { squares } from './cube.js';
 const HIDDEN = 'LBD', OUT = 2.75, C30 = Math.cos(Math.PI / 6);      // OUT: so far out the hidden faces float, as in render.js
 const hidden = at => squares(at).map(id => id[0]).filter(f => HIDDEN.includes(f));
-/** The faces for these outlines: a piece that the page speaks of shows all its colours; a place only if nothing of it is seen on the cube. */
-const of = marks => marks.filter(m => m.at).flatMap(m => { const l = hidden(m.at); return m.colour === 'orange' || l.length === m.at.length ? l : []; });
+/** The faces for these outlines: a piece that the page speaks of shows all its colours; a place only if nothing of it is seen on the cube.
+ *  The yellow cross (4a): only the back. Its moves take the back edge along, never the left one, and the small picture of the result has the room at the left. */
+const of = (marks, s) => marks.filter(m => m.at).flatMap(m => { const l = hidden(m.at); return m.colour === 'orange' || l.length === m.at.length ? l.filter(f => s.stage !== 'up' || f === 'B') : []; });
 const KNOWN = new WeakMap();
 /** For each page of the guiding: the hidden faces, 'LD' ... ''. They change only where a new piece begins (BEGINS), never while it is on its way. */
 const BEGINS = (s, was) => s.stage !== was.stage || s.round !== was.round;
@@ -11,7 +12,7 @@ export function needed(steps) {
   if (steps[0]?.lesson) return steps.map(s => s.faces);                // a lesson says itself what it needs (lesson.js)
   if (KNOWN.has(steps)) return KNOWN.get(steps);
   const runs = []; steps.forEach((s, i) => { if (!i || BEGINS(s, steps[i - 1])) runs.push({ pages: [], faces: new Set(), marked: false }); const r = runs[runs.length - 1]; r.pages.push(i);
-    const lists = [s.before, ...s.acts.filter(a => a.marks).map(a => a.marks)]; if (lists.some(l => l.length)) r.marked = true; lists.forEach(l => of(l).forEach(f => r.faces.add(f)));
+    const lists = [s.before, ...s.acts.filter(a => a.marks).map(a => a.marks)]; if (lists.some(l => l.length)) r.marked = true; lists.forEach(l => of(l, s).forEach(f => r.faces.add(f)));
     if (s.stage === 'start') { r.fixed = true; [...HIDDEN].forEach(f => r.faces.add(f)); } if (s.done) r.fixed = true; });      // the reader compares the whole cube; the solved one needs nothing
   // a page that speaks of no piece goes with its neighbour: the words of a step with its first piece, the words at its end with the last one
   runs.forEach((r, k) => { if (r.marked || r.fixed) return; const first = steps[r.pages[0]], on = runs.slice(k + 1).find(x => x.marked && steps[x.pages[0]].stage === first.stage), back = runs.slice(0, k).reverse().find(x => x.marked); const like = first.over ? back || on : on || back; if (like) r.faces = like.faces; });

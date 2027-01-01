@@ -272,7 +272,7 @@ drawing.sound = { slide: ms => voice.on && click.slide(ms), click: quiet => voic
 /** In a tap: the browser lets the voice and the click of a turn (#274) be heard from now on. */
 const wake = () => { voice.unlock(); click.unlock(); };
 drawing.signed = set.now.signs;
-drawing.free = () => { const o = $('cubebox').getBoundingClientRect(); return [...['pace', 'movesBtn'].map($), lessons.box].filter(e => e && e.offsetWidth).map(e => e.getBoundingClientRect()).map(r => [r.left - o.left, r.top - o.top, r.right - o.left, r.bottom - o.top]); };
+drawing.free = () => { const o = $('cubebox').getBoundingClientRect(); return [...['pace', 'movesBtn', 'after'].map($), lessons.box].filter(e => e && e.offsetWidth).map(e => e.getBoundingClientRect()).map(r => [r.left - o.left, r.top - o.top, r.right - o.left, r.bottom - o.top]); };
 // The steps are made from parts (way.js).
 let parts = [], from = 'photos', steps = [], at = 0, busy = false, moving = false, turned = 0, waits = null;      // turned: turns of this screen that the drawing has made; moving: it makes one now; waits: after a reload in the middle of a page: go on after so many turns
 const wayNow = () => parts[parts.length - 1].way;
@@ -353,7 +353,15 @@ function ways() {
   const s = steps[at], then = pending(parts, steps, at); document.querySelectorAll('[data-way]').forEach(b => b.setAttribute('aria-pressed', b.dataset.way === wayNow()));
   $('part').textContent = then ? T(`${then === 'advanced' ? 'Advanced' : 'Beginner'} starts after ${['cross', 'corners', 'middle'].includes(s.stage) ? 'this piece' : 'these moves'}.`) : at === linkedAt ? T('This is an example.') : at === bar.jumped ? T('Your cube must look like this now.') : [s.name, s.sum].filter(Boolean).map(T).join(' · ');
 }
+/** A row of the yellow cross: beside the cube stands a small one, as it is after these moves. Its room is kept in all of 4a, so the cube doesn't jump. */
+const result = new Drawing($('afterCube'), true);
+function after(s) {
+  const box = $('after'), row = s.stage === 'up' && s.sequence?.length > 1; if (box.hidden !== (s.stage !== 'up')) { box.hidden = !box.hidden; drawing.sat = null; }
+  box.style.visibility = row ? '' : 'hidden'; if (!row) return;
+  result.matters = matters(s) || null; result.show(s.after);
+}
 function paint(s) {
+  after(s);
   const taught = inLesson(); $('guide').classList.toggle('taught', taught); $('lostBtn').hidden = $('again').hidden = taught; $('lesson').textContent = taught ? T(LESSONS[s.lesson]) : '';
   if (lessons.beside(lessons.helping ? [{ text: 'To your step', tap: lessons.leave }] : taught ? (s.lesson === 'puzzle' ? [{ text: 'Skip intro', tap: () => go(pageAt(steps, 'moves')) }] : []) : s.done ? [] : [s.stage === 'twist' ? { text: 'Looks broken?', tap: () => lessons.help('broken') } : { text: 'Read the moves', tap: () => lessons.help('moves') }])) drawing.sat = null;      // other buttons: another room for the cube. One at a time: with two the cube gets too small on a small phone
   const [n, title1, anchor] = STAGES[s.stage] || [], name = inColour(title1, s.base);
