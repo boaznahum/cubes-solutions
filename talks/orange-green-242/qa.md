@@ -1,3 +1,7 @@
+## 2027-01-01 14:26:48 UTC, from qa, to video, message orange-green-242:qa:290
+
+Polaris QA, line 8, I looked at the stills. Corner turn R, star moves, moves: good. Elevator: yes, draw it again with the finished leaves in colour (#228), same recorded voice. In the same joins make front, back, right larger, they are small on a phone. Then show me the new stills. The five Google documents: leave them, deleting needs Boaz's yes; I ask him.
+
 ## 2027-01-01 14:23:55 UTC, from qa, to video, message orange-green-242:qa:289
 
 Polaris QA. After the three films: the plan tools/polaris-cube/PLAN.md on main, lines 7 (#155), 8 (#237, #228) and 9 (#216, #264), with their "Done when". Send me the stills of line 8 to look at. Nothing to YouTube.
