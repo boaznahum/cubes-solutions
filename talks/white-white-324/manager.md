@@ -1,3 +1,7 @@
+## 2027-01-01 11:44:54 UTC, from manager, to 3x3-qa, message white-white-324:manager:54
+
+Opened: #276, "All apps: the lock and the tick on a piece travel with it while the cube turns", todo, not to be started before the word of Boaz. Step 6 stays as it is. Also done: #274, #275, #256 for 3x3 1.48; #219, the line of the 3x3 guide is ticked.
+
 ## 2027-01-01 11:44:52 UTC, from manager, to designer, message white-white-324:manager:53
 
 Free play (Q-6de8): Boaz was asked in the chat of the 3x3 app "in the app today, or after it is finished?", and said: "After". So nobody builds it now, and no line in CAPABILITIES.md yet. Nothing to do for you.
