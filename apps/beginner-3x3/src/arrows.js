@@ -42,10 +42,17 @@ function along(a, b) {
   const face = [...'FRLB'].find(f => a.includes(f) && b.includes(f)), far = 'LB'.includes(face) ? OUT : 0, n = SPIN[square(a, face)];
   return bow(a, b, face, -.12, .1).map(p => p.map((v, i) => v + n[i] * far));
 }
+/** The way of one colour of an edge of the top: from its square at a to its square at b, out round the cube; to the other side of the top: round by the left, clear of the two other ways. */
+function go(a, fa, b, fb) {
+  const at = (p, f) => [0, 1, 2].map(i => [...p].reduce((s, x) => s + N[x][i], 0) + N[f][i] * .62), s = at(a, fa), e = at(b, fb), over = N[a[1]].every((v, i) => v === -N[b[1]][i]), tops = [fa, fb].filter(f => f === 'U').length;
+  const side = over ? [-1.1, 0, 0] : N[a[1]].map((v, i) => v + N[b[1]][i]), [wide, high] = tops === 2 ? [.75, .3] : over ? [1, .9] : tops ? [.25, .95] : [.55, .7];
+  const c = s.map((v, i) => (v + e[i]) / 2 + (i === 1 ? high : side[i] * wide)), cut = (x, f) => x.map((v, i) => v + (c[i] - v) * f);
+  return curve(cut(s, fa === 'B' ? .3 : .08), c, cut(e, .06));      // (a yellow at the back is not seen: the arrow begins where it comes over the edge)
+}
 /** The corner at the bottom front right goes up to its place, white from this face to the top: beside the edge of the cube. */
 const rise = face => { const i = face === 'R' ? 0 : 2, put = (x, y) => { const p = [1, y, 1]; p[i] = x; return p; }; return curve(put(1.62, -1), put(1.95, 1.75), put(1, 1.62)); };
 /** What an algorithm does -> what is drawn: ['swap', a, b]: they change places; ['round', a, b, c]: each to the next, on the top; ['in', side]: the top front edge goes down to the right (1) or the left (-1);
- *  ['layer', move, from, times]: the piece at `from` goes round with its layer, so many times; ['layer', move]: the whole cube turns; ['pop']: out of the front right to the top, dashed: it only gets out; ['roll', at, face]: this side comes up; ['drop', at, face]: the top goes down to this side;
+ *  ['layer', move, from, times]: the piece at `from` goes round with its layer, so many times; ['layer', move]: the whole cube turns; ['pop']: out of the front right to the top, dashed: it only gets out; ['roll', at, face]: this side comes up; ['go', a, face, b, face]: an edge of the top goes from a to b, and its yellow from this face of a to that face of b;
  *  ['rise', face]: the corner goes up to its place, this side comes to the top; ['tip']: it stays at the bottom, and its lower side comes to the right; ['down', a, b]: a corner goes from a down to b. */
 const KIND = {
   swap: (a, b) => [{ pts: half(a, b), both: true }],
@@ -57,6 +64,15 @@ const KIND = {
   rise: face => [{ pts: rise(face) }],
   tip: () => [{ pts: curve([1.05, -1.62, 1.05], [1.75, -1.75, 1], [1.62, -.75, 1]) }],
   down: (a, b) => [{ pts: along(a, b) }],
-  drop: (at, face) => [{ pts: roll(at, face).reverse() }],
+  go: (a, fa, b, fb) => { const pts = go(a, fa, b, fb); return [{ pts, over: (fa === 'U') !== (fb === 'U') ? pts[AT] : null }]; },
 };
+const AT = 14;      // where on its arrow the sign stands
+/** The sign on an arrow whose piece turns over on its way (a.over: where it stands): a round arrow in a white disc, when the arrow has grown past it. s: one cubie. */
+export function turnsOver(g, [x, y], s) {
+  const r = .2 * s, q = .52 * r, end = -.9;
+  g.save(); g.translate(x, y); g.beginPath(); g.arc(0, 0, r, 0, 7); g.fillStyle = '#fff'; g.fill(); g.strokeStyle = g.fillStyle = '#6a14bd'; g.lineWidth = .13 * r; g.stroke();
+  g.lineWidth = .24 * r; g.beginPath(); g.arc(0, 0, q, .2, end + 2 * Math.PI - .25); g.stroke();
+  g.translate(q * Math.cos(end), q * Math.sin(end)); g.rotate(end); g.beginPath(); g.moveTo(-.42 * r, -.2 * r); g.lineTo(.42 * r, -.2 * r); g.lineTo(0, .42 * r); g.fill(); g.restore();
+}
+export const grown = a => a.over && a.pts.length > AT + 4;
 export const drawn = list => list.flatMap(([kind, ...a]) => KIND[kind](...a));

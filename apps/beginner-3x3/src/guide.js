@@ -282,13 +282,20 @@ export function script(start, rules, way, { from = 'photos', open = null, base =
     if (now.last !== 'set') { round++; step({ title: name, acts: [...once(SAY.only4).flatMap(t => [t, { rest: true }]), marks.length ? { say: SAY.shape[hit.shape], marks, rest: true } : SAY.shape[hit.shape]], marks, wait: slow }); }
     if (hit.do === 'set') return set(name, why(hit.shape === 'L' ? SAY.holdL : SAY.holdLine), hit.moves, marks);
     const row = hit.rule.parts[0].join(' '), one = rules.filter(c => c.case === 'cross-up' && c.moves.length > 1).every(c => c.moves.join(' ') === row);       // one row for all three
-    play(name, hit.rule.parts, [why(!one || hit.shape === 'line' && !known.has('row ' + row) ? SAY.cross : (known.has('row ' + row) ? SAY.makes : SAY.makesFirst)[hit.shape])], [], null, rolls(hit.rule.parts));
+    const does = ways(hit.rule.parts);
+    play(name, hit.rule.parts, [why(!one || hit.shape === 'line' && !known.has('row ' + row) ? SAY.cross : (known.has('row ' + row) ? SAY.makes : SAY.makesFirst)[hit.shape])], [], null, does.map(d => d.arrows), does.map(d => d.marks));
   }
 
-  /** For each part of a row that makes the cross: which edges get yellow on top, and which lose it. Always two. A turn between two rows: where the yellow ones go. */
-  function rolls(parts) {
-    const c = cube.copy(), up = () => ['UF', 'UR', 'UB', 'UL'].filter(at => c.see(at, 'U') === 'Y');
-    return parts.map(moves => { const was = up(); c.turn(moves.join(' ')); const now = up(); return moves.length > 1 ? [...now.filter(at => !was.includes(at)).map(at => ['roll', at, at[1]]), ...was.filter(at => !now.includes(at)).map(at => ['drop', at, at[1]])] : way1(orange(was), moves); });
+  /** For each part of a row that makes the cross: the edges of the top that go to another place (always the same three), and the way of the yellow of each: from the square where it is to the
+   *  square where it ends. So the same row looks the same on a dot, an L and a line. A turn between two rows: where the yellow ones go. */
+  function ways(parts) {
+    const c = cube.copy(), TOP = ['UF', 'UR', 'UB', 'UL'], yellow = at => [...at].find(f => c.see(at, f) === 'Y');
+    return parts.map(moves => {
+      const was = TOP.map(at => [at, c.piece(at), yellow(at)]); c.turn(moves.join(' '));
+      if (moves.length === 1) { const marks = orange(was.filter(w => w[2] === 'U').map(w => w[0])); return { marks, arrows: way1(marks, moves) }; }
+      const gone = was.filter(([at, piece]) => c.piece(at) !== piece);
+      return { marks: orange(gone.map(w => w[0])), arrows: gone.map(([at, piece, face]) => { const to = TOP.find(x => c.piece(x) === piece); return ['go', at, face, to, yellow(to)]; }) };
+    });
   }
 
   /** Step 4b: the right edge, then the back, then the last two. */
