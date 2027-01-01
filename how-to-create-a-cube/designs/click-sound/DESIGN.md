@@ -39,7 +39,7 @@ The switch and the choice are Boaz's. The rest is the Designer's proposal: he se
 - **When:** one click for each turn of a layer, as the layer closes. A half turn: one click too. Not when the whole cube is turned in the hand, and not when a picture only changes.
 - **Loudness:** quiet, always under the voice. At fast forward (») less than half as loud, so that a row of turns doesn't rattle.
 - **Each turn a little different,** as with a real cube; never the same sound twice in a row.
-- **The voice and the clicks don't know of each other:** a click never stops or delays a sentence. The voice is off: the clicks go on.
+- **The voice and the clicks don't know of each other:** a click never stops or delays a sentence. The voice is off: the clicks are off too (Boaz, 2027-01-01: "When sound is off, voice is off, the click sound is also off.").
 - **Pause, "Start again", Home, another page:** the sound of a turn that is broken off stops at once, and its click doesn't come.
 - **In the settings (#272), two things,** kept on the phone, for each app on its own:
   1. **A switch,** English "Turn sound", Hebrew "צליל סיבוב". On from the start.
