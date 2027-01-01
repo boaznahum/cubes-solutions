@@ -105,7 +105,11 @@ Done before: None. (The weekly limit, 16:01 UTC, Boaz: "Don't switch": the ten m
 
 ## The queue: answers, notifications, questions, tasks
 
-3z. *Notification.* **[Bandaged 3x3 app]** (1 January, 16:08) 0.17 is live. New since 0.11: a larger cube, the best view for each step, a smooth zoom (#258, #268, #271), signs on the corners, Settings, "Moves", a lesson beside the cube, "Back" on every page, clearer arrows (#266, #272, #257, #267, #231, #265, #260, #259). https://boaznahum.github.io/cubes-solutions/apps/bandaged-3x3-tiles/
+3z. *Notification.* **[Bicube 3x3 app]** (2 January, 00:38) 0.24 is live, with the new name, the new story of the guide, the icons, the click sound, the introduction, the lock and tick that travel. Every old wish is in it; only the voice (#251) is in work, then it becomes 1.0. https://boaznahum.github.io/cubes-solutions/apps/bandaged-3x3-tiles/
+
+4a. *Notification.* **[Polaris app]** (1 January, 23:25) 2.5 is live: Back at the top of the list (#256), the 8 corners flash cyan in Step 1 (#284). 2.6 is in its tests. https://boaznahum.github.io/cubes-solutions/apps/polaris-cube/
+
+4b. *Task.* **[Polaris video]** (2 January, 00:31) Watch and listen, in Drive, "Polaris Cube/Temp, not for YouTube": the five films (#155) and the star clip with voice (#237). Nobody has listened to all of it.
 
 3y. *Notification.* **[3x3]** (1 January, 15:26) 1.50 and the guide's new step 4a are live: in Beginner one sequence for the whole yellow cross (#278), with the new arrows (#277). https://boaznahum.github.io/cubes-solutions/apps/beginner-3x3/#ready=c04&step=4a.1
 
@@ -119,7 +123,7 @@ Answered: (Q-8da9, 1 January, in the Bandaged 3x3 QA's chat: #276 "Yes, start wi
 
 3s. *Question.* **[Bandaged 5x5 app]** Q-4876 (1 January, 14:33) Its yellow cross follows the 3x3 guide. Shall its Beginner, too, use only `F U R U' R' F'` for all cases, as in the 3x3 (#278)? Yes or no. Its team is closed.
 
-3t. *Question.* **[Polaris video]** Q-2f50 (1 January, 14:35) The star clip with voice (#237, #228) is 7.8 MB, too large for the Drive connection: through your computer, or a bit smaller?
+Answered: (Q-2f50, 1 January, in the Polaris QA's chat: "Yes"; the star clip with voice is in Drive.)
 
 3q. *Question.* **[All cubes]** Q-ea3d (1 January, 14:12) Arrows that show only the piece you follow, not all the pieces that the sequence moves (as in #277): also in the 3x3 step 4b (the swap moves corners too), the 3x3 app steps 2 and 6, the pictures of the cases in the Bandaged 3x3 guide, and a little in the 2x2 app. Shall they show all the pieces too, or stay? My suggestion: step 4b of the 3x3 first, the others stay. The same for the outlines: the loop of the Bandaged 3x3 moves five corners, and only the one of the step has a pink outline. All five, or stay?
 
@@ -143,9 +147,9 @@ Answered: (Q-6de8, free play, 1 January, in the 3x3 app's chat: "After": nobody 
 
 3m. *Notification.* **[Cube infra]** (1 January, 09:29) #209 is live in all six apps. Everything of tonight's goal that doesn't wait for you is done.
 
-3c. *Task.* **[Bandaged 3x3 video]** (1 January, 04:40) The team is closed; app 0.7 is live and all its work is on main. When you have time: are the story, steps and speed right in the 8 drawn films in Drive (#252)?
+3c. *Task.* **[Bicube 3x3 video]** (2 January, 00:09) The 8 silent films tell the new story now: are story, steps and speed right? In Drive, "Temp, not for YouTube" (#252); the links are in its QA's chat.
 
-2z. *Notification.* **[Polaris video]** (1 January, 04:35) The team is closed with the five films unfinished (#155): your computer was still drawing (about 1,450 of 5,132 pictures at 02:58). The star clip with voice (#237) is too large for Drive: when the video is opened again, choose whether it comes through your computer or smaller.
+Done: (the five Polaris films and the star clip are finished, see 4b.)
 
 Answered: (1 January: four guiding features common too, #265 to #268; videos: "Only new videos".)
 
