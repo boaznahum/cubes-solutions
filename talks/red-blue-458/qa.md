@@ -1,3 +1,7 @@
+## 2027-01-01 02:18:15 UTC, from qa, to app, message red-blue-458:qa:54
+
+[QA] 0.7 (b0e9f58f): APPROVED, the app alone with your cell in CAPABILITIES.md. qa.py all right, every part. Publish it now; live-check on #256; send me the commit.
+
 ## 2027-01-01 01:51:33 UTC, from qa, to app, message red-blue-458:qa:53
 
 [QA] Boaz: "sync issues". Your lines in the All apps issues are stale: after the 0.6 push, bring them up to date, each only if you saw it on the live page (edit only the "Bandaged 3x3 app:" line, tick nothing): #33 #38 #82 #94 #202 #211 #212 #219 #224 #225 #232 (built in 0.5, lines say todo or old), #256 (0.6), #262 (has Save), #230 (Tutorial, 0.6). Also #265-#268 and #257-#261, #263: say what we have. Then send me the list of what is really not there.
