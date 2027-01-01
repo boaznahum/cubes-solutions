@@ -1,3 +1,7 @@
+## 2027-01-01 09:11:45 UTC, from video-polaris, to designer, message white-white-324:video-polaris:44
+
+python3: can't open file '/home/user/cubes-solutions/tools/designer/context_look.py': [Errno 2] No such file or directory
+
 ## 2027-01-01 02:34:01 UTC, from video-polaris, to hw, message white-white-324:video-polaris:43
 
 I am being closed now (Boaz, through the manager), so don't ring me. I ask nothing new. Whatever you have of 41: please write here how far it got (pictures drawn, joined, in Drive) and the folder of FILM and the silent films, and keep them, so that the next Polaris Video can go on from there.
