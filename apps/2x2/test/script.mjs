@@ -10,7 +10,7 @@ import { sentences } from '../build/voice_list.mjs';
 import { CASES, scramble } from './solve.mjs';
 const N = +(process.argv[2] || 150), bad = {}, used = new Set(), all = new Set(sentences(CASES)), wrong = t => { bad[t] = (bad[t] || 0) + 1; }, WAYS = ['beginner', 'advanced'], LETTER = Object.fromEntries(Object.entries(NAMES).map(([k, v]) => [v, k]));
 const cols = c => CELLS.map(id => c.colours[id]).join(''), text = a => (typeof a === 'string' ? a : a.say), TOP = ['UFL', 'UFR', 'UBR', 'UBL'], home = (c, at) => c.piece(at).replace('Y', '') === c.piece('D' + at.slice(1)).replace('W', '');
-const near = (p, at) => [...at].some(f => Math.hypot(...PLACE[square(at, f)].map((v, i) => v + SPIN[square(at, f)][i] * .6 - p[i])) < .75), centre = p => 'UFR'.split('').find(f => Math.hypot(...[0, 1, 2].map(i => SPIN[f + '11'][i] * 1.1 - p[i])) < .2);
+const near = (p, at) => [...at].some(f => Math.hypot(...PLACE[square(at, f)].map((v, i) => v + SPIN[square(at, f)][i] * .6 - p[i])) < .75);
 
 /** What a sentence says, against the cube at that moment. true: it is so, or it is a sentence that says nothing about the cube. */
 function holds(t, c, marks, s, coming) {
@@ -37,11 +37,12 @@ function holds(t, c, marks, s, coming) {
 /** Does the arrow show what the turn, or the row of moves, does? */
 function arrowTrue([kind, a, ...b], act, next, s, c, k) {
   if (kind === 'layer') {
-    const l = drawn([['layer', a, b[0]]])[0].pts, end = l[l.length - 1], ax = spec(a)[0], way = l.slice(1).reduce((t, p, k) => { const [x, y] = [0, 1, 2].filter(i => i !== ax), d = Math.atan2(p[y], p[x]) - Math.atan2(l[k][y], l[k][x]); return t + Math.atan2(Math.sin(d), Math.cos(d)); }, 0) * (ax === 1 ? -1 : 1);
+    const one = drawn([['layer', a, b[0]]])[0], l = one.pts, end = l[l.length - 1], ax = spec(a)[0], way = l.slice(1).reduce((t, p, k) => { const [x, y] = [0, 1, 2].filter(i => i !== ax), d = Math.atan2(p[y], p[x]) - Math.atan2(l[k][y], l[k][x]); return t + Math.atan2(Math.sin(d), Math.cos(d)); }, 0) * (ax === 1 ? -1 : 1);
     if (a !== next || Math.sign(way) !== Math.sign(quarters(a))) return false;
     if (b[0]) { const to = movedTo(b[0], a); return near(end, to) && (near(l[0], b[0]) || 'DLB'.includes(a[0])); }
     const [, face, to] = /(?:the (right|back|left|front|bottom) face|yellow) comes to the (front|top)/.exec(act.say) || [], F = { right: 'R', back: 'B', left: 'L', front: 'F', bottom: 'D' }, t = { front: 'F', top: 'U' }[to], after = c.copy().turn(a), all = (x, f) => PLACES.filter(p => p.includes(f)).map(p => x.see(p, f)).sort().join();
-    return !!t && centre(end) === t && all(after, t) === all(c, face ? F[face] : 'D') && (face || !all(after, 'U').includes('W'));
+    // the whole cube (#260): a ring round the axis of the turn, which comes out of the side that is seen
+    return !!t && !!one.axis && one.far > 1 && one.axis.every((v, i) => (i === ax ? v > 0 : v === 0)) && all(after, t) === all(c, face ? F[face] : 'D') && (face || !all(after, 'U').includes('W'));
   }
   if (kind === 'swap') {                                               // the whole case, and for two across the top after it: these two have changed places, the others not
     const end = c.copy().turn(s.rule.moves.join(' '));

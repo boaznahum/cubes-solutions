@@ -319,7 +319,7 @@ async function begin(cube, source = 'photos', last = null, still = false) {
   if (still) resume(done); else go(at, done || 0);
 }
 /** The screen waits for Next. done: after so many of its turns, and Next makes the others; null: at its end. */
-function resume(done) { halt(done); keep(); line('Press Next to go on.'); }
+function resume(done, open) { halt(done, open); keep(); line('Press Next to go on.'); }
 let linkedAt = -1;                                                  // the page that a link opened: there it says that it is an example (#219)
 /** A link (link.js, #219). The reader's own cube stays in "My cubes". No such cube: the list; no such step: its first page. Here again with another link: that one. */
 async function linked(hash = location.hash) {
@@ -409,7 +409,7 @@ voice.speed = tempo; voice.held = () => inHand; voice.time = t => timeFor(T(t));
 function quiet() { speed(); $('rolled').classList.toggle('off', !voice.on); dial.show(pace); Speed.spoken(voice.audio, PACE.spoken[pace]); if (voice.on) { inHand = false; $('rolled').scrollTop = 0; } }
 // The buttons under the drawing, Pause and >> too: ../../shared/bar.js
 const bar = new Bar({ T: show, voice, now: () => ({ steps, at, busy, turned }), number: i => number(steps[i]), go: i => (waits !== null && i !== bar.jumped && [at, at + 1].includes(i) ? go(at, waits) : go(i)), next, runOn: () => runOn(), hurried: () => { turnsFirst = false; speed(); }, named: (b, word) => put(b.querySelector('span'), word), shown: () => { const f = $('fast'); f.title = show('Fast forward'); f.setAttribute('aria-label', f.title); }, auto: { box: $('pace'), PACE } }), { auto } = bar;
-list({ moves: MOVES, small, bar, cube: () => steps[at].cube, keep: () => keep() });      // the button "Moves" (#257)
+list({ moves: MOVES, small, bar, cube: () => steps[at].cube, keep: () => keep() });      // the button for the list of moves (#257)
 const dial = new Speed({ box: $('pace'), PACE, turned: to => { pace = to; try { localStorage.setItem(KEEP + '-pace', pace); } catch { /* private window */ } quiet(); } });      // below Auto
 // Fast forward (#84): >> is always there, beside Next. A tap, at any moment, stops the voice and runs to the start of the next sub-step (starts() in guide.js), over as many screens as it takes: the turns
 // are seen, three times as fast; everything else is there at once. There the screen begins as always. Pause stops it.
@@ -501,9 +501,9 @@ go.run = 0;
 /** The outlines of the case in line i: one that doesn't fit, now or on a tile before, or the one that fits, with its checks under it. */
 function outlines(s, i) { const l = s.lines[i], li = box.children[i]; drawing.show(s.after, l.marks || s.marks); [...box.children].forEach(e => e.classList.toggle('now', e === li && !!l.marks)); edges(); }
 /** It stops, and shows the end of the screen. done: after so many of its turns, to go on from there. */
-function halt(done = null) {
+function halt(done = null, open = false) {
   if (!$('guide').hidden && steps.length) keep();                     // the list too: "My cubes" goes on at the same turn
-  const s = steps[at], part = done !== null && done < s.turn.length; go.run++; auto.end(); busy = turning = false; bar.hurry(false); turned = part ? done : s.turn.length; waits = part ? done : null;
+  const s = steps[at], part = done !== null && (open || done < s.turn.length); go.run++; auto.end(); busy = turning = false; bar.hurry(false); turned = part ? done : s.turn.length; waits = part ? done : null;
   bar.free(); voice.stop(); drawing.stop(); drawing.arrows = []; const y = box.scrollTop; paint(s); box.scrollTop = y; edges(); stands(); if (part && s.together) title(s, (s.start || 0) + done); else title(s); bar.says(part ? 'Go on' : 'Repeat'); bar.show(true);
 }
 /** The screen while nothing moves: its end, or where it waits. */
@@ -532,9 +532,9 @@ function compare(k) {
   $('lostNo').disabled = k === past.length - 1;
   new Drawing($('lostCube')).show(cube);
 }
-let left = null;                                                     // so many turns of the page were made when the reader was lost; null: all
-$('lostBtn').onclick = () => { left = busy || waits !== null ? turned : null; halt(); past = history(steps, at); compare(0); };
-$('lostBack').onclick = () => { screen('guide'); resume(left); };      // where the reader was, and it waits (#231)
+let left = null, talked = false;                                     // so many turns of the page were made when the reader was lost; null: all; talked: it was in the middle of it
+$('lostBtn').onclick = () => { left = busy || waits !== null ? turned : null; talked = left !== null; halt(); past = history(steps, at); compare(0); };
+$('lostBack').onclick = () => { screen('guide'); resume(left, talked); };      // where the reader was, and it waits, also on a page that only talks (#231)
 $('lostNo').onclick = () => compare(back + 1);
 $('lostYes').onclick = () => {
   const { step, done } = past[back];

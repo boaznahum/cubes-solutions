@@ -315,7 +315,7 @@ async function begin(cube, source, last = null, still = false, id = null) {
   if (still) resume(done); else go(at, done || 0);
 }
 /** The page waits for Next. done: after so many of its turns, and Next makes the others; null: at its end. */
-function resume(done) { halt(done); keep(); line('Press Next to go on.'); }
+function resume(done, open) { halt(done, open); keep(); line('Press Next to go on.'); }
 /** A link (link.js, #219). The reader's own cube stays in "My cubes". No such cube: the list; no such step: its first page. Here again with another link: that one. */
 async function linked(hash = location.hash) {
   const a = linkOf(hash); if (!a) return; if (!$('guide').hidden) halt(); if (!await loaded()) return;
@@ -441,9 +441,9 @@ async function go(i, done = 0, fast = false, seen = true) {               // don
 }
 go.run = 0;
 /** It stops, and shows the end of the page. done: after so many of its turns, to go on from there. */
-function halt(done = null) {
+function halt(done = null, open = false) {
   if (!$('guide').hidden && steps.length) keep();                     // the lists too: "My cubes" goes on at the same turn
-  go.run++; auto.end(); busy = moving = false; bar.hurry(false); bar.free(); voice.stop(); drawing.stop(); const s = steps[at], part = done !== null && done < s.turn.length; turned = part ? done : s.turn.length; waits = part ? done : null;
+  go.run++; auto.end(); busy = moving = false; bar.hurry(false); bar.free(); voice.stop(); drawing.stop(); const s = steps[at], part = done !== null && (open || done < s.turn.length); turned = part ? done : s.turn.length; waits = part ? done : null;
   paint(s); if (part && s.together) title(s, done); drawing.matters = matters(s) || null; drawing.arrows = []; stands(); bar.says(part ? 'Go on' : 'Repeat'); bar.show(true);
 }
 /** The page while nothing moves: its end, or where it waits. */
@@ -476,9 +476,9 @@ function compare(k) {
   $('lostNo').disabled = k === past.length - 1;
   new Drawing($('lostCube')).show(cube);
 }
-let left = null;                                                     // so many turns of the page were made when the reader was lost; null: all
-$('lostBtn').onclick = () => { left = busy || waits !== null ? turned : null; halt(); past = history(steps, at); compare(0); };
-$('lostBack').onclick = () => { screen('guide'); resume(left); };      // where the reader was, and it waits (#231)
+let left = null, talked = false;                                     // so many turns of the page were made when the reader was lost; null: all; talked: it was in the middle of it
+$('lostBtn').onclick = () => { left = busy || waits !== null ? turned : null; talked = left !== null; halt(); past = history(steps, at); compare(0); };
+$('lostBack').onclick = () => { screen('guide'); resume(left, talked); };      // where the reader was, and it waits, also on a page that only talks (#231)
 $('lostNo').onclick = () => compare(back + 1);
 $('lostYes').onclick = () => {
   const { step, done } = past[back];
