@@ -1,10 +1,12 @@
 # Play with the cube: the design
 
-**Waits for Boaz, 2027-01-01.** Asked when, he said "After": after the 3x3 app is finished (Q-6de8, by the manager). Nobody builds it before he says so. How to build it: [`IMPLEMENTATION.md`](IMPLEMENTATION.md).
+**Chosen, 2027-01-01,** with the change below. **It begins after the 3x3 app is finished** (Boaz: "After", Q-6de8): nobody builds it before he says so. How to build it: [`IMPLEMENTATION.md`](IMPLEMENTATION.md).
 
 ## What and why
 
 Boaz, 2027-01-01: "the user will press some button, and then he can play with the cube. He can play moves, so you have buttons with the moves, you can remove all the other buttons that aren't relevant, to free some space. You can remove maybe the shadow, if they take too much space. And also if it's possible, by dragging a point outside the cube itself, you can rotate it, like orbit rotation, and you can also do some of the moves by using your fingers." In three steps: **1** the buttons, **2** turning the cube from a point outside it, **3** the moves with the fingers.
+
+**His change, the same day,** after he saw the design: "It should be accessible from any step sequence and edit icon when back the application skip to the unsolved step and conform there." And: "For each point I can press the edit button, play with the cube, and when I go back the solutions should continue from there." He said yes to the screen, to both places that open it, and to M, E and S with the finger.
 
 Its name in our files is **free play**. "Play mode" is already the name of Auto (`apps/PLAY-MODE.md`).
 
@@ -14,8 +16,24 @@ Its name in our files is **free play**. "Play mode" is already the name of Auto 
 
 | From | Which cube | Back goes to |
 | --- | --- | --- |
-| **The guiding:** a button "Play" above "Moves", at the right of the cube. Too little room (320 points wide): only as a line in the menu, where it stands on every phone | a copy of the cube on the screen now, in all its colours | the same step, the same sentence, the same cube. **The guiding never learns what was played:** the cube in the reader's hand hasn't turned |
-| **The first screen:** "Turn it", beside "My cubes" and "Tutorial", as in the Polaris app | the one played last on this phone; else the solved one | the first screen |
+| **The guiding, on every page of every step,** also in the middle of a sequence: **a pencil** at the end of the line with the title, 44 x 44. A turn that is on its way is finished first | the cube on the screen now, in all its colours | the solution goes on from the played cube: the next part |
+| **The first screen:** "Turn it", beside "My cubes" and "Tutorial", as in the Polaris app | the one played last on this phone; else the solved one | the first screen. A button "Solve it" beside Back (the Designer's proposal) opens the guiding with this cube |
+
+The lessons of the Tutorial have no pencil: each of them shows one fixed cube.
+
+## Back: the solution goes on from there
+
+![The pencil in the guiding, and the page after Back](back.png)
+
+- **Nothing changed** (nothing turned, or all of it undone): the same page, the same place in its sequence. Only looked round the cube: nothing changed either.
+- **Changed:** the app finds the first step that isn't solved on the played cube, skips what is done, and asks there: **"You changed the cube. Steps 1 and 2 are done, we go on with Step 3. Does your cube look like this now?"** with all six faces and how to hold it. The voice says it too.
+  - **Yes, go on:** the guiding begins at the first page of that step.
+  - **No, as it was before:** the page where the pencil was tapped, with the cube of then. Nothing is lost.
+  - **Play on:** back to the played cube, with its Undo.
+- **Why it asks:** the guiding speaks about the cube in the reader's hand. Who played only on the screen has another one in the hand, and every following move would be wrong.
+- **It can be an earlier step.** In the middle of a sequence pieces that were done are out of their places for a moment, and one turn of the played cube can break a layer. The page says which step it is, and "No" is always there.
+- **Solved by playing:** "Your cube is solved!", the last page of the guiding.
+- The way, Beginner or Advanced, stays. In "My cubes" it stays the same row, with the played cube after "Yes". "I'm lost" and "Start again" go back to the played cube and not behind it.
 
 ## The screen
 
@@ -37,6 +55,10 @@ Its name in our files is **free play**. "Play mode" is already the name of Auto 
 | Undo · Scramble · Reset | ביטול מהלך · ערבוב · איפוס |
 | Front view | מבט מלפנים |
 | Solved! | נפתרה! |
+| You changed the cube. Steps 1 and 2 are done, we go on with Step 3. | שיניתם את הקובייה. שלבים 1 ו-2 גמורים, ממשיכים בשלב 3. |
+| Does your cube look like this now? | כך נראית הקובייה שלכם עכשיו? |
+| Yes, go on · No, as it was before · Play on | כן, ממשיכים · לא, כמו שהייתה · להמשיך לשחק |
+| Solve it | לפתור אותה |
 
 ## Step 1: the buttons
 
@@ -79,11 +101,10 @@ Ruwix was read; of the other web pages only what the search showed of them, beca
 - **The phone goes to sleep, the page is loaded again:** the played cube is there as it was, with its Undo.
 - **A call or a gesture of the phone takes the finger away:** the layer goes back, no move.
 
-## What Boaz decides
+## What Boaz chose, and what is open
 
-1. The screen, as in the picture and the sample.
-2. Both places to open it, or only the guiding.
-3. M, E and S with the finger: as in cubesolve (proposed), or only the outer layers for beginners.
-4. Which cube first. Proposed: the 3x3, with steps 1 and 2 published together, because step 2 is what lets the flat faces go.
+- **Yes:** the screen; both places; M, E and S with the finger; back into the solution from the played cube.
+- **The 3x3 first** (the Designer's proposal). "Step 1, 2, 3" in this file are the three parts in which it is built, not the steps of a solution. Parts 1 and 2 come out together, because part 2 is what lets the flat faces go.
+- **He looks at them in the first cube:** the place of the pencil, the page after Back, "Solve it".
 
-Not in it, for later if he wants: "guide me from here" with the played cube; a clock; zoom with two fingers.
+Not in it, for later if he wants: a clock; zoom with two fingers.
