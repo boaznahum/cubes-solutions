@@ -19,7 +19,7 @@ import { list as movesList } from '../../shared/moves.js';
 import { MOVES, small as movePicture } from './moves.js';
 import { Bar } from '../../shared/bar.js';
 import { LESSONS, alone, course, pageAt } from './lesson.js';
-import { tutorial } from './tutorial.js';
+import { tutorial } from '../../shared/tutorial.js';
 import { settings } from '../../shared/settings.js';
 import { signs } from './signs.js';
 import { about, packed, ready } from './bank.js';
@@ -329,7 +329,7 @@ async function linked(hash = location.hash) {
   opener.opened(); say(''); screen('guide'); go(at);
 }
 addEventListener('hashchange', () => linked());
-// The Tutorial (#230): lesson.js says what is in it, tutorial.js is its page and the way out of a step and back (#267).
+// The Tutorial (#230): lesson.js says what is in it, ../../shared/tutorial.js is its page and the way out of a step and back (#267).
 const LINES = { puzzle: 'The pieces and the colours', moves: "What R, U and R' mean", broken: 'Why that is normal in Step 6' }, TRIED = 'c06'; let pages = null;
 /** A lesson, or one page of it. help: only this lesson, over the step that is there. */
 async function learn(id, help = false) {

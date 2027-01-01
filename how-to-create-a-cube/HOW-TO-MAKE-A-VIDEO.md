@@ -73,6 +73,13 @@ Tools, scripts and texts: `tools/<guide>/video/`, on `main`. The commands: the R
 - **Hebrew subtitles go to YouTube as `.ytt`** (YouTube's own format), never `.srt`: an `.srt` comes out aligned to the left. `tools/srt_to_ytt.py` makes the `.ytt`, aligned to the right. Check on the normal YouTube page, not in the Studio preview. English stays `.srt`.
 - YouTube has one Tags box for all languages: the Hebrew tags go in after the English ones, together at most 500 characters.
 
+## What is on YouTube, and has it changed since? (Boaz, 2027-01-01, #273)
+
+"We need to develop some mechanism that you know what was published." The records are in `tools/published.json`: link, day, and the commit that the film was made from.
+
+- **Boaz pastes a link, in any chat:** that session writes the record at once, `python3 tools/published.py add CUBE "0 The full video" LINK --commit COMMIT`, and pushes it. The commit is the one that the film in Drive was made from: who makes a film says it in the message that the film is ready.
+- **"Did anything change since?"** `python3 tools/published.py [CUBE]`: first whether the film itself is touched (the moves, its words, its Hebrew), then the page, the pictures and the text under the video.
+
 ## For another cube
 
 Copy the folder `tools/bandaged-5x5/video/` to `tools/<puzzle>/video/`. Then:
