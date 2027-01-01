@@ -1,5 +1,0 @@
-// How many pages the black-and-white sheet takes on A4 and Letter, for several widths (mm) of the picture of step 1 and of the loop.   NODE_PATH=$(npm root -g) node tools/bandaged-3x3-tiles/sheet_widths.cjs
-const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const c=[];for(const g of [32,35,38])for(const w of [42,45,48])c.push([g,w]);
-await Promise.all([0,1,2].map(async k=>{const p=await b.newPage();for(const [g,w] of c.filter((_,i)=>i%3==k)){await p.goto('file://'+require('path').join(__dirname,'../../guides/bandaged-3x3-tiles/cheat-sheet-bw.html'));
-await p.addStyleTag({content:`@media print{.side{grid-template-columns:${g}mm 1fr !important}.home .side{grid-template-columns:46mm 1fr !important}.side.ring{grid-template-columns:${w}mm 1fr !important}.ring h2{grid-column:1 !important}.ring > p:first-of-type{grid-column:2 !important;margin:0;white-space:nowrap}}`});const r=[];
-for(const f of ['A4','Letter']){const d=(await p.pdf({format:f,printBackground:true})).toString('latin1');r.push(f+' '+(d.match(/\/Type\s*\/Page\b/g)||[]).length)}console.log('step1',g,'ring',w,r.join(', '))}}));await b.close()})()

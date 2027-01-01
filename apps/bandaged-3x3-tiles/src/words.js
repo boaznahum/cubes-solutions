@@ -57,8 +57,8 @@ const UI = {
   'The cube you entered': 'הקובייה שהזנתם',
   'The cube you chose': 'הקובייה שבחרתם',
   'From the start': 'מההתחלה',
-  'Bandaged 3x3: guided': 'קובייה 3x3 עם אריחים ארוכים: פתרון מודרך',
-  'Tutorial': 'מדריך קצר', 'The shape': 'הצורה', 'The loop': 'הלולאה', 'The circle': 'הסבב', 'To your step': 'לשלב שלכם',
+  'Bicube (bandaged) 3x3: guided': '\u2066Bicube (bandaged) 3x3\u2069: פתרון מודרך',
+  'Tutorial': 'מדריך קצר', 'The shape': 'הצורה', 'The loop': 'הלולאה', 'The top loop': 'הלולאה העליונה', 'To your step': 'לשלב שלכם', 'Skip intro': 'לדלג על ההיכרות',
   'White centre on top, blue in front. Compare. Is a square wrong? Tap it.': 'המרכז הלבן למעלה, הכחול מקדימה. השוו. יש משבצת לא נכונה? לחצו עליה.',
   'The six photos don\'t fit together. Was a layer turned between them? Then take all six again. Or does a lamp or window shine on a face? Then take that one again.': 'שש התמונות לא מתאימות זו לזו. סובבתם שכבה בין התמונות? אז צלמו שוב את כל השש. או שמנורה או חלון משתקפים באחת הפאות? אז צלמו אותה שוב.',
   'No cube has this colour there. Compare the other squares first.': 'אין קובייה עם הצבע הזה במקום הזה. השוו קודם את המשבצות האחרות.',
@@ -91,7 +91,7 @@ const numbered = l => (/and/.test(l) ? `תמונות ${l.replace(' and ', ' ו-'
 const LIKE = [
   [/^Skip to step (\d)$/, (_, n) => `לדלג לשלב ${n}`], [/^Turn the whole cube until (\w+) is on top and (\w+) in front\.$/, (_, a, b) => `סובבו את כל הקובייה עד ש${M[low(a)]} למעלה ו${M[low(b)]} מקדימה.`],
   [/^(?:Now|(\d+) turns? back)(?:, just after (\S+?)|(, the cube you started with))?\.$/, (_, n, move, first) => `${n ? (n === '1' ? 'סיבוב אחד אחורה' : `${n} סיבובים אחורה`) : 'עכשיו'}${move ? `, מיד אחרי ${ltr(move)}` : first ? ', הקובייה שהתחלתם איתה' : ''}.`],
-  [/^Page (\d+) of (\d+)$/, (_, a, b) => `דף ${a} מתוך ${b}`], [/^Turn (\d+) of (\d+)$/, (_, a, b) => `סיבוב ${a} מתוך ${b}`],
+  [/^(\d) of 4( corners)? home$/, (_, n, all) => `${n} מתוך 4${all ? ' פינות' : ''} בבית`], [/^Page (\d+) of (\d+)$/, (_, a, b) => `דף ${a} מתוך ${b}`], [/^Turn (\d+) of (\d+)$/, (_, a, b) => `סיבוב ${a} מתוך ${b}`],
   [/^(\d) more to go\.$/, (_, n) => (n === '1' ? 'נשארה עוד תמונה אחת.' : `נשארו עוד ${n} תמונות.`)],
   [/^Reading photo (\d+) of (\d+)…$/, (_, a, b) => `קוראים תמונה ${a} מתוך ${b}…`],
   [/^Photo (\d+): (.*)$/, (_, n, t) => `תמונה ${n}: ${T(t)}`], [/^Remove photo (\d+)$/, (_, n) => `להסיר את תמונה ${n}`],
@@ -115,7 +115,7 @@ export function T(t) {
 const first = new WeakMap();                                       // what stands in index.html, in English
 /** Turns the page itself: its texts, its direction. What the code writes goes through T(). */
 export function turnPage(lang, doc = document) {
-  page.lang = lang; doc.documentElement.lang = lang; doc.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr'; doc.title = T('Bandaged 3x3: guided');
+  page.lang = lang; doc.documentElement.lang = lang; doc.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr'; doc.title = T('Bicube (bandaged) 3x3: guided');
   const walk = doc.createTreeWalker(doc.body, 4);
   for (let n; (n = walk.nextNode());) { if (n.parentElement.closest('script, [data-own]')) continue; if (!first.has(n)) first.set(n, n.data); const t = first.get(n), key = t.trim(); if (UI[key]) n.data = t.replace(key, () => T(key)); }
   for (const e of doc.querySelectorAll('[aria-label]')) { if (!first.has(e)) first.set(e, e.getAttribute('aria-label')); if (UI[first.get(e)]) e.setAttribute('aria-label', T(first.get(e))); }

@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bicube (Meffert's Bandaged Cube) Cheat Sheet (black and white)</title>
-<meta name="description" content="The Bicube, Meffert's bandaged 3x3 with long 2x1 tiles, on two pages for a black-and-white printer, with letters for the colours: the shape, the two layers, and the 19 sequences of the advanced way.">
+<meta name="description" content="The Bicube, Meffert's bandaged 3x3 with long 2x1 tiles, on two pages for a black-and-white printer, with letters for the colours: the shape, the bottom layer and the top layer, step by step as in the guide.">
 <meta name="print-pages" content="2">
 <link rel="canonical" href="https://boaznahum.github.io/cubes-solutions/guides/bandaged-3x3-tiles/cheat-sheet-bw.html">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
@@ -14,119 +14,135 @@
   .lead2 { font-size: .92rem; margin: 4px 0 10px; } h1 small { font-size: .6em; font-weight: 600; }
   .cheat-card img { max-width: 300px; }
   .cheat-card ul, .cheat-card ol { margin: 4px 0; padding-left: 20px; }
-  .adv { margin-top: 10px; } .adv ul { list-style: none; padding: 0; } .adv li { margin: 3px 0; } .adv li span { margin-left: 6px; }
-  .adv .all { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 4px 16px; }
-  .col { display: contents; } .stuck { margin-top: 10px; } .cubes { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 8px; }
+  .stuck { margin-top: 10px; } .cubes { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 8px; }
   .cubes div { text-align: center; font-size: .8rem; } .cheat-card .cubes img { display: block; width: 100%; max-width: 130px; margin: 0 auto; } .cubes code { font-size: .72rem; display: inline-block; text-wrap: balance; }
   @media print {
     .source { display: none; }
-    .cheat-card.stuck { margin: 0 0 5px; } .cases { display: grid; grid-template-columns: 2fr 5fr 5fr; gap: 6px; } .cases .case p { min-height: 2.5em; font-size: 7pt; line-height: 1.2; margin: 0; }
-    .cubes { gap: 2px 9px; grid-template-columns: repeat(5, 1fr); } .blue .cubes { grid-template-columns: repeat(2, 1fr); }
     .cubes div { font-size: 7pt; line-height: 1.1; } .cheat-card .cubes img { max-width: 96%; margin: 0 auto; } .cheat-card .cubes code { font-size: 5.8pt; padding: 0; background: none; border: 0; }
     body.cheat { font-size: 8.5pt; } .lead2 { font-size: 8pt; line-height: 1.35; margin: 2px 0 5px; }
-    .cheat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; } .cheat-grid .col { display: block; }
     .cheat-card { margin-bottom: 5px; font-size: 8pt; line-height: 1.28; padding: 4px 6px; }
     .cheat-card h2 { font-size: 10pt; margin: 0 0 2px; } .cheat-card p { margin: 2px 0; } .cheat-card code { font-size: 7.2pt; padding: 0 1px; }
-    .cheat-card img { max-width: 54%; margin: 1px auto; }
     .cheat-card ul, .cheat-card ol { margin: 2px 0; padding-left: 14px; }
-    .cheat-card td, .cheat-card th { padding: 0 4px; } .cheat-card table { margin: 2px 0; }
-    .adv { margin: 0; } .cheat-card.adv ul { padding: 0; } .adv li { margin: 0; line-height: 1.15; } .cheat-card.adv p { margin: 1px 0 0; font-size: 7.5pt; } .adv .all { display: block; columns: 3; column-gap: 8px; } .adv .all div { break-inside: avoid; }
-    .adv code { font-size: 7pt; padding: 0; background: none; border: 0; white-space: nowrap; }
   }
-  .cheat-card, .pair { margin-bottom: 10px; } .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 10px; } .pair .cheat-card { margin: 0; align-content: start; }
-  .side { display: grid; grid-template-columns: minmax(110px, 2fr) 3fr; gap: 0 12px; align-items: center; } .side h2, .ring > p:first-of-type { grid-column: 1 / -1; } .home p code { display: block; width: fit-content; margin: 2px 0; }
-  @media screen { .side.ring { grid-template-columns: 1fr; } .cheat-card.ring img { width: 100%; max-width: 270px; } }
-  @media screen and (max-width: 560px) { .side { grid-template-columns: 1fr; } .cheat-card.side img, .home .side img { max-width: 270px; } .home .side { margin-bottom: 16px; } }
+  .cheat-card { margin-bottom: 10px; } .cheat-card h3 { font-size: 1rem; margin: 10px 0 2px; } .cheat-card p { margin: 4px 0; }
+  .step { display: grid; grid-template-columns: 1fr 280px; gap: 4px 16px; align-items: center; } .step h2, .wide { grid-column: 1 / -1; } .cheat-card.step img { width: 100%; max-width: 280px; margin: 0 auto; }
+  .beside { grid-column: 1 / -1; } .step p + h2 { margin-top: 10px; }              /* no forced page break: an iPhone then loses the last page */
+  .step.both { grid-template-columns: 1fr 210px 210px; } .both .first { grid-column: 1 / 3; }
+  @media screen and (max-width: 860px) { .step.both { grid-template-columns: 1fr 1fr; } .both > div, .both .first, .both .first + img { grid-column: 1 / -1; } }
+  @media screen and (max-width: 560px) { .step { grid-template-columns: 1fr; } }
   @media print {
-    .cheat-card, .pair { margin-bottom: 6px; } .pair { grid-template-columns: 1fr 1fr; gap: 6px; break-inside: avoid; }
-    .cheat-card.stuck { margin: 0 0 6px; } .cases { display: block; } .cases .case p { min-height: 0; font-size: 8.5pt; margin: 2px 0; } .cases .case { margin-bottom: 4px; break-inside: avoid; }
-    .cubes, .blue .cubes { grid-template-columns: repeat(9, 1fr); gap: 2px 5px; } .cubes div { font-size: 8pt; } .cheat-card .cubes img { max-width: 100%; } .cheat-card .cubes code { font-size: 6.6pt; line-height: 1.2; }
-    .cheat-card { font-size: 8.8pt; line-height: 1.32; } .cheat-card code { font-size: 8.4pt; } .cheat-card img { max-width: 100%; } .side { grid-template-columns: 31mm 1fr; } .side.ring { grid-template-columns: 42mm 1fr; } .ring h2 { grid-column: 1; } .ring > p:first-of-type { grid-column: 2; margin: 0; white-space: nowrap; } .home .side { grid-template-columns: 46mm 1fr; margin-bottom: 4px; } .home .side p { font-size: 9.5pt; } .home .side code { font-size: 10pt; }
+    .cheat-card, .cheat-card.stuck { margin: 0 0 5px; break-inside: avoid; font-size: 8.8pt; line-height: 1.3; } .cheat-card code { font-size: 8.6pt; white-space: nowrap; } .cheat-card p { margin: 1px 0; } .cheat-card h3 { font-size: 9.2pt; margin: 3px 0 0; }
+    .cubes { grid-template-columns: repeat(9, 1fr); gap: 2px 5px; } .cubes div { font-size: 8pt; } .cheat-card .cubes img { max-width: 100%; } .cheat-card .cubes code { font-size: 6.6pt; line-height: 1.2; white-space: normal; }
+    .cubes .beside { grid-column: 5 / -1; grid-row: 1; align-self: center; line-height: 1.6; padding-left: 6px; }
+    .step { grid-template-columns: 1fr 35mm; gap: 2px 10px; } .step.two { grid-template-columns: 1fr 38mm; } .step.both { grid-template-columns: 1fr 44mm 34mm; } .cheat-card.step img { max-width: 100%; }
+    .two, .two p, .cheat-card.two p { font-size: 9.2pt; } .cheat-card.two h3 { font-size: 9.5pt; margin-top: 3px; } .cheat-card.two code { font-size: 9.3pt; }
     body.cheat { padding-right: 1px; }                /* else the paper cuts half of the right border */
-    .adv .all { columns: 2; } .adv code { font-size: 8pt; } .cheat-card.adv p { font-size: 8.5pt; }
   }
+  @media print and (max-width: 170mm) { .cheat-card .cubes code { padding: 0 5px; } }      /* from an iPhone: else the moves of neighbours run together */
 </style>
 </head>
 <body class="cheat phone-fit">
 <main>
   <div class="crumb"><a href="./">← Bicube guide</a><button type="button" class="print-btn" onclick="window.print()">Print</button><a class="print-btn" href="cheat-sheet.html">In colour</a></div>
   <div class="title"><img class="logo" src="../assets/logo/logo-round-gray-96.png" width="30" height="30" alt=""><h1>Bicube cheat sheet <small>(black and white)</small></h1></div>
-  <p class="lead2">W white, Y yellow, B blue, G green, R red, O orange. <strong>Grey</strong>: doesn't matter. <strong>Arrow</strong>: where a corner goes. Beside the cube: hidden faces.<br>
+  <p class="lead2">W white, Y yellow, B blue, G green, R red, O orange. <strong>Grey</strong>: doesn't matter. <strong>Arrow</strong>: where a corner goes. <strong>Number</strong>: how many times to do the loop. Beside the cube: hidden faces.<br>
     <strong>The turns:</strong> <code>U F R L B</code> top, front, right, left, back, clockwise as you look at that face. <code>'</code> the other way, <code>2</code> a half turn.</p>
 
-  <section class="cheat-card side">
-    <h2>Step 1: the shape</h2>
-    <img src="img/bw-goal-1.svg?v=0101d" alt="The goal of step 1: the pattern of the solved cube, the corners grey">
+  <section class="cheat-card step">
     <div>
-      <p><strong>Hold: white on top, blue in front, orange on the right.</strong> Only faces at the single corner turn.</p>
-      <ol>
-        <li>White centre to the left. White doesn't turn? Turn another face.</li>
-        <li>Blue centre down. Blue doesn't turn? Turn orange or green.</li>
-        <li>Orange centre to the back. Orange doesn't turn? Turn green.</li>
-      </ol>
-      <p>Still stuck, or not ready? Do the moves of your cube, here below.</p>
+      <h2>Step 1: the shape</h2>
+      <p><strong>Hold: white on top, blue in front, orange on the right,</strong> all the time in step 1.</p>
+      <p><strong>Goal:</strong> on these three faces the only small tiles are the three of the single corner. The white centre points left, blue down, orange to the back.</p>
+      <p>The centre is the long tile in the middle of a face. <strong>A face doesn't turn?</strong> Push the faces at the single corner: only these can turn.</p>
     </div>
+    <img src="img/bw-goal-1.svg?v=0101h" alt="The goal of step 1: the pattern of the solved cube, the corners grey">
   </section>
 
   <section class="cheat-card stuck" id="your-cube">
-    <h2>Step 1: your cube (white on top, blue in front)</h2>
-    <div class="cases">
-      <div class="case blue"><p><strong>Blue doesn't turn.</strong> Green turns? Turn it until it looks like 2.</p><div class="cubes"><div><b>1</b><img src="img/bw-s-blue-1.svg?v=0101d" alt="Cube 1: Blue doesn't turn"><code>U F R U' R'</code></div><div><b>2</b><img src="img/bw-s-blue-2.svg?v=0101d" alt="Cube 2: Blue doesn't turn"><code>U2 F U2 B' R'</code></div><div><b>3</b><img src="img/bw-s-blue-3.svg?v=0101d" alt="Cube 3: Blue doesn't turn"><code>U2 B U2 R B' R F'</code></div><div><b>4</b><img src="img/bw-s-blue-4.svg?v=0101d" alt="Cube 4: Blue doesn't turn"><code>U2 F' U' R U' B' R'</code></div></div></div>
-      <div class="case orange"><p><strong>Orange and green don't turn.</strong> Outlined: the single corner.</p><div class="cubes"><div><b>1</b><img src="img/bw-s-orange-1.svg?v=0101d" alt="Cube 1: Orange and green don't turn"><code>F R' F'</code></div><div><b>2</b><img src="img/bw-s-orange-2.svg?v=0101d" alt="Cube 2: Orange and green don't turn"><code>F R U F' U'</code></div><div><b>3</b><img src="img/bw-s-orange-3.svg?v=0101d" alt="Cube 3: Orange and green don't turn"><code>U' B' R' B' R' U</code></div><div><b>4</b><img src="img/bw-s-orange-4.svg?v=0101d" alt="Cube 4: Orange and green don't turn"><code>F' U F U2 B2 R' U</code></div><div><b>5</b><img src="img/bw-s-orange-5.svg?v=0101d" alt="Cube 5: Orange and green don't turn"><code>F2 R' F' R2 B R2 F'</code></div><div><b>6</b><img src="img/bw-s-orange-6.svg?v=0101d" alt="Cube 6: Orange and green don't turn"><code>F U' R B' R' U R' F'</code></div><div><b>7</b><img src="img/bw-s-orange-7.svg?v=0101d" alt="Cube 7: Orange and green don't turn"><code>U' R B' R' B U B' R2</code></div><div><b>8</b><img src="img/bw-s-orange-8.svg?v=0101d" alt="Cube 8: Orange and green don't turn"><code>F U2 B' U R B' R' U R' F'</code></div><div><b>9</b><img src="img/bw-s-orange-9.svg?v=0101d" alt="Cube 9: Orange and green don't turn"><code>F2 R2 B R2 F' R U F' U'</code></div></div></div>
-      <div class="case last"><p><strong>All three are right, but not ready.</strong> No outline? The single corner is behind.</p><div class="cubes"><div><b>1</b><img src="img/bw-s-last-1.svg?v=0101d" alt="Cube 1: All three are right, but not ready"><code>R2 B' R2</code></div><div><b>2</b><img src="img/bw-s-last-2.svg?v=0101d" alt="Cube 2: All three are right, but not ready"><code>R B R'</code></div><div><b>3</b><img src="img/bw-s-last-3.svg?v=0101d" alt="Cube 3: All three are right, but not ready"><code>U R U' B' R'</code></div><div><b>4</b><img src="img/bw-s-last-4.svg?v=0101d" alt="Cube 4: All three are right, but not ready"><code>F R2 B R2 F'</code></div><div><b>5</b><img src="img/bw-s-last-5.svg?v=0101d" alt="Cube 5: All three are right, but not ready"><code>U' R B' R' U</code></div><div><b>6</b><img src="img/bw-s-last-6.svg?v=0101d" alt="Cube 6: All three are right, but not ready"><code>R2 B U R' U' R'</code></div><div><b>7</b><img src="img/bw-s-last-7.svg?v=0101d" alt="Cube 7: All three are right, but not ready"><code>R F' U F U' R'</code></div><div><b>8</b><img src="img/bw-s-last-8.svg?v=0101d" alt="Cube 8: All three are right, but not ready"><code>F U' R U R' F'</code></div><div><b>9</b><img src="img/bw-s-last-9.svg?v=0101d" alt="Cube 9: All three are right, but not ready"><code>U R' F R F' U'</code></div></div></div>
-    </div>
+    <h3>Step 1.1: the white centre</h3>
+    <p>Turn white until the white centre points <b>left</b>. White doesn't turn? Turn another face, until white turns.</p>
+    <h3>Step 1.2: the blue centre</h3>
+    <p>From now on, don't turn white. Turn blue until the blue centre points <b>down</b>. Blue doesn't turn? Turn orange or green, until blue turns.</p>
+    <div class="cubes"><p class="beside">Only white turns, nothing else? Your cube is 1, 3 or 4.<br>Only white and green turn? It is 2: turn green until it looks like the picture.<br>Do the moves of your cube. They bring the single corner to its place too: step 1 is finished.</p><div><b>1</b><img src="img/bw-s-blue-1.svg?v=0101h" alt="Cube 1: blue doesn't turn"><code>U F R U' R'</code></div><div><b>2</b><img src="img/bw-s-blue-2.svg?v=0101h" alt="Cube 2: blue doesn't turn"><code>U2 F U2 B' R'</code></div><div><b>3</b><img src="img/bw-s-blue-3.svg?v=0101h" alt="Cube 3: blue doesn't turn"><code>U2 B U2 R B' R F'</code></div><div><b>4</b><img src="img/bw-s-blue-4.svg?v=0101h" alt="Cube 4: blue doesn't turn"><code>U2 F' U' R U' B' R'</code></div></div>
+    <h3>Step 1.3: the orange centre</h3>
+    <p>From now on, don't turn white and blue. Turn orange until the orange centre points <b>to the back</b>. Orange doesn't turn? Turn green, until orange turns.</p>
+    <p>Green doesn't turn either? Find your cube and do its moves. They bring the single corner (outlined) to its place too: step 1 is finished.</p>
+    <div class="cubes"><div><b>1</b><img src="img/bw-s-orange-1.svg?v=0101h" alt="Cube 1: orange and green don't turn"><code>F R' F'</code></div><div><b>2</b><img src="img/bw-s-orange-2.svg?v=0101h" alt="Cube 2: orange and green don't turn"><code>F R U F' U'</code></div><div><b>3</b><img src="img/bw-s-orange-3.svg?v=0101h" alt="Cube 3: orange and green don't turn"><code>U' B' R' B' R' U</code></div><div><b>4</b><img src="img/bw-s-orange-4.svg?v=0101h" alt="Cube 4: orange and green don't turn"><code>F' U F U2 B2 R' U</code></div><div><b>5</b><img src="img/bw-s-orange-5.svg?v=0101h" alt="Cube 5: orange and green don't turn"><code>F2 R' F' R2 B R2 F'</code></div><div><b>6</b><img src="img/bw-s-orange-6.svg?v=0101h" alt="Cube 6: orange and green don't turn"><code>F U' R B' R' U R' F'</code></div><div><b>7</b><img src="img/bw-s-orange-7.svg?v=0101h" alt="Cube 7: orange and green don't turn"><code>U' R B' R' B U B' R2</code></div><div><b>8</b><img src="img/bw-s-orange-8.svg?v=0101h" alt="Cube 8: orange and green don't turn"><code>F U2 B' U R B' R' U R' F'</code></div><div><b>9</b><img src="img/bw-s-orange-9.svg?v=0101h" alt="Cube 9: orange and green don't turn"><code>F2 R2 B R2 F' R U F' U'</code></div></div>
+    <h3>Step 1.4: the single corner</h3>
+    <p>Now bring the single corner (outlined) to its place: on top, in front, on the right. Is it there already? Step 1 is finished. If not, find your cube and do its moves. No outline? It is behind.</p>
+    <div class="cubes"><div><b>1</b><img src="img/bw-s-last-1.svg?v=0101h" alt="Cube 1: the three centres are right"><code>R2 B' R2</code></div><div><b>2</b><img src="img/bw-s-last-2.svg?v=0101h" alt="Cube 2: the three centres are right"><code>R B R'</code></div><div><b>3</b><img src="img/bw-s-last-3.svg?v=0101h" alt="Cube 3: the three centres are right"><code>U R U' B' R'</code></div><div><b>4</b><img src="img/bw-s-last-4.svg?v=0101h" alt="Cube 4: the three centres are right"><code>F R2 B R2 F'</code></div><div><b>5</b><img src="img/bw-s-last-5.svg?v=0101h" alt="Cube 5: the three centres are right"><code>U' R B' R' U</code></div><div><b>6</b><img src="img/bw-s-last-6.svg?v=0101h" alt="Cube 6: the three centres are right"><code>R2 B U R' U' R'</code></div><div><b>7</b><img src="img/bw-s-last-7.svg?v=0101h" alt="Cube 7: the three centres are right"><code>R F' U F U' R'</code></div><div><b>8</b><img src="img/bw-s-last-8.svg?v=0101h" alt="Cube 8: the three centres are right"><code>F U' R U R' F'</code></div><div><b>9</b><img src="img/bw-s-last-9.svg?v=0101h" alt="Cube 9: the three centres are right"><code>U R' F R F' U'</code></div></div>
   </section>
 
   <section class="cheat-card">
-    <h2>Now hold: orange on top</h2>
-    <p><strong>Orange on top, white in front, blue on the right,</strong> until the end. Green is left, red at the bottom, yellow at the back.</p>
-    <p><strong>A corner goes home</strong> to where the three centres of its colours meet, as on a 3x3.</p>
+    <h2>The new hold</h2>
+    <p>Step 1 is finished. Turn the whole cube: <strong>Orange on top, white in front, blue on the right,</strong> until the end. Green is left, red at the bottom, yellow at the back.</p>
   </section>
 
-  <div class="pair">
-    <section class="cheat-card side ring">
-      <h2>The loop</h2>
-      <p><code>F R U F R' F2 U'</code></p>
-      <img src="img/bw-loop.svg?v=0101d" alt="The loop: each corner goes on, bottom front left, top front left, bottom back right, top back right, top back left">
-      <p>bottom front left → top front left → bottom back right → top back right → top back left → bottom front left.</p>
-    </section>
-
-    <section class="cheat-card side ring">
-      <h2>The top circle</h2>
-      <p><code>R U R' F2 L F L' U' F</code></p>
-      <img src="img/bw-top.svg?v=0101d" alt="The top circle: each corner goes on, top front left, top back right, top back left">
-      <p>top front left → top back right → top back left → top front left.</p>
-    </section>
-  </div>
-
-  <section class="cheat-card home">
-    <h2>Step 2: the bottom layer</h2>
+  <section class="cheat-card step two both">
+    <div class="first">
+      <h2>Step 2: the bottom layer</h2>
+      <p><strong>Goal:</strong> the four corners with red are home: where their three centres meet.</p>
+      <p><strong>The loop:</strong> <code>F R U F R' F2 U'</code> It sends five corners on by one place: bottom front left → top front left → bottom back right → top back right → top back left → bottom front left. Not in the loop: bottom front right and bottom back left.</p>
+      <p><strong>A number in a picture:</strong> the corner is there? Do the loop that many times.</p>
+    </div>
+    <img src="img/bw-loop.svg?v=0101h" alt="The loop: each corner goes on, bottom front left, top front left, bottom back right, top back right, top back left">
     <div>
-      <div class="side"><img src="img/bw-home-1.svg?v=0101d" alt="The last moves of corner 1">
-        <p><strong>yellow-green-red to bottom back left.</strong> Loop until it is <b>top front left</b>: <b>bottom front left</b> 1×, <b>top back left</b> 2×, <b>top back right</b> 3×, <b>bottom back right</b> 4×. Then <code>U2 L U' F' L' U' F</code> Is it <b>bottom front right</b>: first hold white on top, blue in front, Loop 2×, hold orange on top again; then it is top front left.</p></div>
-      <div class="side"><img src="img/bw-home-2.svg?v=0101d" alt="The last moves of corner 2">
-        <p><strong>white-blue-red to bottom front right.</strong> Loop until it is <b>bottom front left</b>: <b>top back left</b> 1×, <b>top back right</b> 2×, <b>bottom back right</b> 3×, <b>top front left</b> 4×. Then <code>U F R U F' U2 R'</code></p></div>
-      <div class="side"><img src="img/bw-home-3.svg?v=0101d" alt="The last moves of corner 3">
-        <p><strong>yellow-blue-red to bottom back right.</strong> Loop until it is <b>home</b>: <b>top front left</b> 1×, <b>bottom front left</b> 2×, <b>top back left</b> 3×, <b>top back right</b> 4×.</p></div>
-      <div class="side"><img src="img/bw-home-4.svg?v=0101d" alt="The last moves of corner 4">
-        <p><strong>white-green-red to bottom front left.</strong> Top circle until it is <b>top back left</b>: <b>top back right</b> 1×, <b>top front left</b> 2×. Then <code>U L F2 R' F L' F2 R F' U'</code></p></div>
+      <h2>Step 2.1: the yellow-green-red corner</h2>
+      <p>Its home: <b>bottom back left</b>. Is it home already? Jump to step 2.2. Its <strong>home gate</strong>: top front left.</p>
+      <h3>Step 2.1.1: is it bottom front right?</h3>
+      <p>No: go to step 2.1.2. Yes: do <code>F' U L F U L' U2</code> Now it is <b>home</b>: jump to step 2.2.</p>
+      <h3>Step 2.1.2: bring it to the home gate</h3>
+      <p>It is in the loop. Do the loop, <code>F R U F R' F2 U'</code> until the corner is <b>top front left</b>.</p>
+      <h3>Step 2.1.3: bring it home</h3>
+      <p>Do <code>U2 L U' F' L' U' F</code></p>
     </div>
+    <img src="img/bw-times-1.svg?v=0101h" alt="Step 2.1: how many times to do the loop from each place">
+    <img src="img/bw-home-1.svg?v=0101h" alt="Step 2.1.3: from the home gate, top front left, to its home">
   </section>
 
-  <section class="cheat-card">
+  <section class="cheat-card step two both">
+    <div>
+      <h2>Step 2.2: the white-blue-red corner</h2>
+      <p>Its home: <b>bottom front right</b>. Is it home already? Jump to step 2.3. If not, it must be in the loop. Its <strong>home gate</strong>: bottom front left.</p>
+      <h3>Step 2.2.1: bring it to the home gate</h3>
+      <p>Do the loop, <code>F R U F R' F2 U'</code> until the corner is <b>bottom front left</b>.</p>
+      <h3>Step 2.2.2: bring it home</h3>
+      <p>Do <code>U F R U F' U2 R'</code></p>
+    </div>
+    <img src="img/bw-times-2.svg?v=0101h" alt="Step 2.2: how many times to do the loop from each place">
+    <img src="img/bw-home-2.svg?v=0101h" alt="Step 2.2.2: from the home gate, bottom front left, to its home">
+  </section>
+
+  <section class="cheat-card step two">
+    <div>
+      <h2>Step 2.3: the yellow-blue-red corner</h2>
+      <p>Its home: <b>bottom back right</b>. Is it home already? Jump to step 2.4. If not, it must be in the loop. Its home is in the loop too, so it needs no gate.</p>
+      <p>Do the loop, <code>F R U F R' F2 U'</code> until the corner is <b>home</b>.</p>
+      <p>From now on, don't use the loop any more: it would move this corner.</p>
+    </div>
+    <img src="img/bw-times-3.svg?v=0101h" alt="Step 2.3: how many times to do the loop from each place">
+  </section>
+
+  <section class="cheat-card step two both">
+    <div>
+      <h2>Step 2.4: the white-green-red corner</h2>
+      <p>Its home: <b>bottom front left</b>. Is it home already? Jump to step 3. If not, it must be on top. Its <strong>home gate</strong>: top back left.</p>
+      <h3>Step 2.4.1: bring it to the home gate</h3>
+      <p>The top loop moves only the three long corners on top. Do the top loop, <code>R U R' F2 L F L' U' F</code> until the corner is <b>top back left</b>.</p>
+      <h3>Step 2.4.2: bring it home</h3>
+      <p>Do <code>U L F2 R' F L' F2 R F' U'</code></p>
+    </div>
+    <img src="img/bw-times-4.svg?v=0101h" alt="Step 2.4: how many times to do the top loop from each place">
+    <img src="img/bw-home-4.svg?v=0101h" alt="Step 2.4.2: from the home gate, top back left, to its home">
+  </section>
+
+  <section class="cheat-card step two">
+    <div>
     <h2>Step 3: the top layer</h2>
-    <p>The white-green-orange corner is home, <b>top front left</b>: solved. Else the top circle: <b>top back left</b> 1×, <b>top back right</b> 2×.</p>
-  </section>
-
-  <section class="cheat-card adv">
-    <h2>The advanced way, in place of steps 2 and 3 (by Jaap Scherphuis, jaapsch.net)</h2>
-    <div class="all">
-        <div><p><strong>First: yellow-green-red to bottom back left.</strong></p><ul><li><b>bottom front right</b> <code>F' U L F U L' U2</code></li><li><b>bottom back right</b> <code>R U F' U L F U L' U R'</code></li><li><b>bottom front left</b> <code>R U F' L F2 U F' L' U2 R'</code></li><li><b>top front left</b> <code>U2 L U' F' L' U' F</code></li><li><b>top back left</b> <code>U L F2 R' F' R U F' L' U2</code></li><li><b>top back right</b> <code>F' U L F R U2 L' U R'</code></li></ul></div>
-        <div><p><strong>Second: yellow-blue-red to bottom back right.</strong></p><ul><li><b>bottom front right</b> <code>U F R U F' U2 R'</code></li><li><b>bottom front left</b> <code>R U F R U' R2 F'</code></li><li><b>top front left</b> <code>F R U F R' F2 U'</code></li><li><b>top back left</b> <code>R U2 F U' R' F' U'</code></li><li><b>top back right</b> <code>U F2 R F' U' R' F'</code></li></ul></div>
-        <div><p><strong>Third: white-green-red to bottom front left.</strong></p><ul><li><b>bottom front right</b> <code>U F' L' U L2 F L' U2</code></li><li><b>top front left</b> <code>F' U L F2 R U' R' U F' L' U'</code></li><li><b>top back left</b> <code>U L F2 R' F L' F2 R F' U'</code></li><li><b>top back right</b> <code>U2 L F' L2 U' L F U'</code></li></ul></div>
-        <div><p><strong>Fourth: white-blue-red to bottom front right.</strong></p><ul><li><b>top front left</b> <code>R U F R U' R' U F' L' U L U2 R'</code></li><li><b>top back left</b> <code>R U2 L' U' L F U' R U R' F' U' R'</code></li><li><b>top back right</b> <code>R U R' F2 L F L' U' F</code> <span>then top back left</span></li></ul></div>
-        <div><p><strong>Fifth: yellow-green-orange to top back left.</strong></p><ul><li><b>top front left</b> <code>F' U L F' L' F2 R U' R'</code></li><li><b>top back right</b> <code>R U R' F2 L F L' U' F</code></li></ul></div>
+    <p>Look for the white-green-orange corner. Its home: <b>top front left</b>. Is it home already? The cube is solved. If not, it must be on top.</p>
+    <p>Do the top loop, <code>R U R' F2 L F L' U' F</code> until the corner is <b>home</b>. Then the cube is solved.</p>
     </div>
+    <img src="img/bw-times-5.svg?v=0101h" alt="Step 3: how many times to do the top loop from each place">
   </section>
   <p class="lead2 source">Steps 2 and 3 are from multiwingspan.co.uk, Bandaged Cube.</p>
   <p class="contact">Comments, fixes or ideas? <a href="mailto:boaznahumcubes@gmail.com">boaznahumcubes@gmail.com</a></p>
