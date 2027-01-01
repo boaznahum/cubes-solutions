@@ -33,6 +33,14 @@ Running `figures.py` itself puts the flat pictures back. The top views (steps 4 
 
 The black cube with stickers that the pictures had until 2026-12-27 is `tools/beginner-3x3/black_cube.py`: the finished videos and the app's test photos still use it.
 
+## Before a push
+
+All side by side, under a minute (`export NODE_PATH=$(npm root -g)`): `python3 model.py` here; `tools/contact.py`, `tools/guide-check.py`, `tools/guide-rules-check.py beginner-3x3`, `tools/app-version-check.py`; `tools/beginner-3x3/marks.py --check`, `app_cases.mjs`, `app_links.cjs OUT`; `tools/contents-links.js`, and `cheat-sheet-fit.js`, `line-breaks.js`, `pictures-sharp.cjs` with `beginner-3x3`; `test/page.mjs` of the apps beginner-3x3 and bandaged-5x5-step2, and `test/link.mjs` of beginner-3x3.
+
+- The words of a step changed: both `page.mjs` name a new number. Only the app session puts it in, and guide and app go up in one push: with the old number the live app says "The guide has changed".
+- Only arrows, outlines or words of a picture changed: `real3d_guide.py --keep NAMES`. A changed picture needs a new `?v=`; for the black-and-white sheet raise `VERSION` in `bw_sheet.py`.
+- To show a step before it is on the site: `tools/beginner-3x3/step_file.py OUT.html`.
+
 ## The method (as in cubesolve, but for step 1)
 
 **The rules for this guide, its app and its videos (Boaz, 2026-12-25: "I want one algorithm. It's a beginner"):** one sequence for one job. Edges of the yellow cross: only the swap of front and left, never a second one for front and right. Corners to their places: only one cycle; the other way round = twice. White cross: his own way (step 1).
