@@ -9,6 +9,18 @@ Boaz (1 January, in my chat): "So do all with one version and test. I want to fi
 Missing: the QA's yes for #259, #266, #272 (app:149), infra's push (app:150), my full test (scratch worktree pub, log t/qa145c, ends with "END, red: [...]", started 08:27 UTC).
 Then: merge origin/main in scratch/pub, app and shared must come out the same, push HEAD:main, look live (live.cjs, tutorial.cjs live, settings.cjs live, comments.cjs live issues), issue-app-live.py for the five, cells in CAPABILITIES.md, tell the QA, infra and Boaz.
 
+The head is f7c7cba65 (2fa25be69 + bench.py and the cells of CAPABILITIES.md; apps the same). The five issue lines, once it is live:
+```
+U=https://boaznahum.github.io/cubes-solutions/apps/beginner-3x3/
+T="python3 tools/issue-app-live.py"
+$T "3x3 app" 3x3 230 "1.45, the first screen: tap \"Tutorial\": how to read the moves, a turn that seems to break the cube, and the six steps with \"Try it\". A cube begins with the introduction, and \"Skip intro\" jumps over it"
+$T "3x3 app" 3x3 267 "1.45, $U#ready=c06&step=2 : tap \"Read the moves\" beside the cube (in Step 6 \"Looks broken?\"), then \"To your step\": the same turn again"
+$T "3x3 app" 3x3 259 "1.45, $U#ready=c06&step=2 : Beginner: the words and arrows first, then all moves of the row on one page. Step 1 stays turn by turn"
+$T "3x3 app" 3x3 266 "1.45, $U#ready=c06&step=5 : small signs on the last layer in steps 4 to 6: tick, cross, lock"
+$T "3x3 app" 3x3 272 "1.45, the menu, Settings: the switch takes the signs away, and they stay away after a reload"
+```
+**Benchmark (Boaz wants the result in my chat):** tools/beginner-3x3/bench.py. Ordered app:151; his computer runs it since 08:31 (talk white-white-324, hw:145: Core Ultra 7 265K, 20 processors), the QA in its container after its review, I here after the full test. Then one table for Boaz.
+
 ## Waits for Boaz
 #209, the voice at Slow and Fast, the iPhone's screen in Auto; the looks of 1.43.
 
