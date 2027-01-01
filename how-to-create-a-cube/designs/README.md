@@ -16,4 +16,4 @@ Built differently in the end, and Boaz likes it: whoever built it tells the Desi
 | --- | --- |
 | [`click-sound/`](click-sound/DESIGN.md) | chosen, 2027-01-01: nine soft ticks, a switch and a choice in the settings; one cube first |
 | [`short-start/`](short-start/DESIGN.md) | chosen; infra builds, the Polaris team tests it. Not for a cube, so no line in the list: how the sessions start |
-| [`free-play/`](free-play/DESIGN.md) | **waits for Boaz**, 2027-01-01: play with the cube: buttons, look round it, turn the layers with a finger. Nobody builds it yet |
+| [`free-play/`](free-play/DESIGN.md) | **waits for Boaz**, 2027-01-01: play with the cube: buttons, look round it, turn the layers with a finger. Comes after the 3x3 app is finished (Q-6de8); nobody builds it now |
