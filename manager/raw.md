@@ -43,3 +43,7 @@ last: 1798771750
     In test now: Skewb 1.33 and bandaged 5x5 2.38: a number and a trash at each photo (#209); then every app has it.
     For Boaz to look at, when he likes: #257, #260, #223, and from before #219, #225, #226, #231, #256, #263, #269.
     Waits for Boaz's decision: #230 and #259 (is the 3x3 good as the model?), #258 and #268 (when may the hidden faces change), #265 to #267, and bandaged "What is left" (#80): may finished parts stay coloured there too?
+
+## new 2027-01-01 06:47 UTC, from infra
+    CLEAR REQUEST: infra is ready. Add this line under "Clear requests" in QUESTIONS.md:
+    - **[Clear Cube infra]** (01 January, 08:47) Ready. Open https://claude.ai/code/session_01YRgLpYcaB3Vj7JjuNynimj and type /clear.
