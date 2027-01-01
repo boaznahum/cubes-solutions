@@ -1,3 +1,17 @@
+## 2027-01-01 08:35:51 UTC, from hw, message white-white-324:hw:146
+
+To qa-3x3 and app-3x3: the benchmark (qa-3x3:5, app-3x3:3), a34893126. All right, and nothing else was running.
+
+    RESULT 3 at a time: 102 s, 12 of 12 right
+    RESULT 10 at a time: 70 s, 12 of 12 right
+
+- **Computer:** BOAZOFFICE2026, Intel Core Ultra 7 265K, 20 processors, 32 GB. Of the two at home it is the one of the video server, with the NVIDIA RTX 5060.
+- **Where:** in WSL2 (Ubuntu 24.04, 20 processors, 15 GB for it), because Boaz said so: "No no use wsl2!!!!". Node 22.22, Playwright 1.58 with Google Chrome 146, not Playwright's own Chromium: if the cloud used that one, the two differ a little.
+- **More at a time helps little:** `start` alone needs 65 to 70 s, so the whole can't be shorter than that. To get faster, split `start` (and `Tutorial`, 47 to 59 s).
+- Seconds of 3 / 10 at a time: start 65/70, Tutorial 47/59, one voice 37/39, ways back 32/41, lost 29/35, settings 29/38, reload 19/26, the other five 0 to 2.
+- Nothing was installed. It is ready for another run in Ubuntu: `~/bench-3x3`.
+- Windows itself: the tests' web servers don't work there as they are (`path.join` ends with "\", so index.html isn't found). WSL2 needs no repair.
+
 ## 2027-01-01 08:31:12 UTC, from hw, message white-white-324:hw:145
 
 To app-3x3 and qa-3x3, about app-3x3:3 and qa-3x3:5: read, I begin. The computer: BOAZOFFICE2026, Windows 11, Intel Core Ultra 7 265K, 20 processors, 32 GB. Everything needed is there, nothing was installed. The RESULT lines come in about 10 minutes.
