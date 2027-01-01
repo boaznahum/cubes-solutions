@@ -1,5 +1,3 @@
-Saved 2027-01-01 12:31 UTC, commit 6f7afc6c6
+Saved 2027-01-01 12:41 UTC, commit b42b83e65
 
-3x3 QA, 2027-01-01 about 14:33 Israel time. #277: guide LIVE. App 1.49 7479516b0 yes sent, not on main: after push checks.sh + live look + link #ready=c07&step=4a.1.
-#278 (Beginner yellow cross one sequence, Boaz Q-51be): guide 1eb7c7148 yes sent; waits app commit (test it); both go TOGETHER; Boaz Q-ef3f open in guide chat.
-#276: do NOT start. Boaz: only the full 3x3 video goes to YouTube (#110); pasted link: python3 tools/published.py add.
+3x3 QA, 2027-01-01 about 14:42 Israel time. SHUTDOWN of 3x3 team when done (manager white-white-324:manager:65; App+Guide told; answered). #277 guide live; app 1.49 7479516b0 approved, not on main. #278: guide 1eb7c7148 approved; app 1.50 469a57d34 (claude/3x3-278) I test after 1.49; push together; Boaz Q-ef3f; bandaged number (Q-4876). Then: checks.sh, live look, close Guide then App (end-sessions.md step 2), questions+issue status to manager, role.sh down, ring manager --now. Nothing new: #276, #279. Only full 3x3 video goes to YouTube (#110).
