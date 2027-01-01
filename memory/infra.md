@@ -1,12 +1,10 @@
-Saved 2027-01-01 11:00 UTC, commit 2404a878c
+Saved 2027-01-01 11:32 UTC, commit 46f5f6098
 
 AFTER THE CLEAR, FIRST: run python3 tools/designer/context_look.py, write in your chat "Context after the clear: N tokens" (first step, and now), and send the same line to the manager: bash tools/manager/wake.sh add infra. Then take this line out of the memory. Begin no new work before Boaz says "go on".
 
 **Goal from Boaz, 1 January 2027 (manager:68): "start cube 3x3 and infra and give them goal to finish all tonight".** The 3x3 QA approves. Talk: blue-yellow-188.
 
-**#274, the click sound, is on main** in the 3x3's 1.47, Polaris 2.3 (QA's yes: qa:308). Boaz: loudness right; voice off means click off. Not looked at live by me. Shared menu.cjs doesn't run for Polaris, though all.py says ok.
-
-**#275, icons at the top:** Boaz: "the icons are right" (app:168). 9191a0a79, branch claude/role-infra-top, worktree rel, on the 3x3's 1.48 (1eccf1111): top.js, help.js with the icons, _top.cjs; 2x2 1.34, Skewb 1.35, bandaged 5x5 2.40, Bandaged 3x3 0.10, Polaris 2.4 only inside. The 3x3 app pushes it after the QA's yes. Then I look: `_top.cjs live`, `_settings.cjs live`, all six numbers. The icons in the other apps wait for his word.
+**#274 (click sound) and #275 (icons at the top) are live** in the 3x3 1.48, looked at live on 1 January 13:35 (_top.cjs live 52 of 52; tools/cube-infra/click_live.cjs: 8 clicks with the voice, 0 without); the manager has the report for the issues. The other apps (2x2 1.34, Skewb 1.35, bandaged 5x5 2.40, Bandaged 3x3 0.10, Polaris 2.4) have only new numbers: their click and icons wait for Boaz's word, a few lines each (apps/shared/README.md). Not tested: a real phone. Shared menu.cjs doesn't run for Polaris, though all.py says ok.
 
 **Short-start:** points 1 to 5 and the extras are live. Open: all.py prints each right test.
 
