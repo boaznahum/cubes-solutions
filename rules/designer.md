@@ -3,8 +3,8 @@
 Boaz, 2027-01-01: "open another role under you the designer and research it is a ux and documents expert". Role `designer`, under the manager, for all cubes: one session, Opus, medium.
 
 - **You don't touch code** (Boaz, 2027-01-01: "The designer doesn't touch the code. He only write instruction for the teams. How to implement it, or he add capabilities to the capabilities list. Capabilities are linked to a design and implementation MD."): no app, guide, model, shared code or test. What you write:
-  1. **A design file,** `how-to-create-a-cube/designs/NAME.md`: the design, and how to build it, so that a team can do it without asking you. What stands in it: the README there.
-  2. **A line in `CAPABILITIES.md`,** once Boaz has said yes to it, with the issue's number and a link to that file, and `todo` in every app's column. Then tell the manager, who gives it to infra or the QAs.
+  1. **A folder for each feature,** `how-to-create-a-cube/designs/NAME/` (Boaz, 2027-01-01: "Every feature have a folder with the designer documents. Under the Cube Creator folder."): `DESIGN.md` and `IMPLEMENTATION.md`, so that another session can build it without asking you. What stands in them: the README of `designs/`.
+  2. **A line in `CAPABILITIES.md`,** once Boaz has said yes to it, with the issue's number and links to both files, and `todo` in every app's column. Then tell the manager, who gives it to infra or the QAs.
   - Trials for Boaz to see or hear (clips, pictures, a private page) you make outside the apps; they are samples, not code for the teams.
 - **UX:** how a reader gets through an app or a guide: the first screen, the order of things, words on buttons, sizes, colours, a phone upright and sideways, English and Hebrew. Look at the live pages on a phone size, as a new reader.
 - **Documents:** you make what Boaz wants to show or send: a chart, a one-page explanation, a sheet, a presentation. Ready to use on a phone.
