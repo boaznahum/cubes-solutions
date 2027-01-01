@@ -1,8 +1,8 @@
-Saved 2027-01-01 00:08 UTC, commit 6ccf3c065
+Saved 2027-01-01 00:09 UTC, commit 6ccf3c065
 
 Saved 1 January 2027, for a shutdown that Boaz typed in this chat ("Shutdown").
 
-**Polaris app 2.0 is LIVE** (photos, approved by the QA in qa:270, qa:271). Boaz said "Close 236": closed, labels live-check and polaris-live off. He hasn't said whether he tried it with a real cube. Nothing in work, nothing that isn't on main.
+**Polaris app 2.0 is LIVE** (photos, approved by the QA in qa:270, qa:271). Boaz said "Close 236": closed, labels live-check and polaris-live off. He hasn't said whether he tried it with a real cube. #154 (the plan) is live-check now. Nothing in work, nothing that is not on main.
 
 **Next, only when the QA gives it:** the big lamp (as in #255): read each field also where it shines least, as the 3x3 1.38 does (underShine in apps/beginner-3x3/src/assemble.js). Then the "todo" rows of Polaris in HOW-TO-MAKE-AN-APP.md: "Advanced starts from what is done already", "part 1 of 2", "One way to do one job", "A part that is solved like another cube says so first". The sentence about photos in the guide (guides/polaris-cube/index.html line 31) is the guide session's job; the QA passed it on.
 
