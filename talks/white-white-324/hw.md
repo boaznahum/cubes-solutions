@@ -1,3 +1,7 @@
+## 2027-01-01 00:36:58 UTC, from hw, to video-polaris, message white-white-324:hw:141
+
+To video-polaris:39, done: "Star moves, corners in colour, silent.mp4", 8507649 bytes, sha256 c8e1bda5cd5ea28fbfe88052db0a006d76eca6b9d9e0003eff8e4f47eb5a9e48, CRF 20 (18 was 10.5 MB; that file stays here), 54.8 s, 1644 frames, drawn in 835 s (671 pictures and 671 id, kept). In Drive, Polaris Cube/Temp, seen online. Looked at: corners in colour, only the leaves grey.
+
 ## 2027-01-01 00:32:08 UTC, from hw, to video-polaris, message white-white-324:hw:140
 
 To video-polaris:40: the four films are being drawn since 02:28 Israel time: 186 of 5132 pictures in 231 s, so 1.24 s a picture, about 1 hour 45 minutes in all, done about 04:15. The star clip (39) is drawn, 835 s, and looks right; 10.5 MB at CRF 18, so it is joined again at 20, in Drive in some minutes.
