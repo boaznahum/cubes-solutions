@@ -1,10 +1,11 @@
-// The hidden faces of each page, and the room of the cube (src/view.js, #258, #268):   node test/view.mjs [N, 60 if left out]
+// The hidden faces of each page, and the room of the cube (src/view.js, #258, #268):   node test/view.mjs [N, 60 if left out] [show]      show: the faces along one cube's steps
 // The faces change only where a new piece or case begins; every outline is seen somewhere; and the cube with its faces is whole, on no button, and never smaller than with all three faces.
 import fs from 'node:fs';
 import { Cube, SOLVED, squares } from '../src/cube.js'; import { script } from '../src/guide.js'; import { readPage } from '../src/page.js'; import { simple } from '../src/simple.js'; import { needed, place } from '../src/view.js';
 const { cases } = readPage(fs.readFileSync(new URL('../../../guides/beginner-3x3/index.html', import.meta.url), 'utf8')), ALL = ['', "'", '2'], bad = {}, wrong = t => { bad[t] = (bad[t] || 0) + 1; }, N = +(process.argv[2] || 60); let pages = 0, changes = 0; const seen = new Set();
 for (let n = 0; n < N; n++) { const mix = Array.from({ length: 25 }, () => 'UDFBRL'[Math.random() * 6 | 0] + ALL[Math.random() * 3 | 0]).join(' ');
   for (const [way, rules] of [['beginner', simple(cases)], ['advanced', cases]]) { const steps = script(new Cube(SOLVED).turn(mix), rules, way), f = needed(steps); pages += steps.length; if (f.length !== steps.length || f.some(x => x === undefined)) wrong('a page without an answer');
+    if (process.argv[3] === 'show' && !n) steps.forEach((s, i) => { if (!i || s.round !== steps[i - 1].round || f[i] !== f[i - 1]) console.log(`${way} ${i} ${s.stage}: ${f[i] || 'none'}   ${s.title}`); });
     steps.forEach((s, i) => { seen.add(f[i]); if (i && f[i] !== f[i - 1]) { changes++; if (s.stage === steps[i - 1].stage && s.round === steps[i - 1].round) wrong(`${way}, ${s.stage}: the faces change while a piece is on its way`); }
       if (s.stage === 'start' && f[i] !== 'LBD') wrong('the first page has not all faces');
       for (const m of [s.before, ...s.acts.filter(a => a.marks).map(a => a.marks)].flat()) if (m.at && !squares(m.at).some(q => 'UFR'.includes(q[0]) || f[i].includes(q[0]))) wrong(`${way}, ${s.stage}: an outline at ${m.at} that nobody sees`); }); } }

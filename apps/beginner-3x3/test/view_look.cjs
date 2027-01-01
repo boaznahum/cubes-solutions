@@ -1,8 +1,8 @@
-// Pictures to look at: the guiding at each step, with the hidden faces of that page and the size of the cube (#258, #268), side by side for each phone.   NODE_PATH=$(npm root -g) node test/view_look.cjs FOLDER [live]
+// Pictures to look at: the guiding at each step, with the hidden faces of that page and the size of the cube (#258, #268), side by side for each phone, a tablet and a computer.   NODE_PATH=$(npm root -g) node test/view_look.cjs FOLDER [live]
 // Each is the first page of its step a moment after it opened (an outline is on the cube then). Only for the eyes: never to git.
 const { open } = require('./site.cjs'), fs = require('fs'), path = require('path'), [folder, address] = process.argv.slice(2);
 if (!folder) { console.error('node test/view_look.cjs FOLDER [live]'); process.exit(2); }
-const SIZES = [[390, 664, 0], [320, 568, 1], [740, 360, 0]], STEPS = ['', '1.2', '2.1', '3.1', '4a', '4b', '5', '6'];
+const SIZES = [[390, 664, 0], [320, 568, 1], [740, 360, 0], [820, 1180, 0], [1280, 800, 0]], STEPS = ['', '1.2', '2.1', '3.1', '4a', '4b', '5', '6'];
 (async () => {
   const site = await open(address); fs.mkdirSync(folder, { recursive: true });
   await Promise.all(SIZES.map(async ([width, height, he]) => {
