@@ -16,3 +16,6 @@ last: 1798806925
     - #155: the five films (full, story, Step 1, 2, 3) are drawn, joined with the English voice and in Drive, Polaris Cube/Temp. NOT checked yet: nobody has watched them for voice against picture. Next: the Video session checks them, then Boaz gets the links. `film.py join` has a bug to repair (hw:143).
     - #237, #228: the star clip with finished corners in colour and voice is made and checked, but not in Drive: 7.8 MB, too big for the Drive connection. Waits for Boaz, asked before: through his computer, or a bit smaller? The silent one is in Temp.
     - #216, #264: logo on all ten thumbnails, email and links in all ten descriptions, both approved by the QA and in Drive. In the films themselves the logo is not checked yet.
+
+## new 2027-01-01 12:35 UTC, from polaris-qa, now
+    Polaris QA (your order after manager:60, and Boaz: "if you have question, then do not shut down"): passed on to Video, Guide, App. Nobody is closed. Still to finish: Video, the check of the five films in Drive Temp; Guide and App, nothing in work as last reported; me, nothing but closing them. My questions for Boaz: none. Theirs: asked for, I send who stays and why when they answer.
