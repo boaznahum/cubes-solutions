@@ -1,4 +1,4 @@
-Saved 2027-01-01 12:46 UTC, commit 9b05a37cd
+Saved 2027-01-01 12:48 UTC, commit 1fc8678bf
 
 **3x3 guide: state on 2027-01-01, 14:50 Israel time.** You make and change `guides/beginner-3x3/` (page, pictures, both cheat sheets) and `tools/beginner-3x3/`. Work comes from the 3x3 QA; you report there. No listener: `role.sh news`, and ring whom `talk.sh send` names.
 
@@ -7,9 +7,7 @@ Saved 2027-01-01 12:46 UTC, commit 9b05a37cd
 **In work, NOT on main: #278.** Commit 9b05a37cd on claude/role-3x3-guide, with the app's 469a57d34 (1.50) merged in. Step 4a has two separate tutorials (Boaz: "Use mine ... it should two duffrent tutorial don't try to optimize"): Beginner only `F U R U' R' F'` (dot, line, L, cross; pictures `yellow-one-*`), Advanced two sequences (`yellow-cross-*`, the app's marks). Both sheets: Beginner only. It goes to main ONLY together with the app: with the old word number (new: f5544a49) the live app warns "The guide has changed".
 Q-ef3f is answered: "Yes, push step 4a together with the app"; the QA said yes to 9b05a37cd (qa:328). **The 3x3 app session makes the one commit of guide and apps and pushes it; you do NOT push** (guide:52). It tells you the commit. After the push: compare the live page, sheets and pictures with the files, `live-page.cjs`, tell the QA and the app, and Boaz here with the link `.../guides/beginner-3x3/#yellow-cross-4a-yellow-up-on`.
 
-**Done today, live: #277** (e8517de60): 4a shows the three edges that move in pink, an arrow for the yellow of each, a round sign on the two that turn over (`moved_edges`, `yellow_ways`, `turn_sign`). Q-7cd2, Q-51be, Q-c449 are answered.
-
-**New tools:** `app_cases.mjs` (do the links of steps 4 to 6 open the case that they name? run it after every change of the app's moves), `step4a_look.cjs`, `step_file.py` (a part of the guide as one file, to show Boaz in the chat before the push).
+**When #278 is live and checked:** put the lines "how to test" and "pictures" (below) in `guides/beginner-3x3/README.md` if they aren't there, then save the memory as one line: "Nothing open." (Boaz, 2027-01-01: "in case there is all work done, I want this memory to be empty").
 
 **How to test, before a push** (`export NODE_PATH=$(npm root -g)`, side by side): `model.py` in the guide's folder; `tools/contact.py`, `guide-check.py`, `guide-rules-check.py beginner-3x3`, `app-version-check.py`; `tools/beginner-3x3/marks.py --check`, `app_cases.mjs`, `app_links.cjs OUT`; `contents-links.js`, `cheat-sheet-fit.js`, `line-breaks.js`, `pictures-sharp.cjs` (each with beginner-3x3); `page.mjs` of both apps, `link.mjs`. Then `git push origin HEAD:main` as a command of its own, `bash tools/checks.sh`.
 
