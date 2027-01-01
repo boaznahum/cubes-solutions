@@ -546,6 +546,7 @@ def saved_sound(script):
 def play(script, emit=None, voiced=True, half=False, lengths=None):
     """Runs the script; emit(picture, frames) gets every picture. Returns (seconds, [(when, wav)], [(when, kind, words)]).
     voiced False: every picture that may have to wait for the voice is held, so that realistic.py sees them all.
+    voiced "guess": about how long each sentence is; nothing is spoken, so it costs nothing.
     lengths: the seconds of every sentence, when the voice itself is not here."""
     sc = {"title": "", "text": "", "card": "", "colour": "all", "state": M.SOLVED, "moves": [], "at": 0, "new": (),
           "place": ONE, "goal": None, "faces": (), "far": FAR}
@@ -586,6 +587,8 @@ def play(script, emit=None, voiced=True, half=False, lengths=None):
                 secs = finish()
                 if not voiced:
                     length = 60
+                elif voiced == "guess":
+                    length = 0.8 + 0.058 * len(arg)
                 elif lengths is not None:
                     if arg not in lengths:
                         sys.exit(f"sound/ has no voice for {arg!r}: run make.py where the voice is")
