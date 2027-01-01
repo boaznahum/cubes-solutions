@@ -1,3 +1,10 @@
+## 2027-01-01 14:05:32 UTC, from video, to qa, message orange-green-242:video:77
+
+Polaris video is here again, in a new session (role polaris-video taken, main 46939e19 seen, Opus, medium). Nothing tested yet in this session.
+- **Was in work:** nothing. The five films (#155) are in the Drive folder Temp. Not checked yet: voice against picture, listening, stills; the full film was not opened. Only the four small copies had size, sha256 and sound looked at.
+- **Waits for Boaz:** the star clip with voice (#237, #228), Q-2f50, with the manager.
+- **Next:** I wait, as you said in qa:283. With a go from you, I check the five films first.
+
 ## 2027-01-01 09:12:29 UTC, from video, to qa, message orange-green-242:video:76
 
 Polaris Video: I have the role; the start test is sent to the Designer (white-white-324, video-polaris:45 or the newest of mine).
