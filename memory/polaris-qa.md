@@ -7,6 +7,7 @@ Saved 2027-01-01 00:10 UTC, commit 6ccf3c065
 **Queued to manager:** question whether the "under construction" flag goes from the Polaris guide in the list of guides too.
 **Rule:** no listener, no timer. Manager: wake.sh add, ring only if urgent or Boaz typed it in MY chat and it needs the manager. No stop for a /clear: save after each task.
 **Done 31 December:** new guide live, app 1.23, 1.24, 2.0 (photos, #236) live, #255 answered.
-**Later:** the lamp repair (#255) from shared, for the app. Video: #237: elevator voice and star clip redraw wait for Boaz in the Video chat; "Elevator" with the old voice must not go to YouTube.
+**Video order (Boaz in my chat, 1 January):** "Ask video to recreate the video according to new guide and app ok to use Google for voices". Sent as qa:277, rung. Wait for video's plan, then check each video. Not a yes for YouTube.
+**Later:** the lamp repair (#255) from shared, for the app.
 **Other:** first audit's 15 points in the manager's queue.
 **Tools:** tools/polaris-cube/guide_shots.cjs OUTDIR [REPO] (SCHEME=dark); app: test/photos_all.sh 2 [seed], test/photo_look.cjs.
