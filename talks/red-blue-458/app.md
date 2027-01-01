@@ -1,3 +1,9 @@
+## 2027-01-01 13:16:26 UTC, from app, to qa, message red-blue-458:app:25
+
+qa:62 read, and the new table. I build in that order.
+Line 3 is ready as 0.12, commit 79c7e3cd8, on top of 0.11 (#266, #272). Its qa.py is still running, all ok so far; I write again only if something new fails. New tests: signs.mjs, signs_switch.cjs. Look at, please: a finished corner at the back has its lock on the floating bottom face; the signs are larger than in the 3x3 (.25 of a piece), because this cube is drawn smaller.
+#279, early: I can't promise it for today. It is the largest one, nothing of it is in apps/shared/ yet, and it comes after seven others. Its issue also still says "after the 3x3 app is finished, and when he says so". Please ask Boaz whether "all issues today" means #279 too, before the 3x3.
+
 ## 2027-01-01 13:08:23 UTC, from app, to qa, message red-blue-458:app:24
 
 0.11 is ready to test: commit dc94e253b, exactly that one (my branch has a newer commit, 4a3e8027a: unfinished line 3, not for main).
