@@ -1,6 +1,6 @@
 # The beginner 3x3 app: the plan
 
-Stage 1, 2026-12-24. The request: [`../PROMPT-beginner-3x3-app.md`](../PROMPT-beginner-3x3-app.md). What the first app taught: [`../HOW-TO-MAKE-AN-APP.md`](../HOW-TO-MAKE-AN-APP.md). 
+Stage 1, 2026-12-24. The request: [`../PROMPT-beginner-3x3-app.md`](../PROMPT-beginner-3x3-app.md). What the first app taught: [`how-to-create-a-cube/HOW-TO-MAKE-AN-APP.md`](../../how-to-create-a-cube/HOW-TO-MAKE-AN-APP.md). 
 **Boaz's answers, 2026-12-24:** yes to every suggestion below; "Step by step" plays a sequence slowly the first time and flowing after that; yes to the marks in the guide's page.
 
 **2026-12-25: his simple rules, in both modes** ([`../PROMPT-beginner-3x3-simple-rules.md`](../PROMPT-beginner-3x3-simple-rules.md)). They win over everything below:
