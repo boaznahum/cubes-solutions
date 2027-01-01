@@ -1,8 +1,22 @@
-Saved 2027-01-01 02:05 UTC, commit a97ad28b
+Saved 2027-01-01 02:14 UTC, commit bd78cc0c
 
 # Memory of bandaged-3x3-tiles-planner (1 January 2027)
-- Started by the manager: Boaz said "/cube discuss" for this cube, no topic yet. Discuss only (how-to-create-a-cube/DISCUSS-A-CUBE.md): no plan, issue, change or message to a team until he says "go".
-- Read: GENERAL, CAPABILITIES, README of guide and app, the page, the open issues.
-- State: guide live (#238, #246); app 0.6 on the site, no voice (#251), link from the guide waits (#270); 8 drawn films wait for his look (#252), realistic ones after that (#253).
-- Decided by Boaz: nothing yet.
-- Open: the topic; I asked him what he wants to talk about.
+## Now
+- Boaz: "No I'm raising you to most expensive model. When I say go yiu sync. Do you know what is sync". WAIT for his "go" in this chat; begin nothing before it. He changes the model himself; don't tell him to go back to Opus.
+- "go" = sync this cube: how-to-create-a-cube/CHECK-A-CUBE.md, steps 1 to 7 (I look and plan, the QA builds). He said earlier: "When discussing you do nothing just listen".
+## What he asked before that (1 January), not finished, no change on main
+1. "Please improve the capabilities file so next sync will fix all cubes. Check the other yes" 2. "Make tests for it"
+His start of it: "The 3x3 app is very nice ... the source and destination pieces are highlighting during the move ... why was it skipped from this cube"
+## Found (app 0.6)
+- Cyan (the place) goes out at the first turn: marks() in src/guide.js, app.js go() passes marks(..., 1). On purpose ("a place has its shape only between two sequences"), but CAPABILITIES says yes (#9, #75): wrong. Test: 8 of 8 times gone. Pink stayed, 68 of 68 turns.
+- Only one corner has pink in the loop, though five move (#3: "every piece that changes places has one"). Step 1 has no cyan at all.
+- While a face turns, outlines on the floating hidden faces go out. CORRECTION to tell Boaz: the 3x3 and 2x2 do this too (draw.js, "!turning && M.length"), so it isn't a fault of this cube alone.
+- "Only the guide's rules, read from its page; a check fails when its words change": says yes; the method is in src/engine.js, compared with model.py, not read from the page. I saw no check of the page's words; not searched to the end.
+- Two "no" reasons are wrong: "it has no layers" (#1; its steps are named bottom and top layer) and "no such part" (#86; step 2.1.1 has "loop 1 of 2").
+- #256 cell todo, but 0.6 has Back at the top of the ready cubes; does it stay while the list moves? no sticky seen in index.html for it. #261 cell yes, but the app's own comments.cjs says "not begun".
+- The other yes cells: NOT all checked. qa.py was stopped in the middle; its first 13 parts were ok.
+## Why a sync would miss it
+- CHECK-A-CUBE.md step 3 and tools/cube-check.py believe every "yes".
+## My idea, not built and not told to him in full
+- yes only when a test proves it: a script goes through the list, and for each yes runs the test with the row's issue number in the app's test/comments.cjs; says OK, WRONG or NO TEST. The apps lack tests for many numbers. Then step 3 of CHECK-A-CUBE uses it.
+- Draft apps/shared/test/outlines.cjs APP [CUBES] [live], on my branch only. Finished run only for bandaged-3x3-tiles (3 cubes). beginner-3x3 was stopped before a result; the other four never ran. It reads the marks handed to show(), not what is drawn (the Polaris hides some inside show).
