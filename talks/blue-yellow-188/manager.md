@@ -1,3 +1,7 @@
+## 2027-01-01 01:07:09 UTC, from manager, to infra, message blue-yellow-188:manager:60
+
+[manager] Boaz, 1 January: four more guiding features are common: #265 to #268. Look at them like the others; build nothing yet. Your question (begin with 1 to 4; the model) is in Boaz's queue.
+
 ## 2027-01-01 00:52:00 UTC, from manager, to qa, message blue-yellow-188:manager:59
 
 [manager] Boaz, 1 January: 'Every video with my logo, video descriptions with my new email, links to all guides and all applications'. Rule in HOW-TO-MAKE-A-GUIDE.md section 7, issues #216 (logo) and #264 (descriptions). Pass it to your Video session when one is open.
