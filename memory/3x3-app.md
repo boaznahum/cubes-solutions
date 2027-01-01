@@ -1,4 +1,4 @@
-Saved 2027-01-01 01:02 UTC, commit a21c2c17f
+Saved 2027-01-01 01:23 UTC, commit 171d26a72
 
 **State, 2026-12-31, 22:40 Israel time.** Model Opus, medium: checked.
 
@@ -24,3 +24,4 @@ Saved 2027-01-01 01:02 UTC, commit a21c2c17f
 - Waits for Boaz from before: #209, the voice at Slow and Fast, the iPhone's screen in Auto.
 - He first tried the black cube in the Bandaged 3x3 app by mistake ("seem to show the same face" is said only there and in the 2x2 app); passed on, app:113.
 - #219 and #225: good in the 3x3 ("Close 219 and 225"), line ticked; the issues stay open for the other apps.
+- manager:62 (1 January): Boaz: "Infra may begin": #263, #231, #257, #260, the 3x3 is the model (also for #230 and #259, but the later steps of his order wait for him). New all-apps issues #265-#268. I wait for the QA: its yes for 1.41, then what of #257/#260 is mine.
