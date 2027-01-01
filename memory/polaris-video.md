@@ -1,6 +1,6 @@
-Saved 2027-01-01 14:54 UTC, commit 4c160e172
+Saved 2027-01-01 14:55 UTC, commit 4c160e172
 
-**WHERE IT STANDS (1 January 2027, 16:30 Israel time). In work: lines 7, 8, 9 of tools/polaris-cube/PLAN.md, for the QA. I wait for the QA's approval of 4c160e172 (video:85), then push it to main, and for hw. On main: all up to eab18f5a1.**
+**WHERE IT STANDS (1 January 2027, 16:30 Israel time). In work: lines 7, 8, 9 of tools/polaris-cube/PLAN.md, for the QA. I wait for hw (order video-polaris:49). All my commits are on main (last: 4c160e172, approved qa:294).**
 Boaz's goal, typed 1 January: `/goal finish the video`: texts good unless he sends changes; his card for this video and the Google voices covered; **YouTube is NOT**. Google's cloud card: not without a new yes. Delete and replace nothing in Drive.
 
 **1. The films (#155).** Films 2 and 3 are good and stay. Films 1, 4 and the full one had outlines and goals one sentence late; repaired by the order of lines (081a42ba), sounds moved with `move_voice.py`.
