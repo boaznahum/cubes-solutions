@@ -1,4 +1,4 @@
-Saved 2027-01-01 13:55 UTC, commit d1908bb26
+Saved 2027-01-01 14:00 UTC, commit 19c574945
 
 # Memory of bandaged-3x3-tiles-qa, 1 January 2027, about 13:30 UTC
 Boaz (my chat): "Ok make goal to finish app today with all issues in bandaged the cube creator update the list" -> table at the top of tools/bandaged-3x3-tiles/PLAN.md. "Ask guide to give first priority to be cheat page" -> done, Guide has it.
@@ -13,3 +13,4 @@ App 0.14 63038766d approved about 13:45, covers 0.12, 0.13; App pushes. After it
 0.14 pushed (b16957fc), pages was still publishing 13:42: check live, then send manager queue the collected issue status. Testing b4be4a58e (0.15, 0.16): qa.py in background, log qa16.log, worktree wt16; arrows looked at: good.
 b4be4a58e (0.15, 0.16: #231 #265 #260 #259) approved 13:55, App pushes; then checks.sh and live, then issue status to the manager. My tests (#271 #274 #275 #276 #279 #281 #282) still missing.
 0.16 live, status sent. Testing 2f6cf3f92 (0.17: #258 #268 #271): qa.py in background, log qa17.log, worktree wt17.
+Q-8da9 answered: #276 yes (App started it), #279 stays open, first in the 3x3, not today.
