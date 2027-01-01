@@ -88,6 +88,8 @@ Done before: None. (The weekly limit, 16:01 UTC, Boaz: "Don't switch": the ten m
 
 ## The queue: answers, notifications, questions, tasks
 
+3e. *Notification.* **[SessionsWatcher]** (1 January, 04:46) Its chat is on low effort; the rule is medium. If you didn't choose that, type `/effort medium` in https://claude.ai/code/session_01YRgLpbjL45Pn46JaxfxZiM
+
 3d. *Notification.* **[Cube infra]** (1 January, 04:41) Closed. Live: 2x2 1.31, Skewb 1.31, bandaged 2.36, published on your "Push all to main" without a QA's check. Built but not published: the Moves list (#257) and clearer arrows (#260) in these three; the 3x3 1.42 needs the same files first.
 
 3c. *Task.* **[Bandaged 3x3 video]** (1 January, 04:40) The team is closed; app 0.7 is live and all its work is on main. When you have time: are the story, steps and speed right in the 8 drawn films in Drive (#252)?

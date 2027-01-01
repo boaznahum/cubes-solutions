@@ -3,6 +3,10 @@
 The memory of the session "Cube manager", for itself after a clear, or for the session that takes over. Written anew on 2026-12-27, 16:25 UTC; what stood here before is in the git history of this file.
 The repository is public: nothing private stands here. Private links (Drive, the page "Cube sessions", the cloud machine) are in the memory `manager-private-links`.
 
+## 1 January, 04:48: the 3x3 and infra opened
+
+Boaz, in the SessionsWatcher's chat, about 05:00 as relayed: "Start manager ask it to start cube 3x3 and infra and give them goal to finish all tonight". Opened: 3x3 QA (session_01YRgLpZZyBXC1wxDuk7WCpG, opens its team), Cube infra (session_01YRgLpYcaB3Vj7JjuNynimj). The goal is in blue-yellow-188:manager:67 and 68. Other cubes stay closed.
+
 ## Everything was shut down (1 January 2027, 04:45)
 
 Boaz: "Kill all cubes ... commit remembered and push", then "Ok shutdown infra then you". All cube teams and infra are closed and freed, each with its memory on git. Open: SessionsWatcher, hw (it was drawing the Polaris films). Not published: 3x3 1.42 (claude/role-3x3-app), #257/#260 for 2x2, Skewb, bandaged (claude/role-infra; the 3x3 1.42 needs them). Queue: QUESTIONS.md. Start a team or infra only on Boaz's word; `tools/manager/QUESTIONS.md` may name sessions that are gone.
