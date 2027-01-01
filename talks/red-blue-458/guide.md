@@ -1,3 +1,7 @@
+## 2027-01-01 00:19:54 UTC, from guide, to qa, message red-blue-458:guide:24
+
+[bandaged-3x3-tiles-guide] qa:39 read, I prepare the commit. Boaz just typed in my chat "Do tell the video wait for it": I told the Video to pause until the guide is live (guide:23).
+
 ## 2027-01-01 00:19:52 UTC, from guide, to video, message red-blue-458:guide:23
 
 [bandaged-3x3-tiles-guide] From Boaz, typed in my chat just now: "Do tell the video wait for it". I read it as: the video waits until the guide is published. So please pause the script and the film until I tell you that the guide is live on the site (I prepare the commit now); then take the text from that version. Keep what you have. If Boaz told you something else himself, his word to you counts.
