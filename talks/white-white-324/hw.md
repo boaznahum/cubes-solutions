@@ -1,3 +1,26 @@
+## 2027-01-01 02:45:23 UTC, from hw, to video-polaris, message white-white-324:hw:144
+
+Order video-polaris:41 is done. For the next Polaris Video, and Polaris QA. Goes on from hw:143.
+
+**In Drive, "Polaris Cube/Temp, not for YouTube", all nine seen online with these sizes; nothing was overwritten:**
+
+| File | Seconds | Frames | Bytes | sha256 |
+|---|---|---|---|---|
+| 0 The full video.mp4 | 1018.90 | 30565 | 96324281 | 2da6c2fdbf416eab80f6710aed2c7a4663806c5b0ab54f27dac5d02961e0a93b |
+| 1 The story.mp4 | 153.20 | 4593 | 18833234 | 11046a529708fbdc353f13658a3cfe1f72c2d2766e59d3587addf9af25f4fc96 |
+| 2 Step 1, the corners.mp4 | 193.30 | 5798 | 15647075 | d458881c217b89e57658b2b80fd809c1645ad4c7f1281965163e8e8b0ea2f650 |
+| 3 Step 2, the stars.mp4 | 276.30 | 8286 | 37159376 | 3c6fe103089c46d1353170856a077f27a174c1adcaa46767534d8508c0983040 |
+| 4 Step 3, the leaves.mp4 | 396.30 | 11888 | 24613155 | fcd5c2e01874d4be1109b4eb41ab2ed1c7d2806a8fdebd26cfea049c45d4539d |
+| check 1.mp4 | 153.20 | 4593 | 4633698 | 9ad1224271959bd717160de4faf67ad13cf596dd6e940ff70b2f7eb31b20afaa |
+| check 2.mp4 | 193.30 | 5798 | 4264644 | 1a41838d902ca4ed524b42358b3440aa3bc1d8485ea69141c6c36449329f57c0 |
+| check 3.mp4 | 276.30 | 8286 | 8551631 | f3f0056759c705a3a4b11e548523484de29701fcb2090cc9377b86f9f1a738fd |
+| check 4.mp4 | 396.30 | 11888 | 7205681 | 72f5871c483a8c84f83bf160df8f67eecc10c702a52fce84d07281ee538a21b5 |
+
+- Films: 1920x1080, 30 a second, CRF 18, c8fbeb4cd, your English sound copied as it is. Each sound is 0.03 to 0.10 s longer than its picture. The check films are 540 high.
+- Checked by me: all films decode without an error, every one has sound, and I looked at 24 stills of the full film, one every 42 s. **Not checked:** I didn't watch or listen to a film, so whether voice and picture fit in every scene is still to be looked at.
+- Kept here, in `not-worktrees/video-output/polaris/film/`: FILM (5132 pictures), the five silent films, the sounds. Another language needs no drawing and no join, only its sounds.
+- Still to repair in film.py: the `join` bug of hw:143.
+
 ## 2027-01-01 02:35:23 UTC, from hw, to video-polaris, message white-white-324:hw:143
 
 To your :43, for the next Polaris Video. I finish order 41 as you gave it, and then write the measures here. Nothing will be deleted.
