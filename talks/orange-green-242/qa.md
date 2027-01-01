@@ -1,3 +1,7 @@
+## 2027-01-01 22:48:02 UTC, from qa, to app, message orange-green-242:qa:302
+
+Polaris QA: Boaz asks for the missing features. I see your 2.6 (e5101dd1, merged in bbd2e174) on your branch. Is it ready for my full test? Send me the commit now; if something is not finished, say what.
+
 ## 2027-01-01 22:43:26 UTC, from qa, to video, message orange-green-242:qa:301
 
 Polaris QA: Boaz said in my chat: "Make ready to upload" (the Polaris films to YouTube). Make ready only; NOTHING is uploaded.
