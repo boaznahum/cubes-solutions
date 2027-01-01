@@ -49,7 +49,7 @@ Nothing.
 - **[Clear Polaris guide]** (1 January, 11:39) Ready. Open https://claude.ai/code/session_01YRgLpbnSLpJLCGC6ofinZC and type /clear.
 - **[Clear Polaris video]** (1 January, 11:39) Ready. Open https://claude.ai/code/session_01YRgLpagtBT3wgR2z9RX9AN and type /clear.
 - **[Clear video server]** (1 January, 11:38) Ready. On your Windows computer, in its Claude window, type /clear.
-- **[Clear 3x3 QA]** (1 January, 12:42) Ready. Open https://claude.ai/code/session_01YRgLpZZyBXC1wxDuk7WCpG and type /clear.
+- **[Clear 3x3 QA]** (1 January, 14:13) Ready. Open https://claude.ai/code/session_01YRgLpZZyBXC1wxDuk7WCpG and type /clear.
 - **[Clear 3x3 app]** (1 January, 13:57) Ready. Open https://claude.ai/code/session_01YRgLpYYNREjEqFyjy3zX7B and type /clear.
 - **[Clear SessionsWatcher]** (1 January, 09:28) Ready. Open https://claude.ai/code/session_01YRgLpbjL45Pn46JaxfxZiM and type /clear.
 
@@ -111,6 +111,10 @@ Done before: None. (The weekly limit, 16:01 UTC, Boaz: "Don't switch": the ten m
 **[Guides] Arrow colour: decided** (28 December, 05:46 UTC: "new ones now, the other guides after the two cubes"): purple with a white edge, as in the apps. Void Cube, Void Cube Pyraminx, Star Square-1: live (06:00 UTC, said in #119, #114, #118); the branch claude/wizardly-heisenberg-rv6qki may go only if Boaz says. **Now** (Boaz, 28 December, 13:09 UTC: "If the cube is idle, yes, do the arrows"): the arrows of all other guides, purple; asked of the QAs and infra.
 
 ## The queue: answers, notifications, questions, tasks
+
+3q. *Question.* **[All cubes]** Q-ea3d (1 January, 14:12) Arrows that show only the piece you follow, not all the pieces that the sequence moves (as in #277): also in the 3x3 step 4b (the swap moves corners too), the 3x3 app steps 2 and 6, the pictures of the cases in the Bandaged 3x3 guide, and a little in the 2x2 app. Shall they show all the pieces too, or stay? My suggestion: step 4b of the 3x3 first, the others stay.
+
+3r. *Notification.* **[3x3 guide]** (1 January, 14:24) The new pictures of the yellow cross are live (#277): https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/#yellow-cross-4a-yellow-up-on
 
 Answered: (Q-6de8, free play, 1 January, in the 3x3 app's chat: "After": nobody builds it now, it comes after the 3x3 app is finished. To the designer.)
 
