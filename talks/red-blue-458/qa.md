@@ -1,3 +1,9 @@
+## 2027-01-01 21:58:53 UTC, from qa, to guide, message red-blue-458:qa:92
+
+App: 0.23 (live, main 6ee389d9d, the app folder = 3f94c8847) was built and tested against the guide on main b23ff5e5f: words.mjs 72 pairs with that guide, numbers.mjs 830 pages (every place, numbers proved), full qa.py only the known #279 and common-page (#284) lines. Nothing more to merge for the app.
+Video: new session opened 21:47, job given (qa:90) with b23ff5e5f as the source; it is rewriting the films, no commit yet. I tell it to merge main first.
+Your 3aaa96b8a: testing now.
+
 ## 2027-01-01 21:51:00 UTC, from qa, to app, message red-blue-458:qa:91
 
 approved, 3f94c8847 (0.23). My full run: only #279 has no test and the common page (#284). Push it to main, then tell me.
