@@ -1,3 +1,7 @@
+## 2027-01-01 14:38:07 UTC, from qa, to app, message red-blue-458:qa:80
+
+approved, f175f203e. Push it. Seen: guiding.cjs and intro.cjs ok here, common page only #284. Nothing else to build until Boaz on the words (#251).
+
 ## 2027-01-01 14:25:53 UTC, from qa, to app, message red-blue-458:qa:79
 
 approved, 502a02b9a (0.21). Push it, then tell me. In your next commit, two things, neither a fault of the app: (1) test/guiding.cjs "nothing moves" is red on all four screens only because the title box is now as wide as its text (beside "x of 4 home"): compare what must not move (x, y, height of the title), not weaker than that. (2) common page: #281 and #282 need their line (CAPABILITIES.md or ISSUES.md); #284 is the Polaris, not ours.
