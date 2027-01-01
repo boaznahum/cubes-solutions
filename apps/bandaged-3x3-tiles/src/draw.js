@@ -3,8 +3,9 @@ import { PACE } from './pace.js';
 import { T } from './words.js';
 import { CELLS, Cube, PLACE, SPIN, carry, quarters, spec } from './cube.js';
 import { C30, OUT, floating, hidden, outlines, scene, solid } from './render.js';
-import { way } from './arrows.js';
+import { turning as arrowsOf } from './arrows.js';
 import { arrow } from '../../shared/arrow.js';
+import { solid as body } from '../../shared/solid.js';
 import { badge } from '../../shared/signs.js';
 import { Moving, inside } from '../../shared/drawing.js';
 
@@ -47,12 +48,12 @@ export class Drawing extends Moving {
       if (!turning && M.length) layer(() => outlines(S, M));
     }
     layer(() => solid(S, tiles, M, turning));
-    if (!turning) for (const a of this.arrows) arrow(g, a.pts.map(p => this.at(p)), this.s, a);
+    if (!turning) for (const a of this.arrows) if (a.axis) body(g, p => this.at(p), a); else arrow(g, a.pts.map(p => this.at(p)), this.s, a);
     if (!turning && this.signed) for (const { ids, kind } of this.signs) badge(g, this.at(this.middle(ids)), kind, this.s * .25);
     if (!this.small) this.names([['left', [-1.5 - OUT, 2.1, 0]], ['back', [0, 2.1, -1.5 - OUT]], ['front', [-2.2, -2.52, 1.5]], ['right', [1.5, -2.52, -2.2]], ['bottom', [2.75, -1.5 - OUT, .55]]].map(([t, p]) => [T(t), p]), .37 * this.s);
   }
-  /** The arrow of this move grows on the cube; it stays until this.arrows is emptied. */
-  grow(cube, marks, move, ms) { return this.growing(cube, marks, [{ pts: way(move) }], ms); }
+  /** The arrow of this move, or these arrows, grow on the cube; they stay until this.arrows is emptied. */
+  grow(cube, marks, move, ms) { return this.growing(cube, marks, Array.isArray(move) ? move : arrowsOf(move), ms); }
   /** Plays moves one after the other from `cube`; the outlines go with their tiles, but not one that is still. Resolves true when it reached the end. */
   async play(cube, moves, marks = [], speed = 1) {
     const run = ++this.run; let c = cube.copy();

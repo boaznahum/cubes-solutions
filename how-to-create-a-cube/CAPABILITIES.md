@@ -137,12 +137,12 @@
 | **From the Polaris app, common to all** (Boaz, 2027-01-01) |  |  |  |  |  |  |
 | A "Moves" button: every move with its letter, and a clear Back to the step (#257) | yes | yes | yes | yes | yes | yes |
 | Hidden faces drawn near the cube, the cube as large as the buttons allow (#258) | yes | #258 | #258 | #258 | yes | #258 |
-| Says with arrows what the moves will do before they turn, then all moves on one page (#259) | yes | #259 | #259 | #259 | yes | #259 |
-| Clearer arrows: an axis and ring when the whole cube turns, thicker in the small pictures (#260) | yes | yes | yes | yes | yes | #260 |
+| Says with arrows what the moves will do before they turn, then all moves on one page (#259) | yes | #259 | #259 | #259 | yes | yes |
+| Clearer arrows: an axis and ring when the whole cube turns, thicker in the small pictures (#260) | yes | yes | yes | yes | yes | yes |
 | Six photos on one page: camera, gallery, four dots (#261) | yes | yes | yes | yes | yes | yes |
 | A "Save" button on "Is this your cube?" (#262) | yes | yes | yes | yes | yes | yes |
 | On a phone held sideways all fits: the first screen, the photos, "Is this your cube?" (#263) | yes | yes | yes | yes | yes | yes |
-| An arrow from the piece to its place, before the moves (#265) | yes | #265 | #265 | #265 | yes | #265 |
+| An arrow from the piece to its place, before the moves (#265) | yes | #265 | #265 | #265 | yes | yes |
 | Small signs on pieces: done, wrong, safe (#266) | yes | #266 | #266 | #266 | yes | yes |
 | The lock and the tick on a piece travel with it while the cube turns (Boaz, 2027-01-01, #276; not to be started before his word) | todo | todo | todo | todo | todo | todo |
 | Help lessons beside the cube during a step, which return to it (#267) | yes | #267 | #267 | #267 | yes | yes |

@@ -2,6 +2,7 @@
 import { PAIRS, armOf, singleOf } from './engine.js';
 import { kind } from './cube.js';
 import { slot } from './slot.js';
+import { goes } from './arrows.js';
 
 const FACE = { U: ['white', 'הלבנה'], F: ['blue', 'הכחולה'], B: ['green', 'הירוקה'], R: ['orange', 'הכתומה'] }, CENTRE = { U: ['white', 'הלבן'], F: ['blue', 'הכחול'], R: ['orange', 'הכתום'] };
 const TOWARDS = { U: ['up', 'למעלה'], D: ['down', 'למטה'], L: ['left', 'שמאלה'], R: ['right', 'ימינה'], F: ['to the front', 'קדימה'], B: ['to the back', 'אחורה'] };
@@ -118,6 +119,10 @@ export function marks(part, cube, E, made = 0, line = -1) {
   if (p.pair) return [...cyan, pink(E.pairAt(cube, p.pair))];
   if (p.kind === 'hold' || ['picture', 'seek'].includes(p.kind) && !(p.kind === 'picture' && whole)) return [...cyan, pink(singleOf(cube))];
   return p.side && p.kind !== 'picture' ? [...cyan, pink(armOf(cube, p.side))] : [];
+}
+/** The arrow from the piece to its place, before the first turn (#265). line: in a lesson the sentence; null: as it is when all of them are said */
+export function flight(part, E, line = -1) {
+  const all = marks(part, part.before, E, 0, line), [[from, more], [to, two]] = ['orange', 'cyan'].map(c => all.filter(m => m.colour === c)); return from && to && !more && !two ? goes(from.ids, to.ids) : [];
 }
 const ORDER = { advanced: ['yellow-green-red', 'yellow-blue-red', 'white-green-red', 'white-blue-red', 'yellow-green-orange'], beginner: ['yellow-green-red', 'white-blue-red', 'yellow-blue-red', 'white-green-red'] };
 /** The corners that are in colour on this page; null: the whole cube is */
