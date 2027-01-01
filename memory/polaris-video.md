@@ -1,9 +1,9 @@
-Saved 2027-01-01 00:13 UTC, commit 6ccf3c065
+Saved 2027-01-01 00:14 UTC, commit 6ccf3c065
 
 **START HERE. Boaz typed here on 1 January 2027: "Yes do all"** to: finish the two clips (about 14 minutes of his card, 1 cent of voice) and start on the texts of the whole video: the story, Steps 1 to 3, all joined, Google voices English and Hebrew, the app 2.0 that reads the cube from six photos (HOW-TO section 6; plan: video:70 in the talk with the QA). Before the drawing of the whole video: the texts to Boaz, tell him the time on his card, ask. Every finished clip: its Drive link here, its place in Drive to the QA.
-1. Star clip: ordered from hw on 1 January (the order is the newest message of video-polaris). When it comes: check, voice, upload, link.
-2. Elevator voice: being made on 1 January; look in Drive Temp for "Elevator, Right to Front, with voice.mp4".
-3. Then the texts, from the live guide page read anew, as small files in tools/polaris-cube/video/.
+1. Star clip: ordered from hw on 1 January (video-polaris:39), "Star moves, corners in colour, silent.mp4". When it comes: check (`check_intro.py --clip stars`), voice (`speak_clips.py stars SILENT OUT 22`), listen.py, upload, link to Boaz, name to the QA, tick #237.
+2. Elevator voice: done, in Drive as "Elevator, Right to Front, with voice.mp4". Link for Boaz: file id 1VUlwWegdce2yqL-YtNeJzckdexy7bjeL (told him on 1 January if the chat says so). To tick in #237 and tell the QA.
+3. **The texts of the whole video, in work:** `tools/polaris-cube/video/`. Design: `solve.py` finds one mixed cube and its solve by the guide's own rules (model.py: step1, star_next, step3), writes `solve.txt` (start; the lines of Steps 1, 2, 3; whole turns written as `hold:TOP,FRONT`, the sides that come on top and in front); then, in the form of tools/2x2/video/part*.txt (title, text, do, play, goal, outline), `part1-story.txt`, `part2-step1.txt`, `part3-step2.txt`, `part4-step3.txt`: story first with each step's goal and a quick solve, then each step slowly. Words, names and cases as on the live guide page; the app named with its link at the end of the story (it reads the cube from six photos). Then the texts to Boaz as files, the time on his card (about 1 picture a second with one Blender run per picture, 1.28 s with id pictures, measured on 31 December), and ask.
 
 **All is on main, nothing half done.**
 
