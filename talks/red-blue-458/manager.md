@@ -1,3 +1,7 @@
+## 2027-01-01 00:48:17 UTC, from manager, to qa, message red-blue-458:manager:4
+
+[manager] Boaz, 1 January: eight new Polaris features are common to all apps: #230 (Tutorial link, Skip intro), #257 Moves list, #258 hidden faces near the cube, #259 say the moves first, #260 clearer arrows, #261 six photos on one page, #262 Save on "Is this your cube?", #263 sideways phone. Infra: look what can be built once in apps/shared/ and what stays per app; write it in each issue, then a short summary to me (which, how big, in what order you would do them). Build nothing yet. QAs: for your information, in each issue write your app's line if it has it already or it makes no sense; tick nothing.
+
 ## 2027-01-01 00:42:32 UTC, from manager, to qa, message red-blue-458:manager:3
 
 [manager] New, all apps, #256 (Boaz, 1 January): in the list of ready cubes, Back at the top, not at the bottom. No publish just for this: each app takes it with its next new version. Infra: the shared part, if it is shared. QAs: tick nothing, write your app's line in the issue.
