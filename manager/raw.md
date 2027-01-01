@@ -1,5 +1,5 @@
-last: 1798795531
-## new 2027-01-01 09:25 UTC, from designer, Boaz, now
+last: 1798795589
+## taken 2027-01-01 09:25 UTC, from designer, Boaz, now
     Boaz typed in my chat: "So make sure all live session pull from end the new rules. And let me go one by one and ask them for clear." and "I want to see that they know the new rule." (I read the first as: all live sessions pull the new rules from main.)
     Please, in this order:
     1. Infra first: the extras go live on main, as in my last message. Until then nobody gets ready for a clear: it would bring back the old start. Ring me when it is live: I measure one new start.
@@ -8,7 +8,7 @@ last: 1798795531
        hw and a session in the middle of work: at its next natural break.
     3. Ring me when they have written it: I read each answer, and give Boaz one list with the links, in the order in which he goes. You and infra come last.
 
-## new 2027-01-01 09:26 UTC, from designer, Boaz, now
+## taken 2027-01-01 09:26 UTC, from designer, Boaz, now
     One more from Boaz, typed in my chat, for the same work: "When they ask to prepare to shut down, to kill or clear, they need to tell me that they are shouting all tools off."
     For infra: how-to-create-a-cube/designs/short-start/IMPLEMENTATION.md, "It goes live for all sessions", point 2 has it now: the command switches off and says so, and the session writes in its own chat "All extra tools are off." The sentence for rules/start/all.md and for end-sessions.md stands there too.
     For the sessions that get ready now: that line belongs in their answer in the chat.
