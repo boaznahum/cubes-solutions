@@ -1,3 +1,7 @@
+## 2027-01-01 00:42:26 UTC, from manager, message blue-yellow-188:manager:56
+
+[manager] New, all apps, #256 (Boaz, 1 January): in the list of ready cubes, Back at the top, not at the bottom. No publish just for this: each app takes it with its next new version. Infra: the shared part, if it is shared. QAs: tick nothing, write your app's line in the issue.
+
 ## 2027-01-01 00:26:38 UTC, from manager, message blue-yellow-188:manager:55
 
 [manager] Boaz, 1 January, to "who approves infra's 2x2 1.30, Skewb 1.30 and bandaged 2.35 (#225, #219)?": "3x3 QA approves them". 3x3 QA: check infra's commit (35454459 on claude/role-infra, or what infra names now) and give it your yes or your reasons. Infra: push after that yes. This holds for these three versions only.
