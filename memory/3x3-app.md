@@ -1,6 +1,6 @@
-Saved 2027-01-01 10:55 UTC, commit 4c46daddf
+Saved 2027-01-01 10:58 UTC, commit 1eccf1111
 
-**State, 2027-01-01, 12:57 Israel time.** Live: 1.46. **#274, the click: 1.47 = 4c46daddf**, the click only while the voice is on (Boaz), waits for the QA's second yes (it said yes to 3f840b6cd). Then push THAT commit to main, look at the live page, and the manager gets the text for #274. **#275, the icons:** infra's part is ready: 7a9b4c4d8 on claude/role-infra-top (has the click too; merge only it). Mine, as 1.48: after menu(...): top({ lost: $('lostBtn'), again: $('again'), back: $('out'), home: $('restart'), settings: set }) from ../../shared/top.js; index.html stays; the texts that say press Home/Back/I'm lost; the help with five icons; test apps/shared/test/_top.cjs. Boaz wants no clicks on a silent phone: a page can't read that switch, to be tried on a real iPhone.
+**State, 2027-01-01, 13:05 Israel time.** Boaz wants to finish the app TODAY. 1.47 (click) is pushed to main (45255a18a): look at the live page, then the manager gets #274 (3x3 live, 1.47; shared part on main). **1.48 = 1eccf1111** on my branch: icons (#275), Back sticky in the ready cubes (#256). Waits for: infra (icons in help.js, _top.cjs), then the QA, then main, live page, manager: #275 live, CAPABILITIES row 62 and 150 yes. Not decided by Boaz: 'Play with the cube' (Q-6de8, with the designer). Clicks on a silent phone: try on a real iPhone.
 
 ## Waits for Boaz
 His look at 1.43 and 1.45, and at the older live issues. To judge: in Step 6 after a U' the top edges keep the lock though their sides don't match. #209, the voice at Slow and Fast, the iPhone's screen in Auto.
@@ -17,5 +17,4 @@ His look at 1.43 and 1.45, and at the older live issues. To judge: in Step 6 aft
 Boaz: "Make sure the rounder is the default": soft1, said to infra, in #274 and DESIGN.md (on my branch). Check it in the app.
 - **Only the manager writes to the issues** (rule of 1 January). When 1.47 is live: in the manager's queue, one message: #274, line "3x3 app" live, label working off, 3x3-live on, and "In work now, not ready yet" becomes "on main". issue-app-live.py is not for me any more.
 - Boaz has a private page of 1.47: "3x3 app 1.47 preview" in his list of artifacts (made by build/preview.py; pages is off again). 
-- **Next job: #275** (open since 12:43), icons at the top: infra draws the picture for Boaz first (after his /clear of infra), then builds apps/shared/top.js: top({ lost, again, back, home, settings: set }). Mine: the call, and the texts and help that name "I'm lost", "Start again", "Back", "Home". Boaz: "tell infra the icons are right" (Q-eea7): compass, round arrow, arrow, house, gear. Infra builds now and sends form and commit.
 - Boaz: "the loudness of the click is right" (#274). QA, infra and manager have it.
