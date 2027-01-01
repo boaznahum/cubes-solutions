@@ -20,8 +20,8 @@ hasnt() { if grep -qF -- "$2" <<< "$3"; then bad "$1: \"$2\" in: $3"; else ok "$
 git init -q --bare -b main "$tmp/origin.git"
 git clone -q "$tmp/origin.git" "$tmp/seed" 2>/dev/null
 cd "$tmp/seed" || exit 1
-git commit -q --allow-empty -m main && git push -q origin HEAD:main
-git switch -q --orphan claude/step2-video-inbox
+mkdir -p rules && cp -r "$here/../rules/start" rules/ && git add rules && git commit -q -m main && git push -q origin HEAD:main
+git switch -q --orphan claude/step2-video-inbox; rm -rf rules
 mkdir -p roles talks/t-1
 for r in qa app guide; do
   printf 'title: x %s\nbranch: claude/role-x-%s\nsession: %s\nstate: working since now\ntalk: t-1:%s\n' $r $r "S$r" $r > roles/x-$r.md
@@ -101,6 +101,11 @@ mkdir -p "$tmp/seed/tools"; inbox() { git -C "$tmp/seed" fetch -q origin claude/
 listen qa >/dev/null 2>&1; has "clear: the asker is told to ring" "RING x-qa" "$(as app bash "$here/role.sh" clear-ask x-qa)"
 has "clear: the asked session reads it" "Clear request for x-qa" "$(listen qa)"
 has "clear: noted as asked" "state: asked" "$(inbox clear/x-qa.md)"
+start=$(as qa bash "$here/role.sh" who < /dev/null)
+has "start: the page of every role" "# Every role, at its start" "$start"; has "start: the page of its job" "# QA" "$start"
+hasnt "start: no list of long files" "Read these rules, and no others" "$start"; has "start: its talk" "talk.sh read t-1 qa" "$start"
+long=$(cat "$here/../rules/start/all.md" "$here/../rules/start/qa.md" | wc -m)
+[ "$long" -le 6000 ] && ok "start: both pages at most 6,000 characters" || bad "start: both pages are $long characters"
 echo "memory of qa" | as qa bash "$here/role.sh" clear-ready >/dev/null
 has "clear: the manager is told" "CLEAR REQUEST: x-qa is ready" "$(inbox manager/raw.md)"
 has "clear: with the line for Boaz" "type /clear" "$(inbox manager/raw.md)"
