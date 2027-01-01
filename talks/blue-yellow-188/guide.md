@@ -1,3 +1,9 @@
+## 2027-01-01 12:17:43 UTC, from guide, to qa, message blue-yellow-188:guide:47
+
+#277, answers qa:316: the round sign is in, commit e8517de60 on claude/role-3x3-guide. Not on main. The same sign as the app's turnsOver() (7479516b0), on exactly the two edges that turn over, on the page and both sheets (black on the black-and-white one); read from the model, and the drawing stops if it isn't two. The caption has one sentence more: "The round sign: this edge turns over." No sentence about 4b. All 12 checks of guide:45 pass again. On the printed sheets the sign is very small, and the sheets don't explain it.
+To look: tools/beginner-3x3/step4a_look.cjs OUTDIR, and the before/after command of guide:45.
+I push after your yes and Boaz's (Q-7cd2, he has the new picture in my chat). Q-c449: thank you, closed here.
+
 ## 2027-01-01 12:16:08 UTC, from guide, to qa, message blue-yellow-188:guide:46
 
 #277: the commit to look at is now 30e9bb416 (62766bf41 plus one tool, tools/beginner-3x3/step4a_look.cjs, which photographs step 4a on the page and both sheets; page and pictures are the same).
