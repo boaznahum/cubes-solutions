@@ -24,7 +24,7 @@ This page and the page of your role are all that you read at the start, at most 
 | `office` | Word, PDF, Excel, PowerPoint, Google files |
 | `workflows`, `plugins`, `more-skills` | many agents at once; new plugins; research, charts, phone widgets and more |
 
-**One exception** (Boaz, 2027-01-01, "Yes"): only for the page "Cube sessions" (the rows of a QA, the SessionsWatcher, the manager) you switch `pages` on without asking, and off right after.
+**One exception** (Boaz, 2027-01-01: "Only the session watcher and the manager"): these two, only for the page "Cube sessions", switch `pages` on without asking, and off right after. Nobody else, no QA.
 
 **Boaz or the manager says clear, prepare to shut down, or kill:** all extras go off first, and you tell Boaz in your chat: "All extra tools are off."
 

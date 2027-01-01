@@ -8,10 +8,11 @@
 
 **Times for Boaz are Israel time** (Boaz, 2026-12-30: "give me times in Israel time, not UTC"). Every session: in the chat, the queue, the pages, a notification, a comment on an issue. Say the time only, no "UTC": `TZ=Asia/Jerusalem date "+%d %B, %H:%M"`. What tools and records give in UTC: turn it into Israel time before you tell him.
 
-**The page "Cube sessions": each QA writes its team's rows itself** (Boaz, 2026-12-28: "let the QA sessions update the page")
+**The page "Cube sessions": a QA gives its team's rows, the manager puts them on the page** (Boaz, 2027-01-01, about the tools for pages: "Why the QA? Only the session watcher and the manager.")
 
-- When a session of your cube starts, finishes something or is blocked by another session, you (the QA) run `python3 tools/manager/row.py STATE "TEXT" --session ID` (your own row: without `--session`) and pass what it prints as `ops` to one `db_write` on the artifact "Cube sessions" (its slug: `list_artifacts`, query "Cube sessions"). Don't publish the page.
-- **No message to the manager for the page.** Write to the manager (background queue, below) only when Boaz must answer or look, when a session is stuck, or when another cube is concerned.
+- When a session of your cube starts, finishes something or is blocked by another session, you (the QA) run `python3 tools/manager/row.py STATE "TEXT" --session ID` (your own row: without `--session`) and put what it prints in the manager's background queue: `... | bash tools/manager/wake.sh add YOUR-ROLE`. Never ring for it, and don't switch `pages` on for it.
+- The manager, at its next round: `pages` on, all these lines as `ops` to one `db_write` on the artifact "Cube sessions" (its slug: `list_artifacts`, query "Cube sessions"), `pages` off.
+- **No other message to the manager for the page.** Write to the manager (background queue, below) only when Boaz must answer or look, when a session is stuck, or when another cube is concerned.
 - "Blocked by you", "archived", "closed", a new session and the queue stay with the manager.
 
 **One inbox for all sessions** (Boaz, 2026-12-29: "a generic protocol between all sessions"). It replaces "`send_message`; refused: the inbox" everywhere.
