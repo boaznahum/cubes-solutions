@@ -213,6 +213,19 @@ The older files on that branch (`APP-INBOX.md`, `STEP2-INBOX.md`, `VIDEO-INBOX.m
 | A reload goes on with the same cube at the same step; an update never loses a cube or stops the page | yes | yes | yes | yes | yes | yes |
 | Only the guide's rules, read from its page; a check fails when its words change | yes | yes | yes | yes | yes | yes |
 | One QA command, and one test for each issue (#18) | yes | yes | yes | yes | yes | yes |
+| **From the Polaris app, common to all** (Boaz, 2027-01-01) |  |  |  |  |  |  |
+| In the list of ready cubes, Back at the top (#256) | #256 | #256 | #256 | #256 | #256 | #256 |
+| A "Moves" button: every move with its letter, and a clear Back to the step (#257) | #257 | #257 | #257 | #257 | yes | #257 |
+| Hidden faces drawn near the cube, the cube as large as the buttons allow (#258) | #258 | #258 | #258 | #258 | yes | #258 |
+| Says with arrows what the moves will do before they turn, then all moves on one page (#259) | #259 | #259 | #259 | #259 | yes | #259 |
+| Clearer arrows: an axis and ring when the whole cube turns, thicker in the small pictures (#260) | #260 | #260 | #260 | #260 | yes | #260 |
+| Six photos on one page: camera, gallery, four dots (#261) | yes | yes | yes | yes | yes | yes |
+| A "Save" button on "Is this your cube?" (#262) | yes | yes | yes | yes | yes | yes |
+| On a phone held sideways all fits: the first screen, the photos, "Is this your cube?" (#263) | #263 | #263 | #263 | #263 | yes | #263 |
+| An arrow from the piece to its place, before the moves (#265) | #265 | #265 | #265 | #265 | yes | #265 |
+| Small signs on pieces: done, wrong, safe (#266) | #266 | #266 | #266 | #266 | yes | #266 |
+| Help lessons beside the cube during a step, which return to it (#267) | #267 | #267 | #267 | #267 | yes | #267 |
+| The cube shows the best view for each step (#268) | #268 | #268 | #268 | #268 | yes | #268 |
 
 ## How an app follows its guide
 
