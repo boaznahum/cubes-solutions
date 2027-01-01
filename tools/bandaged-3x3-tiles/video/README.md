@@ -12,6 +12,8 @@
 | `part1-story.txt` ... | the scripts, one per film |
 | `stills.py` | every scene of a script on sheets, in seconds |
 | `check.py` | the cube against the guide's model, and all commands, with made-up words: run it after a change here or in the guide's model |
+| `subtitle_width.py` | the subtitles that reach the address in the corner: run it after a change of a script |
+| `new_story_edit.py` | the one-time edit to the new story of 1 January, for the record |
 | `free_turns.py` | the free faces after some moves, to choose the moves of a script |
 | `drawn_films.sh` | the silent films, with a small copy for Drive and a sheet of pictures to look at |
 
