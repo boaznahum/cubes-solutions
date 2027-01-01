@@ -24,3 +24,7 @@ last: 1798796237
 ## new 2027-01-01 09:39 UTC, from polaris-qa
     CLEAR REQUEST: polaris-qa is ready. Add this line under "Clear requests" in QUESTIONS.md:
     - **[Clear Polaris QA]** (01 January, 11:39) Ready. Open https://claude.ai/code/session_01YRgLpYZV98RCYgCrakx3fn and type /clear.
+
+## new 2027-01-01 09:39 UTC, from polaris-app
+    CLEAR REQUEST: polaris-app is ready. Add this line under "Clear requests" in QUESTIONS.md:
+    - **[Clear Polaris app]** (01 January, 11:39) Ready. Open https://claude.ai/code/session_01YRgLpaKvcRSxHyJmFriDGZ and type /clear.
