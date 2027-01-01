@@ -93,14 +93,14 @@
 | **"Back" at the top, beside "Home":** one screen back, to where this cube was opened (the ready cubes, "My cubes", the scramble, "Is this your cube?"), also after a reload; the photos and the scramble are gone then, so the first screen comes (Boaz, 2026-12-31: "For all cubes open issue"). `apps/shared/back.js`, test `apps/shared/test/_back.cjs` (#231) | yes | yes | yes | yes | yes | yes |
 | **What a step has finished keeps its colours** (#232), never grey or pale, in every later step, and no later step destroys it (Boaz, 2026-12-30: "every step that finished should keep its color", for all cubes). Only the last step may look broken on its way, and says so. The check: `apps/shared/test/_kept.mjs APP`, where a new app adds its steps; the Polaris: its `test/steps_kept.mjs`, the Bandaged 3x3: its `test/kept.mjs` | yes | yes | yes | yes | yes | yes |
 | **The first screen has one link "Tutorial"** in place of the list of steps, with a way back (Boaz, 2026-12-31: "too heavy"). For all apps (Boaz, 2027-01-01, #230) | yes | todo | todo | todo | yes | yes |
-| The introduction is a step of its own before Step 1, and can be skipped: "Skip intro" (Boaz, 2027-01-01, #230) | yes | todo | todo | todo | todo: not checked | todo: a cube begins at once with Step 1; no introduction, no "Skip intro" (#230) |
+| The introduction is a step of its own before Step 1, and can be skipped: "Skip intro" (Boaz, 2027-01-01, #230) | yes | todo | todo | todo | todo: not checked | yes |
 | The Tutorial has lessons that are played on the page of the guiding, with its buttons: each sentence with its own outlines, every turn on a page of its own; a link opens one page of a lesson, `#learn=loop&step=loop1` (Bandaged 3x3 app 0.6, #250) | todo | todo | todo | todo | todo: it has lessons and such links (`src/lesson.js`); not compared with this line | yes |
 | A button straight to the next step, in the bar at the bottom right beside Next: only a symbol, drawn, at least 40 px (Boaz: at the top "this is hidden"); then "Your cube must look like this now." (#29, #30) | yes | yes | yes | yes | yes | yes |
 | A button back, the mirror of it at the other end of the same row, as in a music player: the first press goes to the start of the step, a second one within 2 seconds, or at the start already, to the previous step; no turns are played on the way. All buttons in one row (six, with ">>"), each at least 40 px; Back and Pause become symbols where there is no space (#38, #36, #37) | yes | yes | yes | yes | yes | yes |
 | Advanced starts from what is done already; the beginner always at the same place | yes | yes | yes | yes | todo | yes |
 | A step that is a smaller puzzle inside the big one begins with what is done and what is left, lit up on the cube one after the other; its titles name the smaller puzzle: "Step 5, 3x3: the second layer" (#80) | no: it is the 3x3 itself | yes | no: it has no smaller puzzle inside | no: it has no smaller puzzle inside | no: it has no smaller puzzle inside | no: it has no smaller puzzle inside |
 | A part that is done twice, for two places, says which time it is ("part 1 of 2"), and a turn of the whole cube between them says what goes where (#86) | no: it has no such part | yes | yes | no: it has no such part | todo | no: it has no such part |
-| How much of the step is done, "0 of 4 done" | yes | no: it says how many tiles are not in place yet | yes | yes | yes | todo: it says which turn of how many, not "2 of 4 corners home"; Step 2 has four corners (#281) |
+| How much of the step is done, "0 of 4 done" | yes | no: it says how many tiles are not in place yet | yes | yes | yes | yes |
 | Grey: what doesn't matter yet | yes | yes | yes | yes | yes | yes |
 | "I'm lost", "Start again", "Home" at the top; "Home" was "New cube" (Boaz, 2026-12-31: "home is better, all cubes", #229) | yes | yes | yes | yes | yes | yes |
 | **The version number at the top,** small and gray, x.y; a new one with every push (section 8) (#97, #98, #99) | yes | yes | yes | yes | yes | yes |
@@ -132,7 +132,7 @@
 | Off also while "The voice is loading …" (#21) | yes | yes | yes | yes | yes | #251 |
 | **Behind it** | | | | | | |
 | A reload goes on with the same cube at the same step; an update never loses a cube or stops the page | yes | yes | yes | yes | yes | yes |
-| Only the guide's rules, read from its page; a check fails when its words change | yes | yes | yes | yes | yes | todo: its tables are copied from `model.py` and compared (`test/same_solution.py`); nothing reads the page, and no check fails when its words change (#282) |
+| Only the guide's rules, read from its page; a check fails when its words change | yes | yes | yes | yes | yes | yes |
 | One QA command, and one test for each issue (#18) | yes | yes | yes | yes | yes | yes |
 | **From the Polaris app, common to all** (Boaz, 2027-01-01) |  |  |  |  |  |  |
 | A "Moves" button: every move with its letter, and a clear Back to the step (#257) | yes | yes | yes | yes | yes | yes |
@@ -144,12 +144,12 @@
 | On a phone held sideways all fits: the first screen, the photos, "Is this your cube?" (#263) | yes | yes | yes | yes | yes | yes |
 | An arrow from the piece to its place, before the moves (#265) | yes | #265 | #265 | #265 | yes | yes |
 | Small signs on pieces: done, wrong, safe (#266) | yes | #266 | #266 | #266 | yes | yes |
-| The lock and the tick on a piece travel with it while the cube turns (Boaz, 2027-01-01, #276; not to be started before his word) | todo | todo | todo | todo | todo | todo |
+| The lock and the tick on a piece travel with it while the cube turns (Boaz, 2027-01-01, #276; not to be started before his word) | todo | todo | todo | todo | todo | yes |
 | Help lessons beside the cube during a step, which return to it (#267) | yes | #267 | #267 | #267 | yes | yes |
 | A settings icon, with a switch for the signs on pieces, on by default (#272) | yes | #272 | #272 | #272 | yes | yes |
-| A click when a layer turns: in the settings a switch for on and off, and while it is on, a choice of nine soft sounds (Boaz, 2027-01-01, #274) ([design](designs/click-sound/DESIGN.md), [how to build it](designs/click-sound/IMPLEMENTATION.md)) | yes | todo | todo | todo | todo | todo |
+| A click when a layer turns: in the settings a switch for on and off, and while it is on, a choice of nine soft sounds (Boaz, 2027-01-01, #274) ([design](designs/click-sound/DESIGN.md), [how to build it](designs/click-sound/IMPLEMENTATION.md)) | yes | todo | todo | todo | todo | yes |
 | Free play: a pencil on every page of the guiding opens the cube to turn it, with buttons and with the fingers; Back goes on with the solution from there, at the first step that isn't solved (Boaz, 2027-01-01, #279). **Nobody begins before he says so** ([design](designs/free-play/DESIGN.md), [how to build it](designs/free-play/IMPLEMENTATION.md)) | todo | todo | todo | todo | todo | todo |
-| Icons at the top of the guiding in place of the links "I'm lost", "Start again", "Back" and "Home", with the settings icon beside them (Boaz, 2027-01-01, #275) | yes | todo | todo | todo | todo | todo |
+| Icons at the top of the guiding in place of the links "I'm lost", "Start again", "Back" and "Home", with the settings icon beside them (Boaz, 2027-01-01, #275) | yes | todo | todo | todo | todo | yes |
 | The cube shows the best view for each step (#268) | yes | #268 | #268 | #268 | yes | yes |
 | A smooth zoom when the hidden faces appear or disappear, without a jump (#271) | yes | #271 | #271 | #271 | #271 | yes |
 
