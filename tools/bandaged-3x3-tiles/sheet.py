@@ -175,13 +175,10 @@ def two_pages():
     {pic("loop", "The loop: each corner goes on, " + ", ".join(ring))}
   </section>
 
-  <section class="cheat-card step two new-page">
-    <h2>Step 2: the bottom layer</h2>
-    <p class="wide"><strong>Goal:</strong> the four corners with red are home, one after the other. A corner's home is where its three centres meet.</p>
-  </section>
-
   <section class="cheat-card step two">
     <div>
+      <h2>Step 2: the bottom layer</h2>
+      <p><strong>Goal:</strong> the four corners with red are home, one after the other. A corner's home is where its three centres meet.</p>
       <h2>Step 2.1: the {a} corner</h2>
       <p>{start(a, "Go to step 2.2.")}</p>
       <h3>Step 2.1.1: into the loop</h3>
@@ -244,7 +241,7 @@ def two_pages():
 TWO = """
   .cheat-card {{ margin-bottom: 10px; }} .cheat-card h3 {{ font-size: 1rem; margin: 10px 0 2px; }} .cheat-card p {{ margin: 4px 0; }}
   .step {{ display: grid; grid-template-columns: 1fr 280px; gap: 4px 16px; align-items: center; }} .step h2, .wide {{ grid-column: 1 / -1; }} .cheat-card.step img {{ width: 100%; max-width: 280px; margin: 0 auto; }}
-  .beside {{ grid-column: 1 / -1; }}
+  .beside {{ grid-column: 1 / -1; }} .step p + h2 {{ margin-top: 10px; }}              /* no forced page break: an iPhone then loses the last page */
   @media screen and (max-width: 560px) {{ .step {{ grid-template-columns: 1fr; }} }}
   @media print {{
     .cheat-card, .cheat-card.stuck {{ margin: 0 0 5px; break-inside: avoid; font-size: 8.8pt; line-height: 1.3; }} .cheat-card code {{ font-size: 8.6pt; white-space: nowrap; }} .cheat-card p {{ margin: 1px 0; }} .cheat-card h3 {{ font-size: 9.2pt; margin: 3px 0 0; }}
@@ -252,9 +249,9 @@ TWO = """
     .cubes .beside {{ grid-column: 5 / -1; grid-row: 1; align-self: center; line-height: 1.6; padding-left: 6px; }}
     .step {{ grid-template-columns: 1fr 35mm; gap: 2px 10px; }} .step.two {{ grid-template-columns: 1fr 42mm; }} .cheat-card.step img {{ max-width: 100%; }}
     .two, .two p, .cheat-card.two p {{ font-size: 9.5pt; }} .cheat-card.two h3 {{ font-size: 9.8pt; margin-top: 5px; }} .cheat-card.two code {{ font-size: 9.6pt; }}
-    .new-page {{ break-before: page; }}
     body.cheat {{ padding-right: 1px; }}                /* else the paper cuts half of the right border */
-  }}""".replace("{{", "{").replace("}}", "}")
+  }}
+  @media print and (max-width: 170mm) {{ .cheat-card .cubes code {{ padding: 0 5px; }} }}      /* from an iPhone: else the moves of neighbours run together */""".replace("{{", "{").replace("}}", "}")
 
 
 META = '<meta name="print-pages" content="2">\n'

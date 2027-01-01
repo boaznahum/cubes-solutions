@@ -44,6 +44,7 @@ def read_story(name):
     t = html.unescape(open(os.path.join(GUIDE, name), encoding="utf-8").read())
     assert "<strong>Orange on top, white in front, blue on the right,</strong> until the end. Green is left, red at the bottom, yellow at the back." in t
     assert "advanced" not in t.lower()
+    assert not re.search(r"break-(before|after): *(page|always)", t), "a forced page break: an iPhone loses the page after it"
     steps = []
     for k, p, body in re.findall(r"<h2>Step (2\.\d|3): the ([\w-]+ corner|top layer)</h2>(.*?)</section>", t, re.S):
         p = p.replace(" corner", "") if k != "3" else re.search(r"Look for the ([\w-]+) corner", body)[1]
