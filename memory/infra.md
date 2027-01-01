@@ -1,4 +1,4 @@
-Saved 2027-01-01 02:03 UTC, commit b06e28b7
+Saved 2027-01-01 02:04 UTC, commit 82bf19c4
 
 **State on 31 December 2026, 23:00 Israel time.** IN WORK: #225 and #219 for 2x2 1.30, Skewb 1.30, bandaged 2.35, committed on claude/role-infra 35454459, NOT on main. All tests have run: nothing new is red (second_tap, #75, menu.cjs: red on main too). Boaz, 1 January, through the manager: "3x3 QA approves them" (these three versions only). Asked the 3x3 QA (blue-yellow-188, infra:47, then the newer commit 8d6e07fd with #256, Back at the top of the ready cubes); push after its yes. #256: my three lines are "working"; 3x3, Polaris, bandaged 3x3 take it with their next version. Main with 3x3 1.39 and Polaris 2.0 is merged. Then: main merged, one commit without previews/, to_main.sh, live look, the lines and labels of #219 and #225 ("live, Boaz looks. To check: ..."), message to the QA and the manager.
 #269 is ON MAIN, 0add8bd3; Boaz looks. His general instructions go in GENERAL.md, "Boaz's own instructions". In CAPABILITIES.md the rows #219, #225, #256 are "yes" for 2x2, Skewb, bandaged on my branch only: right after the push of the apps.
@@ -40,4 +40,4 @@ No session waits for a /clear any more (Boaz, 31 December): save after each task
 - The 3x3 app got 847ed6d9 for 1.42.
 - The commit to push is now 2bd8d756 (on branch claude/role-infra-apps, on main b23fcf42; same app files as 7dea1782).
 - #258/#268 (from the 3x3 app, Boaz in its chat: "3 and 4 (but 4 is case if 3)"): only the hidden faces that matter, none when none does. When that may change is still open; wait for the 3x3 as the model.
-- The verb "discuss" (#269): 6b63b3be on claude/role-infra-269-discuss; QA asked; after its yes to_main.sh, tell Boaz and the manager.
+- The verb "discuss" (#269) is ON MAIN.
