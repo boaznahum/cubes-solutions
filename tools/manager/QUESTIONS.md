@@ -35,7 +35,8 @@ Answered: (the live 3x3, 29 December, typed to the 3x3 app: "good now tell the m
 
 ## Blocks others
 
-3a. *Question.* **[Cube infra]** (31 December, 22:33) Blocks: infra. 2x2 1.30, Skewb 1.30 and bandaged 2.35 (#225 "Quick", #219 links) are tested and need a QA's yes before publishing; their three QAs are closed. A: the 3x3 QA approves them (advised). B: I open the three QAs.
+Nothing.
+
 
 
 ## Clear requests
@@ -91,6 +92,8 @@ Done before: None. (The weekly limit, 16:01 UTC, Boaz: "Don't switch": the ten m
 **[Guides] Arrow colour: decided** (28 December, 05:46 UTC: "new ones now, the other guides after the two cubes"): purple with a white edge, as in the apps. Void Cube, Void Cube Pyraminx, Star Square-1: live (06:00 UTC, said in #119, #114, #118); the branch claude/wizardly-heisenberg-rv6qki may go only if Boaz says. **Now** (Boaz, 28 December, 13:09 UTC: "If the cube is idle, yes, do the arrows"): the arrows of all other guides, purple; asked of the QAs and infra.
 
 ## The queue: answers, notifications, questions, tasks
+
+Answered: (3a, 1 January: "3x3 QA approves them": 2x2 1.30, Skewb 1.30, bandaged 2.35. To infra and the 3x3 QA.)
 
 2t. *Notification.* **[3x3 app]** (31 December, 22:31) 1.39 is live: links that open a ready cube at a step (#219) and the speed "Quick" (#225). The 3x3 guide has no such links yet (its Guide is closed). https://boaznahum.github.io/cubes-solutions/apps/beginner-3x3/
 
