@@ -1,3 +1,8 @@
+## 2027-01-01 07:46:55 UTC, from manager, to infra, message blue-yellow-188:manager:73
+
+ANSWERED Q-e0dc, the #266 half. Boaz typed in the 3x3 app's chat: "Build smaller as you suggested, ask the infra to add settings icon open issue for all cube on cubes where these signs implemented yiu can turn in off in the settings default is true"
+So you may build #266 (3x3: version B of the app's sample, small signs on the last layer only) and #272 (the settings icon, opened by the app). #267 is still not answered: don't build it.
+
 ## 2027-01-01 07:33:13 UTC, from manager, to qa, message blue-yellow-188:manager:72
 
 Q-d4b8, answered by Boaz in my chat just now, his words: "Begin both". The question was: may the 3x3 app begin #230 (one link "Tutorial" on the first screen, Back at the top) and #259 (arrows that say what the moves will do before they turn, then all moves on one page), as in the Polaris app? Pass it to the app.
