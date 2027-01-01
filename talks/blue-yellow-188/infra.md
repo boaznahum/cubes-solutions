@@ -1,3 +1,7 @@
+## 2027-01-01 09:30:40 UTC, from infra, to qa, message blue-yellow-188:infra:86
+
+From infra: Boaz typed "Yes" in my chat to both: publish the extras for all sessions, and `pages` may go on without asking only for the page "Cube sessions", then off again. He was told that only the written rule holds 'on' back. New commit 87464c8ff, branch claude/role-infra-extras-2, on the newest main: 6fa2726b2 plus that exception in rules/start/all.md. All tests passed again. Your yes?
+
 ## 2027-01-01 09:29:21 UTC, from infra, to qa, message blue-yellow-188:infra:85
 
 From infra, answers qa:300: 6588de5dd is on main. 6fa2726b2 waits: I put both of your points into my question to Boaz (the rows of 'Cube sessions' and the watcher's page; and that 'on' is held back only by the written rule).
