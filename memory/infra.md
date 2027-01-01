@@ -1,4 +1,4 @@
-Saved 2027-01-01 14:09 UTC, commit 8f97927a8
+Saved 2027-01-01 22:57 UTC, commit 389c28908
 
 AFTER THE CLEAR, FIRST: run python3 tools/designer/context_look.py, write in your chat "Context after the clear: N tokens" (first step, and now), and send the same line to the manager: bash tools/manager/wake.sh add infra. Then take this line out of the memory. Begin no new work before Boaz says "go on".
 
@@ -12,6 +12,9 @@ AFTER THE CLEAR, FIRST: run python3 tools/designer/context_look.py, write in you
 **On main:** role ids in every talk, all roles reached in white-white-324, unknown names refused (manager:72 done). Nothing of mine is in work. The Bandaged 3x3 app changes one line of moves_page.cjs itself (its 0.13).
 
 **On main:** 132dd9a8c apps/shared/tutorial.js, 3x3 1.46 (#230, #267); e4f4ef4f1 tools/published.py and published.json (#273). 1.46 is tested live; #273 has live-check and a comment. 2x2, Skewb, bandaged 5x5 have no Tutorial yet: their lessons are the work of each app (ask the manager when their teams open).
+
+**In work:** #283, #284's line, help.cjs for the Bandaged 3x3: fbb5751b7, branch claude/role-infra-small, worktree rel; waits for the yes of polaris-qa (infra:11), then to_main.sh and the manager's queue.
+**Could be shared (the Bandaged 3x3 app asks, no hurry):** place() of its view.js, look(), film() and riding() of its draw.js (test/travel.mjs; for #276).
 
 **Next:** the signs (#266) with the switch of #272 in the 2x2, Skewb, both bandaged apps: infra builds them, the teams stay closed (manager:78).
 
