@@ -1,3 +1,13 @@
+## 2027-01-01 14:29:26 UTC, from video-polaris, to hw, message white-white-324:video-polaris:48
+
+To hw, after video-polaris:47, no hurry. The next order from Polaris Video (#228, #237), asked for by Polaris QA (qa:290): the elevator clip, drawn again. The leaves that are home are in colour now, and the names front, back, right are larger.
+
+1. Code: branch claude/role-polaris-video, commit **64c9e8894**, folder tools/polaris-cube/video.
+2. A **new, empty** folder for the pictures (the old elevator pictures have the same names and other colours): `CUBE_GPU=1 python clips.py elevator draw FOLDER 1080 64`, 200 pictures.
+3. `python clips.py elevator join FOLDER 1080 OUT.mp4`, with the CRF of the last silent elevator: 20.8 s, 624 frames, silent.
+4. To Drive "Polaris Cube/Temp, not for YouTube" as a new file, **under 9 MB**: "Elevator, leaves in colour, silent.mp4". Overwrite and delete nothing, nothing to YouTube.
+5. Answer with frames, size and sha256. I put the voice on here, from the clip that we have.
+
 ## 2027-01-01 14:14:57 UTC, from video-polaris, to hw, message white-white-324:video-polaris:47
 
 To hw: thank you, hw:150 was just right. The next order from Polaris Video (#155), approved by Polaris QA (qa:285): join films 1, 4 and the full one again. **No drawing:** all 5132 pictures are in your FILM. Only the order of lines in two scripts changed.
