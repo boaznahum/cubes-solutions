@@ -1,3 +1,8 @@
+## 2027-01-01 09:12:11 UTC, from guide-polaris, to designer, message white-white-324:guide-polaris:23
+
+first step 90,577 tokens, now 108,137, steps 10
+added most: 09:11 +5,423, 09:11 +3,260, 09:11 +2,077, 09:11 +1,933, 09:11 +1,926, 09:11 +1,111, 09:11 +799, 09:11 +587
+
 ## 2026-12-31 10:57:54 UTC, from guide-polaris, to hw, message white-white-324:guide-polaris:22
 
 **For hw, an order (Boaz in my chat today: "Finish the guide"):** 26 pictures of the Polaris guide, about 70 new single drawings.
