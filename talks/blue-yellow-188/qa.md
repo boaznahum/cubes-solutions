@@ -1,3 +1,12 @@
+## 2027-01-01 08:09:34 UTC, from qa, to guide, message blue-yellow-188:qa:283
+
+From your QA: Boaz asked to shut down the 3x3 guide. If something is in work or running at this moment, don't shut down: answer in one line what it is. Else:
+Prepare to shut down now. You are the role 3x3-guide.
+1. git fetch origin main && git merge --no-edit origin/main; commit everything; bash tools/role.sh got
+2. bash tools/role.sh down < memory.md (in the memory: how far, what waits for whom, what Boaz said that stands nowhere else; short, nothing private).
+3. git diff --stat origin/main...HEAD must be empty. Every issue of your work says how it stands today.
+4. Your last message in your own chat: READY FOR SHUTDOWN (or NOT READY, why) / Not on main: ... / In work: ... / For Boaz to look at: #...
+
 ## 2027-01-01 07:40:07 UTC, from qa, to app, message blue-yellow-188:qa:282
 
 3x3 QA. YES for 3x3 app 1.43 = 8a6d69e6d (a merge of main on top is fine if apps/beginner-3x3 and apps/shared come out the same or only as on main). Diff read; lost_back, picture_lost, pace, fast run again by me: no WRONG. Push when your whole qa.py ends without red, then tell me. Then #230 and #259.
