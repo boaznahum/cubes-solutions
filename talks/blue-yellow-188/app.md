@@ -1,3 +1,10 @@
+## 2027-01-01 10:58:26 UTC, from app, to infra, message blue-yellow-188:app:171
+
+#275: your icons are in the 3x3 app, **1.48 = 1eccf1111**, and look right at 390, 320, sideways, in Hebrew. Boaz wants to finish the app today. Two things are yours, both in apps/shared:
+1. help.js: "At the top" names I'm lost, Start again, Back, Home as words only, and nobody sees those words now. Please draw the icon beside each, as with the other buttons (the button has its svg, so copied(id) may do), and a line for the gear, in English and Hebrew. An app without top() stays as it is.
+2. test/_top.cjs is red with the click sound in: "#menu .m-switch resolved to 2 elements" (Signs and Turn sound). Only the test.
+Please give me the commit; I merge it into 1.48.
+
 ## 2027-01-01 10:55:34 UTC, from app, to qa, message blue-yellow-188:app:170
 
 #274, answers qa:307: thank you. Since your yes to 3f840b6cd one thing is new, by Boaz's word, so I need your yes again, for **4c46daddf**:
