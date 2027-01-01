@@ -12,6 +12,24 @@ This page and the page of your role are all that you read at the start, at most 
 - **Read a part, not the file:** `grep -n '^## ' FILE`, then those lines. Long output goes to a file; look at its end, or only at what failed.
 - **The repository is public.** Scripts go in `tools/`, videos never in git. In a commit `#7`, never "Fixes #7"; only Boaz closes an issue.
 
+**Off at the start, but they exist** (Boaz, 2027-01-01). Your job needs one: say so and ask Boaz in one line, "May I switch on PAGES for this job?", and wait. **Never a way round it, and never worse work without it.** After his yes: `python3 tools/extras.py on NAME`; the job is done: `python3 tools/extras.py off`.
+
+| NAME | What it can do |
+| --- | --- |
+| `pages` | private web pages with a link (artifacts) |
+| `timers` | reminders, scheduled tasks |
+| `pull-requests` | watch a pull request |
+| `repositories`, `environments`, `web-hooks` | another repository; network and settings of the cloud; be told of changes |
+| `computer`, `browser` | files, programs and browser on his computer |
+| `office` | Word, PDF, Excel, PowerPoint, Google files |
+| `workflows`, `plugins`, `more-skills` | many agents at once; new plugins; research, charts, phone widgets and more |
+
+**One exception** (Boaz, 2027-01-01, "Yes"): only for the page "Cube sessions" (the rows of a QA, the SessionsWatcher, the manager) you switch `pages` on without asking, and off right after.
+
+**Boaz or the manager says clear, prepare to shut down, or kill:** all extras go off first, and you tell Boaz in your chat: "All extra tools are off."
+
+Gmail, Calendar, Notion, Google Docs, Sheets and Slides: off for good; a job needs one: ask him.
+
 | When | Read |
 | --- | --- |
 | messages, questions, the manager's ring in detail | `rules/all-roles.md` |
