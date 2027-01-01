@@ -19,3 +19,7 @@ last: 1798792982
 ## new 2027-01-01 08:51 UTC, from designer
     Q-cbe1, the click sound: Boaz typed in my chat "this is very good. Give me more variants", "Of the soft click sound, the D". Eight variants of D (D1 to D8) are on the same private page: https://claude.ai/artifact/1Zc5GaRBfRBxictiFaLNrF
     The question now: "Which soft tick do you approve: D, or D1 to D8?" Not approved yet, nobody builds it.
+
+## new 2027-01-01 08:52 UTC, from designer
+    CLEAR REQUEST: designer is ready. Add this line under "Clear requests" in QUESTIONS.md:
+    - **[Clear Cube designer]** (01 January, 10:52) Ready. Open https://claude.ai/code/session_01YRgLpbWxAW4moY7sSoYR7d and type /clear.
