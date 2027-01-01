@@ -19,10 +19,13 @@ export const list = () => [].concat(read(LIST) || []).filter(whole).sort((a, b) 
 /** What was entered by hand so far (hand.js), until the guiding starts with it */
 export const hand = () => read(LAST + '-hand') || {}, setHand = k => write(LAST + '-hand', k);
 
+/** A link opened a cube in its own way: {was: the reader's own way, way: the link's}, until the reader chooses one or takes another cube */
+export const link = () => read(LAST + '-link'), setLink = k => write(LAST + '-link', k);
+
 const FEW = 5, passing = k => !k.name && !['photos', 'hand'].includes(k.from);      // ready cubes without a name: only the last few
-/** Keeps the cube that is being solved: as the last one, and in the list. */
-export function save(k) {
-  k = { ...k, time: Date.now() }; write(LAST, k);
+/** Keeps the cube that is being solved: as the last one, and in the list. turn: only one more turn is made, so the list stays as it is (#223) */
+export function save(k, turn = false) {
+  k = { ...k, time: Date.now() }; write(LAST, k); if (turn) return;
   const all = list(), old = all.find(sameAs(k));
   let few = 0; write(LIST, [{ ...k, name: old?.name, n: old?.n || free(all) }, ...all.filter(x => x !== old)].filter(x => !passing(x) || ++few <= FEW));
 }

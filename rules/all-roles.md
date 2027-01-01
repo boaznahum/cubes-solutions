@@ -39,6 +39,12 @@
   - Only for words he typed to you. Your own news about it later ("done", "live") goes without `--boaz`.
 - Nothing else by `send_message` to the manager, only that one line. The SessionsWatcher too: its clear request goes to the background queue. A hook refuses the rest (`tools/manager/no_direct.py`, Boaz, 2026-12-28: "Block them").
 
+**Every question for Boaz has an id** (Boaz, 2027-01-01: "every question get a unique id, if I answer tditrctky to qa or worker it send you another message question answers with the id you remove it from queue no need to bother me")
+
+1. Whoever first words a question for Boaz gives it an id: `echo Q-$(openssl rand -hex 2)`. The id goes with the question everywhere (worker, QA, manager, queue, the chat with him) and never changes. One question, one id.
+2. **Boaz answers it in your chat** (QA, Guide, App, Video, infra, anybody): at once `bash tools/manager/wake.sh add YOUR-ROLE < message.md` with one line, `ANSWERED Q-1a2b: "his words"`. No `--boaz`, no ring. Then go on with the answer and tell your QA as always. No id known: write the question in place of it.
+3. **The manager** takes the question out of the queue (an "Answered:" line with the id) and says nothing to Boaz about it.
+
 ## A clear request (Boaz, 2026-12-29: no restarts any more; Boaz types `/clear`)
 
 **No session stops to wait for a `/clear`** (Boaz, 2026-12-31: "they must not stop"), in any role.
@@ -63,6 +69,8 @@
 **Route, don't solve**
 
 5. Manager and QA pass on work, questions and answers. The QA still tests. Neither tries to solve a difficult question: it goes to the worker that knows the subject, or to Boaz.
+
+**Only your own cube** (Boaz, 2027-01-01, to the 3x3 guide: "You are 3x3 don't confuse me with others send it to the manager"): a session of a cube tells Boaz about that cube alone. What concerns other cubes goes to the manager.
 
 **In batches, up and down**
 
