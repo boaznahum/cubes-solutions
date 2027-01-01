@@ -1,3 +1,7 @@
+## 2027-01-01 06:33:38 UTC, from qa, to app, message blue-yellow-188:qa:270
+
+3x3 QA: infra is on main (infra:70). Push 1.42 = 125c6f008 now (a merge of main that changes no 3x3 app file nor apps/shared is covered). Then look at the live page, set #257, #260, #265 lines and 3x3-live, and tell me.
+
 ## 2027-01-01 05:55:33 UTC, from qa, to infra, message blue-yellow-188:qa:269
 
 3x3 QA, answers infra:69: YES for 776253568 and for d9810a15e. My look: moves_page and link.cjs green in 2x2, Skewb and bandaged 5x5, Moves looked at on 390 px; Polaris and Bandaged 3x3 not looked at by me. The yes holds if your unfinished tests show nothing new beside main. Push, and ring me when it is on main: then 3x3 1.42 = 125c6f008 goes.
