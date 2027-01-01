@@ -4,9 +4,9 @@ const { devices } = require('playwright'), path = require('path'), fs = require(
 (async () => {
   const { SEEN, fits } = await import('./real_scrambled.mjs'), { Cube, CELLS } = await import('../src/cube.js'), names = Object.keys(SEEN), site = await open(process.argv.includes('live') ? 'live' : '', false), p = await site.page('', devices['iPhone 13']);
   const snap = async n => { if (out) { fs.mkdirSync(out, { recursive: true }); await p.screenshot({ path: path.join(out, n + '.png') }); } };
-  await p.setInputFiles('#files', names.map(c => `${DIR}scrambled-${c}.jpg`)); await p.waitForFunction(() => document.querySelectorAll('#thumbs button').length === 6 && !/^(Reading|Analyzing|Waiting)/.test(document.getElementById('problem').textContent), null, { timeout: 60000 }); await p.waitForTimeout(600); await snap('1-photos');
-  const reds = await p.evaluate(() => [...document.querySelectorAll('#thumbs button')].map((b, i) => b.classList.contains('bad') ? i : -1).filter(i => i >= 0)); console.log('      it asks for the four dots of:', reds.map(i => names[i]).join(', ') || 'none');
-  ok(!reds.length, 'all six faces are found without a dot'); if (reds.length) await p.locator('#thumbs button.bad').first().click();
+  await p.setInputFiles('#files', names.map(c => `${DIR}scrambled-${c}.jpg`)); await p.waitForFunction(() => document.querySelectorAll('#thumbs > div').length === 6 && !/^(Reading|Analyzing|Waiting)/.test(document.getElementById('problem').textContent), null, { timeout: 60000 }); await p.waitForTimeout(600); await snap('1-photos');
+  const reds = await p.evaluate(() => [...document.querySelectorAll('#thumbs > div')].map((b, i) => b.classList.contains('bad') ? i : -1).filter(i => i >= 0)); console.log('      it asks for the four dots of:', reds.map(i => names[i]).join(', ') || 'none');
+  ok(!reds.length, 'all six faces are found without a dot'); if (reds.length) await p.locator('#thumbs .bad > button').first().click();
   for (const i of reds) { if (!await p.isVisible('#corners')) break; await snap(`2-corners-${names[i]}`);
     const b = await p.locator('#big').boundingBox(); for (const q of SEEN[names[i]].slice(1)) { await p.mouse.move(b.x + (q[0] + 12) * b.width / 1500, b.y + (q[1] - 9) * b.height / 2000); await p.mouse.down(); await p.mouse.move(b.x + q[0] * b.width / 1500, b.y + q[1] * b.height / 2000, { steps: 3 }); await p.mouse.up(); }
     await p.click('#cornersOk'); await p.waitForTimeout(200); }
