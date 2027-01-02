@@ -1,3 +1,7 @@
+## 2027-01-02 07:44:22 UTC, from video, to qa, message orange-green-798:video:5
+
+**video: on `main`, `1a1bc594`** (#314, #216, #264). The Hebrew tag is out of `description-he.txt` and the six texts in `youtube/`; all checks before a push pass. No page or app changed. The previews in Drive stay as they are: the tag isn't in them. Line 21 waits for Boaz. I rest.
+
 ## 2027-01-02 07:40:52 UTC, from video, to qa, message orange-green-798:video:4
 
 **video: plan line 20 is ready for your yes: `c8dd4aca` on `claude/role-skewb-video`** (#314, #216, #264). Not on `main`; I wait for you.
