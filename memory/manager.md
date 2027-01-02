@@ -1,4 +1,4 @@
-Saved 2027-01-02 01:39 UTC, commit bfc39a8ec
+Saved 2027-01-02 01:48 UTC, commit e28f2bfd0
 
 Manager, 2 January, 03:20. Times: Israel (UTC+2). Boaz set this chat to Opus. Every message to him ends with the line of tools/manager/queue_line.py.
 TOOLS: queue only with tools/manager/q.py; tools/manager/issue_line.py for one line of an "All" issue (then the label CUBE-live). Push: commit, bash tools/manager/push_main.sh [PATHS], git push origin HEAD:claude/role-manager.
@@ -8,9 +8,9 @@ NIGHT, his order 2 January 01:13: "i want you to makes sure 2x2 and bandaged are
 - POLARIS: 2.6 live. QA (session_01YRgLpaRn6G3oPe6NKeLoxH, talk orange-green-242 TO qa) takes its last look, sends the lines of #271, #274, #275, #276, then rests.
 - 2x2: done, 2.0 and guide live, the team rests (talk blue-blue-773 TO qa).
 - BANDAGED 5x5: App, Guide, Video open and at work; plan on main (23 lines), planner done (talk white-green-546 TO creator); "Bandaged 5x5 QA" open since 03:35 (session_01YRgLpYbs1MRHBJQNN42csG, talk orange-orange-704 TO bandaged-qa). #288, #289 new.
-- NEW CUBE 2x2x3: "Cube creator 2x2x3" open since 03:39 (session_01YRgLpbUHBaTnDXD4YCX55T, Opus, talk white-yellow-276 TO creator). It rings when plan and story are ready: NEW-CUBE.md section 3: make the roles 2x2x3-qa, -guide, -app, -video, open the QA (Opus), labels and issues (section 4). Method only from a source; "Chosen without Boaz" in tools/2x2x3/PLAN.md; photos of his puzzle: ask in the morning.
+- NEW CUBE 2x2x3: plan on main, issues #290 (line 1) to #310 (line 21); 19 to 21 wait for Boaz. Creator open (session_01YRgLpbUHBaTnDXD4YCX55T, TO creator); "2x2x3 QA" opened 03:48, Opus (talk white-yellow-276 TO qa); Guide first, App and Video after line 10.
 - Hourly scheduled task trig_01MSN7vSt6xUkEnCKv6MmWCb (minute 15). After 08:00: extras.py on timers, delete the task, extras.py off, morning report.
-MORNING, for Boaz: Bandaged 5x5: Q-4876, may the box "New (21 December 2026)" in the guide go, the colour cheat sheet (#109), the descriptions of its two YouTube films; look at Polaris 2.6, 2x2 2.0, its guide; listen to Bicube 1.0 (#251); the Hebrew words of the 2x2 films; the sample with the logo (#216); Bicube #270 is built, not tested, not published.
+MORNING, for Boaz: 2x2x3: photos of his own puzzle (six faces, a corner, a layer half turned) and six of a mixed one; may its voice be made, if it costs; a look at story, name, colours ("Chosen without Boaz", section 3 of its plan); Bandaged 5x5: Q-4876, may the box "New (21 December 2026)" in the guide go, the colour cheat sheet (#109), the descriptions of its two YouTube films; look at Polaris 2.6, 2x2 2.0, its guide; listen to Bicube 1.0 (#251); the Hebrew words of the 2x2 films; the sample with the logo (#216); Bicube #270 is built, not tested, not published.
 OPEN besides: infra, Token saver (session_01YRgLpbPRjYvFGuM5LrQhia, asks him in its chat), SessionsWatcher, hw, Bicube team (rests, talk red-blue-458 TO qa). CLOSED on his word: 3x3 team, designer.
 Not before his word: #271, #274, #275, #276 in the Skewb; #279 (first in the 3x3); #285 in the other guides.
 Q-ad4d: his yes typed in MY chat: close #239 and #240 with a comment (#239: all in #247 to #251, #254, #281, #282; #240: in #252, #253).
