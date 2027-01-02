@@ -1,4 +1,4 @@
-Saved 2027-01-02 11:33 UTC, commit 266cafa8b
+Saved 2027-01-02 11:38 UTC, commit dd17ac167
 
 Manager, 2 January, 13:40. Times: Israel (UTC+2). Boaz set this chat to Opus. Every message to him ends with the line of tools/manager/queue_line.py.
 
@@ -11,7 +11,7 @@ NOW AT WORK (since 12:40; 6 places, all taken: the Opus workers are Bicube Video
 - Polaris, QA session_01YRgLpZ3mVhhbKak8BL9Kc7 (orange-green-242 TO qa): only the App works (picture after background, #316); the guide is done.
 - Bandaged 5x5, QA session_01YRgLpZGPGgXpFUjPPe1niA (orange-orange-704 TO bandaged-qa), since 13:33: App: #280, #75, #262, #316, picture after the background.
 - 2x2x3, QA session_01YRgLpb7PaesLCZTwexh51Q (white-yellow-276 TO qa): App: voice #308, #311, picture after the background; asks me for a place before its Video (#310).
-- 3x3, QA session_01YRgLpa7SHcWNe5ESTVQgE3 (blue-yellow-188 TO qa): App only, his word 12:40 "launch the 3x3 qa and 3x3 only and implement it" = "play with the cube" #279, 1.53 built 13:28, in its QA's test; then #276, #250, #316.
+- 3x3, QA session_01YRgLpa7SHcWNe5ESTVQgE3 (blue-yellow-188 TO qa): App only, his word 12:40 "launch the 3x3 qa and 3x3 only and implement it" = "play with the cube" #279, 1.53 with #279 LIVE 13:37 (asked him: for the other cubes too?); now #276, #250, #316.
 - 2x2, QA session_01YRgLpZzjTPQ9kh4yjjnhL2 (blue-blue-773 TO qa), since 13:12: App only: picture after the background, #316.
 Money: paid voice only with PAID_VOICE=CUBE:CHARACTERS, my yes gives the number; ledger tools/paid_voice.py month; afterwards q.py add money. January so far 49,000 of 1,000,000 free.
 Infra session_01YRgLpYcaB3Vj7JjuNynimj (white-white-324 TO infra): money job done, rests.
