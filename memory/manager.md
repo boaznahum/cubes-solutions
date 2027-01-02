@@ -1,4 +1,4 @@
-Saved 2027-01-02 11:12 UTC, commit 3306217e0
+Saved 2027-01-02 11:15 UTC, commit d2b01f933
 
 Manager, 2 January, 12:45. Times: Israel (UTC+2). Boaz set this chat to Opus. Every message to him ends with the line of tools/manager/queue_line.py.
 
@@ -6,14 +6,15 @@ THE GOAL (Boaz, 2 January 12:30): every cube finished, app, guide, videos. tools
 His rules: at most 6 workers on Opus at the same time over all teams (QAs on Sonnet and infra don't count); nobody stops for uncritical questions; done or blocked teams are archived (also unarchived later), everything on main before, also unfinished work; running tests are never stopped; no question about cost to him, I approve the QA's request, then q.py add money; not each time a new list of open items.
 Still his own yes: deleting, closing an issue, YouTube.
 
-NOW AT WORK (since 12:40; 6 places: Bicube 3, 2x2x3 1, 3x3 1, 2x2 1). Their orders stand in the talks, the lines in GOAL.md:
-- Bicube 3x3, QA session_01YRgLpbfoV5gGTFby875JYj (red-blue-458 TO qa): 1.3 live; 1.4 (#316) in test; films with a voice approved 12:59, next the realistic cube #253. Guide and App close after #316.
+NOW AT WORK (since 12:40; 6 places: Bicube 1, 2x2x3 1, 3x3 1, 2x2 1, Polaris 2). Their orders stand in the talks, the lines in GOAL.md:
+- Bicube 3x3, QA session_01YRgLpbfoV5gGTFby875JYj (red-blue-458 TO qa): 1.4 and the voiced drawn films are done; only the Video works: realistic cube #253, #216, #264.
+- Polaris, QA session_01YRgLpZ3mVhhbKak8BL9Kc7 (orange-green-242 TO qa), since 13:15: App (picture after background, #316), Guide (#285).
 - 2x2x3, QA session_01YRgLpb7PaesLCZTwexh51Q (white-yellow-276 TO qa): App: voice #308, #311, picture after the background; asks me for a place before its Video (#310).
 - 3x3, QA session_01YRgLpa7SHcWNe5ESTVQgE3 (blue-yellow-188 TO qa): App only, his word 12:40 "launch the 3x3 qa and 3x3 only and implement it" = "play with the cube" #279, then #276, #250, #316.
 - 2x2, QA session_01YRgLpZzjTPQ9kh4yjjnhL2 (blue-blue-773 TO qa), since 13:12: App only: picture after the background, #316.
 Money: paid voice only with PAID_VOICE=CUBE:CHARACTERS, my yes gives the number; ledger tools/paid_voice.py month; afterwards q.py add money. January so far 49,000 of 1,000,000 free.
 Infra session_01YRgLpYcaB3Vj7JjuNynimj (white-white-324 TO infra): money job done, rests.
-NEXT when places are free: 2x2x3 Video; 3x3 Guide (#285); Polaris (orange-green-242 TO qa); bandaged 5x5 (orange-orange-704 TO bandaged-qa).
+NEXT when places are free: 2x2x3 Video; 3x3 Guide (#285); bandaged 5x5 (orange-orange-704 TO bandaged-qa).
 FINISHED: Skewb (13:11). CLOSED, all on main: Polaris, bandaged 5x5, the creators. Open besides: Token saver (session_01YRgLpbPRjYvFGuM5LrQhia, I archived it, he wanted it back 12:43: never archive it without his word), SessionsWatcher (asleep), hw (his Windows computer).
 
 TOOLS: queue only with tools/manager/q.py (add KIND "[Who] text", one argument); tools/manager/issue_line.py for one line of an "All" issue (then the label CUBE-live); tools/capabilities.py. Push: commit, bash tools/manager/push_main.sh [PATHS], git push origin HEAD:claude/role-manager. Extras stay off; timers only to change the task.
