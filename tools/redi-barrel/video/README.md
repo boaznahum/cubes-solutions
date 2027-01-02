@@ -17,6 +17,7 @@ The videos of the guide `guides/redi-barrel/`; the rules for a video: [`HOW-TO-M
 | `make.py` | script to film, silent until there are voices; `--check`: the times, in a second; `--parts "0-5 24-36"`: only these seconds |
 | `draw.py` | the barrel as a picture, 50 times faster than the guide's `barrel.py`; run alone it proves that the shape is the same |
 | `stills.py` | every scene on sheets, in half a minute; `--turns`: the turns too. Look at them before a film |
+| `at.py` | one picture of a film at a given second: `at.py SCRIPT OUTDIR SECOND ...` |
 | `check.py` | the solve, what the story says about it, that the steps together make exactly this solve, every `see`, every recipe that is said, and that every sentence has its Hebrew |
 
 **The solve** (scramble 921, 34 turns): step 1a one turn for each of two corners; 1b two end edges go up, and for the green place first the wrong green edge is in the launch position; 2a one turn; 2b each of the four recipes once; 3 "three are wrong", to the left. Blue and red are in front at the start and the end of each step, after the barrel is turned over red and blue. Not in it, so on barrels of their own in the step videos (`cases.txt`): a corner that needs two turns, an edge that doesn't touch corner 4, one at the back, one in a wrong place of the first end, no long edge at the top, three wrong to the right, all four wrong, only two look wrong.
