@@ -1,6 +1,6 @@
-Saved 2027-01-02 12:08 UTC, commit fee206c8
+Saved 2027-01-02 13:25 UTC, commit 6372ebf2
 
-- **In work:** commit b3c73021f (3.2, with the 3x3 guide 6e4a77e1, #285, and test repairs #75 #262) on claude/role-bandaged-app, own tests 22 of 22 green; waits for the QA "approved", then ONE push to main, guide and app together, and look at the live page. Live is 3.1.
+- **In work:** nothing. 3.2 is live since 2027-01-02, main 6372ebf2 (with the 3x3 guide #285), looked at on the site, told the QA. Asked the QA: shall I look why the test of #312 (turned phone) is red now and then, also on main?
 - **crude_fixes.py:** the copies now have the logo; only 75 was run since, other ROUGH lines may show new results.
 - **outlines.cjs:** AT=8 and 24 cubes take about 3 minutes.
 - **The new clips** were only measured, nobody listened.
