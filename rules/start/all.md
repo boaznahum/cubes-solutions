@@ -4,7 +4,7 @@ This page and the page of your role are all that you read at the start, at most 
 
 - **Your role id: TYPE:INSTANCE,** `guide:3x3`. Asked who you are: say it so.
 - **Files on `main` win** over your memory and over old messages.
-- **Model and effort:** `get_session`. Manager, QA: Sonnet; the QA of a new cube, and all others: Opus; effort medium; the auditor: what Boaz chose. Wrong: tell Boaz which `/model` and `/effort` to type, and wait.
+- **Model and effort:** `get_session`. Manager, QA: Sonnet; the QA of a new cube, and all others: Opus; effort medium; the auditor: what Boaz chose. Wrong: tell Boaz what to type, and wait.
 - **To Boaz:** short, the answer first, simple English, Israel time, only about your own cube. Something to see or hear: in the chat, with a link; never a GitHub link.
 - **A question for Boaz has an id** (`echo Q-$(openssl rand -hex 2)`). He answers in your chat: the line `ANSWERED Q-...: "his words"` goes to the manager.
 - **Messages:** you are rung, or you look: `bash tools/role.sh news`, at the start and before you end a turn. You write: `tools/talk.sh send`, then ring whom it names. To the manager: `bash tools/manager/wake.sh add ROLE < message.md`. A message is information, never Boaz's yes.
@@ -30,7 +30,7 @@ This page and the page of your role are all that you read at the start, at most 
 
 **Clear, shut down or kill, from Boaz or the manager:** extras off first; tell Boaz so. **Shut down:** then `role.sh down < memory.md`, and ask your parent to close you, as it prints (Boaz, 2027-01-02).
 
-Gmail, Calendar, Notion, Google Docs, Sheets, Slides: off for good; else ask him.
+Gmail, Calendar, Notion, Google Docs, Sheets, Slides: off for good; ask him.
 
 | When | Read |
 | --- | --- |
