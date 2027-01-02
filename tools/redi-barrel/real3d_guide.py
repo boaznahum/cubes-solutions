@@ -45,7 +45,7 @@ def barrel(self, cx, cy, st, colour=None, r=G.R, rings={}, far=False, part=None,
     assert not roll
     n = len(self.p); seen = ORIG_BARREL(self, cx, cy, st, colour, r, rings, far, part, view)
     outlines = [e for e in self.p[n:] if any(f'stroke="{c}"' in e for c in rings.values())]
-    key = (tuple((tuple(tuple(round(float(v), 5) + 0. for v in row) for row in st[p]), (colour and colour(p)) or M.COLOUR[p]) for p in M.PIECES),
+    key = (tuple((tuple(tuple(round(float(v), 5) + 0. for v in row) for row in st[p]), (colour and colour(p)) or G.name_of(p)) for p in M.PIECES),
            tuple(tuple(a.round(6).tolist()) for a in (view.right, view.up, view.eye)), far, r)
     cut = None
     if part:
