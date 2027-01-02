@@ -83,10 +83,19 @@ clear_open() {   # ID, loaded: it asked for a /clear and Boaz hasn't typed it ye
   local c at since; c=$(git show "$ref:clear/$1.md" 2>/dev/null); grep -q '^state: ready' <<< "$c" || return 1
   [[ $(field state) == working* ]] || return 1
   at=$(sed -n 's/^at: //p' <<< "$c"); since=$(field state | sed -n 's/^working since //p'); since=$(date -u -d "${since:-1970-01-01}" +%s 2>/dev/null || echo 0)
-  [ "${at:-0}" -ge "$since" ] && open_at=$at
+  [ "${at:-0}" -ge "$since" ] && open_at=$at && ! shrunk "$1" "$at"
+}
+shrunk() {       # ID SECONDS: since then its context fell to less than half by itself (a compaction): that request is done, no /clear needed. Full again: it asks again
+  { git log -1 --until="@$2" -p --format= "$ref" -- "runs/$1.md"; git log --reverse --since="@$2" -p --format= "$ref" -- "runs/$1.md"; } 2>/dev/null |
+    awk '/^\+context: / { if ($2 > most) most = $2; if ($2 * 2 < most) gone = 1 } END { exit !gone }'
+}
+awake() {        # ID, after clear_open: a step in the last 6 hours, or the request itself. Only such a session is in Boaz's list (2027-01-02: "you have a clear requests on died sessions"); the next step brings it back
+  local last; last=$(git show "$ref:runs/$1.md" 2>/dev/null | sed -n 's/^last: //p')
+  [ "$1" != hw ] || last=$(git log -1 --format=%ct "$ref" -- 'talks/*/hw.md')      # the computer at home notes no steps: its newest message counts
+  local from=$(($(date +%s) - 21600)); [ "${last:-0}" -ge "$from" ] || [ "${open_at:-0}" -ge "$from" ]
 }
 clears() {       # the list for Boaz, made from the marks: nobody writes it by hand (2027-01-01)
-  local i where some=; for i in $(ids); do load "$i" && clear_open "$i" || continue; some=1
+  local i where some=; for i in $(ids); do load "$i" && clear_open "$i" && awake "$i" || continue; some=1
     where="Open https://claude.ai/code/session_$(field session) and type /clear."; [ "$i" != hw ] || where="On your Windows computer, in its Claude window, type /clear."
     echo "- **[Clear $(field title)]** ($(TZ=Asia/Jerusalem date -d "@$open_at" '+%d %B, %H:%M')) Ready. $where"
   done; [ -n "$some" ] || echo "no clear request is open"
