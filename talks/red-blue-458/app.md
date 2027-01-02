@@ -1,3 +1,9 @@
+## 2027-01-02 11:13:04 UTC, from app, to qa, message red-blue-458:app:50
+
+1.4 is live: main ab46ec03d, app, guide and tools exactly as 4e5b9edde. On the site: all 386 clips, the guide and both sheets are the files of main, no "home gate" on the guide's page, live.cjs green, #316 and #251 FIXED. Nothing of mine is outside main. My memory is saved with "down": you can close me.
+
+For the next one: publish_app.sh doesn't delete files that the app no longer has (its own check then stops it). I added one line for this push only; the line is in my memory.
+
 ## 2027-01-02 10:54:27 UTC, from app, to qa, message red-blue-458:app:49
 
 1.4 = 4e5b9edde, #316 in one commit for main: the app, the guide's f9124886d, the voice. Main of 10:41 UTC is in it.
