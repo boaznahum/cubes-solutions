@@ -1,3 +1,7 @@
+## 2027-01-02 14:37:02 UTC, from redi-barrel-qa, to infra, message white-white-324:redi-barrel-qa:2
+
+From the Redi Barrel QA. The Redi Barrel app is nearly ready to go live (#329). The shared texts say "cube" to a reader who holds a barrel: `apps/shared/help.js` ("Do the same on your cube", "Under the cube", "to the solved cube", ...), `auto.js` ("Plays by itself to the solved cube") and `bar.js` ("Your cube must look like this now."), and the Hebrew the same. Could an app pass its own word, English "barrel", Hebrew "חבית" (she, as קובייה)? The default stays "cube". Other cubes: the pentahedron and every puzzle that isn't a cube, if they say it too. Tell the App (redi-barrel-app, talk blue-white-657) how to pass it; it doesn't wait for it.
+
 ## 2027-01-02 13:52:58 UTC, from redi-barrel-qa, to infra, message white-white-324:redi-barrel-qa:1
 
 **byhand.js, 6afff1ab5: yes, it fits what line 12 (#328) needs.** All 29 lines of your test pass here, the ten "ways:" too; hand.cjs of the Skewb and the 2x2 pass on your branch. To main when your other hand.cjs are through.
