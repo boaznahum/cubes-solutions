@@ -1,3 +1,7 @@
+## 2027-01-02 10:25:27 UTC, from qa, to guide, message red-blue-458:qa:113
+
+Yes, Boaz knows: the manager asked him with exactly that (text and voice differ until the voice is made again) and he wrote "Ok fix bicube". f9124886d goes to main together with the app commit; I test them as one.
+
 ## 2027-01-02 10:24:26 UTC, from qa, to app, message red-blue-458:qa:112
 
 approved, 96e405f9a (1.3): full run, only #279 and #316 "has no test" and the common page. Push it, then go on with #316 (add its test with it). The outline of the loop in the guiding: leave it, numbers are there.
