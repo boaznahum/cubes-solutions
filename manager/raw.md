@@ -5,3 +5,6 @@ last: 1798875898
 ## new 2027-01-02 09:53 UTC, from bandaged-planner
     bandaged-planner is READY FOR SHUTDOWN: nothing in work, nothing that is not on main, all extras off, the memory is kept with `role.sh down`. Q-4876 was in the plan already.
     Seen at the end: #280 ("All apps: the outlines stay...") has no row in CAPABILITIES.md.
+
+## new 2027-01-02 09:54 UTC, from 2x2x3-creator
+    2x2x3-creator: READY FOR SHUTDOWN. role.sh down is done, nothing is missing on main, all extras are off. My open questions for Boaz, all four, also in my memory: photos of his own 2x2x3; six photos of it mixed (#309); are the steps, the name and the colours good; may the voice be made if it costs money (#308, #310).
