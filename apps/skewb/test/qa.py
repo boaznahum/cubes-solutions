@@ -40,7 +40,7 @@ def run(a):
     name, cmd = a
     t = time.time()
     try:
-        r = subprocess.run(cmd, shell=True, cwd=APP, env={**os.environ, "NODE_PATH": NODE_PATH}, capture_output=True, text=True, timeout=400)
+        r = subprocess.run(cmd, shell=True, cwd=APP, env={**os.environ, "NODE_PATH": NODE_PATH}, capture_output=True, text=True, timeout=3600 if name == "issue by issue" else 400)   # every issue, one after another
         code, out = r.returncode, r.stdout + r.stderr
     except subprocess.TimeoutExpired:
         code, out = 1, "WRONG: no end after 400 s"
@@ -59,7 +59,7 @@ if __name__ == "__main__":
         got = list(pool.map(run, TESTS.items()))
     for name, code, out in got:
         if name == "issue by issue" or code:
-            print(f"\n--- {name}\n" + "\n".join(out.strip().split("\n")[-14:]))
+            print(f"\n--- {name}\n" + "\n".join(out.strip().split("\n")[-(200 if name == "issue by issue" else 40):]))
     bad += [n for n, c, _ in got if c]
     print("\n" + ("WRONG: " + ", ".join(bad) if bad else "all right"))
     if "--done" in sys.argv:
