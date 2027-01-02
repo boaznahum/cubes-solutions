@@ -42,13 +42,13 @@ def main(out):
     for y, t in ((150, "first layer"), (228, "middle layer"), (300, "last layer")): f.text(20, y, t, 19, True, "ink", "start")
     f.text(310, 372, "first layer at the top, one hole in front", 17, cls="ink")
     f.line([(20, 400), (600, 400)], "#bfbdb5", 1.5)
-    f.text(310, 438, "2. Look at the top front edge", 24, True, "ink")
-    f.text(310, 466, "Which corner has the same colour?", 18, cls="ink")
-    for cx, st, word, corner in ((160, other_side(), "LEFT", "UFL"), (460, M.start(), "RIGHT", "UFR")):
-        cy = 620; edge, mate = M.at(st, M.place("UF")), M.at(st, M.place(corner)); assert M.COLOUR[edge] == M.COLOUR[mate]
+    f.text(310, 438, "2. Look at the blue edge in front", 24, True, "ink")
+    f.text(310, 466, "On which side is the blue corner?", 18, cls="ink")
+    for cx, st, word, corner in ((160, other_side(), "LEFT", "UFL"), (460, M.run("y"), "RIGHT", "UFR")):
+        cy = 620; edge, mate = M.at(st, M.place("UF")), M.at(st, M.place(corner)); assert M.COLOUR[edge] == M.COLOUR[mate] == "blue"      # the same colour in both pictures
         grey = lambda p, st=st: None if M.app(st[p], p)[1] == 1 else "grey"
         f.barrel(cx, cy, st, grey, r, {edge: G.PINK, mate: G.PINK})
-        f.text(cx, 800, word, 26, True, "ink"); f.text(cx, 826, f"edge = the {word.lower()} corner", 17, cls="ink")
+        f.text(cx, 800, word, 26, True, "ink"); f.text(cx, 826, f"blue corner on the {word.lower()}", 17, cls="ink")
     f.text(310, 868, "Both are good. Use the same side in the first and the last layer.", 18, True, "ink")
     with open(out, "w") as file:
         file.write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {f.w} {f.h}">{G.STYLE.split("@media")[0]}</style>' + "\n".join(f.p) + "</svg>\n")
