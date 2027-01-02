@@ -4,7 +4,7 @@ const { open, begun } = require('./site.cjs'); let bad = 0; const ok = (is, what
 const part = n => !process.env.PART || +process.env.PART === n;
 const phone = (width, height) => ({ viewport: { width, height }, isMobile: true, hasTouch: true });
 (async () => {
-  const s = await open(process.argv[2] === 'live' ? 'live' : ''), { SIDES } = await import('../src/hand.js'), { Cube: Mix, SOLVED: NEW } = await import('../src/cube.js'), { scramble } = await import('./solve.mjs'), { cubes: canBe } = await import('../src/hand.js'), real = (() => { for (let k = 1; ; k++) { const c = new Mix(NEW).turn(scramble(k)).colours; if (canBe(c).cubes.length === 1 && c.F11 !== 'G') return c; } })();
+  const s = await open(process.argv[2] === 'live' ? 'live' : ''), { SIDES } = await import('../src/hand.js'), real = require('./hand_cube.cjs').real();
   const at = id => `#hand .face [data-key=${id}]`, tools = p => ({
     pick: k => p.click(`#hand [data-key=colour${k}]`), tap: id => p.click(at(id)), go: () => p.click('#hand [data-do=on]'), undo: () => p.click('#hand [data-do=undo]'), say: () => p.textContent('#hand .say'), where: () => p.textContent('#hand h2 small'),
     async put(id, k = real[id]) { await this.pick(k); await this.tap(id); }, full: () => p.locator('#hand .sides i.has').count(), wrong: () => p.locator('#hand .face .wrong').count(), colour: id => p.evaluate(q => { const i = document.querySelector(q + ' i'); return i.parentNode.classList.contains('has') ? getComputedStyle(i).backgroundColor : ''; }, at(id)),
