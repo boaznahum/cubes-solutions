@@ -1,4 +1,4 @@
-Saved 2027-01-02 11:21 UTC, commit 9d68299a6
+Saved 2027-01-02 11:45 UTC, commit 4b8fc1f8b
 
 Role bandaged-3x3-tiles-video. Opus, medium. QA: bandaged-3x3-tiles-qa (talk red-blue-458, I am "video").
 
@@ -13,4 +13,4 @@ REALISTIC CUBE: works (realistic.py, make.py --real, real_films.sh, make_real_pc
 DRIVE: the eight silent films (1, 4-8 "launch position", 2 and 3 "new story") are in the folder "Silent films (before the voice)"; nothing was deleted.
 NOT TESTED: I can't hear: nobody has listened to the two voices yet. No film was watched in motion.
 TRAP: tools/scratch-scripts-check.py and role.sh by hand: add </dev/null.
-YES TO THE SAMPLE (qa:123). ORDER at hw, at work since 11:20 UTC (white-white-324:hw:162): films and 72 files into Drive Temp, folder "Films with the realistic cube". I stopped drawing here. NEXT: look at the films there, tell the QA; the realistic tools on my branch need its approval, then main.
+REALISTIC FILMS DONE: in Drive, folder 1h9wWCPcJHPRVMtOGlu5rplIfNhP6dQ7V, 72 files, made from 2e1709ad6 (video:20 to the QA). WAITS: the QA's approval of the realistic tools on my branch, then main; Boaz's comments; his yes before For YouTube and YouTube. A change: README, then an order to hw (it keeps the cubes).
