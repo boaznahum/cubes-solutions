@@ -1,4 +1,4 @@
-Saved 2027-01-02 10:38 UTC, commit 5dbdd08ea
+Saved 2027-01-02 11:06 UTC, commit f8e4ce9f6
 
 AFTER THE CLEAR, FIRST: run `PYTHONUTF8=1 python3 tools/designer/context_look.py`, write in your chat "Context after the clear: N tokens" (first step, and now), and send the same line to the manager: `bash tools/manager/wake.sh add hw < file`. Then take this line out of the memory (`role.sh save`).
 
@@ -7,7 +7,8 @@ AFTER THE CLEAR, FIRST: run `PYTHONUTF8=1 python3 tools/designer/context_look.py
 **FIRST after a start or /clear, unless it runs:** in the background `LISTEN_SECONDS=604800 bash tools/talk.sh wait white-white-324 hw`. hw reads its inbox by itself, nobody rings it (Boaz, 31 December); this is its exception to "nothing waits in the background". Woken: first start it again, then read the output of the old one, then work.
 
 **In work, 2 January 2027, 12:00 Israel time: nothing, no open question.**
-**Last done** (hw-queue.md, 56 to 65):
+**Last done** (hw-queue.md, 56 to 66):
+- video-skewb:2, hw:161: six Skewb films, 48 files, in Drive Skewb/For YouTube. Ubuntu has no ffprobe: stand-in `NW/video-output/skewb/bin`.
 - video-polaris:52, hw:158: the five finished Polaris films and their files (40) are in Drive Polaris Cube/For YouTube, no longer in Temp. Nobody uploads before Boaz says so.
 - video-polaris:50: the 21 old Polaris films and checks are in the Drive trash, Boaz said yes.
 - Star clip with voice, video-polaris:51, hw:157.
