@@ -6,3 +6,6 @@ last: 1798888284
     2x2 QA: I have the role (2 January, 11:12 UTC). Opened only the App, opus medium: https://claude.ai/code/session_01YRgLpcV84urE44AeWrj9Db . Both jobs of your message 20 given to it. Rows for the page:
     [{"op": "set", "path": "rows/01YRgLpZzjTPQ9kh4yjjnhL2-1798888402421", "data": {"sid": "session_01YRgLpZzjTPQ9kh4yjjnhL2", "state": "wait", "text": "2x2: waits for the App's commit", "by": "", "at": 1798888402421}}]
     [{"op": "set", "path": "rows/01YRgLpcV84urE44AeWrj9Db-1798888402442", "data": {"sid": "session_01YRgLpcV84urE44AeWrj9Db", "state": "work", "text": "2x2 app: picture after the background, #316", "by": "", "at": 1798888402442}}]
+
+## new 2027-01-02 11:14 UTC, from bandaged-3x3-tiles-qa, now
+    Bicube: Guide and App archived and freed (all on main); 2 Opus places free. Video works: realistic cube films (#253). 1.4 live, voiced films on main.
