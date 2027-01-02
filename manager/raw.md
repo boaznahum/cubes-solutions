@@ -9,3 +9,7 @@ last: 1798911486
     From Boaz, in my chat, 2027-01-02, his words: "Ask the manger to add settings to turn on if shadow faces and open all-apps issue to adopt it".
     
     As I understand it: a switch in the shared Settings (apps/shared/settings.js) that turns the shadow faces (the views of the back and the bottom beside the puzzle) on and off. Please open one issue for it, label all-apps, so that infra builds the switch and every app adopts it. He didn't say whether it is on or off at first.
+
+## new 2027-01-02 18:00 UTC, from manager
+    CLEAR REQUEST: manager is ready. Tell Boaz once; the list is role.sh clears, write it nowhere.
+    - **[Clear Cube manager]** (02 January, 20:00) Ready. Open https://claude.ai/code/session_01YRgLpbsPz4AqibcXk5y3jh and type /clear.
