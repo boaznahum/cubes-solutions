@@ -1,0 +1,70 @@
+1
+00:00:00,000 --> 00:00:03,617
+Step 3, slowly.
+Every corner is done.
+
+2
+00:00:03,667 --> 00:00:13,617
+Goal: the yellow centre on top.
+The other side centres don't matter yet.
+
+3
+00:00:13,667 --> 00:00:17,617
+Is it on top already?
+Then skip this step.
+
+4
+00:00:17,667 --> 00:00:21,383
+Here the yellow centre is on the right.
+
+5
+00:00:21,433 --> 00:00:29,450
+It must be at the back.
+Turn the whole Skewb until it is there.
+
+6
+00:00:29,500 --> 00:00:35,483
+The back, which we can't see,
+floats behind the Skewb.
+
+7
+00:00:35,533 --> 00:00:41,117
+The guide's picture:
+the yellow centre is at the back.
+
+8
+00:00:41,167 --> 00:00:47,550
+The sledgehammer, half round,
+and the sledgehammer again. This is the star algorithm.
+
+9
+00:00:47,600 --> 00:00:55,317
+It moves three centres: from the back to the top,
+from the top to the front, and from the front to the back.
+
+10
+00:00:55,367 --> 00:01:00,850
+Every corner comes back to its place.
+The other three centres stay.
+
+11
+00:01:00,900 --> 00:01:12,850
+Watch the yellow centre.
+
+12
+00:01:16,633 --> 00:01:19,717
+The yellow centre is on top.
+
+13
+00:01:19,767 --> 00:01:24,583
+The Skewb has also turned half round.
+That doesn't matter.
+
+14
+00:01:24,633 --> 00:01:28,250
+Only the four side centres are left.
+
+15
+00:01:28,300 --> 00:01:32,250
+Next, step 4: the last centres.
+

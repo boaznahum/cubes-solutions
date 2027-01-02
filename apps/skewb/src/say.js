@@ -28,6 +28,7 @@ export const SAY = {
   stand: 'Stand it up, white at the bottom: again the top goes to the right.',
   move: { "R'": 'Right down.', R: 'Right up.', L: 'Left down.', "L'": 'Left up.' },
   moves: 'Now do the moves.',
+  signs: 'Small signs: a tick is right, a cross is not right yet, a lock is finished.',
   same: 'You know these moves.',
   // step 1
   any: names => `We can take any white corner. This one, highlighted in pink, is ${list(names)}.`,

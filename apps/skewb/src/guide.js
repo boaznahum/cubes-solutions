@@ -2,7 +2,7 @@
 // acts, in order: a sentence; {say, marks, rest}: these outlines fade in while it is said, rest: then time to look; {move, say, arrows}: first the
 // sentence, with an arrow, then the turn. A pink outline goes with its piece when the Skewb turns, a cyan one is a place and stays.
 // {say, show}: turns that only show something and end where they began; the reader doesn't do them, and they are not in `turn`.
-// Two ways. "beginner": with the reasons; the first time a row of moves comes, one move for each Next, after that flowing. "advanced": what to do.
+// Two ways. "beginner": with the reasons. "advanced": what to do.
 import { whole } from './cube.js';
 import { STEPS, next } from './engine.js';
 import { carried } from './draw.js';
@@ -29,7 +29,7 @@ export function holding(cube) {
 export const held = cube => cube.copy().turn(holding(cube));
 
 /** On the first page the Skewb moves by itself: the Left corner down and up again, then the Right one. */
-const SHOW = ['L', "L'", "R'", 'R'];
+export const SHOW = ['L', "L'", "R'", 'R'];
 
 /** All steps from this Skewb to the end. Each: {stage, round, count, cube (before the turn), after, turn: [moves], title, acts, before, marks (the outlines at its start and its end), wait, ...}
  *  open: {stage, intro}: begin in this stage, with or without its first words (the reader changed the way). */
@@ -47,24 +47,23 @@ export function script(start, rules, way, { from = 'photos', open = null } = {})
   /** Only the beginner hears these; only the first time. */
   const why = (...l) => (slow ? l.flat().filter(Boolean) : []), once = t => { if (known.has(t)) return []; known.add(t); return why(t); };
 
-  /** A case: words[k] before its part number k. arrows: what the whole case does, with the last of the first words. A row of moves is slow the first time (one move for each Next), and flowing after that. */
-  function play(name, parts, words, marks, { tail = null, arrows = null } = {}) {
+  /** A case: words[k] before its part number k. arrows: {part number: what it does}, a piece on its way to its place (#265), with the last words before that part, or with its first turn if there are none. A row of moves is one page (#259): first the words and the arrows, what the moves will do; then all of them, one after the other. */
+  function play(name, parts, words, marks, { tail = null, arrows = {} } = {}) {
     parts.forEach((moves, k) => {
       const row = moves.join(' '), last = k === parts.length - 1, sum = parts.length > 1 ? `${k + 1} of ${parts.length}` : '', say = (words[k] || []).filter(Boolean), done = why(last && tail), base = { name, sum, rule: played };
-      const lead = say.map((t, i) => ({ ...(typeof t === 'string' ? { say: t, ...(!k && !i ? { marks } : {}) } : t), ...(!k && arrows && i === say.length - 1 ? { arrows } : {}) }));
+      const lead = say.map((t, i) => ({ ...(typeof t === 'string' ? { say: t, ...(!k && !i ? { marks } : {}) } : t), ...(arrows[k] && i === say.length - 1 ? { arrows: arrows[k] } : {}) }));
+      const row1 = turns(moves); if (arrows[k] && !lead.length) row1[0].arrows = arrows[k];
       if (whole(moves[0])) { step({ ...base, title: 'Turn half round', acts: [...lead, ...hands(moves)], before: marks, marks: after(marks, moves), wait: slow }); marks = after(marks, moves); return; }
       const fresh = slow && moves.length > 1 && !known.has('row ' + row), again = slow && moves.length > 1 && !fresh && !k && !told.has(row);
       known.add('row ' + row); if (again) told.add(row);
       Object.assign(base, { big: true, sequence: moves });
-      if (!fresh) step({ ...base, title: row, acts: [...lead, ...(again ? [SAY.same] : []), ...turns(moves), ...done], together: true, before: marks, marks: after(marks, moves), wait: slow || last });
-      else moves.forEach((m, i) => { step({ ...base, title: row, at: i, acts: [...(i ? [] : [...lead, SAY.moves]), ...turns([m]), ...(i === moves.length - 1 ? done : [])], before: marks, marks: after(marks, [m]) }); marks = after(marks, [m]); });
-      if (!fresh) marks = after(marks, moves);
+      step({ ...base, title: row, acts: [...lead, ...(again ? [SAY.same] : fresh ? [SAY.moves, { rest: true }] : []), ...row1, ...done], together: true, before: marks, marks: after(marks, moves), wait: slow || last }); marks = after(marks, moves);
     });
   }
 
   if (!open) {
     const over = cube.solved(), todo = undone(cube), done = way === 'advanced' && !over ? STEPS[STEPS.indexOf(todo) - 1] : null;
-    step({ title: { bank: 'The Skewb you chose', scramble: 'The scrambled Skewb' }[from] || 'Your Skewb', acts: over ? [SAY.cube[from], SAY.ready] : [SAY.cube[from], { say: SAY.two, show: SHOW }, SAY.facing(NAMES[see('D', 'D')], NAMES[see('F', 'F')]), ...(done ? [SAY.from[done]] : []), ...why(SAY.plan), SAY.start], end: over });
+    step({ title: { bank: 'The Skewb you chose', scramble: 'The scrambled Skewb' }[from] || 'Your Skewb', acts: over ? [SAY.cube[from], SAY.ready] : [SAY.cube[from], SAY.facing(NAMES[see('D', 'D')], NAMES[see('F', 'F')]), ...(done ? [SAY.from[done]] : []), SAY.start], end: over });
     if (over) return steps;
   }
   const ready = open || slow ? 0 : STEPS.indexOf(undone(cube));      // the steps that the first words have spoken of already
@@ -76,7 +75,7 @@ export function script(start, rules, way, { from = 'photos', open = null } = {})
     if (!(open && open.stage === name && !open.intro)) {
       if (hit.do === 'done') { step({ title, acts: [SAY.step[name], SAY.already[name]], intro: true, wait: false }); continue; }
       const n = count(cube, name);
-      step({ title, acts: [SAY.step[name], ...why(SAY.goal[name]), ...(MATTERS[name] ? once(SAY.grey) : []), ...why(n && SAY.some(n), name === 'yellow' && SAY.inPlace)], intro: true });
+      step({ title, acts: [SAY.step[name], ...why(SAY.goal[name]), ...(MATTERS[name] ? once(SAY.grey) : []), ...why(n && SAY.some(n), name === 'yellow' && SAY.inPlace), ...('yellow sides'.includes(name) ? once(SAY.signs).map(t => ({ say: t, signs: true })) : [])], intro: true });      // what the signs mean, where they come first
     }
     for (let n = 0; hit.do !== 'done'; n++) {
       if (hit.do === 'none') { round++; step({ title: 'No answer', acts: [SAY.no], end: true, none: true }); return steps; }
@@ -110,8 +109,8 @@ export function script(start, rules, way, { from = 'photos', open = null } = {})
       known.add(SAY.place); if (hold.length) return;
     }
     const c = hit.rule.case;
-    if (c === 'back') return play(what, hit.rule.parts, [why(SAY.back)], marks);
-    if (c === 'bring') return play(what, hit.rule.parts, [why(SAY.bring[hit.at])], marks, { tail: cube.copy().turn(hit.moves.join(' ')).see('DRF', 'D') === 'W' ? SAY.good : null });
+    if (c === 'back') return play(what, hit.rule.parts, [why(SAY.back)], marks, { arrows: { 1: [['corner', 'DRF', 'ULF']] } });
+    if (c === 'bring') return play(what, hit.rule.parts, [why(SAY.bring[hit.at])], marks, { arrows: { 0: [['corner', hit.at, 'DRF']] }, tail: cube.copy().turn(hit.moves.join(' ')).see('DRF', 'D') === 'W' ? SAY.good : null });
     return play(what, hit.rule.parts, [why(!now.last && SAY.there, SAY.white[hit.rule.shows.split(' ')[1]], SAY.twist)], marks, { tail: SAY.good });
   }
 
@@ -132,7 +131,7 @@ export function script(start, rules, way, { from = 'photos', open = null } = {})
   /** The star algorithm: the sledgehammer, half round, the sledgehammer again. The three centres that change places are orange, from its first sentence to its last turn. `own`: outlines that stay as they are (step 3: the yellow centre, and cyan its place); the others are only `along` then. */
   function star(name, hit, before, own, tail) {
     const first = !known.has('star'), marks = [...own, ...orange(['B', 'U', 'F'].filter(at => !own.some(m => m.colour === 'orange' && m.at === at))).map(m => (own.length ? { ...m, along: true } : m))], says = t => ({ say: t, marks });
-    known.add('star'); known.add('sledge'); play(name, hit.rule.parts, [[...before, ...(first ? [says(SAY.star), ...why(SAY.three)] : [says(SAY.starAgain)])], why(SAY.half), why(SAY.second)], marks, { tail, arrows: [['centre', 'B', 'U'], ['centre', 'U', 'F']] });
+    known.add('star'); known.add('sledge'); play(name, hit.rule.parts, [[...before, ...(first ? [says(SAY.star), ...why(SAY.three)] : [says(SAY.starAgain)])], why(SAY.half), why(SAY.second)], marks, { tail, arrows: { 0: [['centre', 'B', 'U'], ['centre', 'U', 'F'], ['centre', 'F', 'B']] } });
   }
 
   /** Step 3: the yellow centre to the back, then the star algorithm. */

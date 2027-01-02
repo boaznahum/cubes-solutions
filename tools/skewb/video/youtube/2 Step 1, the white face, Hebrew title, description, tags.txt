@@ -1,0 +1,34 @@
+TITLE
+איך פותרים סקיוב: שלב 1, הפאה הלבנה
+
+DESCRIPTION
+איך מחזיקים את הסקיוב, ארבעת המהלכים, ואיך מביאים למקום את ארבע הפינות הלבנות, אחת אחרי השנייה: מכל מקום, ושתי הדרכים לסובב פינה.
+
+המדריך הכתוב (באנגלית), עם כל התמונות: https://boaznahum.github.io/cubes-solutions/guides/skewb/
+דף מהלכים להדפסה: https://boaznahum.github.io/cubes-solutions/guides/skewb/cheat-sheet.html
+האפליקציה, לסקיוב שלכם, שלב אחרי שלב: https://boaznahum.github.io/cubes-solutions/apps/skewb/
+השלב הזה במדריך: https://boaznahum.github.io/cubes-solutions/guides/skewb/#step1
+
+כל המדריכים והאפליקציות: https://boaznahum.github.io/cubes-solutions/guides/
+
+הערות, תיקונים או רעיונות לשיפור? כתבו לי: boaznahumcubes@gmail.com
+
+פרקים
+0:00 האחיזה והמהלכים
+1:00 שלב 1: הפאה הלבנה
+1:24 הפינה הראשונה
+2:08 הפינה השנייה
+3:27 הפינה השלישית
+3:59 הפינה הרביעית
+4:17 שלב 1 גמור
+
+הסרטונים האחרים בסדרה
+סרטון 1: כל הפתרון בקצרה
+סרטון 3: שלב 2, הפינות הצהובות
+סרטון 4: שלב 3, המרכז הצהוב
+סרטון 5: שלב 4, המרכזים האחרונים
+
+#skewb #cube #twistypuzzle #beginner
+
+TAGS
+סקיוב, איך פותרים סקיוב, פתרון סקיוב, קוביית סקיוב, הפטיש, סקיוב למתחילים

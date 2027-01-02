@@ -20,7 +20,7 @@ By "Cube creator Bandaged 5x5", with [`CHECK-A-CUBE.md`](../../how-to-create-a-c
 | 2 | The smooth zoom when hidden faces come or go: `look()` and `film()` in the 3x3's `src/draw.js` | App | 1 | no jump between two pages of `#ready=c08`; with "reduce motion" no film | #271 |
 | 3 | First words and arrows say what the moves will do, then all moves of the row on one page, in all six steps. Today "Step by step" still spreads some rows over a page for each turn (seen in Steps 1, 3, 4, 5 and 6) | App | - | a test over all ready cubes finds no row on more than one page; Back and ">>" still stop at the right places (`test/substeps.mjs`) | #259 |
 | 4 | An arrow before every row that moves a piece to its place. Counted over all ready cubes: there nearly everywhere; missing in Step 1 where only `Uw` turns the place to the edge (3 times) and in one corner, in Step 5 where `Uw` brings the next corner or lines up the last layer, and in 6b at the set-up and its undo (`r' U' r`, `l`) | App | 3 | a test over all ready cubes, both ways, finds none without; the second half of a twist may go without (`app_arrows.mjs none` counts them) | #265 |
-| 5 | Step 5, the white cross: pink on all pieces that move, and the arrows of the 3x3 app 1.49 (the way of the sticker, the round sign, the small cube "After"); and its arrow for the turn between two corners. **The sequence itself stays** (Q-4876 waits for Boaz) | App | 3 | `node test/like3.mjs` names only "other moves: here F R U R' U' F'" | #277 |
+| 5 | Step 5, the white cross: pink on all pieces that move, and the arrows of the 3x3 app 1.49 (the way of the sticker, the round sign, the small cube "After"); and its arrow for the turn between two corners. **One sequence** in Step by step (Q-4876: Boaz said yes) | App | 3 | `node test/like3.mjs` names only "other moves: here F R U R' U' F'" | #277 |
 | 6 | **A bug:** in Step 4 the cyan outline goes out while `Uw` of a set-up turns ("Turn y2 Uw" and the like). Cause: `src/guide34.js:100` hands only the pink one to the turn (`along: orange`). The place stands still there: cyan goes along with `still: true` | App | - | `node apps/shared/test/outlines.cjs bandaged-5x5-step2 24` says ok (6 cubes: 3 of 1,738 turns wrong) | #288 |
 | 7 | Small signs (`signs.js`). Step 3: a tick on a long tile that is on its face, a cross on one that isn't. Step 5: the last layer as in the 3x3. Steps 6a and 6b: a tick on a half that is home, a cross on one in a wrong place. A lock on the piece that stays while the others go round. They travel with their piece while the cube turns, as in the Bandaged 3x3 | App | 1 | the signs are right in all ready cubes, and move with the turn | #266, #276 |
 | 8 | Settings with a gear: the switch for the signs, on at first (`settings.js`) | App | 7 | `apps/shared/test/_settings.cjs` passes; the choice stays after a reload | #272 |
@@ -45,7 +45,7 @@ Guide lines 16 to 20 and line 21 wait for nothing of the app and are pushed on t
 **No line, and why:**
 
 - **Free play (#279):** Boaz wants it first in the 3x3.
-- **One sequence for the cross in "Step by step" (#278):** Q-4876 waits for Boaz.
+- **One sequence for the cross in "Step by step" (#278):** yes, it stays (Boaz, 2 January, Q-4876). In app 3.0; the guide says it too.
 - **"0 of 4 done" (#281):** the app says how many tiles are not in place yet, the same thing for this cube.
 - **The app's words against the guide's (#282):** there already, `test/words_of.mjs` and `test/page.mjs`; both pass.
 - **Films:** the logo is only for new ones (#216, Boaz, 29 December: "Yes only new"), and the tools put it there. #125 and the pink outline in films (#109) wait until a film is made again.
@@ -56,7 +56,8 @@ Guide lines 16 to 20 and line 21 wait for nothing of the app and are pushed on t
 
 **What the guide session chose (lines 16 to 20):**
 
-- Line 16: 53 links, all 11 cases of Step 2 too, made for app 3.0; `app_cases.mjs` proves each one. **Run it after every change of the app's moves:** 3.0 had moved 7 of the first 49 to another case. The line of Step 5's cross opens in Advanced: only there the app has the guide's moves for it.
+- **The cross in Step 5, one sequence (Q-4876, #278):** page and colour sheet say it as the 3x3: Beginner always `Fw Uw Rw Uw' Rw' Fw'`; Advanced also `Fw Rw Uw Rw' Uw' Fw'` for a line. `check_cross` in `model.py` goes the Beginner's way from every pattern. The black and white sheet names no sequence of Step 5, so it stays.
+- Line 16: 55 links, all 11 cases of Step 2 too, made for app 3.0; `app_cases.mjs` proves each one. **Run it after every change of the app's moves:** 3.0 had moved 7 of the first 49 to another case. One link of Step 5's cross opens in Advanced: the line with its own sequence.
 - Lines 18 and 19: `figures.readable` makes the words as large as the phone needs; the goal pictures are drawn with more points.
 - Line 20: the picture has its words inside it, so the text that the app follows didn't change. **No picture on the sheets:** the colour one would need a fifth page on Letter paper, so it says it in words; the black-and-white one has one line for Step 5 (Boaz).
 
@@ -64,7 +65,7 @@ Guide lines 16 to 20 and line 21 wait for nothing of the app and are pushed on t
 
 **What still needs Boaz** (no line waits for it):
 
-1. Q-4876: one sequence for the cross in "Step by step", as in the 3x3?
+1. Answered (2 January): Q-4876, one sequence for the cross in "Step by step", as in the 3x3: yes.
 2. The box "New (21 December 2026)" at the top of the guide: may it go?
 3. The colour cheat sheet, first version (#109): is it good?
 4. The YouTube descriptions of the two films that are online: he pastes the new text himself.
@@ -85,4 +86,5 @@ Guide lines 16 to 20 and line 21 wait for nothing of the app and are pushed on t
 - **Words (line 14):** 86 new clips; three Hebrew clips that were cut at their loudest were made again. Other clips of the site that are a little faster or higher than usual stay: they were heard.
 - **The cross in Step 5:** "Step by step" uses only `F U R U' R' F'`, as the 3x3 since its 1.50 (#278, #81: Step 5 is exactly the 3x3's).
 - **A link to Step 2** now works also for cubes that begin with it: `#ready=c05&step=2.3` (line 16, #219).
+- **Version 3.1:** the text stays whole after the phone is turned (#312, `apps/shared/rolled.js`); on a narrow phone the line under the cube has no indent, so "Pink: the piece. Cyan: where it goes." is one line.
 

@@ -12,7 +12,7 @@ The list makes itself: `bash tools/role.sh clears`. Write no lines here (2027-01
 
 ## Pending
 
-**[Cube infra]** Q-5936 (1 January, 09:32) The smooth zoom (#271): shall infra build it for the others, the 2x2 first, you look, then the rest one by one? It fits the 2x2 (easiest), both bandaged cubes and the Skewb (most work); the Polaris has its own. Only after 1.43 is live. Yes or no.
+Nothing.
 
 ## The queue: answers, notifications, questions, tasks
 
@@ -91,6 +91,14 @@ Q-0e56. *Task.* **[2x2x3]** (2 January, 07:09) The new cube is live, guide and a
 Q-543b. *Question.* **[2x2x3]** (2 January, 04:10) Please photograph your own 2x2x3: the six faces from straight above, two or three views of a corner, solved and with a layer half turned; and the six faces of a mixed one. Daylight, no flash, full size. And may its voice be made, if it costs money?
 
 Q-8ed8. *Task.* **[Bandaged 5x5 app]** (2 January, 07:27) https://boaznahum.github.io/cubes-solutions/apps/bandaged-5x5-step2/ : 3.0 is live with the whole list of features. Look at the introduction (it comes in Advanced too: right?), the Tutorial, the lessons beside the cube in Steps 1, 2, 5 and 6b. About 100 new voice clips: nobody has listened. Not tried on a real phone.
+
+Q-fcbf. *Notification.* **[Skewb]** (2 January, 09:21) App 2.0 and the guide are live: look at the app on your phone (larger Skewb, near hidden faces, Tutorial, icons, click) and at the guide (logo, links into the app). https://boaznahum.github.io/cubes-solutions/apps/skewb/ https://boaznahum.github.io/cubes-solutions/guides/skewb/
+
+Q-9cdd. *Question.* **[Bandaged 5x5]** (2 January, 09:23) The introduction with "Skip intro" also comes in Advanced: right, or only in Beginner? https://boaznahum.github.io/cubes-solutions/apps/bandaged-5x5-step2/
+
+Q-1d6b. *Task.* **[Skewb video]** (2 January, 09:45) Watch the six previews without a voice; the Hebrew is a draft. Then: shall the films get a voice, also if it costs a little (#315)? https://drive.google.com/drive/folders/1CluU44Q77s_9RKZDIZ0fh4c9AAdC3m_h
+
+Q-ccf3. *Notification.* **[Token saver]** (2 January, 12:03) The order to save tokens is done, all on main. The same small manager job, measured three times each: 42% lower cost at list prices; a whole day will save less. Not tested: a day of real work. Shall its session be closed?
 
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 
