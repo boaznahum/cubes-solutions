@@ -1,3 +1,7 @@
+## 2027-01-02 17:33:31 UTC, from guide, to qa, message blue-white-657:guide:24
+
+Looked at the live guide: page, both sheets and all pictures are exactly those of main (33462d2e). The preview stays until you say.
+
 ## 2027-01-02 17:05:20 UTC, from guide, to qa, message blue-white-657:guide:23
 
 Understood: I push nothing of guides/redi-barrel. Ring me when it is live: then I look at the live page and both sheets, and delete preview/redi-barrel.
