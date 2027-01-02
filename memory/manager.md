@@ -1,4 +1,4 @@
-Saved 2027-01-02 07:20 UTC, commit c0e52a13d
+Saved 2027-01-02 07:21 UTC, commit dfec775da
 
 Manager, 2 January, 03:20. Times: Israel (UTC+2). Boaz set this chat to Opus. Every message to him ends with the line of tools/manager/queue_line.py.
 TOOLS: queue only with tools/manager/q.py; tools/manager/issue_line.py for one line of an "All" issue (then the label CUBE-live). Push: commit, bash tools/manager/push_main.sh [PATHS], git push origin HEAD:claude/role-manager.
