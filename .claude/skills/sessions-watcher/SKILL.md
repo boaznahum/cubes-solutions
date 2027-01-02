@@ -16,4 +16,5 @@ Starts and shuts down the tree of sessions, drawn in the chat; asks a session to
 | "you are the SessionsWatcher", or a restart of it | `references/start.md` |
 | start or shut down the tree, a cube or a session: also the manager and the QAs | `references/tree.md` |
 | "clear the 3x3 QA" | `references/clear.md` |
+| the daily run of the Token saver | `references/token-saver.md` |
 | "Refresh", or the page "Cube sessions" | `references/page.md` |

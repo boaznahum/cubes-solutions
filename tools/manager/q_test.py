@@ -24,6 +24,8 @@ with tempfile.TemporaryDirectory() as d:
     ok("without [Who] refused", q("add", "task", "x")[0] == 1)
     q("add", "question", "[X] top?", "--id", "Q-4444", "--first"); ok("add on top", text().index("Q-4444") < text().index("3z."))
     ok("answered", q("answered", "Q-1111", '"Yes"; to infra')[0] == 0 and "The zoom?" not in text() and "## Pending\n\nNothing." in text())
+    ok("add pending, into its section", q("add", "pending", "[Token saver] Read this.", "--id", "Q-5555")[0] == 0 and text().index("## Pending") < text().index("Q-5555") < text().index("## The queue") and "Nothing." not in text().split("## Pending")[1].split("## The queue")[0])
+    q("answered", "Q-5555", "done"); ok("pending gone: Nothing again", "## Pending\n\nNothing." in text())
     done = (d / "ANSWERED.md").read_text()
     ok("it is in ANSWERED.md, whole, the newest on top", "The zoom? Yes or no." in done and '"Yes"; to infra' in done and done.index("Q-1111") < done.index("(old)") and done.index("How to use") < done.index("Q-1111"))
     q("answered", "3w", "no"); ok("an item of two lines goes out whole", "Its second line." not in text() and "3z." in text() and "## Long-term" in text())
