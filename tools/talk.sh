@@ -67,7 +67,7 @@ send() {    # ID ME [TO], the message in $text
 
 people() {    # TALK: who reads it, "ROLE NAME": the name in this talk; in the common talk also each other role, by its id
   local f id role t; for f in $(git ls-tree --name-only "$ref" roles/ | grep '\.md$'); do
-    role=$(git show "$ref:$f"); id=$(basename "$f" .md); t=$(sed -n "s/^talk: $1://p" <<< "$role")
+    role=$(git show "$ref:$f"); grep -q '^state: ' <<< "$role" || continue; id=$(basename "$f" .md); t=$(sed -n "s/^talk: $1://p" <<< "$role")
     [ -n "$t" ] || { [ "$1" = "$common" ] && grep -q '^title: ' <<< "$role" && t=$id; }; for t in $t; do echo "$id $t"; done
   done
 }
@@ -84,7 +84,9 @@ bell() {    # TALK ME TO MESSAGE-NUMBER: whom the sender must ring. Nobody liste
   local role id t sid; while read -r id t; do
     [ -n "$id" ] && [ "$t" != "$2" ] && [ "$id" != "$2" ] || continue; role=$(git show "$ref:roles/$id.md")
     if [ -n "$3" ]; then [ "$t" = "$3" ] || [ "$id" = "$3" ] || continue; else grep -q "^talk: $1:" <<< "$role" || continue; fi      # to all: those with a line for this talk
-    ! computer "$id" || { [ -z "$3" ] || echo "($(shown "$id") reads its inbox by itself: don't ring)"; continue; }
+    if computer "$id"; then      # a computer at home listens to this inbox by itself, no permission and no ring (Boaz, 2027-01-02: "use the git inbox i dont want to allow access every time")
+      [ -z "$3" ] || echo "($(shown "$id") listens to the git inbox by itself: nothing to ring)"; continue
+    fi
     case $id in
       manager) [ -z "$3" ] || echo "(the manager reads its background queue, not this talk: wake.sh add)"; continue ;; esac
     sid=$(sed -n 's/^session: //p' <<< "$role")
@@ -93,7 +95,7 @@ bell() {    # TALK ME TO MESSAGE-NUMBER: whom the sender must ring. Nobody liste
   done <<< "$(people "$1")"; return 0
 }
 
-listening() { [ $((SECONDS - ${started:=$SECONDS})) -lt "${LISTEN_SECONDS:-3300}" ]; }    # 55 minutes; a test sets less
+listening() { [ $((SECONDS - ${started:=$SECONDS})) -lt "${LISTEN_SECONDS:-3300}" ]; }    # 55 minutes; a computer at home nearly 2 hours, the longest a background command may run; a test sets less
 pause() { sleep "${LISTEN_STEP:-30}"; }
 
 put() {     # FILE, the text of the commit, and the function that prints the new file (the old one is in $old)
@@ -120,17 +122,30 @@ context() {      # the tokens in this session's context, from its record: after 
       { if ($0 ~ /"compact_boundary"/) u = n("postTokens"); else u = n("input_tokens") + n("cache_read_input_tokens") + n("cache_creation_input_tokens") + n("output_tokens"); if (u) used = u } END { if (used) print used }'; done
 }
 over() { [ "${1:-0}" -ge "$limit" ]; }      # TOKENS
-runs() {    # the computer at home only: its model, effort and size to runs/hw.md, when they change (the size: when it passes the limit, up or down). Read by the manager's watcher and page,
+runs() {    # ID, a computer at home only: its model, effort and size to runs/ID.md, when they change (the size: when it passes the limit, up or down). Read by the manager's watcher and page,
             # so no Claude is ever asked (Boaz, 2026-12-28). Nothing is assumed: what can't be read is left out.
-  local m="" f
+  local m="" f id=$1 chat; chat=$(git show "$ref:roles/$1.md" 2>/dev/null | sed -n 's/^chat: //p')
   for f in "$HOME"/.claude/projects/*/"$CLAUDE_CODE_SESSION_ID".jsonl; do [ -n "$CLAUDE_CODE_SESSION_ID" ] && [ -f "$f" ] &&
     m=$(grep '"type":"assistant"' "$f" | grep -o '"model":"claude-[a-z0-9-]*"' | tail -1 | cut -d'"' -f4); done
   [ -n "$m$CLAUDE_EFFORT" ] || return 0
-  new=$(echo "title: hw"; echo "session: 01YRgLpYm78de65kZ4M4DSwV"; [ -z "$CLAUDE_EFFORT" ] || echo "effort: $CLAUDE_EFFORT"; [ -z "$m" ] || echo "model: $m")
-  local old used was; old=$(git show "$ref:runs/hw.md" 2>/dev/null); used=$(context); was=$(sed -n 's/^context: //p' <<< "$old")
+  new=$(echo "title: $id"; echo "session: $chat"; [ -z "$CLAUDE_EFFORT" ] || echo "effort: $CLAUDE_EFFORT"; [ -z "$m" ] || echo "model: $m")
+  local old used was; old=$(git show "$ref:runs/$id.md" 2>/dev/null); used=$(context); was=$(sed -n 's/^context: //p' <<< "$old")
   if [ "$new" = "$(grep -v '^context: ' <<< "$old")" ] && { [ -z "$used" ] || { [ -n "$was" ] && [ "$(over "$used"; echo $?)" = "$(over "$was"; echo $?)" ]; }; }; then return 0; fi
   [ -z "${used:=$was}" ] || new+=$'\n'"context: $used"
-  said() { printf '%s\n' "$new"; }; put runs/hw.md "hw: model, effort, size" said > /dev/null
+  said() { printf '%s\n' "$new"; }; put "runs/$id.md" "$id: model, effort, size" said > /dev/null
+}
+
+adopt() {    # ID [quiet]: this session runs the version with the new ids: noted once, told once. role.sh adopted shows it
+  local now=${CLAUDE_CODE_REMOTE_SESSION_ID#*_} who=$1 was mark; now=${now:-$CLAUDE_CODE_SESSION_ID}; [ -n "$now" ] && [ -z "$stale" ] || return 0      # (the computer at home has no number of a cloud session)
+  was=$(git show "$ref:adopted/$1.md" 2>/dev/null | sed -n 's/^session: //p'); mark=$(git rev-parse --absolute-git-dir)/adopted
+  if [ "$was" != "$now" ]; then
+    line() { printf 'session: %s\nat: %s\n' "$now" "$(date +%s)"; }; put "adopted/$who.md" "$who: knows the id $(shown "$who")" line > /dev/null 2>&1 < /dev/null &
+    [ -n "$2" ] || [ "$(cat "$mark" 2>/dev/null)" = "$now" ] || [ "$(shown "$1")" = "$1" ] || echo "Your role id is now $(shown "$1"); the old name still works. Say it in your next answer."
+  fi; echo "$now" > "$mark"
+}
+at_home() {  # TALK NAME: the name of a computer at home there: what it notes by itself, its size and that it knows its id
+  local id; id=$(people "$1" | awk -v t="$2" '$2 == t || $1 == t { print $1 }' | while read -r id; do [ -n "$(git show "$ref:roles/$id.md" | sed -n 's/^state: //p')" ] && computer "$id" && echo "$id"; done | head -1)
+  [ -z "$id" ] || { runs "$id"; [ -n "$CLAUDE_CODE_REMOTE_SESSION_ID" ] || adopt "$id"; }
 }
 
 news() {    # ID ME [ROLE] [only]: prints what the others wrote since the last time; false if nothing. ROLE: the role id, a message to it is for me too. only: nothing that is for all
@@ -178,11 +193,13 @@ send)
   [ -z "$4" ] || known "$2" "$4" || exit 1
   send "$2" "$3" "$4" || exit 1
   bell "$2" "$3" "$4" "$talk:$me:$(number)"
+  [ -n "$CLAUDE_CODE_REMOTE_SESSION_ID" ] || at_home "$2" "$3"
   ;;
 wait)
   [[ $2 =~ $word && ${3,,} =~ $role_word ]] || { echo "bash talk.sh wait ID ME"; exit 2; }
   get; git cat-file -e "$ref:talks/$2" 2>/dev/null || { echo "no talk has the ID $2"; exit 1; }
-  set -- "$1" "$2" "$(in_talk "$2" "$3" mine)"; while listening; do [ "$3" != hw ] || runs; news "$2" "$3" && exit 0; pause; get; done
+  computer "$(norm "$3")" && : "${LISTEN_SECONDS:=7000}"; set -- "$1" "$2" "$(in_talk "$2" "$3" mine)"; me_id=$(people "$2" | awk -v t="$3" '$1 == t || $2 == t { print $1; exit }')      # a message names me by my name in this talk or by my role id: both are for me
+  while listening; do [ -n "$CLAUDE_CODE_REMOTE_SESSION_ID" ] || at_home "$2" "$3"; news "$2" "$3" "$me_id" && exit 0; pause; get; done
   echo "nothing new: run it again"; exit 1
   ;;
 read)

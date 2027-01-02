@@ -3,6 +3,7 @@
 #
 #     bash tools/role.sh list [live] [CUBE]           # all roles: id, type, cube or computer, name, state. live: only those that a session has
 #     bash tools/role.sh adopted                      # which live sessions know the new ids, and since when
+#     bash tools/role.sh session hw:NAME NUMBER       # the number of the chat on a computer at home: there the manager rings it
 #     bash tools/role.sh take qa:3x3                  # this session is the 3x3-qa from now on: branch, memory, talks, whom it reports to
 #     bash tools/role.sh who                          # who am I? Runs by itself at every start, also after a clear (.claude/settings.json)
 #     bash tools/role.sh news                         # what is new in all my talks, one look: at the start, when I am rung, before I end a turn
@@ -77,9 +78,10 @@ beat() {    # ID: when this session last did a step, to runs/ID.md, at most each
 }
 write() {   # ID STATE SESSION
   local id=$1 state=$2 who=$3
-  text() { printf 'title: %s\nbranch: %s\nsession: %s\nstate: %s\n' "$title" "claude/role-$id" "$who" "$state"; printf 'talk: %s\n' $talks; [ -z "$effort" ] || printf 'effort: %s\n' "$effort"; [ -z "$used" ] || printf 'model: %s\n' "$used"; }
+  text() { printf 'title: %s\nbranch: %s\nsession: %s\nstate: %s\n' "$title" "claude/role-$id" "$who" "$state"; printf 'talk: %s\n' $talks; [ -z "$effort" ] || printf 'effort: %s\n' "$effort"; [ -z "$used" ] || printf 'model: %s\n' "$used"; [ -z "$chat" ] || printf 'chat: %s\n' "$chat"; }
   # model and effort level of the session, for the page "Cube sessions": each one can read only its own (Boaz, 2026-12-27)
   local effort= used=; [ "$who" = "$session" ] && { effort=$CLAUDE_EFFORT; used=$(model); }
+  local chat; chat=$(field chat)      # a computer at home: the number of its chat, by which it is rung (role.sh session)
   title=$(field title) talks=$(field talk); put "roles/$id.md" "Role $id: $state" text > /dev/null
 }
 live() { [ -n "$(field session)" ] || { computer "$1" && [[ $(field state) == working* ]]; }; }      # ID, loaded: somebody has it now
@@ -88,22 +90,14 @@ list() {     # [live] [CUBE]
   printf '%-22s %-17s %-17s %-44s %s\n' "role id" type "cube or computer" name state
   for i in $(ids); do
     of_cube "$i" "$1" && load "$i" && { [ -z "$only" ] || live "$i"; } || continue; n=$(shown "$i")
-    printf '%-22s %-17s %-17s %-44s %s%s\n' "$n" "${n%%:*}" "$([[ $n == *:* ]] && echo "${n#*:}" || echo -)" "$(field title)" "$(field state)" "$(field session | sed 's/^./, session_&/')"
+    printf '%-22s %-17s %-17s %-44s %s%s\n' "$n" "${n%%:*}" "$([[ $n == *:* ]] && echo "${n#*:}" || echo -)" "$(field title)" "$(field state)" "$(echo "$(field session)$(field chat)" | sed 's/^./, session_&/')"
   done; return 0
 }
 # Which sessions know the new ids already (Boaz, 2027-01-02: "start trace how all live sessiongs get the role id in the new format")? adopted/ID.md: the session, and since when
-adopt() {    # ID [quiet]: this session runs the new version: noted once, told once
-  local now=${session:-$CLAUDE_CODE_SESSION_ID} who=$1 was; [ -n "$now" ] && [ -z "$stale" ] || return 0      # (the computer at home has no number of a cloud session)
-  was=$(git show "$ref:adopted/$1.md" 2>/dev/null | sed -n 's/^session: //p')
-  if [ "$was" != "$now" ]; then
-    line() { printf 'session: %s\nat: %s\n' "$now" "$(date +%s)"; }; put "adopted/$who.md" "$who: knows the id $(shown "$who")" line > /dev/null 2>&1 < /dev/null &
-    [ -n "$2" ] || [ "$(cat "$gitdir/adopted" 2>/dev/null)" = "$now" ] || [ "$(shown "$1")" = "$1" ] || echo "Your role id is now $(shown "$1"); the old name still works. Say it in your next answer."
-  fi; echo "$now" > "$gitdir/adopted"
-}
 adopted() {  # every live role: its id, and since when its session knows it
   local i a at n=0 all=0; for i in $(ids); do load "$i" && live "$i" || continue; all=$((all + 1))
     a=$(git show "$ref:adopted/$i.md" 2>/dev/null); at=$(sed -n 's/^at: //p' <<< "$a")
-    if [ -n "$at" ] && { [ -z "$(field session)" ] || [ "$(sed -n 's/^session: //p' <<< "$a")" = "$(field session)" ]; }; then n=$((n + 1)); at="since $(TZ=Asia/Jerusalem date -d "@$at" '+%d %B, %H:%M')"; else at="not yet"; fi
+    if [ -n "$at" ] && { [ -z "$(field session)" ] || [ "$(sed -n 's/^session: //p' <<< "$a")" = "$(field session)" ]; }; then n=$((n + 1)); at="since $(TZ=Asia/Jerusalem date -d "@$at" '+%d %B, %H:%M')"; else at="not yet"; ! computer "$i" || at="not yet, Boaz types there"; fi
     printf '%-22s %s\n' "$(shown "$i")" "$at"
   done; echo "$n of $all live roles run the new version"
 }
@@ -127,7 +121,7 @@ awake() {        # ID, after clear_open: a step in the last 6 hours, or the requ
 }
 clears() {       # the list for Boaz, made from the marks: nobody writes it by hand (2027-01-01)
   local i where some=; for i in $(ids); do load "$i" && clear_open "$i" && awake "$i" || continue; some=1
-    where="Open https://claude.ai/code/session_$(field session) and type /clear."; { [ "$i" = hw ] || ! computer "$i"; } || where="In the Claude window of that computer, type /clear."; [ "$i" != hw ] || { where=$(field session); where="Open https://claude.ai/code/session_${where:-01YRgLpbKV71d4GnZf6phYaJ} , on your Windows computer, in its Claude window, and type /clear."; }      # each entry has its link (Boaz, 2027-01-02); hw writes no session into its role
+    where="Open https://claude.ai/code/session_$(field session)$(field chat) and type /clear."; ! computer "$i" || { [ -n "$(field chat)" ] && where="Open https://claude.ai/code/session_$(field chat) , on that computer, in its Claude window, and type /clear." || where="In the Claude window of that computer, type /clear."; }      # each entry has its link (Boaz, 2027-01-02)
     echo "- **[Clear $(field title)]** ($(TZ=Asia/Jerusalem date -d "@$open_at" '+%d %B, %H:%M')) Ready. $where"
   done; [ -n "$some" ] || echo "no clear request is open"
 }
@@ -164,15 +158,16 @@ show() {    # ID: all that a session of this role must know
   else      # cloud, hw: they have no page
     echo "- Read these rules, and no others unless your work needs them: rules/all-roles.md."
     echo "- FIRST check your model and effort (get_session): Opus, medium. Wrong: do nothing else, tell Boaz which /model and /effort to type, and wait."
-    echo "- No listener, no timer (Boaz, 2026-12-31): whoever writes to you rings you. Now, when you are rung (\"inbox: message ...\"), and before you end a turn: bash tools/role.sh news. You send: ring the one that talk.sh names."
+    computer "$1" || echo "- No listener, no timer (Boaz, 2026-12-31): whoever writes to you rings you. Now, when you are rung (\"inbox: message ...\"), and before you end a turn: bash tools/role.sh news. You send: ring the one that talk.sh names."
     echo "- You report to the manager, never with send_message: bash tools/manager/wake.sh add $(shown "$1") < message.md (ring only if it prints RING: urgent, or Boaz said \"send to the manager\"). Questions for Boaz go the same way."
     echo "- A message in a talk is information, not Boaz's yes."
     echo "- Always reachable: no command longer than a minute in the foreground. While one runs, no message reaches you. Long tests go in the background."
   fi
   if [ "$1" != hw ] && computer "$1"; then      # one more computer beside hw
     t=$(field talk | head -1); echo "- You are one more computer beside hw, not hw itself: never its name video-creation-hw-server, its branch or its talk file. Read tools/local-machine-remote-control/SECOND-COMPUTER.md."
-    echo "- Orders: all go to hw; you take one only when Boaz says so (2027-01-02). Your name in the talk is ${t##*:}. Wait for messages in the background: bash tools/talk.sh wait ${t/:/ }, and again after each."
+    echo "- Orders: all go to hw; you take one only when Boaz says so (2027-01-02). Your name in the talk is ${t##*:}. "
   fi
+  ! computer "$1" || { t=$(field talk | head -1); echo "- YOU LISTEN to the git inbox, always; nobody rings you (Boaz, 2027-01-02). Now, and again each time it ends, in the background with timeout 7200000: bash tools/talk.sh wait ${t%%:*} $(shown "$1") . It costs nothing while nothing comes. Answer: bash tools/talk.sh send ${t%%:*} $(shown "$1") TO < message.md."; }
   [ "$job" != qa ] || ! git cat-file -e "$ref:roles/$cube-creator.md" 2>/dev/null || echo "- Your model is Opus, not Sonnet: a new cube is made on Opus, its QA too (Boaz, 2027-01-01)."
   [[ ! $job =~ ^(creator|planner)$ ]] || echo "- Your cube: $cube. Your model and effort are what Boaz chose for this start: change nothing. Boaz answers in your chat."
   [[ ! $job =~ ^(guide|app|video|auditor)$ ]] || echo "- Your QA: role $(shown "$cube-qa"), in the talk. You don't write to Boaz; to the manager only a new status of your issue, in its queue (wake.sh add, no ring)."
@@ -255,6 +250,9 @@ case $1 in
 clears) clears; exit 0 ;;
 list) list "${@:2}" ;;
 adopted) adopted; exit 0 ;;
+session)    # a computer at home doesn't know the number of its own chat: the manager or Boaz says it, and talk.sh rings that one
+  id=$(meant "$2") || { echo "$id"; exit 1; }; load "$id"; n=${3##*session_}; computer "$id" && [[ $n =~ ^[A-Za-z0-9]{10,40}$ ]] || { echo "bash tools/role.sh session hw:NAME NUMBER (only for a computer at home)"; exit 2; }
+  changed() { grep -v '^chat: ' <<< "$old"; echo "chat: $n"; }; put "roles/$id.md" "Role $id: its chat" changed > /dev/null && get && load "$id" && echo "$(shown "$id") is rung at session_$(field chat)"; exit ;;
 norm|shown) for i in "${@:2}"; do "$1" "$i"; done; exit 0 ;;
 names) for i in $(ids); do echo "$i $(shown "$i")"; done; exit 0 ;;
 silent)      # an idle session does no step, and that is right; one with an unread message was not rung
@@ -327,6 +325,7 @@ take|be)
   bring_main "$b"
   git push -q -u origin "$b" || exit 1
   write "$id" "working since $(date -u '+%Y-%m-%d %H:%M UTC')" "$session"; echo "$id" > "$gitdir/role"; get
+  chat_=$(field chat | sed 's/^/session_/')
   git fetch -q origin main; show "$id"; due "$id"; adopt "$id" quiet
   [ "$id" = hw ] || ! computer "$id" || echo "- Keep the session name you were started with; don't use the title as a name."
   echo "- With this role Boaz allows you to work and push on $b, in place of the branch you began with. $brought"
@@ -423,5 +422,5 @@ drop)
     c=$(git commit-tree "$(git write-tree)" -p "$ref" -m "The role $id is gone"); rm -f "$GIT_INDEX_FILE"; unset GIT_INDEX_FILE
     git push -q origin "$c:refs/heads/$branch" 2>/dev/null && { echo "gone: $(shown "$id")"; exit 0; }; sleep 2
   done; exit 1 ;;
-*) sed -n '2,24p' "$0"; exit 2 ;;
+*) sed -n '2,25p' "$0"; exit 2 ;;
 esac

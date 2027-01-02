@@ -1,9 +1,15 @@
 # A second computer beside `hw`
 
-**Start it:** in its folder, `git pull`, then `claude`, and say `you are hw:boaz-laptop`. It runs `bash tools/role.sh take hw:boaz-laptop`.
+**Start it:** in its folder, `git pull origin main`, then `claude`, and say `you are hw:boaz-laptop`. It runs `bash tools/role.sh take hw:boaz-laptop`.
 Later starts in the same folder know the role by themselves.
 
-Until Boaz says otherwise (2 January 2027): all orders go to `hw`; this computer takes one only when Boaz says so. In the talk `white-white-324` it is `boaz-laptop`.
+**It is reached through the git inbox,** by its address `hw:boaz-laptop`, from every session, without a permission (Boaz, 2 January 2027: "use the git inbox i dont want to allow access every time"). The same for `hw:boaz-hw`.
+
+- It listens, always, in the background (timeout 7200000), and starts it again each time it ends: `bash tools/talk.sh wait white-white-324 hw:boaz-laptop`. It looks every 30 seconds and costs nothing while nothing comes.
+- To write to it: `bash tools/talk.sh send white-white-324 ME hw:boaz-laptop < message.md`. Nobody rings it.
+- It answers: `bash tools/talk.sh send white-white-324 hw:boaz-laptop TO < message.md`.
+
+All orders go to `hw:boaz-hw`; this one takes an order only when Boaz says so, until he decides otherwise.
 
 ## Set up (Windows 11, done 2 January 2027)
 

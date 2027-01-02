@@ -257,6 +257,16 @@ printf '#!/bin/sh\nexit 1\n' > "$tmp/origin.git/hooks/pre-receive"; chmod +x "$t
 has "the inbox takes nothing: loud" "NOT SENT" "$(echo x | as qa bash "$tmp/talk.sh" send t-1 qa 2>&1)"
 
 rm -f "$tmp/origin.git/hooks/pre-receive"
+# the computers at home: only the manager rings them, each at its own chat (Boaz, 2 January 2027); in every list, though they have no session number
+here_at() { (cd "$tmp/qa" && CLAUDE_CODE_REMOTE_SESSION_ID= CLAUDE_CODE_SESSION_ID="$1" CLAUDE_PROJECT_DIR="$tmp/qa" "${@:2}"); }
+to_pc() { echo "for $2" | as qa bash "$here/talk.sh" send c-1 "$1" "$2"; }
+has "computer: its number is said" "hw:pc is rung at session_01AAAAAAAAAAAA" "$(as qa bash "$here/role.sh" session hw:pc session_01AAAAAAAAAAAA)"; as qa bash "$here/role.sh" session hw https://claude.ai/code/session_01BBBBBBBBBBBB > /dev/null
+hasnt "computer: only a computer has one" "is rung at" "$(as qa bash "$here/role.sh" session app:x 01CCCCCCCCCCCC)"
+for who in manager qa-x; do for pc in hw:pc hw:boaz-hw; do out=$(to_pc $who $pc); has "computer: $who writes to $pc, by TYPE:INSTANCE" "($pc listens to the git inbox by itself: nothing to ring)" "$out"; hasnt "computer: no ring, no permission" "RING" "$out"; done; done
+got=$(here_at rec-pc env LISTEN_SECONDS=1 LISTEN_STEP=1 timeout 30 bash "$here/talk.sh" wait c-1 hw:pc); has "computer: it hears what is for it, listening by TYPE:INSTANCE" "for hw:pc" "$got"; hasnt "computer: and not what is for the other" "for hw:boaz-hw" "$got"
+here_at rec-pc env LISTEN_SECONDS=1 LISTEN_STEP=1 timeout 30 bash "$here/talk.sh" wait c-1 pc > /dev/null; for i in 1 2 3 4 5 6 7 8; do [ -n "$(inbox adopted/hw-pc.md)" ] && break; sleep 1; done
+got=$(as qa bash "$here/role.sh" adopted); has "computer: in the trace" "hw:pc                  since" "$got"; has "computer: in list live, with its chat" "session_01AAAAAAAAAAAA" "$(as qa bash "$here/role.sh" list live)"
+full_pc() { printf 'state: ready\nat: %s\n' "$(date +%s)" > clear/hw.md; sed -i 's/^context: .*/context: 355000/' runs/hw.md; }; add full_pc; has "computer: its clear entry has its link" "session_01BBBBBBBBBBBB , on that computer" "$(as qa bash "$here/role.sh" clears)"
 # the ids as people see them (Boaz, 2 January 2027: "guide 3x3 the name is guide:3x3 but i can tell it your are 3x3 guide or what ever"); inside, all stays
 wrong=; count=0; ways() { (. "$here/talk.sh"; for w in "$@"; do norm "$w"; done) | sort -u; }
 for c in 2x2 3x3 2x2x3 4x4 big-cubes skewb polaris redi-barrel five-axis-5x5 bandaged bandaged-3x3-tiles; do for t in guide qa app video planner creator auditor; do
