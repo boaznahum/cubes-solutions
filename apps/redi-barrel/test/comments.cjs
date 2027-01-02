@@ -16,12 +16,12 @@ const TESTS = {
   329: { says: 'the guiding, in English and Hebrew', test: async ({ site }) => {
     const more = run('', ['script.mjs', '200'], ['hebrew.mjs']), r = await more.test(); if (!r[0]) return r;
     for (const he of [false, true]) { const p = await site.page(); if (he) await p.click('#lang'); await ready(p, 0); let t, n = 0; for (; n < 30; n++) { t = await p.evaluate(() => document.getElementById('title').textContent.trim()); if (/^(Solved!|פתורה!)$/.test(t)) break; await next(p); await p.waitForTimeout(25); } const bad = p.errors.length || n >= 30; await p.context().close(); if (bad) return [false, `${he ? 'Hebrew' : 'English'}: no end, "${t}" ${p.errors}`]; }
-    return [false, 'to the solved barrel in both languages; the voice is missing']; } },
+    const clips = await new Promise(d => execFile('python3', [path.join(__dirname, '../build/voice_check.py')], { timeout: 300000 }, e => d(!e))); return [clips, clips ? 'to the solved barrel in both languages, and each sentence has a good clip' : 'the clips aren\'t right']; } },
   330: { says: 'photos', test: async () => [false, 'they wait for photos of a scrambled barrel'] },
   334: run('a switch in the settings for the hidden sides', ['shadows.cjs', ...LIVE]),
 };
 (async () => {
-  const site = await open(LIVE[0]), done = {}; let bad = 0; const wait = Object.keys(TESTS).filter(n => !only.length || only.includes(n));
+  const site = await open(LIVE[0], false), done = {}; let bad = 0; const wait = Object.keys(TESTS).filter(n => !only.length || only.includes(n));
   await Promise.all(Array.from({ length: 3 }, async () => { for (let n; (n = wait.shift());) { let r; try { r = await TESTS[n].test({ site }); } catch (e) { r = [false, 'ERROR ' + e.message.split('\n')[0]]; bad++; } done[n] = r[0]; console.log(`${r[0] ? 'FIXED' : 'OPEN '} #${n} ${TESTS[n].says}: ${r[1]}`); } }));
   if (args.includes('issues')) for (const i of JSON.parse(execFileSync('gh', ['api', 'repos/boaznahum/cubes-solutions/issues?state=open&labels=redi-barrel-app&per_page=100'], { encoding: 'utf8' }))) { if (i.pull_request) continue; if (!TESTS[i.number]) { bad++; console.log(`WRONG #${i.number} has no test: ${i.title}`); } else if (live(i.labels.map(l => l.name), 'redi-barrel') && done[i.number] === false) { bad++; console.log(`WRONG #${i.number} is live and not done`); } }
   await site.close(); process.exit(bad ? 1 : 0);

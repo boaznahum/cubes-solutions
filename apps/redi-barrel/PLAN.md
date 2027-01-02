@@ -23,7 +23,7 @@ Four pages: the upper end, the two places of the middle layer in front, the two 
 
 ## What it can't do yet
 
-- **No voice** (#329): the text rolls by itself. Nothing on the page promises a voice.
+- **The voice** (#329, 2027-01-02): 143 sentences in each language, Umbriel. `R'` is "R prime" and "אר גרש".
 - **No photos** (#330): they wait for photos of a scrambled barrel.
 - **No free play** (the row in `CAPABILITIES.md` is `todo`).
 - `help.js`, `auto.js` and `bar.js` in `../shared/` say "cube" in a few sentences; they have no words for another puzzle yet.

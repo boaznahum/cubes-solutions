@@ -5,7 +5,7 @@ const path = require('path'), fs = require('fs'), { devices } = require('playwri
 const APPS = {
   '2x2': { keep: '2x2', cubes: [5, 6], one: m => !/[2xyz]/.test(m), size: { 320: 229, 360: 294, 390: 317, 667: 274, 844: 332, 1200: 450 } },
   '2x2x3': { voice: false, keep: '2x2x3', cubes: [6, 5], one: m => !/[2yz]/.test(m), size: { 320: 288, 360: 328, 390: 358, 667: 281, 844: 362, 1200: 608 } },
-  'redi-barrel': { voice: false, keep: 'redi-barrel', cubes: [5, 0], one: m => !/[yf]/.test(m), size: { 320: 288, 360: 328, 390: 358, 667: 281, 844: 362, 1200: 608 } },
+  'redi-barrel': { keep: 'redi-barrel', cubes: [5, 0], one: m => !/[yf]/.test(m), size: { 320: 288, 360: 328, 390: 358, 667: 281, 844: 362, 1200: 608 } },
   'beginner-3x3': { keep: 'beginner-3x3', cubes: [5, 6], one: m => !/[2xyz]/.test(m), size: { 320: 223, 360: 294, 390: 317, 667: 274, 844: 332, 1200: 450 } },
   'bandaged-5x5-step2': { keep: 'bandaged-step2', cubes: [16, 18], ways: ['learn', 'quick'], one: m => !/[2xyz]/.test(m), size: { 320: 288, 360: 328, 390: 358, 667: 281, 844: 362, 1200: 608 } },
   // stays: none of its pages goes on by itself

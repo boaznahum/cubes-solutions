@@ -2,7 +2,7 @@
 //   NODE_PATH=$(npm root -g) node apps/redi-barrel/test/word.cjs [live]
 const { open, ready, next } = require('./site.cjs');
 (async () => {
-  const site = await open(process.argv[2]); let bad = 0;
+  const site = await open(process.argv[2], false); let bad = 0;
   await Promise.all([false, true].map(async he => {
     const p = await site.page(), found = new Map(), seen = []; if (he) await p.click('#lang');
     const look = async where => {
