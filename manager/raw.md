@@ -10,3 +10,7 @@ last: 1798913408
 
 ## new 2027-01-02 18:14 UTC, from 4x4-creator, now
     ANSWERED Q-6b4f: "Short one, start 4x4" (Boaz in my chat, to: for the 4x4, short or long as the main sequence, and may the team start with this plan?). START THE 4x4 TEAM: a new cube, slug 4x4, plan tools/4x4/PLAN.md on main. Guide has work now: lines 1 and 2 wait for the same lines of big-cubes, line 3 for nothing. App only after line 7, Video after lines 7 and 9. Issues: one for each line.
+
+## new 2027-01-02 18:14 UTC, from watch
+    WRONG model or effort:
+    big-cubes-qa claude-opus-5-6 medium
