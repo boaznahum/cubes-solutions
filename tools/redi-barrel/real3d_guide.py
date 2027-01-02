@@ -32,9 +32,10 @@ from PIL import Image, ImageDraw  # noqa: E402
 B, M = G.B, G.M
 STORE = os.path.join(tempfile.gettempdir(), "redi-barrel-real")
 LOOK, SAMPLES, WORKERS = 2, 12, 2                        # raise LOOK when the look changes: everything is drawn again
-SS, HALF = 3.3, 1.5                                      # pixels for a point of the picture; a render is 2 * HALF radii wide
+HALF = 1.5                                               # a render is 2 * HALF radii wide
 PLASTIC = {"red": "#a91028", "blue": "#2876ab", "yellow": "#dfd000", "green": "#4f9f18", "grey": "#9d9b95"}
 LIGHT = {"red": "#dc4a5c", "blue": "#7cc2ea", "yellow": "#fdf67c", "green": "#90da58", "grey": "#d6d4ce"}
+SS = lambda r: 3.7 if r == G.R else 3.3                  # pixels for a point of the picture; the two large pictures are shown larger
 ORIG_BARREL, ORIG_SAVE = G.Fig.barrel, G.Fig.save
 DONE = []                                                # in a worker: the (name, picture) of one function of figures.py
 
@@ -65,7 +66,7 @@ def collect(k):
 
 
 def file_of(key):
-    look = repr((key, LOOK, SAMPLES, SS, HALF, PLASTIC, LIGHT, open(os.path.join(HERE, "real3d.py")).read().split("def beside")[0], open(B.__file__).read()))
+    look = repr((key, LOOK, SAMPLES, SS(key[3]), HALF, PLASTIC, LIGHT, open(os.path.join(HERE, "real3d.py")).read().split("def beside")[0], open(B.__file__).read()))
     return os.path.join(STORE, hashlib.sha1(look.encode()).hexdigest()[:16] + ".png")
 
 
@@ -79,7 +80,7 @@ def blender(keys):
         pieces, axes, far, r = key; state = {p: m for p, (m, _) in zip(M.PIECES, pieces)}; names = {p: c for p, (_, c) in zip(M.PIECES, pieces)}
         view = B.View(); view.right, view.up, view.eye = map(np.array, axes)
         if far: view.right, view.eye = -view.right, -view.eye              # the other side, as the eye would see it there; then mirrored
-        px = round(2 * HALF * r * SS)
+        px = round(2 * HALF * r * SS(r))
         if made is None or far != far_now:
             lights = ((-2, 9, 2), (-4, 3, 9), (6, 3, 7))
             R.setup(view, px, HALF, SAMPLES, lights=tuple((-x, -y, -z) for x, y, z in lights) if far else lights)
@@ -98,7 +99,7 @@ def packed(key, cut):
         for ring in cut: d.polygon([((HALF + x) * k * 2, (HALF - y) * k * 2) for x, y in ring], fill=255)
         im.putalpha(Image.composite(im.getchannel("A"), Image.new("L", im.size), mask.resize(im.size, Image.LANCZOS)))
     box = im.getchannel("A").point(lambda a: 255 * (a > 8)).getbbox(); im = im.crop(box)
-    buf = io.BytesIO(); im.save(buf, "WEBP", quality=86, method=4)
+    buf = io.BytesIO(); im.save(buf, "WEBP", quality=78, method=4)
     return box[0] / k - HALF, box[1] / k - HALF, im.width / k, im.height / k, base64.b64encode(buf.getvalue()).decode()
 
 
