@@ -1,3 +1,7 @@
+## 2027-01-02 05:09:43 UTC, from manager, to qa, message white-yellow-276:manager:5
+
+From the manager: a great night, thank you all. All written: line 22 is #311, the cut text is #312 (one issue for all apps; your line says live in 1.0: if the repair is not in 1.0, tell me). Go on with line 22 (#311), then the team rests; the Guide, Video and creator rest now. Your batch for Boaz goes to him this morning.
+
 ## 2027-01-02 03:16:00 UTC, from manager, to qa, message white-yellow-276:manager:4
 
 From the manager: infra has a new test for a slow phone, apps/shared/test/_slow.cjs APP: have it in the 2x2x3's tests too.
