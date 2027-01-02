@@ -4,8 +4,9 @@
 import { PLACE, kind } from './barrel.js';
 
 const DEG = Math.PI / 180, H = Math.PI / 2;
-/** One half of an end edge, from its point to the rim; there it is a little wider on the side than on the flat end. END: on the flat end; SIDE: on the side. DROP: half of the widest place of a long edge. */
-export const END = [[0, .048], [.364, .405], [Math.sin(.3169), Math.cos(.3169)]], SIDE = [[0, .08], [.4782, .53], [.3543, 1]], DROP = .34, POWER = 2.2;
+/** One half of an end edge, from its point over the rim, where both parts of its line meet (A). END: on the flat end; SIDE: on the side. DROP: half of the widest place of a long edge. */
+const A = 19.5 * DEG;
+export const END = [[0, .0481], [.3819, .43], [Math.sin(A), Math.cos(A)]], SIDE = [[0, .08], [.4782, .53], [A, 1]], DROP = .34, POWER = 2.2;
 /** A wall has the piece's colour down to here; below it is black. */
 export const DEEP = .62;
 export const drop = a => DROP * (1 - Math.abs(Math.min(Math.abs(a), H) / (H / 2) - 1) ** POWER);
@@ -13,7 +14,7 @@ export const drop = a => DROP * (1 - Math.abs(Math.min(Math.abs(a), H) / (H / 2)
 const onEnd = ([x, z]) => [x, 1, z], onSide = ([a, h]) => [Math.sin(a), h, Math.cos(a)];
 const row = (n, f) => Array.from({ length: n + 1 }, (_, i) => f(i / n)), other = l => l.map(([x, z]) => [z, x]).reverse(), left = l => l.map(([x, y]) => [-x, y]).reverse(), beyond = l => l.map(([a, h]) => [H - a, h]).reverse();
 const rim = (from, to) => row(Math.ceil(Math.abs(to - from) / (3 * DEG)), t => { const a = from + (to - from) * t; return [Math.sin(a), Math.cos(a)]; }).slice(1, -1);
-const curve = row(36, t => [t * H, drop(t * H)]), A = .3169, DOWN = [...SIDE].reverse();
+const curve = row(36, t => [t * H, drop(t * H)]), DOWN = [...SIDE].reverse();
 /** The fields, each on the flat end and on the side; and the line round both together. */
 const FIELDS = {
   corner: { end: [[0, 0], ...END, ...rim(A, H - A), ...other(END)], side: [...DOWN, [0, 0], ...curve.slice(1, -1), [H, 0], ...beyond(DOWN)], round: [[0, 1, 0], ...END.map(onEnd), ...DOWN.map(onSide), ...curve.map(onSide), ...beyond(DOWN).map(onSide), ...other(END).map(onEnd)] },
