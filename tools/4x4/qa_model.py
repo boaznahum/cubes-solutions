@@ -1,7 +1,8 @@
 """The QA's own test of the sequences on guides/4x4/ (#343). It shares no code with model.py: its own small cube (stickers as points that
 are turned in space), and the sequences are read from the page itself, so a wrong letter on the page is found too.
 
-Run:  python3 tools/4x4/qa_model.py [ROOT]      (ROOT: another checkout to test; under a second)"""
+Run:  python3 tools/4x4/qa_model.py [ROOT] [figures]   (ROOT: another checkout to test; figures: the colours after case A, to hold Figure 4
+against; under a second)"""
 import os, re, sys
 ROOT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..')
 AX = {'R': (0, 1), 'L': (0, -1), 'U': (1, 1), 'D': (1, -1), 'F': (2, 1), 'B': (2, -1)}
@@ -80,3 +81,15 @@ c = see(B_CORNERS); assert c[:3] == (True, set(), {}) and c[3] == 3; c = play(st
 assert all(p == o for p, o in c.items() if sides(p) == {'U', 'F', 'R'}); print('ok  the corner sequence: three corners, the front right one stays')
 assert see("R L F2 U' B")[1] == set() and len(re.findall('OLL parity|PLL parity', page)) == 2
 print('all right')
+
+
+def colours_after(text, places):
+    """To hold a picture against: the colours at these places, each (x, y, z) with the sticker's own side at 4 or -4"""
+    c = play(start(), text); name = dict(U='yellow', D='white', F='blue', B='green', R='red', L='orange')
+    return [name[face(c[p])] for p in places]
+if 'figures' in sys.argv:
+    print('after A, left and right piece of each pair:')
+    for what, ps in {'top front, top': [(-1, 4, 3), (1, 4, 3)], 'top front, front': [(-1, 3, 4), (1, 3, 4)], 'top back, top': [(-1, 4, -3), (1, 4, -3)],
+                     'top back, back': [(-1, 3, -4), (1, 3, -4)], 'bottom front, front': [(-1, -3, 4), (1, -3, 4)], 'bottom front, bottom': [(-1, -4, 3), (1, -4, 3)],
+                     'bottom back, back': [(-1, -3, -4), (1, -3, -4)], 'bottom back, bottom': [(-1, -4, -3), (1, -4, -3)]}.items():
+        print(f'  {what:22}', *colours_after(f'{A_LONG} {A}', ps))
