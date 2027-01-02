@@ -88,7 +88,7 @@ Q-a119. *Notification.* **[Polaris app]** (2 January, 03:51) https://boaznahum.g
 
 Q-d4bf. *Notification.* **[Bandaged 5x5 video]** (2 January, 03:51) In the night the Video paid Google by mistake to speak 298 stored sentences again, by its estimate under 1 dollar. No film changed. The tool is repaired: a check pays only for new sentences.
 
-Q-0e56. *Task.* **[2x2x3 guide]** (2 January, 04:10) https://boaznahum.github.io/cubes-solutions/guides/2x2x3/ : the guide of the new cube is live, marked "in progress", with both cheat sheets. Look at the story, the name and the colours: all was chosen without you (tools/2x2x3/PLAN.md, section 3).
+Q-0e56. *Task.* **[2x2x3]** (2 January, 07:09) The new cube is live, guide and app 1.0: https://boaznahum.github.io/cubes-solutions/guides/2x2x3/ and https://boaznahum.github.io/cubes-solutions/apps/2x2x3/ . Look at the story, the name "Tower Cube", the colours and Step 3: all was chosen without you (tools/2x2x3/PLAN.md, section 3). The Hebrew of the app and of the films was read by nobody yet.
 
 Q-543b. *Question.* **[2x2x3]** (2 January, 04:10) Please photograph your own 2x2x3: the six faces from straight above, two or three views of a corner, solved and with a layer half turned; and the six faces of a mixed one. Daylight, no flash, full size. And may its voice be made, if it costs money?
 
