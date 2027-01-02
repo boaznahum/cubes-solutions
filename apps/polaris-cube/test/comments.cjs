@@ -271,6 +271,8 @@ Object.assign(TESTS, {
   275: { says: 'icons at the top, with a gear', test: () => { process.env.ONLY = 'icons'; return own('', 'new_26.cjs', ...LIVE).test().finally(() => delete process.env.ONLY); } },
   276: { says: 'the lock and the tick travel with their piece', test: () => { process.env.ONLY = 'locks'; return own('', 'new_26.cjs', ...LIVE).test().finally(() => delete process.env.ONLY); } },
   312: own('the last sentence is whole after the phone is turned', '../../shared/test/_rolled.cjs', 'polaris-cube', ...LIVE),
+  279: { says: 'play with the cube: not built in the Polaris before Boaz says so', test: async () => [false, 'no test yet'] },
+  316: { says: 'no "home gate": the place of Step 3 keeps its recorded name, "the source"', test: async () => { const fs = require('fs'), dir = path.join(__dirname, '../src'), found = [...fs.readdirSync(dir).map(f => path.join(dir, f)), path.join(__dirname, '../index.html')].filter(f => fs.statSync(f).isFile() && /home gate|שער הבית/i.test(fs.readFileSync(f, 'utf8'))); return [!found.length, found.length ? `"home gate" in ${found.map(f => path.basename(f))}` : 'nowhere in the app']; } },
 });
 (async () => {
   const site = await open(args.includes('live') ? 'live' : ''), done = {}; let bad = 0;
