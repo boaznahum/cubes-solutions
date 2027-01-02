@@ -1,11 +1,10 @@
-Saved 2026-12-29 20:51 UTC, commit 1e3f600f5
+Saved 2027-01-02 01:39 UTC, commit aabeaf9bb
 
-# Memory of 2x2-qa (2026-12-29, about 20:55 UTC; shut down on Boaz's order "kill 2x2 tree")
+# Memory of 2x2-qa (2027-01-02, about 01:40 UTC)
 
-**Live:** 2x2 app 1.25 (Auto, one speed button #211 #212; C4 logo #214; shared button row #140); guide page and both cheat sheets with the logo, a tap shows it big (#215). Films finished, not remade.
-**Boaz said (through the manager), 29 Dec:** logo = C4 photos, never plain colours or the letter alone; "Yes only new" (only new videos/thumbnails get the logo); "Yes, logo in movie is ok" (part 1 sample, Drive "2x2/Logo sample"; note for video: talk blue-blue-773 qa:211).
-**In work:** nothing. **Not on main:** nothing. Guide, app, video are closed and freed.
-**Waits for Boaz:** #211 #212 on a real iPhone (screen stays on in Auto? voice at Slow/Fast); #213 version shown on the lists and the guide; #215 logo on page and sheets; #216 the logo sample film.
-**How to test:** the tests in apps/2x2/test/; the checks at the end of HOW-TO-MAKE-A-GUIDE.md; bash tools/checks.sh about 5 minutes after a push (publishing only, no GitHub Actions).
-**Loose, small:** #213 had no test in apps/2x2/test/comments.cjs when 1.25 was tested.
-**Clear requests:** watcher:1 to :3 handled. Seen: talk up to manager:17, video:54, guide:68, infra:5.
+**Live:** 2x2 app 2.0, guide with number pictures and 15 links into the app; main 23771ce17 or newer. All lines of tools/2x2/PLAN.md done; only #279 (free play) not built, Boaz wants it in the 3x3 first. The team rests (manager:19).
+**Loose:** asked App to push claude/role-2x2-qa aabeaf9bb (PLAN.md only): check it is on main.
+**Full test:** red only under load: see the end of tools/2x2/PLAN.md.
+**Waits for Boaz:** to look at 2.0 and the new pictures; the ear for the new voice clips (7 per language, only measured); a real phone; Hebrew words of the films; #216 logo sample film.
+**Sessions:** App session_01YRgLpaMZqAKfLNmRzB224g, Guide session_01YRgLpYRuETVDjZ9ASHgTqT, both opened by me tonight.
+**Seen:** talk blue-blue-773 up to manager:19, app:101, guide:72; infra:16.
