@@ -587,8 +587,70 @@ def check_fewer_sequences():
     print("ok  the corner sequence twice puts the corners where its reverse does")
 
 
+TOP_CORNERS = ("UFR", "UFL", "UBL", "UBR")
+
+
+def times_round(home="UFL"):
+    """{place: how many times to do CYCLE until the corner from there is at home}: for the corner that belongs at home."""
+    out = {}
+    for k in TOP_CORNERS[1:]:
+        st, n = SOLVED, 0
+        while st[pos(home)][0] != pos(k):
+            st, n = run(CYCLE, st), n + 1
+            assert n < 3
+        out[k] = n
+    return out
+
+
+def times_twist():
+    """{face: how many times to do TWIST until the yellow that the top front right corner has on that face is on top}."""
+    out = {}
+    for k in range(3):
+        st = run(" ".join([TWIST] * k))
+        f = next(f for f in "URF" if col(st, pos("UFR"), NORMAL[f]) == "yellow")
+        n = 0
+        while col(st, pos("UFR"), NORMAL["U"]) != "yellow":
+            st, n = run(TWIST, st), n + 1
+            assert n < 3
+        out[f] = n
+    return out
+
+
+def check_times():
+    """The numbers in the pictures times-round and times-twist (#285), for every cube that can come to steps 5 and 6 (two layers
+    and the yellow cross done): after so many times it is done, and not before. Round: for each of the three corners, not only
+    the one of the picture."""
+    assert times_round() == {"UFL": 0, "UBL": 1, "UBR": 2} and times_twist() == {"U": 0, "R": 1, "F": 2}
+    steps = [q for k in ("", "U", "U2", "U'") for q in (f"{k} {CYCLE} {inverse(k)}", f"{k} {TWIST} U' {TWIST} {TWIST} U {inverse(k)}")]
+    seen, todo = {}, [SOLVED]
+    while todo:
+        st = todo.pop()
+        key = tuple(st[pos(k)] for k in TOP_CORNERS)
+        if key not in seen:
+            assert all(fits(st, p) for p in PIECES if pos("U")[1] != p[1] or kind(p) != "corner")
+            seen[key] = st
+            todo += [run(q, st) for q in steps]
+    assert len(seen) == 12 * 27, len(seen)
+    here = lambda st: [k for k in TOP_CORNERS if colours(st, pos(k)) == wanted(st, pos(k))]
+    cycles = 0
+    for st in seen.values():
+        if here(st) == ["UFR"]:
+            ends = [run(" ".join([CYCLE] * k), st) for k in (1, 2)]
+            for home in TOP_CORNERS[1:]:
+                n = times_round(home)[next(k for k in TOP_CORNERS if pos(k) == where(st, wanted(st, pos(home))))]
+                assert [len(here(e)) == 4 for e in ends[:n]] == [False] * (n - 1) + [True]
+            cycles += 1
+        n = times_twist()[next(f for f in "URF" if col(st, pos("UFR"), NORMAL[f]) == "yellow")]
+        ends = [run(" ".join([TWIST] * k), st) for k in range(1, n + 1)]
+        assert [col(e, pos("UFR"), NORMAL["U"]) == "yellow" for e in ends] == [False] * (n - 1) + [True] * (n > 0)
+        assert all(e[pos(k)] == st[pos(k)] for e in ends for k in TOP_CORNERS[1:])
+    assert cycles == 2 * 27, cycles
+    print(f"ok  The numbers in the pictures: {cycles} cubes with only the front right corner in its place, {len(seen)} cubes for how it is turned")
+
+
 if __name__ == "__main__":
     check_sequences()
+    check_times()
     check_fewer_sequences()
     check_method()
     check_step6_bottom()
