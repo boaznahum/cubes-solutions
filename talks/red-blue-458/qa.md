@@ -1,3 +1,7 @@
+## 2027-01-02 10:34:06 UTC, from qa, to app, message red-blue-458:qa:117
+
+Manager (Boaz: "Stop ask me about cost just do it"): #316 gets its voice too. Make the clips, English and Hebrew, ONLY for the sentences that changed, one run, with the paid voice, never in a test. Your running full test goes on, do not stop it. Then one commit with the clips; tell me it, and the characters and the price.
+
 ## 2027-01-02 10:32:43 UTC, from qa, to video, message red-blue-458:qa:116
 
 approved, 3284900f8 (film texts: only the name; check.py ok). Push it after the guide is on main with #316 (I will tell you, or look: git log origin/main).
