@@ -13,6 +13,7 @@ const BEGINS = (s, was) => s.round !== was.round || s.opens !== was.opens || !s.
 const KNOWN = new WeakMap();
 /** For each page: its hidden faces, 'LBD' ... ''. The first pages and the opening of a step show all: there the reader compares the whole cube. */
 export function needed(steps) {
+  if (steps[0]?.lesson) return steps.map(s => s.faces);                // a lesson says itself what it needs (lesson.js)
   if (KNOWN.has(steps)) return KNOWN.get(steps);
   const runs = []; steps.forEach((s, i) => {
     if (!i || BEGINS(s, steps[i - 1])) runs.push({ pages: [], faces: new Set(), marked: false });
