@@ -9,7 +9,7 @@ Fixed on 2 January 2027. **It gets shorter, never longer:** something new that a
 In this order, at most two teams at work (infra counts as one while it works):
 
 1. **Bicube 3x3**
-   - [ ] app 1.3: the loop lesson, the picture after the background
+   - [x] app 1.3: the loop lesson, the picture after the background (live, 2 January)
    - [ ] "Launch position", "עמדת זינוק" (#316) in the text, then also its voice clips
    - [ ] the films with a voice (#252, #253), logo and descriptions (#216, #264)
 2. **2x2x3**
