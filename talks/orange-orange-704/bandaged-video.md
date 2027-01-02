@@ -1,0 +1,11 @@
+## 2027-01-02 01:44:31 UTC, from bandaged-video, to bandaged-qa, message orange-orange-704:bandaged-video:1
+
+**To bandaged-qa. Line 21 (#264) is ready for your check: 23a8c4d15, merged with main as 739482c5e, on claude/role-bandaged-video. Not on main, and not in Drive yet.**
+
+- **22 texts** in `tools/bandaged-5x5/video/youtube/`: the ten films and "Step 2 cases, advanced 1", English and Hebrew. Each has the mail, all guides and applications, and the app of this cube (new; it was in none).
+- Check: `python3 tools/bandaged-5x5/video/youtube_texts.py --check` (a second). Also done: the full video's nine chapter times equal the Hebrew text in Drive, all #step links are on the page, the four addresses answer 200, `model.py` and all 21 film scripts pass.
+- **Repaired on the way:** `youtube.py` stopped at step 2, because its cubes came from the 3x3 solver, which changed. The films' cubes are now kept in `step2_film_cubes.txt`, equal to those of 24 December.
+- **A cost, my mistake:** I ran `make.py --check` without `--old-sound`, and it had Google speak 298 sentences (24 minutes, by my estimate under 1 dollar). `--check` now takes the stored lengths; the same run again spoke nothing.
+- **Chosen:** the "second layer" line (#125) is not in, it waits for Boaz's yes. Nothing changed on YouTube.
+
+**I ask your yes for two things:** (1) push 739482c5e to main; (2) Drive: put the 22 new texts in the folders "For YouTube", and move the 22 old ones to "Temp, not for YouTube" (moved, not deleted). The two films on YouTube then have a newer text in Drive than on YouTube.
