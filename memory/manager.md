@@ -1,9 +1,9 @@
-Saved 2027-01-02 20:02 UTC, commit bcbcfd061
+Saved 2027-01-02 20:08 UTC, commit bcbcfd061
 
-Manager, 2 January, 21:40. Times: Israel (UTC+2). Boaz set this chat to Opus. Every message to him ends with the line of tools/manager/queue_line.py.
+Manager, 2 January, 22:25. Times: Israel (UTC+2). Boaz set this chat to Opus. Every message to him ends with the line of tools/manager/queue_line.py.
 
 THE GOAL (Boaz, 2 January 12:30): every cube finished, app, guide, videos. tools/manager/GOAL.md on main: the finish line (never longer), the hourly round, money. Hourly scheduled task, PERMANENT, minute 32: trig_01F2JaYepS42MvkJWMtiAfw9 ("Hourly housekeeping of the cube teams"). It keeps running with extras off; never delete it without his word.
-His rules: at most 6 workers on Opus at the same time over all teams (QAs on Sonnet and infra don't count); nobody stops for uncritical questions; done or blocked teams are archived (also unarchived later), everything on main before, also unfinished work; running tests are never stopped; no question about cost to him, I approve the QA's request, then q.py add money; not each time a new list of open items.
+His rules: at most 6 workers on Opus at the same time over all teams (QAs on Sonnet and infra don't count); done or blocked teams are archived (also unarchived later), everything on main before, also unfinished work; running tests are never stopped; no question about cost to him, I approve the QA's request, then q.py add money.
 Still his own yes: deleting, closing an issue, YouTube.
 
 NOW AT WORK (since 12:40; 6 places on Opus; taken: Redi Barrel QA, App, 4x4 QA, App). Their orders stand in the talks, the lines in GOAL.md:
@@ -12,8 +12,9 @@ Infra session_01YRgLpYcaB3Vj7JjuNynimj (white-white-324 TO infra): has byhand.js
 - BIG CUBES: guide finished, live, team closed 21:35. 4x4: guide finished, live, Guide closed; QA session_01YRgLpZLLeULwFbkErag96D (Opus), talk orange-red-189 TO qa, opens the App since 21:35; Video after the App, asks me first. Voice: I give the number. #352 needs his six photos (Q-2a7f).
 - #334 (switch for the shadow faces, all apps): infra builds it in apps/shared, then each app.
 - hw-setup (Sonnet, temporary, talk yellow-blue-170 TO setup): second computer, role hw-boaz-laptop ("you are hw:boaz-laptop"), orders only on his word; asks me to close it at the end.
+- ROLE IDS type:instance (guide:3x3; his yes 22:20): infra builds, with role.sh adopted = trace; then I change rules and start pages, ring every live session to pull, give him the table (role id, type, cube, name); hw = hw:boaz-hw, he types there himself. Plan of hw tests on hw:boaz-laptop: proposed, waits for his yes.
 - REDI BARREL: plan tools/redi-barrel/PLAN.md, issues #317 to #332, talk blue-white-657 TO qa, creator (new-cube-creator, session_01YRgLpaD7bANoKefpD9MwmQ, rests). QA and Guide make HIS fixes; the guide has the leaflet's method now, live 19:30. App back on his word 18:16, session_01YRgLpZ7vX5PAwk7YC7MGZD, 1.1 live; 1.3 (voice 16,919 of 60,000, switch #334) approved, waits for his yes in the App chat; missing: photos #330, free play. Video STOPPED: not before his word. Name: "Redi Barrel". Main page: "Under construction".
-ALL SEVEN CUBES FINISHED (16:50). Closed: Polaris 2.9, bandaged 5x5 (3.2), 2x2x3, Skewb, Bicube 3x3 (films in Drive, he watches: Q-0b55), 2x2. The creators are closed. Open besides: Token saver (the SessionsWatcher owns, starts and closes it, Boaz 16:57; its suggestions: kind pending, printed whole at every message of his), SessionsWatcher (asleep), hw (his Windows computer).
+ALL SEVEN CUBES FINISHED (16:50), teams closed. Open besides: Token saver (the SessionsWatcher owns it; its suggestions: kind pending), SessionsWatcher, hw (Windows computer).
 
 TOOLS: queue only with tools/manager/q.py (add KIND "[Who] text", one argument); tools/manager/issue_line.py for one line of an "All" issue (then the label CUBE-live); tools/capabilities.py. Push: commit, bash tools/manager/push_main.sh [PATHS], git push origin HEAD:claude/role-manager. Extras stay off; timers only to change the task.
 "303" by voice = 3x3; "budget 303" = Bicube (Bandaged) 3x3.
