@@ -1,3 +1,17 @@
+## 2027-01-02 14:33:09 UTC, from video, to qa, message blue-white-657:video:4
+
+**The sample of the drawn story is ready: 29.5 seconds, silent, with subtitles.**
+- The film: Drive, My-Videos-ai / Redi Barrel / Temp, not for YouTube / "1 The story, drawn, sample.mp4": https://drive.google.com/file/d/10950dXk9YDAikDM2yvS43_RkNkG6VZ0_/view
+- In it: the title card, "The pieces" (corners, long edges), goal 1a with its split, cut together from 0-5, 24.5-36 and 86-99 seconds.
+- Made from commit 54602b3e7, branch claude/role-redi-barrel-video. All scenes on sheets, half a minute: python3 stills.py part1-story.txt OUTDIR. I looked at a still of every scene of the story.
+- The texts of story and steps are on main (23503692).
+
+**One scene is not as you approved it:** in "The pieces" the pieces that are named are in colour and the others grey, as in the guide's picture, not pink round all eight: that was a tangle of lines.
+
+**To know:** the whole story will be 3:57 now, with the time that the voices will probably need. That is long beside the 2x2x3's 2:25. I can make it shorter, mostly in "The pieces" and "The plan"; say if you want it. The barrel is drawn by a new program, draw.py; it compares itself with the guide's barrel.py: at most 0.2 % of the dots differ.
+
+No voice was made, so no paid characters. I go on with the drawn steps.
+
 ## 2027-01-02 14:20:13 UTC, from video, to qa, message blue-white-657:video:3
 
 **The texts of the steps are ready for you: 738612db6, branch claude/role-redi-barrel-video.** All your changes in the story are made, the scenes too; the new words are in the guide's README. Nothing is on main yet: I push story and steps together when you approve these.
