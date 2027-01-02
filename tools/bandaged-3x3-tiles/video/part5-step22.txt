@@ -1,5 +1,6 @@
 # Part 5, step 2.2: the white-blue-red corner. Words: the page's. Commands: README.md.
 voice Umbriel
+room hebrew
 card Step 2.2|The corner|white-blue-red
 show solve_step2.1
 colour step2.1
@@ -17,12 +18,12 @@ wait 0.5
 text Its home is not in the loop. It is the last one like that.|So if this corner is not home, it must be in the loop.
 outline place bottom front right
 wait 1
-text Its home gate is bottom front left. The loop brings it there,|and from there one move takes it home.
+text Its launch position is bottom front left. The loop brings it there,|and from there one move takes it home.
 outline place bottom front left
 wait 1
 
-title Step 2.2.1: bring it to the home gate
-text The number says how many times to do the loop,|until the corner is at the home gate.
+title Step 2.2.1: bring it to the launch position
+text The number says how many times to do the loop,|until the corner is at the launch position.
 times 2.2 = 1
 wait 2.5
 text Ours is top back left, at number 1. So one loop.
@@ -35,7 +36,7 @@ outline white-blue-red
 wait 0.5
 
 title Step 2.2.2: bring it home
-text Now it is bottom front left. This is the home gate. Bring it home.
+text Now it is bottom front left. This is the launch position. Bring it home.
 way white-blue-red: U F R U F' U2 R'
 wait 0.5
 text Easy to remember: it is the loop, only each letter is the next one.|F becomes U, U becomes R, and R becomes F.

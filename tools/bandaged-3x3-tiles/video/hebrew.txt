@@ -1,0 +1,498 @@
+# The Hebrew of the films: each English sentence of the scripts, exactly as it stands there, and under it the Hebrew. | = new line.
+# Words as in the app. subtitles.py stops if a sentence has none; make.py holds each picture long enough for it (room hebrew).
+
+# part1-story.txt
+
+This is the Bicube, also called Meffert's Bandaged Cube.
+זאת ה-Bicube, שנקראת גם הקובייה החסומה של מפרט.
+
+It looks like a 3x3, but a tile can be small, or long.|A long tile covers two squares.
+היא נראית כמו 3x3, אבל אריח יכול להיות קטן או ארוך.|אריח ארוך מכסה שתי משבצות.
+
+A long tile joins the two pieces under it.|They always move together.
+אריח ארוך מחבר את שני החלקים שמתחתיו.|הם תמיד זזים ביחד.
+
+So most faces are blocked, most of the time.
+לכן רוב הפאות חסומות, רוב הזמן.
+
+Here the top can't turn: these pieces lie across its edge.|Never use force.
+כאן הפאה העליונה לא יכולה להסתובב: החלקים האלה חוצים את הגבול שלה.|לא מפעילים כוח.
+
+Three faces are hidden. They float beside the cube,|as if you saw through it.
+שלוש פאות מוסתרות. הן מרחפות ליד הקובייה,|כאילו רואים דרכה.
+
+Now we mix it.
+עכשיו מערבבים אותה.
+
+We solve it in three steps.|First quickly, and then slowly, one step after the other.
+פותרים אותה בשלושה שלבים.|קודם מהר, ואחר כך לאט, שלב אחרי שלב.
+
+Hold it like this: white on top, blue in front, orange on the right.|These are the centres. They never change their face.
+החזיקו אותה כך: לבן למעלה, כחול מקדימה, כתום מימין.|אלה המרכזים. הם אף פעם לא עוברים לפאה אחרת.
+
+First the shape: the pattern that the long and the small tiles make.|We don't look at the colours yet.
+קודם הצורה: הדוגמה שיוצרים האריחים הארוכים והקטנים.|על הצבעים עוד לא מסתכלים.
+
+The goal: the centres point the right way, and the single corner is in front.|Pink outline: look here. Grey: it doesn't matter now.
+המטרה: המרכזים מצביעים לכיוון הנכון, והפינה הבודדת מקדימה.|מסגרת ורודה: לכאן מסתכלים. אפור: עכשיו לא חשוב.
+
+Three centres, one after the other, and then the single corner.
+שלושה מרכזים, אחד אחרי השני, ואז הפינה הבודדת.
+
+The shape is right.
+הצורה נכונה.
+
+Now turn the whole cube, once:|orange on top, white in front, blue on the right.
+עכשיו מסובבים את כל הקובייה, פעם אחת:|כתום למעלה, לבן מקדימה, כחול מימין.
+
+Hold it like this until the end.|Red is at the bottom. It never turns.
+כך מחזיקים אותה עד הסוף.|האדום למטה. הוא אף פעם לא מסתובב.
+
+Like on a 3x3, now the corners go home, layer by layer.|First the four corners with red: they belong in the bottom layer.
+כמו ב-3x3, עכשיו הפינות הולכות הביתה, שכבה אחרי שכבה.|קודם ארבע הפינות עם האדום: המקום שלהן בשכבה התחתונה.
+
+One short sequence does most of the work: the loop. It brings a corner|to its launch position, and from there one move takes it home.
+רצף קצר אחד עושה את רוב העבודה: הלולאה. היא מביאה פינה|לעמדת הזינוק שלה, ומשם מהלך אחד מביא אותה הביתה.
+
+First the yellow-green-red corner.
+קודם הפינה צהוב-ירוק-אדום.
+
+The white-blue-red corner.
+הפינה לבן-כחול-אדום.
+
+The yellow-blue-red corner. Here the loop itself brings it home.
+הפינה צהוב-כחול-אדום. כאן הלולאה עצמה מביאה אותה הביתה.
+
+And the white-green-red corner.
+והפינה לבן-ירוק-אדום.
+
+The bottom layer is ready.
+השכבה התחתונה מוכנה.
+
+Only three corners are left, all on top.
+נשארו רק שלוש פינות, כולן למעלה.
+
+Another sequence, the top loop, moves just these three.|When one of them is home, all three are home.
+רצף אחר, הלולאה העליונה, מזיז רק את השלוש האלה.|כשאחת מהן בבית, כל השלוש בבית.
+
+The cube is solved.
+הקובייה פתורה.
+
+That is the story: the shape, the bottom layer, the top layer.
+זה כל הסיפור: הצורה, השכבה התחתונה, השכבה העליונה.
+
+Now we go slowly through each step.
+עכשיו נעבור לאט על כל שלב.
+
+# part2-step1.txt
+
+Step 1: the shape.
+שלב 1: הצורה.
+
+Hold the cube with white on top, blue in front, orange on the right.
+החזיקו את הקובייה עם לבן למעלה, כחול מקדימה, כתום מימין.
+
+This is the goal. Only these colours matter:|the three centres, and the single corner.
+זאת המטרה. רק הצבעים האלה חשובים:|שלושת המרכזים, והפינה הבודדת.
+
+The white centre points left, the blue one down,|the orange one to the back.
+המרכז הלבן מצביע שמאלה, הכחול למטה,|והכתום אחורה.
+
+The single corner lies in the middle, where the three faces meet.|It has the only small tiles that you see.
+הפינה הבודדת באמצע, במקום ששלוש הפאות נפגשות.|רק בה רואים אריחים קטנים.
+
+All other tiles in front are long. Their colour doesn't matter: grey.
+כל שאר האריחים מקדימה ארוכים. הצבע שלהם לא חשוב: אפור.
+
+Left, back and bottom you don't have to look at.|When these three faces are right, the others are right too.
+על שמאל, אחור ולמטה לא צריך להסתכל.|כששלוש הפאות האלה נכונות, גם האחרות נכונות.
+
+Here is our mixed cube.
+הנה הקובייה המעורבבת שלנו.
+
+Four pieces go to their places, one after the other:|three centres, and then the single corner.
+ארבעה חלקים מגיעים למקומות שלהם, אחד אחרי השני:|שלושה מרכזים, ואז הפינה הבודדת.
+
+Only the faces at the single corner can turn.|A face doesn't turn? Try the faces at this corner.
+רק הפאות שליד הפינה הבודדת יכולות להסתובב.|פאה לא מסתובבת? נסו את הפאות שליד הפינה הזאת.
+
+The centre of a face is the long tile in its middle.|It points to the edge that it covers.
+המרכז של פאה הוא האריח הארוך שבאמצע שלה.|הוא מצביע אל הצלע שהוא מכסה.
+
+We need the back too, so it floats beside the cube.
+צריך לראות גם את הצד האחורי, ולכן הוא מרחף ליד הקובייה.
+
+Now: the white centre points another way.|The goal: it points left.
+עכשיו המרכז הלבן מצביע לכיוון אחר.|המטרה: שיצביע שמאלה.
+
+Turn white, until the white centre points left.
+סובבו את הפאה הלבנה, עד שהמרכז הלבן מצביע שמאלה.
+
+White doesn't turn? Turn another face, until white turns.|Three turns are always enough.
+הלבנה לא מסתובבת? סובבו פאה אחרת, עד שהלבנה מסתובבת.|שלושה סיבובים תמיד מספיקים.
+
+From now on, don't turn white.
+מעכשיו לא מסובבים את הפאה הלבנה.
+
+The goal: the blue centre points down.
+המטרה: המרכז הכחול מצביע למטה.
+
+But blue doesn't turn: these pieces are in the way.
+אבל הפאה הכחולה לא מסתובבת: החלקים האלה בדרך.
+
+So turn green or orange, until blue turns.
+אז סובבו את הירוקה או את הכתומה, עד שהכחולה מסתובבת.
+
+Now blue turns. Turn it, until the blue centre points down.
+עכשיו הכחולה מסתובבת. סובבו אותה, עד שהמרכז הכחול מצביע למטה.
+
+Blue points down, and white still points left.
+הכחול מצביע למטה, והלבן עדיין מצביע שמאלה.
+
+From now on, don't turn white and blue.
+מעכשיו לא מסובבים את הלבנה ואת הכחולה.
+
+The goal: the orange centre points to the back.
+המטרה: המרכז הכתום מצביע אחורה.
+
+Turn orange, until the orange centre points to the back.
+סובבו את הפאה הכתומה, עד שהמרכז הכתום מצביע אחורה.
+
+Orange doesn't turn? Turn green, until orange turns.
+הכתומה לא מסתובבת? סובבו את הירוקה, עד שהכתומה מסתובבת.
+
+The single corner is not in its place yet.|That is right: step 1.4 brings it.
+הפינה הבודדת עוד לא במקום שלה.|זה בסדר: שלב 1.4 מביא אותה.
+
+The three centres are right. Now the single corner goes|to its place: on top, in front, on the right.
+שלושת המרכזים נכונים. עכשיו הפינה הבודדת עוברת|למקום שלה: למעלה מקדימה מימין.
+
+Is it there already? Then the cube is ready. Ours is not.|Look where the single corner is.
+היא כבר שם? אז הקובייה מוכנה. שלנו עוד לא.|הסתכלו איפה הפינה הבודדת.
+
+Then your cube is one of these nine. Find yours:|look first where the single corner is.
+אז הקובייה שלכם היא אחת מתשע אלה. מצאו אותה:|הסתכלו קודם איפה הפינה הבודדת.
+
+Ours is number 3.
+שלנו היא מספר 3.
+
+Do the moves beside the picture.
+עשו את המהלכים שליד התמונה.
+
+The single corner is in its place: only three small tiles in front.|White left, blue down, orange to the back: step 1 is finished.
+הפינה הבודדת במקום שלה: רק שלושה אריחים קטנים מקדימה.|לבן שמאלה, כחול למטה, כתום אחורה: שלב 1 הסתיים.
+
+Sometimes blue can't get free.
+לפעמים אי אפשר לשחרר את הפאה הכחולה.
+
+In step 1.2, only white turns, nothing else?|Or only white and green?
+בשלב 1.2 רק הלבנה מסתובבת, ושום דבר אחר?|או רק הלבנה והירוקה?
+
+Then it is one of these four cubes.
+אז זאת אחת מארבע הקוביות האלה.
+
+Only white and green turn: turn green, until it looks like number 2.
+רק הלבנה והירוקה מסתובבות: סובבו את הירוקה, עד שזה נראה כמו מספר 2.
+
+Ours is number 1. Do its moves, and the cube is ready.
+שלנו היא מספר 1. עשו את המהלכים שלה, והקובייה מוכנה.
+
+Like this.
+כך.
+
+These moves brought the single corner to its place too.|The cube is ready. Skip steps 1.3 and 1.4.
+המהלכים האלה הביאו גם את הפינה הבודדת למקום שלה.|הקובייה מוכנה. דלגו על שלבים 1.3 ו-1.4.
+
+The same in step 1.3: orange doesn't turn, and green doesn't either.
+אותו דבר בשלב 1.3: הכתומה לא מסתובבת, וגם הירוקה לא.
+
+Then it is one of these nine. Look where the single corner is.
+אז זאת אחת מתשע אלה. הסתכלו איפה הפינה הבודדת.
+
+Ours is number 1.
+שלנו היא מספר 1.
+
+Here three turns are enough.
+כאן מספיקים שלושה סיבובים.
+
+The single corner is in its place, and the cube is ready.|Step 1 is finished.
+הפינה הבודדת במקום שלה, והקובייה מוכנה.|שלב 1 הסתיים.
+
+Next: the new hold, and the loop.
+הבא: האחיזה החדשה, והלולאה.
+
+# part3-loop.txt
+
+The new hold, and the loop: what you need for steps 2 and 3.
+האחיזה החדשה, והלולאה: מה שצריך לשלבים 2 ו-3.
+
+Step 1 is finished: the shape is right.
+שלב 1 הסתיים: הצורה נכונה.
+
+Now take the whole cube and turn it, without turning any face:|orange on top, white in front, blue on the right.
+עכשיו מסובבים את כל הקובייה, בלי לסובב אף פאה:|כתום למעלה, לבן מקדימה, כחול מימין.
+
+The single corner stays where it is: on top, in front, on the right.
+הפינה הבודדת נשארת במקום: למעלה מקדימה מימין.
+
+Green is on the left now. Red is at the bottom: it never turns.|Hold the cube like this until the end.
+הירוק עכשיו משמאל. האדום למטה: הוא אף פעם לא מסתובב.|כך מחזיקים את הקובייה עד הסוף.
+
+The letters stay the same: U is the top, F the front,|R the right, L the left.
+האותיות לא משתנות: U למעלה, F מקדימה,|R מימין, L משמאל.
+
+Three words say where a corner lies:|top or bottom, front or back, left or right.
+שלוש מילים אומרות איפה נמצאת פינה:|למעלה או למטה, מקדימה או מאחור, משמאל או מימין.
+
+This is top front left.
+זה למעלה מקדימה משמאל.
+
+This is bottom back right.
+זה למטה מאחור מימין.
+
+And where is its home? Where the three centres of its colours meet.
+ואיפה הבית שלה? במקום ששלושת המרכזים בצבעים שלה נפגשים.
+
+Now the loop. On the solved cube you see best what it does.
+עכשיו הלולאה. על קובייה פתורה רואים הכי טוב מה היא עושה.
+
+It sends five long corners on, each to the next place, along its arrow.|Pink: where it is now. Light blue: where it goes.
+היא מעבירה חמש פינות ארוכות, כל אחת למקום הבא, לפי החץ שלה.|ורוד: איפה היא עכשיו. תכלת: לאן היא עוברת.
+
+Only two places are not in the loop:|bottom front right, and bottom back left.
+רק שני מקומות לא בלולאה:|למטה מקדימה מימין, ולמטה מאחור משמאל.
+
+Now slowly. Follow one corner: it is bottom front left.
+עכשיו לאט. עקבו אחרי פינה אחת: היא למטה מקדימה משמאל.
+
+This is the loop: seven turns.
+זאת הלולאה: שבעה סיבובים.
+
+Now it is top front left. The loop again.
+עכשיו היא למעלה מקדימה משמאל. שוב הלולאה.
+
+Bottom back right. Again.
+למטה מאחור מימין. שוב.
+
+Top back right. Again.
+למעלה מאחור מימין. שוב.
+
+Top back left. Once more.
+למעלה מאחור משמאל. עוד פעם אחת.
+
+After five loops everything is back.|So the loop brings a corner to any of these five places.
+אחרי חמש לולאות הכול חוזר.|אז הלולאה מביאה פינה לכל אחד מחמשת המקומות האלה.
+
+Next: step 2. The corners go home.
+הבא: שלב 2. הפינות הולכות הביתה.
+
+# part4-step21.txt
+
+Step 2: the four corners with red go home, one after the other.
+שלב 2: ארבע הפינות עם האדום הולכות הביתה, אחת אחרי השנייה.
+
+Orange is on top, white in front. It stays like this until the end.
+כתום למעלה, לבן מקדימה. כך זה נשאר עד הסוף.
+
+The first one: the yellow-green-red corner.|Its home is where these three centres meet: bottom back left.
+הראשונה: הפינה צהוב-ירוק-אדום.|הבית שלה במקום ששלושת המרכזים האלה נפגשים: למטה מאחור משמאל.
+
+Look for it on your cube. Look at the left, the back and the bottom too.
+חפשו אותה בקובייה שלכם. הסתכלו גם משמאל, מאחור ולמטה.
+
+The way home goes through the launch position: top front left. The loop|brings it there, and from there one move takes it home.
+הדרך הביתה עוברת בעמדת הזינוק: למעלה מקדימה משמאל. הלולאה|מביאה אותה לשם, ומשם מהלך אחד מביא אותה הביתה.
+
+Two places are not in the loop. One is the home of this corner.|The other one is bottom front right.
+שני מקומות לא בלולאה. אחד מהם הוא הבית של הפינה הזאת.|השני הוא למטה מקדימה מימין.
+
+Is your corner there? Then another move takes it straight home.|You see it at the end of this film.
+הפינה שלכם שם? אז מהלך אחר מביא אותה ישר הביתה.|תראו אותו בסוף הסרט הזה.
+
+Ours is not there: it is bottom front left. So it is in the loop.
+שלנו לא שם: היא למטה מקדימה משמאל. אז היא בלולאה.
+
+The corner is at one of these five places. The number says|how many times to do the loop, until it is at the launch position.
+הפינה באחד מחמשת המקומות האלה. המספר אומר|כמה פעמים לעשות את הלולאה, עד שהיא בעמדת הזינוק.
+
+Ours is at number 1. So one loop.
+שלנו במספר 1. אז לולאה אחת.
+
+Now it is top front left. This is the launch position.
+עכשיו היא למעלה מקדימה משמאל. זאת עמדת הזינוק.
+
+Bring it home: seven turns.
+מביאים אותה הביתה: שבעה סיבובים.
+
+The yellow-green-red corner is home.
+הפינה צהוב-ירוק-אדום בבית.
+
+Is your corner bottom front right? The loop doesn't come here,|so it doesn't go through the launch position.
+הפינה שלכם למטה מקדימה מימין? הלולאה לא מגיעה לשם,|ולכן היא לא עוברת בעמדת הזינוק.
+
+This move takes it straight home.
+המהלך הזה מביא אותה ישר הביתה.
+
+It is home. Step 2.1 is finished: go on with step 2.2.
+היא בבית. שלב 2.1 הסתיים: ממשיכים לשלב 2.2.
+
+# part5-step22.txt
+
+Step 2.2: the white-blue-red corner.
+שלב 2.2: הפינה לבן-כחול-אדום.
+
+The yellow-green-red corner is home already.
+הפינה צהוב-ירוק-אדום כבר בבית.
+
+The goal: the white-blue-red corner is home.|The white, the blue and the red centre meet bottom front right.
+המטרה: הפינה לבן-כחול-אדום בבית.|המרכזים הלבן, הכחול והאדום נפגשים למטה מקדימה מימין.
+
+Look for it on your cube. Is it home already? Then go to step 2.3.
+חפשו אותה בקובייה שלכם. היא כבר בבית? אז עברו לשלב 2.3.
+
+Its home is not in the loop. It is the last one like that.|So if this corner is not home, it must be in the loop.
+הבית שלה לא בלולאה. זאת הפינה האחרונה כזאת.|אז אם הפינה הזאת לא בבית, היא בטוח בלולאה.
+
+Its launch position is bottom front left. The loop brings it there,|and from there one move takes it home.
+עמדת הזינוק שלה היא למטה מקדימה משמאל. הלולאה מביאה אותה לשם,|ומשם מהלך אחד מביא אותה הביתה.
+
+The number says how many times to do the loop,|until the corner is at the launch position.
+המספר אומר כמה פעמים לעשות את הלולאה,|עד שהפינה בעמדת הזינוק.
+
+Ours is top back left, at number 1. So one loop.
+שלנו למעלה מאחור משמאל, במספר 1. אז לולאה אחת.
+
+Now it is bottom front left. This is the launch position. Bring it home.
+עכשיו היא למטה מקדימה משמאל. זאת עמדת הזינוק. מביאים אותה הביתה.
+
+Easy to remember: it is the loop, only each letter is the next one.|F becomes U, U becomes R, and R becomes F.
+קל לזכור: זאת הלולאה, רק שכל אות היא הבאה בתור.|במקום F באה U, במקום U באה R, ובמקום R באה F.
+
+It is home. Step 2.2 is finished.
+היא בבית. שלב 2.2 הסתיים.
+
+# part6-step23.txt
+
+Step 2.3: the yellow-blue-red corner. This is the easiest one.
+שלב 2.3: הפינה צהוב-כחול-אדום. זאת הקלה ביותר.
+
+Two corners are home already. The loop doesn't move them.
+שתי פינות כבר בבית. הלולאה לא מזיזה אותן.
+
+The goal: the yellow-blue-red corner is home.|The yellow, the blue and the red centre meet bottom back right.
+המטרה: הפינה צהוב-כחול-אדום בבית.|המרכזים הצהוב, הכחול והאדום נפגשים למטה מאחור מימין.
+
+Is it home already? Then go to step 2.4.|Not home? Then it must be in the loop.
+היא כבר בבית? אז עברו לשלב 2.4.|לא בבית? אז היא בטוח בלולאה.
+
+Its home is in the loop too, the first one like that.|So it needs no launch position: the loop itself brings it home.
+גם הבית שלה בלולאה, והיא הראשונה כזאת.|לכן היא לא צריכה עמדת זינוק: הלולאה עצמה מביאה אותה הביתה.
+
+The number says how many times to do the loop,|until the corner is home.
+המספר אומר כמה פעמים לעשות את הלולאה,|עד שהפינה בבית.
+
+Ours is top front left, at number 1. So one loop.
+שלנו למעלה מקדימה משמאל, במספר 1. אז לולאה אחת.
+
+It is home.
+היא בבית.
+
+Is your corner at another place? Then you need more loops.
+הפינה שלכם במקום אחר? אז צריך יותר לולאות.
+
+Here it is at number 2. So two loops.
+כאן היא במספר 2. אז שתי לולאות.
+
+The first loop.
+הלולאה הראשונה.
+
+The second loop.
+הלולאה השנייה.
+
+It is home. Step 2.3 is finished. Four loops are the most that you need.
+היא בבית. שלב 2.3 הסתיים. לכל היותר צריך ארבע לולאות.
+
+From now on, don't use the loop any more.|It would take this corner away from its home.
+מעכשיו לא משתמשים יותר בלולאה.|היא תוציא את הפינה הזאת מהבית.
+
+# part7-step24.txt
+
+Step 2.4: the last corner of the bottom layer.
+שלב 2.4: הפינה האחרונה בשכבה התחתונה.
+
+Three corners are home.
+שלוש פינות בבית.
+
+The goal: the white-green-red corner is home.|The white, the green and the red centre meet bottom front left.
+המטרה: הפינה לבן-ירוק-אדום בבית.|המרכזים הלבן, הירוק והאדום נפגשים למטה מקדימה משמאל.
+
+Is it home already? Then go to step 3. Not home?|Then it must be on top, for the other three are home.
+היא כבר בבית? אז עברו לשלב 3. לא בבית?|אז היא בטוח למעלה, כי שלוש האחרות בבית.
+
+We can't use the loop any more: it would move this corner,|the yellow-blue-red one, and that is home.
+בלולאה אי אפשר להשתמש יותר: היא תזיז את הפינה הזאת,|צהוב-כחול-אדום, והיא כבר בבית.
+
+So we use another loop, the top loop.|It moves only the three long corners on top.
+לכן משתמשים בלולאה אחרת, הלולאה העליונה.|היא מזיזה רק את שלוש הפינות הארוכות שלמעלה.
+
+The launch position is top back left. The top loop brings the corner there,|and from there one move takes it home.
+עמדת הזינוק היא למעלה מאחור משמאל. הלולאה העליונה מביאה את הפינה לשם,|ומשם מהלך אחד מביא אותה הביתה.
+
+The number says how many times to do the top loop,|until the corner is at the launch position.
+המספר אומר כמה פעמים לעשות את הלולאה העליונה,|עד שהפינה בעמדת הזינוק.
+
+Ours is top back right, at number 1. So one top loop: nine turns.
+שלנו למעלה מאחור מימין, במספר 1. אז לולאה עליונה אחת: תשעה סיבובים.
+
+Now it is top back left. This is the launch position.
+עכשיו היא למעלה מאחור משמאל. זאת עמדת הזינוק.
+
+Bring it home: ten turns.
+מביאים אותה הביתה: עשרה סיבובים.
+
+It is home, and the bottom layer is ready.
+היא בבית, והשכבה התחתונה מוכנה.
+
+Step 2 is finished. Only three corners are left.
+שלב 2 הסתיים. נשארו רק שלוש פינות.
+
+# part8-step3.txt
+
+Step 3: the top layer.
+שלב 3: השכבה העליונה.
+
+The bottom layer is ready. Hold the cube as before:|orange on top, white in front.
+השכבה התחתונה מוכנה. מחזיקים את הקובייה כמו קודם:|כתום למעלה, לבן מקדימה.
+
+The goal: the last three long corners are home, and the cube is solved.
+המטרה: שלוש הפינות הארוכות האחרונות בבית, והקובייה פתורה.
+
+They come home together.|So look at one corner only: the white-green-orange one.
+הן מגיעות הביתה ביחד.|אז הסתכלו רק על פינה אחת: לבן-ירוק-כתום.
+
+Its home is top front left, and that is in the top loop. So|it needs no launch position: the top loop itself brings it home.
+הבית שלה למעלה מקדימה משמאל, וזה בלולאה העליונה. לכן|היא לא צריכה עמדת זינוק: הלולאה העליונה עצמה מביאה אותה הביתה.
+
+The number says how many times to do the top loop,|until the corner is home.
+המספר אומר כמה פעמים לעשות את הלולאה העליונה,|עד שהפינה בבית.
+
+Ours is top back left, at number 1. So one top loop.
+שלנו למעלה מאחור משמאל, במספר 1. אז לולאה עליונה אחת.
+
+It is home, and with it the others. The cube is solved.
+היא בבית, ואיתה גם האחרות. הקובייה פתורה.
+
+Is your corner top back right? That is number 2: do the top loop twice.
+הפינה שלכם למעלה מאחור מימין? זה מספר 2: עשו את הלולאה העליונה פעמיים.
+
+The first time.
+הפעם הראשונה.
+
+The second time.
+הפעם השנייה.
+
+Solved.
+פתורה.
+
+That is the whole way: the shape, the bottom layer, the top layer.|The written guide and the cheat sheet are in the description.
+זאת כל הדרך: הצורה, השכבה התחתונה, השכבה העליונה.|המדריך הכתוב ודף העזר נמצאים בתיאור.
