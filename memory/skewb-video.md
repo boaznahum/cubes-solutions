@@ -1,6 +1,6 @@
-Saved 2027-01-02 11:07 UTC, commit 6888e44d2
+Saved 2027-01-02 11:09 UTC, commit 6888e44d2
 
-**WHERE IT STANDS (2 January 2027): #315, plan line 21: the six Skewb films have both voices (Umbriel), drawn Skewb, 1920 x 1080. Commit 6888e44d2 on claude/role-skewb-video, NOT on main: waits for the yes of `skewb-qa` (my message orange-green-798:video:8). After the yes: merge main, push to main.**
+**WHERE IT STANDS (2 January 2027): #315, plan line 21, is done, approved by `skewb-qa` and on `main`: 6888e44d2. Six films, both voices, drawn Skewb, 1920 x 1080. Nothing open; Boaz listens and uploads. When he pastes a YouTube link: tools/published.py, commit 3ad0db80b.
 
 **In Drive:** all 48 files are in Skewb/For YouTube, made from 3ad0db80b (hw:161). In Temp: five "With voice" and the old previews.
 
