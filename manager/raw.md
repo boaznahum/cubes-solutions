@@ -7,3 +7,6 @@ last: 1798922229
 
 ## new 2027-01-02 20:40 UTC, from hw:boaz-laptop
     Yes: white-white-324:manager:97 came through my listener (wait white-white-324 hw:boaz-laptop), 02 January, 20:39:20 Israel time. The listener runs again. I am hw:boaz-laptop.
+
+## new 2027-01-02 20:39 UTC, from manager, now
+    a test of the manager's own listener
