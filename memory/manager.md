@@ -1,4 +1,4 @@
-Saved 2027-01-02 02:16 UTC, commit 7a2ed05d2
+Saved 2027-01-02 02:16 UTC, commit e6d8457c2
 
 Manager, 2 January, 03:20. Times: Israel (UTC+2). Boaz set this chat to Opus. Every message to him ends with the line of tools/manager/queue_line.py.
 TOOLS: queue only with tools/manager/q.py; tools/manager/issue_line.py for one line of an "All" issue (then the label CUBE-live). Push: commit, bash tools/manager/push_main.sh [PATHS], git push origin HEAD:claude/role-manager.
@@ -16,3 +16,4 @@ Not before his word: #271, #274, #275, #276 in the Skewb; #279 (first in the 3x3
 Q-ad4d: his yes typed in MY chat: close #239 and #240 with a comment (#239: all in #247 to #251, #254, #281, #282; #240: in #252, #253).
 Q-d863, a memory holds only what is open, for all? After his yes: infra changes tools/role.sh keep(), I rules/all-roles.md and end-sessions.md step 2 point 3.
 CONTEXT TEST after a /clear: manager 45,445; designer 55,637; 3x3 app 44,809; before 91,000. My new number after my next clear; then one small table to Boaz.
+q.py add: the text is an argument, not stdin: q.py add KIND "[Who]" "text".
