@@ -1,4 +1,4 @@
-Saved 2027-01-02 17:04 UTC, commit 720a5414
+Saved 2027-01-02 17:14 UTC, commit 33462d2e
 
 Redi Barrel app, 2027-01-02, evening. Work order: the QA's blue-white-657:qa:37 (app follows the new guide).
 - DONE: app 1.1, commit e989594e on claude/role-redi-barrel-app (holds main and the guide branch). Waits for the QA's test.
@@ -11,3 +11,4 @@ Redi Barrel app, 2027-01-02, evening. Work order: the QA's blue-white-657:qa:37 
 - Looks: node tools/redi-barrel/app_look.cjs DIR [he] [320x568]. Tests: python3 apps/redi-barrel/test/qa.py, about 5 minutes, in the background.
 - After e989594e, the commit that the QA tests, the branch has one more: only the tool tools/redi-barrel/app_pages.mjs. To main goes the commit that the QA names.
 - Boaz asked for a preview: https://boaznahum.github.io/cubes-solutions/preview/redi-barrel-app/ (on main, made by tools/app-preview.sh, no page links to it). When the app is live: delete preview/redi-barrel-app. His comments on it: wait for them.
+- qa:39 APPROVED guide and app. 33462d2e holds its two small points, all tests good. The push to main was DENIED by auto mode; asked Boaz in chat. After his yes: git push origin HEAD:main (one push, flags stay), python3 test/qa.py live, commit to the QA, status to the manager. Then 1.2: infra's 'barrel' (721396eb6). No paid voice yet. Previews stay until Boaz has seen the live ones.
