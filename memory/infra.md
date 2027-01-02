@@ -1,4 +1,4 @@
-Saved 2027-01-02 06:13 UTC, commit 48bf37a94
+Saved 2027-01-02 06:16 UTC, commit 94a91a58c
 
 AFTER THE CLEAR, FIRST: run python3 tools/designer/context_look.py, write in your chat "Context after the clear: N tokens" (first step, and now), and send the same line to the manager: bash tools/manager/wake.sh add infra. Then take this line out of the memory. Begin no new work before Boaz says "go on".
 
@@ -15,7 +15,7 @@ AFTER THE CLEAR, FIRST: run python3 tools/designer/context_look.py, write in you
 
 **Live:** byhand.js takes many as an object (3aea220c3): 2x2 2.2, Skewb 1.36, bandaged 5x5 2.42, Bandaged 3x3 1.1, Polaris 2.7, 3x3 1.51. apps/shared/test/_slow.cjs APP: a new cube starts without cubes.json; repaired on the bandaged 5x5's branch before its 3.0. The tests for the bandaged 5x5 3.0 are on main (3.0 is live).
 
-**#312 is live** (rolled.js, 5903bf37e; the manager has the lines; the bandaged 5x5 gets it with 3.1, its QA's yes). **In work:** 0efe547f6, tests only (comments.cjs lines for #312), branch claude/role-infra-small, waits for the yes of 2x2-qa, then to_main.sh.
+**#312 is live** (rolled.js, 5903bf37e; the manager has the lines; the bandaged 5x5 gets it with 3.1, its QA's yes). Nothing of mine is in work.
 
 **Waits for Boaz:** Q-d4b5: the YouTube link of the 2x2 video(s), then tools/published.py add. Q-5936: soft zoom (#268) for the other apps, the 2x2 first? Q-9e3d: bandaged "What is left" (#80). #265 for the other apps.
 
