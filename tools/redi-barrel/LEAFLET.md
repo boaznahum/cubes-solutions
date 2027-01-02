@@ -121,6 +121,7 @@ The four recipes of the leaflet. Needs a clear rule for a middle edge that is in
 - **Two swapped** (he met it on his own barrel): the corners are flat, the middle layer is done, and exactly two have a wrong colour. **Two causes; look at the edges of the first layer:**
   - One of them isn't flat: it is exchanged with the other edge of its colour. Back to the first layer: take it out, bring the other one, then do the middle and the last layer again.
   - All four are flat: the last layer is aimed at the other side than the first. Nothing to undo: aim at the side of the first layer, and three or four are wrong.
+- **Boaz, holding the real barrel: "the edge cannot stick out human for t see difference".** So never say to him, or in the guide, that an edge sticks out, or "flat"/"round", as the way to find the wrong edge. The fix by colours alone (`leaflet_swap_fix.py`, side RIGHT): the two swapped edges at the top front and top left, then D' R L R' L' D (D = the bottom right corner; 3i 1 2 1i 2i 3). On the model all colours are correct after it, every time; the two edges of one colour are exchanged between the first and the last layer.
 - The recipe for one twisted corner is never needed: after the corners are flat they stay flat.
 
 ### Open
