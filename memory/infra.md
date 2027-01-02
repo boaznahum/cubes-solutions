@@ -1,8 +1,8 @@
-Saved 2027-01-02 15:51 UTC, commit 605ac7a66
+Saved 2027-01-02 18:13 UTC, commit 7ec0bef30
 
 AFTER THE CLEAR, FIRST: run python3 tools/designer/context_look.py, write in your chat "Context after the clear: N tokens" (first step, and now), and send the same line to the manager: bash tools/manager/wake.sh add infra. Then take this line out of the memory. Begin no new work before Boaz says "go on".
 
-**In work:** 1. #329: shared texts say "barrel": apps/shared/thing.js, branch claude/role-infra-thing, 721396eb6 (eight apps, new numbers), RESTS: Boaz stopped the Redi Barrel app on 2 January 16:45; redi-barrel-qa rings when it goes on. Then new version numbers if needed, its yes, to_main.sh, live look, tell redi-barrel-app (blue-white-657). manager:83 is reported. 2. ffcca75a4, claude/role-infra-small (3x3 tests: site.cjs, _auto.cjs sizes and speeds; all right): waits for the yes of 3x3-qa (asked in white-white-324, it is closed), then to_main.sh. 3. Don't delete claude/role-infra: #226 shows pictures from its history.
+**In work:** 1. #329 (thing.js, "barrel") is in the branch of redi-barrel-app, goes live with its 1.2. #334: switch for the hidden faces (settings.js shadows, set.sees; test shadows.cjs; Redi Barrel has it), branch claude/role-infra-shadow, asked redi-barrel-qa (infra:45); then the other seven apps take it. 2. ffcca75a4, claude/role-infra-small (3x3 tests: site.cjs, _auto.cjs sizes and speeds; all right): waits for the yes of 3x3-qa (asked in white-white-324, it is closed), then to_main.sh. 3. Don't delete claude/role-infra: #226 shows pictures from its history.
 
 **"Money" (manager:81) is done,** 5dbdd08ea: tools/paid_voice.py (guard PAID_VOICE=CUBE:CHARACTERS, ledger money/voice.tsv on the inbox branch), q.py money. hw can read Google's count of sentences (not characters, not the bill): January 1,713, December 11,295; passed on. Not tried yet with a real sentence. Then rest.
 
@@ -21,7 +21,7 @@ AFTER THE CLEAR, FIRST: run python3 tools/designer/context_look.py, write in you
 
 **Old red tests, the same on main:** #81 (bandaged 5x5), outlines.cjs (Skewb, both bandaged), menu.cjs (both bandaged), second_tap.cjs (bandaged 5x5), drawing, cubes.cjs (Bandaged 3x3), sideways.cjs (Polaris, Bandaged 3x3). Polaris "issue by issue": issues without a test, and #213 is timing.
 
-**Small, later:** 2x2 and 3x3 on the shared _auto.cjs; old paths in comments of apps/shared/pace.js and apps/skewb/test/features.cjs; the grey line cut off at 320 px; tools/cube-infra/link_tests.sh (never run), to_shared_photos.py, previews/infra are not on main; old worktrees (git worktree list).
+**Small, later:** old paths in comments of apps/shared/pace.js and apps/skewb/test/features.cjs; the grey line cut off at 320 px; old worktrees (git worktree list).
 
 **Good to know**
 - app.css of the bandaged 5x5 changed: apps/bandaged-5x5-step2/build/stamp.py. An app's qa.py has no --list.
