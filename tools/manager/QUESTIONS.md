@@ -12,7 +12,7 @@ The list makes itself: `bash tools/role.sh clears`. Write no lines here (2027-01
 
 ## Pending
 
-**[Cube infra]** Q-5936 (1 January, 09:32) The smooth zoom (#271): shall infra build it for the others, the 2x2 first, you look, then the rest one by one? It fits the 2x2 (easiest), both bandaged cubes and the Skewb (most work); the Polaris has its own. Only after 1.43 is live. Yes or no.
+Nothing.
 
 ## The queue: answers, notifications, questions, tasks
 
