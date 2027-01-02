@@ -30,7 +30,7 @@ The list makes itself: `bash tools/role.sh clears`. Write no lines here (2027-01
 
 3u. *Question.* **[All sessions]** Q-d863 (1 January, 14:48) You said in the 3x3 guide's chat that the saved memory of a session should hold only what is open, and be empty when all work is done. For all sessions, or only for the 3x3 guide? My suggestion: for all.
 
-3s. *Question.* **[Bandaged 5x5 app]** Q-4876 (1 January, 14:33) Its yellow cross follows the 3x3 guide. Shall its Beginner, too, use only `F U R U' R' F'` for all cases, as in the 3x3 (#278)? Yes or no. Its team is closed.
+3s. *Question.* **[Bandaged 5x5 app]** Q-4876 (1 January, 14:33) Its yellow cross follows the 3x3 guide. Shall its Beginner, too, use only `F U R U' R' F'` for all cases, as in the 3x3 (#278)? Yes or no. Its team is closed. (2 January: the team built it in the night, app 3.0. Keep it, or take it back?)
 
 3q. *Question.* **[All cubes]** Q-ea3d (1 January, 14:12) Arrows that show only the piece you follow, not all the pieces that the sequence moves (as in #277): also in the 3x3 step 4b (the swap moves corners too), the 3x3 app steps 2 and 6, the pictures of the cases in the Bandaged 3x3 guide, and a little in the 2x2 app. Shall they show all the pieces too, or stay? My suggestion: step 4b of the 3x3 first, the others stay. The same for the outlines: the loop of the Bandaged 3x3 moves five corners, and only the one of the step has a pink outline. All five, or stay?
 
