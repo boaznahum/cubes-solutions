@@ -83,6 +83,19 @@ assert see("R L F2 U' B")[1] == set() and len(re.findall('OLL parity|PLL parity'
 print('all right')
 
 
+def written(path):
+    """Every sequence of three turns or more on a page of ours, written out"""
+    html = open(os.path.join(ROOT, 'guides', path), encoding='utf-8').read(); text = re.findall(r'<(?:code|pre|b|span)[^>]*>([^<]*)</', re.sub(r'<br ?/?>', ' ', html))
+    for t in text:
+        t = ' '.join(t.replace('&#39;', "'").replace('’', "'").split())
+        if re.fullmatch(r"(?:[UDLRFBudlrfb]w?['2]? ){2,}[UDLRFBudlrfb]w?['2]?", t): yield t
+for sheet in ('4x4/cheat-sheet.html', '4x4/cheat-sheet-bw.html'):
+    if not os.path.exists(os.path.join(ROOT, 'guides', sheet)): continue
+    guides = set(written('4x4/index.html')) | set(written('beginner-3x3/index.html')) | {"R' D' R D"}; mine = list(written(sheet))
+    for need in (ROW, PIECE, TURN, PAIR, A, A_LONG, B, B_CORNERS): assert need in mine, (sheet, 'missing', need)
+    assert set(mine) <= guides, (sheet, 'not in the guides', set(mine) - guides); print(f'ok  {sheet}: {len(mine)} sequences, letter by letter those of the guides')
+
+
 def colours_after(text, places):
     """To hold a picture against: the colours at these places, each (x, y, z) with the sticker's own side at 4 or -4"""
     c = play(start(), text); name = dict(U='yellow', D='white', F='blue', B='green', R='red', L='orange')

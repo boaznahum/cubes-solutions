@@ -19,7 +19,7 @@ Gives a session its role, ends and starts the sessions of a cube, and holds the 
 | **B.** end the sessions of a cube, or one; "prepare to shut down" | `references/end-sessions.md` |
 | **C.** start the sessions of a cube, or one; the designer, infra, the auditor | `references/start-sessions.md` |
 | **D.** prove that they all reach each other | `references/proof.md` |
-| **E.** "show all roles", "session list" | `references/show-roles.md` |
+| **E.** "show all roles", "list of roles", "session list" | `references/show-roles.md` |
 | **F.** too many sessions, close idle ones, is a call to Boaz needed | `references/places.md` |
 
 Boaz's words don't say which job: ask once, with buttons: "What shall I do?" → **Take a role** · **End the sessions of a cube** · **Start the sessions of a cube** · **Close idle sessions**. He remembers no ids: you ask.

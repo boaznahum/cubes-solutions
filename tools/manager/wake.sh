@@ -31,7 +31,7 @@ now_is() { get; old=$(git show "$ref:$file" 2>/dev/null); }
 
 case $1 in
 add)
-  from=$2; [[ $from =~ ^[a-z0-9-]+$ ]] || { echo "bash tools/manager/wake.sh add YOUR-ROLE < message.md"; exit 2; }
+  from=$(shown "$(norm "$2")"); [[ $from =~ ^[a-z0-9:-]+$ ]] || { echo "bash tools/manager/wake.sh add YOUR-ROLE < message.md"; exit 2; }
   id=$from ring=""
   case $3 in "") ;; --now) from="$from, now" ring=1 ;; --boaz) from="$from, Boaz, now" ring=1 ;; *) echo "unknown: $3 (--now or --boaz)" >&2; exit 2 ;; esac
   block=$(sed 's/^/    /'); [ -n "${block// /}" ] || { echo "no message"; exit 1; }

@@ -15,7 +15,7 @@
 </head>
 <body class="numbered">
 <main class="whole-moves">
-  <div class="crumb"><img class="logo" src="../assets/logo/logo-round-96.png" width="28" height="28" alt=""><a href="../">← All puzzles</a></div>
+  <div class="crumb"><img class="logo" src="../assets/logo/logo-round-96.png" width="28" height="28" alt=""><a href="../">← All puzzles</a><a class="print-btn" href="cheat-sheet-bw.html">B&amp;W cheat</a><a class="print-btn" href="cheat-sheet.html">Cheat sheet</a></div>
   <h1>4x4 Cube: Beginner's Method (Reduction)</h1>
   <p class="credit"><strong>Credit.</strong> The method and its sequences are the ones in the solver <a href="https://github.com/boaznahum/cubesolve">cubesolve</a>. Also used: Ruwix, <a href="https://ruwix.com/twisty-puzzles/4x4x4-rubiks-cube-rubiks-revenge/">4x4 cube</a> and <a href="https://ruwix.com/twisty-puzzles/big-cubes-nxnxn-solution/">big cubes</a>.</p>
   <p class="lead">If you can solve a 3x3, you can solve a 4x4. You make the centres, then you join the edges in pairs, and then it turns like a 3x3. Two cases can come up that a 3x3 never shows. Each has one short sequence.</p>
@@ -29,6 +29,7 @@
   <nav class="toc-box" id="contents" aria-labelledby="contents-title">
   <h2 id="contents-title">Contents</h2>
   <ol class="toc">
+    <li><a href="#cheat-sheet">Cheat sheet: all sequences on one page, to print</a></li>
     <li><a href="#pieces">The pieces</a></li>
     <li><a href="#notation">Notation</a></li>
     <li><a href="#story">The story</a></li>
@@ -49,6 +50,11 @@
     <li><a href="#sources">Sources</a></li>
   </ol>
   </nav>
+
+  <h2 id="cheat-sheet">Cheat sheet</h2>
+  <p>All sequences on one printable page, with pictures: <a href="cheat-sheet.html"><strong>open the cheat sheet</strong></a>, then print it from your browser.</p>
+  <p>For a black-and-white printer, one page too: <a href="cheat-sheet-bw.html"><strong>black-and-white cheat sheet</strong></a>. Letters stand for the colours, and grey pieces don't matter.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="pieces">The pieces</h2>
   <figure>
@@ -103,8 +109,8 @@
   <p>Are the pieces at the back? <a href="../big-cubes/#centre-side">Bring them to the bottom first</a>.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <ul>
-    <li><strong>At first, a whole row:</strong> <code>l' F2 l</code>. The row at the bottom in the layer <code>l</code> and the upright row in front in the layer <code>r</code> change places. It breaks edges, so use it only in this step.</li>
-    <li><strong>Later, one piece:</strong> <code>l' F r F' l F r' F'</code>. The piece at the front left of the bottom centre goes to the upper left of the front centre. Three centre pieces move, and nothing else.</li>
+    <li><strong>At first, a whole row:</strong> <span data-case="centre-row"><code>l' F2 l</code></span>. The row at the bottom in the layer <code>l</code> and the upright row in front in the layer <code>r</code> change places. It breaks edges, so use it only in this step.</li>
+    <li><strong>Later, one piece:</strong> <span data-case="centre-one"><code>l' F r F' l F r' F'</code></span>. The piece at the front left of the bottom centre goes to the upper left of the front centre. Three centre pieces move, and nothing else.</li>
   </ul>
   <figure>
     <picture><source media="(min-width: 700px), print" srcset="img/centres-one-wide.svg?v=0102b"><img src="img/centres-one.svg?v=0102b" alt="Before: a white piece at the upper left of the front centre, a blue one at the front left of the bottom centre, with an arrow from the blue one to its place in front. After: the front centre is blue"></picture>
@@ -125,8 +131,8 @@
   <ol>
     <li>Hold an edge that isn't joined at the front left. Its upper piece says the two colours.</li>
     <li>Find the other piece with these two colours. Bring it to the front right with outer turns. The front left stays.</li>
-    <li>Look at the front. Is the colour of that piece there the same as on the upper piece at the left? If not, do <code>R F' U R' F</code> first.</li>
-    <li>Slice, flip, slice back: <code>d R F' U R' F d'</code>. The pair at the front left is joined.</li>
+    <li>Look at the front. Is the colour of that piece there the same as on the upper piece at the left? If not, do <span data-case="edge-flip"><code>R F' U R' F</code></span> first.</li>
+    <li>Slice, flip, slice back: <span data-case="edge-pair"><code>d R F' U R' F d'</code></span>. The pair at the front left is joined.</li>
   </ol>
   <figure>
     <picture><source media="(min-width: 700px), print" srcset="img/pairs-join-wide.svg?v=0102b"><img src="img/pairs-join.svg?v=0102b" alt="Before: at the front left and at the front right the two pieces don't match; the lower left one and the upper right one change places. After: both pairs are joined"></picture>
@@ -175,7 +181,7 @@
   <h3 id="flipped-do">What to do</h3>
   <ol>
     <li>Turn <code>U</code> until a pair that doesn't face up is at the top front.</li>
-    <li>Do <code>r'</code> and <code>U2</code> four times, and <code>r'</code> once more: <code>r' U2 r' U2 r' U2 r' U2 r'</code></li>
+    <li>Do <code>r'</code> and <code>U2</code> four times, and <code>r'</code> once more: <span data-case="flipped"><code>r' U2 r' U2 r' U2 r' U2 r'</code></span></li>
     <li>Four pairs are apart now: top front, top back, bottom front and bottom back. The centres and the corners have stayed. Join the four as in <a href="#pairs">step 2</a>.</li>
     <li>Do <a href="#like-3x3">step 3</a> once more from its start.</li>
   </ol>
@@ -193,8 +199,8 @@
 
   <h3 id="flipped-advanced">Advanced: keep everything</h3>
   <p>This one is longer and has no pattern, but only the top front pair turns over. Everything else stays. Hold the cube in the same way, and do:</p>
-  <pre>r' U2 l F2 l' F2 r2 U2
-r U2 r' U2 F2 r2 F2</pre>
+  <div data-case="flipped-long"><pre>r' U2 l F2 l' F2 r2 U2
+r U2 r' U2 F2 r2 F2</pre></div>
   <figure>
     <picture><source media="(min-width: 700px), print" srcset="img/flipped-advanced-wide.svg?v=0102b"><img src="img/flipped-advanced.svg?v=0102b" alt="Before: the top front pair doesn't face up. After: it does, and everything else is as it was"></picture>
     <figcaption>Only the pink pair has turned over.</figcaption>
@@ -223,7 +229,7 @@ r U2 r' U2 F2 r2 F2</pre>
   <h3 id="swap-do">What to do</h3>
   <ol>
     <li>Keep yellow on top. Any side can be in front.</li>
-    <li>Do <code>r2 U2 r2 Uw2 r2 Uw2 U2</code>. Only half turns, so there is no direction to remember. The top front pair and the top back pair change places, and nothing else.</li>
+    <li>Do <span data-case="corner-swap"><code>r2 U2 r2 Uw2 r2 Uw2 U2</code></span>. Only half turns, so there is no direction to remember. The top front pair and the top back pair change places, and nothing else.</li>
     <li>Go back to step 4b of the 3x3 guide, <a href="../beginner-3x3/#yellow-cross-4b-the-cross-s">the cross's side colours</a>, and go on from there. This time the corners come right.</li>
   </ol>
   <figure>
@@ -237,7 +243,7 @@ r U2 r' U2 F2 r2 F2</pre>
   </figure>
   <p>If you solve the last layer in another way, you may see two opposite pairs swapped and the corners right. The same sequence solves that at once.</p>
   <figure class="one">
-    <img src="img/swap-pairs.svg?v=0102b" alt="From above: the corners are right, the front and the back pair must change places">
+    <img src="img/swap-pairs.svg?v=0102c" alt="From above: the corners are right, the front and the back pair must change places">
     <figcaption>Two opposite pairs swapped, with the corners right.</figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>

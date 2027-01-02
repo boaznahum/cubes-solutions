@@ -7,7 +7,7 @@ When the roles can't be read, nothing is refused.
 import json, os, re, subprocess, sys
 
 BRANCH = "claude/step2-video-inbox"
-RING = r"inbox: background queue, from [a-z0-9-]{1,40}"
+RING = r"inbox: background queue, from [a-z0-9:-]{1,40}"
 
 
 def git(*args):

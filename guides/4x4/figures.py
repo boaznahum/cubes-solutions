@@ -6,7 +6,7 @@
 NAME.svg is for a phone, 360 wide; NAME-wide.svg, where there is one, for a computer and paper. Grey doesn't matter. Pink, and cyan for a
 second one: the pair or piece of which the page speaks. Purple arrows: where a piece goes. The icon is a solved 4x4 with the top front pair flipped, drawn as the one of the big cubes."""
 import importlib.util, json, math, os, sys
-from model import CORNERS, DIAGONAL, FLIPPED, FLIPPED_LONG, HERE, NEIGHBOURS, PAIR, SWAP, big, cube as played, flat, inverse
+from model import CORNERS, DIAGONAL, FLIP, FLIPPED, FLIPPED_LONG, HERE, NEIGHBOURS, PAIR, SWAP, big, cube as played, flat, inverse
 
 OUT = os.path.join(HERE, 'img')
 LOOK = json.load(open(os.path.join(HERE, '../big-cubes/look.json')))
@@ -18,11 +18,14 @@ FAR = 1.583                 # how far out a hidden face floats, in cubes: as in 
 NAME_AT = {'left': (1, 2.55), 'back': (-1, 2.55), 'bottom': (-2.35, 1.8)}      # the name of a hidden face, from its middle, as in the 3x3 guide
 C30 = math.cos(math.radians(30))
 PINK, CYAN, PURPLE = '#ff2bd6', '#19c8f5', '#8f35e6'
+BW = False                  # True while a picture of the black-and-white sheet is drawn: letters for colours, a dashed line for cyan
+LETTER = {'yellow': 'Y', 'white': 'W', 'blue': 'B', 'green': 'G', 'red': 'R', 'orange': 'O'}
 STYLE = """<style>
 .ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.muted{fill:#6b6a64}.arrow{stroke:#1f62c8;fill:none}.head{fill:#1f62c8}.rule{stroke:#c9c7c0}
 text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 @media screen and (prefers-color-scheme: dark){.ink{fill:#ecebe6}.muted{fill:#a6a49b}.arrow{stroke:#8fb6f0}.head{fill:#8fb6f0}.rule{stroke:#55534c}}
 </style>"""
+STYLE_BW = STYLE.split('@media')[0].replace('#6b6a64', '#1f1f1c') + '</style>'         # that sheet is white in the dark too
 
 
 def load(name, path, model=None):
@@ -46,7 +49,7 @@ class Fig:
                    f'<path d="M{x1},{y1} L{bx - 10 * v:.1f},{by + 10 * u:.1f} L{bx + 10 * v:.1f},{by - 10 * u:.1f} Z" class="head"/>')
     def save(s, name):
         with open(os.path.join(OUT, name), 'w') as f:
-            f.write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {s.w:.0f} {s.h:.0f}" role="img" aria-label="{s.label}">{STYLE}' + '\n'.join(s.p) + '</svg>\n')
+            f.write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {s.w:.0f} {s.h:.0f}" role="img" aria-label="{s.label}">{STYLE_BW if BW else STYLE}' + '\n'.join(s.p) + '</svg>\n')
         print('img/' + name, flush=True)
 
 
@@ -77,9 +80,22 @@ def draw(f, n, seen, hidden, ox, oy, s):
         polygon(f, pts, f'fill="{HEX[colour]}" class="ln" stroke-width="1"')
 
 
+def draw_bw(f, n, seen, hidden, ox, oy, s):
+    """The same cube for a black-and-white printer: white with the letter of its colour, or grey"""
+    for p, way, colour in seen:
+        i = next(k for k in range(3) if way[k]); u, v = [k for k in range(3) if k != i]; far = n * FAR if way not in VIEW else n / 2; pts = []
+        for du, dv in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+            q = [x / 2 for x in p]; q[i] = way[i] * far; q[u] += du * .48; q[v] += dv * .48; pts.append(proj(q, ox, oy, s))
+        polygon(f, pts, f'fill="{"#c9c9c9" if colour == "grey" else "#ffffff"}" stroke="#222222" stroke-width="1" stroke-linejoin="round"')
+        if colour != 'grey': letter(f, sum(x for x, _ in pts) / 4, sum(y for _, y in pts) / 4, colour, .62 * s)
+
+
+def letter(f, x, y, colour, size): f.p.append(f'<text x="{x:.1f}" y="{y + .36 * size:.1f}" font-size="{size:.1f}" text-anchor="middle" style="fill:#000000;font-weight:600">{LETTER[colour]}</text>')
+
+
 def whole(f, c, ox, oy, s, grey=lambda c, home, here: False, hidden=(), pink=(), cyan=(), front=True):
     """A cube with its hidden faces, their names, "front", and the pairs ('UF') or pieces (a small cube) in pink and in cyan."""
-    n = c.n; draw(f, n, fills(c, grey, hidden), hidden, ox, oy, s); small = 13 if s > 18 else 11
+    n = c.n; (draw_bw if BW else draw)(f, n, fills(c, grey, hidden), hidden, ox, oy, s); small = 13 if s > 18 else 11
     for h in hidden:
         x, y = proj([k * n * FAR for k in HIDDEN[h]], ox, oy, s); dx, dy = NAME_AT[h]; f.text(x + dx * s, y + dy * s + 5, h, small, 'muted')
     x, y = proj((0, -n / 2, n / 2), ox, oy, s); f.text(x - .55 * s, y + .55 * s + 9, 'front', small, 'muted')
@@ -114,22 +130,24 @@ def outline(f, what, n, ox, oy, s, hidden, colour=PINK):
         shapes.append([a[(k + 1 + t) % 4] for t in range(4)] + [b[(m + turn * t) % 4] for t in (1, 2)])
     else: shapes += [side(w, h) for w in seen]
     shapes += [side(w, n * FAR) for w in ways if w in [HIDDEN[x] for x in hidden]]
-    thin = .72 if s < 18 else 1
+    thin = .6 if BW else .72 if s < 18 else 1
     for pts in shapes:
-        for c, w in (('#ffffff', 6.5), (colour, 4)): polygon(f, [proj(q, ox, oy, s) for q in pts], f'fill="none" stroke="{c}" stroke-width="{w * thin:.1f}" stroke-linejoin="round"')
+        for c, w in (('#ffffff', 6.5), ('#000000' if BW else colour, 4)):
+            dash = ' stroke-dasharray="5 3.5"' if BW and w == 4 and colour == CYAN else ''
+            polygon(f, [proj(q, ox, oy, s) for q in pts], f'fill="none" stroke="{c}" stroke-width="{w * thin:.1f}" stroke-linejoin="round"{dash}')
 
 
 def way_arrow(f, a, b, w=5, bow=0.0, both=False):
     """Purple, from a to b on the paper; bow: how far its middle is pulled to the left of a -> b; both: a head at each end. As in the 3x3 guide."""
     (x0, y0), (x1, y1) = a, b; d = math.hypot(x1 - x0, y1 - y0); qx, qy = (x0 + x1) / 2 + (y1 - y0) / d * bow, (y0 + y1) / 2 - (x1 - x0) / d * bow
-    hl, heads, ends = 2.7 * w, [], [a, b]
+    hl, heads, ends, ink = 2.7 * w, [], [a, b], '#000000' if BW else PURPLE
     for i in (0, 1) if both else (1,):
         x, y = ends[i]; t = math.atan2(y - qy, x - qx)
         heads.append('M' + ' L'.join(f'{x + k * math.cos(t + e):.1f},{y + k * math.sin(t + e):.1f}' for k, e in ((0, 0), (hl, 2.6), (hl, -2.6))) + ' Z')
         ends[i] = x - .75 * hl * math.cos(t), y - .75 * hl * math.sin(t)
     line = f'<path d="M{ends[0][0]:.1f},{ends[0][1]:.1f} Q{qx:.1f},{qy:.1f} {ends[1][0]:.1f},{ends[1][1]:.1f}" fill="none" stroke-linecap="round" '
     f.p.append(line + f'stroke="#ffffff" stroke-width="{w + 3}"/>' + ''.join(f'<path d="{h}" fill="#ffffff" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>' for h in heads)
-               + line + f'stroke="{PURPLE}" stroke-width="{w}"/>' + ''.join(f'<path d="{h}" fill="{PURPLE}"/>' for h in heads))
+               + line + f'stroke="{ink}" stroke-width="{w}"/>' + ''.join(f'<path d="{h}" fill="{ink}"/>' for h in heads))
 
 
 def middle(p, way, n, ox, oy, s, far=None):
@@ -176,8 +194,11 @@ def above_3x3(T, st):
 
 def above(f, view, x, y, size):
     """The yellow alone, or all colours; the top row of each side lies round the top. (x, y): the top left corner of the yellow side"""
-    n, top, rim = view; c = size / n; g = 9
-    box = lambda x, y, w, h, yellow: f.p.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="3" fill="{HEX[yellow if isinstance(yellow, str) else "yellow" if yellow else "grey"]}" class="ln" stroke-width="1.1"/>')
+    n, top, rim = view; c = size / n; g = 15 if BW else 9
+    def box(x, y, w, h, yellow):
+        colour = yellow if isinstance(yellow, str) else 'yellow' if yellow else 'grey'; fill = HEX[colour] if not BW else '#c9c9c9' if colour == 'grey' else '#ffffff'
+        f.p.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="3" fill="{fill}" class="ln" stroke-width="1.1"/>')
+        if BW and colour != 'grey': letter(f, x + w / 2, y + h / 2, colour, min(.55 * max(w, h), .9 * min(w, h)))
     for (i, j), yellow in top.items(): box(x + i * c + 1, y + j * c + 1, c - 2, c - 2, yellow)
     for (side, k), yellow in rim.items():
         if side in 'FB': box(x + k * c + 1, y + size + 3 if side == 'F' else y - 3 - g, c - 2, g, yellow)
@@ -388,8 +409,92 @@ def swap_steps():
 
 def swap_pairs():
     goes(played(SWAP), 'UF', 'UB'); goes(played(SWAP), 'UB', 'UF')
-    f = Fig(360, 210, 'The top from above: the corners are right, the front and the back pair must change places'); above(f, above_colours(played(SWAP)), 117, 18, 126)
-    way_arrow(f, (180, 18 + 15), (180, 18 + 111), 5, 0, True); f.text(180, 170, 'front', 12, 'muted'); f.text(180, 190, 'two opposite pairs swapped', 14); f.save('swap-pairs.svg')
+    f = Fig(360, 178, 'The top from above: the corners are right, the front and the back pair must change places'); above(f, above_colours(played(SWAP)), 117, 18, 126)
+    way_arrow(f, (180, 18 + 15), (180, 18 + 111), 5, 0, True); f.text(180, 170, 'front', 12, 'muted'); f.save('swap-pairs.svg')
+
+
+# ---- the cheat sheets ----------------------------------------------------------------------------------------------------
+SHEET = {}                                                    # name -> (width, height, what it says, what draws it)
+
+
+def sheet(name, w, h, label):
+    def keep(draw_it): SHEET[name] = w, h, label, draw_it; return draw_it
+    return keep
+
+
+def sheets(names=()):
+    """img/cheat-NAME.svg in colour and img/bw/cheat-NAME.svg with letters: the same state, the same marks"""
+    global BW
+    for name in names or SHEET:
+        w, h, label, draw_it = SHEET[name]
+        for BW in (False, True): f = Fig(w, h, label); draw_it(f); f.save(f'{"bw/" if BW else ""}cheat-{name}.svg')
+        BW = False
+
+
+def short(a, b, off):
+    """From a to b, but both ends this much nearer to each other: the letters under them stay free"""
+    d = math.hypot(b[0] - a[0], b[1] - a[1]); u, v = (b[0] - a[0]) / d * off, (b[1] - a[1]) / d * off; return (a[0] + u, a[1] + v), (b[0] - u, b[1] - v)
+
+
+def sheet_centre(f, q, pieces, places):
+    """One or two centre pieces at the bottom that q brings to the front; a round trip, so the state before is the solved one turned back"""
+    c = played(inverse(q)); assert {now(played(q), p) for p in pieces} == set(places), q; at, s = (85, 88), 20
+    whole(f, c, *at, s, lambda c, home, here: kind(home) != 1 or here[1] == 3 or here[0] == 3, ('bottom',), pieces, places)
+    mean = lambda ps, way, far: tuple(sum(v) / len(ps) for v in zip(*(middle(p, way, 4, *at, s, far) for p in ps)))
+    way_arrow(f, *short(mean(pieces, (0, -1, 0), 4 * FAR), mean(places, (0, 0, 1), None), 11), 4.5, -1.6 * s)
+
+
+@sheet('row', 170, 262, 'Two blue pieces in a row at the bottom go to the front, where two white ones stand upright')
+def _(f): sheet_centre(f, "l' F2 l", [(-1, -3, 1), (-1, -3, -1)], [(1, 1, 3), (1, -1, 3)])
+
+
+@sheet('one', 170, 262, 'The blue piece at the front left of the bottom centre goes to the upper left of the front centre')
+def _(f): sheet_centre(f, "l' F r F' l F r' F'", [(-1, -3, 1)], [(-1, 1, 3)])
+
+
+def sheet_pair(f, q, more, pink, cyan, way=None):
+    """Front left and front right, both open. Before q: the cube that `more` makes of a done one"""
+    c = played(more); sides = pair('FL') + pair('FR'); assert c.broken() == ['FL', 'FR']; x, y, s = at = 148, 130, 20
+    whole(f, c, *at, lambda c, home, here: kind(home) == 3 or kind(home) == 2 and here not in sides, ('left',), pink, cyan)
+    if way: assert now(played(q), way[0]) == way[1]; way_arrow(f, *short(*(middle(p, (0, 0, 1), 4, *at) for p in way), 10), 4.5, -1.1 * s)
+
+
+@sheet('flip', 222, 226, 'The edge at the front right has another colour in front than the upper piece at the front left')
+def _(f):
+    q = f'{inverse(PAIR)} {inverse(FLIP)}'; c = played(q); front = lambda c, p: next(col for (at, (a, d)), col in zip(c.places, c.colours()) if at == p and (a, d) == (2, 1))
+    assert front(c, (3, 1, 3)) != front(c, (-3, 1, 3)) and front(played(f'{q} {FLIP}'), (3, 1, 3)) == front(c, (-3, 1, 3)); sheet_pair(f, FLIP, q, ['FR'], [])
+
+
+@sheet('pair', 222, 226, 'The upper piece at the front right goes to the lower place at the front left')
+def _(f): sheet_pair(f, PAIR, inverse(PAIR), [(3, 1, 3)], [(-3, -1, 3)], ((3, 1, 3), (-3, -1, 3)))
+
+
+def sheet_above(f, views, ways=False):
+    size, step = 118, 166
+    for k, (view, text) in enumerate(views):
+        x = 24 + k * step; above(f, above_colours(view) if ways else view, x, 24, size); f.text(x + size / 2, 24 + size + 33, 'front', 12, 'muted'); f.text(x + size / 2, 24 + size + 52, text, 15)
+        if ways: corner_ways(f, view, x, 24, size)
+
+
+@sheet('flipped-see', 332, 202, 'The top from above, special case A: one yellow pair faces up, or three')
+def _(f):
+    T = load('model_3x3', '../beginner-3x3/model.py'); one, three = above_4x4(played(f"{FLIPPED_LONG} U2 {T.FUR}")), above_4x4(played(FLIPPED_LONG))
+    assert [len(up(v)) for v in (one, three)] == [1, 3]; sheet_above(f, [(one, 'one'), (three, 'three')])
+
+
+@sheet('swap-see', 332, 202, 'The top from above, special case B: two corners are in their places, the other two must change places, side by side or diagonal')
+def _(f):
+    two = played(NEIGHBOURS), played(DIAGONAL); assert all(4 - sum(v != 'turned' for v in c.moved()['corner'].values()) == 2 for c in two); sheet_above(f, [(c, 'two') for c in two], True)
+
+
+@sheet('flipped-do', 160, 186, 'The top front pair does not face up')
+def _(f): goes(played(FLIPPED_LONG), 'UF', 'UF'); whole(f, played(FLIPPED_LONG), 80, 86, 20, no_top_corners, (), ['UF'])
+
+
+@sheet('swap-do', 222, 226, 'The top front pair and the top back pair change places')
+def _(f):
+    goes(played(SWAP), 'UF', 'UB'); goes(played(SWAP), 'UB', 'UF'); whole(f, played(), 74, 130, 20, no_top_corners, ('back',), ['UF'], ['UB'])
+    way_arrow(f, proj((0, 2, 1.5), 74, 130, 20), proj((0, 2, -1.5), 74, 130, 20), 4.5, 0, True)
 
 
 def icon():
@@ -399,11 +504,11 @@ def icon():
 
 PICTURES = {'pieces': pieces, 'notation': notation, 'story': story, 'centres-goal': centres_goal, 'centres-one': centres_one, 'pairs-goal': pairs_goal, 'pairs-join': pairs_join,
             'like-3x3': like_3x3, 'flipped-see': flipped_see, 'flipped-do': flipped_do, 'flipped-steps': flipped_steps, 'flipped-advanced': flipped_advanced,
-            'swap-see': swap_see, 'swap-do': swap_do, 'swap-steps': swap_steps, 'swap-pairs': swap_pairs, 'icon': icon}
+            'swap-see': swap_see, 'swap-do': swap_do, 'swap-steps': swap_steps, 'swap-pairs': swap_pairs, 'icon': icon, 'sheets': sheets}
 
 
 def main(names=()):
-    os.makedirs(OUT, exist_ok=True)
+    os.makedirs(os.path.join(OUT, 'bw'), exist_ok=True)
     for name in names or PICTURES: PICTURES[name]()
 
 
