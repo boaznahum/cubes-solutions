@@ -1,16 +1,11 @@
-Saved 2027-01-02 06:17 UTC, commit 405c64ea3
+Saved 2027-01-02 06:21 UTC, commit ff9684713
 
 **State (2 Jan 2027, 08:15 Israel time):** the QA's job: lines 1 to 12 of `tools/skewb/PLAN.md` (orange-green-798:qa:94), one version 2.0, **no push to main before its full test and yes**. All 12 lines are built on `claude/role-skewb-app`, version 2.0. Live is 1.36 or newer (infra pushed the rolling text, #312: `rolled.js`).
 
-**Where I am:** the first run of `test/qa.py` was 85 ok, 8 WRONG:
-- `view.cjs` ("unknown move undefined"): the test hands `show()` a turning without `name: m`; add it.
-- `features` (reduced motion) and `turns.cjs` (twice): they expect the first page to turn by itself; the two corners (SHOW) moved into the introduction, `#learn=puzzle.two`. Change the tests to look there, don't bend them.
-- `_auto.cjs`, "the cube is as large as before" at 667x331, 844x390, 1200x800: look why (the canvas fills its box now; how the 2x2 passes).
-- "list of the voice": the new sentences have no number in `tools/skewb/voice/SENTENCES.md` (`sentences_page.mjs` lists them with 0: give each its place).
-- `comments.cjs issues`: the QA's file (line 13), don't edit. "common page": cells of other apps, mostly.
-**Then:** merge main (conflict in version.js, notes.js, app.js: keep 2.0, and take `rolled.js`), `test/real_voice.cjs` in parts (`PART="en beginner"` ...; it was never run to its end; "lessons" is a new part), the failed tests again, then tell the QA the commit, the issues, what to look at.
+**Where I am:** main is merged, the failures of the first full run are repaired (commit ff9684713: view, features, turns, size of the Skewb in the shared `_auto.cjs`, voice list). Running: full `test/qa.py` on ff9684713 in the worktree `scratchpad/qa`, output `scratchpad/qa.txt`. Known, not mine: `comments.cjs` (the QA's), "common page" cells of other apps.
+**Then:** `test/real_voice.cjs` in parts (`PART="en beginner"`, "en lessons", ...; never run to its end), then tell the QA the commit, the issues, what to look at.
 
-**To tell the QA:** a ready Skewb opens without the introduction (as the 2x2). Zoom, signs, arrows, lessons: pictures with `test/pages_look.cjs OUT.png c05 21.0 31.0a [he] [320x568]`. Not checked by anybody: a real phone, the Hebrew clips by ear. My `_settings.cjs` line for the skewb is in `apps/shared/test/`. `comments.cjs` runs my tests by name: view, zoom, script, signs, tutorial.cjs, lesson.mjs.
+**To tell the QA:** a ready Skewb opens without the introduction (as the 2x2). Zoom, signs, arrows, lessons: pictures with `test/pages_look.cjs OUT.png c05 21.0 31.0a [he] [320x568]`. Not checked by anybody: a real phone, the Hebrew clips by ear. My lines for the skewb in `apps/shared/test/`: `_settings.cjs`, and its sizes in `_auto.cjs` (281, 362, 608). `comments.cjs` runs my tests by name: view, zoom, script, signs, tutorial.cjs, lesson.mjs.
 
 **New files:** `src/view.js`, `signs.js`, `lesson.js`, `tell.js`; the README of the app names them and all tests. `marksAt` in app.js: a lesson page begins without outlines. `within()` finds a place that 1.36 kept in the middle of a row. Turned outlines (`leaves`, #280) are drawn without depth, whole.
 
