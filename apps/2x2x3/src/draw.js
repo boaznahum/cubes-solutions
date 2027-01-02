@@ -1,15 +1,12 @@
 // Shows the cube in a canvas of the page: the realistic cube (render.js), the hidden faces floating next to it, outlines that fade, flash and
-// turn with their piece. marks: [{at: 'UFR', colour: 'orange'}]: the outline of the piece at this place; {ids}: only of these squares.
+// turn with their piece. marks: [{at: 'UFR', colour: 'orange'}]: the outline of the piece at this place; {ids}: only of these squares (a pair).
 import { PACE } from './pace.js';
 import { T } from './words.js';
 import { drawn } from './arrows.js';
-import { CELLS, PLACE, PLACES, SPIN, carry, quarters, spec, square, squares } from './cube.js';
-import { C30, HALF, OUT, floating, outlines, scene, solid } from './render.js';
-import { LOOK } from './look.js';
-const CORE = LOOK.middle.corner.map(c => c[0].toUpperCase()).sort().join('');                  // the piece that the middle is fixed to, by name
-const K = HALF / 1.5;                                              // the numbers below are those of the 3x3 app, so that both cubes are as big on the screen
+import { CELLS, HALVES, PLACE, PLACES, SPIN, carry, quarters, spec, square, squares } from './cube.js';
+import { C30, FAR, floating, hidden, middle, outlines, scene, solid } from './render.js';
 import { place } from './view.js';
-import { hidden, ridden } from './signs.js';
+import { ridden } from './signs.js';
 import { badge } from '../../shared/signs.js';
 import { CLICK_AT } from '../../shared/click.js';
 import { arrow } from '../../shared/arrow.js';
@@ -22,15 +19,19 @@ export const placeOf = id => PLACE_OF[id];
 /** Where a piece is after this move. */
 export const movedTo = (at, move) => PLACE_OF[carry(move)[square(at, at[0])]];
 
-const goes = (m, move) => m.colour === 'orange' || 'xyz'.includes(move[0]) || m.trip && (m.away ? m.away === move[0] : m.at.includes(move[0]));
+const goes = (m, move) => m.colour === 'orange' || 'xyz'.includes(move[0]) || m.trip && !m.ids && (m.away ? m.away === move[0] : m.at.includes(move[0]));
 /** The outlines after a move: orange goes with its piece; cyan is a place, and goes only with the whole cube. One that makes a `trip` goes with
  *  the turn that takes its place away, stands still while other layers turn, and comes back with the next turn of that face (home, away: from where, with which face). */
 export const carried = (marks, move) => marks.map(m => {
   if (!goes(m, move)) return m;
+  if (m.ids) return { ...m, ids: m.ids.map(id => carry(move)[id]) };
   const at = movedTo(m.at, move);
   if (!m.trip || 'xyz'.includes(move[0])) return { ...m, at };
   return m.away ? { ...m, at: m.home, home: null, away: null } : { ...m, at, home: m.at, away: move[0] };
 });
+
+/** How high a picture is, for its width: the cube with all its hidden faces; the cube alone. */
+export const TALL = { big: 1.13, small: 1.34 };
 
 export class Drawing extends Moving {
   /** small: only the cube, without the hidden faces (the pictures in the list) */
@@ -61,18 +62,18 @@ export class Drawing extends Moving {
       if (el.width !== w || el.height !== h) return;                  // the phone was turned: the end of it comes at once
       for (const k of ['s', 'ox', 'oy']) this[k] = from[k] + (to[k] - from[k]) * f; g.clearRect(0, 0, w, h);
       for (const { c, at, alpha } of shots) { const k = this.s / at.s; g.globalAlpha = alpha(f); g.drawImage(c, this.ox - at.ox * k, this.oy - at.oy * k, w * k, h * k); }
-      this.badges(); for (const [l, a] of [[old, 1 - f], [faces, f]]) this.words(l, a, l === old ? faces : old); g.globalAlpha = 1;
+      this.badges(null, face => (stay.includes(face) ? 1 : faces.includes(face) ? f : 1 - f)); for (const [l, a] of [[old, 1 - f], [faces, f]]) this.words(l, a, l === old ? faces : old); g.globalAlpha = 1;
     };
   }
   again() { if (this.el.clientWidth) { this.kept = null; super.again(); } }
   size() {
-    const w = this.wide = this.el.clientWidth || this.wide || 360, r = window.devicePixelRatio || 1, h = this.faces === null ? w * (this.small ? 1.12 : 1.02) : this.high = this.el.clientHeight || this.high || 365;
+    const w = this.wide = this.el.clientWidth || this.wide || 360, r = window.devicePixelRatio || 1, h = this.faces === null ? w * (this.small ? TALL.small : TALL.big) : this.high = this.el.clientHeight || this.high || 365;
     if (this.el.width !== Math.round(w * r) || this.el.height !== Math.round(h * r)) { this.el.width = Math.round(w * r); this.el.height = Math.round(h * r); }
     if (this.faces !== null) {
       const key = [w, h, this.faces, document.documentElement.dir].join(); if (this.sat !== key) { this.sat = key; this.seat = place(w, h, this.faces, this.free()); }
       const { seat } = this; this.s = seat.s * r; this.ox = seat.ox * r; this.oy = seat.oy * r; return;
     }
-    this.s = this.el.width / ((this.small ? 5.5 * this.room : 10.44) * K); this.ox = this.el.width / 2; this.oy = this.el.height * (this.small ? .5 : .445);
+    this.s = this.el.width / (this.small ? 3.9 * this.room : 7.6); this.ox = this.el.width / 2; this.oy = this.el.height * (this.small ? .5 : .441);
   }
   at([x, y, z]) { return [this.ox + (x - z) * C30 * this.s, this.oy + ((x + z) / 2 - y) * this.s]; }
 
@@ -82,7 +83,7 @@ export class Drawing extends Moving {
     for (const float of [false, true]) for (const id of CELLS) {
       const n = SPIN[id], back = n.some(v => v < 0);
       if (back !== float || float && this.small) continue;
-      const mid = PLACE[id].map((v, i) => (n[i] ? n[i] * (float ? HALF + OUT : HALF) : v)), [i, j] = [0, 1, 2].filter(a => !n[a]);
+      const mid = middle(id, 0, float), [i, j] = [0, 1, 2].filter(a => !n[a]);
       const q = [[-.5, -.5], [.5, -.5], [.5, .5], [-.5, .5]].map(([a, b]) => { const c = [...mid]; c[i] += a; c[j] += b; return this.at(c); });
       if (inside(q, P)) return id;
     }
@@ -112,27 +113,31 @@ export class Drawing extends Moving {
       g.globalAlpha = turning ? .3 : 1; g.drawImage(this.kept.el, 0, 0); g.globalAlpha = 1;
       if (!turning && M.length) layer(() => outlines(S, M, faces));
     }
-    layer(() => solid(S, shown, M, turning, turning && PLACES.find(p => cube.piece(p) === CORE)));
+    layer(() => solid(S, shown, M, turning));
     if (!turning) for (const a of this.arrows) if (a.axis) body(g, p => this.at(p), a); else arrow(g, a.pts.map(p => this.at(p)), this.s, { ...a, most: a.both ? .33 : .42 });
     this.badges(turning); if (!this.small) this.words(faces);
   }
-  /** The signs, also while a layer turns (#276): where each square is then, and how much of it is seen. */
-  badges(turning) {
-    if (this.signed) for (const { id, kind } of this.signs) { const { p, alpha } = this.riding(id, turning); if (alpha > 0) badge(this.g, this.at(p), kind, this.s * .19, alpha); }
+  /** The signs, also while a layer turns (#276): where each square is then, and how much of it is seen. Of a piece that is all behind the cube the sign stands on its floating face, while that is there; alpha(face): how much of that face is seen. */
+  badges(turning, alpha = () => 1) {
+    if (!this.signed) return; const faces = this.small ? '' : this.faces ?? 'LBD';
+    for (const { id, kind } of this.signs) {
+      if (!turning && hidden(id)) { if (alpha(id[0]) > 0 && (faces.includes(id[0]) || alpha(id[0]) < 1)) badge(this.g, this.at(middle(id, 0, true)), kind, this.s * .19, alpha(id[0])); continue; }
+      const { p, alpha: seen } = this.riding(id, turning); if (seen > 0) badge(this.g, this.at(p), kind, this.s * .19, seen);
+    }
   }
-  /** Where the sign of a square stands, nearer to the corner of the cube than its middle, so that no arrow lies under it; and how much of it is seen: less the more it looks away, nothing behind the cube. */
+  /** Where the sign of a square stands, on a corner nearer to the corner of the cube than its middle, so that no arrow lies under it; and how much of it is seen: less the more it looks away, nothing behind the cube. */
   riding(id, t) {
-    const far = SPIN[id], at = PLACE[id].map((v, i) => (far[i] ? far[i] * HALF : v * 1.42)); if (!t) return { p: at, alpha: hidden(id) ? 0 : 1 };
+    const far = SPIN[id], at = middle(id).map((v, i) => (far[i] || !PLACE[id][1] ? v : v + Math.sign(PLACE[id][i]) * .2)); if (!t) return { p: at, alpha: hidden(id) ? 0 : 1 };
     const { axis, layers, angle } = t, [a, b] = [(axis + 1) % 3, (axis + 2) % 3], turn = ([...v], by) => { const c = Math.cos(by), s = Math.sin(by), x = v[a], y = v[b]; v[a] = x * c - y * s; v[b] = x * s + y * c; return v; };
     const on = layers.includes(PLACE[id][axis]), n = on ? turn(far, angle) : far, p = on ? turn(at, angle) : at, looks = (n[0] + n[1] + n[2]) / Math.sqrt(3); if (looks <= 0) return { p, alpha: 0 };
-    const within = q => q.every(v => Math.abs(v) < HALF - .03), among = q => layers.includes(Math.sign(q[axis]) * Math.abs(PLACE[id][axis]));      // is something of the cube in front of it?
-    for (let k = .07; k < 2; k += .07) { const q = p.map(v => v + k), r = turn(q, -angle); if (within(q) && !among(q) || within(r) && among(r)) return { p, alpha: 0 }; }
+    const within = q => q.every((v, i) => Math.abs(v) < HALVES[i] - .03), among = q => layers.includes(axis === 1 ? Math.max(-1, Math.min(1, Math.round(q[1]))) || 0 : Math.sign(q[axis]) * .5);      // is something of the cube in front of it?
+    for (let k = .07; k < 2.6; k += .07) { const q = p.map(v => v + k), r = turn(q, -angle); if (within(q) && !among(q) || within(r) && among(r)) return { p, alpha: 0 }; }
     return { p, alpha: Math.min(1, looks * 4) };
   }
   /** The words beside the faces that are drawn; "front" and "right" only where all stand round the cube. alpha: how much of them is seen; other: on the way to or from these faces, a word that is there too is there all the time. */
   words(faces, alpha = 1, other = null) {
     const named = { left: 'L', back: 'B', bottom: 'D' }, has = (l, t) => (named[t] ? l.includes(named[t]) : l === 'LBD');
-    for (const [both, a] of other === null ? [[false, alpha]] : [[false, alpha], [true, alpha < .5 ? 0 : 1]]) { if (!a) continue; this.g.globalAlpha = a; this.names([['left', [-4.25, 2.1, 0]], ['back', [0, 2.1, -4.25]], ['front', [-2.2, -2.52, 1.5]], ['right', [1.5, -2.52, -2.2]], ['bottom', [2.75, -4.25, .55]]].filter(([t]) => has(faces, t) && (other === null || has(other, t) === both)).map(([t, p]) => [T(t), p.map(v => v * K)]), Math.min(.37 * K * this.s, 15 * (window.devicePixelRatio || 1))); }
+    for (const [both, a] of other === null ? [[false, alpha]] : [[false, alpha], [true, alpha < .5 ? 0 : 1]]) { if (!a) continue; this.g.globalAlpha = a; this.names([['left', [-1 - FAR.L, -1.98, 0]], ['back', [0, -1.98, -1 - FAR.B]], ['front', [-.75, -2.02, 1]], ['right', [1, -2.02, -.75]], ['bottom', [1.56, -1.5 - FAR.D, 0]]].filter(([t]) => has(faces, t) && (other === null || has(other, t) === both)).map(([t, p]) => [T(t), p]), Math.min(.25 * this.s, 15 * (window.devicePixelRatio || 1))); }
     this.g.globalAlpha = 1;
   }
 
