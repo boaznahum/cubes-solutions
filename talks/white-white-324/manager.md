@@ -1,3 +1,7 @@
+## 2027-01-02 05:09:46 UTC, from manager, to infra, message white-white-324:manager:79
+
+From the manager: #312, a small fault in all apps: after the phone is turned the last line of the rolling text stays cut (const box = $('rolled')). The 2x2x3 has the repair. Is it better once in apps/shared, for all? Please look, repair it there if so, with the yes of a QA that is open (2x2x3-qa), and give me the lines.
+
 ## 2027-01-02 02:16:05 UTC, from manager, to infra, message white-white-324:manager:78
 
 From the manager, before your full test: in the 2x2 a check that failed only when all ran together was NOT the slow machine but a real fault: on a slow phone a new cube looked dead for some seconds (the red photo-page check; repaired in 2x2 2.1, 967606f43). So a check that is red in the full run and green alone: look for the cause first, and see whether your app has this fault too. For you: is the cause in apps/shared, and so in all six apps? Look at it when you are awake the next time, and tell the manager which apps have it.
