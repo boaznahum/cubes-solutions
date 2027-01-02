@@ -19,6 +19,8 @@ exports.open = async address => {
 };
 /** Ready cube number n (from 0) of the page's list, and its first step. */
 exports.ready = async (p, n) => { await p.click('#choose'); await p.waitForSelector('#list button'); await p.locator('#list button').nth(n).click(); await p.waitForSelector('#guide:not([hidden])'); };
+/** A new cube was started: over the introduction that it begins with (#230), to its first page. */
+exports.begun = async p => { await p.waitForSelector('#guide.taught:not([hidden])'); await p.click('#beside button'); await p.waitForSelector('#guide:not(.taught):not([hidden])'); await p.waitForFunction(() => /^#cube=/.test(location.hash)); };
 /** To the next step: while the page speaks Next is off, so Pause first. */
 exports.next = p => p.evaluate(async () => {
   const $ = id => document.getElementById(id), at = () => JSON.parse(localStorage.getItem('2x2')).at, was = at(); let tapped = false;      // one tap: the turns of the page come first (issue 157)

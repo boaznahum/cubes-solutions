@@ -3,7 +3,7 @@
 import { next as ask } from './engine6.js';
 import { kind, moved, pieceOf } from './cube.js';
 import { NAMES } from './assemble.js';
-import { SAY34, SAY_Y } from './guide34.js';
+import { SAY34, SAY_Y, signed } from './guide34.js';
 import { SAY5, solved5 } from './guide5.js';
 import { LAST } from './layers.js';
 
@@ -89,15 +89,14 @@ export function part6({ cube, step: add, next, slow, later, known }) {
   const whole = (moves, marks) => moves.map(move => ({ move, say: SAY_Y[move], along: marks }));
   /** Turns of the whole cube, or of the white layer. words: why. */
   const turn = (words, moves, marks, more = {}) => step({ title: `Turn ${moves.join(' ')}`, acts: [...words, ...moves.map(move => ({ move, say: move[0] === 'y' ? SAY_Y[move] : words.length ? `${move}.` : S.turnU[move], along: marks }))], before: marks, marks: ride(marks, moves), wait: slow(), ...more });
-  /** The moves of a case, one part after the other. words[k]: before its part k. A row that comes for the first time: one move at a time. */
+  /** The moves of a case, one part after the other. words[k]: before its part k. All moves of a row are on one page (#259); the first time there is a moment before them. */
   function play(id, parts, words, marks, tail = [], more = {}) {
     parts.forEach((moves, k) => {
       const row = moves.join(' '), last = k === parts.length - 1, fresh = slow() && moves.length > 1 && !known.has(row), at = moves.reduce((l, m) => [...l, ride(l[l.length - 1], [m])], [marks]), done = last ? tail : [];
       const notes = [...(moves.some(m => /^[fbrlu]/.test(m)) ? once(S.little) : []), ...moves.flatMap(m => once(S.slice[m[0]]))], say = [...(words[k] || []), ...notes];
       const base = { big: true, place: { id }, sequence: moves, lines: parts.length > 1 ? [{ text: `Part ${k + 1} of ${parts.length}` }] : more.lines || [], more: k > 0 }, go = (m, i) => ({ move: m, say: `${m}.`, along: at[i] });
       known.add(row);
-      if (fresh) moves.forEach((m, i) => step({ ...base, title: m, at: i, acts: [...(i ? [] : [...say, ...(more.start === false ? [] : ['Now do the moves.'])]), go(m, i), ...(i === moves.length - 1 ? done : [])], before: at[i], marks: at[i + 1] }));
-      else step({ ...base, title: row, together: true, acts: [...say, ...moves.map(go), ...done], before: at[0], marks: at[moves.length], wait: slow() || last });
+      step({ ...base, title: row, together: true, acts: [...say, ...(fresh ? [...(more.start === false ? [] : ['Now do the moves.']), { rest: true }] : []), ...moves.map(go), ...done], before: at[0], marks: at[moves.length], wait: slow() || last });
       marks = at[moves.length];
     });
   }
@@ -115,7 +114,7 @@ export function part6({ cube, step: add, next, slow, later, known }) {
       const again = known.has(part), here = { side: SIDE.filter(id => [id, other(id)].every(x => colour(x) === centre(x[0]))), white: WHITE.flatMap(p => p.split(' ').slice(0, 1)).filter(id => [id, other(id)].every(x => colour(x) === centre(x[0]))), centres: [] }[part];
       half = part !== 'white' || hit.last || hit.kind === 'swapped' ? 0 : 1;
       const two = part !== 'white' ? [] : half ? [S.half1, ...(again ? [] : why(S.store))] : hit.last ? [S.done1] : [];
-      step({ title: half ? 'White edges: front and back' : NAME[part], acts: again ? [S.again6[part], ...two] : [S.part6[part], ...why(S.goal6[part], S.more6[part]), ...two], marks: orange([]), lines: here.length ? [{ ok: true, text: `${COUNT[here.length]} of ${part === 'side' ? 'four' : 'eight'} in place already` }] : [], wait: slow() });
+      step({ title: half ? 'White edges: front and back' : NAME[part], acts: again ? [S.again6[part], ...two] : [S.part6[part], ...why(S.goal6[part], S.more6[part]), ...two, ...(part === 'centres' ? [] : signed(known))], marks: orange([]), lines: here.length ? [{ ok: true, text: `${COUNT[here.length]} of ${part === 'side' ? 'four' : 'eight'} in place already` }] : [], wait: slow() });
       known.add(part); last = {};
     }
     ({ side, white, centres })[part](hit, last, mine);

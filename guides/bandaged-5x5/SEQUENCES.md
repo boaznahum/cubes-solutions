@@ -42,8 +42,8 @@ Two sessions edit this file (step 2, and the rest of the guide): each changes on
 | 4 | Front-turn variants (set-up `F'`/`F`, last `f` + turn back = `Fw`) | `F' D' r D f' D' r' D Fw`, `F D M' D' f D M D' Fw'`, `F' D M' D' f' D M D' Fw` | Step done |
 | 5 | Second layer, edge to the right | `Uw Rw Uw' Rw' Uw' Fw' Uw Fw` | Step done |
 | 5 | Second layer, edge to the left | `Uw' Lw' Uw Lw Uw Fw Uw' Fw'` | Step done |
-| 5 | Top cross: a line | `Fw Rw Uw Rw' Uw' Fw'` | Step done |
-| 5 | Top cross: a dot or an L | `Fw Uw Rw Uw' Rw' Fw'` | Step done |
+| 5 | Top cross: a line (Advanced) | `Fw Rw Uw Rw' Uw' Fw'` | Step done |
+| 5 | Top cross: a dot, a line or an L (Beginner: always this one) | `Fw Uw Rw Uw' Rw' Fw'` | Step done |
 | 5 | Top cross: side colours (swap front and left edges) | `Rw Uw Rw' Uw Rw Uw2 Rw' Uw` | Step done |
 | 5 | Top corners to their places | `Uw Rw Uw' Lw' Uw Rw' Uw' Lw` | Step done |
 | 5 | Top corners, the other way round | `Lw' Uw Rw Uw' Lw Uw Rw' Uw'` | Step done |

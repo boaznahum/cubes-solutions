@@ -10,6 +10,8 @@ const UI = {
   'Take six photos, one of each face, in any order and any way round. Then follow the voice.': 'צלמו שש תמונות, אחת של כל פאה, בכל סדר ובכל כיוון. אחר כך פשוט הקשיבו לקול.',
   'Free, nothing to install, no sign-up. Your photos stay on your phone. This is a plain web page on GitHub, and everyone can read': 'בחינם, בלי התקנה ובלי הרשמה. התמונות נשארות בטלפון שלכם. זה דף אינטרנט פשוט ב-GitHub, וכל אחד יכול לקרוא', 'its code': 'את הקוד שלו',
   "Hold the phone straight above each face, and don't turn any layer between the photos.": 'החזיקו את הטלפון ישר מעל כל פאה, ואל תסובבו שום שכבה בין התמונות.',
+  // the Tutorial (lesson.js)
+  "Skip intro": "לדלג על ההיכרות", "Tutorial": "הדרכה", "Introduction": "היכרות", "Read the moves": "לקרוא את הסיבובים", "The cube looks broken": "הקובייה נראית מקולקלת", "Looks broken?": "נראית מקולקלת?", "The letters": "האותיות", "Two corners are left": "נשארו שתי פינות", "Keep going": "ממשיכים", "It comes back": "היא חוזרת", "The pieces and the colours": "החלקים והצבעים", "What R, U and R' mean": "מה זה \u2066R\u2069, \u2066U\u2069 ו-\u2066R'\u2069", "Try it": "לנסות", "To your step": "לשלב שלכם", "Skip to the next lesson": "לדלג לשיעור הבא", "The three steps": "שלושת השלבים", "Three steps": "שלושה שלבים", "The corners": "הפינות", "No centres": "אין מרכזים", "In its place": "במקום שלה", "Not in its place": "לא במקום שלה", "How you see it in Step 2": "איך רואים את זה בשלב 2", "Why that is normal in Step 3": "למה זה בסדר בשלב 3",
   // by hand; the words of the page itself are in ../../shared/byhand.js
   'By hand': 'ביד', 'Enter your cube by hand': 'להזין את הקובייה ביד', 'The cube you entered': 'הקובייה שהזנתם',
   'Hold your cube any way you like. This is the side in front.': 'החזיקו את הקובייה איך שנוח לכם. זאת הפאה שמקדימה.',
@@ -66,7 +68,8 @@ const numbered = l => (/and/.test(l) ? `תמונות ${l.replace(' and ', ' ו-'
 const PIECE = '([A-Za-z]+(?:-[a-z]+){2}) corner';
 const LIKE = [
   [/^Step (\d) of 3: ([^·]+)(?: · (\d) of 4 done)?$/, (_, n, name, done) => `שלב ${n} מתוך 3: ${T(name)}${done ? ` · ${done} מתוך 4` : ''}`],
-  [/^Step (\d) in the guide$/, (_, n) => `שלב ${n} במדריך`], [/^Skip to step (\d)$/, (_, n) => `לדלג לשלב ${n}`],
+  [/^Step (\d) in the guide$/, (_, n) => `שלב ${n} במדריך`], [/^Step (\d)$/, (_, n) => `שלב ${n}`], [/^Skip to step (\d)$/, (_, n) => `לדלג לשלב ${n}`],
+  [/^Page (\d+) of (\d+)$/, (_, a, b) => `עמוד ${a} מתוך ${b}`],
   [/^(\d) of (\d)$/, (_, a, b) => `חלק ${a} מתוך ${b}`],
   [new RegExp(`^${PIECE}$`), (_, cols) => piece(cols)],
   [/^(All three steps|Steps 2 and 3|Only step 3) · (\d+) turns$/, (_, what, k) => `${{ A: 'כל שלושת השלבים', S: 'שלבים 2 ו-3', O: 'רק שלב 3' }[what[0]]} · ${turns(k)}`],

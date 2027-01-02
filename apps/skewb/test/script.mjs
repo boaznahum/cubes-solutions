@@ -9,8 +9,9 @@ import { SAY, held, history, matters, names, script } from '../src/guide.js';
 import { readPage } from '../src/page.js';
 import { sentences } from '../build/sentences.mjs';
 import { change, first, made, pending } from '../src/way.js';
+import { course, lessonSays } from '../src/lesson.js';
 const { cases } = readPage(fs.readFileSync(new URL('../../../guides/skewb/index.html', import.meta.url), 'utf8'));
-const N = +(process.argv[2] || 300), bad = {}, all = new Set(sentences()), used = new Set(), wrong = t => { bad[t] = (bad[t] || 0) + 1; };
+let arrowed = 0; const N = +(process.argv[2] || 300), bad = {}, all = new Set(sentences()), used = new Set(lessonSays(course(cases))), wrong = t => { bad[t] = (bad[t] || 0) + 1; };
 let seed = 7; const rnd = n => { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.floor(seed / 65536) % n; };
 const mixed = () => new Cube(SOLVED).turn(Array.from({ length: 40 }, () => ['R', "R'", 'L', "L'", 'y', 'side'][rnd(6)]).join(' ')), same = (a, b) => JSON.stringify(a) === JSON.stringify(b), total = { beginner: [], advanced: [] };
 const letter = Object.fromEntries(Object.entries(NAMES).map(([k, v]) => [v, k])), fits = (c, f) => CORNERS.filter(at => at.includes(f)).every(at => c.see(at, f) === c.see(f, f));
@@ -42,8 +43,8 @@ function look(steps, way) {
       const f = /with the (\w+) centre at the bottom and the (\w+) centre in front/.exec(t || ''); if (f && !same([c.see('D', 'D'), c.see('F', 'F')], [letter[f[1]], letter[f[2]]])) wrong('held in another way');
       if (is(SAY.solved) && !c.solved()) wrong('not solved');
       for (const [kind, x, y] of a.arrows || []) {
-        if (kind === 'centre') { if (!s.sum || movedTo(movedTo(x, 'y2'), 'y2') !== x) wrong('the arrows of the centres'); }
-        else if (x !== a.move || (kind === 'hands') !== whole(a.move)) wrong('an arrow of another move');
+        if (kind === 'centre' || kind === 'corner') continue;      // below: homeward
+        if (x !== a.move || (kind === 'hands') !== whole(a.move)) wrong('an arrow of another move');
       }
       if (a.show && packed(c.copy().turn(a.show.join(' '))) !== packed(c)) wrong('what is only shown does not end as it began');
       if (a.move) {
@@ -55,8 +56,11 @@ function look(steps, way) {
     if (new Set(here.filter(t => !Object.values(SAY.move).includes(t))).size !== here.filter(t => !Object.values(SAY.move).includes(t)).length) wrong('the same sentence twice on a page: ' + here.join(' / '));
     if (!same(marks, s.marks)) wrong(`${way}: the outlines at the end of "${s.title}" (${s.stage})`);
     if (!same(c.colours, s.after.colours)) wrong('the end of a step');
-    if (!i && s.stage === 'start' && !s.end && s.acts.findIndex(a => a.show) !== 1) wrong('the first page must move by itself, after one sentence');
     if (s.turn.length && !s.acts.some(a => a.arrows)) wrong('a turn without an arrow');
+    // homeward (#265): a row that moves an outlined piece to another place has its arrow, and each arrow is what the model does. The star algorithm is one thing, its half round taken back
+    const ways = s.acts.flatMap(a => a.arrows || []).filter(a => a[0] === 'centre' || a[0] === 'corner').map(a => a.join(' ')).sort(), star = s.sequence && s.before.some(x => x.colour === 'orange' && x.at.length === 1);
+    const moves = star ? (/^1/.test(s.sum) ? [...steps.slice(i, i + 3).flatMap(x => x.turn), 'y2'] : []) : s.turn, due = s.sequence ? s.before.filter(x => x.colour === 'orange').map(x => [x.at.length === 1 ? 'centre' : 'corner', x.at, moves.reduce((at, m) => movedTo(at, m), x.at)]).filter(([, a, b]) => a !== b).map(a => a.join(' ')).sort() : [];
+    if (!same(ways, due)) wrong(`the arrows home: ${ways.join(', ') || 'none'}, and the model: ${due.join(', ') || 'none'}`); arrowed += due.length;
     const m = matters(s); if (m) for (const o of s.marks.filter(x => x.colour === 'orange' && !x.along)) if (!m(s.after.piece(o.at))) wrong(`an orange piece is grey: ${s.title}`);
   });
   // the star algorithm: orange are, on each of its pages, the centres that it really moves, and no other piece

@@ -7,7 +7,7 @@
 // open: the outlines before the first case, only the orange tile.
 // Two ways. "learn" walks the recipe stop by stop, also where nothing fits. "quick" goes straight to the case that fits.
 import { slots } from './slot.js';
-import { far } from './arrows.js';
+import { leads } from './arrows.js';
 import { search } from './engine.js';
 import { UP, moved, pieceOf, yellowLayer } from './cube.js';
 import { NAMES } from './assemble.js';
@@ -108,17 +108,15 @@ export const changed = (way, round, to) => { const l = way.split('.'), out = rou
 export const isWay = t => /^(learn|quick)(\.\d+\.(learn|quick))*$/.test(t);
 
 /** The arrows of a row of moves (#14): from each orange piece to the place where the row leaves it, at the last sentence before the first turn. Step 4 has its own (guide34.js).
- *  A piece has two or three squares: the arrow takes one that is in view before and after, and the shortest way. A piece that comes back to its place has none, also when it takes several rows (the corners of step 5 that turn). */
+ *  Only the second half of a corner that turns in step 5 has none (#265). */
 function pointed(s) {
   if (!s.sequence || s.at || s.place?.id === 'twist' || s.acts.some(a => a.arrows)) return s;
-  const from = s.tiles || (s.tile ? [s.tile] : (s.before || []).filter(m => m.colour === 'orange' && !m.only).map(m => m.place)), first = s.acts.findIndex(a => a.move), seen = id => 'FRU'.includes(id[0]);
-  const arrows = from.filter(p => !pieceOf(p.split(' ')[0]).includes(s.sequence.reduce(moved, p).split(' ')[0])).map(p => {
-    const ways = (p.includes(' ') ? [p] : [p, ...pieceOf(p).filter(id => id !== p)]).map(a => [a, s.sequence.reduce(moved, a)]), cost = ([a, b]) => 100 * (!seen(a) + !seen(b)) + far(a, b);
-    return ['tile', ...ways.sort((a, b) => cost(a) - cost(b))[0]];
-  });
+  const from = s.tiles || (s.tile ? [s.tile] : (s.before || []).filter(m => m.colour === 'orange' && !m.only).map(m => m.place)), first = s.acts.findIndex(a => a.move), arrows = leads(from, s.sequence);
+  if (!arrows.length && s.place?.part === 1 && from.length) arrows.push(['tip']);      // the corner turns on its place
+  if (!arrows.length && s.place?.part === 6) arrows.push(['turn', s.sequence[0]]);      // a setup or its undo that leaves the piece alone: which layer begins
   if (!arrows.length || first < 0) return s;
   const piece = id => pieceOf(id.split(' ')[0]);
-  for (const a of arrows) if (arrows.some(b => piece(b[1]).includes(a[2].split(' ')[0]) && piece(b[2]).includes(a[1].split(' ')[0]))) a[3] = 'swap';
+  for (const a of arrows) if (a[0] === 'tile' && arrows.some(b => piece(b[1]).includes(a[2].split(' ')[0]) && piece(b[2]).includes(a[1].split(' ')[0]))) a[3] = 'swap';
   const at = first && !s.acts[first - 1].marks && !s.acts[first - 1].rest ? first - 1 : first;
   return { ...s, acts: s.acts.map((a, i) => (i === at ? { ...(typeof a === 'string' ? { say: a } : a), arrows } : a)) };
 }
@@ -180,8 +178,7 @@ function all(start, cases, way, from = 'photos', later = null) {
     }
     const { number, title, colour, picture } = named(fit.fit), moves = picture.moves.split(' '), all = { number, name: title, colour }, lines = [{ ok: true, text: `Case ${number} fits` }];
     const at = moves.reduce((l, m) => [...l, moved(l[l.length - 1], m)], [picture.tile]), orangeAt = k => [{ place: at[k], colour: 'orange' }];      // where the tile lies after each move
-    if (slow()) moves.forEach((m, i) => step({ title: m, big: true, acts: [...(i ? [] : [SAY.moves]), { move: m, say: SAY.move(m) }], place: { ...all }, lines, sequence: moves, at: i, tile: at[i], marks: orangeAt(i + 1) }));
-    else step({ title: moves.join(' '), big: true, acts: [SAY.moves, ...moves.map(m => ({ move: m, say: SAY.move(m) }))], together: true, place: { ...all }, lines, sequence: moves, tile: at[0], marks: orangeAt(moves.length) });
+    step({ title: moves.join(' '), big: true, acts: [SAY.moves, ...(slow() ? [{ rest: true }] : []), ...moves.map(m => ({ move: m, say: SAY.move(m) }))], together: true, place: { ...all }, lines, sequence: moves, tile: at[0], marks: orangeAt(moves.length) });
     round++;
   }
   const over = { lines: [{ ok: true, text: 'All 8 long tiles are up.' }] };

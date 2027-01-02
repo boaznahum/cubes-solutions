@@ -1,0 +1,12 @@
+// Pictures of the signs at rest and in the middle of a turn, and of the icons at the top.   NODE_PATH=$(npm root -g) node test/look_signs.cjs OUTDIR
+const { open } = require('./site.cjs'), out = process.argv[2];
+(async () => {
+  const site = await open(''); await Promise.all([['#ready=c08&step=2.1', 1, 'en', 390, 664], ['#ready=c08&step=3.1', 2, 'he', 320, 568], ['#ready=c08&step=3.1', 3, 'en', 390, 664]].map(async ([hash, n, lang, width, height]) => {
+    const p = await site.page('', { viewport: { width, height }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }); if (lang === 'he') await p.click('#lang'); await p.evaluate(h => { location.hash = h; }, hash); await p.waitForSelector('#guide:not([hidden])'); await p.waitForTimeout(3600); await p.screenshot({ path: `${out}/signs-${n}.png` }); await p.context().close(); }));
+  const p = await site.page('', { viewport: { width: 1200, height: 700 }, deviceScaleFactor: 1 });
+  await p.evaluate(async () => {
+    const at = f => import(new URL('src/' + f, location.href).href), [{ Drawing }, { script }, { Cube }, { readPage }, { ready }, { standing }, { spec, quarters }] = await Promise.all(['draw.js', 'guide.js', 'cube.js', 'page.js', 'bank.js', 'signs.js', 'cube.js'].map(at)), rules = readPage(await (await fetch('../../guides/2x2/index.html')).text()).cases, c = ready((await (await fetch('cubes.json')).json()).find(c => c.id === 'c08')), steps = script(c, rules, 'beginner');
+    document.body.replaceChildren(); document.body.style.cssText = 'margin:0;max-width:none;display:flex;flex-wrap:wrap;background:#fff';
+    for (const stage of ['places', 'twist']) { const i = steps.findIndex(s => s.stage === stage && s.sequence?.length > 3), s = steps[i]; for (let k = 0; k < Math.min(4, s.turn.length); k++) for (const f of [.35, .75].slice(0, stage === 'places' ? 1 : 2)) { const e = document.createElement('canvas'), b = document.createElement('div'); e.style.cssText = 'width:230px;height:200px;display:block'; b.append(`${s.turn[k]} ${f}`, e); document.body.append(b); const d = new Drawing(e); d.faces = ''; d.signs = standing(steps, i, k); const [axis, layers] = spec(s.turn[k]); d.show(s.cube.copy().turn(s.turn.slice(0, k).join(' ')), [], { axis, layers, angle: quarters(s.turn[k]) * Math.PI / 2 * f }); } }
+  }); await p.screenshot({ path: `${out}/signs-turn.png` }); await site.close(); process.exit(0);
+})().catch(e => { console.error(e); process.exit(2); });

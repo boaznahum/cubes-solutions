@@ -30,6 +30,9 @@ const UI = {
   "The pieces with a pink frame don't exist like this, or twice. Tap the wrong field.": 'אין חלקים כאלה כמו אלה עם המסגרת הוורודה, או שהם מופיעים פעמיים. לחצו על השדה הלא נכון.',
   "Every piece is there, but this Skewb can't be solved by turning. Compare every field. Is all as on your Skewb? Then a piece was put in wrongly once.": 'כל החלקים נמצאים, אבל אי אפשר לפתור את הסקיוב הזה בסיבובים. השוו כל שדה. הכול כמו בסקיוב שלכם? אז חלק הורכב פעם לא נכון.',
   // a ready one, a scramble
+  // the Tutorial (lesson.js)
+  "Skip intro": "לדלג על ההיכרות", "Tutorial": "הדרכה", "Introduction": "היכרות", "Read the moves": "לקרוא את הסיבובים", "The letters": "האותיות", "The pieces and the turns": "החלקים והסיבובים", "What R and R' mean": "מה זה \u2066R\u2069 ו-\u2066R'\u2069", "Try it": "לנסות", "To your step": "לשלב שלכם", "Skip to the next lesson": "לדלג לשיעור הבא", "The four steps": "ארבעת השלבים", "Four steps": "ארבעה שלבים",
+  "Which way to hold it?": "איך להחזיק אותו?", "The star algorithm": "אלגוריתם הכוכב", "Before the sledgehammer, in Step 2": "לפני הפטיש, בשלב 2", "For Steps 3 and 4": "לשלבים 3 ו-4", "The pieces": "החלקים", "Two corners turn": "שתי פינות מסתובבות", "The whole Skewb": "כל הסקיוב", "Where it starts": "איפה מתחילים",
   'Choose a Skewb': 'בחרו סקיוב', 'From the last step alone to a whole Skewb.': 'מהשלב האחרון בלבד ועד סקיוב שלם.', 'Back': 'חזרה', 'Another': 'ערבוב אחר', 'Start': 'התחלה',
   'With a solved Skewb in your hand: yellow on top, blue in front. Do these moves:': 'עם סקיוב פתור ביד: צהוב למעלה, כחול מקדימה. עשו את המהלכים האלה:', 'What the letters mean': 'מה אומרות האותיות',
   'then turn left': 'ואז סובבו שמאלה', 'then lay it on its side': 'ואז השכיבו אותו על הצד',
@@ -67,6 +70,7 @@ const LIKE = [
   [/^the (\w+) centre at the bottom and the (\w+) centre in front$/, (_, a, b) => `המרכז ה${M[a]} למטה והמרכז ה${M[b]} מקדימה`],
   [/^Hold it with (.*)\.$/, (_, hold) => `החזיקו אותו כש${T(hold)}.`],
   [/^Step (\d) of 4: ([^·]+?)(?: · (\d) of 4 done)?$/, (_, n, name, done) => `שלב ${n} מתוך 4: ${T(name)}${done ? ` · ${done} מתוך 4` : ''}`],
+  [/^Page (\d+) of (\d+)$/, (_, a, b) => `עמוד ${a} מתוך ${b}`], [/^Step (\d)$/, (_, n) => `שלב ${n}`],
   [/^Step (\d) in the guide$/, (_, n) => `שלב ${n} במדריך`], [/^Skip to step (\d)$/, (_, n) => `לדלג לשלב ${n}`], [/^(\d) of (\d)$/, (_, a, b) => `חלק ${a} מתוך ${b}`],
   [/^([A-Z]\w+(?:-\w+){2}) corner$/, (_, l) => `פינה ${l.toLowerCase().split('-').map(c => M[c]).join('-')}`],
   [/^(All four steps|Only step 4|Steps (\d) to 4) · (\d+) turns$/, (_, what, n, k) => `${n ? `שלבים ${n} עד 4` : what[0] === 'A' ? 'כל ארבעת השלבים' : 'רק שלב 4'} · ${turns(k)}`],

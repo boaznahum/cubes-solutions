@@ -27,6 +27,12 @@ const APPS = {
     *runs() { for (let i = 0; i < N; i++) { const c = mixed(C, ['R', 'U', 'F', 'x', 'y']); for (const way of ['beginner', 'advanced']) yield [`cube ${i + 1}, ${way}`, G.script(c, CASES, way)]; } },
       grey: (s, c, p, id) => { const m = G.matters(s); return !!m && !m(c.piece(p), c.colours[id], id); } };
   },
+  '2x2x3': async () => {
+    const C = await use('src/cube.js'), G = await use('src/guide.js'), { CASES } = await use('test/solve.mjs'), ordered = (c, l) => [...'FRBL'].every(f => same(C.CORNERS.filter(p => p[0] === l && p.includes(f)).map(p => c.see(p, f)))), one = (c, l) => same(C.CORNERS.filter(p => p[0] === l).map(p => c.see(p, l)));
+    return { C, free: 'middle', parts: [{ name: 'four whites on one face', stage: 'white', mine: (n, k) => k === 'W', right: c => one(c, 'U') && one(c, 'D') }, { name: 'the first layer', stage: 'first', mine: n => n.includes('W'), right: c => G.down(c) !== null }, { name: 'the corners of both layers', stage: 'last', mine: n => n.length === 3, right: c => G.down(c) !== null && ordered(c, 'U') && ordered(c, 'D') }],
+    *runs() { for (let i = 0; i < N; i++) { const c = mixed(C, ['U', 'D', 'E', 'R2', 'F2', 'y']); for (const way of ['beginner', 'advanced']) yield [`cube ${i + 1}, ${way}`, G.script(c, CASES, way)]; } },
+      grey: (s, c, p, id) => { const m = G.matters(s); return !!m && !m(c.piece(p), c.colours[id], id); } };
+  },
   skewb: async () => {
     const C = await use('src/cube.js'), G = await use('src/guide.js'), { cases } = (await use('src/page.js')).readPage(read('skewb/index.html')), face = (c, k) => [...C.FACES].find(f => c.see(f, f) === k), corners = f => C.CORNERS.filter(p => p.includes(f)), OTHER = { U: 'D', D: 'U', F: 'B', B: 'F', R: 'L', L: 'R' };
     return { C, parts: [{ name: 'the white face', stage: 'white', mine: n => n.includes('W'), right: c => { const w = face(c, 'W'); return corners(w).every(p => c.see(p, w) === 'W') && [...C.FACES].filter(f => f !== w && f !== OTHER[w]).every(f => same(corners(w).filter(p => p.includes(f)).map(p => c.see(p, f)))); } },

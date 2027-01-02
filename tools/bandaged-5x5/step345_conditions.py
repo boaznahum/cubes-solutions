@@ -90,7 +90,8 @@ def checks():
 def fallbacks(main):
     """The page's "or" parts: case id -> more lists, any one of which is enough."""
     out = {
-        "s5-white-cross-dot-or": [["U13 != U", "U31 != U", "U35 != U", "U53 != U"]],      # a dot
+        "s5-white-cross-dot-or": [["U13 != U", "U31 != U", "U35 != U", "U53 != U"],      # a dot
+                                  ["U31 = U", "U35 = U", "U13 != U", "U53 != U"]],      # Beginner: a line too, it becomes an L
         # middle layer: no edge on top free of white, a wrong (or flipped) edge in the front-right slot:
         # the right case lifts it out (the beginner guide gives only the right case for this)
         "s5-middle-layer-edge-to-the-right": [["not home F35", "U53 = U"], ["not home F35", "F13 = U"]],

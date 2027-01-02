@@ -73,6 +73,7 @@ button, :where(#ways) label { font: inherit; border: 1px solid var(--line); back
 #mine { width: 100%; margin-top: .6rem; }
 .top { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: .8rem; padding: .4rem 0; background: var(--bg); } .top button { flex: none; min-height: 44px; padding: .4rem 1rem; } .top h2 { margin: 0; min-width: 0; }      /* Back above a long list, and it stays there while the list moves (issue 204) */
 .list { display: grid; gap: .6rem; margin: 1rem 0; } .pick { display: flex; gap: .8rem; align-items: center; text-align: start; padding: .5rem .7rem; }
+#more2 { margin-top: .6rem; } #more2 button { flex: 1; } #lesson { display: none; flex: 1; align-self: center; font-size: 1.05rem; line-height: 1.25; } .taught .ways { display: none; } .taught #lesson { display: block; }      /* a lesson: its name in place of the two ways */
 .pick canvas { width: 84px; flex: none; } .pick span { display: block; min-width: 0; overflow-wrap: anywhere; } .pick span span { color: var(--muted); font-size: .9rem; }
 .own { display: flex; align-items: center; gap: .3rem; } .own .pick { flex: 1; min-width: 0; } .own .link { flex: none; width: 44px; padding: 0; display: grid; place-items: center; } .own svg { width: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .own p { flex: 1; min-width: 0; margin: 0; overflow-wrap: anywhere; } .own p b { display: block; text-align: match-parent; } .own p ~ button { flex: none; padding-inline: .7rem; }
@@ -87,7 +88,7 @@ button, :where(#ways) label { font: inherit; border: 1px solid var(--line); back
 .ways [aria-pressed=true] { background: var(--fg); color: var(--bg); }
 #stage { display: flex; flex-direction: column; height: calc(100vh - 3.2rem); height: calc(100svh - 3.2rem); min-height: 25rem; }
 #stage > * { flex: none; } #stage > #cubebox { flex: 1 1 0; min-height: 0; container-type: size; display: flex; align-items: center; justify-content: center; }
-#guide #cube { width: min(100cqw, 98cqh, 520px); max-width: none; }
+#guide #cube { width: 100cqw; height: 100cqh; max-width: none; }      /* the picture fills its room; how large the Skewb is: src/view.js (#258) */
 #where, #part { margin: 0; color: var(--muted); font-size: .95rem; height: 1.5em; line-height: 1.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } #where { margin-top: .4rem; }
 /* every line keeps its height, also when it is empty: the cube must not change its size or place from step to step */
 #guide h2 { margin: 0; height: 2.8rem; line-height: 2.8rem; border: 0; padding: 0; white-space: nowrap; } #guide h2.big { text-align: center; } #part { text-align: center; }
@@ -146,7 +147,7 @@ early.id = ''; early.before = history.state && history.state.tap || ''; document
       <button id="scramble" aria-label="Scramble a Skewb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.5c5 0 6 10 11 10H21M3 17h3.5c1.8 0 3-1.3 4-3M13.6 9.8c1-1.6 2.2-2.8 3.9-2.8H21M18 4l3 3-3 3M18 14l3 3-3 3"/></svg><span>Scramble</span></button>
       <button id="choose" aria-label="Choose a ready Skewb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM12 4l8 8-8 8-8-8z"/></svg><span>Ready one</span></button>
     </div>
-    <button id="mine">My Skewbs</button>
+    <div class="row" id="more2"><button id="mine">My Skewbs</button><button id="learn">Tutorial</button></div>
     <div id="thumbs"></div>
     <button id="onward" class="go" hidden>Go on</button>
     <p id="problem" role="alert"></p>
@@ -214,7 +215,7 @@ early.id = ''; early.before = history.state && history.state.tap || ''; document
 
   <section id="guide" hidden>
     <div id="stage">
-    <div id="head"><div class="ways" role="group" aria-label="How to go"><button data-way="beginner">Beginner</button><button data-way="advanced">Advanced</button></div>
+    <div id="head"><b id="lesson" data-own></b><div class="ways" role="group" aria-label="How to go"><button data-way="beginner">Beginner</button><button data-way="advanced">Advanced</button></div>
     <button id="lang2" data-own>עב</button><button id="sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="full" d="M3 9.5v5h3.6L12 19V5L6.6 9.5z"/><path class="on" d="M15.2 9a4.2 4.2 0 0 1 0 6M17.8 6.4a8 8 0 0 1 0 11.2"/><path class="off" d="M15.8 9.4l5.2 5.2M21 9.4l-5.2 5.2"/></svg></button></div>
     <p id="where"></p>
     <h2 id="title" aria-live="polite"></h2>

@@ -79,6 +79,8 @@ const big = t => t[0].toUpperCase() + t.slice(1);
 
 /** The name of a step, for the ready cubes: 'shape', 'bottom', 'top' */
 export const stepName = (stage, lang) => SAY[lang].title[stage];
+/** A line as the voice says it, and as it stands on the page: with its label, or "It is home" would sound as if it were so already (#251) */
+export const heard = ([label, t]) => (label ? `${label}: ${t}` : t);
 /** {title, lines, then} of a part of the solution. lines: [[its label or '', the sentence, 'signs': it explains the signs], ...]; then: the lines when all its turns are made: what is so now, and the goal */
 export function page(part, lang) {
   if (part.says) { const i = +(lang === 'he'), lines = part.says.map(s => ['', s.t[i]]); return { title: part.title[i], lines, then: part.after ? [['', part.after[i]]] : lines }; }      // a page of a lesson (lesson.js)

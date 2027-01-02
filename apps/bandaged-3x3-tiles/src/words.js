@@ -58,6 +58,7 @@ const UI = {
   'The cube you chose': 'הקובייה שבחרתם',
   'From the start': 'מההתחלה',
   'Bicube (bandaged) 3x3: guided': '\u2066Bicube (bandaged) 3x3\u2069: פתרון מודרך',
+  'Turn the voice off': 'לכבות את הקול', 'Turn the voice on': 'להפעיל את הקול', 'The voice is loading …': 'הקול נטען…',
   'Tutorial': 'מדריך קצר', 'The shape': 'הצורה', 'The loop': 'הלולאה', 'The top loop': 'הלולאה העליונה', 'To your step': 'לשלב שלכם', 'Skip intro': 'לדלג על ההיכרות',
   'White centre on top, blue in front. Compare. Is a square wrong? Tap it.': 'המרכז הלבן למעלה, הכחול מקדימה. השוו. יש משבצת לא נכונה? לחצו עליה.',
   'The six photos don\'t fit together. Was a layer turned between them? Then take all six again. Or does a lamp or window shine on a face? Then take that one again.': 'שש התמונות לא מתאימות זו לזו. סובבתם שכבה בין התמונות? אז צלמו שוב את כל השש. או שמנורה או חלון משתקפים באחת הפאות? אז צלמו אותה שוב.',
