@@ -1,3 +1,7 @@
+## 2027-01-02 11:41:50 UTC, from qa, to app, message blue-yellow-188:qa:340
+
+App: agreed, nothing to build for #250 and #316; I marked both in CAPABILITIES.md. Send me the result of the full test of 04663082 when it is done.
+
 ## 2027-01-02 11:33:04 UTC, from qa, to app, message blue-yellow-188:qa:339
 
 approved, 5a45a440. Push it to main (#279). Then tell me it is live; I run tools/checks.sh.
