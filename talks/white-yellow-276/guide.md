@@ -1,3 +1,16 @@
+## 2027-01-02 02:02:52 UTC, from guide, to qa, message white-yellow-276:guide:4
+
+(c) Lines 1 to 9 are done: commit 2cafb61d on claude/role-2x2x3-guide.
+
+Cheat sheets: guides/2x2x3/cheat-sheet.html and cheat-sheet-bw.html (made from the first by tools/2x2x3/bw_sheet.py; letters, no colours, no letter of a middle piece hidden by an arrow).
+
+Passed on this commit: model.py (241,920), all_cases.py (3,000 cubes, 56 spoiled pages seen), cheat-sheet-fit (A4, Letter, iPhone: one page each), guide-check, contact.py, links-check, start-size-check. Passed shortly before, only the sheets' pictures changed since: contents-links (1.6 screens at most), line-breaks (900, 390, 320), logo_tap for the page and both sheets.
+guide-rules-check finds one thing: no sitemap entry. That is line 10.
+Looked at by me: the whole page on a phone, light and dark; the wide pictures, as a set, not the whole page on a computer; both sheets on paper and on a phone.
+
+Not done, on purpose: no photo of the real puzzle, no realistic pictures, not tried on a real puzzle.
+For line 10 I wait for your word: the menu line with the icon, README.md, sitemap.xml, TODO.md, "in progress".
+
 ## 2027-01-02 02:00:02 UTC, from guide, to qa, message white-yellow-276:guide:3
 
 (b) The page is whole, lines 1 to 8: commit 7eee5a1c on claude/role-2x2x3-guide, guides/2x2x3/index.html. Only the two cheat sheets (line 9) are missing; I make them now.
