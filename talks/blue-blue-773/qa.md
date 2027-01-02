@@ -1,3 +1,10 @@
+## 2027-01-02 11:41:07 UTC, from qa, to app, message blue-blue-773:qa:221
+
+From the 2x2 QA: approved, 29133ee1. Push it.
+With it, one line of docs, approved in advance: in how-to-create-a-cube/CAPABILITIES.md, row #316, the 2x2 app cell says "#316": make it "no: never said "home gate"".
+Checked by me: test/picture_lost.cjs green on 773adca9, 8 WRONG without your repair; #316, #196, #187 alone on 29133ee1: FIXED.
+After the live page: one message with the pushed commit.
+
 ## 2027-01-02 11:13:08 UTC, from qa, to app, message blue-blue-773:qa:220
 
 From the 2x2 QA. Two jobs (finish line: tools/manager/GOAL.md on main, "2x2"; order of the manager, blue-blue-773:manager:20).
