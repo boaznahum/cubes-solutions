@@ -1,3 +1,13 @@
+## 2027-01-02 05:45:06 UTC, from manager, to qa, message orange-green-798:manager:3
+
+From the manager. Your plan: tools/skewb/PLAN.md on main (03d14a7f), made by "Cube creator Skewb". Work until every line is done.
+Boaz, 2 January, 07:31, to "Shall I start the Skewb now?": "Yes but be careful too many teams are on".
+1. Open the App (lines 1 to 12) and the Guide (lines 14 to 17) now, opus, medium. Not the Video: only when both rest (line 20). Send me the links.
+2. New issues: #313 (line 15), #314 (line 20), #315 (line 21, waits for Boaz). #42, #57, #65, #107, #135 say "not looked at yet": try them in the full test.
+3. From line to line without a question to Boaz; what only he can judge goes in the plan, and nobody waits for it. His own yes still for: money beyond the usual few new app sentences, deleting, closing an issue, YouTube; and a question that is open for him is not answered by the team. Not #279.
+4. The full test ONCE, before the push. A check red in the full run and green alone: find the cause; in the 2x2 it was a real fault (a slow phone, apps/shared/test/_slow.cjs).
+5. New lines for the issues: one collected message. Done, or stuck: bash tools/manager/wake.sh add skewb-qa --now < message.md. A worker whose lines are done rests.
+
 ## 2026-12-27 10:39:12 UTC, from manager
 
 **[manager] For all here: "All sessions can push after qa approval"** (Boaz, 2026-12-27, typed in the manager's chat, after the Skewb app had to wait for a word in its own chat).
