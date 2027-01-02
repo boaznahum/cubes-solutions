@@ -42,4 +42,6 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <polygon points="63.0,223.5 57.7,223.5 37.7,211.9 37.7,208.9 57.7,197.3 63.0,197.3 83.0,208.9 83.0,211.9" fill="none" stroke="#1f1f1c" stroke-width="3.1" stroke-linejoin="round"/>
 <path d="M64.0,199.8 L113.1,55.1" fill="none" stroke="#ffffff" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M115.6,47.6 L118.6,61.0 L105.2,56.5 Z" fill="#ffffff" stroke="#ffffff" stroke-width="4.3" stroke-linejoin="round"/>
 <path d="M64.0,199.8 L113.1,55.1" fill="none" stroke="#1f1f1c" stroke-width="4.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M115.6,47.6 L118.6,61.0 L105.2,56.5 Z" fill="#1f1f1c" stroke="#1f1f1c" stroke-width="1.0" stroke-linejoin="round"/>
+<path d="M106.3,28.8 L94.9,39.5" fill="none" stroke="#ffffff" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M89.1,44.8 L92.9,31.6 L102.6,42.0 Z" fill="#ffffff" stroke="#ffffff" stroke-width="4.3" stroke-linejoin="round"/>
+<path d="M106.3,28.8 L94.9,39.5" fill="none" stroke="#1f1f1c" stroke-width="4.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M89.1,44.8 L92.9,31.6 L102.6,42.0 Z" fill="#1f1f1c" stroke="#1f1f1c" stroke-width="1.0" stroke-linejoin="round"/>
 <text x="36" y="170" font-size="16" class="muted" text-anchor="middle">front</text></svg>

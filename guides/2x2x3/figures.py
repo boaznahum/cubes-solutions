@@ -121,7 +121,7 @@ def cube(f, st, ox, oy, s, show=None, shadows=(), pink=(), cyan=(), ticks=(), ar
     """show(st, place, side) -> in colour, or grey. arrows: (sticker, sticker, two heads). arc: a side that makes a half turn."""
     u = s / 52
     ticked = lambda p, n: any(t in ((p, n), p) for t in ticks)                                # no letter under a tick
-    ends = {q for a in arrows for q in a[:2] if q[1] == UP == a[0][1] == a[1][1]}             # nor where an arrow lies flat on the top: one colour
+    ends = {q for a in arrows for q in a[:2] if q[1] == UP == a[0][1] == a[1][1] and M.col(st, *a[0]) == M.col(st, *a[1])}             # nor where an arrow lies flat on the top: one colour
     crossed = lambda p, n: n == UP and p != p_("UFR") and any(a[0][1] == LEFT for a in arrows)  # the long arrow goes over these
     for n, d, k in [(HIDDEN[k], FAR[k], k) for k in shadows] + [(n, 0, None) for n in VIEW]:
         f.p.append(f'<polygon points="{pts(side(n, d), ox, oy, s)}" class="body"/>')
@@ -154,7 +154,8 @@ def cube(f, st, ox, oy, s, show=None, shadows=(), pink=(), cyan=(), ticks=(), ar
                 cut = .33 * s / long
                 q, r = (tuple(g + cut * (h - g) for g, h in zip(*t)) for t in ((q, r), (r, q)))
             else:
-                q, r = ((x, y + .42 * s) for x, y in (q, r))
+                shift = ((-.38, -.24), (-.02, -.27)) if a[1] == UP else ((0, .42),) * 2      # on the top: between the letters, into the sticker
+                q, r = ((x + dx * s, y + dy * s) for (x, y), (dx, dy) in zip((q, r), shift))
         line(f, [q, r], two, u)
     if arc:
         at = {FRONT: lambda a, b: (a, b, 1), RIGHT: lambda a, b: (1, b, -a), UP: lambda a, b: (a, 1.5, -b)}[arc]
@@ -200,8 +201,6 @@ def sheet(name, label, st, **kw):
     a = room(shadows, s, small)
     left = max(a[0], 1.2 * s + 48)
     for INK in (False, True):
-        if INK:                                             # a short arrow between two colours on the top would hide their letters
-            kw["arrows"] = [q for q in kw.get("arrows", ()) if not (q[0][1] == q[1][1] == UP and M.col(st, *q[0]) != M.col(st, *q[1]))]
         f = Fig(left + a[1] + 4, a[2] + a[3] + (16 if "bottom" in shadows else 8), label)
         cube(f, st, left + 1, a[2] + 3, s, small=small, **kw)
         f.save(f"bw/{name}" if INK else f"cheat-{name}")
