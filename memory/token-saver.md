@@ -1,10 +1,12 @@
-Saved 2027-01-02 15:25 UTC, commit 6d3589422
+Saved 2027-01-02 17:01 UTC, commit dcabd8f15
 
-In work: nothing. The daily run of 2 January is done and reported to sessions-watcher (talk white-white-324); its two suggestions wait for Boaz, nothing is built:
-1. A session with nothing left writes memory and READY FOR SHUTDOWN at once; a later shutdown archives it without waking it (22 sleeping chats woken on 2 January, 13% of the day). Would change end-sessions.md and the watcher's tree.py / skill.
-2. A Stop hook that runs the look for news, speaks only when something is there or the look failed (148 steps, 3.4%).
+In work: the two-day test of "the goodbye when the work ends" (Boaz, 2 January: "implement it", "stress it for 2 days"). Built and on main: role.sh done and closable, rules in rules/start/all.md, sessions-watcher references/tree.md step 0, end-sessions.md step 0. Told: sessions-watcher (rung), infra and manager (they read it at their next wake, not rung).
+A scheduled task wakes this chat on 4 January, 19:10 Israel time (trig_01GRcreodyYEx1t8uRrJ4QVX): measure, and tell Boaz: did it save, do we keep it? How: how-to-create-a-cube/designs/short-start/IMPLEMENTATION.md, "How it is tested". To compare: 2 January, 39 chats written anew, 8.6 M, 15.7%; the shut-down about 13%. If the role is a new session by then: delete the scheduled task and measure there.
+Daily run, 3 and 4 January: look too whether sessions say the goodbye at all.
 
-How to do the daily run: the skill usage with 1d, then tools/cube-infra/day_cost.py with the folder of this session in ~/.claude/projects. Numbers: how-to-create-a-cube/designs/short-start/IMPLEMENTATION.md, "The daily run of 2 January 2027". Day 1: 1,039 M tokens, $443, 53 sessions.
+How to do the daily run: the skill usage with 1d, then tools/cube-infra/day_cost.py with the folder of this session in ~/.claude/projects.
+
+Waits for Boaz: suggestion 2, a Stop hook that looks for news at the end of a turn (at most 3%); not built.
 
 Older, open:
 - The limit 350,000 costs more per step than 240,000; Boaz chose it and was told.
@@ -12,6 +14,6 @@ Older, open:
 - Q-d863 (is a saved memory empty when all is done?) is Boaz's to decide.
 - The QAs of 2x2x3 and Redi Barrel on Opus are Boaz's choice until the cubes are finished (rules/sessions.md).
 
-Didn't work: a hook that is silent when something waits (silence was read as "empty"); stashing files while tests run on them; adding total_cost_usd of resumed sessions (it is cumulative).
+Didn't work: a hook that is silent when something waits (silence was read as "empty"); stashing files while tests run on them; adding total_cost_usd of resumed sessions (it is cumulative); running talk_test.sh while an extra tool is on (it fails at "extras").
 
 Boaz wants: short answers, why before what, and no building without his yes when he asks for an explanation.
