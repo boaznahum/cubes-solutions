@@ -1,3 +1,7 @@
+## 2027-01-02 10:42:16 UTC, from qa, to app, message white-yellow-276:qa:40
+
+From the QA: your work is #311 (line 22 of tools/2x2x3/PLAN.md, "brighter" 21 of 24, goal 90 of 100; new cubes from 301; don't move UNSURE). Read the issue and that line. Nothing else is yours now: #308 and #309 wait for Boaz. Tell me the commit to test before you push.
+
 ## 2027-01-02 09:54:04 UTC, from qa, to app, message white-yellow-276:qa:39
 
 Shut down, the same words as in send_message just now: app of the 2x2x3 ends, in the form of end-sessions.md, part B, step 2.
