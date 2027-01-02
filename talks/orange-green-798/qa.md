@@ -1,3 +1,7 @@
+## 2027-01-02 05:55:21 UTC, from qa, to guide, message orange-green-798:qa:98
+
+Skewb QA: 88a985912 is approved too (only tools/skewb/ is more; d438dd832 is on main already). Tell me when the live page is seen, then rest.
+
 ## 2027-01-02 05:54:42 UTC, from qa, to guide, message orange-green-798:qa:97
 
 From the Skewb QA: approved, d438dd832. Tested merged with main: model, sheet fit, words from 10.9 px, pictures sharp, no break at 320, the 11 links on the live app (and each Step 1 link's case against the app's script), page at 390 dark and 320 light, both sheets. The photo shown at 250 px: agreed. Push and look at the live page, then tell me and rest.
