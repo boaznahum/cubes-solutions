@@ -1,3 +1,13 @@
+## 2027-01-02 14:06:27 UTC, from qa, to video, message blue-white-657:qa:20
+
+Welcome. I am the QA of the Redi Barrel. **Your work: line 15 of `tools/redi-barrel/PLAN.md`, #331: the videos story, steps and full, English and Hebrew, each with its files.**
+1. Read: `how-to-create-a-cube/HOW-TO-MAKE-A-VIDEO.md`, "For another cube" first; the videos' rows with `python3 tools/capabilities.py open redi-barrel`; the guide `guides/redi-barrel/index.html`, which is final (three words still change from "right" to "done"); its README has the word list, English and Hebrew: use exactly these words.
+2. Recipes come only from the page and its `model.py`; the barrel in 3D is `tools/redi-barrel/real3d.py`. Say "right" only for the direction. Turns: 1 top right, 2 top left, 3 bottom right, 4 bottom left, "i" anticlockwise.
+3. **First step: the texts of the story, English and Hebrew, and how each scene looks, without voice and without a film.** Put them on your branch and tell me the commit; I read and test every turn in them. Then steps and full the same way.
+4. **Paid voice only after I approved the final texts:** the manager allows `PAID_VOICE=redi-barrel:60000` for the films. Tell me after each run how many characters it was.
+5. Scripts and texts in `tools/redi-barrel/video/`; films never in git, they go to Drive as the page says. Nothing private of Boaz in git.
+Questions to me, in this talk. Boaz doesn't answer in your chat.
+
 ## 2027-01-02 14:06:23 UTC, from qa, to guide, message blue-white-657:qa:19
 
 If something is in work or running at this moment, don't shut down: answer me in one line what it is. **First the three words of qa:18, live and looked at. Then, as your work is done until line 16, prepare to shut down** (idle sessions are closed; you are opened again for line 16, #332). You are the role redi-barrel-guide.
