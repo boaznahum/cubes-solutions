@@ -538,6 +538,66 @@ const TESTS = {
   } },
   59: { says: 'when the photos fit more than one cube, ask for the yellow and blue layout', test: s => TESTS[53].test(s) },      // four at the most here, so all of them at once: the second half of 53
 };
+// The issues of all apps, and #288 (PLAN.md of 2 January 2027, line 15). One script at a time: beside each other they are too slow for their time limits.
+const few = l => [...new Set(l)].slice(0, 4).join(' | ');
+let turn = Promise.resolve(); const doneOnce = new Map(), APPDIR = require('path').join(__dirname, '..'), LOCAL = ['help.cjs', '_kept.mjs', 'outlines.cjs', 'script.mjs', 'signs.mjs'];
+const script = (says, ...cmds) => ({ says, test: () => { const key = JSON.stringify(cmds); if (!doneOnce.has(key)) { const go = async () => { for (const [file, ...more] of cmds) { const live = args.includes('live') && !LOCAL.includes(require('path').basename(file)) ? ['live'] : [];
+  const r = await new Promise(ok => require('child_process').execFile(process.execPath, [file, ...more, ...live], { cwd: APPDIR, timeout: 600000, maxBuffer: 1 << 26 }, (e, out, err) => ok(e ? (out + err).split('\n').filter(l => /WRONG|Error|Cannot/.test(l)).slice(0, 3).join(' | ') || `${file} failed` : '')));
+  if (r) return [false, r.slice(0, 400)]; } return [true, cmds.map(c => require('path').basename(c[0])).join(', ') + ': all ok']; }; doneOnce.set(key, turn = turn.then(go, go)); } return doneOnce.get(key); } });
+const shared = (says, name) => script(says, ['../shared/test/' + name, 'bandaged-5x5-step2']);
+const sixPhotos = async p => { const shots = await photosOf(p, (await facesOf(p, 3)).faces); await shown(p, shots); };
+Object.assign(TESTS, {
+  223: shared('after switching apps the step goes on where it was', '_reload.cjs'),
+  226: shared('a help that says how to use the app', 'help.cjs'),
+  229: { says: '"Home" in place of "New cube"', test: async ({ page }) => { const p = await page(); await ready(p, 5); const t = (await p.textContent('#restart')).trim(); await p.click('#restart'); return [t === 'Home' && await p.isVisible('#photos') && !p.errors.length, `the button says "${t}"`]; } },
+  224: { says: 'it pauses when the reader leaves', test: async ({ page }) => {      // Auto on, then the page is hidden: meanwhile nothing goes on
+    const p = await page('', { quick: true }); await ready(p, 5); await p.click('#auto'); const see = () => p.evaluate(() => [...['title', 'where', 'subtitle'].map(i => document.getElementById(i)?.textContent), JSON.parse(localStorage.getItem('bandaged-step2'))?.at].join(' / ')), first = await see(); await p.waitForTimeout(6000); const ran = first !== await see();
+    await p.evaluate(() => { Object.defineProperty(document, 'hidden', { configurable: true, value: true }); Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'hidden' }); document.dispatchEvent(new Event('visibilitychange')); });
+    await p.waitForTimeout(1500); const a = await see(); await p.waitForTimeout(6000); const b = await see();
+    return [ran && a === b && !p.errors.length, !ran ? 'Auto did not go on even with the reader here' : a === b ? 'hidden: nothing goes on' : `hidden: it went on from "${a}" to "${b}"`]; } },
+  230: script('one link "Tutorial", an introduction that can be skipped', ['test/tutorial.cjs']),
+  231: shared('"Back" at the top, beside "Home"', '_back.cjs'),
+  232: shared('what a step has finished keeps its colours', '_kept.mjs'),
+  257: shared('a list "Moves", and back to the same step', 'moves_page.cjs'),
+  258: script('hidden faces near the cube, the cube large', ['test/view.cjs']),
+  259: script('the arrows first, then all moves on one page', ['test/script.mjs']),
+  260: { says: 'an axis and a ring when the whole cube turns', test: async () => { const a = await import('../src/arrows.js'), bad = ['x', 'y', "y'", 'x2'].filter(m => !a.ring?.(m).some(x => x.axis)); return [!bad.length, bad.length ? `no axis for ${bad}` : "x, y, y', x2 have an axis"]; } },
+  261: { says: 'the six photos on one page', test: async ({ page }) => { const p = await page('', { viewport: { width: 320, height: 568 }, hasTouch: true }); await sixPhotos(p); await p.click('#no'); await p.waitForSelector('#thumbs', { state: 'visible' });
+    const r = await p.evaluate(() => [...document.querySelectorAll('#thumbs img, #thumbs canvas')].map(i => { const b = i.getBoundingClientRect(); return b.width > 20 && b.left >= 0 && b.right <= innerWidth; }));
+    return [r.length === 6 && r.every(Boolean) && !p.errors.length, `${r.length} photos shown, ${r.filter(Boolean).length} whole within 320 px`]; } },
+  262: { says: '"Save" on "Is this your cube?"', test: async ({ page }) => { const p = await page(); await sixPhotos(p); await p.click('#save'); await p.getByRole('button', { name: 'OK', exact: true }).click(); await p.waitForTimeout(500);
+    await p.goto(await p.evaluate(() => location.href.split('#')[0])); await p.waitForTimeout(1500); await p.click('#mine'); await p.waitForTimeout(500); const t = (await p.locator('body').innerText()).includes('Cube 1');
+    return [t && !p.errors.length, `after Save and a new load "My cubes" ${t ? 'has' : 'lacks'} "Cube 1"`]; } },
+  263: shared('on a phone held sideways all fits', 'sideways.cjs'),
+  265: script('an arrow from the piece to its place', ['test/script.mjs']),
+  266: script('small signs on the pieces', ['test/signs.mjs']),
+  267: script('lessons during a step, and back', ['test/tutorial.cjs'], ['test/help.cjs']),
+  268: script('the best view for each step', ['test/view.cjs']),
+  271: script('a smooth zoom', ['test/zoom.cjs']),
+  272: shared('the settings, with a switch for the signs', '_settings.cjs'),
+  // _click.cjs and _top.cjs put the shared part into a page of their own: they pass without the app. So each is also seen in the app itself
+  274: { says: 'a click when a layer turns', test: async a => { const [ok, what] = await shared('', '_click.cjs').test(), p = await a.page();
+    await p.evaluate(() => { window.clicksMade = 0; const C = BaseAudioContext.prototype, make = C.createBufferSource; C.createBufferSource = function () { window.clicksMade++; return make.call(this); }; });
+    await ready(p, 5); for (let k = 0; k < 6; k++) { await next(p); await p.waitForTimeout(300); } const n = await p.evaluate(() => window.clicksMade); return [ok && n > 0 && !p.errors.length, `in the app: ${n} sounds in six pages; ${what}`]; } },
+  275: { says: 'icons at the top', test: async a => { const [ok, what] = await shared('', '_top.cjs').test(), p = await a.page(); await ready(p, 5);
+    const there = await p.isVisible('#gearBtn') && await p.locator('#restart.t-icon').count() === 1; return [ok && there && !p.errors.length, `in the app: the gear and the icons ${there ? 'are there' : 'are not there'}; ${what}`]; } },
+  276: script('the signs travel with their piece', ['test/signs.mjs']),
+  288: script('in Step 4 the cyan outline goes out while the cube is set up', ['../shared/test/outlines.cjs', 'bandaged-5x5-step2', '24']),
+});
+TESTS[209] = { says: 'each photo has a number and a trash, the texts name photos by number', test: async ({ page }) => {
+    // Two pictures without a cube; the reader's way with real faces, both of one face and a seventh photo: photo_page.cjs
+    const wrong = [], said = [];
+    for (const lang of ['en', 'he']) {
+      const p = await page('', { look: { viewport: { width: 320, height: 568 }, hasTouch: true } }); if (lang === 'he') await p.click('#lang');
+      const one = await p.evaluate(() => { const c = document.createElement('canvas'); c.width = 300; c.height = 400; const g = c.getContext('2d'); g.fillStyle = '#999'; g.fillRect(0, 0, 300, 400); return c.toDataURL().split(',')[1]; }), file = name => ({ name, mimeType: 'image/png', buffer: Buffer.from(one, 'base64') });
+      const see = async (numbers, text) => { await p.waitForFunction(n => [...document.querySelectorAll('#thumbs b')].map(b => b.textContent).join('') === n && !document.getElementById('problem').classList.contains('busy'), numbers, { timeout: 60000 }); const t = await p.textContent('#problem'); said.push(t); if (!text.test(t) || /\bred\b|אדומ/.test(t)) wrong.push(`photos ${numbers}: "${t}"`); };
+      await p.setInputFiles('#files', [file('a.png'), file('b.png')]); await see('12', /photos 1 and 2 |תמונות 1 ו-2 /);
+      if (await p.locator('#thumbs .link').evaluateAll(l => l.length !== 2 || l.some(b => { const r = b.getBoundingClientRect(); return r.width < 44 || r.height < 44; }))) wrong.push('a trash is missing or too small');
+      await p.locator('#thumbs .link').first().click(); if (!await p.isVisible('#photos')) wrong.push('the trash opens a page'); await see('2', /photo 2 |תמונה 2 /);
+      await p.setInputFiles('#files', [file('c.png')]); await see('12', /1 (and|ו-)/); wrong.push(...p.errors);
+    }
+    return [!wrong.length, wrong.length ? few(wrong) : few(said)];
+  } };
 Object.assign(TESTS, require('../../shared/test/_common.cjs')('bandaged-5x5-step2'));
 /** The faces of a ready cube as facesOf gives them, the blue middle in front, after a turn; piece: [its squares, by how many places its colours go round]. */
 const turned = (p, name, turn, piece = []) => p.evaluate(async ([name, turn, piece]) => {
