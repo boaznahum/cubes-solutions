@@ -576,7 +576,7 @@ Object.assign(TESTS, {
   271: script('a smooth zoom', ['test/zoom.cjs']),
   272: shared('the settings, with a switch for the signs', '_settings.cjs'),
   // _click.cjs and _top.cjs put the shared part into a page of their own: they pass without the app. So each is also seen in the app itself
-  274: { says: 'a click when a layer turns', test: async a => { const [ok, what] = await shared('', '_click.cjs').test(), p = await a.page();
+  274: { says: 'a click when a layer turns', test: async a => { const [ok, what] = await script('', ['../shared/test/_click.cjs']).test(), p = await a.page();
     await p.evaluate(() => { window.clicksMade = 0; const C = BaseAudioContext.prototype, make = C.createBufferSource; C.createBufferSource = function () { window.clicksMade++; return make.call(this); }; });
     await ready(p, 5); for (let k = 0; k < 6; k++) { await next(p); await p.waitForTimeout(300); } const n = await p.evaluate(() => window.clicksMade); return [ok && n > 0 && !p.errors.length, `in the app: ${n} sounds in six pages; ${what}`]; } },
   275: { says: 'icons at the top', test: async a => { const [ok, what] = await shared('', '_top.cjs').test(), p = await a.page(); await ready(p, 5);
