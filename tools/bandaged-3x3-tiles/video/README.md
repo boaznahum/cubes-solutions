@@ -23,6 +23,7 @@
 | `thumb.py`, `thumbnails/` | the thumbnails, with the guide's realistic cube; the Hebrew ones: `tools/thumb_he.py bandaged-3x3-tiles` |
 | `realistic.py` | the realistic cube for `make.py --real`, one picture for each cube and each step of a turn: about 2,500 for all films with `--half`. `--count` draws nothing |
 | `real_films.sh`, `make_real_pc.py` | films with the realistic cube: on Linux, and on the home computer with its card |
+| `files_for_drive.py` | a folder for each video with its eight files, for Drive |
 | `compare.py` | the realistic cube beside the drawn one, at chosen seconds of a film |
 | `sample-loop.txt` | 21 seconds to judge the realistic cube |
 | `full.py` | joins the eight films, each a chapter |
