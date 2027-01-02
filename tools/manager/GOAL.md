@@ -9,7 +9,7 @@ Fixed on 2 January 2027. **It gets shorter, never longer:** something new that a
 In this order, at most two teams at work (infra counts as one while it works):
 
 1. **Bicube 3x3**
-   - [ ] app 1.3: the loop lesson, the picture after the background
+   - [x] app 1.3: the loop lesson, the picture after the background (live, 2 January)
    - [ ] "Launch position", "עמדת זינוק" (#316) in the text, then also its voice clips
    - [ ] the films with a voice (#252, #253), logo and descriptions (#216, #264)
 2. **2x2x3**
@@ -44,5 +44,5 @@ In this order, at most two teams at work (infra counts as one while it works):
 Boaz, 2 January 2027: "Stop ask me about cost just do it and add a category to queue "money", you approve qa request and add check balance at google and add to the queue the fact that used balance if you can".
 
 - A QA asks the manager before a paid job: what, how many characters, the price. The manager says yes at once when it belongs to a line above, and the clips don't exist yet. Boaz isn't asked.
-- After the job: one line in the queue, `q.py add money "[Cube] what, characters, price"`, and what Google's account shows, if it can be read. A test never speaks with the paid voice.
+- After the job: one line in the queue, `q.py add money "[Cube] what, characters, price"`, and what Google's account shows, if it can be read. The tools speak only with `PAID_VOICE=CUBE:CHARACTERS` before the command: the manager gives the QA that number with the yes. Each run writes its line in the ledger by itself: `python3 tools/paid_voice.py month`. A test never speaks with the paid voice.
 - Still his own yes: deleting, closing an issue, YouTube.

@@ -19,7 +19,7 @@ one = lambda head: len(re.findall(r"^\*\*\[", section(head), re.M))
 kind = lambda k: len(re.findall(rf"^(?:\d+[a-z]?|Q-[0-9a-f]{{4}})\. \*{k}\.\*", s, re.M))
 counts = [(one("Blocks others"), "blocks others", "block others"), (one("Pending"), "pending", "pending"),
           (len(re.findall(r"^- ", subprocess.run(["bash", str(pathlib.Path(__file__).parent.parent / "role.sh"), "clears"], capture_output=True, text=True).stdout, re.M)), "clear request", "clear requests"),
-          (kind("Answer"), "answer", "answers"), (kind("Notification"), "notification", "notifications"),
+          (kind("Answer"), "answer", "answers"), (kind("Notification"), "notification", "notifications"), (kind("Money"), "money", "money"),
           (kind("Question"), "question", "questions"), (kind("Task"), "task", "tasks"),
           (len(re.findall(r"^- ", section("Long-term tasks"), re.M)), "long-term", "long-term")]
 line = ", ".join(f"{n} {a if n == 1 else b}" for n, a, b in counts if n)
