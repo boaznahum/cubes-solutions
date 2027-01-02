@@ -137,7 +137,8 @@ export function solid(S, shown, marks, t, core) {
   const turn = core ? turnOf(WHERE[core][0]) : ONE;
   S.put('ball', LIN.inside, { turn });
   for (const n of AXES) for (const [mesh, colour] of [['post', 'inside'], ['screw', 'screw'], ['slot', 'slot']]) S.put(mesh, LIN[colour], { spin: facing(n), turn });
-  for (const m of marks) for (const id of m.ids) outlined(S, m, id, { spin: mirrored(id), turn: m.still ? ONE : turnOf(id) });
+  const behind = (m, id) => !t && Object.values(WHERE).find(l => l.includes(id)).every(x => hidden(x) || !m.ids.includes(x));      // nothing of it is in front: its outline would only look out at the cube's edge; its floating face has it
+  for (const m of marks) for (const id of m.ids) if (!behind(m, id)) outlined(S, m, id, { spin: mirrored(id), turn: m.still ? ONE : turnOf(id) });
 }
 const FACE = HALF + OUT - .07, hidden = id => SPIN[id].some(v => v < 0);
 /** Where a square of a floating face is. The plate looks to the cube, and its thickness goes away from it: z of the net is turned round. */
