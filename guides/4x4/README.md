@@ -1,6 +1,6 @@
 # 4x4 Cube: Beginner's Method (Reduction)
 
-Page: https://boaznahum.github.io/cubes-solutions/guides/4x4/ (not live yet: it waits for [`big-cubes`](../big-cubes/), whose steps it links to)
+Page: https://boaznahum.github.io/cubes-solutions/guides/4x4/ (steps 1 and 2 link to [`big-cubes`](../big-cubes/))
 
 The plan, with the source of every sequence and what it was compared with: [`tools/4x4/PLAN.md`](../../tools/4x4/PLAN.md).
 
@@ -8,11 +8,12 @@ The plan, with the source of every sequence and what it was compared with: [`too
 | --- | --- |
 | `index.html` | the page, written by hand |
 | `model.py` | what every sequence of the page does, in `CHECKS`. The cube itself is the one of `guides/big-cubes/model.py`. `python3 model.py` (under a second); it fails too when the page has a sequence that isn't in `CHECKS` |
+| `figures.py` | makes `img/`: the icon so far, a solved cube with one pair flipped |
 
 Tools in `tools/4x4/`:
 
 - `solve_test.py [COUNT] [SEED]`: 2,000 fully mixed cubes, and 400 with the special cases put in, solved by the text of the page, of `big-cubes` and of the 3x3 guide, with colours only (20 seconds). Centres and pairs: `tools/big-cubes/solve_test.py`; the 3x3 steps: `guides/beginner-3x3/model.py`.
-- `qa_model.py` (the QA's own engine, on the QA's branch until the page is live).
+- `qa_model.py`: the QA's own engine, which reads the sequences from the page.
 
 ## Sources
 
@@ -41,6 +42,12 @@ What `solve_test.py` prints for the 2,000 fully mixed cubes: A came up in 50 % o
 
 - The colours of the site: yellow opposite white, blue opposite green, red opposite orange; yellow up and blue in front, red is on the right. Boaz's cube is the same.
 - Not tried on the real cube yet.
+
+## Still missing
+
+Pictures, cheat sheets (colour and black and white), the photo. Until then the list of guides says "Under construction".
+
+**The ids `centres`, `pairs`, `like-3x3`, `flipped-pair` and `corner-swap` never change.**
 
 ## The pictures, before they are drawn
 
