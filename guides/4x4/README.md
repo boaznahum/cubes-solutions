@@ -14,7 +14,7 @@ The plan, with the source of every sequence and what it was compared with: [`too
 Tools in `tools/4x4/`:
 
 - `solve_test.py [COUNT] [SEED]`: 2,000 fully mixed cubes, and 400 with the special cases put in, solved by the text of the page, of `big-cubes` and of the 3x3 guide, with colours only (20 seconds). Centres and pairs: `tools/big-cubes/solve_test.py`; the 3x3 steps: `guides/beginner-3x3/model.py`.
-- `real3d_guide.py [NAME ...] [--store FOLDER]`: **makes the pictures of the page,** with the realistic cube of `big-cubes` in the place of the flat one. Run it instead of `figures.py` (about 8 seconds for a cube).
+- `real3d_guide.py [NAME ...] [--store FOLDER]`: **makes the pictures of the page,** with the realistic cube of `big-cubes` in the place of the flat one. Run it instead of `figures.py`. All of them: some five minutes in two parts at the same time, each with half of the names and the same `--store`; then nothing is drawn twice.
 - `look.cjs`: pictures, or the page at a heading, as on a phone or a computer, light or dark.
 - `qa_model.py`: the QA's own engine, which reads the sequences from the page.
 
@@ -48,15 +48,15 @@ What `solve_test.py` prints for the 2,000 fully mixed cubes: A came up in 50 % o
 
 ## Still missing
 
-Most pictures (there: the photo, the goal of step 1, how to see A, A short before and after), cheat sheets (colour and black and white). Until then the list of guides says "Under construction".
+Cheat sheets (colour and black and white). Until then the list of guides says "Under construction".
 
 **The ids `centres`, `pairs`, `like-3x3`, `flipped-pair` and `corner-swap` never change.**
 
-## The pictures, before they are drawn
+## The pictures
 
-Read by the QA on 2 January 2027. The place of each one is marked in `index.html`: `<!-- picture NAME: ... -->`.
+The list that the QA read on 2 January 2027; all of it is drawn but the cheat sheets. "The cross to do again" has no picture of its own: it is the "after" of case B.
 
-Realistic, with the cube of `big-cubes`, from the front and right, "Figure N" under each. Grey: doesn't matter. On a phone one below the other.
+Realistic, with the cube of `big-cubes`, from the front and right, "Figure N" under each. Grey: doesn't matter. On a phone before and after stand one below the other, small views two beside each other.
 
 | Where | Picture |
 | --- | --- |
