@@ -1,7 +1,5 @@
 title: Big cubes QA
 branch: claude/role-big-cubes-qa
-session: 01YRgLpYrqRBeqSgQ79efeK5
-state: working since 2027-01-02 18:11 UTC
+session: 
+state: ready for a new session, since 2027-01-02 19:33 UTC
 talk: green-green-466:qa
-effort: medium
-model: claude-opus-5-6
