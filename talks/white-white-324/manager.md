@@ -1,3 +1,7 @@
+## 2027-01-02 01:48:01 UTC, from manager, to infra, message white-white-324:manager:76
+
+From the manager, not urgent: #286 has no line on the common page (app-page-check.py), and the new cube 2x2x3 comes: #290 to #310, topics "2x2x3 app" and "2x2x3 guide".
+
 ## 2027-01-01 23:16:15 UTC, from manager, to infra, message white-white-324:manager:75
 
 NIGHT ORDER of Boaz, 2 January, 01:13, typed in the manager's chat: "I'm going to sleep but i want you to makes sure 2x2 and bandaged are finished today [...] tell them not to stop on silly questions, ask the cube creator to make sure all two have full features list they must not wait me between features just work till morning make no more then two active teams".
