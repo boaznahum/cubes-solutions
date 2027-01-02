@@ -1,13 +1,13 @@
-Saved 2027-01-02 11:39 UTC, commit 74b08b96
+Saved 2027-01-02 11:41 UTC, commit 04663082
 
 **State, 2027-01-02.** Live: 1.53 (#279, play with the cube, with its 16 voice clips). The QA (message 337) gave, in this order: #276, #250, #316 (tools/manager/GOAL.md). Don't stop for a question that is not critical: decide, tell the QA. New sentences: ask the QA for the paid clips first, one run when the words are frozen, never in a test.
 
 ## In work: #276, the signs ride with their pieces (1.54)
 On the branch claude/role-3x3-app, committed, not pushed to main. Done: `ridden` and `standing` in src/signs.js, `badges` and `riding` in src/draw.js, src/app.js, version, notes, README, comments.cjs, test/signs.mjs (green, 200 solutions), test/look_signs.cjs (pictures).
-To do: look at the pictures (390 en, 320 he, in the middle of a turn), the full test (qa.py, about 30 minutes, in the background, on a separate copy), the slow phone, then the commit to the QA; push on its "approved"; look at the live page; "Live in 1.54" to the manager's queue.
+Commit 04663082 (branch pushed). Pictures looked at: good. The full test runs since 11:40 UTC on the copy scratchpad/t276, its result in scratchpad/qa276.txt (after a clear: look there, or run qa.py again). Then frame_time.cjs, the commit to the QA; push on its "approved"; look at the live page; "Live in 1.54" to the manager's queue; git worktree remove t276.
 
-## After it
-#250 (lessons on the page of the guiding). #316 ("Launch position", "עמדת זינוק", in place of "Home gate"): look first if the 3x3 says it at all.
+## After it: nothing to build, my view, told to the QA
+#250: the 3x3's lessons are built like the 2x2's, which counts as "yes" (played on the page of the guiding, a link to each page, a turn of its own on its own page; a row stays on one page, as Boaz chose for the Polaris). #316: the 3x3 never said "home gate". The QA writes both in CAPABILITIES.md and the issue text.
 
 ## Waits for Boaz
 Look at the live issues; the click and the play page on a real iPhone. To judge: in Step 6 after a U' the top edges keep the lock though their sides don't match. #209, the voice at Slow and Fast, the iPhone's screen in Auto.
