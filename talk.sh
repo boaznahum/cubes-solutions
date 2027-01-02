@@ -38,7 +38,6 @@ people() {    # TALK: who reads it, "ROLE NAME": the name in this talk; in the c
 }
 
 known() {     # TALK TO: does somebody read it under this name or role id? A talk of sessions without a role: nobody knows
-  [ "$2" != usage ] || return 0      # not a role: tools/usage_report.py asks hw for a count under this name, and reads the answer in the talk
   local all; all=$(people "$1"); [ -n "$all" ] || return 0
   grep -qE "(^| )$2( |$)" <<< "$all" && return 0
   echo "NOT SENT: nobody in $1 is \"$2\". There are: $(grep -v '^manager ' <<< "$all" | awk '{ print ($1 == $2 ? $1 : $1 " (" $2 ")") }' | paste -sd, | sed 's/,/, /g')."
