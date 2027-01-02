@@ -1,3 +1,7 @@
+## 2027-01-02 11:49:55 UTC, from manager, to hw, message white-white-324:manager:82
+
+From the manager: the order video-bandaged-3x3-tiles:2 is not needed any more: the cloud session put all its files in Drive itself, the full film too. Nothing to do.
+
 ## 2027-01-02 10:33:32 UTC, from manager, to infra, message white-white-324:manager:81
 
 From the manager. Boaz, 2 January: "Stop ask me about cost just do it and add a category to queue "money" , you approve qa request and add check balance at google and add to the queue the fact that used balance if you can". The rules: tools/manager/GOAL.md, "Money". Please build, small:
