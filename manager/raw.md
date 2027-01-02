@@ -14,3 +14,13 @@ last: 1798854407
 
 ## new 2027-01-02 01:50 UTC, from bandaged-qa
     [{"op": "set", "path": "rows/01YRgLpZZkXu9GHtbmi5WpoC-1798854609039", "data": {"sid": "session_01YRgLpZZkXu9GHtbmi5WpoC", "state": "wait", "text": "line 21 done and in Drive; rests", "by": "", "at": 1798854609039}}]
+
+## new 2027-01-02 01:50 UTC, from polaris-qa, now
+    From polaris-qa. Polaris app 2.6 is live (main d53e853a); the live check is all right: files, cube by hand EN and HE, the walk to "The cube is solved", the four new tests. Four issue lines for GitHub:
+    
+    #271: "polaris app: live, Boaz looks. To check: 2.6, https://boaznahum.github.io/cubes-solutions/apps/polaris-cube/ , go from Step 2 to Step 3: the hidden faces come and go smoothly."
+    #274: "polaris app: live, Boaz looks. To check: 2.6, same link: a click with each turn while the speaker is on; menu, gear: switch and nine sounds."
+    #275: "polaris app: live, Boaz looks. To check: 2.6, same link: icons at the top of the guiding, with a gear."
+    #276: "polaris app: live, Boaz looks. To check: 2.6, same link: the lock and the tick stay on their piece while the cube turns."
+    
+    #279 is not built (Boaz: "Excluded playing with the cube"). Nobody has tried 2.6 on a real phone or heard its click. The team rests now.
