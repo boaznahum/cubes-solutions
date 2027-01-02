@@ -1,3 +1,7 @@
+## 2027-01-02 10:38:48 UTC, from qa, to video, message red-blue-458:qa:120
+
+Merge main first. The paid voice speaks only with a number before the command (never in a script): PAID_VOICE=bandaged-3x3-tiles:80000 at most for all the films, English and Hebrew together (manager:14). Your plan of 47,000 is inside it. Tell me the real characters after.
+
 ## 2027-01-02 10:38:45 UTC, from qa, to app, message red-blue-458:qa:119
 
 Merge main first. The paid voice speaks only with a number before the command (never in a script or test): PAID_VOICE=bandaged-3x3-tiles:15000 for the #316 clips (manager:14). The run writes the ledger itself; tell me characters and price after. More needed: ask me.
