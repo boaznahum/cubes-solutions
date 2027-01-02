@@ -32,6 +32,8 @@ import { address, myCubes, row, store, sum } from '../../shared/cubes.js';
 const $ = id => document.getElementById(id), KEEP = '4x4', SCREENS = ['home', 'library', 'bank', 'mix', 'lost', 'guide'];
 $('version').textContent = VERSION; const set = settings(KEEP, { signs: true }, () => { drawing.signed = set.now.signs; if (!$('guide').hidden) drawing.again(); });      // the gear in the menu (#272)
 menu({ version: VERSION, notes: NOTES, ...ABOUT, settings: set, hold: (on, left) => bar.menu(on, left) });
+// The common help says of Next: "Grey: the voice is still speaking." There is no voice yet: that sentence goes. With the voice, this goes.
+$('helpBtn').addEventListener('click', () => document.querySelectorAll('#menu .h .h-go + span').forEach(e => { const l = e.lastChild; l.data = l.data.replace(/(\.) .*$/, '$1'); }));
 top({ lost: $('lostBtn'), again: $('again'), back: $('out'), home: $('restart'), settings: set });      // icons at the top of the guiding, and the gear (#275)
 const screen = name => { if (['home', 'library'].includes(name)) address(''); SCREENS.forEach(s => { $(s).hidden = s !== name; }); $('tools').hidden = name !== 'guide'; $('lang').hidden = name !== 'home'; $('name').hidden = name !== 'home'; document.querySelector('main').classList.toggle('guiding', ['guide', 'lost'].includes(name)); scrollTo(0, 0); };
 let noticed = '';
@@ -52,7 +54,7 @@ let mixed = null;
 async function mix() {
   await page; if (!rules) return;
   const { moves, cube } = scramble($('mixKind').value, rules[lastWay()]); mixed = cube;
-  $('mixMoves').replaceChildren(...Array.from({ length: Math.ceil(moves.length / 5) }, (_, i) => { const e = document.createElement('span'); e.textContent = moves.slice(5 * i, 5 * i + 5).join(' '); return e; }));
+  $('mixMoves').replaceChildren(...Array.from({ length: Math.ceil(moves.length / 4) }, (_, i) => { const e = document.createElement('span'); e.textContent = moves.slice(4 * i, 4 * i + 4).join(' '); return e; }));
   new Drawing($('mixCube')).show(mixed);
 }
 /** The names of the five kinds, in the language of the page. */

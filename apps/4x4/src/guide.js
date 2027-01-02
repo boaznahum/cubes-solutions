@@ -118,7 +118,8 @@ const MATTERS = {
   cross: piece => piece.length === 2 && piece.includes('W'), corners: piece => piece.includes('W'), middle: piece => !piece.includes('Y'),
   up: (piece, colour) => !piece.includes('Y') || (piece.length === 2 && colour === 'Y'), sides: piece => !piece.includes('Y') || piece.length === 2,
 };
-export const matters = s => MATTERS[s.stage];
+/** A centre piece always has its colour, as in the guides: in the 3x3 steps too the centres say which side is which. */
+export const matters = s => { const of = MATTERS[s.stage]; return of && ((piece, colour, id) => piece.length === 1 || of(piece, colour, id)); };
 const pieceAt = (cube, at) => [...at].map(f => cube.see(at, f)).sort().join(''), find = (cube, piece) => Object.keys(AT).find(p => p.length === piece.length && pieceAt(cube, p) === piece);
 /** The places that a step fills, one after the other. */
 const GOAL = { cross: ['UF', 'UR', 'UB', 'UL'], corners: ['UFR', 'UBR', 'UBL', 'UFL'], middle: ['FR', 'BR', 'BL', 'FL'] };

@@ -51,6 +51,7 @@ node test/like3.mjs                    # the 3x3 steps are the 3x3 app's: the sa
 node test/words.mjs [all]              # every answer of the engine has its sentence, in both languages; all: print them
 node test/guide.mjs [N]                # the pages have the engine's turns, each text has its Hebrew, also after a change of the way
 node test/screen.cjs [FOLDER]          # the page in a browser, after qa.py: three sizes, two languages, whole runs, the bar going back; about a minute. FOLDER: pictures
+node test/covered.cjs [FOLDER|control] # does a button ever lie on the cube? Whole solutions in eight sizes, a minute; control: the same without the rule, must find faults
 node test/look.cjs FOLDER [en|he]      # pictures of the arrows, a turn on its way, the list "Moves", to look at
 node test/scramble.mjs                 # each kind of scramble meets what it says
 node build/bank.mjs [check]            # make the ready cubes, or check them
