@@ -1,4 +1,4 @@
-Saved 2027-01-01 23:29 UTC, commit bc19eb711
+Saved 2027-01-02 00:16 UTC, commit f43eb1b56
 
 Manager, 2 January, 01:02. Times: Israel (UTC+2). Boaz set this chat to Opus. Every message to him ends with the line of tools/manager/queue_line.py.
 TOOLS: the queue only with tools/manager/q.py (list, next, show, add, answered), never by hand. tools/manager/issue_line.py changes one app's line in an "All" issue. Only I write to GitHub issues. Push: commit, bash tools/manager/push_main.sh [PATHS], git push origin HEAD:claude/role-manager.
@@ -16,3 +16,4 @@ NIGHT, his order 2 January 01:13: "I'm going to sleep but i want you to makes su
 - At most two active teams. Now: Polaris (2.6 in test until about 02:30) and 2x2. Next: bandaged 5x5 (role bandaged-planner, then bandaged-qa; "bandaged" read as the 5x5). Then the new cube 2x2x3: role 2x2x3-creator, Opus (NEW-CUBE.md; all Opus; the creator decides the method from a source on the internet and the story itself, "without me").
 - 2x2: planner done (session_01YRgLpbYPEpqf4ACC14WQAd); plan tools/2x2/PLAN.md; "2x2 QA" open since 01:29 (session_01YRgLparthGYPsYuuSxp7bW, talk blue-blue-773, TO qa), opens App and Guide. Issues #286, #287. Morning, for Boaz: look at 2x2 2.0 and the pictures; the Hebrew words of the 2x2 films; the sample with the logo (#216); Bicube #270 is built, not tested, not published.
 - Hourly scheduled task trig_01MSN7vSt6xUkEnCKv6MmWCb (minute 15). Extra "timers" is ON with his word. After 08:00: delete the task, extras.py off, morning report with what waits for him. clear-ready turns extras off: switch timers on again only to delete the task.
+2 January, 02:16: 2x2 guide lines are live; its App builds 2.0. Polaris 2.6 test ends about 02:30. Nobody is stuck. The scheduled task fires though the extra timers shows off.
