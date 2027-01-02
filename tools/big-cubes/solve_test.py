@@ -155,10 +155,10 @@ def one(h, mid):
             assert see('FL', hole) == (front, left)
             return
     # the piece is in the edge at front left itself, turned round: another open edge to the front right, and the same sequence takes it out
-    e = next(e for e in h.open() if e != 'FL')
+    still = h.open(); e = next(e for e in still if e != 'FL')
     if TO_FR[e]: h.do(TO_FR[e])
     k = next(k for k in h.r if see('FL', k) == (left, front)); s = f"{k}D" if k <= n // 2 else f"{n + 1 - k}U'"
-    h.do(f"{s} {FLIP} {back(s)}"); h.count['taken out of its own edge'] += 1
+    h.do(f"{s} {FLIP} {back(s)}"); h.count['taken out of its own edge, part ' + ('3' if len(still) > 2 else '4')] += 1
 
 
 def turned(h, e):
@@ -195,7 +195,7 @@ def run(jobs, seed=1, size=25):
         ready, total, five = sums[n]; assert ready == count
         print(f"{n}x{n}: {ready} of {count} cubes, centres and edges done. 'One edge, a piece turned round' came up: "
               + ', '.join(f"{k} times in {v} cubes" for k, v in sorted(five.items())))
-        print('      on average for one cube: ' + ', '.join(f"{k} {v / count:.1f}" for k, v in total.most_common()))
+        print('      on average for one cube: ' + ', '.join(f"{k} {v / count:.2g}" for k, v in total.most_common()))
 
 
 def holds():

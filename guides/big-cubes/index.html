@@ -6,7 +6,7 @@
 <title>Big cubes: commutators and edge pairing</title>
 <meta name="description" content="Solve the centres and pair the edges of any big cube, from the 4x4 up. What a commutator is, one sequence for the centres, one for the edges, and what each size needs.">
 <link rel="canonical" href="https://boaznahum.github.io/cubes-solutions/guides/big-cubes/">
-<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/style.css?v=1229d">
 </head>
 <body class="numbered">
@@ -46,6 +46,7 @@
         <li><a href="#edge-pair">Slice, flip, slice back</a></li>
         <li><a href="#edge-flip">The colours in front are different</a></li>
         <li><a href="#edge-layers">The same on every size</a></li>
+        <li><a href="#edge-inside">The missing piece is in the left edge itself</a></li>
         <li><a href="#edge-curious">For the curious: one edge piece alone</a></li>
       </ol></li>
     <li><a href="#last-edges">Part 4: the last edges</a></li>
@@ -73,7 +74,7 @@
     <tr><td><code>R L U D F B</code></td><td>The outer layer: right, left, top (up), bottom (down), front, back.</td></tr>
     <tr><td><code>r l u d f b</code></td><td><strong>Only</strong> the layer next to the outer one, alone.</td></tr>
     <tr><td><code>Rw</code></td><td>Both together: the outer layer and the one next to it.</td></tr>
-    <tr><td><code>3R</code> <code>3L</code> <code>3D</code></td><td>Only the third layer, counted from that side.</td></tr>
+    <tr><td><code>3R</code> <code>3L</code> <code>3U</code> <code>3D</code></td><td>Only the third layer, counted from that side.</td></tr>
     <tr><td><code>M E S</code></td><td>The middle layer of a 5x5 or a 7x7. <code>M</code> turns like <code>L</code>, <code>E</code> like <code>D</code>, <code>S</code> like <code>F</code>.</td></tr>
     <tr><td><code>x y z</code></td><td>The whole cube, like <code>R</code>, <code>U</code>, <code>F</code>.</td></tr>
   </table>
@@ -178,7 +179,7 @@
   <h3 id="centre-side">The piece is on another side</h3>
   <p><strong>On the left, on the right or on the top:</strong> turn the whole cube like the front, with <code>z</code>, until that side is at the bottom. The front stays in front.</p>
   <p><strong>From the top without turning the cube:</strong> the same sequence, and the inner layers turn the other way. On a 4x4: <code>l F r' F' l' F r F'</code>. The piece must be where <code>l</code> would bring it to the hole: at the <strong>back left</strong> of the top centre.</p>
-  <p><strong>At the back:</strong> it takes two steps.</p>
+  <p><strong>At the back:</strong> bring it to the bottom first.</p>
   <ol>
     <li>Turn <code>z</code> until a side that isn't finished is at the bottom.</li>
     <li><code>x</code> turns the whole cube like <code>R</code>. That side is now in front, and the back is at the bottom.</li>
@@ -242,6 +243,16 @@
   <p>The flip in the middle is always the same. Both slices, <code>d</code> and <code>u'</code>, go from the left to the right.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
+  <h3 id="edge-inside">The missing piece is in the left edge itself</h3>
+  <p>This happens only from the 5x5 up. No other edge has the piece you need. It is already at the front left, but <strong>turned round</strong>: its two colours are the wrong way.</p>
+  <ol>
+    <li>Bring <strong>any other open edge</strong> to the front right.</li>
+    <li>Do the sequence of the table above once, with the slice of the layer where the wrong piece is now. It takes the piece out, to the front right.</li>
+    <li>Now the colours in front are different. Do the flip alone, then slice, flip, slice back.</li>
+  </ol>
+  <p>Is there no other open edge? Then go to <a href="#flipped-edge">part 5</a>.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
   <h3 id="edge-curious">For the curious: one edge piece alone</h3>
   <p class="note">There is a commutator for edge pieces too. It moves three of them and nothing else: no centre, no corner. You don't need it for the steps on this page.</p>
   <p>The piece at the top front, in the layer <code>l</code>, goes</p>
@@ -259,7 +270,7 @@
   <pre>d R F' U R' F d'</pre>
   <p><strong>On a 4x4</strong> it repairs both edges at once. If the colours in front are different, do the flip alone first.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
-  <p><strong>From the 5x5 up</strong> go on, one piece at a time. One thing can be new: no piece on the right fits, because <strong>the missing piece is in the left edge itself, turned round</strong>. Then do the sequence once, with the slice of that piece: it takes the piece out to the right. Turn it round with the flip, and bring it back.</p>
+  <p><strong>From the 5x5 up</strong> go on, one piece at a time. If no piece on the right fits, <a href="#edge-inside">the missing piece is in the left edge itself</a>.</p>
   <p>If only one edge is open now, go to <a href="#flipped-edge">part 5</a>.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
