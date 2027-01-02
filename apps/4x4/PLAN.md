@@ -43,11 +43,12 @@ The guide's order first; else the fewest turns of the whole cube, then the fewes
 | No. | Where | The page | The app |
 | --- | --- | --- | --- |
 | 1 | white centre | "on any side" | the side with the most white pieces, so that less is to do; equal: the one in front |
+| 1b | blue centre | "Blue, in front" | the side with the most blue pieces, of the four round yellow |
 | 2 | a whole row | "as long as it brings two pieces or more" | the row that brings the most; equal: the fewest turns |
 | 3 | a whole row, which side at the bottom | not a finished side | checked, a finished side is never used |
 | 4 | one piece | any hole, any piece | the bottom as it is first, then `z`; the fewest turns of `F` and `D` together |
 | 5 | the piece is at the back | an open side to the bottom, then `x` | the same; the open side with the fewest `z` |
-| 6 | which edge first | "an edge that isn't joined" | front left if it is open; else the one that comes there with the fewest turns |
+| 6 | which edge first | "an edge that isn't joined" | front left if it is open; else the one that comes there with the fewest turns; equal: without turning the whole cube |
 | 7 | to the front left | no table | `y`, `y2`, `y'` for the four upright edges; the others first with one outer turn. All pairs may move, so nothing is lost |
 | 8 | A: a pair that doesn't face up, at the top front | "turn `U` until" | the nearest one |
 | 9 | B: which side in front | "any side" | as the cube is held |
@@ -60,11 +61,11 @@ Each choice that saves turns against `tools/4x4/solve_test.py` is measured by it
 
 ## 4. Ready cubes and Scramble
 
-Ready cubes, each chosen by a search (`build/bank.mjs`) and checked by solving it: only A, one pair up · only A, three pairs up · only B, corners side by side · only B, corners diagonal · A and B · neither · centres half done · the last two pairs · the 3x3 part from its start · a whole mixed cube · a hard one.
+Ready cubes, each chosen by a search (`build/bank.mjs`) and checked by solving it: A, one pair up (Beginner without B) · A, three pairs up (Beginner without B) · A, then B in Beginner · only B, corners side by side · only B, corners diagonal · neither · centres half done · the last two pairs · the 3x3 part from its start · a whole mixed cube · a hard one.
 
 **Scramble:** turns of all layers, outer and inner. Beside "any cube" four choices: no special case, A, B, both. The app makes cubes until the engine, solving by counting, meets just these. What was wanted is never told to the engine.
 
-With the short A, whether B comes is decided only after the pairs are joined again. So a ready cube says for Beginner and for Advanced what comes up in each, and is chosen so that both meet the same.
+**With A, the two ways always meet the opposite about B:** when B comes after the short sequence, it doesn't after the long one, and the other way round. Without A both meet the same. Counted on 2,000 cubes, with the app and with `tools/4x4/solve_test.py`; no exception. So a ready cube can't be "only A" in both ways: the list says for the way that is chosen what comes up, and Scramble looks with the rules of that way.
 
 ## 5. Tests, and when the engine is done
 

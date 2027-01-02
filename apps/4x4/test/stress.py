@@ -213,6 +213,10 @@ def part(job):
         h = guide.Hands(four.cube())
         h.do(" ".join(first))
         rows.append((a["way"], a.get("A"), a.get("B"), a.get("turns"), h.turns, Counter(s["name"] for s in a["steps"]), sum(m[0] in "xyz" for s in a["steps"] for m in s["before"] + s["moves"] + s["after"]), a.get("up")))
+    # A comes up in both ways or in none. Without it B too; with it B always in just one of the two
+    for m, a, b in zip(mixes, answers[::2], answers[1::2]):
+        if not until and "error" not in {**a, **b} and (a["A"] != b["A"] or (a["B"] == b["B"]) != (a["A"] == 0)):
+            bad.append(f"Beginner A {a['A']} B {a['B']}, Advanced A {b['A']} B {b['B']}\n   {m}")
     return bad, rows, [] if until else [guide.one((seed, i, True)) for i in numbers]
 
 

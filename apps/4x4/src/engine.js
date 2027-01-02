@@ -96,6 +96,9 @@ export function next(step, { cases, cases3 }, eyes, mine = null) {
   const { see } = eyes, rule = name => cases.find(c => c.case === name), top = ['UF', 'UR', 'UB', 'UL'];
   if ([...FACES].some(f => !see(f, f))) return { do: 'again', step: 'centres' };
   if (Object.keys(TO_LEFT).some(e => !see(e, e[0]))) return { do: 'again', step: 'pairs' };
+  // The white layer is done and below already (a ready cube, or the long sequence for A): nothing to turn over for steps 1 and 2 of the 3x3 guide
+  const below = ['DF', 'DR', 'DB', 'DL', 'DFR', 'DBR', 'DBL', 'DFL'];
+  if ((step === 'cross' || step === 'corners') && see('U', 'U') === 'Y' && below.every(at => [...at].every(f => see(at, f) === see(f, f)))) return { do: 'done' };
   if (step === 'cross' && see('U', 'U') !== 'W') return hold(at => see(at.U, at.U) === 'W', { over: true });
   if (step === 'up') {
     // "Count the yellow pairs that face up. One or three: this is special case A." "Turn U until a pair that doesn't face up is at the top front"
