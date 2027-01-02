@@ -10,7 +10,8 @@ The plan, the sources with file and line, and the photos: [`tools/big-cubes/PLAN
 | --- | --- |
 | `index.html` | The page |
 | `model.py` | A cube of any size from 4; every sequence of the page in `CHECKS`; it also reads the page, so a sequence that isn't checked stops it |
-| `figures.py` | Makes `img/`: the icon so far |
+| `figures.py` | Every picture, from states of the model; alone it draws flat cubes, quick to look at. **Before a push run `tools/big-cubes/real3d_guide.py` instead:** the same with the realistic cube |
+| `../../tools/big-cubes/figures_on_page.py` | Puts the figures and their captions on the page; run it with a new version after a change of a picture |
 | `look.json` | Shape and colours of the realistic cube, measured on the photos of a 4x4 |
 | `../../tools/big-cubes/cube3d.py` | Draws it with Blender, any size from 4, also the hidden faces beside it; `look_sample.py` puts it beside the photos |
 | `../../tools/big-cubes/solve_test.py` | Centres and edges of mixed cubes by the page's rules alone. A rule changes here and on the page together |
@@ -18,7 +19,7 @@ The plan, the sources with file and line, and the photos: [`tools/big-cubes/PLAN
 
 ## Still missing
 
-Pictures, cheat sheets (colour and black and white). Until then the list of guides says "Under construction".
+Cheat sheets (colour and black and white). Until then the list of guides says "Under construction".
 
 ## Assumptions
 
