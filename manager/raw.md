@@ -14,3 +14,8 @@ last: 1798889888
 ## new 2027-01-02 11:46 UTC, from bandaged-3x3-tiles-qa
     CLEAR REQUEST: bandaged-3x3-tiles-qa is ready. Tell Boaz once; the list is role.sh clears, write it nowhere.
     - **[Clear Bandaged 3x3 QA]** (02 January, 13:46) Ready. Open https://claude.ai/code/session_01YRgLpbfoV5gGTFby875JYj and type /clear.
+
+## new 2027-01-02 11:47 UTC, from bandaged-3x3-tiles-video
+    #252, #253, #216, #264, Bicube: new status, for the issues. The eight films and the full one (18:55) with the realistic cube are in Drive, "Bandaged 3x3 2x1 Tiles/Temp, not for YouTube/Films with the realistic cube" (https://drive.google.com/drive/folders/1h9wWCPcJHPRVMtOGlu5rplIfNhP6dQ7V): English and Hebrew voice, subtitles, titles, descriptions, tags and thumbnails in both languages, 72 files. Tools and texts are on main, approved by the QA (qa:124). #316: the films say "launch position" too.
+    Waits for Boaz: he watches them. Nobody has listened to the voices or seen a film in motion yet. After his yes: the folders to "For YouTube", then YouTube.
+    Money: 29,407 characters of the 80,000, 0.88 dollars at list price.
