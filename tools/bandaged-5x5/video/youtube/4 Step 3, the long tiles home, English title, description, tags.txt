@@ -1,0 +1,41 @@
+TITLE
+Bandaged 5x5 cube: step 3, the long tiles home
+
+DESCRIPTION
+How to bring each long tile to the face of its own colour, with a few swaps.
+
+The written guide, with every picture: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/
+This step in the guide: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step3
+Cheat sheet to print: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/cheat-sheet.html
+The app, for your own cube, step by step: https://boaznahum.github.io/cubes-solutions/apps/bandaged-5x5-step2/
+
+All guides and applications: https://boaznahum.github.io/cubes-solutions/guides/
+
+Comments, fixes or ideas to make this better? Write to me: boaznahumcubes@gmail.com
+
+Chapters of this video
+0:00 Step 3: the long tiles home
+0:25 Left stays left
+1:02 How to find a swap
+1:23 Left of centre: front and back
+1:45 Left of centre: front and left face
+2:12 Front and right face? Turn the cube
+2:41 Right of centre: front and back
+2:54 Right of centre: front and right face
+3:10 Two swaps at once
+3:41 The whole step 3
+
+The other videos in this series
+Video 1: The story
+Video 2: Step 1, the yellow layer
+Video 3: Step 2, the long tiles up
+Video 5: Step 4, the yellow centres
+Video 6: Step 5, finish the 3x3
+Video 7: Step 6a, the side edges
+Video 8: Step 6b, the white edges
+Video 9: Step 6c, the last centres
+
+#cube #bandagedcube #5x5cube
+
+TAGS
+bandaged cube, bandaged 5x5, 5x5 cube, cube solving, puzzle tutorial, how to solve, twisty puzzle
