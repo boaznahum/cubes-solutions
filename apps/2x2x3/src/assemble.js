@@ -37,8 +37,10 @@ const FULL = .97, looked = (p, g, white, top) => labOf(p.map((v, k) => Math.min(
 const tint = g => Math.abs(Math.log(g[0] / g[1])) + Math.abs(Math.log(g[2] / g[1]));
 /** White light on a square (#311). A lamp that is mirrored in a sticker lies on a part of it, so its colour was taken beside that spot, but some of the white light is there too: up to SPOT of what the spot has more (glare) each part costs CHEAP, and above it DEAR. A pale photo has a VEIL over all its squares. All in parts of the white of this light. */
 const SPOT = .9, CHEAP = 8, DEAR = 25, PARTS = [0, .03, .07, .12, .2, .3, .45, .6], VEILS = [0, .02, .04, .07, .11], VEIL = 60;
+/** A square that is burnt to pure white, red, green and blue all at the end, has lost its colour: it is no witness against any (#311). So no colour is more than BURNT further than the nearest one; the pieces and the other squares say which it is. */
+const BURNT = 3, lost = c => c.every(v => v > FULL), blind = (c, l) => { if (!lost(c)) return l; const low = Math.min(...l.map(x => x[0])); return l.map(([f, n]) => [f < NEVER ? Math.min(f, low + BURNT) : f, n]); };
 /** How far the square c is from each colour in the light g: [[how far, how much white light is on it], ...]. off: how much the colours of this cube are other than the plain ones; veil: the white light on all the photo. */
-const reach = (c, glare, top, g, fits, off, veil = 0) => { const x = labOf(under(c, g)), most = SPOT * glare / g[1]; return LIN.map((p, k) => { if (!fits[k]) return [NEVER, 0]; let best = [Infinity, 0]; for (const n of PARTS) { const price = CHEAP * Math.min(n, most) + DEAR * Math.max(0, n - most); if (price >= best[0]) break; const t = looked(p, g, n + veil, top), f = far(x, off ? t.map((v, j) => v + off[k][j]) : t) + price; if (f < best[0]) best = [f, n + veil]; } return best; }); };
+const reach = (c, glare, top, g, fits, off, veil = 0) => { const x = labOf(under(c, g)), most = SPOT * glare / g[1]; return blind(c, LIN.map((p, k) => { if (!fits[k]) return [NEVER, 0]; let best = [Infinity, 0]; for (const n of PARTS) { const price = CHEAP * Math.min(n, most) + DEAR * Math.max(0, n - most); if (price >= best[0]) break; const t = looked(p, g, n + veil, top), f = far(x, off ? t.map((v, j) => v + off[k][j]) : t) + price; if (f < best[0]) best = [f, n + veil]; } return best; })); };
 /** The likely readings of the six photos, the best first: {d[square][colour]: how far, by: the colour of each square by itself, cost}. The squares as in row(). */
 export function readings(faces, most = 4) {
   const { sq: raw, glare, top, small, photo, from, n: size } = row(faces), sq = raw.map(q => linear(q).map(v => Math.max(v, .003))), fits = small.map(FITS), got = new Map(), burnt = sq.filter((c, i) => c.some((v, k) => v > FULL * top[i][k])).length > 3;
@@ -51,7 +53,7 @@ export function readings(faces, most = 4) {
       const k = now.by.join(''), cost = now.cost + 10 * tint(g); if (!got.has(k) || got.get(k).cost > cost) got.set(k, { by: now.by, g, cost });
     }
   }
-  return [...got.values()].sort((a, b) => a.cost - b.cost).slice(0, most).map(({ by, g }) => inOwn(faces, by, g));
+  return [...got.values()].sort((a, b) => a.cost - b.cost).slice(0, most).map(({ by, g }) => inOwn(faces, by, g)).sort((a, b) => a.cost - b.cost);      // in their own light the order may be another one (#311)
 }
 /** Each photo in its own light, not far from that of all, g; and the colours of this very cube, not far from the plain ones. by: the colours to begin with. */
 function inOwn(faces, by, g) {
@@ -82,7 +84,7 @@ const HOLDS = ['', 'z2'].flatMap(a => ['', ' y', ' y2', " y'"].map(b => (a + b).
 export const oneName = colours => NAMED.map(ids => ids.map(id => colours[id]).join('')).sort()[0];
 const spot = id => ('UD'.includes(id[0]) ? [id[0], AROUND.indexOf(id.slice(1))] : [id[0], (+id[1] - 1) * 2 + +id[2] - 1]), corners = SPOTS.map(s => s.map(spot)), middles = RING.map(s => s.map(spot));
 const ORDERS = (() => { const all = l => (l.length < 2 ? [l] : l.flatMap((x, i) => all([...l.slice(0, i), ...l.slice(i + 1)]).map(r => [x, ...r]))); return { 2: all([0, 1]), 3: all([0, 1, 2]), 4: all([0, 1, 2, 3]) }; })();
-/** d as in readings(), small: for each photo, does it show a small face? Every photo in every place; the first side stays in front as it was taken. {cubes, cost, bend: how much further than each square by itself, solvable, read: the colour of each square, gap: how much worse the next other reading is}; null: nothing within CAP.
+/** d as in readings(), small: for each photo, does it show a small face? Every photo in every place; the first side stays in front as it was taken. {cubes, cost, bend: how much further than each square by itself, solvable, read: the colour of each square, gap: how much worse the next other cube is; the same cube read in another way is no rival, for example when a square is burnt to white, and white or yellow (#311)}; null: nothing within CAP.
  *  cubes: more than one when they fit the photos equally well. solvable: false when all pieces are there but a middle piece is the wrong way round. */
 export function together(d, small, cap = CAP) {
   const from = []; small.reduce((n, s) => (from.push(n), n + (s ? 4 : 6)), 0);
@@ -98,20 +100,20 @@ export function together(d, small, cap = CAP) {
   const best = [cap, cap], found = [];
   for (const [low, at, mid] of tries) {
     if (low > Math.min(...best) + NEAR) break;
-    // which corner is where: each of the eight once
-    let now = new Map([[0, [0, []]]]);
-    for (const a of at) { const next = new Map(), c = homes.map(h => cost(a, h)); for (const [k, [sum, by]] of now) homes.forEach((_, n) => { if (k & 1 << n) return; const to = k | 1 << n, all = sum + c[n], was = next.get(to); if (all <= cap && (!was || was[0] > all)) next.set(to, [all, [...by, n]]); }); now = next; }
-    const top = now.get(255); if (!top) continue;
-    // the middle pieces: each of the four once; all look the same way round (legal.js), or the cube can't be solved
-    const fit = {}; for (const o of ORDERS[4]) for (let w = 0; w < 16; w++) { const way = o.map((h, k) => (h + k + (w >> k & 1)) % 2), s = way.every(v => v === way[0]) ? 'ok' + way[0] : 'odd', c = top[0] + o.reduce((t, h, k) => t + two(mid[k], pairs[h], w >> k & 1), 0); if (c <= cap && (!fit[s] || fit[s][0] > c)) fit[s] = [c, o, w]; }
-    for (const [kind, [sum, o, w]] of Object.entries(fit)) {
-      const s = kind === 'odd' ? 1 : 0; if (sum > best[s] + NEAR) continue; best[s] = Math.min(best[s], sum); const read = Array(d.length), colours = {}, where = {}, set = (q, id, c) => { read[q] = c; colours[id] = CS[c]; where[id] = q; };
+    // which corner is where: each of the eight once. The two best ways: the second one may be another cube that is nearly as likely (#311)
+    let now = new Map([[0, [[0, []]]]]);
+    for (const a of at) { const next = new Map(), c = homes.map(h => cost(a, h)); for (const [k, l] of now) homes.forEach((_, n) => { if (k & 1 << n) return; const to = k | 1 << n; for (const [sum, by] of l) { const all = sum + c[n], was = next.get(to) || []; if (all <= cap && !(was[1]?.[0] <= all)) next.set(to, [...was, [all, [...by, n]]].sort((x, y) => x[0] - y[0]).slice(0, 2)); } }); now = next; }
+    const tops = now.get(255); if (!tops) continue;
+    // the middle pieces: each of the four once; all look the same way round (legal.js), or the cube can't be solved. Here too the two best ways
+    const fit = {}; for (const o of ORDERS[4]) for (let w = 0; w < 16; w++) { const way = o.map((h, k) => (h + k + (w >> k & 1)) % 2), s = way.every(v => v === way[0]) ? 'ok' + way[0] : 'odd', c = tops[0][0] + o.reduce((t, h, k) => t + two(mid[k], pairs[h], w >> k & 1), 0), was = fit[s] || []; if (c <= cap && !(was[1]?.[0] <= c)) fit[s] = [...was, [c, o, w]].sort((x, y) => x[0] - y[0]).slice(0, 2); }
+    for (const [kind, top, [sum, o, w]] of Object.entries(fit).flatMap(([kind, l]) => [...l.map(m => [kind, tops[0], m]), ...tops.slice(1).map(t => [kind, t, [l[0][0] + t[0] - tops[0][0], ...l[0].slice(1)]])])) {
+      const s = kind === 'odd' ? 1 : 0; if (sum > cap || sum > best[s] + NEAR) continue; best[s] = Math.min(best[s], sum); const read = Array(d.length), colours = {}, where = {}, set = (q, id, c) => { read[q] = c; colours[id] = CS[c]; where[id] = q; };
       at.forEach((a, i) => a.forEach((q, j) => set(q, SPOTS[i][j], homes[top[1][i]][j]))); mid.forEach((a, k) => a.forEach((q, j) => set(q, RING[k][j], pairs[o[k]][w >> k & 1 ? 1 - j : j]))); found.push({ s, cost: sum, read: read.join(''), colours, where });
     }
   }
   // a cube that can be solved, if there is one that fits about as well
   const s = found.some(f => !f.s) && best[0] <= best[1] + NEAR * 2 ? 0 : 1, all = found.filter(f => f.s === s && f.cost <= best[s] + NEAR).sort((a, b) => a.cost - b.cost); if (!all.length) return null;
-  const same = all.filter(f => f.read === all[0].read && f.cost < all[0].cost + SAME), other = all.find(f => f.read !== all[0].read), one = [...new Map(same.map(f => [oneName(f.colours), f])).values()];
+  const same = all.filter(f => f.read === all[0].read && f.cost < all[0].cost + SAME), one = [...new Map(same.map(f => [oneName(f.colours), f])).values()], mine = new Set(one.map(f => oneName(f.colours))), other = all.find(f => f.read !== all[0].read && !mine.has(oneName(f.colours)));
   return { cubes: one.map(f => new Cube(f.colours)), where: one.map(f => new Cube(f.where)), cost: base + all[0].cost, bend: all[0].cost, solvable: !s, read: [...all[0].read].map(Number), gap: other ? other.cost - all[0].cost : NEAR };
 }
 
