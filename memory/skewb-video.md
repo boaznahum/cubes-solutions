@@ -1,8 +1,8 @@
-Saved 2027-01-02 11:00 UTC, commit 3ad0db80b
+Saved 2027-01-02 11:07 UTC, commit 6888e44d2
 
-**WHERE IT STANDS (2 January 2027): #315, plan line 21: the six Skewb films have both voices (Umbriel), drawn Skewb, 1920 x 1080. Commit 3ad0db80b on claude/role-skewb-video, NOT on main: waits for the yes of `skewb-qa` (my message orange-green-798:video:7). After the yes: merge main, push to main.**
+**WHERE IT STANDS (2 January 2027): #315, plan line 21: the six Skewb films have both voices (Umbriel), drawn Skewb, 1920 x 1080. Commit 6888e44d2 on claude/role-skewb-video, NOT on main: waits for the yes of `skewb-qa` (my message orange-green-798:video:8). After the yes: merge main, push to main.**
 
-**Waits for hw:** the 48 files into Drive, `Skewb/For YouTube/` (order white-white-324:video-skewb:2; hw was not at work). The six folders there are made by me and empty. From here Drive takes 7 MB a file at most. In "Temp, not for YouTube": five "With voice, ..." to hear, and the old "Preview without voice, ...".
+**In Drive:** all 48 files are in Skewb/For YouTube, made from 3ad0db80b (hw:161). In Temp: five "With voice" and the old previews.
 
 **What there is:** `tools/skewb/video/README.md` has all commands. Lengths 2:28, 4:16, 1:54, 1:24, 3:14; full 13:17. Each sentence lasts as long as the longer of its two voices (`sound/lengths.json`). Money: 37,293 characters, $1.12 at list price, of 80,000 allowed for this job.
 
