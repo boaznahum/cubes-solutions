@@ -1,7 +1,7 @@
-Saved 2027-01-02 05:30 UTC, commit 4ead3547e
+Saved 2027-01-02 05:40 UTC, commit 26d2270b3
 
 - **In work:** nothing. The night order of 2 January (lines 1 to 14 of `tools/bandaged-5x5/PLAN.md`) is done: version 3.0 is live since 2027-01-02, 7d477109f, looked at on the site, told the QA.
-- **Waits:** version 3.1 (#312 and the line at 320 x 568) is at the QA, the last commit on the branch. Push only after its yes AND when `apps/shared/rolled.js` of infra is on main.
+- **Waits:** version 3.1 (#312, the line at 320 x 568, and the guide's Step 5 cross #278, app and guide in one push) is at the QA, the last commit on the branch. Push only after its yes AND after infra rings (its rolled.js must be on main first).
 - **The new clips** were only measured, nobody listened.
 - **Shared tests are infra's:** never copy or change them here.
 - **Boaz said no** to Back at the top in "Choose a cube" (#204).
