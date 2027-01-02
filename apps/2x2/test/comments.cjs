@@ -216,9 +216,11 @@ Object.assign(TESTS, {
 });
 // The tests of the app and the shared ones, by the issue they are for; and what a few lines can see on the first screen and in a ready cube.
 const APP = require('path').join(__dirname, '..'), LIVE_TOO = ['view.cjs', 'zoom.cjs', 'tutorial.cjs', '_settings.cjs', '_top.cjs', 'cubes.cjs'];
-const run = (says, ...cmds) => ({ says, test: async () => { for (const [file, ...more] of cmds) { const live = args.includes('live') && LIVE_TOO.includes(require('path').basename(file)) ? ['live'] : [];
+// One such script at a time, each once: beside each other they are too slow for their time limits.
+let turn = Promise.resolve(); const done_ = new Map(), once = (key, f) => { if (!done_.has(key)) done_.set(key, turn = turn.then(f, f)); return done_.get(key); };
+const run = (says, ...cmds) => ({ says, test: () => once(JSON.stringify(cmds), async () => { for (const [file, ...more] of cmds) { const live = args.includes('live') && LIVE_TOO.includes(require('path').basename(file)) ? ['live'] : [];
   const r = await new Promise(done => execFile(file.endsWith('.py') ? 'python3' : process.execPath, [file, ...more, ...live], { cwd: APP, timeout: 600000, maxBuffer: 1 << 26 }, (e, out, err) => done(e ? (out + err).split('\n').filter(l => /WRONG|Error/.test(l)).slice(0, 3).join(' | ') || `${file} failed` : '')));
-  if (r) return [false, r]; } return [true, cmds.map(c => require('path').basename(c[0])).join(', ') + ': all ok']; } });
+  if (r) return [false, r]; } return [true, cmds.map(c => require('path').basename(c[0])).join(', ') + ': all ok']; }) });
 const first = async page => { const p = await page(''); return [p, (await p.locator('body').innerText())]; };
 Object.assign(TESTS, {
   33: run('moves run fast', ['test/fast.cjs']),
