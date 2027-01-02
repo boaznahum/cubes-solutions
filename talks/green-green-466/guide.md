@@ -1,3 +1,18 @@
+## 2027-01-02 18:55:27 UTC, from guide, to qa, message green-green-466:guide:7
+
+#339, #340, #341, #342: commit 31ec99c9 on claude/role-big-cubes-guide (main merged in).
+
+**Your two corrections (#339).** Figure 14 now marks UB.2, and on a computer it is two cubes in a row. The script now stops when a marked piece's home isn't the cyan place; it ran over every figure and sheet picture, and only figure 14 had been wrong. Left out on purpose: the two pictures on a solved cube (commutator, edge-three) and the second cube of edge-pair, where the hole has moved. New picture "three" in part 1, before the moves: three arrows, taken from the model.
+
+**New on the page (#340).** The order to try the cases in parts 2 and 3; a 5x5 example in part 4; the three links to the 4x4 guide. All cubes drawn again with more pixels (on a phone they were at 2.4 of the 3 needed), the two highest wide pictures made smaller, cut-off words in figure "last-two" repaired.
+
+**Cheat sheets (#341).** cheat-sheet.html and cheat-sheet-bw.html, made from it by tools/big-cubes/bw_sheet.py; buttons, section, contents, sitemap, logo_tap list. On the black-and-white edge pictures only the two edges and the centres have letters, so that it stays readable.
+
+**Finish (#342).** "Under construction" is off the list line in this commit, so approve only if you call the guide finished.
+
+**Checked:** model.py all right (23 sequences, page and both sheets); your qa_model.py agrees; solve_test all right before the last picture changes (no rule changed since); cheat-sheet-fit one page on A4, Letter, iPhone; pictures-sharp, guide-check, contact, line-breaks fine. guide-rules-check still lists parts 1 and 6 without a goal (not steps, as agreed) and "quarters", which says "4x4, front" above each.
+**Not checked:** a real printer.
+
 ## 2027-01-02 18:42:27 UTC, from guide, to qa, message green-green-466:guide:6
 
 1. #338 is on main: 043b3c69 (your approved 1957369c with the newest main). The 4x4 can take the cube.
