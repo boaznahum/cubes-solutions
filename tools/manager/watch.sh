@@ -28,6 +28,7 @@ wrong() {   # "ID MODEL EFFORT" of every session that is not on what its role wa
     grep -qxF "$id $m $e" "$told" || echo "$id $m $e"
   done
 }
+shown() { local i rest n; while read -r i rest; do n=$(bash "$here/../role.sh" shown "$i" 2>/dev/null); echo "${n:-$i} $rest"; done; }      # the ids as people see them
 stalled() { # "ID MINUTES" of every session that the page shows as working and that did no step for 30 minutes; told once
   git fetch -q origin claude/step2-video-inbox || return 0
   local sid f id at since now; now=$(date +%s)
@@ -43,11 +44,11 @@ stalled() { # "ID MINUTES" of every session that the page shows as working and t
   done
 }
 report() { bash "$here/wake.sh" add watch <<<"$1" >/dev/null; }
-bad=$(wrong); [ -z "$bad" ] || { report "WRONG model or effort:"$'\n'"$bad" && echo "$bad" >> "$told"; }
-stuck=$(stalled); [ -z "$stuck" ] || report "STALLED, shown as working, no step for (minutes):"$'\n'"$stuck"
-roles=$(bash tools/role.sh list 2>/dev/null) || roles=""
+bad=$(wrong); [ -z "$bad" ] || { report "WRONG model or effort:"$'\n'"$(shown <<< "$bad")" && echo "$bad" >> "$told"; }
+stuck=$(stalled); [ -z "$stuck" ] || report "STALLED, shown as working, no step for (minutes):"$'\n'"$(shown <<< "$stuck")"
+roles=$(bash tools/role.sh list live 2>/dev/null) || roles=""
 if [ -n "$roles" ]; then
-  open=$(grep 'session_' <<<"$roles" | awk '{print $1}' | grep -vx -e manager -e hw)
+  open=$(grep 'session_' <<<"$roles" | awk '{print $1}' | grep -vx -e manager)
   if [ -z "$open" ]; then grep -qx nobody "$told" || { report "NOBODY: no team is open any more" && echo nobody >> "$told"; }
   else sed -i '/^nobody$/d' "$told"; fi
 fi

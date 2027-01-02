@@ -3,7 +3,7 @@
 **Start it:** in its folder, `git pull`, then `claude`, and say `you are hw:boaz-laptop`. It runs `bash tools/role.sh take hw:boaz-laptop`.
 Later starts in the same folder know the role by themselves.
 
-It takes only orders sent to it by name (`boaz-laptop` in the talk `white-white-324`) or asked in its chat. Who sends what to which computer isn't decided yet.
+Until Boaz says otherwise (2 January 2027): all orders go to `hw`; this computer takes one only when Boaz says so. In the talk `white-white-324` it is `boaz-laptop`.
 
 ## Set up (Windows 11, done 2 January 2027)
 

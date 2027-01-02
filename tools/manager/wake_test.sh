@@ -25,9 +25,9 @@ git add -A && git commit -q -m inbox && git push -q origin HEAD:claude/step2-vid
 for r in manager app; do git clone -q "$tmp/origin.git" "$tmp/$r"; done
 wake() { local r=$1; shift; (cd "$tmp/$r" && timeout 60 bash "$here/wake.sh" "$@"); }
 
-RING='RING manager NOW, nobody listens: send_message, session_id session_Mm, message "inbox: background queue, from 3x3-app"'
+RING='RING manager NOW, nobody listens: send_message, session_id session_Mm, message "inbox: background queue, from app:3x3"'
 out=$(wake manager take)
-has "one look at the teams comes with the take" "3x3-qa claude-opus-5 medium" "$out"
+has "one look at the teams comes with the take" "qa:3x3 claude-opus-5 medium" "$out"
 hasnt "who is right isn't in it" "3x3-app claude" "$out"
 wake manager done > /dev/null
 is "told once, then nothing waits" "nothing waits" "$(wake manager take)"
@@ -40,7 +40,7 @@ has "send to the manager: rings" "$RING" "$(printf '"good, now the 2x2, send to 
 has "--now always rings" "$RING" "$(echo ready | wake app add 3x3-app --now)"
 
 out=$(wake manager take)
-has "marked as from Boaz, with the session" "from 3x3-app, Boaz, now" "$out"
+has "marked as from Boaz, with the session" "from app:3x3, Boaz, now" "$out"
 has "his words are there" '"good, now the 2x2, send to the manager"' "$out"
 has "the one without a ring is there too" "make the buttons bigger" "$out"
 has "the first one is there" "the menu is done" "$out"; has "and the one without a ring" "the page too" "$out"
@@ -59,7 +59,7 @@ echo "x" | wake app add 3x3-app --baoz > /dev/null 2>&1; is "a misspelled option
 
 # the hook: only the ring gets through to the manager
 hook() { echo "{\"tool_input\": $2}" | CLAUDE_PROJECT_DIR="$tmp/app" CLAUDE_CODE_REMOTE_SESSION_ID="cse_$1" python3 "$here/no_direct.py" 2> /dev/null; echo $?; }
-line='"message": "inbox: background queue, from 3x3-app'
+line='"message": "inbox: background queue, from app:3x3'
 is "hook: the ring" 0 "$(hook Aa "{\"session_id\": \"session_Mm\", $line\"}")"
 is "hook: the ring with more text" 2 "$(hook Aa "{\"session_id\": \"session_Mm\", $line. Please push\"}")"
 is "hook: the ring with a second line" 2 "$(hook Aa "{\"session_id\": \"session_Mm\", $line\\n\"}")"
