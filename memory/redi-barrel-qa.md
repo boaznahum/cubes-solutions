@@ -1,4 +1,4 @@
-Saved 2027-01-02 18:15 UTC, commit f12d0eb45
+Saved 2027-01-02 18:25 UTC, commit 3c6ca7d25
 
 # Redi Barrel QA, memory (2 Jan 2027, 18:45 Israel)
 Talk blue-white-657, I am "qa" there. Plan: tools/redi-barrel/PLAN.md. Work until every line is done; questions to the manager; what I approve goes on main without Boaz. Opus medium is right for this QA (manager).
@@ -6,7 +6,7 @@ Sessions: Guide session_01YRgLpYkZPYLFBCNdaXvMCB (open, Boaz talks with it direc
 Name: Redi Barrel (חבית רדי), final. On the main page guide and app have the flag "Under construction".
 My tests, tools/redi-barrel/: qa_engine.py, qa_model.py, qa_solve.py N, qa_page.py N (new, fits the new page, 1500 in 25 s), qa_leaflet.py, qa_sheet.cjs, qa_app_engine.py N, qa_app_legal.py N, qa_app_words.py N, qa_app_read.cjs, qa_video.py (all fit the new method but qa_video.py).
 **The new guide** (the maker's leaflet: first, middle, last layer; letters R L D): APPROVED, e7bc90e8, text fix done. Preview, no page links to it: /preview/redi-barrel/ . LIVE, with app 1.1: 33462d2e, 2 Jan 19:33 Israel, tested live.
-**App 1.1: live. 1.2 (word barrel) APPROVED 76b4a54c**, the App pushes it (blocked: Boaz's yes in its chat); then I look live. infra told. Then the paid voice: words en and he read and good; waits until Boaz has looked at the app (PAID_VOICE=redi-barrel:60000; tell the manager the characters). Previews (/preview/redi-barrel/, /preview/redi-barrel-app/) go away when Boaz has seen the live ones.
+**App 1.1: live. 1.2 (word barrel) with the switch for hidden faces #334, APPROVED 0bd8b1c0**, the App pushes it (blocked: Boaz's yes in its chat); then I look live. infra told. Then the paid voice: words en and he read and good; Boaz told the App in its chat to make it ("make the voice give me links here"): comes in 1.3, I test it (PAID_VOICE=redi-barrel:60000; tell the manager the characters). Previews (/preview/redi-barrel/, /preview/redi-barrel-app/) go away when Boaz has seen the live ones.
 **Video:** stopped until Boaz's word. Its texts and sample show the OLD method: all must be made new; story about 3 minutes; the drawn story needs his yes before realistic film and voice.
 Line 14 (#330) waits for Boaz's photos; line 16 (#332) links at the end. Then python3 tools/cube-check.py redi, tell the manager.
 Live test: compare ALL files of the folder with the site, not only the html.
