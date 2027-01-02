@@ -63,7 +63,7 @@
 
 **Model and effort** (replaces "the manager should be high")
 
-1. Manager and QA: Sonnet, effort medium. Guide, App, Video, infra and designer: Opus, effort medium. Auditor: what Boaz chose for that start; ask him each time, before it is opened (2026-12-30).
+1. Manager and QA: Sonnet, effort medium; the QA of a new cube (with a `creator`): Opus, until the cube is finished (Boaz, 2027-01-02, for the 4x4: "update 4x4 qa that it can start work"). Guide, App, Video, infra and designer: Opus, effort medium. Auditor: what Boaz chose for that start; ask him each time, before it is opened (2026-12-30).
 2. Every session checks itself when it takes its role, and again after a `/clear`: `get_session` without an id, `session_context.model` and `session_context.effort_level`.
 3. One of them wrong: no other work. Tell Boaz in one line which `/model` and `/effort` to type, and wait.
 4. Whoever opens a session with `create_session` passes `model` ("sonnet" or "opus") and `effort: "medium"`. A session found on another one: the manager calls Boaz (Boaz, 2026-12-28: "I want to get alert"; `tools/manager/watch.sh`).

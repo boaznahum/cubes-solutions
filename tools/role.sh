@@ -9,12 +9,12 @@
 #     bash tools/role.sh save < memory.md             # commits are pushed to the branch of the role, and the memory is kept; I go on working
 #     bash tools/role.sh silent                       # working sessions with a message that they haven't read: ring them
 #     bash tools/role.sh clear-ask ID ...             # ask sessions to get ready for Boaz's /clear (the SessionsWatcher)
-#     bash tools/role.sh clear-ready < memory.md      # saved, the manager tells Boaz he may type /clear; I go on working
-#     bash tools/role.sh clears                       # Boaz's open clear requests, one line each, with the link
+#     bash tools/role.sh clear-ready < memory.md      # saved; from 350,000 tokens on the manager tells Boaz he may type /clear; I go on working
+#     bash tools/role.sh clears                       # Boaz's open clear requests, one line each, with the link: only sessions that hold 350,000 tokens or more now
 #     bash tools/role.sh clear-check ID               # for the manager, when Boaz says "done": cleared after its request?
 #     bash tools/role.sh done < memory.md             # my work has ended: all is saved and on main, I stay open and sleep; a shut-down needn't wake me
 #     bash tools/role.sh closable [CUBE]              # a shut-down: who is closed without waking it, and who must be woken, and why; no tokens of theirs
-#     bash tools/role.sh down < memory.md             # the same, and "ready to end": after that I begin nothing new
+#     bash tools/role.sh down < memory.md             # the same, and "ready to end": after that I begin nothing new; it prints whom I ask to close me
 #     bash tools/role.sh ready 3x3                    # for the manager: ends when every session of that cube is ready to end
 #     bash tools/role.sh free ID                      # for the manager, when that session is closed: the role waits for a new one
 #     bash tools/role.sh proof CUBE [WORD]            # do they all reach each other? (skill manager, part D). Without WORD: gives a new one
@@ -52,10 +52,6 @@ stamp() {   # ID: model or effort changed since the role was written? Write it a
   local m; m=$(model)
   { [ -z "$m" ] || [ "$m" = "$(field model)" ]; } && { [ -z "$CLAUDE_EFFORT" ] || [ "$CLAUDE_EFFORT" = "$(field effort)" ]; } || write "$1" "$(field state)" "$session"
 }
-context() { # the tokens in this session's context, from its record (Boaz, 2027-01-01, Q-046a: ask for a /clear at 350,000)
-  local f; for f in "$HOME"/.claude/projects/*/"$CLAUDE_CODE_SESSION_ID".jsonl; do [ -n "$CLAUDE_CODE_SESSION_ID" ] && [ -f "$f" ] &&
-    jq -r 'select(.type=="assistant" and (.isSidechain|not)) | .message.usage // empty | (.input_tokens//0)+(.cache_read_input_tokens//0)+(.cache_creation_input_tokens//0)+(.output_tokens//0)' "$f" 2>/dev/null | grep -v '^0$' | tail -1; done
-}
 beat() {    # ID: when this session last did a step, to runs/ID.md, at most each 10 minutes; no tokens. The manager's watcher
             # reads it: a session that should work and does no step is found (Boaz, 2026-12-28)
   local f at="" old
@@ -64,8 +60,8 @@ beat() {    # ID: when this session last did a step, to runs/ID.md, at most each
   [ -n "$at" ] && at=$(date -d "$at" +%s) || return 0
   old=$(git show "$ref:runs/$1.md" 2>/dev/null | sed -n 's/^last: //p')
   local used was; used=$(context); was=$(git show "$ref:runs/$1.md" 2>/dev/null | sed -n 's/^context: //p')
-  # sooner than 10 minutes only when the context has just passed the limit of a clear request (due.py)
-  [ $((at - ${old:-0})) -ge 600 ] || { [ "${used:-0}" -ge "$limit" ] && [ "${was:-0}" -lt "$limit" ]; } || return 0
+  # sooner than 10 minutes only when the context has just passed the limit of a clear request (due.py), up or down
+  [ $((at - ${old:-0})) -ge 600 ] || { [ -n "$used" ] && [ "$(over "$used"; echo $?)" != "$(over "$was"; echo $?)" ]; } || return 0
   said() { printf 'title: %s\nsession: %s\nlast: %s\ncontext: %s\n' "$1" "$session" "$at" "${used:-0}"; }
   local who=$1; line() { said "$who"; }; put "runs/$1.md" "$1: last step" line > /dev/null
 }
@@ -81,15 +77,18 @@ list() {
     [[ -z $1 || $i == "$1"* ]] && load "$i" && printf '%-16s %-34s %s\n' "$i" "$(field session | sed 's/^./session_&/')" "$(field state)"
   done; return 0
 }
-clear_open() {   # ID, loaded: it asked for a /clear and Boaz hasn't typed it yet. An older session of the role doesn't count
+clear_open() {   # ID, loaded: it asked for a /clear, and its last known size is still over the limit: "the size is the only true" (Boaz, 2027-01-02). An older session of the role doesn't count
   local c at since; c=$(git show "$ref:clear/$1.md" 2>/dev/null); grep -q '^state: ready' <<< "$c" || return 1
-  [[ $(field state) == working* ]] || return 1
+  [[ $(field state) == working* ]] && over "$(git show "$ref:runs/$1.md" 2>/dev/null | sed -n 's/^context: //p')" || return 1
   at=$(sed -n 's/^at: //p' <<< "$c"); since=$(field state | sed -n 's/^working since //p'); since=$(date -u -d "${since:-1970-01-01}" +%s 2>/dev/null || echo 0)
-  [ "${at:-0}" -ge "$since" ] && open_at=$at && ! shrunk "$1" "$at"
+  [ "${at:-0}" -ge "$since" ] && open_at=$at
 }
-shrunk() {       # ID SECONDS: since then its context fell to less than half by itself (a compaction): that request is done, no /clear needed. Full again: it asks again
-  { git log -1 --until="@$2" -p --format= "$ref" -- "runs/$1.md"; git log --reverse --since="@$2" -p --format= "$ref" -- "runs/$1.md"; } 2>/dev/null |
-    awk '/^\+context: / { if ($2 > most) most = $2; if ($2 * 2 < most) gone = 1 } END { exit !gone }'
+compacted() {    # ID: a compaction has just ended: its new size now, not at the next message. Its record may not have it yet: then 0
+  local used; used=$(context); ! over "$used" || used=0
+  local who=$1; now_is() { git show "$ref:runs/$who.md" 2>/dev/null | grep -v '^context: '; echo "context: ${used:-0}"; }; put "runs/$1.md" "$1: compacted" now_is > /dev/null
+}
+smaller() {      # ID: this session is under the limit, by a compaction: its request is over, and it can ask again when it is full again
+  git show "$ref:clear/$1.md" 2>/dev/null | grep -qE '^state: (ready|asked)' && clear_mark "$1" smaller; return 0
 }
 awake() {        # ID, after clear_open: a step in the last 6 hours, or the request itself. Only such a session is in Boaz's list (2027-01-02: "you have a clear requests on died sessions"); the next step brings it back
   local last; last=$(git show "$ref:runs/$1.md" 2>/dev/null | sed -n 's/^last: //p')
@@ -102,8 +101,8 @@ clears() {       # the list for Boaz, made from the marks: nobody writes it by h
     echo "- **[Clear $(field title)]** ($(TZ=Asia/Jerusalem date -d "@$open_at" '+%d %B, %H:%M')) Ready. $where"
   done; [ -n "$some" ] || echo "no clear request is open"
 }
-clear_mark() {   # ID STATE (asked, ready, cleared), to clear/ID.md: due.py reads it
-  local state=$2 ready=; [ "$state" != cleared ] || ready=$(git show "$ref:clear/$1.md" 2>/dev/null | sed -n '/^state: ready/{n;s/^at: //p};s/^ready: //p')
+clear_mark() {   # ID STATE (asked, ready, cleared, smaller), to clear/ID.md: due.py reads it
+  local state=$2 ready=; [[ $state != cleared && $state != smaller ]] || ready=$(git show "$ref:clear/$1.md" 2>/dev/null | sed -n '/^state: ready/{n;s/^at: //p};s/^ready: //p')
   local used=; [ "$state" != asked ] || used=$(git show "$ref:runs/$1.md" 2>/dev/null | sed -n 's/^context: //p')
   marked() { printf 'state: %s\nat: %s\n' "$state" "$(date +%s)"; [ -z "$ready" ] || echo "ready: $ready"; [ -z "$used" ] || echo "used: $used"; }   # ready: when it asked for the clear
   put "clear/$1.md" "$1: clear $state" marked > /dev/null
@@ -146,6 +145,20 @@ show() {    # ID: all that a session of this role must know
   for t in $(field talk); do echo "- Your talk ${t%%:*}, in it you are ${t##*:}: bash tools/talk.sh send ${t/:/ } TO < message.md. What is new in it: role.sh news."; done
   field talk | grep -q "^$common:" || echo "- In $common, the talk of all roles, you are $id; role.sh news shows what is written to you there."
 }
+at_work() { load "$1" && [ -n "$(field session)" ] && [[ "$(field state)" = working* || "$(field state)" = "ready to end"* ]]; }      # ID: its session isn't freed yet
+parent() {       # ID: who closes it: a worker's QA; no QA at work, or any other role: the manager; the manager and the Token saver: the SessionsWatcher
+  case $1 in manager|token-saver) echo sessions-watcher ;; *-app|*-guide|*-video|*-auditor) local q=${1%-*}-qa; at_work "$q" && echo "$q" || echo manager ;; *) echo manager ;; esac
+}
+close_me() {     # ID, after "down": Boaz told a session itself to shut down, so it asks its parent to close it (Boaz, 2027-01-02: "when it ready is asks it parent session to cloase it")
+  local p i open= mine_=$session
+  case $1 in sessions-watcher|hw) echo "You have no parent: tell Boaz that you are ready, he closes you."; return ;;
+    *-qa) for i in $(ids); do case $i in "${1%-qa}"-app|"${1%-qa}"-guide|"${1%-qa}"-video|"${1%-qa}"-auditor) at_work "$i" && open="$open $i" ;; esac; done ;; esac
+  [ -z "$open" ] || echo "FIRST your own team, still open:$open. Each gets ready, you close it; then the step below."
+  p=$(parent "$1"); at_work "$p" || { echo "Your parent $p has no session: tell Boaz."; return; }
+  echo "NOW ask your parent to close you, in this same turn, also when Boaz himself told you to shut down: send_message, priority \"now\", session_id session_$(field session) ($p), message:"
+  echo "  SHUT-DOWN: $1 is ready, please close me: archive_session session_$mine_, then bash tools/role.sh free $1. Asked by: Boaz, in my chat, \"HIS WORDS\" (or: your order)."
+  echo "Refused: the same text with tools/talk.sh send in your talk. Then your last message (READY FOR SHUTDOWN ...), and nothing after it."
+}
 extras_off() {   # before every clear and every shut-down (Boaz, 2027-01-01: "he need to turn all off"); its last line is what Boaz must hear
   [ ! -f tools/extras.py ] || python3 tools/extras.py off 2>&1 | tail -1
 }
@@ -170,7 +183,7 @@ unread() {  # ID: its messages older than 15 minutes, newer than its last step (
 }
 full() {    # the context passed the limit: this session asks itself for a clear, once (before: the SessionsWatcher, on a timer)
   local used was=0 at; used=$(context); used=${used:-0}; [ ! -f "$gitdir/full-told" ] || was=$(cat "$gitdir/full-told")
-  [ "$used" -ge "$limit" ] || { rm -f "$gitdir/full-told"; return 0; }
+  over "$used" || { rm -f "$gitdir/full-told"; [ "$used" = 0 ] || [ -n "$stale" ] || smaller "$1"; return 0; }
   [ "$was" = 0 ] && ! clear_open "$1" || return 0; echo "$used" > "$gitdir/full-told"      # once, also when the computer started again and the note is lost (Boaz, 2027-01-01: "ask only once")
   at="now, also in the middle of a task, noting where you are"
   echo "Your context holds $used tokens. Get ready for a clear (rules/all-roles.md, \"A clear request\"): $at, commit, then bash tools/role.sh clear-ready < memory.md. Don't stop: go on working, and after each later task bash tools/role.sh save < memory.md. Boaz types /clear when he likes."
@@ -202,7 +215,6 @@ must_wake() {    # ID, loaded: why it can't be closed without waking it; nothing
   [ "$(git ls-remote origin "refs/heads/claude/role-$1" | cut -f1)" = "$(done_field "$1" commit)" ] || echo "its branch is not the one of its goodbye"
 }
 
-limit=350000     # tokens in the context, then a clear request (Boaz, 2027-01-01, Q-046a); also in show-time.py and due.py
 get 2>/dev/null || stale=1
 case $1 in
 clears) clears; exit 0 ;;
@@ -233,7 +245,9 @@ clear-ask)      # Boaz, 2026-12-29: no restarts; the session gets ready and Boaz
   done ;;
 clear-ready)
   id=$(mine) && [ -n "$id" ] || { echo "this session has no role"; exit 1; }
-  extras_off; keep "$id"; load "$id"; again=; clear_open "$id" && again=1; clear_mark "$id" ready
+  extras_off; keep "$id"; load "$id"
+  used=$(context); over "$used" || { [ -z "$used" ] || smaller "$id"; echo "Saved. No request: your context holds ${used:-an unknown number of} tokens, and a request begins at $limit. The manager isn't told. Go on working."; exit 0; }
+  beat "$id"; again=; clear_open "$id" && again=1; clear_mark "$id" ready
   [ -z "$again" ] || { echo "Saved; your request is open already, nobody is told twice. Go on working; after each task: bash tools/role.sh save < memory.md."; exit 0; }
   printf 'CLEAR REQUEST: %s is ready. Tell Boaz once; the list is role.sh clears, write it nowhere.\n- **[Clear %s]** (%s) Ready. Open https://claude.ai/code/session_%s and type /clear.\n' "$id" "$(field title)" "$(TZ=Asia/Jerusalem date '+%d %B, %H:%M')" "$(field session)" |
     bash "$here/manager/wake.sh" add "$id" && echo "Saved; the manager reads it at its next wake. Go on working; after each task: bash tools/role.sh save < memory.md. Boaz types /clear here when he likes." ;;
@@ -243,6 +257,7 @@ clear-check)    # Boaz said "done": was it cleared after its request? (Boaz, 202
   hm() { date -u -d "@$1" '+%d %B, %H:%M:%S UTC'; }
   if [ "$state" = cleared ] && [ -n "$req" ] && [ "$at" -ge "$req" ]; then
     echo "YES: $i was cleared at $(hm "$at"), after its request of $(hm "$req")."
+  elif [ "$state" = smaller ]; then echo "NOT NEEDED: $i became smaller by itself (compaction), noted $(hm "$at"), so it is out of the list. No /clear is noted."
   elif [ "$state" = cleared ]; then echo "UNSURE: $i was cleared at $(hm "$at"), but no time of a request is noted. Ask Boaz when he typed it."; exit 2
   else echo "NO: $i is not cleared since its request (state: ${state:-none}${at:+, $(hm "$at")})."; exit 1; fi; exit 0 ;;
 got) id=$(mine) && [ -n "$id" ] || exit 1      # a shut-down: "I got the message", without waking the watcher
@@ -251,7 +266,7 @@ who) source=; [ -t 0 ] || source=$(timeout 2 cat 2>/dev/null | jq -r '.source //
   if [ "$source" = resume ] && id=$(mine) && [ -n "$id" ] && load "$id" && [[ $(field state) == working* ]]; then      # only the computer started again: all is in the chat still (2027-01-01)
     echo "You are still the role $id, \"$(field title)\". Your start page and your memory are in this chat already. What is new: bash tools/role.sh news. All again: bash tools/role.sh who."; exit 0
   fi
-  id=$(mine) && [ -n "$id" ] && load "$id" && { [ "$source" != clear ] || cleared "$id"; load "$id"; } && { stamp "$id" >/dev/null 2>&1; load "$id"; show "$id"; due "$id"; }; exit 0 ;;
+  id=$(mine) && [ -n "$id" ] && load "$id" && { [ "$source" != clear ] || cleared "$id"; [ "$source" != compact ] || { compacted "$id"; smaller "$id"; } > /dev/null 2>&1; load "$id"; } && { stamp "$id" >/dev/null 2>&1; load "$id"; show "$id"; due "$id"; }; exit 0 ;;
 take|be)
   shift; anyway=; [ "${*: -1}" = --anyway ] && { anyway=1; set -- "${@:1:$#-1}"; }
   id=$(norm "$*"); load "$id" || { echo "There is no role \"$id\". All roles:"; list; exit 1; }
@@ -302,7 +317,8 @@ save|down)
   undone "$id"; [ "$1" = down ] && keep "$id" anyway || { [ "$1" = save ] && keep "$id"; }; stamp "$id"; load "$id"
   [ "$1" = save ] && { echo "Saved: $id, claude/role-$id at $(git rev-parse --short HEAD)."; exit 0; }
   write "$id" "ready to end, $(date -u '+%Y-%m-%d %H:%M UTC')" "$(field session)"
-  echo "$id is ready to end: claude/role-$id at $(git rev-parse --short HEAD), and the memory is kept. Begin nothing new now. If you go on after all: bash tools/role.sh take $id" ;;
+  echo "$id is ready to end: claude/role-$id at $(git rev-parse --short HEAD), and the memory is kept. Begin nothing new now. If you go on after all: bash tools/role.sh take $id"
+  close_me "$id" ;;
 done)       # the goodbye while the chat is still cheap to read. The state stays "working": whoever writes to it, rings it, and it goes on with all that it knows
   id=$(mine) && [ -n "$id" ] && load "$id" || { echo "this session has no role: bash tools/role.sh take ID"; exit 1; }
   [[ ! $id =~ ^(manager|hw|cloud|sessions-watcher)$ ]] || { echo "$id is always needed: it says no goodbye. bash tools/role.sh save < memory.md"; exit 1; }
