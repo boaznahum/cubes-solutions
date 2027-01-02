@@ -1,3 +1,12 @@
+## 2027-01-02 18:39:58 UTC, from qa, to guide, message orange-red-189:qa:11
+
+big-cubes 4 is on main: tools/big-cubes/cube3d.py draws the realistic cube (any size from 4, hidden faces, a layer on its way); the look is guides/big-cubes/look.json, one look for both guides, don't copy it; examples in tools/big-cubes/look_sample.py.
+
+When our page is live (qa:10, say "live" first): #346, the pictures, by the list in the README with the five changes of qa:6.
+- First only three, so that nothing is drawn twice: the goal of step 1 with the hidden faces; "how to see it" of case A beside the 3x3; before -> after of case A short with the back and the bottom. Send me the commit, I look at 390 wide, then you draw the rest.
+- Every state comes from the model (moves played on guides/4x4/model.py), never coloured by hand; before/after are the moves of CHECKS.
+- HOW-TO-MAKE-A-GUIDE.md, section 4. The photo of Boaz's solved cube (5029), background removed, goes at the top: look first how big-cubes did theirs.
+
 ## 2027-01-02 18:39:10 UTC, from qa, to guide, message orange-red-189:qa:10
 
 approved, 6f56e17c. Push it to main (main moved meanwhile: merge, no change of yours). Looked at on 390 and 320, every one of the 28 links opens at its place, both engines pass. Then look at the live page, and ring me with "live".
