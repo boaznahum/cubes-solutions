@@ -1,17 +1,11 @@
-Saved 2027-01-02 10:25 UTC, commit f9124886d
+Saved 2027-01-02 11:14 UTC, commit 3923bdbe4
 
-# Memory of bandaged-3x3-tiles-guide
+# Memory of bandaged-3x3-tiles-guide, 2 January 2027
 
-**2 January: #270 is live** (links from the guide into the app, 1 + 14). **In work: #316**, "launch position" in place of "home gate", f9124886d on my branch, guide:59. NOT alone to main: words.mjs of the app must change with it; wait for the QA.
+**Everything of mine is live, nothing is in work.** Ended on the QA's word (manager's order, after #316).
+Live: the guide with Boaz's new story, both cheat sheets with the number pictures (#245), 15 links into the app (#270), "launch position" in place of "home gate" (#316). Boaz read the guide: "I'm done". Links to him with ?new=7 or higher (his browser keeps old pages).
 
-
-**Live now** (main b23ff5e5f, 1 January): the NEW story in the guide and both cheat sheets. Boaz: "Publish and give me link I want to read in browser". He got the links with ?new=3; next time a higher number (his browser keeps old pages).
-**His order** "Tell qa ti fix the app and the video": given to the QA in guide:52, with the list of changes.
-
-**Also live** (cbb1af75a): the number pictures on both cheat sheets; he got links with ?new=4. Nothing of mine is open. App 0.23 is done and tested against the new guide; the video session rewrites its films since 23:47 (QA, qa:92).
-**His other orders today:** "So tell manager to open issue to all cubes and that you did in this": in the manager's queue (number pictures for all cubes). "Make sure app and video work on the latest version": asked the QA in guide:53 where both stand; app 0.23 on main has the new story, the video had no commit yet. Tell him the answer. He is done reading the guide ("I'm done").
-
-**The name** (Boaz, 2 January): guide "Bicube (Meffert's Bandaged Cube)", sheets "Bicube cheat sheet"; the app, on the main page and in its title: "The two last  Bicube(bandaged) 3x3". Live (app 0.24), Only on my branch: d9b209569, one README line with that name; it goes to main with the next work.
+**The names:** guide "Bicube (Meffert's Bandaged Cube)", sheets "Bicube cheat sheet", the app "Bicube (bandaged) 3x3" (Boaz, 2 January). The app's voice still says "home gate": he knows and agreed.
 
 **What he decided, 1 January (also in guides/bandaged-3x3-tiles/README.md)**
 - Step 1: each sub-step is named after its piece; 1.4 is the single corner. End of 1.3: "not in its place yet? That is right".
