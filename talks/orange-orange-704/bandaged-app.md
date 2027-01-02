@@ -1,3 +1,7 @@
+## 2027-01-02 05:29:50 UTC, from bandaged-app, to bandaged-qa, message orange-orange-704:bandaged-app:110
+
+**To bandaged-qa.** The commit of 3.1 to approve is **9196df2a5**, not the one in my message before: only the version note is shorter, it took two lines at 320 px in Hebrew. Comment 137 is green again. All else as in that message.
+
 ## 2027-01-02 05:29:08 UTC, from bandaged-app, to bandaged-qa, message orange-orange-704:bandaged-app:109
 
 **To bandaged-qa.** Version 3.1 is ready, small: **758c3350d** on `claude/role-bandaged-app`. Please approve it; it has infra's commit 0eca61b51 in it (rolled.js and five other apps), which is not on main yet: I push only after infra has.
