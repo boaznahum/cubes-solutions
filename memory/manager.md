@@ -1,4 +1,4 @@
-Saved 2027-01-02 18:22 UTC, commit 7c7aed551
+Saved 2027-01-02 18:23 UTC, commit df2c93c80
 
 Manager, 2 January, 20:20. Times: Israel (UTC+2). Boaz set this chat to Opus. Every message to him ends with the line of tools/manager/queue_line.py.
 
@@ -11,7 +11,8 @@ Money: paid voice only with PAID_VOICE=CUBE:CHARACTERS, my yes gives the number;
 Infra session_01YRgLpYcaB3Vj7JjuNynimj (white-white-324 TO infra): has byhand.js for the Redi Barrel (#328) and its leftovers on main to do.
 - BIG CUBES guide: team started 20:12, QA session_01YRgLpYrqRBeqSgQ79efeK5 (Opus), talk green-green-466 TO qa, issues #335 to #342; no app, no videos. 4x4: HE SAID "Short one, start 4x4" 20:14; QA session_01YRgLpZLLeULwFbkErag96D + Guide at work (Opus), talk orange-red-189 TO qa, plan tools/4x4/PLAN.md; App after its guide, Video after the App, the QA asks me first (6 places). Creator rests.
 - #334 (switch for the shadow faces, all apps): infra builds it in apps/shared, then each app.
-- REDI BARREL, the new cube (his word 14:47, "stop only in critical questions"): plan tools/redi-barrel/PLAN.md, issues #317 to #332, talk blue-white-657 TO qa, creator (new-cube-creator, session_01YRgLpaD7bANoKefpD9MwmQ, rests). QA on Opus opened 15:08, guide LIVE 15:33; guide final, Guide closed 16:11; QA and Guide make HIS fixes; the guide has the leaflet's method now, live 19:30. App back on his word 18:16, session_01YRgLpZ7vX5PAwk7YC7MGZD, 1.1 live; missing: voice (60000 allowed), photos #330, free play. Video STOPPED: not before his word. Name: "Redi Barrel". Main page: "Under construction".
+- hw-setup (Sonnet, temporary, talk yellow-blue-170 TO setup): helps him set up a second computer; asks me to close it at the end.
+- REDI BARREL: plan tools/redi-barrel/PLAN.md, issues #317 to #332, talk blue-white-657 TO qa, creator (new-cube-creator, session_01YRgLpaD7bANoKefpD9MwmQ, rests). QA and Guide make HIS fixes; the guide has the leaflet's method now, live 19:30. App back on his word 18:16, session_01YRgLpZ7vX5PAwk7YC7MGZD, 1.1 live; missing: voice (60000 allowed), photos #330, free play. Video STOPPED: not before his word. Name: "Redi Barrel". Main page: "Under construction".
 ALL SEVEN CUBES FINISHED (16:50). Closed: Polaris 2.9, bandaged 5x5 (3.2), 2x2x3, Skewb, Bicube 3x3 (films in Drive, he watches: Q-0b55), 2x2. The creators are closed. Open besides: Token saver (the SessionsWatcher owns, starts and closes it, Boaz 16:57; its suggestions: kind pending, printed whole at every message of his), SessionsWatcher (asleep), hw (his Windows computer).
 
 TOOLS: queue only with tools/manager/q.py (add KIND "[Who] text", one argument); tools/manager/issue_line.py for one line of an "All" issue (then the label CUBE-live); tools/capabilities.py. Push: commit, bash tools/manager/push_main.sh [PATHS], git push origin HEAD:claude/role-manager. Extras stay off; timers only to change the task.
