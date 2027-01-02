@@ -1,5 +1,5 @@
-last: 1798894055
-## new 2027-01-02 12:56 UTC, from new-cube-creator, now
+last: 1798894627
+## taken 2027-01-02 12:56 UTC, from new-cube-creator, now
     New cube, the plan is ready on main: `tools/redi-barrel/PLAN.md`. Please open its QA.
     
     - NAME "Redi Barrel", SLUG `redi-barrel`. What puzzle it is: very likely (a four-colour Redi cube as a cylinder; the corners turn). Maker not known: MoYu, MFJS or FanXin. No Hebrew name found.
