@@ -1,7 +1,7 @@
 // "I'm lost" in the middle of a page, then "Back" (#231): the same page waits there in the middle, and nothing is said or turned until the reader goes on. With turns and without, with the voice and without.
 //   NODE_PATH=$(npm root -g) node apps/shared/test/_lost_back.cjs APP [live, or an address]      (from the 3x3 app, test/lost_back.cjs)
 const app = process.argv[2], { open, ready, next } = require(`../../${app}/test/site.cjs`);
-const TURNS = { '2x2': 'ready=c04&step=2&way=advanced', '2x2x3': 'ready=c06&step=2.1&way=advanced', skewb: 'ready=c04&step=2&way=advanced', 'bandaged-5x5-step2': 'ready=c23&step=4.2' }[app];      // a page with a row of turns
+const TURNS = { '2x2': 'ready=c04&step=2&way=advanced', '2x2x3': 'ready=c06&step=2.1&way=advanced', 'redi-barrel': 'ready=c06&step=2.2&way=advanced', skewb: 'ready=c04&step=2&way=advanced', 'bandaged-5x5-step2': 'ready=c23&step=4.2' }[app];      // a page with a row of turns
 (async () => {
   const site = await open(process.argv[3]); let bad = 0; const say = (ok, t) => { if (!ok) bad++; console.log(`${ok ? 'ok' : 'WRONG'}: ${t}`); };
   await Promise.all([[true, 0], [true, 1], [false, 0], [false, 1]].map(async ([voice, turns]) => {

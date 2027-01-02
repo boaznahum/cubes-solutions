@@ -3,7 +3,7 @@
 //   NODE_PATH=$(npm root -g) node apps/shared/test/_settings.cjs [APP] [live] [OUTDIR for pictures]      APP: 2x2, skewb, ...; the signs are looked for from page to page in ready cube 2 of the list. An app with signs gets a line in EXPLAINS
 const args = process.argv.slice(2), fs = require('fs'), path = require('path'), APPS = path.join(__dirname, '../..'), is = a => /^[\w-]+$/.test(a) && fs.existsSync(path.join(APPS, a, 'src/app.js')), app = args.find(is) || 'polaris-cube', polaris = app === 'polaris-cube', out = args.find(a => a !== 'live' && !is(a)), { open, ready } = require('./_site.cjs')(app, true);
 /** Where the text explains the signs: the address of the page, or a ready cube (its number in the list) and the title of the page. The Polaris looks it up itself. */
-const EXPLAINS = { 'bandaged-5x5-step2': '#ready=c08&step=3', 'beginner-3x3': '#ready=c06&step=4a', 'bandaged-3x3-tiles': { cube: 24, title: 'Step 2: the bottom layer' }, '2x2': '#ready=c08&step=2', '2x2x3': '#ready=c01&step=3', skewb: '#ready=c05&step=2' };
+const EXPLAINS = { 'bandaged-5x5-step2': '#ready=c08&step=3', 'beginner-3x3': '#ready=c06&step=4a', 'bandaged-3x3-tiles': { cube: 24, title: 'Step 2: the bottom layer' }, '2x2': '#ready=c08&step=2', '2x2x3': '#ready=c01&step=3', 'redi-barrel': '#ready=c01&step=3', skewb: '#ready=c05&step=2' };
 let bad = 0; const ok = (is, what) => { if (!is) bad++; console.log(`${is ? 'ok' : 'WRONG'}: ${what}`); };
 (async () => {
   const site = await open(args.includes('live') ? 'live' : ''), ROW = '#menu [data-part=settings]', SIGNS = '#menu [data-set=signs]', MANY = polaris ? 300 : 40; if (out) fs.mkdirSync(out, { recursive: true });

@@ -4,8 +4,9 @@
 import { PLACE, kind } from './barrel.js';
 
 const DEG = Math.PI / 180, H = Math.PI / 2;
-/** One half of an end edge, from its point to the rim; there it is a little wider on the side than on the flat end. END: on the flat end; SIDE: on the side. DROP: half of the widest place of a long edge. */
-export const END = [[0, .048], [.364, .405], [Math.sin(.3169), Math.cos(.3169)]], SIDE = [[0, .08], [.4782, .53], [.3543, 1]], DROP = .34, POWER = 2.2;
+/** One half of an end edge, from its point over the rim, where both parts of its line meet (A). END: on the flat end; SIDE: on the side. DROP: half of the widest place of a long edge. */
+const A = 19.5 * DEG;
+export const END = [[0, .0481], [.3819, .43], [Math.sin(A), Math.cos(A)]], SIDE = [[0, .08], [.4782, .53], [A, 1]], DROP = .34, POWER = 2.2;
 /** A wall has the piece's colour down to here; below it is black. */
 export const DEEP = .62;
 export const drop = a => DROP * (1 - Math.abs(Math.min(Math.abs(a), H) / (H / 2) - 1) ** POWER);
@@ -13,7 +14,7 @@ export const drop = a => DROP * (1 - Math.abs(Math.min(Math.abs(a), H) / (H / 2)
 const onEnd = ([x, z]) => [x, 1, z], onSide = ([a, h]) => [Math.sin(a), h, Math.cos(a)];
 const row = (n, f) => Array.from({ length: n + 1 }, (_, i) => f(i / n)), other = l => l.map(([x, z]) => [z, x]).reverse(), left = l => l.map(([x, y]) => [-x, y]).reverse(), beyond = l => l.map(([a, h]) => [H - a, h]).reverse();
 const rim = (from, to) => row(Math.ceil(Math.abs(to - from) / (3 * DEG)), t => { const a = from + (to - from) * t; return [Math.sin(a), Math.cos(a)]; }).slice(1, -1);
-const curve = row(36, t => [t * H, drop(t * H)]), A = .3169, DOWN = [...SIDE].reverse();
+const curve = row(36, t => [t * H, drop(t * H)]), DOWN = [...SIDE].reverse();
 /** The fields, each on the flat end and on the side; and the line round both together. */
 const FIELDS = {
   corner: { end: [[0, 0], ...END, ...rim(A, H - A), ...other(END)], side: [...DOWN, [0, 0], ...curve.slice(1, -1), [H, 0], ...beyond(DOWN)], round: [[0, 1, 0], ...END.map(onEnd), ...DOWN.map(onSide), ...curve.map(onSide), ...beyond(DOWN).map(onSide), ...other(END).map(onEnd)] },
@@ -53,5 +54,7 @@ export function home(place) {
 }
 /** The line round the field of a place, in space. */
 export const outline = place => { const m = home(place); return FIELDS[kind(place)].round.map(p => [0, 1, 2].map(i => m[i] * p[0] + m[3 + i] * p[1] + m[6 + i] * p[2])); };
+/** The field of a place as it lies before who looks at it: of the upper end from above (front down), or of a long place at the side in front; all from -1 to 1, across and down. */
+export function field(place) { const m = home(place); return kind(place) === 'long edge' ? FIELDS['long edge'].round.map(p => [m[0] * p[0] + m[6] * p[2], -p[1]]) : FIELDS[kind(place)].end.map(([x, z]) => [m[0] * x + m[6] * z, m[2] * x + m[8] * z]); }
 /** A point in the middle of a place: where an arrow begins or ends. */
 export function middle(place) { const [x, y, z] = PLACE[place]; return x && y && z ? [x * .707, y * .74, z * .707] : !y ? [x * .707, 0, z * .707] : y > 0 ? [x * .62, 1, z * .62] : [x, -.66, z]; }

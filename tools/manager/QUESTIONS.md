@@ -92,19 +92,13 @@ Q-fcbf. *Notification.* **[Skewb]** (2 January, 09:21) App 2.0 and the guide are
 
 Q-9cdd. *Question.* **[Bandaged 5x5]** (2 January, 09:23) The introduction with "Skip intro" also comes in Advanced: right, or only in Beginner? https://boaznahum.github.io/cubes-solutions/apps/bandaged-5x5-step2/
 
-Q-b6ba. *Money.* **[All cubes]** (2 January, 12:40) Google voice, from Google's own count of sentences. January so far: 1,713 sentences, about 103,000 characters, 3.08 dollars at list price, nothing to pay: 1,000,000 characters are free each month. December: 11,295 sentences, about 680,000 characters, under the free million too. The characters are an estimate; the bill itself stands only on Google's billing page.
-
 Q-d62a. *Task.* **[Skewb video]** (2 January, 13:11) The Skewb is finished. Six films with English and Hebrew voices are in Drive, "Skewb/For YouTube": listen, the Hebrew above all, and upload them.
-
-Q-3f0b. *Money.* **[Skewb, Bicube]** (2 January, 13:11) The voices of their films, and the Bicube's new name in the app: about 69,000 characters, 2.07 dollars at list price, nothing to pay. January so far 170,419 of the 1,000,000 free characters.
 
 Q-f913. *Task.* **[3x3 app]** (2 January, 13:38) Play with the cube is live, 1.53: try it on your phone. The pencil beside the title, buttons, a finger on a layer, a finger beside the cube, then Back. Shall the other cubes get it too? https://boaznahum.github.io/cubes-solutions/apps/beginner-3x3/
 
 Q-0b55. *Task.* **[Bicube video]** (2 January, 13:49) The Bicube is finished. Nine films with the realistic cube, English and Hebrew voice, are in Drive: https://drive.google.com/drive/folders/1h9wWCPcJHPRVMtOGlu5rplIfNhP6dQ7V . Watch and listen; nobody has yet. Your yes, and they go to "For YouTube" for your upload.
 
 Q-dc04. *Question.* **[2x2x3 video]** (2 January, 14:33) The films with both voices are in Drive, "2x2x3/For YouTube". In two of them ("2 Step 1, white on top", "0 The full video") the first English word of step 1 has a tiny click; repaired ones are ready on your computer. May they replace the old two? The old ones go to the Drive trash. My advice: yes.
-
-Q-662a. *Money.* **[2x2x3]** (2 January, 14:33) The voices of its films: 40,365 characters, 1.21 dollars at list price, nothing to pay. January so far 210,784 of the 1,000,000 free characters.
 
 Q-5856. *Question.* **[Redi Barrel]** (2 January, 14:58) Your photos show only the solved puzzle, no algorithm. The plan uses your own notes, the document "Redi Cube" in your Drive, beside the folder "Cylinder". Is that the algorithm you meant? The team goes on with it meanwhile.
 
@@ -115,6 +109,8 @@ Q-0586. *Task.* **[2x2x3]** (2 January, 14:59) The 2x2x3 is finished: guide, app
 Q-0a98. *Task.* **[Redi Barrel]** (2 January, 15:43) The guide of your new cube is live, with both cheat sheets: https://boaznahum.github.io/cubes-solutions/guides/redi-barrel/ . Look at the name, and whether it is the method of your notes "Redi Cube". Realistic pictures follow.
 
 Q-2cce. *Task.* **[3x3]** (2 January, 15:43) The 3x3 is finished. Look at the numbers picture, https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/#corner-places , and in app 1.55 at the lock and the tick that stay on their piece while the cube turns: https://boaznahum.github.io/cubes-solutions/apps/beginner-3x3/#ready=c07&step=6.1
+
+Q-018d. *Task.* **[Polaris app]** (2 January, 16:49) The Polaris is finished. Try 2.9 on your phone: open "Turn it", leave it, go to another app, come back: are all pictures there? https://boaznahum.github.io/cubes-solutions/apps/polaris-cube/
 
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 

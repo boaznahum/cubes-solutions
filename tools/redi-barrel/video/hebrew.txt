@@ -1,0 +1,403 @@
+# The Hebrew: each English sentence of the scripts, and under it the Hebrew. | = new line. As in the 2x2x3's hebrew.txt.
+# Words: the list in guides/redi-barrel/README.md, "English and Hebrew". Barrel, corner and edge are all "she".
+
+# Part 1
+
+Hello, and welcome! This is the Redi Barrel.|It has four colours, and only its eight corners turn.
+שלום וברוכים הבאים! זאת חבית רדי.|יש לה ארבעה צבעים, ורק שמונה הפינות שלה מסתובבות.
+
+One corner turns by a third of a turn,|and the three edges round it go with it.
+פינה אחת מסתובבת שליש סיבוב,|ושלוש הצלעות שסביבה זזות איתה.
+
+Mixed up, it has bumps and gaps. That is normal:|a twisted corner or a moved edge doesn't fit the round shape.
+כשהיא מעורבבת, יש בה בליטות ושקעים. זה נורמלי:|פינה מסובבת או צלע שזזה לא מתאימה לצורה העגולה.
+
+The barrel has eight corners,|four at each end.
+לחבית יש שמונה פינות,|ארבע בכל קצה.
+
+On the side, between two corners of one colour,|there is a long edge. There are four of them.
+בצד החבית, בין שתי פינות באותו צבע,|יש צלע ארוכה. יש ארבע כאלה.
+
+And at each end, between the corners,|there are four end edges.
+ובכל קצה, בין הפינות,|יש ארבע צלעות קצה.
+
+Corners never change their place, they only twist.|So they always show you where each colour belongs.
+הפינות אף פעם לא עוברות מקום, הן רק מסתובבות.|לכן הן תמיד מראות לאן שייך כל צבע.
+
+Each corner and each end edge has one flat side.|When the barrel is solved, all of them lie flat.
+לכל פינה ולכל צלע קצה יש צד שטוח אחד.|כשהחבית פתורה, כולן שוכבות שטוח.
+
+First we solve one end. Then the long edges.|And last, the other end.
+קודם פותרים קצה אחד. אחר כך את הצלעות הארוכות.|ובסוף את הקצה השני.
+
+There are only a few recipes,|and every one has four turns.
+יש רק כמה מתכונים,|ובכל אחד ארבעה סיבובים.
+
+First we go quickly over the main steps.|Then we go slowly through each one.
+קודם עוברים מהר על השלבים.|אחר כך לאט, על כל שלב.
+
+We start from a mixed barrel.
+מתחילים מחבית מעורבבת.
+
+We choose one end and hold it up. Goal:|its four corners lie flat. Grey doesn't matter yet.
+בוחרים קצה אחד ומחזיקים אותו למעלה. המטרה:|ארבע הפינות שלו שוכבות שטוח. האפור עוד לא חשוב.
+
+Two lie flat already.|Each of the other two needs one turn.
+שתיים כבר שוכבות שטוח.|כל אחת מהשתיים האחרות צריכה סיבוב אחד.
+
+Goal: next to each corner, clockwise,|the end edge of its colour.
+המטרה: ליד כל פינה, עם כיוון השעון,|צלע הקצה בצבע שלה.
+
+Two are there already. The other two come from below:|first to the launch position, then four turns take them up.
+שתיים כבר שם. שתי האחרות באות מלמטה:|קודם לעמדת הזינוק, ואז ארבעה סיבובים מעלים אותן.
+
+The first end is done.
+הקצה הראשון מוכן.
+
+We turn the barrel over.|The first end is at the bottom now, and it stays done.
+הופכים את החבית.|הקצה הראשון עכשיו למטה, והוא נשאר מוכן.
+
+The same goal as before for the corners at the top:|all four lie flat.
+אותה מטרה כמו קודם, למעלה:|כל ארבע הפינות שוכבות שטוח.
+
+Three lie flat already,|and one turn is enough for the last one.
+שלוש כבר שוכבות שטוח,|וסיבוב אחד מספיק לאחרונה.
+
+Goal: each long edge|between the two corners of its colour.
+המטרה: כל צלע ארוכה|בין שתי הפינות בצבע שלה.
+
+Each recipe brings one long edge home.|Here we need four, one for each edge.
+כל מתכון מביא צלע ארוכה אחת למקום שלה.|כאן צריך ארבעה, אחד לכל צלע.
+
+Goal: the barrel is solved.|Only end edges at the top can still be wrong.
+המטרה: החבית פתורה.|רק צלעות קצה למעלה עוד יכולות להיות לא במקום.
+
+One is in its place, and three are not.|One recipe takes the three round, and all are home.
+אחת במקום שלה, ושלוש לא.|מתכון אחד מזיז את השלוש במעגל, וכולן במקום.
+
+That is the whole story.|Now we go slowly, step by step.
+זה כל הסיפור.|עכשיו נעבור לאט, שלב אחרי שלב.
+
+# Part 2
+
+First, how we write the turns. Hold the barrel upright,|with one of its four small holes towards you: the front.
+קודם, איך כותבים את הסיבובים. מחזיקים את החבית זקופה,|ואחד מארבעת החורים הקטנים פונֶה אליכם. זה הצד הקדמי.
+
+The four corners round the hole have numbers:|1 top right, 2 top left, 3 bottom right, 4 bottom left.
+לארבע הפינות שסביב החור יש מספרים:|1 למעלה מימין, 2 למעלה משמאל, 3 למטה מימין, 4 למטה משמאל.
+
+A number alone: that corner turns clockwise,|as you look straight at it.
+מספר לבד: הפינה הזאת מסתובבת עם כיוון השעון,|כשמסתכלים ישר עליה.
+
+With an i, it turns the other way, anticlockwise.|The i stands for inverse.
+עם האות i היא מסתובבת הפוך, נגד כיוון השעון.|האות i היא קיצור של inverse, הפוך.
+
+The numbers belong to the places, not to the pieces.|When you turn the whole barrel, other corners get them.
+המספרים שייכים למקומות, לא לחלקים.|כשמסובבים את כל החבית, פינות אחרות מקבלות אותם.
+
+Step 1, slowly.|This is the barrel of our story.
+שלב 1, לאט.|זאת החבית מהסיפור שלנו.
+
+Goal: the four corners at the top lie flat.|The edges don't matter yet, so they are grey.
+המטרה: ארבע הפינות למעלה שוכבות שטוח.|הצלעות עוד לא חשובות, ולכן הן אפורות.
+
+This corner lies flat already: its flat side is on top.
+הפינה הזאת כבר שוכבת שטוח: הצד השטוח שלָהּ למעלה.
+
+This one doesn't. It is number 1.|Turn it until it lies flat: here one turn is enough.
+הפינה הזאת לא. זאת פינה מספר 1.|מסובבים אותָהּ עד שהיא שוכבת שטוח: כאן מספיק סיבוב אחד.
+
+The other one is at the back. Turn the whole barrel,|until this corner is number 1. And again one turn.
+השנייה נמצאת מאחור. מסובבים את כל החבית,|עד שהפינה הזאת היא מספר 1. ושוב סיבוב אחד.
+
+All four lie flat.
+כל ארבע הפינות שוכבות שטוח.
+
+We fill one place after the other.|Hold the place to fill at the top left.
+ממלאים מקום אחרי מקום.|מחזיקים את המקום שרוצים למלא למעלה משמאל.
+
+Its colour is that of corner 2. Here it is blue,|so a blue end edge belongs there.
+הצבע שלו הוא הצבע של פינה 2. כאן היא כחולה,|ולכן שייכת לשם צלע קצה כחולה.
+
+The long place directly below it, at the front left,|is the launch position. From there four turns take an edge up.
+המקום הארוך שבדיוק מתחתיו, מקדימה משמאל,|הוא עמדת הזינוק. משם ארבעה סיבובים מעלים צלע.
+
+Each colour has two end edges, and only one of them fits here.|Here is a blue one, at the bottom in front.
+לכל צבע יש שתי צלעות קצה, ורק אחת מהן מתאימה לכאן.|הנה אחת כחולה, למטה מקדימה.
+
+It touches corner 4. So turn corner 4,|until the edge is in the launch position.
+היא נוגעת בפינה 4. לכן מסובבים את פינה 4,|עד שהצלע בעמדת הזינוק.
+
+Corners at the bottom never move the end at the top.
+הפינות למטה אף פעם לא מזיזות את הקצה שלמעלה.
+
+Now look at its flat side. It looks to the left:|this edge fits.
+עכשיו מסתכלים על הצד השטוח שלָהּ. הוא פונֶה שמאלה:|הצלע הזאת מתאימה.
+
+Do 4i 2i 4 2.
+עושים 4i 2i 4 2.
+
+Blue is in its place,|and the other three places of this end are as before.
+הכחולה במקום שלָהּ,|ושלושת המקומות האחרים בקצה הזה כמו קודם.
+
+Turn the whole barrel a quarter turn. Here the yellow one|is in its place already, and it lies flat.
+מסובבים את כל החבית רבע סיבוב. כאן הצהובה|כבר במקום שלָהּ, והיא שוכבת שטוח.
+
+Another quarter turn. Corner 2 is green,|and the green end edge isn't there.
+עוד רבע סיבוב. פינה 2 ירוקה,|וצלע הקצה הירוקה לא שם.
+
+Both green ones are at the bottom.|Turn corner 4, until the first one is in the launch position.
+שתי הירוקות למטה.|מסובבים את פינה 4, עד שהראשונה בעמדת הזינוק.
+
+Its flat side looks to the front: this is the wrong one.|We leave it, and take the other green one.
+הצד השטוח שלָהּ פונֶה קדימה: זאת לא הצלע הנכונה.|משאירים אותָהּ, ולוקחים את הירוקה השנייה.
+
+It touches corner 4 too. Turn corner 4 again.
+גם היא נוגעת בפינה 4. מסובבים שוב את פינה 4.
+
+Flat side to the left: this one fits.|The same four turns.
+הצד השטוח פונֶה שמאלה: זאת מתאימה.|אותם ארבעה סיבובים.
+
+The last place is red, and it is filled already.
+המקום האחרון אדום, והוא כבר מלא.
+
+Your barrel can come to a few more cases.
+החבית שלכם יכולה להגיע לעוד כמה מקרים.
+
+Another barrel. This corner doesn't lie flat,|and after one turn it still doesn't.
+חבית אחרת. הפינה הזאת לא שוכבת שטוח,|וגם אחרי סיבוב אחד עדיין לא.
+
+So turn it once more. Two turns one way|are the same as one turn the other way.
+אז מסובבים אותָהּ עוד פעם. שני סיבובים בכיוון אחד|הם כמו סיבוב אחד בכיוון ההפוך.
+
+Another barrel. The blue edge is on the right,|and it doesn't touch corner 4.
+חבית אחרת. הצלע הכחולה מימין,|והיא לא נוגעת בפינה 4.
+
+It touches corner 3. Turn corner 3,|until the edge touches corner 4.
+היא נוגעת בפינה 3. מסובבים את פינה 3,|עד שהצלע נוגעת בפינה 4.
+
+Now corner 4, as before.
+עכשיו פינה 4, כמו קודם.
+
+Another barrel. This time the blue edge|is at the back, on the left.
+חבית אחרת. הפעם הצלע הכחולה|מאחור, משמאל.
+
+Turn the corner at the bottom there, until the edge|touches corner 4. Turn the whole barrel for it, and back.
+מסובבים את הפינה התחתונה שם, עד שהצלע|נוגעת בפינה 4. בשביל זה מסובבים את כל החבית, ובחזרה.
+
+Now corner 4. And then the same four turns.
+עכשיו פינה 4. ואז אותם ארבעה סיבובים.
+
+From the far side it takes two corners,|one after the other.
+מהצד הרחוק צריך שתי פינות,|אחת אחרי השנייה.
+
+Another barrel. In the launch position is a blue one,|but its flat side looks to the front: the wrong one.
+חבית אחרת. בעמדת הזינוק יש צלע כחולה,|אבל הצד השטוח שלָהּ פונֶה קדימה: זאת לא הנכונה.
+
+The other one is at the top, in a wrong place.|It must come out first.
+השנייה למעלה, במקום לא נכון.|קודם צריך להוציא אותָהּ.
+
+Turn the whole barrel until this edge is at the top left.|The same four turns take it out.
+מסובבים את כל החבית עד שהצלע הזאת למעלה משמאל.|אותם ארבעה סיבובים מוציאים אותָהּ.
+
+Turn the barrel back, with the place to fill at the top left.
+מסובבים את החבית בחזרה, כשהמקום שרוצים למלא למעלה משמאל.
+
+Bring the edge to the launch position, and take it up.
+מביאים את הצלע לעמדת הזינוק, ומעלים אותָהּ.
+
+This is our barrel again. One end is done.
+זאת שוב החבית שלנו. קצה אחד מוכן.
+
+Next, step 2: the long edges.
+הבא, שלב 2: הצלעות הארוכות.
+
+# Part 3
+
+Step 2, slowly. The first end is done.
+שלב 2, לאט. הקצה הראשון מוכן.
+
+Turn the barrel over.|The first end goes to the bottom, and stays done.
+הופכים את החבית.|הקצה הראשון עובר למטה, ונשאר מוכן.
+
+Goal: the four corners at the top lie flat.|The long edges and the end edges at the top are still grey.
+המטרה: ארבע הפינות למעלה שוכבות שטוח.|הצלעות הארוכות וצלעות הקצה למעלה עדיין אפורות.
+
+We do it as in step 1. Three lie flat already,|and the one at the back left doesn't.
+עושים כמו בשלב 1. שלוש כבר שוכבות שטוח,|וזאת שמאחור משמאל לא.
+
+Turn the whole barrel, until this corner is number 1.|Then turn it until it lies flat: here one turn.
+מסובבים את כל החבית, עד שהפינה הזאת היא מספר 1.|ואז מסובבים אותָהּ עד שהיא שוכבת שטוח: כאן סיבוב אחד.
+
+Turn only corners at the top, 1 or 2.|The ones at the bottom are done.
+מסובבים רק פינות למעלה, 1 או 2.|הפינות למטה כבר מוכנות.
+
+All eight corners are done now.
+עכשיו כל שמונה הפינות מוכנות.
+
+Look for a long edge at the top.|It has no flat side, so it is easy to find. Here are three.
+מחפשים צלע ארוכה למעלה.|אין לה צד שטוח, ולכן קל למצוא אותָהּ. כאן יש שלוש.
+
+We begin with the green one. Turn the whole barrel,|until the two green corners are at the front left.
+מתחילים בירוקה. מסובבים את כל החבית,|עד ששתי הפינות הירוקות מקדימה משמאל.
+
+Now the edge is at the top right.|Do 2i 1i 2 1.
+עכשיו הצלע למעלה מימין.|עושים 2i 1i 2 1.
+
+Green is home. The recipe moves only three edges.|The first end and the corners are as before.
+הירוקה במקום שלָהּ. המתכון מזיז רק שלוש צלעות.|הקצה הראשון והפינות כמו קודם.
+
+Now the yellow one. We turn its corners to the front left,|and the edge is at the top left. No recipe begins there.
+עכשיו הצהובה. מסובבים עד שהפינות שלָהּ מקדימה משמאל,|והצלע אז למעלה משמאל. אין מתכון שמתחיל משם.
+
+So turn on, until the yellow corners are at the front right.|Now the edge is at the top in front.
+אז ממשיכים לסובב, עד שהפינות הצהובות מקדימה מימין.|עכשיו הצלע למעלה מקדימה.
+
+Do 2 1 2i 1i.
+עושים 2 1 2i 1i.
+
+Here is the blue one, at the top in front.|Its corners are at the front left already.
+הנה הכחולה, למעלה מקדימה.|הפינות שלָהּ כבר מקדימה משמאל.
+
+Do 1i 2i 1 2.
+עושים 1i 2i 1 2.
+
+The red one is the last. We turn its corners|to the front left, and the edge is at the back.
+האדומה היא האחרונה. מסובבים עד שהפינות שלָהּ|מקדימה משמאל, והצלע אז מאחור.
+
+So again, turn on until they are at the front right.|Now the edge is at the top left.
+אז שוב ממשיכים לסובב, עד שהן מקדימה מימין.|עכשיו הצלע למעלה משמאל.
+
+Do 1 2 1i 2i.
+עושים 1 2 1i 2i.
+
+Every long edge is between the corners of its colour.
+כל צלע ארוכה בין הפינות בצבע שלָהּ.
+
+These are the four. Front left and front right|are mirrors: 1 and 2 change, and every turn is the other way.
+אלה הארבעה. שמאל וימין הם תמונת ראי:|1 ו-2 מתחלפות, וכל סיבוב הולך הפוך.
+
+Another barrel. There is no long edge at the top,|but this one is wrong: yellow between red corners.
+חבית אחרת. אין צלע ארוכה למעלה,|אבל זאת לא במקום: צהובה בין פינות אדומות.
+
+Hold it at the front left. Do 2i 1i 2 1:|it takes the wrong one out.
+מחזיקים אותָהּ מקדימה משמאל. עושים 2i 1i 2 1:|זה מוציא את הצלע שלא במקום.
+
+It is at the top now. You know how to go on.
+עכשיו היא למעלה. אתם כבר יודעים איך להמשיך.
+
+The yellow one first.
+קודם הצהובה.
+
+And then the red one.
+ואז האדומה.
+
+This is our barrel again.|Only end edges at the top can still be wrong.
+זאת שוב החבית שלנו.|רק צלעות קצה למעלה עוד יכולות להיות לא במקום.
+
+Next, step 3: the last end.
+הבא, שלב 3: הקצה האחרון.
+
+# Part 4
+
+Step 3, slowly.|Everything but the four end edges at the top is done.
+שלב 3, לאט.|הכול מוכן, חוץ מארבע צלעות הקצה למעלה.
+
+Goal: the barrel is solved.
+המטרה: החבית פתורה.
+
+Count the end edges at the top with the wrong colour.|Each needs the colour of the corner before it, clockwise.
+סופרים את צלעות הקצה למעלה שהצבע שלהן לא נכון.|לכל אחת צריך להיות הצבע של הפינה שלפניה, עם כיוון השעון.
+
+Only the colour counts here.|This yellow one lies flat, but it is wrong: its corner is red.
+כאן רק הצבע קובע.|הצהובה הזאת שוכבת שטוח, אבל היא לא במקום: הפינה שלָהּ אדומה.
+
+Green is next to the green corner. It is in its place.|The other three are wrong.
+הירוקה ליד הפינה הירוקה. היא במקום שלָהּ.|שלוש האחרות לא במקום.
+
+Turn the barrel until the one in its place is at the back.|Here it is there already.
+מסובבים את כל החבית עד שזאת שבמקום נמצאת מאחור.|כאן היא כבר שם.
+
+Look at the edge at the top in front. It is red.|Now find the red corner at the top.
+מסתכלים על הצלע למעלה מקדימה. היא אדומה.|עכשיו מחפשים את הפינה האדומה למעלה.
+
+It is at the front left: the edge goes to the left.
+היא מקדימה משמאל: הצלע הולכת שמאלה.
+
+Do 1i 2 1 2i.
+עושים 1i 2 1 2i.
+
+The three went round, and the barrel is solved!
+השלוש זזו במעגל, והחבית פתורה!
+
+Your barrel can come to two more cases.
+החבית שלכם יכולה להגיע לעוד שני מקרים.
+
+Another barrel. The one in its place is at the back.|The edge in front is yellow.
+חבית אחרת. זאת שבמקום נמצאת מאחור.|הצלע שמקדימה צהובה.
+
+The yellow corner is at the back right:|the edge goes to the right.
+הפינה הצהובה מאחור מימין:|הצלע הולכת ימינה.
+
+Do 2 1i 2i 1.
+עושים 2 1i 2i 1.
+
+Solved.
+פתורה.
+
+Another barrel. No end edge at the top|has the colour of its corner.
+חבית אחרת. לאף צלע קצה למעלה|אין את הצבע של הפינה שלָהּ.
+
+Do 2 1i 2i 1 once, from any side.
+עושים 2 1i 2i 1 פעם אחת, לא משנה מאיזה צד.
+
+Now one is in its place, and three are wrong.
+עכשיו אחת במקום, ושלוש לא.
+
+Turn the whole barrel, until this one is at the back.|The edge in front is yellow, its corner is at the front left.
+מסובבים את כל החבית, עד שהיא מאחור.|הצלע שמקדימה צהובה, והפינה שלָהּ מקדימה משמאל.
+
+So do 1i 2 1 2i.
+אז עושים 1i 2 1 2i.
+
+One more thing. Here only two look wrong,|the one on the left and the one on the right.
+ועוד דבר אחד. כאן נראה שרק שתיים לא במקום,|זאת שמשמאל וזאת שמימין.
+
+Two alone can never be exchanged.|Something went wrong before, in step 1.
+שתיים לבדן אף פעם לא יכולות להתחלף.|משהו השתבש קודם, בשלב 1.
+
+Look at the blue one in front. Its colour is correct,|but it doesn't lie flat.
+מסתכלים על הכחולה שמקדימה. הצבע שלָהּ נכון,|אבל היא לא שוכבת שטוח.
+
+And the blue one at the bottom doesn't lie flat either.|They are in each other's places.
+וגם הכחולה שלמטה לא שוכבת שטוח.|כל אחת נמצאת במקום של השנייה.
+
+The way out: turn the barrel over,|so that the first end is at the top again.
+כך מתקנים: הופכים את החבית,|כדי שהקצה הראשון יהיה שוב למעלה.
+
+Hold the edge that doesn't lie flat at the top left.|Here it is there already.
+מחזיקים למעלה משמאל את הצלע שלא שוכבת שטוח.|כאן היא כבר שם.
+
+Now do step 1b again for this colour.|The other blue one is at the bottom in front.
+עכשיו עושים שוב את שלב 1b לצבע הזה.|הכחולה השנייה למטה מקדימה.
+
+The four turns take it up,|and the wrong one comes out.
+ארבעת הסיבובים מעלים אותָהּ,|והצלע הלא נכונה יוצאת.
+
+The first end is done now, really done.|Then go on from step 2.
+עכשיו הקצה הראשון באמת מוכן.|ואז ממשיכים משלב 2.
+
+Turn the barrel over. One corner at the top is twisted.
+הופכים את החבית. פינה אחת למעלה מסובבת.
+
+The long edges are in their places.|And three end edges are wrong: you know that case.
+הצלעות הארוכות במקום שלהן.|ושלוש צלעות קצה לא במקום: את המקרה הזה אתם מכירים.
+
+This is our barrel again, and it is solved:|three steps, and every recipe has only four turns.
+זאת שוב החבית שלנו, והיא פתורה:|שלושה שלבים, ובכל מתכון רק ארבעה סיבובים.
+
+The written guide has every case, with pictures,|and a cheat sheet to print.
+במדריך הכתוב יש כל המקרים, עם תמונות,|ודף עזר להדפסה.
+
+Thank you for watching, and have fun!
+תודה שצפיתם, ותיהנו!
