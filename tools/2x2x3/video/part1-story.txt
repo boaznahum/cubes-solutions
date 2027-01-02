@@ -1,0 +1,72 @@
+# Part 1: the story. Edit, then run:  python3 make.py part1-story.txt --check
+# title = the step.  text = what we say (| = new line).  wait = seconds.
+# goal 2a 5 = the cube splits in two; on the right the goal of step 2a fades in, for 5 seconds; it shrinks.
+# play 2a 6 = the whole of step 2a (solve.txt) in 6 seconds, up to the goal; then the two cubes merge.
+# All commands: README.md
+
+title Welcome
+card How to solve|the 2x2x3|tower cube
+show solved
+text Hello, and welcome! This is the 2x2x3, a tower:|two by two, and three layers high.
+wait 4
+show solve
+text Mixed up, it looks like this.|We solve it in three steps.
+wait 3
+
+card off
+title The pieces
+show solved
+text The tower has eight corners,|four on top and four at the bottom.
+outline UFL UFR UBR UBL DFL DFR DBR DBL
+wait 2
+text Between them are four middle pieces, with two colours each.|There are no centres.
+outline FL FR BR BL
+wait 2
+text The three layers turn by quarter turns.
+demo U
+demo U'
+text But the four sides turn only by half turns.
+demo R2 R2
+text So white and yellow are always on top or at the bottom,|never on a side.
+outline UFL:U UFR:U UBR:U UBL:U
+wait 2
+
+title The plan
+text First white on top. Then the corners in order.|And last, the middle layer.
+wait 2
+text There are only two sequences to learn.
+wait 1
+text First we go quickly over the main steps.|Then we go slowly through each one.
+wait 2
+
+show solve
+text We start from a mixed cube.
+wait 2
+
+title Step 1: white on top
+text Goal: four whites on top.|Grey doesn't matter yet.
+goal 1 5
+play 1 5
+
+title Step 2: the corners in order
+text We begin with the first layer, the white one. Goal:|on each side, the two top stickers in one colour.
+goal 2a 5
+text One sequence does it.
+play 2a 6
+text We turn the whole cube over.|Yellow is on top now, and the first layer is at the bottom.
+wait 1
+play over 1
+wait 1
+text The same goal for the last layer, the yellow one,|and the same sequence. Here we need it twice.
+goal 2b 5
+play 2b 11
+
+title Step 3: the middle layer
+text Goal: the whole cube solved.|All corners are in order, only the four middle pieces are left.
+goal 3 4
+text The second sequence moves only middle pieces.|On the way the cube looks broken. That is expected.
+play 3 11
+
+title Solved
+text That is the whole story.|Now we go slowly, step by step.
+wait 6

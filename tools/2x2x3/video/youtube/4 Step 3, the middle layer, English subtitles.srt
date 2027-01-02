@@ -1,0 +1,173 @@
+1
+00:00:00,000 --> 00:00:03,850
+Step 3, slowly.
+All corners are in order.
+
+2
+00:00:03,900 --> 00:00:13,850
+Goal: the whole cube solved.
+Now the four middle pieces matter too.
+
+3
+00:00:13,900 --> 00:00:21,083
+First look only at the corners.
+On each side, the colour on top must be the one at the bottom.
+
+4
+00:00:21,133 --> 00:00:30,017
+Turn the top until they match.
+Yours can need two or three turns.
+
+5
+00:00:30,067 --> 00:00:37,250
+Blue above blue, red above red.
+Now all eight corners are right.
+
+6
+00:00:37,300 --> 00:00:43,783
+Now the middle pieces.
+The left side and the back float beside the cube.
+
+7
+00:00:43,833 --> 00:00:50,083
+A piece fits when both its colours are those
+of the corners above and below it.
+
+8
+00:00:50,133 --> 00:00:55,350
+Here it is red in front, between blue and blue.
+It doesn't fit.
+
+9
+00:00:55,400 --> 00:01:04,183
+No piece fits here. So turn the middle layer,
+and stop as soon as one fits.
+
+10
+00:01:04,233 --> 00:01:08,350
+A tick: this piece fits, with both colours.
+
+11
+00:01:08,400 --> 00:01:16,183
+But the one in front, on the right, doesn't fit.
+Blue is right, orange isn't. One right colour is not enough.
+
+12
+00:01:16,233 --> 00:01:20,950
+Now count the pieces that fit.
+Here there is one.
+
+13
+00:01:21,000 --> 00:01:28,417
+Turn the whole cube until it is at the back left.
+
+14
+00:01:28,467 --> 00:01:36,150
+The guide's picture: the piece at the back left stays.
+The two on the right change places.
+
+15
+00:01:36,200 --> 00:01:40,450
+This is the second sequence:
+R2 U2, three times.
+
+16
+00:01:40,500 --> 00:01:52,450
+On the way the cube looks broken. That is expected:
+go on to the end, and the corners are back.
+
+17
+00:01:54,133 --> 00:01:59,517
+Count again. Now two fit,
+across from each other.
+
+18
+00:01:59,567 --> 00:02:06,650
+Hold them at the back left and the front right.
+Here they are there already.
+
+19
+00:02:06,700 --> 00:02:12,417
+The guide's picture: the other two
+must change places.
+
+20
+00:02:12,467 --> 00:02:24,417
+F2 brings them together on the right. Then the same sequence.
+And F2 again brings everything back.
+
+21
+00:02:28,467 --> 00:02:32,250
+All four fit. The cube is solved!
+
+22
+00:02:32,300 --> 00:02:36,650
+Your cube can come to two more cases.
+
+23
+00:02:36,700 --> 00:02:44,050
+Another cube. Two pieces fit, side by side.
+Hold the cube so that they are on the left.
+
+24
+00:02:44,100 --> 00:02:56,050
+The wrong two are on the right.
+They change places with the same sequence.
+
+25
+00:02:56,500 --> 00:02:58,383
+Solved.
+
+26
+00:02:58,433 --> 00:03:09,850
+Another cube. No piece fits.
+Turn the middle layer, and look each time.
+
+27
+00:03:09,900 --> 00:03:15,017
+That was once all the way round.
+No piece fits in any position.
+
+28
+00:03:15,067 --> 00:03:25,517
+Then do the sequence, from any side.
+
+29
+00:03:25,567 --> 00:03:34,017
+Now turn the middle layer again,
+until a piece fits. That always works now.
+
+30
+00:03:34,067 --> 00:03:40,650
+Count: one fits. You know this case.
+It can also be two.
+
+31
+00:03:40,700 --> 00:03:46,950
+Three never fit alone: when three are right,
+the fourth is too.
+
+32
+00:03:47,000 --> 00:03:52,717
+One more thing. This is the right piece,
+but its two colours are swapped.
+
+33
+00:03:52,767 --> 00:04:00,583
+The cube is not broken. The piece doesn't fit, that is all.
+The same steps bring it home.
+
+34
+00:04:00,633 --> 00:04:06,517
+This is our cube again, and it is solved:
+three steps, and two sequences.
+
+35
+00:04:06,567 --> 00:04:12,617
+The written guide has every picture,
+and two shorter ways, for later.
+
+36
+00:04:12,667 --> 00:04:17,617
+Thank you for watching, and have fun!
+
