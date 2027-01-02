@@ -2,6 +2,7 @@
 
 Nobody reads this whole: search it for an id, an issue or a word. `python3 tools/manager/q.py answered ID "..."` adds to it, the newest on top.
 
+Answered: (3s, 2 January, 07:29: "Yes, keep the one-sequence yellow cross" (2 January); to bandaged-qa) It was: 3s. *Question.* **[Bandaged 5x5 app]** Q-4876 (1 January, 14:33) Its yellow cross follows the 3x3 guide. Shall its Beginner, too, use only `F U R U' R' F'` for all cases, as in the 3x3 (#278)? Yes or no. Its team is closed. (2 January: the team built it in the night, app 3.0. Keep it, or take it back?)
 Answered: take it out here, pass the answer on, say how many are left.
 Answered: (notifications 1n, 1p, 1q, 1r, 1s, 1t shown to Boaz with "Queue", 29 December.)
 Answered: (Polaris old clips and voice files, 29 December: "Yes": to Drive's trash; to hw.)
