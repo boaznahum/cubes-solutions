@@ -63,7 +63,7 @@ G.HEX.update({"yellow": "#efed45", "white": "#f3f3f1", "blue": "#4769c0", "green
               "red": "#d54545", "orange": "#ff7e4a", "grey": "#b0b0ad"})        # from top_colours.py
 FACE_BY_HEX = {v: k for k, v in G.HEX.items()}
 SS = 3                    # picture pixels per drawing unit (sharp when zoomed or on a phone)
-FINER = {"twist-mess.svg": 5, **{f"{n}-goal.svg": 4 for n in ("cross", "corners", "middle", "yellow-cross", "places", "twist")}}
+FINER = {"twist-mess.svg": 5, "times-twist.svg": 4, **{f"{n}-goal.svg": 4 for n in ("cross", "corners", "middle", "yellow-cross", "places", "twist")}}
 #                           shown larger on the page: more pixels, until tools/pictures-sharp.cjs finds nothing
 S0 = 36                   # the size the cubes are drawn at (the guide's case pictures); other sizes are scaled
 CACHE = {}
@@ -185,7 +185,7 @@ def main():
                lambda: G.fig_steps(2, "steps.svg"), lambda: G.fig_steps(5, "steps-wide.svg"),
                G.fig_cross_goal, G.fig_goals, lambda: G.fig_cross_idea(2, "cross-idea.svg"),
                lambda: G.fig_cross_idea(4, "cross-idea-wide.svg"), G.fig_cross, G.fig_corners, G.fig_middle, G.fig_yellow_cross, G.fig_cross_sides,
-               G.fig_corner_cycle, G.fig_twist, G.fig_twist_mess):
+               G.fig_corner_cycle, G.fig_twist, G.fig_times, G.fig_twist_mess):
         fn()
     G.HEX.update(ICON_HEX)              # the menu icon stays as it was
     G.fig_icon()
