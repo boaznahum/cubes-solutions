@@ -195,7 +195,7 @@ function helps(s) {
   const to = (text, lesson) => [{ text, tap: () => lessons.help(lesson) }];
   if (lessons.helping) return [{ text: introduced ? 'Skip intro' : 'To your step', tap: lessons.leave }];
   if (s.lesson) return s.lesson === 'puzzle' ? [{ text: 'Skip intro', tap: () => go(pageAt(steps, 'moves')) }] : [];
-  return s.done ? [] : { '1a': to('Where is its flat side?', 'flat'), '1b': to('Where does it belong?', 'place'), '2a': to('Where is its flat side?', 'flat'), '2b': to('Where does it belong?', 'place'), 3: s.case?.startsWith('two') ? to('Two are swapped?', 'twins') : to('Where does it belong?', 'place') }[s.stage] || to('Read the moves', 'moves');
+  return s.done ? [] : { '1a': to('Where is its flat side?', 'flat'), '1b': to('Where does it belong?', 'place'), '2a': to('Where is its flat side?', 'flat'), '2b': to('Where does it belong?', 'place'), 3: s.case?.startsWith('two') ? to('Why two?', 'twins') : to('Where does it belong?', 'place') }[s.stage] || to('Read the moves', 'moves');
 }
 /** The two ways, and the small line under the heading. */
 function ways() {
