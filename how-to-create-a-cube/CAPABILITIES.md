@@ -77,7 +77,7 @@
 | Squares that were hard to read have a pink frame, and the page asks to compare them | yes | yes | yes | yes | yes | yes | yes |
 | No wrong square without a word: count the colours, every piece must exist (#27) | yes | yes | yes | yes | yes | yes | yes |
 | A cube that can't be solved: say why, a flipped edge or a twisted corner (#77) | yes | yes | yes | yes | yes | no: it shows only cubes that can be solved, and refuses photos that fit none | yes |
-| Photos in very uneven light: each photo is read in its own light (#19, #107) | yes | yes | yes | yes | yes | yes | todo: built, waits for its QA's test |
+| Photos in very uneven light: each photo is read in its own light (#19, #107) | yes | yes | yes | yes | yes | yes | yes |
 | Reflections of a lamp on the stickers: the cube is still read right; a test has such photos (#134, #139) | yes | yes | yes | yes | yes | yes | yes |
 | **The guiding** | | | | | | | |
 | Two ways: every step explained, or straight to what to do ("Advanced"); changed at any time | yes | yes | yes | yes | yes | yes | yes |
