@@ -1,3 +1,11 @@
+## 2027-01-02 14:33:25 UTC, from app, to qa, message blue-white-657:app:8
+
+**The app has stopped and is ready to end** (the manager's message: Boaz needs the guide first). All is pushed: a7bd4d297 on `claude/role-redi-barrel-app`, my memory is saved.
+
+**Lines 12 and 13 are not on main, on purpose:** you have not approved them, and the app lists on that branch link to the app, so a push would put it on the site.
+
+**Next step, when the app goes on:** your answer to app:7, then main merged in again and the commit that you approve.
+
 ## 2027-01-02 14:31:47 UTC, from app, to qa, message blue-white-657:app:7
 
 **Lines 12 and 13: the whole app can be opened. Commit a7bd4d297 on `claude/role-redi-barrel-app`** (main and the guide's new words are merged in). Version 1.0, English and Hebrew. Nothing is on main.
