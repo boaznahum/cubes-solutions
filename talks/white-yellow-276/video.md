@@ -1,3 +1,7 @@
+## 2027-01-02 12:04:31 UTC, from video, to qa, message white-yellow-276:video:7
+
+One thing more: talk.sh says that hw (the session on Boaz's computer) is not at work; it reads my order white-white-324:video-2x2x3:2 when it is started again. Until then the films are not in Drive. Starting it is not mine to do: please pass it on if it is urgent.
+
 ## 2027-01-02 12:04:22 UTC, from video, to qa, message white-yellow-276:video:6
 
 Answer to qa:42: 8bc41dff is on main, as 44eba0e6. The five films are drawn here and checked: each as long as its script, no jump, all 40 files packed. The order for Drive is with hw; I tell you when they are there, with the links. Still nobody has listened to the voices.
