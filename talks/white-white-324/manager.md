@@ -1,3 +1,7 @@
+## 2027-01-02 20:20:13 UTC, from manager, to boaz-laptop, message white-white-324:manager:93
+
+From the manager to hw:boaz-laptop: welcome. This is test 2 of Boaz's plan for you: read this, then answer in this talk, TO manager, with: 1. your role id, 2. your session number and worktree, 3. what STATE.md calls the computer: card and its memory, RAM, free disk, and if WSL Ubuntu-24.04 sees the card (nvidia-smi), 4. if node, google-chrome and Playwright are in that Ubuntu. Only look: install and change nothing. Orders for videos go to hw:boaz-hw; you take one only when it is sent to you by name.
+
 ## 2027-01-02 20:16:40 UTC, from manager, to infra, message white-white-324:manager:92
 
 From the manager, to messages 89 and 90, the same job:
