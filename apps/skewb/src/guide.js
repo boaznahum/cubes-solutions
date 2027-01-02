@@ -2,7 +2,7 @@
 // acts, in order: a sentence; {say, marks, rest}: these outlines fade in while it is said, rest: then time to look; {move, say, arrows}: first the
 // sentence, with an arrow, then the turn. A pink outline goes with its piece when the Skewb turns, a cyan one is a place and stays.
 // {say, show}: turns that only show something and end where they began; the reader doesn't do them, and they are not in `turn`.
-// Two ways. "beginner": with the reasons; the first time a row of moves comes, one move for each Next, after that flowing. "advanced": what to do.
+// Two ways. "beginner": with the reasons. "advanced": what to do.
 import { whole } from './cube.js';
 import { STEPS, next } from './engine.js';
 import { carried } from './draw.js';
@@ -47,7 +47,7 @@ export function script(start, rules, way, { from = 'photos', open = null } = {})
   /** Only the beginner hears these; only the first time. */
   const why = (...l) => (slow ? l.flat().filter(Boolean) : []), once = t => { if (known.has(t)) return []; known.add(t); return why(t); };
 
-  /** A case: words[k] before its part number k. arrows: what the whole case does, with the last of the first words. A row of moves is slow the first time (one move for each Next), and flowing after that. */
+  /** A case: words[k] before its part number k. arrows: what the whole case does, with the last of the first words. A row of moves is one page (#259): first the words and the arrows, what the moves will do; then all of them, one after the other. */
   function play(name, parts, words, marks, { tail = null, arrows = null } = {}) {
     parts.forEach((moves, k) => {
       const row = moves.join(' '), last = k === parts.length - 1, sum = parts.length > 1 ? `${k + 1} of ${parts.length}` : '', say = (words[k] || []).filter(Boolean), done = why(last && tail), base = { name, sum, rule: played };
@@ -56,9 +56,7 @@ export function script(start, rules, way, { from = 'photos', open = null } = {})
       const fresh = slow && moves.length > 1 && !known.has('row ' + row), again = slow && moves.length > 1 && !fresh && !k && !told.has(row);
       known.add('row ' + row); if (again) told.add(row);
       Object.assign(base, { big: true, sequence: moves });
-      if (!fresh) step({ ...base, title: row, acts: [...lead, ...(again ? [SAY.same] : []), ...turns(moves), ...done], together: true, before: marks, marks: after(marks, moves), wait: slow || last });
-      else moves.forEach((m, i) => { step({ ...base, title: row, at: i, acts: [...(i ? [] : [...lead, SAY.moves]), ...turns([m]), ...(i === moves.length - 1 ? done : [])], before: marks, marks: after(marks, [m]) }); marks = after(marks, [m]); });
-      if (!fresh) marks = after(marks, moves);
+      step({ ...base, title: row, acts: [...lead, ...(again ? [SAY.same] : fresh ? [SAY.moves, { rest: true }] : []), ...turns(moves), ...done], together: true, before: marks, marks: after(marks, moves), wait: slow || last }); marks = after(marks, moves);
     });
   }
 

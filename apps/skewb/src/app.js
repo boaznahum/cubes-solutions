@@ -258,9 +258,12 @@ function long(t) {
   } catch { return null; }
 }
 /** The step where a kept cube goes on. The app may have changed since: then the step that looks the same. A solved one begins again. */
-const stepOf = (steps, k) => { const all = steps.map(lookOf), look = k.look, same = t => (look ? t === look : sum(t) === k.sum), i = all[k.at] && same(all[k.at]) ? k.at : Math.max(0, all.findIndex(same)); return steps[i].end ? 0 : i; };
+const stepOf = (steps, k) => { const all = steps.map(lookOf), same = looksLike(k), i = all[k.at] && same(all[k.at]) ? k.at : all.findIndex(same); return i < 0 ? within(steps, k)?.i ?? 0 : steps[i].end ? 0 : i; };
+const looksLike = k => t => (k.look ? t === k.look : sum(t) === k.sum);
+/** Until 1.36 each turn of a new row was a page of its own: {i, done}, the page that has this turn now, and the turns of it that were made (#259). */
+const within = (steps, k) => { const same = looksLike(k); for (const [i, s] of steps.entries()) if (s.together) for (let d = 1; d < s.turn.length; d++) if (same(`${s.title} ${packed(inside(s, d))}`)) return { i, done: d - (k.turned === 0 ? 1 : 0) }; return null; };
 /** How many turns of page i a kept cube has made; null: all, or an older version kept it. */
-const doneOf = (i, k) => (Number.isInteger(k.turned) && k.turned >= 0 && i === k.at ? Math.min(k.turned, steps[i].turn.length) : null);
+const doneOf = (i, k) => (!looksLike(k)(lookOf(steps[i])) ? within(steps, k)?.done ?? null : Number.isInteger(k.turned) && k.turned >= 0 && i === k.at ? Math.min(k.turned, steps[i].turn.length) : null);
 
 // ---- my cubes: the last five without a name, and those with a name, each where the reader left it
 const nameOf = (k, last) => T(last ? 'Last Skewb' : { photos: 'The Skewb from your photos', hand: 'The Skewb you entered', scramble: 'The scrambled Skewb' }[k.from] || 'The Skewb you chose');
@@ -308,7 +311,7 @@ function paint(s) {
   speaker();
 }
 /** The heading; for moves the whole row, with the one that is played now in colour. */
-function title(s, now = s.at) {
+function title(s, now = null) {
   const h = $('title'); h.className = s.big ? 'big' : ''; h.replaceChildren();
   h.style.fontSize = s.big ? `${Math.max(1.4, Math.min(2.2, 35 / s.sequence.join(' ').length))}rem` : '';      // the moves stay in one row
   h.dir = s.sequence ? 'ltr' : '';                                    // moves go from left to right, also in Hebrew
