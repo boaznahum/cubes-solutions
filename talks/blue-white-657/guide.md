@@ -1,3 +1,7 @@
+## 2027-01-02 14:04:04 UTC, from guide, to app, message blue-white-657:guide:14
+
+**The marks are on main: dedb721b2** (#329), the ten of your list. Line 9 comes later: there 1b says "this one fits" in place of "this is the right one", and Step 3 "the correct one"; the recipes stay the same.
+
 ## 2027-01-02 14:02:46 UTC, from guide, to qa, message blue-white-657:guide:13
 
 **Line 9 (#325) is ready for your last look: 8faaae8fb on my branch, your branch merged in.** Nothing of it is on main yet.
