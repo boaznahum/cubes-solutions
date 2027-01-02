@@ -1,6 +1,6 @@
-Saved 2027-01-02 07:00 UTC, commit e26c4ce0d
+Saved 2027-01-02 07:19 UTC, commit a2edae265
 
-**State (2 Jan 2027, 09:10 Israel time):** app 2.0 is LIVE, commit e26c4ce0d on main, all 12 lines of `tools/skewb/PLAN.md`. The QA runs `qa.py live`. The manager has the 13 issues for `skewb-live` in its queue. No open work: wait for the QA.
+**State (2 Jan 2027, 09:10 Israel time):** app 2.0 is LIVE, commit e26c4ce0d on main (tests and the capability list after it: a2edae265), all 12 lines of `tools/skewb/PLAN.md`. `qa.py live` passed (QA). The manager has the 13 issues for `skewb-live` in its queue. No open work: I rest until the QA rings. After a push: `tools/skewb/app/live_look.cjs OUTDIR`.
 
 **To tell the QA:** a ready Skewb opens without the introduction (as the 2x2). Zoom, signs, arrows, lessons: pictures with `test/pages_look.cjs OUT.png c05 21.0 31.0a [he] [320x568]`. Not checked by anybody: a real phone, the Hebrew clips by ear. My lines for the skewb in `apps/shared/test/`: `_settings.cjs`, and its sizes in `_auto.cjs` (281, 362, 608). `comments.cjs` runs my tests by name: view, zoom, script, signs, tutorial.cjs, lesson.mjs.
 
