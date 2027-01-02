@@ -1,12 +1,12 @@
-Saved 2027-01-02 14:10 UTC, commit dcaaaed43
+Saved 2027-01-02 15:27 UTC, commit a2b68917
 
-redi-barrel-guide. Lines 1 to 9 are on main and live (line 9: 9f89ac83, #325). No open line: rest until the QA rings for line 16 (#332, when the app and the videos are there), or the App or the Video needs something of the guide.
-Pictures: tools/redi-barrel/real3d_guide.py INSTEAD of figures.py (pip: bpy numpy scipy scikit-image pillow; --seconds 45, again until nothing is missing; about 5 minutes for all). Then raise ?v= (now 0102e) in index.html, cheat-sheet.html, tools/redi-barrel/bw_sheet.py, and run bw_sheet.py.
-"Right" is only the direction in this guide; else "correct", "done", "this one fits" (qa_page.py looks for these words). The marks data-case in index.html belong to the app.
-main moves often: fetch right before the push; put only the guide's own files there (worktree from origin/main).
-Ring the QA: send_message to session_01YRgLpbF1UQcMEDPAJnqq3r; the App: session_01YRgLpYJmMSZSQmdoShM9ug.
-For line 16 (#332): links from the guide to the app and the videos, when they are there; no more is known here, ask the QA.
-Order of the scripts after a change in the pictures: pip install; guides/redi-barrel/model.py; real3d_guide.py; raise ?v=; bw_sheet.py; then the checks qa_page.py, qa_sheet.cjs, solve_by_page.py, tools/pictures-sharp.cjs redi-barrel (3 points on a phone; the large pictures need 3.7 pixels for a point), guide-rules-check, guide-check, cheat-sheet-fit, contents-links, contact, app-version-check.
-To compare with the photos: heic_to_jpg.py into a folder outside the repository, then real3d.py OUT.png --beside PHOTOS.
-Tried and given up: 24 samples and 12 light bounces (twice as slow, looks the same as 12 and 3); leaving the flat side in the same colour (not to be told on the picture).
-The branch also holds files of the App and the QA that aren't on main yet (merged from the QA's branch); they aren't the guide's.
+redi-barrel-guide. IN WORK: a discussion with Boaz in this session's chat (2 Jan, from 16:50). He put the maker's leaflet (FaXin) in Drive and wants its method, "the new", in the guide: "Please memorize our discussion all must go to the guide". EVERYTHING of it is in tools/redi-barrel/LEAFLET.md, on this branch, not on main: read it first. Don't mix the new with the old method.
+The page itself is not changed yet. Next: his answer, is his first layer LEFT or RIGHT (he had two swapped edges in the last layer); then, when he says the discussion is finished, write the guide anew: first layer, middle layer, last layer. The model's CHECKS, pictures, both sheets, solve_by_page.py and the app's data-case marks follow from it (the app reads recipes from the page: tell the QA before the push).
+To Boaz: very short, simple words, a picture with names; the same colour in pictures that are compared; say the step first, then where the piece is.
+The name stays Redi Barrel (חבית רדי). Both lists have it again, with "Under construction": 7b1c975a on main, live, looked at. Still open from the QA's qa:32: one sentence near the top of the page, that it is a Redi Cube in the shape of a cylinder.
+Pictures: tools/redi-barrel/real3d_guide.py INSTEAD of figures.py (pip: bpy numpy scipy scikit-image pillow; --seconds 45, again until nothing is missing). Then raise ?v= (now 0102e) in index.html, cheat-sheet.html, tools/redi-barrel/bw_sheet.py, and run bw_sheet.py.
+Words in the old page: "right" is only the direction; else "correct", "done", "this one fits" (qa_page.py looks for these words). The marks data-case in index.html belong to the app.
+main moves often: fetch right before the push; put only the guide's own files there (worktree from origin/main): this branch also holds files of the App and the QA.
+Order after a change in the pictures: guides/redi-barrel/model.py; real3d_guide.py; raise ?v=; bw_sheet.py; then qa_page.py, qa_sheet.cjs, solve_by_page.py, tools/pictures-sharp.cjs redi-barrel, guide-rules-check, guide-check, cheat-sheet-fit, contents-links, contact, app-version-check.
+Photos: heic_to_jpg.py into a folder outside the repository, then real3d.py OUT.png --beside PHOTOS. Tried and given up: 24 samples and 12 light bounces; leaving the flat side in the same colour.
+Ring the QA: send_message to session_01YRgLpbF1UQcMEDPAJnqq3r. Line 16 (#332): links to the app and the videos, when they are there.
