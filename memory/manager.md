@@ -1,4 +1,4 @@
-Saved 2027-01-02 10:40 UTC, commit 9dcf8a27d
+Saved 2027-01-02 10:43 UTC, commit 3a91b45c4
 
 Manager, 2 January, 12:45. Times: Israel (UTC+2). Boaz set this chat to Opus. Every message to him ends with the line of tools/manager/queue_line.py.
 
@@ -14,7 +14,7 @@ NOW AT WORK (since 12:40; 6 places: Bicube 3, 2x2x3 1, 3x3 1, Skewb 1). Their or
 Money: paid voice only with PAID_VOICE=CUBE:CHARACTERS, my yes gives the number; ledger tools/paid_voice.py month; afterwards q.py add money. January so far 49,000 of 1,000,000 free.
 Infra session_01YRgLpYcaB3Vj7JjuNynimj (white-white-324 TO infra): money job done, rests.
 NEXT when places are free: 2x2x3 Video; 3x3 Guide (#285); Polaris (orange-green-242 TO qa); 2x2 (blue-blue-773 TO qa); bandaged 5x5 (orange-orange-704 TO bandaged-qa).
-CLOSED today, all on main: 2x2, Polaris, bandaged 5x5, the creators, Token saver. Open besides: SessionsWatcher (asleep), hw (his Windows computer).
+CLOSED today, all on main: 2x2, Polaris, bandaged 5x5, the creators. Open besides: Token saver (session_01YRgLpbPRjYvFGuM5LrQhia, I archived it, he wanted it back 12:43: never archive it without his word), SessionsWatcher (asleep), hw (his Windows computer).
 
 TOOLS: queue only with tools/manager/q.py (add KIND "[Who] text", one argument); tools/manager/issue_line.py for one line of an "All" issue (then the label CUBE-live); tools/capabilities.py. Push: commit, bash tools/manager/push_main.sh [PATHS], git push origin HEAD:claude/role-manager. Extras stay off; timers only to change the task.
 "303" by voice = 3x3; "budget 303" = Bicube (Bandaged) 3x3.
