@@ -47,16 +47,17 @@ export function script(start, rules, way, { from = 'photos', open = null } = {})
   /** Only the beginner hears these; only the first time. */
   const why = (...l) => (slow ? l.flat().filter(Boolean) : []), once = t => { if (known.has(t)) return []; known.add(t); return why(t); };
 
-  /** A case: words[k] before its part number k. arrows: what the whole case does, with the last of the first words. A row of moves is one page (#259): first the words and the arrows, what the moves will do; then all of them, one after the other. */
-  function play(name, parts, words, marks, { tail = null, arrows = null } = {}) {
+  /** A case: words[k] before its part number k. arrows: {part number: what it does}, a piece on its way to its place (#265), with the last words before that part, or with its first turn if there are none. A row of moves is one page (#259): first the words and the arrows, what the moves will do; then all of them, one after the other. */
+  function play(name, parts, words, marks, { tail = null, arrows = {} } = {}) {
     parts.forEach((moves, k) => {
       const row = moves.join(' '), last = k === parts.length - 1, sum = parts.length > 1 ? `${k + 1} of ${parts.length}` : '', say = (words[k] || []).filter(Boolean), done = why(last && tail), base = { name, sum, rule: played };
-      const lead = say.map((t, i) => ({ ...(typeof t === 'string' ? { say: t, ...(!k && !i ? { marks } : {}) } : t), ...(!k && arrows && i === say.length - 1 ? { arrows } : {}) }));
+      const lead = say.map((t, i) => ({ ...(typeof t === 'string' ? { say: t, ...(!k && !i ? { marks } : {}) } : t), ...(arrows[k] && i === say.length - 1 ? { arrows: arrows[k] } : {}) }));
+      const row1 = turns(moves); if (arrows[k] && !lead.length) row1[0].arrows = arrows[k];
       if (whole(moves[0])) { step({ ...base, title: 'Turn half round', acts: [...lead, ...hands(moves)], before: marks, marks: after(marks, moves), wait: slow }); marks = after(marks, moves); return; }
       const fresh = slow && moves.length > 1 && !known.has('row ' + row), again = slow && moves.length > 1 && !fresh && !k && !told.has(row);
       known.add('row ' + row); if (again) told.add(row);
       Object.assign(base, { big: true, sequence: moves });
-      step({ ...base, title: row, acts: [...lead, ...(again ? [SAY.same] : fresh ? [SAY.moves, { rest: true }] : []), ...turns(moves), ...done], together: true, before: marks, marks: after(marks, moves), wait: slow || last }); marks = after(marks, moves);
+      step({ ...base, title: row, acts: [...lead, ...(again ? [SAY.same] : fresh ? [SAY.moves, { rest: true }] : []), ...row1, ...done], together: true, before: marks, marks: after(marks, moves), wait: slow || last }); marks = after(marks, moves);
     });
   }
 
@@ -108,8 +109,8 @@ export function script(start, rules, way, { from = 'photos', open = null } = {})
       known.add(SAY.place); if (hold.length) return;
     }
     const c = hit.rule.case;
-    if (c === 'back') return play(what, hit.rule.parts, [why(SAY.back)], marks);
-    if (c === 'bring') return play(what, hit.rule.parts, [why(SAY.bring[hit.at])], marks, { tail: cube.copy().turn(hit.moves.join(' ')).see('DRF', 'D') === 'W' ? SAY.good : null });
+    if (c === 'back') return play(what, hit.rule.parts, [why(SAY.back)], marks, { arrows: { 1: [['corner', 'DRF', 'ULF']] } });
+    if (c === 'bring') return play(what, hit.rule.parts, [why(SAY.bring[hit.at])], marks, { arrows: { 0: [['corner', hit.at, 'DRF']] }, tail: cube.copy().turn(hit.moves.join(' ')).see('DRF', 'D') === 'W' ? SAY.good : null });
     return play(what, hit.rule.parts, [why(!now.last && SAY.there, SAY.white[hit.rule.shows.split(' ')[1]], SAY.twist)], marks, { tail: SAY.good });
   }
 
@@ -130,7 +131,7 @@ export function script(start, rules, way, { from = 'photos', open = null } = {})
   /** The star algorithm: the sledgehammer, half round, the sledgehammer again. The three centres that change places are orange, from its first sentence to its last turn. `own`: outlines that stay as they are (step 3: the yellow centre, and cyan its place); the others are only `along` then. */
   function star(name, hit, before, own, tail) {
     const first = !known.has('star'), marks = [...own, ...orange(['B', 'U', 'F'].filter(at => !own.some(m => m.colour === 'orange' && m.at === at))).map(m => (own.length ? { ...m, along: true } : m))], says = t => ({ say: t, marks });
-    known.add('star'); known.add('sledge'); play(name, hit.rule.parts, [[...before, ...(first ? [says(SAY.star), ...why(SAY.three)] : [says(SAY.starAgain)])], why(SAY.half), why(SAY.second)], marks, { tail, arrows: [['centre', 'B', 'U'], ['centre', 'U', 'F']] });
+    known.add('star'); known.add('sledge'); play(name, hit.rule.parts, [[...before, ...(first ? [says(SAY.star), ...why(SAY.three)] : [says(SAY.starAgain)])], why(SAY.half), why(SAY.second)], marks, { tail, arrows: { 0: [['centre', 'B', 'U'], ['centre', 'U', 'F'], ['centre', 'F', 'B']] } });
   }
 
   /** Step 3: the yellow centre to the back, then the star algorithm. */
