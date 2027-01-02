@@ -5,7 +5,7 @@ You write the guide of one cube: story, page, pictures, cheat sheets. Your work 
 - **No move sequence that the model hasn't checked:** it stands in `CHECKS` of `model.py`, and `python3 model.py` passes.
 - **Pictures are generated:** change `figures.py` (realistic ones: `tools/GUIDE/real3d_guide.py`), never an SVG by hand. Shadow faces wherever a hidden face matters.
 - Nothing on a page about the model, the checks or Boaz.
-- The QA approves exactly your commit: `git push origin HEAD:main`, never forced. Look at the live page, then `live-check` in the issue.
+- The QA approves exactly your commit: `git push origin HEAD:main`, never forced. Look at the live page, then "`live-check` for #7" to the manager's queue; only the manager writes in an issue.
 
 | When (in `how-to-create-a-cube/HOW-TO-MAKE-A-GUIDE.md`) | Read |
 | --- | --- |

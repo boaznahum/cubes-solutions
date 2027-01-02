@@ -109,7 +109,17 @@ Not tested: a day of real work with these changes; the limit of 350,000. Compact
 
 `tools/capabilities.py` in place of `CAPABILITIES.md` (28,800 characters): `open` shows what is missing in all apps in about 1,600 characters; `show`, `set` and `add` change a cell without reading the file. Test: `tools/capabilities_test.py`.
 
-Replaced, for Boaz to see: the two limits 240,000 and 300,000; "the manager puts the line under Clear requests in `QUESTIONS.md`" and "CLEARED: take its line out"; "read again those that are yours".
+**The issues at the start** (2 January, Boaz: "Why it reads its issues at all?"). Guide, App and Video read none at the start: their QA gives the number, and that one is read whole. The QA gets `role.sh issues` (`tools/issues.py`): one line each, `*` changed since its last look.
+
+| Open issues of | How many | All their texts, without comments | The list |
+| --- | --- | --- | --- |
+| 3x3 | 72 | 29,000 tokens | 320 |
+| Polaris | 74 | 32,000 | 660 |
+| Bandaged 3x3 | 73 | 28,000 | 300 |
+
+With the marked ones of a day about 1,100. Tests: `tools/issues_test.py`, `talk_test.sh`. Not seen yet in a real start of a team.
+
+Replaced, for Boaz to see: the two limits 240,000 and 300,000; "the manager puts the line under Clear requests in `QUESTIONS.md`" and "CLEARED: take its line out"; "read again those that are yours"; "look at its open issues" at the start, for Guide, App and Video; the App's and Guide's "label `working`", "`live-check` in the issue" (only the manager writes there, 1 January).
 
 ## Still open
 
