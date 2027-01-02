@@ -1,17 +1,21 @@
-Saved 2027-01-02 00:38 UTC, commit 08434cae0
+Saved 2027-01-02 01:11 UTC, commit 423be05aa
 
-# Memory of 2x2-app (2027-01-01)
+# Memory of 2x2-app (2027-01-02)
 
-## In work: version 2.0, tools/2x2/PLAN.md, App lines 1 to 12 (order of the QA: blue-blue-773:qa:212)
-Night order: finish today, don't stop for questions, decide by the files and write the choice in the plan. No push to main until all lines are built; then the QA gets the commit, tests once, I push once, version 2.0.
-- All lines 1-12 built, version 2.0, on `claude/role-2x2-app` (75f247040 and the commit after it, which only removes six pictures). Choices are in the plan. Infra's shared `_settings.cjs`/`_top.cjs` are in use, with our line in EXPLAINS.
-- The QA has it since message blue-blue-773:app:99: commit 08434cae0. Waiting for its yes for exactly that commit, then `git push origin HEAD:main`, look at the live page.
+## Live: 2x2 app 2.0, main 423be05aa
+Lines 1 to 12 of tools/2x2/PLAN.md: #258 #268 #271 #259 #265 #266 #276 #272 #274 #275 #230 #267 #286. My choices are in the plan, "What the app chose". The QA runs qa.py live next.
+
+## In work: nothing. Not on main: nothing.
+
+## Not checked
+Nobody has listened to the 7 new clips of each language; no real phone.
 
 ## How to test
-- `export NODE_PATH=$(npm root -g)`; `cd apps/2x2`; everything: `python3 test/qa.py`. Change no file while page tests run: use a worktree (mine: scratchpad `base`, remove it at the end).
-- `test/browser.cjs` part 3 needs 290 s; `auto.cjs` has not run since the changes.
-- `ONLY=...` goes before `timeout` or through `env`.
+- `export NODE_PATH=$(npm root -g)`; everything: `python3 test/qa.py` (about 25 minutes, in the background, in a worktree: change no file meanwhile). Some at once: `tools/2x2/app_run.sh`.
+- A new cube begins with the introduction: in a test call `begun(p)` (test/site.cjs) after #mixGo or #yes.
+- #187 and photo_page can be red under load: run them alone.
 
 ## Learned
-- `apps/shared/` belongs to infra: use it, don't change it.
-- A tap on Next cuts the zoom and the outline fade short (`soon()`), or `next_twice` is red.
+- `apps/shared/` belongs to infra. Its `_settings.cjs`, `_top.cjs` take `2x2`; `_click.cjs` takes a folder for pictures, not an app.
+- `tools/role.sh` works only from the repository's root.
+- A tap on Next cuts the zoom and the outline fade short (`soon()` in app.js).
