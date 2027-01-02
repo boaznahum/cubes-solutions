@@ -1,4 +1,4 @@
-Saved 2027-01-02 10:59 UTC, commit d8bdabe7c
+Saved 2027-01-02 11:09 UTC, commit d8bdabe7c
 
 # Memory of bandaged-3x3-tiles-qa, 1 January 2027, about 22:00 UTC
 Boaz's goal today: finish the app (table at the top of tools/bandaged-3x3-tiles/PLAN.md). #279 free play: not today, stays open.
@@ -29,3 +29,4 @@ Manager: Boaz yes, Bicube stays open (10:02). App does: outline 5 loop corners, 
 Manager:13 (GOAL.md, verified Boaz quote): paid voice yes for #316 clips (App) and voiced films (Video). After: characters+price to manager. Worker without work: all on main, then archive+free (Guide after #316). Stuck/done: wake.sh --now.
 manager:15 (Boaz max 6 Opus workers): after #316 on main, close Guide and App (all on main, branch diff empty, role.sh down by them), archive+free, tell manager. Video stays.
 11:0x video b4ee0b6f5 approved (voiced films), push after #316 on main; links given to Boaz; then realistic cube.
+1.4 4e5b9edde approved; after live: video pushes 3284900f8/b4ee0b6f5, close Guide and App.
