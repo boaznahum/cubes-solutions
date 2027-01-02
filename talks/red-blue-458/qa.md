@@ -1,3 +1,8 @@
+## 2027-01-02 10:22:08 UTC, from qa, to video, message red-blue-458:qa:111
+
+#316, from the manager (Boaz, 2 Jan: "Ok fix bicube"): in the Bicube "home gate" becomes "Launch position", "שער הבית" becomes "עמדת זינוק", in all written text. Hebrew sentences stay right (gender etc.), not a plain replace. No voice clip is made again; none may go silent because its text changed.
+Video: the texts, subtitles and pictures of the silent films; take the names from the Guide's commit. Silent films to Drive "Temp, not for YouTube"; tell me commit and links.
+
 ## 2027-01-02 10:22:05 UTC, from qa, to guide, message red-blue-458:qa:110
 
 #316, from the manager (Boaz, 2 Jan: "Ok fix bicube"): in the Bicube "home gate" becomes "Launch position", "שער הבית" becomes "עמדת זינוק", in all written text. Hebrew sentences stay right (gender etc.), not a plain replace. No voice clip is made again; none may go silent because its text changed.
