@@ -1,0 +1,44 @@
+TITLE
+Bandaged 5x5 cube: step 5, finish the big 3x3
+
+DESCRIPTION
+The cube is turned over. The rest of the big 3x3 is solved like a normal 3x3, with two-layer turns.
+
+The written guide, with every picture: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/
+This step in the guide: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step5
+Cheat sheet to print: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/cheat-sheet.html
+The app, for your own cube, step by step: https://boaznahum.github.io/cubes-solutions/apps/bandaged-5x5-step2/
+The 3x3 beginner guide (its steps 3 to 6): https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/
+
+All guides and applications: https://boaznahum.github.io/cubes-solutions/guides/
+
+Comments, fixes or ideas to make this better? Write to me: boaznahumcubes@gmail.com
+
+Chapters of this video
+0:00 Step 5: finish the 3x3
+0:27 A 3x3, with a w on every letter
+0:49 The middle layer: edge to the right
+1:28 The middle layer: edge to the left
+1:54 The middle layer: the last two
+2:37 No edge on top fits?
+2:49 The white cross
+3:14 The cross: the side colours
+3:41 The white corners: to their places
+4:18 The white corners: twist them
+5:23 Two more cases
+6:08 Step 5 is done
+
+The other videos in this series
+Video 1: The story
+Video 2: Step 1, the yellow layer
+Video 3: Step 2, the long tiles up
+Video 4: Step 3, the long tiles home
+Video 5: Step 4, the yellow centres
+Video 7: Step 6a, the side edges
+Video 8: Step 6b, the white edges
+Video 9: Step 6c, the last centres
+
+#cube #bandagedcube #5x5cube
+
+TAGS
+bandaged cube, bandaged 5x5, 5x5 cube, cube solving, puzzle tutorial, how to solve, twisty puzzle

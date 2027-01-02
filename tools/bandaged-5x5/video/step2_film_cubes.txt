@@ -1,0 +1,4 @@
+# The cubes of the step 2 film: name, scramble (solve_test.make), the moves of step 1 as on the day of the film (2026-12-24). Don't make them again.
+48 full:1:48 z' E Fw' E' Fw2 y E Fw' E' Fw2 y Dw' Fw2 y Dw2 Fw' Rw' Dw' Rw Fw2 y Dw' Rw' Dw2 Rw Dw2 Fw Dw' Fw' y Bw Dw' Bw' Dw Rw' Dw Rw y2 Dw2 Fw Dw' Fw' y
+335 full:1:335 x2 y' Fw' y Dw Fw2 y E2 Fw' E2 Fw' Rw' Dw' Rw Fw2 y Dw Fw' Rw' Dw' Rw Fw2 y Dw Rw' Dw Rw y Dw Fw Dw' Fw' y Rw' Dw2 Rw Dw2 Fw Dw' Fw' y Fw Dw' Fw' y
+5554 full:1:5554 z y Bw E Fw' E' Fw2 y Fw y Fw' Rw' Dw' Rw Fw2 y E Fw' E' Fw2 y Bw Dw' Bw' Dw' Fw Dw' Fw' y Dw' Rw' Dw Rw y Bw' Dw' Bw Rw' Dw2 Rw Dw2 Fw Dw' Fw' y Dw2 Rw' Dw Rw y

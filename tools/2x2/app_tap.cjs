@@ -1,0 +1,7 @@
+// One tap on Next on a page with a row of moves: what the title and the subtitle show in the 2.5 s after it, with the time in ms. To find why a tap is answered late.   NODE_PATH=$(npm root -g) node tools/2x2/app_tap.cjs [another checkout's apps/2x2, to compare]
+const { open, ready, next } = require(require('path').resolve(process.argv[2] || __dirname + '/../../apps/2x2', 'test/site.cjs'));
+(async () => { const site = await open(''), p = await site.page(); await ready(p, 7); await p.click('#sound');
+ const see = () => p.evaluate(() => ({ at: JSON.parse(localStorage.getItem('2x2')).at, moves: document.querySelectorAll('#title span').length, title: document.querySelector('#title').textContent, now: [...document.querySelectorAll('#title span')].findIndex(e => e.className === 'now') }));
+ while ((await see()).moves < 3) await next(p); console.log('there', await see());
+ await p.evaluate(() => { window.l = []; const t0 = performance.now(); let was; (function each() { const k = [...document.querySelectorAll('#title span')].findIndex(e => e.className === 'now') + '/' + document.querySelector('#title').textContent + '/' + document.getElementById('subtitle').textContent; if (k !== was) l.push([Math.round(performance.now() - t0), was = k]); if (performance.now() - t0 < 2500) setTimeout(each, 5); })(); document.getElementById('next').click(); });
+ await p.waitForTimeout(2700); console.log((await p.evaluate(() => l)).map(x => x.join(' ')).join('\n')); await site.close(); process.exit(0); })();

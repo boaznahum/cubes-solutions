@@ -5,6 +5,7 @@
     python3 youtube.py OUTDIR full                   # all nine joined: the video, its text and its subtitles
     python3 youtube.py OUTDIR full --real            # the same with the realistic videos (PART-real.mp4)
     python3 youtube.py OUTDIR full --real --old-sound     # on a computer without the voice (FFMPEG=... if it isn't on the PATH)
+    python3 youtube.py OUTDIR full --old-sound --text     # only the full video's text and subtitles, without the mp4 files
 
 Writes "8 Step 6b, the white edges.txt" and ".srt" (upload it under Subtitles, "With timing"). Times come from the
 scripts and the stored voice lines, so nothing is said or drawn again. "full" needs all nine mp4 files; the joined
@@ -19,8 +20,9 @@ import sys
 
 FFMPEG = os.environ.get("FFMPEG", "ffmpeg")
 OLD = "--old-sound" in sys.argv          # a computer without the voice: the lengths from voice_lengths.json
+TEXT = "--text" in sys.argv              # the lengths of the parts from their scripts, nothing is joined
 REAL = "-real" if "--real" in sys.argv else ""
-OUT, ONLY = sys.argv[1], [a for a in sys.argv[2:] if a not in ("--real", "--old-sound")]
+OUT, ONLY = sys.argv[1], [a for a in sys.argv[2:] if a not in ("--real", "--old-sound", "--text")]
 sys.argv = ["make.py", os.devnull, "--check"]
 import make as K  # noqa: E402
 import contact  # noqa: E402  (make.py knows the way to tools/)
@@ -105,7 +107,8 @@ def script(log, start=0):
 
 FULL = [((p[0] + "-short") if p[0] == "part3-step2" else "full-" + p[0],) + p[1:] for p in PARTS]
 # step2_short.py: step 2 without its opening and "More cubes"; full_parts.py: the others with the voice Umbriel
-GUIDE = [f"The written guide, with every picture: {URL}", f"Cheat sheet to print: {URL}cheat-sheet.html"]
+GUIDE = [f"The written guide, with every picture: {URL}", f"Cheat sheet to print: {URL}cheat-sheet.html",
+         "The app, for your own cube, step by step: https://boaznahum.github.io/cubes-solutions/apps/bandaged-5x5-step2/"]
 TAGS = "#cube #bandagedcube #5x5cube"
 VIDEO_TAGS = "bandaged cube, bandaged 5x5, 5x5 cube, cube solving, puzzle tutorial, how to solve, twisty puzzle"     # YouTube's Tags box
 
@@ -153,7 +156,7 @@ def full(logs):
     label, start, chapters, said, text = "0 The full video", 0.0, [], [], ""
     films = [os.path.join(K.HERE, p[0] + REAL + ".mp4") for p in FULL]
     for part, film, (length, log) in zip(FULL, films, logs):
-        real = seconds(film)
+        real = length if TEXT else seconds(film)
         assert abs(real - length) < 1.5, f"{part[0]}: the video is {real:.1f} s, its script {length:.1f} s"
         chapters.append((start, part[1].split(" ", 1)[1]))
         said += [(start + t, w) for t, cmd, w in log if cmd == "text"]
@@ -164,6 +167,8 @@ def full(logs):
              *[f"{a}: {b}" for m in MORE.values() for a, b in m],
              "", *contact.DESCRIPTION, "", "Chapters", *[f"{clock(t)} {w}" for t, w in chapters], "", TAGS]
     write(label, "Bandaged 5x5 cube: the full solution, step by step", "\n".join(lines), said, text, start)
+    if TEXT:
+        return f"{label}: {clock(start)}, {len(said)} subtitles, no video joined"
     films_txt = os.path.join(OUT, "films.lst")
     with open(films_txt, "w", encoding="utf-8") as f:
         f.writelines(f"file '{x}'\n" for x in films)

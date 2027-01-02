@@ -5,6 +5,8 @@
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import { SAY, names } from '../src/guide.js';
+import { course, lessonSays } from '../src/lesson.js';
+import { ready } from '../src/bank.js';
 import { readPage } from '../src/page.js';
 import { spoken } from '../src/voice.js';
 import { he as inHebrew, spoken as hebrew } from '../src/he.js';
@@ -14,7 +16,8 @@ export function sentences(cases) {
   const flat = v => (typeof v === 'string' ? [v] : Object.values(v).flatMap(flat));
   return [...new Set(Object.entries(SAY).flatMap(([k, v]) => (typeof v === 'function' ? FOR[k].map(x => v(...x)) : flat(v))))];
 }
-export const all = sentences(readPage(fs.readFileSync(new URL('../../../guides/2x2/index.html', import.meta.url), 'utf8')).cases);
+const read = f => fs.readFileSync(new URL(f, import.meta.url), 'utf8'), rules = readPage(read('../../../guides/2x2/index.html')).cases;
+export const all = [...new Set([...sentences(rules), ...lessonSays(course(ready(JSON.parse(read('../cubes.json')).find(c => c.id === 'c08')).colours, rules))])];      // the guiding, and the lessons (lesson.js)
 if (process.argv[1] && process.argv[1].endsWith('voice_list.mjs')) {
   const here = new URL('..', import.meta.url);
   const file = t => createHash('sha256').update(t).digest('hex').slice(0, 10) + '.m4a';
