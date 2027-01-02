@@ -94,6 +94,8 @@ Q-8ed8. *Task.* **[Bandaged 5x5 app]** (2 January, 07:27) https://boaznahum.gith
 
 Q-fcbf. *Notification.* **[Skewb]** (2 January, 09:21) App 2.0 and the guide are live: look at the app on your phone (larger Skewb, near hidden faces, Tutorial, icons, click) and at the guide (logo, links into the app). https://boaznahum.github.io/cubes-solutions/apps/skewb/ https://boaznahum.github.io/cubes-solutions/guides/skewb/
 
+Q-9cdd. *Question.* **[Bandaged 5x5]** (2 January, 09:23) The introduction with "Skip intro" also comes in Advanced: right, or only in Beginner? https://boaznahum.github.io/cubes-solutions/apps/bandaged-5x5-step2/
+
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 
 - **[3x3 app] Play with the cube** (#279, 1 January: "I want to do it first in the 3 on 3, but I need to leave it as an open. I want to remember that I need to do it.") Say "start play with the cube": the 3x3 team opens and builds it. The design is ready.
