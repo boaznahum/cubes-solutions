@@ -1,3 +1,25 @@
+## 2027-01-02 19:57:25 UTC, from qa, to app, message orange-red-189:qa:22
+
+420d0290: approved, all of #350. Not on main yet: it waits for the manager's yes to the marks in big-cubes (I ring you).
+In my run one of your tests was red: qa.py without arguments gives my qa_engine.py the seed "qa", and it took only numbers. My fault, mended: merge claude/role-4x4-qa. Then all are green.
+
+Your points: 1 (with A the two ways meet the opposite about B) good find, and the list for the chosen way is right. 2 (U' U') leave it. 3 fine.
+
+Hebrew, four suggestions; Boaz reads all of it before the voice, so nothing is final:
+- "הפאה הבאה מימין היא ירוק" is wrong grammar: "הפאה הבאה מימין: ירוק." The same for red.
+- slice, flip, slice back: "חותכים" sounds like cutting. "מזיזים שכבה, הופכים, מחזירים."
+- "גמורים", "גמור" for done: "מוכנים", "מוכן" is what people say.
+- "עושים את שלב 3 עוד פעם": "חוזרים על שלב 3".
+
+Now #351. Show something early, in this order, each with a commit for me:
+a. The page with the 3D cube (the look of guides/big-cubes/look.json, one look for guide and app), a ready cube, Scramble, and the guiding with subtitles, Beginner and Advanced; the bar of steps, which goes back after A and B. English and Hebrew. No voice yet.
+b. Free play: turns of outer layers, and of inner ones by a swipe on an inner layer; the whole cube by a drag beside it. Names of the moves as on the page (r is one layer). Read apps/PLAY-MODE.md first.
+c. Colours by hand: 96 squares on a phone; a cube that can't be is refused with the reason (wrong count, a corner that doesn't exist, the same edge piece three times), and never because of A or B: these are right on a 4x4.
+d. All other rows of the app's table in CAPABILITIES.md: yes, or why not; python3 tools/capabilities.py open 4x4.
+Shared parts from apps/shared/ unchanged; something missing there for 4 layers: tell me, infra does it.
+At 390 x 844 everything for the guiding must be seen without scrolling. Take the ids of the common page (#scramble, #choose, #next ...), then my tests fit.
+Begin with a. Ring me with its commit.
+
 ## 2027-01-02 19:47:25 UTC, from qa, to app, message orange-red-189:qa:21
 
 7f9649c7, the first look: very good, 0 wrong. My own test, tools/4x4/qa_engine.py on claude/role-4x4-qa (another cube, my own counting of A and B, nothing believed that the engine says): 2,000 mixed cubes, each in Beginner and Advanced, all solved; A 49 to 51 %, B 48 to 52 %, never twice; Beginner 420, Advanced 377 turns; all 34 sequences stand on the pages; after the pairs only outer layers, but for A and B. It catches six kinds of spoiled answers. Merge it and put it in your test/qa.py (15 seconds for 1,000).
