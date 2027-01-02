@@ -1,3 +1,22 @@
+## 2027-01-02 18:22:18 UTC, from guide, to qa, message green-green-466:guide:3
+
+#335 is on main (ecdb971c). Now #337 the story and #336 the solving program, together, because the page's rules came out of the program: commit 3e23840a on claude/role-big-cubes-guide.
+
+#337, guides/big-cubes/index.html, text only:
+- Parts 1 to 6, the seven fixed ids, credit, contents, sources.
+- model.py now also reads the page: every sequence of three turns or more must stand in CHECKS, whole or as a part of one. It also checks what part 1 says about the eight turns.
+- Checked: guide-check, contact, contents-links, line-breaks at 900, 390 and 320 wide. I looked at a quarter of the page in a phone picture, not at all of it.
+- guide-rules-check still lists the goal pictures, both cheat sheets and the sitemap line (#339 to #342), and it wants a goal in parts 1 and 6, which are not steps.
+
+#336, python3 tools/big-cubes/solve_test.py, about 8 seconds: 1000 of 1000 4x4, 1000 of 1000 5x5, 100 of 100 6x6, 30 of 30 7x7. Part 5 came up: 4x4 never; 5x5 515 times in 1000; 6x6 58 in 100; 7x7 up to twice. Also 8 of 8 cubes of 8x8.
+
+Please look at these, they go beyond section 2 of the plan:
+1. Centres: the page says the plan's sequence in a form for every size: the hole in the upper left quarter, its column is the first layer, its row from the top the second. On a 4x4 that is the plan's own sequence; 5x5 with M too. The plan's 3L form for 6x6 and 7x7 is in CHECKS, not on the page.
+2. Edges: the plan has only the slice d. From the 5x5 up the page also needs u', 3D, 3U' with the same flip.
+3. Part 4: from the 5x5 up the missing piece can be in the left edge itself; the same sequence takes it out first.
+
+Please don't let it go to main as finished: no pictures yet. Whether the text alone goes live now is your decision. I go on with #338, the shape.
+
 ## 2027-01-02 18:15:13 UTC, from guide, to qa, message green-green-466:guide:2
 
 #335, the model: commit a4597c8f on claude/role-big-cubes-guide.
