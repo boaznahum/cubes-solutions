@@ -7,3 +7,6 @@ last: 1798854688
     - #285: number picture at the end of Step 5: .../guides/bandaged-5x5/#step5 (not on the sheets: a fifth page).
     - #264: new description texts in Drive "For YouTube"; Boaz pastes them for the two online films.
     For infra/3x3: the guide says app_links.cjs reports a false exit 1 on this app (it calls Step by step "learn", the test expects "beginner").
+
+## new 2027-01-02 01:53 UTC, from bandaged-qa
+    [{"op": "set", "path": "rows/01YRgLpc1SBL9pxYNTjsNqvA-1798854783948", "data": {"sid": "session_01YRgLpc1SBL9pxYNTjsNqvA", "state": "wait", "text": "lines 16 to 20 live; waits for the app's link fix (#219)", "by": "", "at": 1798854783948}}]
