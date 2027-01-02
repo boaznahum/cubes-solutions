@@ -13,7 +13,7 @@ from the left, row 3 from the bottom; D(2,3) and U(2,3) = column 2 from the left
 
 Run:  python3 model.py        (prints each check on 4x4, 5x5, 6x6 and 7x7; fails loudly if one is wrong)
 Also used by: tools/big-cubes/sequences.py (the sequences of the 4x4 too), tools/4x4."""
-import random, re, sys
+import os, random, re
 from collections import defaultdict
 from functools import lru_cache
 FACES = {'U': (1, 1), 'D': (1, -1), 'R': (0, 1), 'L': (0, -1), 'F': (2, 1), 'B': (2, -1)}  # axis, side
@@ -126,6 +126,39 @@ def every_centre3(n):
                for moves, want in [centre3(under, a, b, n)])
 
 
+def quarter(a, k, n):
+    """The same as the page says it: the hole in the front is in column a from the left and row k from the top, both in the upper left
+    quarter (the middle row of an odd cube too); the piece at the bottom is where the layer of that column would bring it to the hole."""
+    b = n + 1 - k
+    return f"{a}L' F {k}R F' {a}L F {k}R' F'", f"D({a},{b})>F({a},{b})>D({b},{n + 1 - a})"
+
+
+def every_quarter(n):
+    """quarter for every hole; and with the front turned, these holes are all centre pieces but the fixed one"""
+    holes = [(a, k) for a in range(2, n // 2 + 1) for k in range(2, (n + 1) // 2 + 1)]; seen = set()
+    for a, k in holes:
+        p = (a, n + 1 - k)
+        for _ in range(4): seen.add(p); p = (p[1], n + 1 - p[0])
+    return all(cycle('centre', quarter(a, k, n)[1])(Cube(n).play(quarter(a, k, n)[0])) for a, k in holes) and len(seen) == (n - 2) ** 2 - n % 2
+
+
+TO_FRONT_RIGHT = {'UR': "R'", 'DR': "R", 'BR': "R2", 'UF': "U' R'", 'UB': "U R'", 'UL': "U2 R'", 'DF': "D R", 'DB': "D' R", 'DL': "D2 R", 'BL': "B2 R2"}
+
+
+def brings(n):
+    """TO_FRONT_RIGHT: each edge comes to the front right, whole; the one at front left stays; no edge and no centre is broken"""
+    for e, moves in TO_FRONT_RIGHT.items():
+        c = Cube(n).play(moves); w = c.moved()['wing']
+        if {w[f'FR.{k}'][:2] for k in range(2, n) if 2 * k != n + 1} != {e} or any(k[:2] == 'FL' for k in w) or c.broken() or not c.same_colour(): return False
+    return True
+
+
+def row3(c):
+    """The same with the third layer"""
+    m = c.moved()['centre']; n = c.n
+    return all(m[f'F({n - 2},{k})'][:4] == 'D(3,' for k in range(2, n)) and {k[0] for k in m} == {'F', 'D'}
+
+
 def row(c):
     """The bottom's column next to the left is now in the front, next to the right; the centres of the other four faces stay; but
     edges are broken."""
@@ -169,14 +202,22 @@ def turned_round(c):
 
 CHECKS = [  # name, moves, sizes, what it must do
     ("centres, easy: a row of the bottom to the front", "l' F2 l", SIZES, row),
+    ("centres, easy: a row in the third layer", "3L' F2 3L", (6, 7), row3),
     ("centres, from the bottom, 4x4 letters", "l' F r F' l F r' F'", (4,), cycle('centre', "D(2,3)>F(2,3)>D(3,3)")),
     ("centres, from the bottom", "l' F 3L' F' l F 3L F'", SIZES, lambda c: cycle('centre', centre3(1, 2, 3, c.n)[1])(c)),
     ("centres, from the bottom, the middle layer", "l' F M' F' l F M F'", (5, 7), lambda c: cycle('centre', centre3(1, 2, c.n // 2 + 1, c.n)[1])(c)),
     ("centres, from the top, 4x4 letters", "l F r' F' l' F r F'", (4,), cycle('centre', "U(2,2)>F(2,3)>U(3,2)")),
     ("centres, from the top", "l F 3L F' l' F 3L' F'", SIZES, lambda c: cycle('centre', centre3(0, 2, 3, c.n)[1])(c)),
+    ("centres: hole in column 2, row 2", "l' F r F' l F r' F'", SIZES, lambda c: cycle('centre', quarter(2, 2, c.n)[1])(c)),
+    ("centres: hole in column 2, middle row", "l' F M' F' l F M F'", (5, 7), lambda c: cycle('centre', quarter(2, c.n // 2 + 1, c.n)[1])(c)),
+    ("centres: hole in column 2, row 3", "l' F 3R F' l F 3R' F'", (6, 7), lambda c: cycle('centre', quarter(2, 3, c.n)[1])(c)),
+    ("centres: hole in column 3, row 2", "3L' F r F' 3L F r' F'", (6, 7), lambda c: cycle('centre', quarter(3, 2, c.n)[1])(c)),
+    ("centres: hole in column 3, row 3", "3L' F 3R F' 3L F 3R' F'", (6, 7), lambda c: cycle('centre', quarter(3, 3, c.n)[1])(c)),
+    ("centres: hole in column 3, middle row", "3L' F M' F' 3L F M F'", (7,), cycle('centre', quarter(3, 4, 7)[1])),
     ("edges: slice, flip, slice back", PAIR, SIZES, pair(2)),
     ("edges: the same for the upper piece", f"u' {FLIP} u", SIZES, pair(lambda n: n - 1)),
     ("edges: the same, third layer", f"3D {FLIP} 3D'", (6, 7), pair(3)),
+    ("edges: the upper piece, third layer", f"3U' {FLIP} 3U", (6, 7), pair(lambda n: n - 2)),
     ("edges: the flip alone", FLIP, SIZES, flip),
     ("one edge piece, to the right", "U R U' l' U R' U' l", SIZES, lambda c: cycle('wing', f"UF.2>FR.{c.n - 1}>UB.2")(c)),
     ("one edge piece, to the left", "U' L' U l' U' L U l", SIZES, cycle('wing', "UF.2>FL.2>UB.2")),
@@ -202,13 +243,44 @@ def basics(n):
     c = Cube(n).play(mix); assert all(c.colours().count(f) == n * n for f in FACES)
 
 
+def touched(n, moves):
+    """The places (small cubes) whose piece changes"""
+    return {stickers(n)[0][i][0] for i, j in enumerate(Cube(n).play(moves).state) if i != j}
+
+
+def commutators():
+    """Part 1: A and B have one place in common; what the four steps do with the white piece; three times is nothing."""
+    for n in SIZES:
+        for a, b in (("l'", "F r F'"), ("U R U'", "l'"), ("U' L' U", "l'")): assert len(touched(n, a) & touched(n, b)) == 1, (n, a, b)
+    place = lambda moves: Cube(4).name(Cube(4).play(moves).state.index(next(i for i in range(96) if Cube(4).name(i) == 'D(2,3)')))
+    assert place("l'") == 'F(2,3)' and place("l' F r F'")[0] == place("l' F r F' l")[0] == 'U' and place("l' F r F' l F r' F'") == 'F(2,3)'
+    was, now = Cube(4).colours(), Cube(4).play("l' F r F' l F r' F'").colours()
+    assert sorted(a + b for a, b in zip(was, now) if a != b) == ['DF', 'FD'] and Cube(4).play("(l' F r F' l F r' F')x3").colours() == was
+
+
+def page():
+    """Every sequence of three turns or more on the page stands in CHECKS, whole or as a part of one that does."""
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'index.html'), encoding='utf-8') as f: text = f.read()
+    known = {' '.join(flat(q)) for _, q, _, _ in CHECKS}; seen = set()
+    for q in re.findall(r"<(?:code|pre)[^>]*>([^<]*)</", text):
+        toks = q.split()
+        if len(toks) > 2 and all(re.fullmatch(r"\d?[UDLRFBudlrfbMESxyz]w?[2']?", t) for t in toks) and not toks in (list('xyz'), list('MES')) \
+                and any("'" in t or '2' in t[1:] for t in toks):
+            assert any(f" {' '.join(toks)} " in f' {k} ' for k in known), ('on the page, not in CHECKS', q); seen.add(' '.join(toks))
+    return len(seen)
+
+
 def main():
     for n in SIZES:
         basics(n); print(f"ok  {n}x{n}  the letters of the moves")
         assert every_centre3(n); print(f"ok  {n}x{n}  centres, the commutator: any two different inner layers, from the bottom and from the top")
+        assert every_quarter(n); print(f"ok  {n}x{n}  centres: a hole in the upper left quarter of the front, every column and row; with F these are all centre pieces")
+        assert brings(n); print(f"ok  {n}x{n}  edges: one or two outer turns bring any edge to the front right, front left stays")
     for name, moves, sizes, right in CHECKS:
         for n in sizes: assert right(Cube(n).play(moves)), (name, moves, n, dict(Cube(n).play(moves).moved()))
         print("ok ", ' '.join(f"{n}x{n}" for n in sizes).ljust(16), moves.ljust(42), name)
+    commutators(); print("ok  part 1: A and B have one place in common; the white piece goes where the page says; three times the eight turns is nothing")
+    print(f"ok  the page: {page()} different sequences, all in CHECKS")
     print("all right")
 
 
