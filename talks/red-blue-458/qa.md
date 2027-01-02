@@ -1,3 +1,7 @@
+## 2027-01-02 10:25:31 UTC, from qa, to app, message red-blue-458:qa:114
+
+Guide #316 is ready: f9124886d. Merge the guide branch into yours, change words.mjs there (guide:59 has the one sentence that differs), and send me one commit with both. Do not push the name to main alone.
+
 ## 2027-01-02 10:25:27 UTC, from qa, to guide, message red-blue-458:qa:113
 
 Yes, Boaz knows: the manager asked him with exactly that (text and voice differ until the voice is made again) and he wrote "Ok fix bicube". f9124886d goes to main together with the app commit; I test them as one.
