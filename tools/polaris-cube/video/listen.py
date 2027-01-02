@@ -15,11 +15,11 @@ from concurrent.futures import ProcessPoolExecutor
 
 SWAP = [("anticlockwise", "clockwise"), ("up", "down"), ("left", "right"), ("upper", "lower"), ("source", "target"), ("top", "front"),
         ("white", "yellow"), ("orange", "yellow"), ("blue", "green"), ("half", "one"), ("back", "front"), ("first", "last")]
-EXTRA = {"anticlockwise": "AE N T IY K L AA K W AY Z"}
+EXTRA = {"anticlockwise": "AE N T IY K L AA K W AY Z", "skewb": "S K Y UW B", "undoes": "AH N D AH Z", "corner's": "K AO R N ER Z"}
 
 
 def words(s):
-    return re.sub(r"[^a-z' ]", "", s.lower().replace("8", "eight").replace("-", " ")).split()
+    return re.sub(r"[^a-z' ]", "", re.sub("[1-8]", lambda n: "one two three four five six seven eight".split()[int(n[0]) - 1], s.lower()).replace("-", " ")).split()
 
 
 def others(w):
@@ -56,7 +56,7 @@ def hear(job):
 if __name__ == "__main__":
     clip = sys.argv[1]
     seconds = lambda t: sum(float(x) * f for x, f in zip(t.replace(",", ".").split(":"), (3600, 60, 1)))  # noqa: E731
-    rows = [b.split("\n") for b in open(os.path.splitext(clip)[0] + ".srt", encoding="utf-8").read().strip().split("\n\n")]
+    rows = [[*b.split("\n")[:2], " ".join(b.split("\n")[2:])] for b in open(os.path.splitext(clip)[0] + ".srt", encoding="utf-8").read().strip().split("\n\n")]
     pcm = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", clip, "-ac", "1", "-ar", "16000", "-f", "s16le", "-"], check=True, capture_output=True).stdout
     everything = sorted(set().union(*(others(words(r[2])) for r in rows)))
     jobs = []
