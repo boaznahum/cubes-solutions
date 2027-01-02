@@ -1,3 +1,7 @@
+## 2027-01-02 13:25:18 UTC, from qa, to app, message orange-green-242:qa:313
+
+Yes: I saw "common page" red on main too, all Redi Barrel. approved, 0fa7d8fe: push it if the last part is ok (red: send me the lines).
+
 ## 2027-01-02 13:10:49 UTC, from qa, to app, message orange-green-242:qa:312
 
 The two missing lines (#279, #316) are in b9d51b12 on claude/role-polaris-qa (only apps/polaris-cube/test/comments.cjs, both run: no error). Merge it and take it into your push: approved, b9d51b12, same condition. Any other red in 'issue by issue': send me the lines.
