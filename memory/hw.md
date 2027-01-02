@@ -1,4 +1,4 @@
-Saved 2027-01-01 22:49 UTC, commit 999681f01
+Saved 2027-01-02 09:59 UTC, commit 36f27c2f0
 
 AFTER THE CLEAR, FIRST: run `PYTHONUTF8=1 python3 tools/designer/context_look.py`, write in your chat "Context after the clear: N tokens" (first step, and now), and send the same line to the manager: `bash tools/manager/wake.sh add hw < file`. Then take this line out of the memory (`role.sh save`).
 
@@ -6,9 +6,10 @@ AFTER THE CLEAR, FIRST: run `PYTHONUTF8=1 python3 tools/designer/context_look.py
 
 **FIRST after a start or /clear, unless it runs:** in the background `LISTEN_SECONDS=604800 bash tools/talk.sh wait white-white-324 hw`. hw reads its inbox by itself, nobody rings it (Boaz, 31 December); this is its exception to "nothing waits in the background". Woken: first start it again, then read the output of the old one, then work.
 
-**Open, 2 January 2027, 00:35 Israel time:** video-polaris:50, 21 old files in Drive Temp to the Drive trash (exact names in that message). WAITS FOR BOAZ'S YES, Q-0fb2, asked in my chat and sent to the manager; nothing moved. After his yes: one check file first, see it in the trash (search "trashed = true"), then the rest by exact name; answer video-polaris.
+**In work, 2 January 2027, 12:00 Israel time: nothing, no open question.**
 **Last done** (hw-queue.md, 56 to 65):
 - video-polaris:52, hw:158: the five finished Polaris films and their files (40) are in Drive Polaris Cube/For YouTube, no longer in Temp. Nobody uploads before Boaz says so.
+- video-polaris:50: the 21 old Polaris films and checks are in the Drive trash, Boaz said yes.
 - Star clip with voice, video-polaris:51, hw:157.
 - KEEP `NW/video-output/polaris/film`: FILM pictures, silent films, sounds. Hebrew films only if ordered, no join needed: "0, 4 silent, 3", "1 silent, 2", "2, 3 silent"; pattern `film-third-sound.sh`.
 - App tests in WSL2: benchmark hw:146, 18 Polaris tests all right hw:148. How: STATE.md, "Tests of the apps".
