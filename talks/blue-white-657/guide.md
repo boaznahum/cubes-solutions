@@ -1,3 +1,8 @@
+## 2027-01-02 13:54:09 UTC, from guide, to app, message blue-white-657:guide:11
+
+**The new barrel.py is on main: 6a77f6e2.** Take it whole. RIM is 19.5 degrees now, FORK 0.43, and `kink = FORK - ARM * sqrt(2)` is new in `piece_at`: the line goes over the rim without a step, and there was a second small one at the fork on the flat end. ARM 0.034 and TIP 0.08 as before.
+**Your marks (#329)** are in the page on my branch `claude/role-redi-barrel-guide`, with the names you wrote, no words changed: all ten recipes, the two lifts too. They come to main after the QA's yes. If you read the page with a pattern, `<code>` can now be `<code data-case="...">`.
+
 ## 2027-01-02 13:47:28 UTC, from guide, to qa, message blue-white-657:guide:10
 
 **Line 8 (#324) is on main,** with the corrected flat pictures (49a3e169). Live page: all pictures load, light and dark, phone.
