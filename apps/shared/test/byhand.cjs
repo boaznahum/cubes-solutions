@@ -4,7 +4,7 @@ const { chromium } = require('playwright'), fs = require('fs'), path = require('
 const PAGE = `<html lang="en"><head><meta name="viewport" content="width=device-width"></head><body style="--line:#ccc;--card:#fff;--muted:#666;--accent:#26c"><section id="s"></section><script type="module">
 import { byHand } from './byhand.js';
 const side = (k, how) => ({ how, cells: [[k + 1, 0, 0, .5, .5, '', [k + 1, k + 2]], [k + 2, .5, 0, .5, .5, '', [k + 1, k + 2]], [k + 3, 0, .5, .5, .5, 'polygon(0 0, 100% 0, 0 100%)'], [k + 'm', .5, .5, .5, .5]] }); window.log = [];
-const page = byHand({ section: document.getElementById('s'), colours: { A: ['#f00', 'red'], B: ['#0f0', 'green'], C: ['#00f', 'blue'], D: ['#ff0', 'yellow'], E: ['#fff', 'white'] }, many: 4, sides: [side('x', 'HOW-1'), side('y', 'HOW-2')], given: { xm: 'A', ym: 'B' },
+const page = byHand({ section: document.getElementById('s'), colours: { A: ['#f00', 'red'], B: ['#0f0', 'green'], C: ['#00f', 'blue'], D: ['#ff0', 'yellow'], E: ['#fff', 'white'] }, many: /many/.test(location.search) ? { A: 2, B: 6, C: 4, D: 4, E: 4 } : 4, sides: [side('x', 'HOW-1'), side('y', 'HOW-2')], given: { xm: 'A', ym: 'B' },
   check: c => (c.x3 && c.x3 === c.y3 ? { wrong: ['x3', 'y3'], why: 'WHY' } : { wrong: [], why: '' }), draw: (el, c, n, wrong, turn) => window.log.push(['draw', n, wrong.length, turn]), T: t => (document.documentElement.lang === 'he' ? 'he:' : '') + t, keep: k => { window.kept = JSON.stringify(k); }, done: (c, n) => window.log.push(['done', Object.keys(c).length, n]), leave: () => window.log.push(['leave']), ...(location.search ? { words: { en: { first: 'FIRST', more: n => n + ' MORE' }, he: { more: n => n + ' MORE-HE' } } } : {}) });
 window.open2 = k => page.open(k); page.open(null); document.body.dataset.ready = 1;</script></body></html>`;
 (async () => {
@@ -20,5 +20,6 @@ window.open2 = k => page.open(k); page.open(null); document.body.dataset.ready =
   ok(await p.evaluate(() => document.documentElement.scrollWidth) <= 320, 'fits on 320 px');
   const say = () => p.textContent('.say'), lang = l => p.evaluate(x => { document.documentElement.lang = x; return new Promise(r => setTimeout(r, 50)); }, l); await p.goto('http://app.test/'); await p.waitForSelector('[data-ready]', { state: 'attached' }); ok(await say() === 'Tap a colour, then its squares.', 'no words passed in: the shared ones');
   await p.goto('http://app.test/?own'); await p.waitForSelector('[data-ready]', { state: 'attached' }); ok(await say() === 'FIRST' && await p.textContent('[data-do=on]') === 'Next side', "the app's own words, and the shared ones for the rest"); await pick('C'); await tap('x3'); ok(await say() === '5 MORE', 'its own number of what is missing'); await lang('he'); ok(await say() === '5 MORE-HE' && await p.textContent('[data-do=undo]') === 'ביטול צעד', 'in Hebrew too');
+  await p.goto('http://app.test/?many'); await p.waitForSelector('[data-ready]', { state: 'attached' }); ok([await num('A'), await num('B'), await num('C')].join() === '1,5,4', 'another number for each colour (the 2x2x3)');
   ok(!errors.length, 'no errors ' + errors.join()); await b.close(); process.exit(bad ? 1 : 0);
 })();
