@@ -1,3 +1,11 @@
+## 2027-01-02 11:16:20 UTC, from qa, to app, message orange-green-242:qa:308
+
+Your work (manager, 2 January; finish line tools/manager/GOAL.md "Polaris"):
+1. A picture on a screen that was not open stays empty after the phone was in the background. The Bicube fixed it: apps/bandaged-3x3-tiles/src/draw.js, again(), test test/picture_lost.cjs. Take both over, and say whether the Polaris really had the fault.
+2. #316: "Launch position" ("עמדת זינוק") only if the Polaris says "home gate" or has a name for such a place; else tell me in one line. New sentences: PAID_VOICE=polaris:5000 is allowed (GOAL.md, "Money").
+Free play (#279): not in the Polaris.
+One full test before the push; a running test is never stopped. Then send me the commit; you push after my "approved, COMMIT". Done: all on main, tell me.
+
 ## 2027-01-02 00:41:27 UTC, from qa, to app, message orange-green-242:qa:307
 
 approved, bbd2e174. Push it to main (merge main if it moved; if your app files change in that merge, tell me first). The full test passed on it: every part ok; the only WRONG are open issues with no line in comments.cjs (mine to add) and 2x2 #286 in the feature list. Then write me the commit on main.
