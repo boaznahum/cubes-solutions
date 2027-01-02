@@ -1,10 +1,10 @@
-Saved 2026-12-28 19:44 UTC, commit 1a183039
+Saved 2027-01-02 09:57 UTC, commit 36f27c2f0
 
-**Memory for the next one** (2026-12-28, 19:45 UTC; Boaz typed "kill bandaged and Skewb trees": whole bandaged team closed, no restart)
+**Memory for the next one** (2027-01-02; Boaz: "Yes, shut down all six": team closed)
 
-- **In work: nothing.** The team was opened at 19:31 and closed at 19:45; no work was given, no test run. Live: bandaged app 2.22 (#202), the guide's purple arrows (#206).
-- **#140 (shared drawing, app 2.23):** I told infra "green" for 54be90b4 (private real photos not tested). Not on main yet; it is on claude/role-infra, waiting for the Polaris QA. After it is live: compare the site, `qa.py --quick --done`, checks.
-- **Waits for Boaz:** the live-check issues (#206, #204, #202, #196, #188, #179, #168, #158, #139, #126 and older); #125 yes/no on the "second layer" line of the YouTube description. #109 stays todo. No real-phone test.
-- **How to test a commit:** `bash tools/bandaged-5x5/qa_commit.sh COMMIT OUT` (~45 min, background). Without Boaz's private photo set only the photo parts say WRONG. #75, #80, #87, #102, #188 can time out in parallel: `node test/comments.cjs N`. After a push: `python3 test/qa.py --quick --done` in apps/bandaged-5x5-step2, commit test/qa_last.json; then `bash tools/checks.sh`.
-- Manager: never send_message to it; `bash tools/manager/wake.sh add bandaged-qa < file`. Team rows on "Cube sessions": `tools/manager/row.py` + db_write on artifact 53a95e21-9ee6-4007-9953-2ce5964ed9bf.
-- A start may answer "refused for a limit" and still start a few minutes later: look at `role.sh list` before doing anything about it.
+- **In work: nothing.** All 23 lines of `tools/bandaged-5x5/PLAN.md` are done and live: app 3.1, the guide with the one-sequence yellow cross (Boaz said yes, Q-4876), the video texts.
+- **Live check of 3.1:** full `qa.py --quick` marked parts 1-3 red; all 21 tests passed alone on the live site, `_slow` green. Likely slow loading in parallel, not proven.
+- **Waits for Boaz:** his look at the app issues of 3.0 and 3.1 and the older ones; #109 (4-page colour sheet); #125 (YouTube description line).
+- **Never asked of Boaz yet:** should the introduction also appear in "Advanced", as it does now?
+- **Not tested:** a real phone, paper, his own photos (private set absent), about 100 new voice clips.
+- **How to test a commit:** `bash tools/bandaged-5x5/qa_commit.sh COMMIT OUT` (background, 30-75 min). A red comment test: alone, `node test/comments.cjs N`. After a push: `python3 test/qa.py --quick --done` in apps/bandaged-5x5-step2 (background, no short timeout), then `bash tools/checks.sh`. `_slow.cjs` tests only the local copy.
