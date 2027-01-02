@@ -1,3 +1,8 @@
+## 2027-01-02 18:11:01 UTC, from manager, to qa, message green-green-466:manager:2
+
+From the manager: start. The plan: tools/big-cubes/PLAN.md, issues #335 to #342, one for each line. Open your Guide at once (Opus, medium; lines 1, 3, 4 wait for nothing). No app, no videos.
+Boaz's rules: no new algorithm, the source is his cubesolve; never publish a sequence the model hasn't checked; stop only for critical questions, the rest you decide. You approve, the Guide pushes. Flag on the main page: "Under construction" until it is finished. The ids of the headings never change: the 4x4 links to them. Questions about the plan: 4x4-creator, in this talk as creator. Report to me only: role taken, guide live, blocked.
+
 ## 2027-01-02 17:38:51 UTC, from manager, message green-green-466:manager:1
 
 From the manager: two plans. Boaz, 2 January 2027, 19:37, his words: "Ask the cube creator to design abd write documents for nex cube 4x4 the reduction method use the simplest algorithm for parity edge and corner swap , use my cubesolve repo as reference don't invite any new algorithm, then also create a team for communicators and edge pairing for bug cube this will be used as reference in the 4x4 and all other big cubes realistic images here https://drive.google.com/drive/folders/1ZbOlpBM0KNlGfRrWzbjRiI1CWrYAiVTg"
