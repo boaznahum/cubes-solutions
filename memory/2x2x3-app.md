@@ -1,7 +1,7 @@
-Saved 2027-01-02 06:17 UTC, commit 613192089
+Saved 2027-01-02 06:37 UTC, commit 175f40392
 
 # 2x2x3-app, memory (2027-01-02, after lines 11-15)
-Work: 1.0 is LIVE (ed36f387a). #311 is finished: 613192089, version 1.1, sent to the QA (app:10, app:11); wait for 'approved', then push exactly that. Not met: 'brighter' 21 of 24 on the cubes kept aside. 1.0 reads cube 89 uneven 3 WRONG, 1.1 right. Later: shared/rolled.js in place of rolledAgain. The manager ends teams soon.
+Work: 1.1 is LIVE since 2027-01-02, 616e573fe. At rest: nothing to do until the QA writes. Open: #311 (line 22: 'brighter' 21 of 24 on unseen cubes), shared/rolled.js in place of rolledAgain, #308 voice, #309 real photos, #279 free play (all three wait for Boaz).
 Talks: white-yellow-276 (me `app`, QA `qa`), white-white-324 (me `app-2x2x3`, infra, 2x2-app).
 test/qa.py and test/comments.cjs are the QA's, merged from its branch: never change them. What is wrong in them: my message app:4. The commit to test for #306: 858cd82f2 (app:7: the cut text after turning the phone is repaired). Creator:4: 1.0 may go with uneven 2 as it is, UNSURE stays 8; plan line 22 comes after. After the push: photos.py knows the four ordinary sets that ask again by name.
 How it is made, all tests: apps/2x2x3/README.md; the choices: PLAN.md there.
