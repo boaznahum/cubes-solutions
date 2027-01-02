@@ -16,8 +16,8 @@ import { Moving, quiet } from '../../shared/drawing.js';
 
 /** How a turn is shown: {corner, axis, angle}: round which axis, and how far, the shorter way; the way of a clock for somebody who looks at the corner. */
 export function motion(move) {
-  const { corner } = spec(move); if (corner) { const n = Math.sqrt(3); return { corner, axis: PLACE[corner].map(v => v / n), angle: (move.endsWith('i') ? 1 : -1) * 2 * Math.PI / 3 }; }
-  return { corner: null, ...{ y: { axis: [0, 1, 0], angle: Math.PI / 2 }, yi: { axis: [0, 1, 0], angle: -Math.PI / 2 }, y2: { axis: [0, 1, 0], angle: Math.PI }, flip: { axis: [0, 0, 1], angle: Math.PI } }[move] };
+  const { corner } = spec(move); if (corner) { const n = Math.sqrt(3); return { corner, axis: PLACE[corner].map(v => v / n), angle: (move.endsWith("'") ? 1 : -1) * 2 * Math.PI / 3 }; }
+  return { corner: null, ...{ y: { axis: [0, 1, 0], angle: Math.PI / 2 }, "y'": { axis: [0, 1, 0], angle: -Math.PI / 2 }, y2: { axis: [0, 1, 0], angle: Math.PI }, flip: { axis: [0, 0, 1], angle: Math.PI } }[move] };
 }
 /** The outlines after a turn: orange goes with its piece; cyan is a place, and goes only with the whole barrel. */
 export const carried = (marks, move) => marks.map(m => (m.colour === 'orange' || isWhole(move) ? { ...m, at: moved(m.at, move) } : m));
@@ -76,6 +76,14 @@ export class Drawing extends Moving {
     if (!turning) for (const a of this.arrows) if (a.axis) body(g, p => this.at(p), a); else arrow(g, a.pts.map(p => this.at(p)), this.s * .62, a);
     this.badges(turning); for (const k of sides) this.words(k);
   }
+  /** A corner turns, and the edges that come to another place settle there (barrel.js): halfway the one picture melts into the other. to: the barrel whose edges have settled when it has turned; much: 0 to 1. */
+  melt(barrel, to, marks, turning, much) {
+    if (!much || much === 1) return this.show(much ? to : barrel, marks, turning);
+    this.show(barrel, marks, turning); const S = scene(); if (!S) return; const { width: w, height: h } = this.el, c = this.melted ||= document.createElement('canvas'), m = c.getContext('2d'), shown = this.shown(); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+    m.globalCompositeOperation = 'copy'; m.globalAlpha = 1 - much; S.start(w, h, this.s, this.ox, this.oy); solid(S, barrel, shown, marks, turning); m.drawImage(S.el, 0, 0, w, h, 0, 0, w, h);
+    m.globalCompositeOperation = 'lighter'; m.globalAlpha = much; S.start(w, h, this.s, this.ox, this.oy); solid(S, to, shown, marks, turning); m.drawImage(S.el, 0, 0, w, h, 0, 0, w, h);
+    this.g.clearRect(0, 0, w, h); if (this.kept && !this.small && this.sides) { this.g.globalAlpha = .3; this.g.drawImage(this.kept.el, 0, 0); this.g.globalAlpha = 1; } this.g.drawImage(c, 0, 0); this.badges(turning); for (const k of this.small ? '' : this.sides) this.words(k);
+  }
   /** The signs, also while something turns: where each piece is then, and how much of its sign is seen. What is only at the back has it there, while the back is drawn. */
   badges(turning = null) {
     if (!this.signed) return; const t = turning && round(turning.axis, turning.angle), by = (m, v) => [0, 1, 2].map(i => m[i] * v[0] + m[3 + i] * v[1] + m[6 + i] * v[2]);
@@ -107,12 +115,12 @@ export class Drawing extends Moving {
   async play(barrel, moves, marks = [], speed = 1) {
     const run = ++this.run; let b = barrel.copy();
     for (const m of Array.isArray(moves) ? moves : words(moves)) {
-      const { corner, axis, angle } = motion(m), ms = (Math.abs(angle) > 2.2 ? PACE.halfTurn : PACE.turn) / speed, over = this.clock(ms); let sound = corner ? this.sound : null;      // a click for each turn of a corner, none for the whole barrel
+      const { corner, axis, angle } = motion(m), ms = (Math.abs(angle) > 2.2 ? PACE.halfTurn : PACE.turn) / speed, over = this.clock(ms); const to = corner && b.settling(m); let sound = corner ? this.sound : null;      // a click for each turn of a corner, none for the whole barrel
       sound?.slide(ms / this.rate);
       for (;;) {
         const f = over(); if (run !== this.run) { sound?.stop(); return false; }
         if (sound && f >= CLICK_AT) { sound.click(this.rate >= PACE.fast); sound = null; }
-        this.show(b, marks, { corner, axis, angle: angle * (f * f * (3 - 2 * f)) }); if (f === 1) break; await this.next();
+        const t = { corner, axis, angle: angle * (f * f * (3 - 2 * f)) }; if (to) this.melt(b, to, marks, t, Math.max(0, Math.min(1, (f - .25) / .5))); else this.show(b, marks, t); if (f === 1) break; await this.next();
       }
       b = b.copy().turn(m); marks = carried(marks, m); this.signs = ridden(this.signs, m); this.show(b, marks);
       await new Promise(r => setTimeout(r, PACE.afterTurn / this.rate)); if (run !== this.run) return false;

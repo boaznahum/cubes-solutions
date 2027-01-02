@@ -11,8 +11,8 @@ A state says how each piece is turned from its home: {home: rotation}. An edge h
 
 Colours: as on Boaz's barrel, seen from either end, each colour is a corner and the end edge that comes next, clockwise.
 
-Turns: 1 = the corner at the top right of the front, 2 = top left, 3 = bottom right, 4 = bottom left; a number alone is clockwise,
-looking at that corner; with "i" anticlockwise. Whole barrel: y = the side on the left comes to the front, flip = the barrel turned
+Turns: R = the corner at the top right of the front, L = top left, D = bottom right; a letter alone is clockwise, looking at that
+corner; with ' anticlockwise. (1 to 4 and "i", for the same corners and the bottom left one: the app and older tools.) Whole barrel: y = the side on the left comes to the front, flip = the barrel turned
 over, the front stays in front (left and right change).
 
 Run:  python3 model.py        (prints each check; fails loudly if one is wrong)
@@ -24,7 +24,7 @@ from itertools import product
 CORNERS = list(product((-1, 1), repeat=3))
 EDGES = [v for v in product((-1, 0, 1), repeat=3) if sum(map(abs, v)) == 2]
 PIECES = CORNERS + EDGES
-NUMBER = {"1": (1, 1, 1), "2": (-1, 1, 1), "3": (1, -1, 1), "4": (-1, -1, 1)}
+NUMBER = {"R": (1, 1, 1), "L": (-1, 1, 1), "D": (1, -1, 1), "1": (1, 1, 1), "2": (-1, 1, 1), "3": (1, -1, 1), "4": (-1, -1, 1)}
 ID = ((1, 0, 0), (0, 1, 0), (0, 0, 1))
 Y = ((0, 0, 1), (0, 1, 0), (-1, 0, 0))                     # (x, y, z) -> (z, y, -x): the left comes to the front
 FLIP = ((-1, 0, 0), (0, -1, 0), (0, 0, 1))
@@ -100,11 +100,11 @@ def whole(st, m):
 def run(seq, st=None):
     st = start() if st is None else st
     for m in seq.split():
-        st = whole(st, Y if m == "y" else FLIP) if m in ("y", "flip") else turn(st, NUMBER[m[0]], 2 if m.endswith("i") else 1)
+        st = whole(st, Y if m == "y" else FLIP) if m in ("y", "flip") else turn(st, NUMBER[m[0]], 2 if m[1:] else 1)
     return st
 
 
-def inverse(seq): return " ".join(m[0] if m.endswith("i") else m + "i" for m in reversed(seq.split()))
+def inverse(seq): return " ".join(m[0] if m[1:] else m + ("i" if m.isdigit() else "'") for m in reversed(seq.split()))
 def at(st, where): return next(p for p, r in st.items() if app(r, p) == where)
 def flat_end(st, p): return app(st[p], (0, p[1], 0))         # where the flat end of a corner or an end edge looks: UP or DOWN = it lies flat
 def solved(st): return len(set(st.values())) == 1            # all pieces turned alike: in order, however the barrel is held
@@ -128,13 +128,15 @@ def effect(seq):
 
 # ---- what the page says --------------------------------------------------------------------------
 CHECKS = [  # name, sequence, what it does
-    ("step 1: the edge in the long place at the front left goes up to the left", "4i 2i 4 2", "UL>DF>FL"),
-    ("step 2: goal front left, the edge is at the top right", "2i 1i 2 1", "UF>UR>FL"),
-    ("step 2: goal front left, the edge is at the top front", "1i 2i 1 2", "UF>FL>UR"),
-    ("step 2: goal front right, the edge is at the top left", "1 2 1i 2i", "UF>UL>FR"),
-    ("step 2: goal front right, the edge is at the top front", "2 1 2i 1i", "UF>FR>UL"),
-    ("step 3: front to right, right to left, left to front", "2 1i 2i 1", "UF>UR>UL"),
-    ("step 3: the other way", "1i 2 1 2i", "UF>UL>UR"),
+    ("first layer: the edge in the middle layer, front right, goes up to the front", "R L' R' L", "UF>FL>FR"),
+    ("first layer: the edge in the middle layer, front left, goes up to the front", "L' R L R'", "UF>FR>FL"),
+    ("middle layer: from the top front to the front right", "L R L' R'", "UF>FR>UL"),
+    ("middle layer: from the top front to the front left", "R' L' R L", "UF>FL>UR"),
+    ("middle layer: from the front left to the front right", "R L' R' L", "UF>FL>FR"),
+    ("middle layer: from the front right to the front left", "L' R L R'", "UF>FR>FL"),
+    ("last layer: front to right, right to left, left to front", "L R' L' R", "UF>UR>UL"),
+    ("last layer: front to left, left to right, right to front", "R' L R L'", "UF>UL>UR"),
+    ("last layer, two swapped: the front and the left one, with the twin below", "D' R L R' L' D", "UF>UL>DR"),
 ]
 # What the photos of the solved barrel show. An end (5013 one, 5014 the other), clockwise: corner, end edge, corner, ...
 # A side, a gap in the middle, the barrel standing: left column, right column, end edge at the top, end edge at the bottom.
@@ -157,14 +159,20 @@ def main():
         assert effect(seq) == want, (what, effect(seq))
         assert solved(run(seq + " " + inverse(seq))) and solved(run(" ".join([seq] * 3)))
         print("ok ", seq.ljust(10), want.ljust(9), what)
-    for a in (1, 3, 5):
-        assert CHECKS[a][1] == inverse(CHECKS[a + 1][1])
-    swap = str.maketrans("12", "21")
-    mirror = lambda s: " ".join(m[0].translate(swap) + ("" if m.endswith("i") else "i") for m in s.split())
-    assert mirror(CHECKS[1][1]) == CHECKS[3][1] and mirror(CHECKS[2][1]) == CHECKS[4][1]
-    print("ok  step 2: two recipes are the mirrors of the other two, and two are the others backwards")
+    seqs = [q for _, q, _ in CHECKS]
+    swap = str.maketrans("RL", "LR")
+    mirror = lambda q: " ".join(m[0].translate(swap) + ("" if m[1:] else "'") for m in q.split())
+    for k in (0, 2, 4, 6):
+        assert mirror(seqs[k]) == seqs[k + 1]
+    assert seqs[0] == seqs[4] and seqs[1] == seqs[5] and inverse(seqs[6]) == seqs[7]
+    print("ok  the recipes come in pairs, one the mirror of the other; the two of the first layer come back in the middle layer")
+    assert effect(seqs[2] + " " + seqs[2]) == "UF>UL>FR" and effect(seqs[3] + " " + seqs[3]) == "UF>UR>FL"
+    print("ok  twice the same recipe: from the top left to the front right, from the top right to the front left")
+    # two swapped: what moves is the front edge, the left one, and the lower edge with the colour of the corners at the front right
+    assert COLOUR[place("DR")] == COLOUR[place("UF")] == COLOUR[place("UFR")]
+    print("ok  two swapped: the third edge has the colour of one of the two, so only two seem to move")
 
-    assert effect("1") == "UF>UR>FR UFR+" and all(solved(run(" ".join([n] * 3))) for n in NUMBER)
+    assert effect("1") == "UF>UR>FR UFR+" and all(solved(run(" ".join([n] * 3))) for n in NUMBER) and run("R L D") == run("1 2 3") and run("R' L' D'") == run("1i 2i 3i")
     for c in COLUMN.values():
         assert sorted(kind(p) for p in PIECES if COLOUR[p] == c) == ["corner"] * 2 + ["end edge"] * 2 + ["long edge"]
     ways = lambda seq: [run(seq + " y" * k) for k in range(4)]

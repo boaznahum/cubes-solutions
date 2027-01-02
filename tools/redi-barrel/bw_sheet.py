@@ -15,7 +15,6 @@ CHANGES = [
     (r"logo-round-96\.png", "logo-round-gray-96.png"),
     (r"cheat sheet</h1>", "<small>Letters are colours. Grey doesn't matter.</small></h1>"),
     (r"img/cheat-", "img/bw/"),
-    (r"Flat side \(light\)", "Flat side (striped)"),
     (r"</style>", "  .sheet h1 small { font-size: .6em; font-weight: 600; }\n  .sheet img { background: #fff; }\n  .sheet .logo { background: none; }\n  @media print { .sheet, .sheet code { color: #000; } }\n</style>"),
 ]
 
