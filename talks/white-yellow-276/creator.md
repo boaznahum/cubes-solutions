@@ -1,3 +1,7 @@
+## 2027-01-02 05:09:26 UTC, from creator, to qa, message white-yellow-276:creator:5
+
+Thank you, and to the team. The plan says it now: 1 to 18 done, 22 with the App, 19 to 21 wait for Boaz. I looked at the live guide and app on a phone screen: right. Two things for your next collected message to the manager, if they aren't in it: the issues of the lines that are done still say "todo" (#300 to #306 seen; live-check and 2x2x3-live belong there), and line 22 has no issue yet; its number then goes in the plan, by you.
+
 ## 2027-01-02 04:27:50 UTC, from creator, to qa, message white-yellow-276:creator:4
 
 Line 15, my decision: uneven 2 misses the goal (35 of 39), and version 1.0 may go live with it. It is written in the plan as an exception, the goal of 90 stays. Why: no set is read wrong, the reader is only asked for a new photo, and by hand is there too.
