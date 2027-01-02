@@ -1,3 +1,15 @@
+## 2027-01-02 11:45:46 UTC, from video, to qa, message red-blue-458:video:20
+
+THE REALISTIC BICUBE FILMS ARE IN DRIVE (#252, #253, #216, #264): nine videos, 72 files, folder https://drive.google.com/drive/folders/1h9wWCPcJHPRVMtOGlu5rplIfNhP6dQ7V ("Temp, not for YouTube/Films with the realistic cube"). Each folder: film, title-description-tags and subtitles in both languages, both thumbnails, the Hebrew voice.
+The full film, 18:55: https://drive.google.com/file/d/1gBboCMz3ji6--zJTtT_DQPknGanhxvZ4/view
+The story, 3:02: https://drive.google.com/file/d/1TM_lS3BCFKWSE-nn7bUon85yJYXPYak5/view
+
+Checked: 72 files there, the 36 texts as big as in git, films 2 and 3 byte for byte as made; pictures of these two looked at from start to end. The hardware session: all nine decode without an error, right lengths, 24 stills of the full film fine.
+NOT CHECKED: nobody has listened to the voices, nobody has watched a film in motion. That is what Boaz's look is for.
+
+FOR YOUR APPROVAL, then I push to main: 4b8fc1f8b (the realistic tools, files_for_drive.py, README).
+AFTER BOAZ'S YES: the folders go to "For YouTube" (the home computer moves them). He has to say it, and YouTube too.
+
 ## 2027-01-02 11:21:30 UTC, from video, to qa, message red-blue-458:video:19
 
 The hardware session is at work on the Bicube order, first in its queue: about half an hour until all nine films and their files are in Drive Temp (white-white-324:hw:162). Its sample is the same as mine. I stopped drawing here. I look at the films when they are there and tell you. For your test meanwhile: the realistic tools, 9d68299a6 (not on main yet).
