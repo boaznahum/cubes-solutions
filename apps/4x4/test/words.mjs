@@ -8,7 +8,7 @@ import { eyes } from '../src/solve.js';
 import { TEXT, tell } from '../src/words.js';
 import { pages } from './pages.mjs';
 const all = pages(), bad = [], seen = new Map(), list = JSON.parse(fs.readFileSync(new URL('../cubes.json', import.meta.url), 'utf8'));
-const LATER = ['step1', 'step2', 'step3', 'caseA', 'caseB', 'goal1', 'goal2', 'goal3', 'noMistake'];      // titles and goals: shown by the page (#351)
+const PAGE = fs.readFileSync(new URL('../src/guide.js', import.meta.url), 'utf8'), LATER = Object.keys(TEXT).filter(id => PAGE.includes(`'${id}'`) || id.startsWith('hold'));      // titles, goals and turns of the whole cube: said by guide.js itself (test/guide.mjs)
 for (const [id, t] of Object.entries(TEXT)) {
   if (t.length !== 2 || !/[a-z]/i.test(t[0]) || !/[א-ת]/.test(t[1]) || /[א-ת]/.test(t[0])) bad.push(`${id}: not one English and one Hebrew text`);
   if (/—|parity|\bmodel\b|Boaz/i.test(t[0])) bad.push(`${id}: a word that doesn't belong on a page: ${t[0]}`);
