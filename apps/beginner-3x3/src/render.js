@@ -132,18 +132,20 @@ const seen = (turn, n) => [0, 1, 2].reduce((s, r) => s + turn[r] * n[0] + turn[3
 const coloured = (id, shown) => WAY[id].axes.flatMap((axis, i) => (WAY[id].outer[i] ? LIN[shown(AT[PLACE[id].join() + '|' + axis])] : [0, 0, 0]));
 const outlined = (S, m, id, how) => { for (const [mesh, colour] of [['line', m.colour === 'orange' ? 'edge' : 'line'], ['frame', m.colour]]) S.put(mesh + WAY[id].kind, LIN[colour], { ...how, alpha: m.alpha ?? 1, plain: true }); };
 
-/** The cube itself. shown(id) = the letter of its colour or 'grey'; marks: [{ids, colour, alpha, still}], still: it doesn't go with the layer; t: {axis, layers, angle} while a layer turns. */
-export function solid(S, shown, marks, t) {
-  const moved = t && rotation(t.axis, t.angle), turnOf = p => (t && t.layers.includes(p[t.axis]) ? moved : ONE);
+/** One turn after another: first b, then a. */
+const times = (a, b) => Array.from({ length: 9 }, (_, i) => { const c = 3 * Math.floor(i / 3), r = i % 3; return a[r] * b[c] + a[3 + r] * b[c + 1] + a[6 + r] * b[c + 2]; });
+/** The cube itself. shown(id) = the letter of its colour or 'grey'; marks: [{ids, colour, alpha, still}], still: it doesn't go with the layer; t: {axis, layers, angle} while a layer turns; view: the whole cube turned, to look at it from another side (touch.js, #279): the eye and the lamps stay. */
+export function solid(S, shown, marks, t, view = ONE) {
+  const own = t && rotation(t.axis, t.angle), moved = t && view !== ONE ? times(view, own) : own, turnOf = p => (t && t.layers.includes(p[t.axis]) ? moved : view);
   const bodies = () => { for (const id of BODIES) S.put('body' + WAY[id].kind, LIN.inside, { place: PLACE[id], spin: WAY[id].spin, turn: turnOf(PLACE[id]) }); };
   S.rimmed(bodies);
   for (const id of CELLS) { const turn = turnOf(PLACE[id]), { kind, spin, outer, deep } = WAY[id]; if (seen(turn, SPIN[id])) S.put('side' + kind, LIN.inside, { place: PLACE[id], spin, turn, outer, deep, sides: coloured(id, shown) }); }
   bodies(); S.put('ball', LIN.inside);
   if (t) for (const id of BODIES) if (WAY[id].kind === 3) {                          // the clear rings on the inner side of the corner pieces, where a layer is on its way
     const p = PLACE[id], n = [0, 0, 0]; n[t.axis] = -p[t.axis];
-    if (seen(ONE, n)) S.put('ring', LIN.ring, { place: p.map((v, i) => (i === t.axis ? v * (1 - HALF) : v * (1 + RING.out))), spin: facing(n), turn: turnOf(p) });
+    if (seen(view, n)) S.put('ring', LIN.ring, { place: p.map((v, i) => (i === t.axis ? v * (1 - HALF) : v * (1 + RING.out))), spin: facing(n), turn: turnOf(p) });
   }
-  for (const m of marks) for (const id of m.ids) outlined(S, m, id, { place: PLACE[id], spin: WAY[id].spin, turn: m.still ? ONE : turnOf(PLACE[id]) });
+  for (const m of marks) for (const id of m.ids) outlined(S, m, id, { place: PLACE[id], spin: WAY[id].spin, turn: m.still ? view : turnOf(PLACE[id]) });
 }
 const hidden = id => SPIN[id].some(v => v < 0), HIDDEN = CELLS.filter(hidden);
 /** Where a square of a floating face is: it looks to the cube, and its thickness goes away from it, so z of the net is turned round. */

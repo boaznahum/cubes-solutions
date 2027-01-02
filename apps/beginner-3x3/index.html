@@ -51,7 +51,7 @@ button, :where(#ways) label { font: inherit; border: 1px solid var(--line); back
 #big { width: 100%; touch-action: none; border-radius: 8px; }
 .cube { display: block; width: 100%; max-width: 460px; margin: 0 auto; }
 #check h2, #which h2 { border: 0; margin: .3rem 0; padding: 0; } #check p { margin: .3rem 0; }
-#check .cube { max-width: min(100%, var(--room, 52svh)); cursor: pointer; } main:has(#check:not([hidden])) { padding-bottom: 0; }
+#check .cube { max-width: min(100%, var(--room, 52svh)); cursor: pointer; } main:has(:is(#check, #played):not([hidden])) { padding-bottom: 0; } #played .cube { max-width: min(100%, 100svh - 21rem); }
 #check.long :is(p, #warn) { font-size: .92rem; line-height: 1.3; } #check.long h2 { font-size: 1.15rem; margin: 0; } #check.long .row { margin: .4rem 0; }
 #check .row button { padding: .35rem .3rem; min-width: 0; line-height: 1.2; flex: 1 1 0; } #check .row #save { flex-grow: .8; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .1rem .3rem; } #save svg { width: 1.35rem; height: 1.35rem; color: #1f8a4c; } #check .naming { margin: .8rem 0; }
 #palette { margin-top: .5rem; display: flex; gap: .4rem; justify-content: center; } #palette button { width: 46px; height: 46px; min-height: 0; padding: 0; border: 2px solid var(--line); }
@@ -63,14 +63,14 @@ button, :where(#ways) label { font: inherit; border: 1px solid var(--line); back
 .quiet { color: var(--muted); font-size: .95rem; text-align: center; }
 #safe { color: var(--muted); font-size: .85rem; line-height: 1.45; margin: 1rem 0 0; }
 @media not (pointer: coarse) { #camera { display: none; } }      /* a computer has no camera to open: there the button would be the same as the other one */
-#more2 { margin-top: .6rem; } #more2 button { flex: 1; } #lesson { display: none; flex: 1; align-self: center; font-size: 1.05rem; line-height: 1.25; } .taught .ways { display: none; } .taught #lesson { display: block; }      /* a lesson: its name in place of the two ways */
+#more2 { margin-top: .6rem; } #more2 button { flex: 1; padding-inline: .2rem; white-space: nowrap; } @media (max-width: 350px) { #more2 button { font-size: .9rem; } #played h2 { font-size: 1rem; line-height: 1.25; } #played .row { margin: .4rem 0; } main #played .cube { max-width: min(100%, 100svh - 22.4rem); } #played .top button { padding-inline: .6rem; font-size: .9rem; } } #lesson { display: none; flex: 1; align-self: center; font-size: 1.05rem; line-height: 1.25; } .taught .ways { display: none; } .taught #lesson { display: block; }      /* a lesson: its name in place of the two ways */
 .list { display: grid; gap: .6rem; margin: 1rem 0; } .pick { display: flex; gap: .8rem; align-items: center; text-align: start; padding: .5rem .7rem; }
 .pick canvas { width: 84px; flex: none; } .pick span { display: block; min-width: 0; overflow-wrap: anywhere; } .pick span span { color: var(--muted); font-size: .9rem; }
 .own { display: flex; align-items: center; gap: .3rem; } .own .pick { flex: 1; min-width: 0; } .own .link { flex: none; width: 44px; padding: 0; display: grid; place-items: center; } .own svg { width: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .own p { flex: 1; min-width: 0; margin: 0; overflow-wrap: anywhere; } .own p b { display: block; text-align: match-parent; } .own p ~ button { flex: none; padding-inline: .7rem; }
 .naming { display: flex; flex-wrap: wrap; gap: .5rem; width: 100%; } .naming input { font: inherit; font-size: max(1rem, 16px); flex: 1 1 100%; min-width: 0; min-height: 48px; padding: .5rem .8rem; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--fg); } .naming button { flex: 1; }
-.top { display: flex; align-items: center; gap: .8rem; } #bank .top { position: sticky; top: 0; z-index: 1; background: var(--bg); } .top button { flex: none; } .top h2 { min-width: 0; } #library h2, #bank h2, #mix h2, #lost h2, #corners h2 { border: 0; margin: .3rem 0; padding: 0; } #mix p, #lost p { margin: .3rem 0; }
-:is(#lost, #corners) h2 { font-size: 1.15rem; line-height: 1.3; } #lost .cube { max-width: min(100%, 46svh); } #lost .row button { padding: .35rem .5rem; line-height: 1.2; } main:has(> #corners:not([hidden])) #name { display: none; }      /* with Back (#231) the buttons are still on the screen */
+.top { display: flex; align-items: center; gap: .8rem; } #bank .top { position: sticky; top: 0; z-index: 1; background: var(--bg); } .top button { flex: none; } .top h2 { min-width: 0; } #library h2, #bank h2, #mix h2, #lost h2, #played h2, #corners h2 { border: 0; margin: .3rem 0; padding: 0; } #mix p, #lost p, #played p { margin: .3rem 0; }
+:is(#lost, #played, #corners) h2 { font-size: 1.15rem; line-height: 1.3; } :is(#lost, #played) .cube { max-width: min(100%, 46svh); } :is(#lost, #played) .row button { padding: .35rem .5rem; line-height: 1.2; } main:has(> #corners:not([hidden])) #name { display: none; }      /* with Back (#231) the buttons are still on the screen */
 #mixMoves { direction: ltr; font-size: 1.5rem; font-weight: 700; display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0 1rem; } #mix .cube { max-width: min(100%, 40svh); }
 /* guiding: everything on one screen, the cube takes the room that is left */
 .guiding .crumb { margin: 0; } .guiding .cube { max-width: min(100%, 52svh); }
@@ -86,6 +86,8 @@ button, :where(#ways) label { font: inherit; border: 1px solid var(--line); back
 #where, #part { margin: 0; color: var(--muted); font-size: .95rem; height: 1.5em; line-height: 1.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } #where { margin-top: .4rem; }
 /* every line keeps its height, also when it is empty: the cube must not change its size or place from step to step */
 #guide h2 { margin: 0; height: 2.8rem; line-height: 2.8rem; border: 0; padding: 0; white-space: nowrap; } #guide h2.big { text-align: center; } #part { text-align: center; }
+/* the heading and, at its end, the pencil: play with the cube (#279) */
+#titleRow { display: flex; align-items: center; gap: .5rem; } #titleRow h2 { flex: 1; min-width: 0; } #playBtn { flex: none; width: 44px; height: 44px; min-height: 44px; margin: -4px 0; padding: 0; display: grid; place-items: center; color: var(--accent); } #playBtn svg { width: 1.45rem; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 h2 .now { color: var(--accent); } h2 .seq { opacity: .4; }
 #rolled { height: 4.05em; margin: .1rem 0; font-size: 1.1rem; line-height: 1.35; } #rolled p { margin: 0; } #rolled:not(.off) #subtitle { height: 100%; } #rolled:not(.off) .old { display: none; }
 /* the voice is off: the sentences roll from the bottom up in the same place, the newest dark, the older ones pale; an empty box above them, so that the first one comes from below too */
@@ -112,8 +114,8 @@ h2 .now { color: var(--accent); } h2 .seq { opacity: .4; }
   #cubes { grid-template-columns: repeat(4, minmax(0, 1fr)); } #cubes canvas { max-width: min(100%, calc(50svh - 5rem)); } #which p { margin: .2rem 0; }
   #which:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; align-items: center; } #which > * { grid-column: 1 / 3; } #which > h2 { grid-area: 1 / 1; } #which > .row { grid-area: 1 / 2; margin: 0; }
   /* the four dots, and "Does your cube look like this?": the picture on the left */
-  :is(#corners, #lost):not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); column-gap: 1rem; align-content: start; } :is(#corners, #lost) > * { grid-column: 2; } :is(#corners, #lost) > canvas { grid-area: 1 / 1 / 8 / 2; align-self: start; justify-self: center; }
-  #corners { grid-template-rows: repeat(6, auto) 1fr; } #corners #big { width: auto; max-width: 100%; max-height: calc(100svh - 4rem); } #lost { grid-template-rows: repeat(6, auto) 1fr; } #lost > .cube { max-width: min(100%, calc(100svh - 4rem)); } #lost p { font-size: .92rem; line-height: 1.3; } #lost .row { margin: .3rem 0; }
+  :is(#corners, #lost, #played):not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); column-gap: 1rem; align-content: start; } :is(#corners, #lost, #played) > * { grid-column: 2; } :is(#corners, #lost, #played) > canvas { grid-area: 1 / 1 / 8 / 2; align-self: start; justify-self: center; }
+  #corners { grid-template-rows: repeat(6, auto) 1fr; } #corners #big { width: auto; max-width: 100%; max-height: calc(100svh - 4rem); } :is(#lost, #played) { grid-template-rows: repeat(6, auto) 1fr; } :is(#lost, #played) > .cube { max-width: min(100%, calc(100svh - 4rem)); } :is(#lost, #played) p { font-size: .92rem; line-height: 1.3; } :is(#lost, #played) .row { margin: .3rem 0; }
   #stage { display: grid; min-height: 0; grid-template: auto auto auto auto minmax(0, 1fr) auto / minmax(0, 1fr) minmax(0, 1.2fr); column-gap: 1rem; }
   #stage > * { grid-column: 2; } #stage > #cubebox { grid-column: 1; grid-row: 1 / -1; } #stage > #bar { grid-row: 6; } #stage > #bar :is(#first, #back, #pause, #fast, #skip) { width: clamp(2.75rem, 6vw, 3.5rem); }
 }
@@ -140,7 +142,7 @@ early.id = ''; early.before = history.state && history.state.tap || ''; document
       <button id="choose" aria-label="Choose a ready cube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>Ready cube</span></button>
       <button id="byHand" aria-label="Enter your cube by hand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 3L8.5 19zM14.5 6l3.5 3.5"/></svg><span>By hand</span></button>
     </div>
-    <div class="row" id="more2"><button id="mine">My cubes</button><button id="learn">Tutorial</button></div>
+    <div class="row" id="more2"><button id="mine">My cubes</button><button id="learn">Tutorial</button><button id="turnIt" aria-label="Play with the cube">Turn it</button></div>
     <div id="thumbs"></div>
     <button id="onward" class="go" hidden>Go on</button>
     <p id="problem" role="alert"></p>
@@ -205,12 +207,20 @@ early.id = ''; early.before = history.state && history.state.tap || ''; document
     <p class="quiet"><button class="link" id="lostPhotos">Nothing fits: take new photos</button></p>
   </section>
 
+  <section id="played" hidden>
+    <div class="top"><button id="playedOn">Play on</button><h2 id="playedWhat" data-own></h2></div>
+    <p id="playedHold" data-own></p>
+    <canvas id="playedCube" class="cube" role="img" aria-label="How your cube should look, from the front and right, the hidden faces next to it"></canvas>
+    <p>Does your cube look like this now?</p>
+    <div class="row"><button id="playedNo">No, as it was before</button><button id="playedYes" class="go">Yes, go on</button></div>
+  </section>
+
   <section id="guide" hidden>
     <div id="stage">
     <div id="head"><b id="lesson" data-own></b><div class="ways" role="group" aria-label="How to go"><button data-way="beginner">Beginner</button><button data-way="advanced">Advanced</button></div>
     <button id="lang2" data-own>עב</button><button id="sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="full" d="M3 9.5v5h3.6L12 19V5L6.6 9.5z"/><path class="on" d="M15.2 9a4.2 4.2 0 0 1 0 6M17.8 6.4a8 8 0 0 1 0 11.2"/><path class="off" d="M15.8 9.4l5.2 5.2M21 9.4l-5.2 5.2"/></svg></button></div>
     <p id="where"></p>
-    <h2 id="title" aria-live="polite"></h2>
+    <div id="titleRow"><h2 id="title" aria-live="polite"></h2><button id="playBtn" aria-label="Play with the cube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 3L8.5 19zM14.5 6l3.5 3.5"/></svg></button></div>
     <p id="part"></p>
     <div id="rolled"><p id="subtitle"></p></div>
     <div id="cubebox"><div id="pace" data-own></div><canvas id="cube" class="cube" role="img" aria-label="Your cube now, from the front and right, the hidden faces next to it"></canvas><div id="after" hidden><span>After</span><canvas id="afterCube" aria-hidden="true"></canvas></div></div>
@@ -227,7 +237,7 @@ const changed = async f => { const was = await text(f, 'force-cache'); return wa
 const inputs = [...document.querySelectorAll('#photos input')];
 try {
   const [again] = await Promise.race([Promise.all([changed(location.href.split('#')[0]), newest('src/app.js')]), new Promise((_, no) => setTimeout(no, 6000))]);
-  if (again && !history.state?.again) { history.replaceState({ again: true, tap: early.id }, ''); location.reload(); await new Promise(() => {}); }      // once; the app clears this mark
+  if (again && !history.state?.again) { history.replaceState({ ...history.state, again: true, tap: early.id }, ''); location.reload(); await new Promise(() => {}); }      // once; the app clears this mark
 } catch { /* no connection: go on with what there is */ }
 await import('./src/app.js');
 document.removeEventListener('click', early); const tapped = document.getElementById(early.id || early.before); document.querySelectorAll('.early').forEach(b => b.classList.remove('early')); const chosen = inputs.find(f => f.files.length); if (chosen) chosen.dispatchEvent(new Event('change')); else tapped?.click();
