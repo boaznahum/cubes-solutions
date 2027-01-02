@@ -1,3 +1,53 @@
+7cf398d04f.m4a	This is the solved cube. Some of its pieces are joined in pairs.	This is the solved cube. Some of its pieces are joined in pairs.
+30d9058f53.m4a	A long tile, highlighted in pink, always keeps its two pieces together.	A long tile, highlighted in pink, always keeps its two pieces together.
+b8f97d152c.m4a	Most of the time we turn two layers together. That never cuts a long tile.	Most of the time we turn two layers together. That never cuts a long tile.
+c8fe4dbe70.m4a	One layer alone can be blocked: a long tile lies across the cut.	One layer alone can be blocked: a long tile lies across the cut.
+049eb1989f.m4a	First the yellow side, then the rest of the 3x3, and last the small pieces.	First the yellow side, then the rest of the 3 by 3, and last the small pieces.
+374fc15caa.m4a	Here U alone is blocked: it would cut the long tiles highlighted in pink.	Here U alone is blocked: it would cut the long tiles highlighted in pink.
+116d807c62.m4a	Uw turns two layers, so the long tiles stay whole.	U W turns two layers, so the long tiles stay whole.
+c9aaa60516.m4a	D alone turns: no long tile lies across its cut.	D alone turns: no long tile lies across its cut.
+5cd4521244.m4a	The turns of two layers and the middle layers are always free.	The turns of two layers and the middle layers are always free.
+dcc6d812a2.m4a	The long tiles move with their pieces.	The long tiles move with their pieces.
+8cc14417fd.m4a	Now long tiles, highlighted in pink, are at the bottom: D is blocked too.	Now long tiles, highlighted in pink, are at the bottom: D is blocked too.
+3ac28bfdd1.m4a	A corner of the 3x3 is a whole block, two by two by two.	A corner of the 3 by 3 is a whole block, two by two by two.
+84f46a9f34.m4a	An edge of the 3x3 is the block between two corners.	An edge of the 3 by 3 is the block between two corners.
+e4f4c8cdef.m4a	On a mixed cube the small pieces in a block have other colours.	On a mixed cube the small pieces in a block have other colours.
+eaa6ad0773.m4a	Only the real corner, highlighted in pink, says which block it is.	Only the real corner, highlighted in pink, says which block it is.
+6d8948b453.m4a	So R U R' of the 3x3 is done like this.	So R U R prime of the 3 by 3 is done like this.
+0fc9930600.m4a	Each letter is one side of the cube.	Each letter is one side of the cube.
+679a1cc4db.m4a	R is the right side, L is the left side.	R is the right side, L is the left side.
+b1e7b55fcf.m4a	U is the top, D is the bottom.	U is the top, D is the bottom.
+fe45878661.m4a	F is the front, B is the back.	F is the front, B is the back.
+46e1dd544e.m4a	The letter alone: a quarter turn clockwise, as you look at that side.	The letter alone: a quarter turn clockwise, as you look at that side.
+e6a739bb50.m4a	With the small line: the same side, the other way.	With the small line: the same side, the other way.
+c53b3f09d8.m4a	With a 2: the same turn twice.	With a 2: the same turn twice.
+04370eefeb.m4a	The left side, clockwise as you look from the left: in front it goes down.	The left side, clockwise as you look from the left: in front it goes down.
+4726b3da99.m4a	With a small w: two layers together, the outer one and the one next to it.	With a small w: two layers together, the outer one and the one next to it.
+64e7062bd3.m4a	The top, clockwise as you look from above: the front goes to the left.	The top, clockwise as you look from above: the front goes to the left.
+f89d899c46.m4a	A small letter turns only one layer: r is the one next to R.	A small letter turns only one layer: small R is the one next to R.
+7e24848051.m4a	A row of moves: one after the other, from left to right.	A row of moves: one after the other, from left to right.
+b5274b93d2.m4a	The button Moves shows all moves with their letters.	The button Moves shows all moves with their letters.
+0d83ccec9e.m4a	Then the nine squares of the 3x3 are right on each face.	Then the nine squares of the 3 by 3 are right on each face.
+eea4b07cdc.m4a	Then every face has one colour.	Then every face has one colour.
+336bee579b.m4a	A slot, highlighted in cyan, is the place for one long tile.	A slot, highlighted in cyan, is the place for one long tile.
+6450b39922.m4a	No long tile stands in it, so it is free.	No long tile stands in it, so it is free.
+e9f24871b3.m4a	In this slot, highlighted in cyan, a long tile stands. So it is occupied.	In this slot, highlighted in cyan, a long tile stands. So it is occupied.
+f818d6a34a.m4a	Here a long tile lies flat on yellow.	Here a long tile lies flat on yellow.
+8f93af40cf.m4a	Only its end is above this slot, highlighted in cyan.	Only its end is above this slot, highlighted in cyan.
+937fc52cb5.m4a	No long tile stands in it, so it is still free.	No long tile stands in it, so it is still free.
+7c5c1257c1.m4a	Some cases also ask about the opposite slot, straight across.	Some cases also ask about the opposite slot, straight across.
+bfe720fda8.m4a	Two corners, highlighted in pink, still have to be turned. All else is right.	Two corners, highlighted in pink, still have to be turned. All else is right.
+d62f82b5c7.m4a	We turn the first corner.	We turn the first corner.
+d1fc723450.m4a	Now the yellow side looks broken. That is normal.	Now the yellow side looks broken. That is normal.
+c305e17d59.m4a	The moves take some pieces out. They come back with the last corner.	The moves take some pieces out. They come back with the last corner.
+83f01f945e.m4a	Don't turn the whole cube. Only Uw' brings the next corner.	Don't turn the whole cube. Only U W prime brings the next corner.
+b1b1dc8234.m4a	Now the same moves, until this corner has white on top too.	Now the same moves, until this corner has white on top too.
+ad7c088b27.m4a	White is not on top yet: the same moves once more.	White is not on top yet: the same moves once more.
+dac182716a.m4a	The yellow side is back.	The yellow side is back.
+b6d19be23f.m4a	One last turn of the top, and the 3x3 is solved.	One last turn of the top, and the 3 by 3 is solved.
+be0d582b10.m4a	Now some side edges are wrong again. That is normal.	Now some side edges are wrong again. That is normal.
+9400c10afe.m4a	And this time all white edges come right.	And this time all white edges come right.
+f1b3000a27.m4a	Small signs: a tick is right, a cross is not right yet, a lock is finished.	Small signs: a tick is right, a cross is not right yet, a lock is finished.
 57e9d2ac51.m4a	This is your cube.	This is your cube.
 021df52012.m4a	This is the cube you chose.	This is the cube you chose.
 9fd99d29f5.m4a	This is the scrambled cube.	This is the scrambled cube.

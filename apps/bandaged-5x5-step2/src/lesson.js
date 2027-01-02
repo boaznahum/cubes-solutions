@@ -10,10 +10,10 @@ export const LESSONS = { puzzle: 'Introduction', tiles: 'What blocks a turn', in
 export const TELL = {
   // the Introduction: not the 3x3, which Steps 1 and 5 open with (#93)
   solved: 'This is the solved cube. Some of its pieces are joined in pairs.', tile: 'A long tile, highlighted in pink, always keeps its two pieces together.',
-  two: 'Most of the time we turn two layers together. That never cuts a long tile.', cut: 'One layer alone can be blocked: a long tile lies across the cut.', plan: 'First we finish the yellow side. Then the rest of the 3x3. The small pieces come last.',
+  two: 'Most of the time we turn two layers together. That never cuts a long tile.', cut: 'One layer alone can be blocked: a long tile lies across the cut.', plan: 'First the yellow side, then the rest of the 3x3, and last the small pieces.',
   // what blocks a turn
   blocked: 'Here U alone is blocked: it would cut the long tiles highlighted in pink.', both: 'Uw turns two layers, so the long tiles stay whole.', alone1: 'D alone turns: no long tile lies across its cut.',
-  free: 'The turns of two layers and the middle layers are always free.', moving: 'The long tiles move with their pieces.', now: 'Now these long tiles, highlighted in pink, are at the bottom. So D alone is blocked too.',
+  free: 'The turns of two layers and the middle layers are always free.', moving: 'The long tiles move with their pieces.', now: 'Now long tiles, highlighted in pink, are at the bottom: D is blocked too.',
   // the 3x3 inside
   corner3: 'A corner of the 3x3 is a whole block, two by two by two.', edge3: 'An edge of the 3x3 is the block between two corners.', mixed: 'On a mixed cube the small pieces in a block have other colours.', only3: 'Only the real corner, highlighted in pink, says which block it is.', row3: "So R U R' of the 3x3 is done like this.",
   // the moves
@@ -25,10 +25,10 @@ export const TELL = {
   goal5: 'Then the nine squares of the 3x3 are right on each face.', goal6: 'Then every face has one colour.',
   // slots
   slot: 'A slot, highlighted in cyan, is the place for one long tile.', empty: 'No long tile stands in it, so it is free.', full: 'In this slot, highlighted in cyan, a long tile stands. So it is occupied.',
-  flat: 'Here a long tile lies flat on yellow. Only its end is above this slot, highlighted in cyan.', still: 'No long tile stands in it, so it is still free.', opposite: 'Some cases also ask about the opposite slot: straight across the cube.',
+  flat: 'Here a long tile lies flat on yellow.', end: 'Only its end is above this slot, highlighted in cyan.', still: 'No long tile stands in it, so it is still free.', opposite: 'Some cases also ask about the opposite slot, straight across.',
   // looks broken: the corners of step 5
   twoLeft: 'Two corners, highlighted in pink, still have to be turned. All else is right.', first: 'We turn the first corner.', normal: 'Now the yellow side looks broken. That is normal.',
-  why: 'The moves take some pieces out of their layers. They come back with the last corner.', only: "Don't turn the whole cube. Only Uw' brings the next corner.",
+  why: 'The moves take some pieces out. They come back with the last corner.', only: "Don't turn the whole cube. Only Uw' brings the next corner.",
   more: 'Now the same moves, until this corner has white on top too.', again: 'White is not on top yet: the same moves once more.', back: 'The yellow side is back.', last: 'One last turn of the top, and the 3x3 is solved.',
   // two halves swapped
   shifted: 'Now some side edges are wrong again. That is normal.', right: 'And this time all white edges come right.',
@@ -85,7 +85,7 @@ export function course(cubes, cases, later) {
   const S = cubes.slots, slot = (...l) => cyan(l, { only: true });
   page('slots', 'free', 'A free slot', S, [{ say: TELL.slot, marks: slot('R14 R24'), rest: true }, TELL.empty]);
   page('slots', 'full', 'An occupied slot', S, [{ say: TELL.full, marks: slot('F14 F24'), rest: true }]);
-  page('slots', 'flat', 'A tile that lies flat', S, [{ say: TELL.flat, marks: slot('F12 F22'), rest: true }, TELL.still]);
+  page('slots', 'flat', 'A tile that lies flat', S, [TELL.flat, { say: TELL.end, marks: slot('F12 F22'), rest: true }, TELL.still]);
   page('slots', 'opposite', 'The opposite slot', S, [{ say: TELL.opposite, marks: slot('F12 F22', 'B14 B24'), rest: true }], { faces: 'B' });
 
   const rows = [...times(TWIST, 2), "Uw'", ...times(TWIST, 4), 'Uw'], from = white.copy().turn(undo(rows).join(' ')), at = k => from.copy().turn(rows.slice(0, k).join(' ')), silent = l => l.map(move => ({ move })), P = { pale: 'all', faces: 'L' };
