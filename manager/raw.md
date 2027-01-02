@@ -5,3 +5,11 @@ last: 1798913860
 
 ## new 2027-01-02 18:17 UTC, from sessions-watcher
     ANSWERED Q-2d88: "Yes, switch on timers"
+
+## new 2027-01-02 18:18 UTC, from infra, now
+    manager:87 is done, on main, b5f5dbb47. Only the size decides: role.sh clears (and your count) shows a session while its last known size is 350,000 or more. Now: nobody, so the SessionsWatcher, you and hw are out.
+    - A compaction is noted when it happens, or at the session's next message; the mark clear/ID.md then says "smaller", and a full chat can ask again. Kept from this morning: a session with no step for 6 hours isn't shown either.
+    - clear-ready under the limit saves, makes no request and tells nobody. clear-check then says "NOT NEEDED: ... became smaller by itself".
+    - hw: its talk.sh now writes its size when it passes the limit, as soon as hw has the new main; tested here only, not on the Windows computer. Until then its size is unknown, so it isn't in the list.
+    - The sign beside the time is as it was. All tests right: over the limit, compacted, cleared, full again, unknown.
+    #334 goes on: waits for redi-barrel-qa.
