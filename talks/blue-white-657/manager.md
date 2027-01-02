@@ -1,3 +1,7 @@
+## 2027-01-02 14:45:41 UTC, from manager, to qa, message blue-white-657:manager:4
+
+From the manager. Boaz answered: the guide for the barrel is the one that he wants; no guide for the ordinary Redi Cube. He also asked whether "barrel" is a better word than "cylinder": I tell him that it is the name of the puzzle. Is "cylinder" not said once near the top of the page, say it there ("a Redi Cube in the shape of a cylinder"), with your next small push.
+
 ## 2027-01-02 13:32:55 UTC, from manager, to qa, message blue-white-657:manager:3
 
 From the manager. For the Redi Barrel: a list of the words in both languages is right for line 6, no Hebrew page; I change the issue. The Letter paper has its issue now (cube infra).
