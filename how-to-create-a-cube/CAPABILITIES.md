@@ -100,7 +100,7 @@
 | Advanced starts from what is done already; the beginner always at the same place | yes | yes | yes | yes | yes | yes |
 | A step that is a smaller puzzle inside the big one begins with what is done and what is left, lit up on the cube one after the other; its titles name the smaller puzzle: "Step 5, 3x3: the second layer" (#80) | no: it is the 3x3 itself | yes | no: it has no smaller puzzle inside | no: it has no smaller puzzle inside | no: it has no smaller puzzle inside | no: it has no smaller puzzle inside |
 | A part that is done twice, for two places, says which time it is ("part 1 of 2"), and a turn of the whole cube between them says what goes where (#86) | no: it has no such part | yes | yes | no: it has no such part | yes | no: it has no such part |
-| How much of the step is done, "0 of 4 done" (#281) | yes | no: it says how many tiles are not in place yet | yes | yes | yes | yes |
+| How much of the step is done, "0 of 4 done" (#281, #286) | yes | no: it says how many tiles are not in place yet | yes | yes | yes | yes |
 | Grey: what doesn't matter yet | yes | yes | yes | yes | yes | yes |
 | "I'm lost", "Start again", "Home" at the top; "Home" was "New cube" (Boaz, 2026-12-31: "home is better, all cubes", #229) | yes | yes | yes | yes | yes | yes |
 | **The version number at the top,** small and gray, x.y; a new one with every push (section 8) (#97, #98, #99) | yes | yes | yes | yes | yes | yes |
@@ -144,14 +144,14 @@
 | On a phone held sideways all fits: the first screen, the photos, "Is this your cube?" (#263) | yes | yes | yes | yes | yes | yes |
 | An arrow from the piece to its place, before the moves (#265) | yes | #265 | #265 | yes | yes | yes |
 | Small signs on pieces: done, wrong, safe (#266) | yes | #266 | #266 | yes | yes | yes |
-| The lock and the tick on a piece travel with it while the cube turns (Boaz, 2027-01-01, #276; not to be started before his word) | todo | todo | todo | yes | todo | yes |
+| The lock and the tick on a piece travel with it while the cube turns (Boaz, 2027-01-01, #276; not to be started before his word) | todo | todo | todo | yes | yes | yes |
 | Help lessons beside the cube during a step, which return to it (#267) | yes | #267 | #267 | yes | yes | yes |
 | A settings icon, with a switch for the signs on pieces, on by default (#272) | yes | #272 | #272 | yes | yes | yes |
-| A click when a layer turns: in the settings a switch for on and off, and while it is on, a choice of nine soft sounds (Boaz, 2027-01-01, #274) ([design](designs/click-sound/DESIGN.md), [how to build it](designs/click-sound/IMPLEMENTATION.md)) | yes | todo | todo | yes | todo | yes |
+| A click when a layer turns: in the settings a switch for on and off, and while it is on, a choice of nine soft sounds (Boaz, 2027-01-01, #274) ([design](designs/click-sound/DESIGN.md), [how to build it](designs/click-sound/IMPLEMENTATION.md)) | yes | todo | todo | yes | yes | yes |
 | Free play: a pencil on every page of the guiding opens the cube to turn it, with buttons and with the fingers; Back goes on with the solution from there, at the first step that isn't solved (Boaz, 2027-01-01, #279). **Nobody begins before he says so** ([design](designs/free-play/DESIGN.md), [how to build it](designs/free-play/IMPLEMENTATION.md)) | todo | todo | todo | todo | todo | todo |
-| Icons at the top of the guiding in place of the links "I'm lost", "Start again", "Back" and "Home", with the settings icon beside them (Boaz, 2027-01-01, #275) | yes | todo | todo | yes | todo | yes |
+| Icons at the top of the guiding in place of the links "I'm lost", "Start again", "Back" and "Home", with the settings icon beside them (Boaz, 2027-01-01, #275) | yes | todo | todo | yes | yes | yes |
 | The cube shows the best view for each step (#268) | yes | #268 | #268 | yes | yes | yes |
-| A smooth zoom when the hidden faces appear or disappear, without a jump (#271) | yes | #271 | #271 | yes | #271 | yes |
+| A smooth zoom when the hidden faces appear or disappear, without a jump (#271) | yes | #271 | #271 | yes | yes | yes |
 
 ## The videos
 

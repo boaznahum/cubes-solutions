@@ -25,7 +25,7 @@ By "Cube creator Polaris", on Boaz's order, with [`CHECK-A-CUBE.md`](../../how-t
 | 14 | The smooth zoom when the hidden faces appear or disappear | App | - | no jump | #271 |
 | 15 | The lock and the tick travel with their piece (first look what the Bandaged 3x3 put in `apps/shared`) | App | - | the signs move with the turn | #276 |
 | 16 | The star clip with voice, small enough to go into Drive | Video | - | in Drive; the QA looked at stills | #237, #228 |
-| 17 | Free play, as in `how-to-create-a-cube/designs/free-play/`; first answer: can the app solve every cube that can be played? A version of its own, after 2.6 | App | 12 to 15 | a pencil on every page; Back goes on from the played cube | #279 |
+| 17 | Free play: **not now** (Boaz, 2027-01-01: "Excluded playing with the cube") | - | - | stays open | #279 |
 | 7 | The films: joined and checked (in work today) | Video | Boaz's computer | `check_film.py` passes for the story, Steps 1 to 3 and the full video; all in Drive, in both languages | #155 |
 | 8 | The short clips: finished pieces in colour; the leaf pink and its place cyan; text readable on a phone | Video | - | stills of each clip looked at by the QA | #237, #228 |
 | 9 | New films and thumbnails have the logo, and the description has the email and all links | Video | 7 | seen in one still of each film; `tools/contact.py` passes | #216, #264 |

@@ -1,0 +1,24 @@
+TITLE
+איך פותרים קוביית מגדל 2x2x3: הפתרון המלא, שלב אחרי שלב
+
+DESCRIPTION
+כל הפתרון למתחילים של קוביית המגדל 2x2x3, בשלושה שלבים: קודם הסיפור בקצרה, ואחר כך כל שלב לאט, עם כל המקרים.
+
+המדריך הכתוב (באנגלית), עם כל התמונות: https://boaznahum.github.io/cubes-solutions/guides/2x2x3/
+דף מהלכים להדפסה: https://boaznahum.github.io/cubes-solutions/guides/2x2x3/cheat-sheet.html
+האפליקציה, לקובייה שלכם, שלב אחרי שלב: https://boaznahum.github.io/cubes-solutions/apps/2x2x3/
+
+כל המדריכים והאפליקציות: https://boaznahum.github.io/cubes-solutions/guides/
+
+הערות, תיקונים או רעיונות לשיפור? כתבו לי: boaznahumcubes@gmail.com
+
+פרקים
+0:00 הסיפור
+2:31 שלב 1, הלבן למעלה
+6:27 שלב 2, הפינות בסדר הנכון
+9:20 שלב 3, השכבה האמצעית
+
+#cube #2x2x3 #towercube #beginner
+
+TAGS
+קובייה 2x2x3, קוביית מגדל, קובייה הונגרית, קוביית רוביק, איך פותרים קובייה 2x2x3, פתרון קובייה, קובייה למתחילים
