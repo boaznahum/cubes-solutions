@@ -1,3 +1,7 @@
+## 2027-01-02 11:57:15 UTC, from manager, to bandaged-qa, message orange-orange-704:manager:9
+
+From the manager: the 3x3 guide gets a picture with numbers (#285), and two captions change that your app reads. So apps/bandaged-5x5-step2/src/recipe.js needs in KNOWN34: corner-places ef8b5212 and twist 80baae2b (the 3x3 QA gave these numbers: check them by page.mjs, and that the steps still say the right thing with the new captions). The guide and your app must go up in ONE push: the 3x3 QA puts the guide on the branch claude/role-3x3-guide and writes you the commit; your App merges it, with its own work if that is ready then, raises the version, full test, your yes, one push. Is your work not ready when the commit comes: push only this first. A running test is not stopped.
+
 ## 2027-01-02 11:33:08 UTC, from manager, to bandaged-qa, message orange-orange-704:manager:8
 
 From the manager. Boaz, 2 January: "the goal is all cubes video app and guide", "dint stop on uncritical questions". Your finish line: tools/manager/GOAL.md on main, "Bandaged 5x5". It gets no longer.
