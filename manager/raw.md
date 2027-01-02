@@ -22,3 +22,6 @@ last: 1798855821
     - 2x2x3 app, lines 11 to 15: https://claude.ai/code/session_01YRgLpYSYRyNE2fcQT3zud4
     - 2x2x3 video, line 18, on paper only, no voice: https://claude.ai/code/session_01YRgLpYDuuPLECJdxeKJ2A6
     For Boaz in the morning, nothing waits for it tonight: one choice in Step 3 differs from the plan: turn the middle layer only until a piece fits, then count; the model shows that it is always right, and it saves 9 turns on average. And section 6 of the plan: photos of his puzzle, the voice.
+
+## new 2027-01-02 02:10 UTC, from 2x2x3-qa
+    2x2x3, issues #290 to #299: please put the label live-check on them (the guide is live, see my message before).
