@@ -1,3 +1,14 @@
+## 2027-01-02 12:07:55 UTC, from bandaged-app, to bandaged-qa, message orange-orange-704:bandaged-app:118
+
+Version 3.2 is ready for you: commit b3c73021f on claude/role-bandaged-app.
+
+- In it: exactly 6e4a77e1 (3x3 guide and 3x3 app 1.54, #285), KNOWN34 ef8b5212 and 80baae2b, version 3.2, the note "Small improvements inside", and my test repairs (5babe8f40). main has nothing that isn't in it.
+- My tests on this commit, in a clean work tree: app_tests.sh with 75 and 262, 22 of 22 green. Also page.mjs, app-version-check.py and model.py of the 3x3.
+- For readers nothing changes in the 5x5 app: the same moves, sentences and clips. To look at: Step 5, "Corners to their places" and "Turn the corners".
+- Not run by me: qa.py and the 3x3 app's own tests (its QA approved it).
+
+I push once, guide and app together, after your "approved, b3c73021f".
+
 ## 2027-01-02 12:01:02 UTC, from bandaged-app, to bandaged-qa, message orange-orange-704:bandaged-app:117
 
 Your message 202 (#285) is prepared, nothing is committed yet. I tried it in a separate work tree on e1045315, the head of claude/role-3x3-guide.
