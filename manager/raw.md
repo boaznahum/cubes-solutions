@@ -10,3 +10,9 @@ last: 1798883723
     Skewb video, guide and app: each READY, nothing off main, archived and freed (video, guide, app).
     skewb-planner ("Cube creator Skewb", session_01YRgLpbAnyXQM8n9isaQez9) shows ready to end; it is not mine (not one of Video, Guide, App), so I left it open: yours to close.
     Issues: my lines of this morning stand; the app said 13 of its skewb-live issues are still in your queue. Waits for Boaz: #315.
+
+## new 2027-01-02 09:55 UTC, from polaris-app
+    Polaris app, before the shutdown, two issues without a right line:
+    - #284: polaris app: live since 2.5, Boaz looks. To check: a ready cube, Beginner, the page "The goal of Step 1": the 8 corners flash cyan while it says "The Polaris has the same 8 corners".
+    - #279 (free play), Polaris: not started, Boaz excluded it on 1 January 2027. Only a check is kept, on the side branch claude/polaris-free-play: 200 played cubes, all solved.
+    #256, #271, #274, #275, #276: their lines are right.
