@@ -1,6 +1,7 @@
 // The page: a scrambled cube, a ready one or one of the reader's own -> guiding; and the live cube to turn (free.js). Everything runs in the browser.
 import { album } from './album.js';
 import { byHand } from '../../shared/byhand.js';
+import { stays } from '../../shared/rolled.js';
 import { none } from '../../shared/none.js';
 import { menu } from '../../shared/menu.js';
 import { clicks } from '../../shared/click.js';
@@ -220,7 +221,7 @@ function roll() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { box.scrollTop = to; return; }
   const go = () => { if (mine !== roll.run) return; const f = over(); box.scrollTop = from + (to - from) * f * (2 - f); if (f < 1) requestAnimationFrame(go); }; go();
 }
-roll.run = 0;
+roll.run = 0; stays($('rolled'), $('subtitle'), () => !voice.on);      // also after the phone is turned (#312)
 const hand = on => { if (voice.on) return; clearTimeout(letGo); inHand = true; roll.run++; if (!on) letGo = setTimeout(() => { inHand = false; if (busy && !bar.paused) roll(); }, PACE.letGo); };
 for (const [event, on] of [['touchstart', true], ['touchend', false], ['touchcancel', false], ['wheel', false]]) $('rolled').addEventListener(event, () => hand(on), { passive: true });
 // How fast it goes, with the voice and without it (#212): the reader's choice, one button for the voice, the text, the pauses and the movements. It is kept for the next visit.
