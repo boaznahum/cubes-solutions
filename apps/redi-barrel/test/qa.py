@@ -13,10 +13,10 @@ SITE, NODE = "https://boaznahum.github.io/cubes-solutions/", "node test/"
 SHARED = "node ../shared/test/"
 TESTS = {"solution, a referee": "python3 test/stress.py", "... and spoiled ones are found": "python3 test/stress.py broken", "every page, every sentence": NODE + "script.mjs", "guide's recipes and words": NODE + "page.mjs", "ready barrels": "node build/bank.mjs check",
          "what can be a barrel": NODE + "legal.mjs", "by hand, the pieces": NODE + "hand.mjs", "by hand, in the page": NODE + "hand.cjs", "Hebrew texts": NODE + "hebrew.mjs", "the Tutorial, what it says": NODE + "lesson.mjs", "the list of moves": NODE + "moves.mjs", "links into the app": NODE + "link.mjs",
-         "the shape is the guide's": "python3 test/turns.py", "the drawing plays": NODE + "play.cjs", "no voice, and none promised": NODE + "one_voice.cjs", "four screens": NODE + "live.cjs" + ("" if LIVE else " here"),
+         "the shape is the guide's": "python3 test/turns.py", "the drawing plays": NODE + "play.cjs", "no voice, and none promised": NODE + "one_voice.cjs", "nowhere \"cube\"": NODE + "word.cjs", "four screens": NODE + "live.cjs" + ("" if LIVE else " here"),
          **{f"small phones, {s}": f"ONLY={s} " + NODE + "narrow.cjs" for s in ("320,568,en", "320,568,he", "390,664,en", "375,553,he")},
          **{f"Auto, {p}": f"ONLY='{p}' " + SHARED + "_auto.cjs redi-barrel" for p in ("to the end", "small|speed|x ", "states|on and off|break", "buttons|locked|what ends")},
-         **{"shared: " + n: SHARED + n + " redi-barrel" for n in ("_back.cjs", "_reload.cjs", "_settings.cjs", "_top.cjs", "_slow.cjs", "_lost_back.cjs", "moves_page.cjs", "outlines.cjs", "link.cjs", "help.cjs", "menu.cjs", "logo.cjs")},
+         **{"shared: " + n: SHARED + n + " redi-barrel" for n in ("_back.cjs", "_reload.cjs", "_settings.cjs", "_top.cjs", "_slow.cjs", "_lost_back.cjs", "moves_page.cjs", "outlines.cjs", "link.cjs", "help.cjs", "thing.cjs", "menu.cjs", "logo.cjs")},
          "issue by issue": NODE + "comments.cjs issues 260 316 329 330", "guide's model": "python3 ../../guides/redi-barrel/model.py", "version": "python3 ../../tools/app-version-check.py"}
 if subprocess.run(["git", "-C", ROOT, "cat-file", "-e", "origin/main:apps/redi-barrel/src/app.js"], capture_output=True).returncode == 0:      # a version was on the site
     TESTS["an update of an open page"] = NODE + "update.cjs"
