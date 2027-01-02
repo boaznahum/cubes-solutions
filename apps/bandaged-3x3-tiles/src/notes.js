@@ -1,5 +1,6 @@
 // What the menu (../../shared/menu.js) says about this app. One line for each version, the newest first, [version, English, Hebrew]: what the reader gets, short enough for one line on a 320 px phone. A new version adds its line here (#135).
 export const NOTES = [
+  ['1.5', 'Small improvements inside', 'שיפורים קטנים מבפנים'],
   ['1.4', 'A clearer name for the place before home: "launch position"', 'שם ברור יותר למקום שלפני הבית: "עמדת הזינוק"'],
   ['1.3', 'The loop in the Tutorial: all the corners that it moves have an outline', 'הלולאה במדריך הקצר: לכל הפינות שהיא מזיזה יש מסגרת'],
   ['1.2', 'Text stays whole when you turn', 'הטקסט נשאר שלם כשמסובבים'],
