@@ -110,6 +110,8 @@ Q-5856. *Question.* **[Redi Barrel]** (2 January, 14:58) Your photos show only t
 
 Q-011b. *Task.* **[Redi Barrel]** (2 January, 14:58) Photos of your barrel, when you have time: daylight, no flash, original files, in the same Drive folder. 1. One corner half turned. 2. The barrel scrambled: both ends and four sides. 3. The second end, solved, whole in the picture. Only the app's photo reading waits for them.
 
+Q-0586. *Task.* **[2x2x3]** (2 January, 14:59) The 2x2x3 is finished: guide, app 1.2 and films, all with voices. Please listen, the Hebrew above all: nobody has yet. https://boaznahum.github.io/cubes-solutions/apps/2x2x3/ and in Drive, "2x2x3/For YouTube", then upload the films.
+
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 
 - **[Review and publish the new videos]** (yours, told to hw, 28 December, about 22:18 UTC: "keep it on the list") As hw reports it: 2x2 (#167), Drive "2x2/For YouTube": 5 videos, English and Hebrew with the Hebrew voice; you said yes to the four parts, the Hebrew voices may not be heard yet. 3x3 GAN (#110), Drive "3x3/For YouTube": only the main video, the full film; the parts are never uploaded (Boaz, 1 January). 3x3 folder: https://drive.google.com/drive/folders/1xGlZQwbPLxuMqYCPmntmPzkRkOWk_Gct . After an upload: "published".
