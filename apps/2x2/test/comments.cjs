@@ -1,7 +1,7 @@
 // Is each issue of the cube app done? From outside, as a reader on a phone.   NODE_PATH=$(npm root -g) node test/comments.cjs [live] [issues] [NUMBER ...: only these]
 // One test for each issue, by its number. It says FIXED or OPEN; that an issue is open is not an error.
 // issues: also compares with GitHub: an open issue of the app without a test here, or live (../../shared/test/_live.cjs) and not done (exit 1 for each).
-const { live } = require('../../shared/test/_live.cjs'), { execFileSync } = require('child_process'), { devices } = require('playwright'), { open, ready, next } = require('./site.cjs'), args = process.argv.slice(2), only = args.filter(a => /^\d+$/.test(a));
+const { live } = require('../../shared/test/_live.cjs'), { execFileSync } = require('child_process'), { devices } = require('playwright'), { open, ready, next, begun } = require('./site.cjs'), args = process.argv.slice(2), only = args.filter(a => /^\d+$/.test(a));
 const GUIDE = '**/guides/2x2/index.html', state = p => p.evaluate(() => JSON.parse(localStorage.getItem('2x2'))), title = p => p.evaluate(() => document.getElementById('title').textContent.trim());
 const few = l => [...new Set(l)].slice(0, 4).join(' | ');
 /** Next, until the last page; look(p) on each. How many pages there were. */
@@ -21,7 +21,7 @@ const TESTS = {
   } },
   173: { says: 'the guiding, with ready cubes and a scramble', test: async ({ page }) => {
     const wrong = [], p = await page();
-    await p.click('#scramble'); await p.waitForSelector('#mixMoves span'); const moves = (await p.locator('#mixMoves span').allInnerTexts()).join(' '); await p.click('#mixGo'); await p.waitForSelector('#guide:not([hidden])');
+    await p.click('#scramble'); await p.waitForSelector('#mixMoves span'); const moves = (await p.locator('#mixMoves span').allInnerTexts()).join(' '); await p.click('#mixGo'); await begun(p);
     const same = await p.evaluate(async moves => { const { Cube, SOLVED, CELLS } = await import(new URL('src/cube.js', location.href.split(/[?#]/)[0]).href), look = t => CELLS.map(id => t[id]).join(''); return look(new Cube(SOLVED).turn('z2 ' + moves).colours) === look(JSON.parse(localStorage.getItem('2x2')).parts[0].colours); }, moves);
     if (!same || moves.split(' ').length !== 12) wrong.push('the moves of the scramble give another cube than the one that is guided');
     // every ready cube to the end; the longest one page by page: nothing moves, nothing is cut
@@ -107,7 +107,7 @@ const TESTS = {
     const p = await page('', { quick: true }), real = require('./hand_cube.cjs').real(), { SIDES } = await import('../src/hand.js'), put = async (id, k = real[id]) => { await p.click(`#hand [data-key=colour${k}]`); await p.click(`#hand .face [data-key=${id}]`); };
     await p.click('#byHand'); let fault = '', early = 1; for (const [n, s] of SIDES.entries()) { if (n) await p.click('#hand [data-do=on]'); for (const [id] of s.cells) { if (id === SIDES[2].cells[0][0]) { await put(id, 'B'); early = await p.locator('#hand .say.bad').count(); } await put(id); } if (n === 3) await p.reload(); }
     const L = SIDES[5].cells[0][0]; await put(L, 'WYBGRO'.split('').find(k => k !== real[L])); fault = await p.textContent('#hand .say'); await put(L);
-    await p.click('#hand [data-do=on]'); const right = await p.isEnabled('#yes'); await p.click('#yes'); await p.waitForSelector('#guide:not([hidden])'); const good = right && !early && /^There are 5/.test(fault) && !p.errors.length;
+    await p.click('#hand [data-do=on]'); const right = await p.isEnabled('#yes'); await p.click('#yes'); await begun(p); const good = right && !early && /^There are 5/.test(fault) && !p.errors.length;
     return [good, `the cube of the real photos goes through: ${right}; a wrong square is noticed at once: "${fault}" ${p.errors.join()}`];
   } },
   203: { says: 'by hand, a side may be held any way round', test: async ({ page }) => {

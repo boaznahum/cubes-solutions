@@ -50,6 +50,15 @@ Guide lines 14 to 16 wait for nothing and are pushed on their own, after the QA'
 
 **What went wrong in other cubes:** a cell said "yes" and nobody had looked. So a line is done only when its "Done when" was run. A test that clicks through many pages is cut by a time limit and then says OPEN: run the numbers in parts (`node test/comments.cjs live 173`).
 
+**What the app chose (lines 1 to 12), for Boaz to change if he likes:**
+
+- **Introduction:** a new cube (photos, by hand, scrambled) begins with it, three short pages, "Skip intro" beside the cube. Not a ready cube, not one from "My cubes", not after a reload, and not in "Advanced": as in the Bandaged 3x3.
+- **One lesson button at a time** beside the cube: Step 1 "Read the moves", Step 2 "In its place?", Step 3 "Looks broken?". With two the cube gets too small on a small phone. All lessons are always on the page "Tutorial".
+- **"Try it"** in the Tutorial opens the ready cube c08 at that step.
+- **Hidden faces:** as few as cover every outlined square of the piece or round; they change only where a new one begins.
+- **Signs:** tick, cross and lock only in Steps 2 and 3, on the corners of the top. They travel with their corner and change when the whole case is done. In the parity the lock travels too, and is back at the end.
+- **Words:** sentences of the 3x3 app wherever they are true here, so that the voice is the same clip; 7 new ones in each language.
+
 **What still needs Boaz** (no line waits for it):
 
 1. To look at version 2.0 and the new pictures.
