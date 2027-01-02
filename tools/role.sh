@@ -12,6 +12,8 @@
 #     bash tools/role.sh clear-ready < memory.md      # saved, the manager tells Boaz he may type /clear; I go on working
 #     bash tools/role.sh clears                       # Boaz's open clear requests, one line each, with the link
 #     bash tools/role.sh clear-check ID               # for the manager, when Boaz says "done": cleared after its request?
+#     bash tools/role.sh done < memory.md             # my work has ended: all is saved and on main, I stay open and sleep; a shut-down needn't wake me
+#     bash tools/role.sh closable [CUBE]              # a shut-down: who is closed without waking it, and who must be woken, and why; no tokens of theirs
 #     bash tools/role.sh down < memory.md             # the same, and "ready to end": after that I begin nothing new
 #     bash tools/role.sh ready 3x3                    # for the manager: ends when every session of that cube is ready to end
 #     bash tools/role.sh free ID                      # for the manager, when that session is closed: the role waits for a new one
@@ -180,6 +182,26 @@ idle_queue() {   # the manager: how many wait, always said: silence was read as 
   echo "Your background queue is empty, looked up just now: no wake.sh take in this round. If a ring woke you, its message is handled already: end your turn."
 }
 
+# A chat that slept for more than an hour is paid for again in full when it wakes, also if it only says goodbye: 13% of 2 January 2027.
+# So the goodbye comes when the work ends (done), and the shut-down asks here (Boaz, 2027-01-02: "let's implement it").
+done_field() { git show "$ref:done/$1.md" 2>/dev/null | sed -n "s/^$2: //p"; }
+undone() {       # ID: it was woken or works again, so its goodbye is old
+  [ "$(done_field "$1" state)" = done ] || return 0
+  line() { echo "state: awake"; echo "at: $(date +%s)"; }; put "done/$1.md" "$1 is awake again" line > /dev/null
+}
+must_wake() {    # ID, loaded: why it can't be closed without waking it; nothing: it can. In doubt it is woken
+  local at inbox last t new; [ "$(done_field "$1" state)" = done ] && [ "$(done_field "$1" session)" = "$(field session)" ] || { echo "it didn't say that its work has ended"; return; }
+  at=$(done_field "$1" at); inbox=$(done_field "$1" inbox)
+  last=$(git show "$ref:runs/$1.md" 2>/dev/null | sed -n 's/^last: //p'); [ "${last:-0}" -le $((at + 600)) ] || { echo "it worked after its goodbye"; return; }
+  git cat-file -e "$inbox^{commit}" 2>/dev/null || git fetch -q --shallow-since="10 days ago" origin "$branch" 2>/dev/null; git merge-base --is-ancestor "$inbox" "$ref" 2>/dev/null || { echo "its messages can't be checked"; return; }
+  for t in $(field talk) "$common:$1:only"; do
+    new=$(git log --format= -p --no-color -U0 "$inbox..$ref" -- "talks/${t%%:*}" ":(exclude)talks/${t%%:*}/$(cut -d: -f2 <<< "$t").md" | sed -n 's/^+\(## 20.* UTC, from .*\)/\1/p' |
+      awk -v me="$(cut -d: -f2 <<< "$t")" -v id="$1" -v only="$(cut -s -d: -f3 <<< "$t")" '{ keep = !only; if (match($0, /, to [a-z0-9-]+/)) { to = substr($0, RSTART + 5, RLENGTH - 5); keep = (to == me || to == id) } } keep' | head -1)
+    [ -z "$new" ] || { echo "a message waits for it: ${new##*, message }"; return; }
+  done
+  [ "$(git ls-remote origin "refs/heads/claude/role-$1" | cut -f1)" = "$(done_field "$1" commit)" ] || echo "its branch is not the one of its goodbye"
+}
+
 limit=350000     # tokens in the context, then a clear request (Boaz, 2027-01-01, Q-046a); also in show-time.py and due.py
 get 2>/dev/null || stale=1
 case $1 in
@@ -192,6 +214,7 @@ silent)      # an idle session does no step, and that is right; one with an unre
   done; exit 0 ;;
 step)       # by the hook before each message (pull-main.sh): the last step and the context, and is a clear due? No tokens, no timer
   id=$(mine) && [ -n "$id" ] && load "$id" || exit 0
+  [ -n "$stale" ] || undone "$id"
   [ "$id" = hw ] || full "$id"
   [ "$id" != manager ] || [ -n "$stale" ] || idle_queue
   (stamp "$id"; load "$id"; beat "$id") > /dev/null 2>&1 < /dev/null & exit 0 ;;
@@ -276,10 +299,36 @@ news|listen)       # one look. "listen" was the listener on a timer: gone (Boaz,
 save|down)
   id=$(mine) && [ -n "$id" ] || { echo "this session has no role: bash tools/role.sh take ID"; exit 1; }
   [ "$1" != down ] || extras_off
-  [ "$1" = down ] && keep "$id" anyway || { [ "$1" = save ] && keep "$id"; }; stamp "$id"; load "$id"
+  undone "$id"; [ "$1" = down ] && keep "$id" anyway || { [ "$1" = save ] && keep "$id"; }; stamp "$id"; load "$id"
   [ "$1" = save ] && { echo "Saved: $id, claude/role-$id at $(git rev-parse --short HEAD)."; exit 0; }
   write "$id" "ready to end, $(date -u '+%Y-%m-%d %H:%M UTC')" "$(field session)"
   echo "$id is ready to end: claude/role-$id at $(git rev-parse --short HEAD), and the memory is kept. Begin nothing new now. If you go on after all: bash tools/role.sh take $id" ;;
+done)       # the goodbye while the chat is still cheap to read. The state stays "working": whoever writes to it, rings it, and it goes on with all that it knows
+  id=$(mine) && [ -n "$id" ] && load "$id" || { echo "this session has no role: bash tools/role.sh take ID"; exit 1; }
+  [[ ! $id =~ ^(manager|hw|cloud|sessions-watcher)$ ]] || { echo "$id is always needed: it says no goodbye. bash tools/role.sh save < memory.md"; exit 1; }
+  get || { echo "NOT DONE: the inbox can't be read now. Try again."; exit 1; }
+  inbox=$(git rev-parse "$ref"); some=; for t in $(field talk); do out=$(news "${t%%:*}" "${t##*:}" "$id") && { printf '%s\n' "$out"; some=1; }; done
+  field talk | grep -q "^$common:" || { out=$(news "$common" "$id" "$id" only) && { printf '%s\n' "$out"; some=1; }; }
+  [ -z "$some" ] || { echo "NOT DONE: read these messages first. Is there nothing to do in them: the same command again."; exit 1; }
+  [ -z "$(git status --porcelain)" ] || { echo "NOT DONE: commit this first:"; git status --short; exit 1; }
+  if git fetch -q origin "+refs/heads/claude/role-$id:refs/remotes/origin/claude/role-$id" 2>/dev/null; then      # what is only on my role's branch counts too
+    git merge -q --no-edit "origin/claude/role-$id" > /dev/null 2>&1 || { git merge --abort 2>/dev/null; echo "NOT DONE: claude/role-$id has other work: git merge origin/claude/role-$id, solve it, then again"; exit 1; }
+  fi
+  bring_main "claude/role-$id"; [[ $brought != MAIN* ]] || { echo "NOT DONE: $brought"; exit 1; }
+  git diff --quiet origin/main HEAD || { echo "NOT DONE: this is not on main. Push it after the QA's yes, or take it off. Must it wait: bash tools/role.sh save < memory.md, and your work has not ended."; git diff --stat origin/main HEAD | tail -12; exit 1; }
+  extras_off; keep "$id"
+  line() { printf 'state: done\nat: %s\nsession: %s\ncommit: %s\ninbox: %s\ncontext: %s\n' "$(date +%s)" "$session" "$(git rev-parse HEAD)" "$inbox" "$(context)"; }
+  put "done/$id.md" "$id: its work has ended" line > /dev/null || { echo "NOT DONE: the goodbye was not noted. Again."; exit 1; }
+  echo "Noted: $id has ended its work; a shut-down won't wake you. You stay open and sleep. Now your last message, in your own chat, and nothing after it:"
+  printf 'READY FOR SHUTDOWN\nNot on main: nothing.\nIn work: nothing.\nAll extra tools are off.\nFor Boaz to look at, any time: #7, #8.\n'
+  echo "You are woken again: work as always, and at its end this command again." ;;
+closable)
+  [ -z "$stale" ] || { echo "The inbox can't be read now: nobody is closed without waking."; exit 1; }
+  for i in $(ids); do
+    [ -z "$2" ] || [ "$2" = all ] || [ "$i" = "$2" ] || [ "${i%-*}" = "$2" ] || continue
+    [[ ! $i =~ ^(manager|hw|cloud|sessions-watcher)$ ]] && load "$i" && [ -n "$(field session)" ] || continue
+    why=$(must_wake "$i"); [ -z "$why" ] && echo "CLOSE WITHOUT WAKING  $i  session_$(field session)" || echo "WAKE  $i  session_$(field session)  ($why)"
+  done; exit 0 ;;
 ready)
   for _ in $(seq 110); do
     list "$2" | grep session_ | grep -qv ' ready ' || { list "$2"; exit 0; }
