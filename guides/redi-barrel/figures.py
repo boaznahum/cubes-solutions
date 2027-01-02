@@ -17,7 +17,7 @@ import numpy as np
 import barrel as B
 import model as M
 
-HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, "img")
+HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.environ.get("FIG_OUT") or os.path.join(HERE, "img")
 STYLE = """<style>
 .ink{fill:#1f1f1c}.muted{fill:#6b6a64}
 text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
@@ -30,6 +30,10 @@ LINE, PURPLE, PINK, CYAN = "#1f1f1c", "#8f35e6", "#ff2bd1", "#19c8f5"
 INK = False                                                             # True while a picture of the black-and-white sheet is drawn: letters, no colours
 INKS = {True: ("#dadada", "#cfcfcf", "#9a9a9a"), False: ("#fff", "#fff", "#9a9a9a")}       # a grey piece, a piece that matters
 VIEW = B.View(0, 32)
+LOW = B.View(0, -12)                                                    # from a little below: the turn of a corner at the bottom
+CORNER = {"R": "UFR", "L": "UFL", "D": "DFR", "1": "UFR", "2": "UFL", "3": "DFR", "4": "DFL"}
+PAINT = {}                                                              # {piece: colour}: a barrel drawn by its colours alone, each piece in the shape of its place
+def name_of(p): return PAINT.get(p, M.COLOUR[p])
 R = 100                                                                 # points for one radius
 
 
@@ -73,8 +77,8 @@ class Fig:
         xy = lambda pts: [(cx + r * (x * c + y * sn), cy - r * (y * c - x * sn)) for x, y in pts]
         for l in scene.labels:
             p = M.PIECES[l // 4] if l != B.BLACK else None
-            fill = ("#111111" if INK else "#17171a") if p is None else SHADES[(colour and colour(p)) or M.COLOUR[p]][l % 4]
-            if far and p is not None: fill = SHADES[(colour and colour(p)) or M.COLOUR[p]][B.END if l % 4 != B.WALL else B.WALL]      # flat and plain
+            fill = ("#111111" if INK else "#17171a") if p is None else SHADES[(colour and colour(p)) or name_of(p)][l % 4]
+            if far and p is not None: fill = SHADES[(colour and colour(p)) or name_of(p)][B.END if l % 4 != B.WALL else B.WALL]      # flat and plain
             if INK and p is not None: fill = INKS[bool(colour and colour(p))][l % 4]
             d = "".join("M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in xy(ring)) + "Z" for ring in scene.rings(l))
             s.p.append(f'<path d="{d}" fill="{fill}" fill-rule="evenodd"/>')
@@ -104,23 +108,23 @@ class Fig:
                         room = np.hypot(a[:, 0] + t * d[:, 0] - x, a[:, 1] + t * d[:, 1] - y).min()
                         if room > best.get(p, (0,))[0]: best[p] = (room, x, y)
         for p, (room, x, y) in best.items():
-            if room > 6: s.p.append(f'<text x="{x:.1f}" y="{y + 5.5:.1f}" font-size="16" font-weight="700" fill="{LINE}" stroke="#fff" stroke-width="3" paint-order="stroke" text-anchor="middle">{M.COLOUR[p][0].upper()}</text>')
+            if room > 6: s.p.append(f'<text x="{x:.1f}" y="{y + 5.5:.1f}" font-size="16" font-weight="700" fill="{LINE}" stroke="#fff" stroke-width="3" paint-order="stroke" text-anchor="middle">{name_of(p)[0].upper()}</text>')
     def at(s, cx, cy, p, r=R, view=VIEW):
         x, y = view.flat(p); return cx + r * x, cy - r * y
 
     def number(s, cx, cy, n, r=R):
-        """The number of a corner, on it."""
-        x, y = s.at(cx, cy, middle({"1": "UFR", "2": "UFL", "3": "DFR", "4": "DFL"}[n]), r)
+        """The letter of a corner, on it."""
+        x, y = s.at(cx, cy, middle(CORNER[n]), r)
         s.p.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{13 * min(1, r / 85):.1f}" fill="#fff" stroke="{LINE}" stroke-width="1.5"/>'
                    f'<text x="{x:.1f}" y="{y + 6.3 * min(1, r / 85):.1f}" font-size="{18 * min(1, r / 85):.0f}" font-weight="700" fill="#1f1f1c" text-anchor="middle">{n}</text>')
 
-    def turn(s, cx, cy, move, r=R):
+    def turn(s, cx, cy, move, r=R, view=VIEW):
         """The arrow of one turn, round its corner."""
         a = np.array(M.NUMBER[move[0]]) / 3 ** .5
-        u = np.cross(a, VIEW.eye); u /= np.linalg.norm(u); v = np.cross(a, u)
-        way = 1 if move.endswith("i") else -1                            # seen from outside, u to v is anticlockwise
+        u = np.cross(a, view.eye); u /= np.linalg.norm(u); v = np.cross(a, u)
+        way = 1 if move[1:] else -1                            # seen from outside, u to v is anticlockwise
         pts = [a * 1.02 + .62 * (math.cos(t) * u + math.sin(t) * v) for t in (way * (math.radians(-30) + math.radians(k * 10)) + (math.pi if way < 0 else 0) for k in range(25))]
-        s.arrow([s.at(cx, cy, p, r) for p in pts])
+        s.arrow([s.at(cx, cy, p, r, view) for p in pts])
 
     def front(s, cx, cy, r=R, view=VIEW):
         x, y = s.at(cx, cy, (0, -1, 1), r, view); s.text(x, y + 20, "front", 13)
@@ -142,13 +146,13 @@ class Fig:
 
 
 # ---- pictures with more than one barrel: below each other for a phone, beside each other for a computer and for paper ----
-def cell(st, title="", lines=(), only=None, pink=(), cyan=(), goes=(), turn=None, numbers="", bottom=False, view=VIEW, both=False, tick=None, flat=()):
-    """only: the homes of the pieces in colour, None = all. pink, cyan: places. goes: (from, to) places."""
-    return dict(st=st, title=title, lines=lines, only=only, pink=pink, cyan=cyan, goes=goes, turn=turn, numbers=numbers, bottom=bottom, view=view, both=both, tick=tick, flat=flat)
+def cell(st, title="", lines=(), only=None, pink=(), cyan=(), goes=(), turn=None, numbers="", bottom=False, view=VIEW, both=False, tick=None, flat=(), paint=None):
+    """only: the homes of the pieces in colour, None = all. pink, cyan: places. goes: (from, to) places. paint: {place: colour}."""
+    return dict(paint=paint, st=st, title=title, lines=lines, only=only, pink=pink, cyan=cyan, goes=goes, turn=turn, numbers=numbers, bottom=bottom, view=view, both=both, tick=tick, flat=flat)
 
 
 def draw(f, c, cx, cy, r):
-    st, only = c["st"], c["only"]
+    st, only = c["st"], c["only"]; PAINT.clear(); PAINT.update({M.at(st, M.place(w)): k for w, k in (c["paint"] or {}).items()})
     grey = None if only is None else lambda p: None if p in only else "grey"
     rings = {M.at(st, M.place(w)): CYAN for w in c["cyan"]} | {M.at(st, M.place(w)): PINK for w in c["pink"]}
     seen = f.barrel(cx, cy, st, grey, r, rings, view=c["view"]); f.front(cx, cy, r, c["view"])
@@ -160,10 +164,10 @@ def draw(f, c, cx, cy, r):
     if c["tick"]:
         x, y = f.at(cx, cy, middle(c["tick"]), r); f.line([(x - 8, y), (x - 2, y + 6), (x + 9, y - 7)], "#fff", 8); f.line([(x - 8, y), (x - 2, y + 6), (x + 9, y - 7)], "#1f1f1c", 4)
     if INK: f.letters(seen, grey, {M.at(st, M.place(w)) for w in c["flat"]},
-                      {M.at(st, M.place(w)) for w in [{"1": "UFR", "2": "UFL", "3": "DFR", "4": "DFL"}[n] for n in c["numbers"]] + [c["tick"]] * bool(c["tick"])})
+                      {M.at(st, M.place(w)) for w in [CORNER[n] for n in c["numbers"]] + [c["tick"]] * bool(c["tick"])})
 
 
-SHEET = {"bring-1": "bring", "lift": "lift", "twist": "twist", "out": "out", **{f"long-{k}": f"long-{k}" for k in "1234"}, "last-1": "last-1", "last-2": "last-2"}
+SHEET = {n: n for n in ("bring-1", "up-right", "up-left", "twist", "out", "mid-1", "mid-2", "mid-3", "mid-4", "last-1", "last-2", "swap-1", "swap-2")}
 
 
 def sheet(name, c):
@@ -215,43 +219,31 @@ def chain(name, label, cells, steps=None, per_row=3):
 # ---- the states ----------------------------------------------------------------------------------
 ENDS = lambda y: {p for p in M.PIECES if p[1] == y}
 TOPC, LONG = {p for p in M.CORNERS if p[1] == 1}, {p for p in M.EDGES if p[1] == 0}
-H = {n: M.place(n) for n in ("UF", "UR", "UB", "UL", "DF", "DR", "DB", "DL", "FR", "FL", "BR", "BL")}
-LIFT = "4i 2i 4 2"
+CHECK = [q for _, q, _ in M.CHECKS]
+UP_RIGHT, UP_LEFT, MID_RIGHT, MID_LEFT, ALONG_RIGHT, ALONG_LEFT, GO_RIGHT, GO_LEFT, SWAP = CHECK
 where = lambda st, p: M.name(M.app(st[p], p))
 
 
-def first_end_done():
-    """Blue and red in front, the end at the top done, all else mixed. The recipes start from a calmer one, see ready()."""
-    rnd, st = random.Random(5), M.start()
+def first(seq=""): return M.run("y " + seq)              # the first layer is up; yellow at the front left, blue at the front right
+def second(seq=""): return M.run("flip " + seq)          # it is down; red at the front left, blue at the front right
+BLUE = M.at(first(), M.place("UF")); THREE = {p for p in M.EDGES if p[1] == 1} - {BLUE}
+SEEN1, SEEN2 = TOPC | THREE | {BLUE}, set(M.CORNERS) | ENDS(1) | LONG
+assert M.COLOUR[BLUE] == "blue" and second()[BLUE] and M.COLOUR[M.at(second(), M.place("FR"))] == "blue"
+
+
+def first_layer_done():
+    """The layer at the top done, all else mixed."""
+    rnd, st = random.Random(5), first()
     for _ in range(30): st = M.turn(st, rnd.choice([c for c in M.CORNERS if c[1] == -1]), rnd.choice((1, 2)))
     return st
 
 
-def way(p, place):
-    """How edge p lies in a place."""
-    ways, todo = {p: M.ID}, [p]
-    while todo:
-        q = todo.pop()
-        for a in M.CORNERS:
-            if M.dot(a, q) == 2:
-                m = M.mul(M.third(a), ways[q]); v = M.app(m, p)
-                if v not in ways: ways[v] = m; todo.append(v)
-    return ways[place]
-
-
 def to(st, p, corner, goal):
     """One turn of `corner` that brings piece p to the place `goal`: (the sign, the state)."""
-    for n, i in ((1, ""), (2, "i")):
+    for n, i in ((1, ""), (2, "'")):
         new = M.turn(st, M.place(corner), n)
         if where(new, p) == goal: return i, new
     raise AssertionError((where(st, p), goal))
-
-
-BLUE, THREE = H["UL"], {H["UF"], H["UR"], H["UB"]}
-def ready(): return M.run(M.inverse(LIFT))            # the blue edge waits at the front left
-SEEN1 = TOPC | THREE | {BLUE}
-def second(top=""): return M.run("flip " + top)                         # the finished end is down; red at the front left, blue at the front right
-SEEN2 = set(M.CORNERS) | ENDS(1) | LONG
 
 
 # ---- the pictures --------------------------------------------------------------------------------
@@ -259,191 +251,184 @@ def solved():
     f = Fig(260, 320, "A solved Redi Barrel"); f.barrel(130, 150, M.start()); f.front(130, 150); f.save("solved")
 
 
-def numbers():
-    f = Fig(260, 320, "The front: corner 1 top right, 2 top left, 3 bottom right, 4 bottom left"); f.barrel(130, 150, M.start())
-    for n in "1234": f.number(130, 150, n)
-    f.front(130, 150); f.save("numbers"); sheet("numbers", cell(M.start(), "The numbers of the corners", numbers="1234"))
+def letters():
+    f = Fig(260, 320, "The front: corner R top right, L top left, D bottom right"); f.barrel(130, 150, first())
+    for n in "RLD": f.number(130, 150, n)
+    f.front(130, 150); f.save("letters"); sheet("letters", cell(first(), "The letters of the corners", numbers="RLD"))
 
 
 def pieces():
-    st = M.start()
+    st = first()
     chain("pieces", "The three kinds of pieces, each in colour, the others grey", [
         cell(st, "8 corners", ("They only twist. They", "never change places."), set(M.CORNERS)),
-        cell(st, "4 long edges", ("On the side, one of", "each colour."), LONG),
-        cell(st, "8 end edges", ("Half on a flat end, half", "on the side. Two of", "each colour."), {p for p in M.EDGES if p[1]})])
+        cell(st, "8 edges", ("4 in the first layer, 4 in", "the last. Two of each", "colour, and identical."), {p for p in M.EDGES if p[1]}),
+        cell(st, "4 middle edges", ("In the middle layer. They", "look like an eye. One of", "each colour."), LONG)])
 
 
 def one_colour():
-    chain("one-colour", "The five blue pieces of a solved barrel", [cell(M.start(), "The five blue pieces", ("Two corners, the long", "edge between them, an", "end edge at each end."), {p for p in M.PIECES if M.COLOUR[p] == "blue"})])
+    chain("one-colour", "The five blue pieces of a solved barrel", [cell(first(), "The five blue pieces", ("Two corners, the middle", "edge between them, and", "two identical edges, one", "above and one below."), {p for p in M.PIECES if M.COLOUR[p] == "blue"}, bottom=True)])
 
 
-def flat():
-    chain("flat", "A corner that lies flat and a corner that is twisted", [
-        cell(M.start(), "It lies flat", ("The light side of corner 1", "is part of the flat end."), {M.NUMBER["1"]}, numbers="1"),
-        cell(M.run("1"), "It is twisted", ("Its light side looks to", "the side now."), {M.NUMBER["1"]}, numbers="1")])
+def side():
+    st = first()
+    chain("side", "The blue edge at the top front; the blue corner is on its right", [cell(st, "The blue edge", ("Its corner, the blue one,", "is on its right."), TOPC | {p for p in M.EDGES if p[1] == 1}, ["UF"], ["UFR"])])
 
 
 def moves():
-    rows = [(m, {p for p in M.PIECES if p == M.NUMBER[m[0]] or M.kind(p) != "corner" and M.dot(M.NUMBER[m[0]], p) == 2}) for m in ("1", "1i", "2", "2i", "4", "4i")]
-    label = "Six turns, each before and after: " + ", ".join(m for m, _ in rows)
+    own = lambda st, m: {p for p in M.PIECES if M.app(st[p], p) == M.NUMBER[m[0]] or M.kind(p) != "corner" and M.dot(M.NUMBER[m[0]], M.app(st[p], p)) == 2}
+    rows = ["R", "R'", "L", "L'", "D", "D'"]; st = first(); label = "Six turns, each before and after: " + ", ".join(rows)
     for name_, cols in (("moves", 1), ("moves-wide", 2)):
         f = Fig(390 * cols, 176 * 6 // cols + 4, label)
-        for k, (m, own) in enumerate(rows):
-            x, y = (k // (6 // cols)) * 390, (k % (6 // cols)) * 176; grey = lambda p: None if p in own else "grey"; cy = y + 82; r = 54
+        for k, m in enumerate(rows):
+            x, y = (k % cols) * 390, (k // cols) * 176; mine = own(st, m); grey = lambda p: None if p in mine else "grey"; cy = y + 82; r = 54; view = LOW if m[0] == "D" else VIEW
             f.text(x + 28, cy + 8, m, 24, True, "ink")
-            f.barrel(x + 120, cy, M.start(), grey, r); f.turn(x + 120, cy, m, r); f.front(x + 120, cy, r)
+            f.barrel(x + 120, cy, st, grey, r, view=view); f.turn(x + 120, cy, m, r, view)
             f.arrow([(x + 196, cy), (x + 210, cy), (x + 232, cy)], "#1f62c8", 4)
-            f.barrel(x + 312, cy, M.run(m), grey, r); f.front(x + 312, cy, r)
+            f.barrel(x + 312, cy, M.run(m, st), grey, r, view=view)
+            for at in (120, 312): f.text(x + at, cy + 84, "front" if view is VIEW else "front, from a little below", 13)
         f.save(name_)
 
 
 def story():
     chain("story", "The three goals", [
-        cell(first_end_done(), "1. The first end", ("Four corners and four", "end edges."), ENDS(1)),
-        cell(second("2 1i 2i 1"), "2. The long edges", ("The barrel is turned", "over. All but four", "edges are correct."), SEEN2),
-        cell(second(), "3. The last end", ("Solved.",))])
+        cell(first_layer_done(), "1. First layer", ("Four corners and four", "edges, at the top."), ENDS(1)),
+        cell(second(GO_RIGHT), "2. Middle layer", ("Turned over. The first", "layer is down. Corners", "and middle edges."), SEEN2),
+        cell(second(), "3. Last layer", ("Its four edges: solved.",))])
 
 
-def goal_1a(): chain("goal-1a", "The goal of 1a: the four corners of the top lie flat", [cell(ready(), "The goal of 1a", ("Four corners lie flat.", "Edges: not yet."), TOPC)])
-def goal_1b(): chain("goal-1b", "The goal of 1b: the end at the top is done", [cell(first_end_done(), "The goal", ("The first end is done:", "corners and end edges."), ENDS(1))])
-def goal_2a(): chain("goal-2a", "The goal of 2a: the corners of the top lie flat, the first end is down", [cell(M.run("2i 1i 2 1 y 2i 1i 2 1 y y y", second()), "The goal of 2a", ("All 8 corners are done.", "The first end is down."), set(M.CORNERS) | ENDS(1))])
-def goal_2b(): chain("goal-2b", "The goal of 2b: every long edge is between the two corners of its colour", [cell(second("2 1i 2i 1"), "The goal of 2b", ("Each long edge between", "the corners of its", "colour."), SEEN2)])
-def goal_3(): chain("goal-3", "The goal of Step 3: solved", [cell(second(), "The goal", ("Solved.",))])
+def goal_1a(): chain("goal-1a", "The goal: the four corners of the first layer", [cell(first(M.inverse(UP_RIGHT)), "The corners", ("Four corners are done.", "Edges: not yet."), TOPC)])
+def goal_1b(): chain("goal-1b", "The goal of the first layer", [cell(first_layer_done(), "The goal", ("Every edge has its", "corner on the right."), ENDS(1))])
+def goal_2a(): chain("goal-2a", "The goal: the corners of the last layer, the first layer is down", [cell(second(f"{ALONG_RIGHT} y {MID_RIGHT} y y y"), "The corners", ("All 8 corners are done.", "The first layer is down."), set(M.CORNERS) | ENDS(1))])
+def goal_2b(): chain("goal-2b", "The goal of the middle layer", [cell(second(GO_RIGHT), "The goal", ("Each middle edge is", "between the two corners", "of its colour."), SEEN2)])
+def goal_3(): chain("goal-3", "The goal of the last layer: solved", [cell(second(), "The goal", ("Solved.",))])
 
 
 def twist():
-    st = M.turn(ready(), M.NUMBER["1"], 1)
-    chain("twist", "A twisted corner, turned twice until it lies flat", [
-        cell(st, "Corner 1 is twisted", ("Its light side looks to", "the side."), TOPC, numbers="1", turn="1"),
-        cell(M.run("1", st), "Not flat yet", ("Once more.",), TOPC, numbers="1", turn="1"),
-        cell(M.run("1 1", st), "It lies flat", ("Its light side is on top.",), TOPC, numbers="1")], ["1", "1"])
+    st = M.turn(first(M.inverse(UP_RIGHT)), M.NUMBER["R"], 1)
+    chain("twist", "A twisted corner, turned twice until it is done", [
+        cell(st, "Corner R is twisted", ("Turn it.",), TOPC, numbers="R", turn="R"),
+        cell(M.run("R", st), "Not yet", ("Once more.",), TOPC, numbers="R", turn="R"),
+        cell(M.run("R R", st), "It is done", ("Its flat side is on top.",), TOPC, numbers="R")], ["R", "R"])
 
 
 def place_():
-    chain("place", "The place at the top left and its corner", [cell(ready(), "The place to fill", ("Cyan: top left.", "Its colour is that of the", "corner at the front left:", "blue here."), TOPC | THREE, cyan=["UL"], goes=[("UFL", "UL")])])
+    chain("place", "The place at the top front and its corner", [cell(first(M.inverse(UP_RIGHT)), "The place to fill", ("Cyan: top front. Its", "colour is that of corner", "R, on its right: blue."), TOPC | THREE, cyan=["UF"], goes=[("UFR", "UF")])])
 
 
-def lift():
-    st = ready(); cells, steps = [], []
-    words = ["In the launch position", "after 4i", "after 2i", "after 4", "It is in its place"]
+def up():
+    """The edge goes up from the middle layer: every move on the right, before and after on the left."""
+    st = first(M.inverse(UP_RIGHT)); assert where(st, BLUE) == "FR"; seq = UP_RIGHT.split(); cells = []
     for k in range(5):
-        now = M.run(" ".join(LIFT.split()[:k]), st); w = where(now, BLUE)
-        cells.append(cell(now, words[k], ("Pink: the blue edge.", "Cyan: its place.") if k == 0 else ("The rest of this end is", "as it was.") if k == 4 else (), SEEN1,
-                          [w], ["UL"] if k == 0 else [], [("FL", "UL")] if k == 0 else [], bottom=k in (1, 2)))
-        if k < 4: steps.append(LIFT.split()[k])
-    chain("lift", "The blue edge goes from the front left up to the top left: 4i, 2i, 4, 2", cells, steps)
-
-
-def looks():
-    """The two blue end edges in the same place, from a little to the left, so that both flat ends are seen."""
-    left = ready(); other = H["DF"]; eye = B.View(-38, 32)
-    _, st = to(left, BLUE, "DFL", "DL"); assert where(st, other) == "UL"   # the blue edge aside, and the other one out of the top
-    _, st = to(M.run(LIFT, st), other, "DFL", "FL"); assert where(st, BLUE) != "UL"
-    assert M.flat_end(left, BLUE) == (-1, 0, 0) and M.flat_end(st, other) == (0, 0, 1)
-    for name, s_, p in (("right", left, BLUE), ("wrong", st, other)):
-        sheet("looks-" + name, cell(s_, "Flat side " + ("to the left" if p == BLUE else "to the front"), (), TOPC | THREE | {p}, ["FL"], view=eye, flat=["FL"]))
-    chain("looks", "The two blue end edges in the launch position, seen from a little to the left", [
-        cell(left, "Light side to the left", ("This one fits.",), TOPC | THREE | {BLUE}, ["FL"], view=eye),
-        cell(st, "Light side to the front", ("The wrong one. Take the", "other blue end edge."), TOPC | THREE | {other}, ["FL"], view=eye)])
+        now = M.run(" ".join(seq[:k]), st); w = where(now, BLUE)
+        cells.append(cell(now, ["Front right", *("after " + m for m in seq[:3]), "In its place"][k], ("Pink: the blue edge.", "Cyan: its place.") if k == 0 else ("The rest of this layer is", "as it was.") if k == 4 else (), SEEN1,
+                          [w], ["UF"] if k == 0 else [], [("FR", "UF")] if k == 0 else []))
+    chain("up-right", "The blue edge goes from the middle layer, front right, to the top front", cells, seq)
+    st = first(M.inverse(UP_LEFT)); assert where(st, BLUE) == "FL"
+    chain("up-left", "The blue edge goes from the middle layer, front left, to the top front", [
+        cell(st, "Front left", ("Pink: the blue edge.", "Cyan: its place."), SEEN1, ["FL"], ["UF"], [("FL", "UF")]),
+        cell(first(), "In its place", ("The rest of this layer is", "as it was."), SEEN1, ["UF"])], [UP_LEFT])
 
 
 def bring():
-    st = ready()
-    _, near = to(st, BLUE, "DFL", "DF"); i, _ = to(near, BLUE, "DFL", "FL")
-    chain("bring-1", "The blue edge is at the bottom in front; corner 4 brings it to the launch position", [
-        cell(near, "It touches corner 4", ("Turn corner 4.",), SEEN1, ["DF"], ["FL"], [("DF", "FL")], numbers="4"),
-        cell(st, "In the launch position", ("Now the four turns.",), SEEN1, ["FL"], numbers="4")], ["4" + i])
-    _, far = to(near, BLUE, "DFR", "DR"); j, _ = to(far, BLUE, "DFR", "DF")
-    chain("bring-2", "The blue edge is at the bottom on the right; corner 3, then corner 4", [
-        cell(far, "Bottom, on the right", ("It touches corner 3,", "not corner 4."), SEEN1, ["DR"], numbers="3", bottom=True),
-        cell(near, "It touches corner 4", ("Now corner 4.",), SEEN1, ["DF"], ["FL"], [("DF", "FL")], numbers="4"),
-        cell(st, "In the launch position", ("Now the four turns.",), SEEN1, ["FL"], numbers="4")], ["3" + j, "4" + i])
-    _, low = to(st, BLUE, "DFL", "DL"); i, _ = to(low, BLUE, "DFL", "FL"); _, back = to(low, BLUE, "DBL", "DB")
-    chain("bring-3", "The blue edge is at the bottom at the back; the back left corner, then corner 4", [
-        cell(back, "Bottom, at the back", ("Turn the corner at the", "bottom, back left."), SEEN1, ["DB"], bottom=True),
-        cell(low, "It touches corner 4", ("It is on the left of the", "bottom. Now corner 4."), SEEN1, ["DL"], numbers="4", bottom=True),
-        cell(st, "In the launch position", ("Now the four turns.",), SEEN1, ["FL"], numbers="4")], ["back left", "4" + i])
+    st = first(M.inverse(UP_RIGHT))
+    _, near = to(st, BLUE, "DFR", "DF"); i, _ = to(near, BLUE, "DFR", "FR")
+    chain("bring-1", "The blue edge is at the bottom front; corner D brings it to the front right", [
+        cell(near, "At the bottom front", ("Turn corner D.",), SEEN1, ["DF"], ["FR"], [("DF", "FR")], numbers="D"),
+        cell(st, "Front right", ("Now it goes up as above.",), SEEN1, ["FR"])], ["D" + i])
+    _, low = to(st, BLUE, "DFR", "DR"); i, _ = to(low, BLUE, "DFR", "FR"); _, back = to(low, BLUE, "DBR", "DB")
+    chain("bring-2", "The blue edge is at the bottom at the back; the back right corner, then corner D", [
+        cell(back, "At the back", ("Turn the bottom corner", "at the back right."), SEEN1, ["DB"], bottom=True),
+        cell(low, "On the right", ("Now it touches corner D.",), SEEN1, ["DR"], numbers="D", bottom=True),
+        cell(st, "Front right", ("Now it goes up as above.",), SEEN1, ["FR"])], ["back right", "D" + i])
 
 
 def out():
-    st = M.run("2 1i 2i 1"); assert where(st, BLUE) == "UF"
-    held = M.run("y y y", st); done = M.run(LIFT, held); seen = TOPC | {BLUE, H["UB"]}
-    chain("out", "The blue edge is in a wrong place of the first end; the four turns take it out", [
-        cell(st, "In a wrong place", ("Pink: the blue edge.", "Cyan: its place."), seen, ["UF"], ["UL"]),
-        cell(held, "Held at the top left", ("The same four turns.",), seen, ["UL"]),
-        cell(done, "It is out", ("At the bottom in front.", "Bring it as above."), seen, [where(done, BLUE)])], ["turn it round", LIFT])
+    st = first(GO_RIGHT); assert where(st, BLUE) == "UR"
+    held = M.run("y y y", st); assert where(held, BLUE) == "UF"; done = M.run(UP_RIGHT, held); assert where(done, BLUE) == "FL"; seen = TOPC | {BLUE, M.at(st, M.place("UB"))}
+    chain("out", "The blue edge is in a wrong place of the first layer; the recipe takes it out", [
+        cell(st, "In a wrong place", ("Pink: the blue edge.", "Cyan: its place."), seen, ["UR"], ["UF"]),
+        cell(held, "Held at the top front", ("Now the recipe.",), seen, ["UF"]),
+        cell(done, "It is out", ("In the middle layer.",), seen, ["FL"])], ["turn it round", UP_RIGHT])
 
 
 def over():
-    chain("over", "The barrel is turned over: the finished end goes down", [
-        cell(first_end_done(), "The first end is done", ("Blue left, red right.",), ENDS(1)),
-        cell(M.run("flip", first_end_done()), "Turned over", ("It is down now. Red is", "left, blue right."), ENDS(1))], ["over"])
+    chain("over", "The barrel is turned over: the first layer goes down", [
+        cell(M.run("y y y", first_layer_done()), "The first layer is done", ("Blue left, red right.",), ENDS(1)),
+        cell(M.run("y y y flip", first_layer_done()), "Turned over", ("It is down now. Red is", "left, blue right."), ENDS(1))], ["over"])
 
 
-def cases_2b():
-    for name_, seq, goal, start, words in (("long-1", "2i 1i 2 1", "FL", "UR", "top right"), ("long-2", "1i 2i 1 2", "FL", "UF", "top, in front"),
-                                           ("long-3", "1 2 1i 2i", "FR", "UL", "top left"), ("long-4", "2 1 2i 1i", "FR", "UF", "top, in front")):
-        end = second("2 1i 2i 1 y 2 1i 2i 1 y y y"); st = M.run(M.inverse(seq), end); colour = {"FL": "red", "FR": "blue"}[goal]
+def middle_cases():
+    """Four recipes from place to place, and two of them twice."""
+    for name_, seq, start, goal, words in (("mid-1", MID_RIGHT, "UF", "FR", "Top front"), ("mid-2", MID_LEFT, "UF", "FL", "Top front"), ("mid-3", ALONG_RIGHT, "FL", "FR", "Front left"),
+                                           ("mid-4", ALONG_LEFT, "FR", "FL", "Front right"), ("mid-5", MID_RIGHT + " " + MID_RIGHT, "UL", "FR", "Top left"), ("mid-6", MID_LEFT + " " + MID_LEFT, "UR", "FL", "Top right")):
+        along = name_ in ("mid-3", "mid-4")                                  # none at the top before; after it the other one is there
+        end = second({"mid-3": M.inverse(MID_LEFT), "mid-4": M.inverse(MID_RIGHT)}.get(name_, f"{GO_RIGHT} y {GO_RIGHT} y y y")); st = M.run(M.inverse(seq), end); colour = {"FL": "red", "FR": "blue"}[goal]; half = seq[:len(seq) // 2]
         p = M.at(end, M.place(goal)); assert where(st, p) == start and M.COLOUR[p] == colour and M.kind(p) == "long edge"
-        chain(name_, f"The {colour} long edge is at the {words}; it goes to the front {'left' if goal == 'FL' else 'right'}", [
-            cell(st, words[0].upper() + words[1:], (f"Pink: the {colour} long edge.", "Cyan: its place."), SEEN2, [start], [goal], [(start, goal)]),
-            cell(end, "In its place", ("The first end and the", "corners are as before."), SEEN2, [goal])], [seq])
+        assert not along or not any(M.kind(M.at(st, M.place(w))) == "long edge" for w in ("UF", "UL", "UB", "UR"))
+        cells = [cell(st, words, (f"Pink: {colour} middle edge.", "Cyan: its place."), SEEN2, [start], [goal], [(start, goal)]),
+                 cell(end, "In its place", ("Now a middle edge is at", "the top: go on with it.") if along else ("The first layer and the", "corners are as before."), SEEN2, [goal])]
+        if name_ in ("mid-5", "mid-6"):
+            now = M.run(half, st); assert where(now, p) == "UF"; cells.insert(1, cell(now, "Top front", ("Now the same once more.",), SEEN2, ["UF"], [goal], [("UF", goal)]))
+        chain(name_, f"The {colour} middle edge goes from the {words.lower()} to the front {'left' if goal == 'FL' else 'right'}", cells, [half.strip()] * 2 if len(cells) == 3 else [seq])
 
 
-def long_out():
-    a, b = second(), None                                                # a barrel where only long edges are wrong: looked for, two recipes deep
-    seqs = [s for _, s, _ in M.CHECKS[1:]]; todo, seen = [a], {tuple(sorted(a.items()))}
-    while b is None:
-        s = todo.pop(0)
-        for q in seqs:
+def opposite():
+    """No middle edge at the top, and the wrong one belongs on the other side: the two blue and yellow ones exchanged, and two more."""
+    end = second(); find = None; todo, seen = [end], {tuple(sorted(end.items()))}
+    eye = lambda s, w: M.kind(M.at(s, M.place(w))) == "long edge"; ok = lambda s, w: eye(s, w) and M.COLOUR[M.at(s, M.place(w))] == M.COLOUR[M.at(s, M.place("U" + w))]
+    for s in todo:
+        for q in CHECK[:8]:
             for k in range(4):
                 n = M.run(" ".join(["y"] * k + [q] + ["y"] * (-k % 4)), s); key = tuple(sorted(n.items()))
                 if key in seen: continue
                 seen.add(key); todo.append(n)
-                wrong = [w for w in ("FL", "FR", "BR", "BL") if M.COLOUR[M.at(n, M.place(w))] != M.COLOUR[M.at(n, M.place("U" + w))] or M.kind(M.at(n, M.place(w))) != "long edge"]
-                if "FL" in wrong and "FR" in wrong and all(M.kind(M.at(n, M.place(w))) == "long edge" for w in ("FL", "FR", "BR", "BL")): b = n; break
-            if b: break
-    end = M.run("2i 1i 2 1", b); p = M.at(b, M.place("FL"))
-    chain("long-out", "No long edge is at the top, one at the front left is wrong; the recipe takes it out", [
-        cell(b, "Wrong, and none on top", ("Pink: a long edge in a", "wrong place. Hold it at", "the front left."), SEEN2, ["FL"]),
-        cell(end, "It is at the top", ("Now it is one of the", "four cases."), SEEN2, [where(end, p)])], ["2i 1i 2 1"])
+                if all(eye(n, w) for w in ("FL", "FR", "BR", "BL")) and M.COLOUR[M.at(n, M.place("FR"))] == M.COLOUR[M.at(n, M.place("UBL"))]: find = n; break
+            if find: break
+        if find: break
+    p = M.at(find, M.place("FR")); after = M.run(MID_RIGHT, find); assert where(after, p) == "UL"
+    chain("mid-out", "No middle edge is at the top; the one at the front right belongs on the opposite side; the recipe takes it to the top", [
+        cell(find, "Its place is opposite", (f"Pink: {M.COLOUR[p]} middle edge.", "Hold it at the front", "right."), SEEN2, ["FR"]),
+        cell(after, "It is at the top", ("Go on as above.",), SEEN2, ["UL"])], [MID_RIGHT])
+
+
+TOPS = ("UF", "UL", "UB", "UR"); GOOD = {w: M.COLOUR[M.at(second(), M.place(w))] for w in TOPS}
+
+
+def after(top, seq):
+    """The colours of the four places at the top after a recipe; None when another place changes its colour."""
+    st = second(); now = {M.at(st, M.place(w)): c for w, c in top.items()}; new = M.run(seq, st); see = lambda w: now.get(M.at(new, M.place(w)), M.COLOUR[M.at(new, M.place(w))])
+    if any(see(w) != M.COLOUR[M.at(st, M.place(w))] for w in map(M.name, M.EDGES) if w not in TOPS): return None
+    return {w: see(w) for w in TOPS}
 
 
 def last():
-    for name_, seq, way_ in (("last-1", "2 1i 2i 1", [("UF", "UR"), ("UR", "UL"), ("UL", "UF")]), ("last-2", "1i 2 1 2i", [("UF", "UL"), ("UL", "UR"), ("UR", "UF")])):
-        st = M.run(M.inverse(seq), second())
-        chain(name_, "Three end edges of the top are wrong; they go round", [
-            cell(st, "Three wrong", ("The correct one is at", "the back (the tick)."), None, goes=way_, tick="UB"), cell(second(), "Solved")], [seq])
-    step = "2 1i 2i 1"; right = lambda s: [w for w in ("UF", "UL", "UB", "UR") if M.app(M.mul(M.inv(s[M.NUMBER["1"]]), s[M.at(s, M.place(w))]), M.at(s, M.place(w))) == M.at(s, M.place(w))]
-    for k in range(64):                                                  # two rounds after each other leave all four wrong
-        st = second(" ".join([step] * (1 + k % 2) + ["y"] * (k // 2 % 4) + [step] * (1 + k // 8 % 2)))
-        after = M.run(step, st)
-        if not right(st) and len(right(after)) == 1: break
-    else: raise AssertionError
-    turned = after; n = 0
-    while right(turned) != ["UB"]: turned = M.run("y", turned); n += 1
-    last_ = step if M.solved(M.run(step, turned)) else "1i 2 1 2i"; assert M.solved(M.run(last_, turned))
-    w = right(after)[0]
-    cells = [cell(st, "All four wrong", ("From any side.",)), cell(after, "Three wrong", ("The tick: this one is", "correct now."), tick=w)]
-    steps = [step]
-    if n: cells.append(cell(turned, "Correct one at the back", ("Now as above.",), tick="UB")); steps.append("turn it round")
-    chain("last-4", "All four end edges of the top are wrong; after the recipe three are", cells + [cell(M.run(last_, turned), "Solved")], steps + [last_], 4)
+    """By colours alone, as the reader sees them."""
+    st = second(); W = lambda top: [w for w in TOPS if top[w] != GOOD[w]]; before = lambda seq: next(t for t in everything if after(t, seq) == GOOD)
+    everything = [dict(zip(TOPS, t)) for t in __import__("itertools").permutations(GOOD.values())]
+    for name_, seq, way_ in (("last-1", GO_RIGHT, [("UF", "UR"), ("UR", "UL"), ("UL", "UF")]), ("last-2", GO_LEFT, [("UF", "UL"), ("UL", "UR"), ("UR", "UF")])):
+        top = before(seq); assert W(top) == ["UF", "UL", "UR"]
+        chain(name_, "Three edges of the last layer are wrong; they go round", [cell(st, "Three wrong", ("The correct one is at", "the back (the tick)."), None, goes=way_, tick="UB", paint=top), cell(st, "Solved")], [seq])
+    top = next(t for t in everything if len(W(t)) == 4 and len(W(after(t, GO_RIGHT))) == 3)
+    chain("last-4", "All four edges of the last layer are wrong; after the recipe three are", [cell(st, "Four wrong", ("From any side.",), None, paint=top),
+          cell(st, "Three wrong", ("The tick: this one is", "correct now."), None, tick=next(w for w in TOPS if w not in W(after(top, GO_RIGHT))), paint=after(top, GO_RIGHT))], [GO_RIGHT])
+    top = before(SWAP); assert W(top) == ["UF", "UL"]
+    chain("swap-1", "Two neighbours are swapped: the front one and the left one", [cell(st, "Two swapped", ("Hold them at the front", "and on the left."), None, goes=[("UF", "UL")], both=True, paint=top), cell(st, "Solved")], [SWAP])
+    far = next(t for t in everything if after(t, GO_LEFT) == top); assert W(far) == ["UL", "UR"]
+    chain("swap-2", "Two opposite edges are swapped: the left one and the right one", [cell(st, "Two swapped, opposite", ("Hold them on the left", "and on the right."), None, goes=[("UL", "UR")], both=True, paint=far),
+          cell(st, "Now neighbours", ("At the front and on the", "left, as above."), None, goes=[("UF", "UL")], both=True, paint=top), cell(st, "Solved")], [GO_LEFT, SWAP])
 
 
-def two_wrong():
-    st = second(); red_up, red_down = M.at(st, M.place("UL")), M.at(st, M.place("DF")); a, b = M.at(st, M.place("UR")), M.at(st, M.place("UB"))
-    hold = st[M.NUMBER["1"]]; home = lambda w: M.app(M.inv(hold), M.place(w)); new = dict(st)
-    for p, w in ((red_up, "DF"), (red_down, "UL"), (a, "UB"), (b, "UR")): new[p] = M.mul(hold, way(p, home(w)))
-    assert M.COLOUR[red_up] == M.COLOUR[red_down] == "red"
-    chain("two-wrong", "Two end edges of the top look exchanged, and the two red end edges stand out", [cell(new, "Only two look wrong", ("The arrow: these two.", "Pink: the two red end", "edges have the correct", "colour, but they don't", "lie flat."), None, ["UL", "DF"], goes=[("UR", "UB")], both=True)])
+def twins():
+    """What the six moves do: the identical edges of one colour, one above and one below."""
+    st = second(); red = M.at(st, M.place("UL")); low = next(p for p in M.EDGES if p != red and p[1] and M.COLOUR[p] == M.COLOUR[red]); w = where(st, low)
+    chain("twins", "The two identical red edges: one in the last layer, one in the first layer", [cell(st, "Two identical edges", ("Pink: one in the last", "layer, one in the first."), {p for p in M.PIECES if M.COLOUR[p] == M.COLOUR[red]}, ["UL", w], bottom=w not in ("DF",))])
 
 
 def icon():
     f = Fig(64, 64, "Redi Barrel"); f.barrel(32, 32, M.start(), r=22.5); f.save("icon")
 
 
-ALL = [solved, numbers, pieces, one_colour, flat, moves, story, goal_1a, goal_1b, goal_2a, goal_2b, goal_3, twist, place_, lift, looks, bring, out, over, cases_2b, long_out,
-       last, two_wrong, icon]
+ALL = [solved, letters, pieces, one_colour, side, moves, story, goal_1a, goal_1b, goal_2a, goal_2b, goal_3, twist, place_, up, bring, out, over, middle_cases, opposite, last, twins, icon]
 
 
 def one(k): ALL[k]()

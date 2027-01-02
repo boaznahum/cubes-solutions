@@ -7,7 +7,7 @@ const { open, ready, next } = require('./site.cjs'), out = process.argv.slice(2)
   const every = [...new Set([...steps, ...lessons].filter(s => !s.sequence).map(s => s.title))];
   await Promise.all([[390, 664], [320, 568], [375, 553]].flatMap(size => ['en', 'he'].map(lang => [...size, lang])).filter(s => !process.env.ONLY || s.join() === process.env.ONLY).map(async ([w, h, lang]) => {
     const p = await site.page('', { viewport: { width: w, height: h }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }, p => p.route('**/pace.js*', async r => { const a = await r.fetch(); return r.fulfill({ response: a, body: (await a.text()).replace(/^( *(?:turn|wholeTurn|halfTurn|afterTurn|outline|arrow|firstWords|beforeMoves): )[\d.]+/gm, '$130') }); })), found = new Map(); let pages = 0; if (lang === 'he') await p.click('#lang');
-    for (const way of ['beginner', 'advanced']) for (const n of [7]) {
+    for (const way of ['beginner', 'advanced']) for (const n of [11])     /* c12, the hardest: nearly all cases, two swapped edges too */ {
       if (await p.isVisible('#guide')) await p.click('#restart'); await ready(p, n); await p.click(`[data-way=${way}]`); await p.waitForTimeout(60);
       for (let k = 0; k < 90; k++) {
         const r = await p.evaluate(() => {
@@ -17,6 +17,7 @@ const { open, ready, next } = require('./site.cjs'), out = process.argv.slice(2)
           if (getComputedStyle($('bar'), '::before').content !== 'none' || getComputedStyle($('bar')).maskImage !== 'none') l.push('a soft edge at the bar');
           if (box($('cube')).bottom > bar.top + 1) l.push('the cube goes under the bar');
           for (const e of document.querySelectorAll('#guide *')) if (!e.children.length && e.textContent.trim() && e.id !== 'subtitle' && e.tagName !== 'A' && !e.closest('#rolled') && e.checkVisibility() && box(e).height && box(e).bottom > innerHeight + 1) l.push(`below the edge: ${e.textContent.trim()}`);
+          for (const b of document.querySelectorAll('#guide button')) { if (!b.checkVisibility() || !b.textContent.trim()) continue; const g = document.createRange(); g.selectNodeContents(b); const t = g.getBoundingClientRect(), o = box(b); if (t.left < o.left + 2 || t.right > o.right - 2 || t.top < o.top || t.bottom > o.bottom) l.push(`the text goes over the edge of its button: ${b.textContent.trim()}`); }
           return { l, end: JSON.parse(localStorage.getItem('redi-barrel')).at, title: $('title').textContent };
         }); pages++; for (const x of r.l) if (!found.has(x)) { found.set(x, r.title); }
         if (/^(Solved!|פתורה!)$/.test(r.title)) break; await next(p); await p.waitForTimeout(20);

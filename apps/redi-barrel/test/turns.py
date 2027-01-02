@@ -38,7 +38,7 @@ def truth(job):
 def main():
     jobs, asked = [], []
     for i, a in enumerate(M.CORNERS):
-        for way, sign in (("", 1), ("i", -1)):
+        for way, sign in (("", 1), ("'", -1)):
             for j, (st, degrees) in enumerate([(M.start(), d) for d in (0, 30, 60, 90, 120)] + [(mixed(2 * i + (sign < 0)), 15 + 90 * (i % 2))]):
                 jobs.append((st, a, sign * degrees)); asked.append({"how": how(st), "move": name(a) + way, "part": degrees / 120})
     with concurrent.futures.ProcessPoolExecutor() as pool: labels = list(pool.map(truth, jobs, chunksize=2))

@@ -1,10 +1,11 @@
-// The small signs (#266): a tick on each edge that is right, a cross on one that isn't yet (Step 3 alone), and in Step 2 a lock on the first end, which is finished.
+// The small signs (#266): a tick on each edge that is right, a cross on one that isn't yet (Step 3 alone), and in Step 2 a lock on the first layer, which is finished.
 // Each goes with its piece while the barrel turns (#276). What it says changes only when all turns of a page are made. The picture of a sign: ../../shared/signs.js. Without a page: the tests use it too.
 import { PLACES, moved } from './barrel.js';
-/** The corner before an end edge, clockwise, as you look at the upper end: it shows the colour that belongs there. A long edge has its corner above it. */
-export const BEFORE = { UL: 'UFL', UB: 'UBL', UR: 'UBR', UF: 'UFR', FL: 'UFL', FR: 'UFR', BL: 'UBL', BR: 'UBR' };
+import { RIGHT } from './engine.js';
+/** The corner on the right of an edge, as you look at it from outside: it shows the colour that belongs there. A middle edge has its corner above it. */
+export const BESIDE = { ...RIGHT, FL: 'UFL', FR: 'UFR', BL: 'UBL', BR: 'UBR' };
 const TOP = ['UL', 'UB', 'UR', 'UF'], LONG = ['FL', 'FR', 'BL', 'BR'];
-export const right = (b, at) => b.colour(at) === b.colour(BEFORE[at]) && (TOP.includes(at) ? b.shape(at) === 'end edge' && b.flat(at) === 'up' : b.shape(at) === 'long edge');
+export const right = (b, at) => b.colour(at) === b.colour(BESIDE[at]) && b.shape(at) === (TOP.includes(at) ? 'edge' : 'middle edge');
 /** How many of the four pieces of a part are right: for the line at the top. */
 export const count = (stage, b) => ({ '1a': ['UFR', 'UFL', 'UBR', 'UBL'], '2a': ['UFR', 'UFL', 'UBR', 'UBL'] }[stage]?.filter(p => b.flat(p) === 'up').length ?? ({ '1b': TOP, '2b': LONG }[stage]?.filter(p => right(b, p)).length ?? null));
 /** [{at, kind}] for the barrel of this page while nothing of it is turned, or when all of it is. */
