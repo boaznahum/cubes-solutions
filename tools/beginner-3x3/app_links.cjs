@@ -1,7 +1,7 @@
 // The links from the guide's pictures into the app (#219), on a phone: does each open the app at a step, and which one?   NODE_PATH=$(npm root -g) node tools/beginner-3x3/app_links.cjs OUT
-// OUT gets a picture of each page of the app that opens, guide-N.png of each picture of the guide with links, and links.txt. Also: high enough for a finger, not printed, and the reader's way (Beginner) is the same afterwards.
+// Another guide: its folder after OUT, for example 2x2. OUT gets a picture of each page of the app that opens, guide-N.png of each picture of the guide with links, and links.txt. Also: high enough for a finger, not printed, and the reader's way (Beginner) is the same afterwards.
 // Four pages at a time, under a minute. The cases themselves: app_examples.mjs; the addresses without a browser: apps/beginner-3x3/test/link.mjs.
-const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path'), root = path.resolve(__dirname, '../..'), out = process.argv[2];
+const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path'), root = path.resolve(__dirname, '../..'), out = process.argv[2], guide = process.argv[3] || 'beginner-3x3';
 const TYPE = { '.js': 'text/javascript', '.mjs': 'text/javascript', '.html': 'text/html', '.json': 'application/json', '.css': 'text/css', '.svg': 'image/svg+xml' };
 const serve = (q, r) => {
   const f = path.join(root, decodeURIComponent(q.url.split('?')[0]).replace(/\/$/, '/index.html'));
@@ -12,7 +12,7 @@ const serve = (q, r) => {
   fs.mkdirSync(out, { recursive: true });
   const s = http.createServer(serve); await new Promise(r => s.listen(0, r));
   const at = `http://localhost:${s.address().port}/`, b = await chromium.launch(), bad = [], lines = [], phone = { viewport: { width: 390, height: 664 }, hasTouch: true, isMobile: true };
-  const g = await b.newPage(phone); await g.goto(at + 'guides/beginner-3x3/');
+  const g = await b.newPage(phone); await g.goto(at + `guides/${guide}/`);
   const links = await g.$$eval('.inapp a', l => l.map(a => ({ text: a.textContent, href: a.href, high: a.getBoundingClientRect().height })));
   for (const l of links) if (l.high < 40) bad.push(`too low for a finger: ${l.text}`);
   const figs = await g.$$('figure:has(.inapp)');
