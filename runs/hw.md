@@ -1,5 +1,5 @@
 title: hw
-session: 01YRgLpYm78de65kZ4M4DSwV
+session: 01YRgLpbKV71d4GnZf6phYaJ
 effort: medium
 model: claude-opus-5-6
-context: 96401
+context: 102796
