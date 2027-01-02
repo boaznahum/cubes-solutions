@@ -27,7 +27,7 @@ OPT.add_argument("--samples", type=int, default=32)
 OPT.add_argument("--part", help="for the script itself: K/N, draw only these cubes")
 OPT = OPT.parse_args()
 WIDE, HIGH = 1.5, 1.7                                           # the picture of a cube, in sides of the cube
-PIXELS = (600, 680)                                             # 3 for each point of a cube with a side of 133 on a phone
+PIXELS = (780, 884)                                             # 3 for each point of the biggest cube on a phone, with a side of 170
 LOOK = b"".join(open(os.path.join(*p), "rb").read() for p in ((GUIDE, "look.json"), (HERE, "cube3d.py")))
 
 

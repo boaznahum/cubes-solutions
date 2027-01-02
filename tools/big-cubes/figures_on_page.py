@@ -12,6 +12,7 @@ LIST = [  # picture, words in the line before it (the figure stands after that l
     ('pieces', 'no centre piece is fixed', 'Grey: the other pieces.'),
     ('turns', 'On many other pages a small', "In colour: what turns. The arrow: which way, without a <code>'</code>."),
     ('story', '<strong>Then it is a 3x3.</strong>', 'The whole way, on one 4x4. The last arrow is the 3x3 guide.'),
+    ('three', 'Only three pieces change places. So you can', 'A solved 4x4. Pink: the three places. The arrows: where their pieces go. Everything else stays.'),
     ('commutator', 'Do the same eight turns two more times', 'Pink: the white piece. Cyan: where it goes. The bottom is drawn below the cube, seen through it.'),
     ('centres-goal', '<strong>Matters:</strong> the centre pieces.', "The goal. Grey: doesn't matter. The three hidden sides are drawn beside the cube."),
     ('centre-row', 'The row comes up, the front turns', 'Pink: the blue row. Cyan: the white row that it replaces.'),
@@ -33,6 +34,7 @@ LIST = [  # picture, words in the line before it (the figure stands after that l
     ('edge-three', 'In the first one A is', 'The first one, on a solved 4x4. Pink: one of the three pieces. Cyan: where it goes.'),
     ('last-goal', '<strong>Matters:</strong> the centres and the ten finished edges.', 'The goal: the front left and the front right match too.'),
     ('last-two', 'it repairs both edges at once', '4x4, the last two edges.'),
+    ('last-two-5', '<strong>From the 5x5 up</strong> go on', '5x5, the last two edges. Pink: the piece. Cyan: where it belongs.'),
     ('flipped-goal', 'and that some edges open again', 'The goal: every edge matches.'),
     ('flipped', 'Third layer: the same with', "5x5. Pink: the pieces that don't match the middle of their edge."),
     ('flipped-clean', "r U2 r' U2 F2 r2 F2</pre>", '5x5. Pink: the two pieces that turn round.'),
@@ -57,7 +59,7 @@ def main(version):
         high = float(re.search(r'viewBox="0 0 \S+ (\S+)"', G.FILES[name])[1])
         if high > 560 and not lines[at - 1].startswith((BACK, '  <h2')): new.insert(0, BACK + '<!-- before a high one -->')   # on a phone nearly a screen
         lines[at:at] = new; at += len(new)
-    left = {k.replace('-wide', '') for k in G.FILES} - {n for n, _, _ in LIST} - {'icon'}; assert not left, ('not on the page', left)
+    left = {k.replace('-wide', '') for k in G.FILES if not k.startswith(('cheat-', 'bw/'))} - {n for n, _, _ in LIST} - {'icon'}; assert not left, ('not on the page', left)
     open(path, 'w', encoding='utf-8').write('\n'.join(lines)); print(len(LIST), 'figures on the page')
 
 

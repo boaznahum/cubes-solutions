@@ -25,9 +25,9 @@ def iso(x, y, z): return (x - z) * 0.7071, (x + z) * 0.4082 - y * 0.8165     # s
 class Cell:
     """moves: the cube is a solved one after these. show: the kinds of pieces in colour, or a function (cube, number of a sticker) -> bool.
     pink, cyan: names of places, as in model.py ('F(2,3)', 'FL.2'). hidden: the hidden faces that matter. then: the moves to the next cell."""
-    def __init__(s, n, moves='', show=ALL, pink=(), cyan=(), hidden='', text='', then='', arrows=(), front=True):
+    def __init__(s, n, moves='', show=ALL, pink=(), cyan=(), hidden='', text='', then='', arrows=(), front=True, go=(), bw=False, free=False):
         s.n, s.moves, s.cube = n, moves, Cube(n).play(moves)
-        s.show, s.pink, s.cyan, s.hidden, s.text, s.then, s.arrows, s.front = show, pink, cyan, hidden, text, then, arrows, front
+        s.show, s.pink, s.cyan, s.hidden, s.text, s.then, s.arrows, s.front, s.go, s.bw, s.free = show, pink, cyan, hidden, text, then, arrows, front, go, bw, free
     def colour(s, i):
         c = s.cube; j = c.state[i]
         on = s.show(c, i) if callable(s.show) else c.kind(i) in s.show
@@ -79,13 +79,38 @@ body = body_flat
 HIDDEN = {'D': 'bottom', 'L': 'left', 'B': 'back'}
 
 
+LETTER = {'U': 'Y', 'D': 'W', 'F': 'B', 'B': 'G', 'R': 'R', 'L': 'O'}
+
+
+def body_bw(c, x, y, s):
+    """The cube for a black-and-white printer: the letter of its colour on each piece that matters, grey for the others. With its hidden faces"""
+    o = []
+    for i, (p, f) in enumerate(c.cube.places):
+        h = next(k for k in FACES if FACES[k] == f)
+        if f[1] < 0 and h not in c.hidden: continue
+        q = [(x + a * s, y + b * s) for a, b in sticker(c.n, p, f, AWAY if f[1] < 0 else 0)]; k = c.colour(i)
+        o.append(f'<path d="{soft(q, .14)}" fill="{"#c9c9c9" if k == "grey" else "#ffffff"}" stroke="#222222" stroke-width="1.2"/>')
+        if k != 'grey':
+            size = s / c.n * .58; a, b = sum(u for u, _ in q) / 4, sum(v for _, v in q) / 4
+            o.append(f'<text x="{a:.1f}" y="{b + size * .36:.1f}" font-size="{size:.1f}" text-anchor="middle" style="fill:#000000;font-weight:600">{LETTER[k]}</text>')
+    return ''.join(o)
+
+
+def middle(c, name, beside=''):
+    """Where the arrow of a place begins or ends: a sticker of it that is drawn, if it can be on the face beside"""
+    see = [(h, sticker(c.n, p, f, AWAY if f[1] < 0 else 0)) for i, (p, f) in enumerate(c.cube.places) if c.cube.name(i) == name
+           for h in [next(k for k in FACES if FACES[k] == f)] if f[1] > 0 or h in c.hidden]
+    q = dict(see).get(beside) or see[0][1]
+    return sum(a for a, _ in q) / 4, sum(b for _, b in q) / 4
+
+
 def draw(c, x, y, s):
     o = []
-    for h in c.hidden:                                  # behind the cube
+    for h in '' if c.bw else c.hidden:                  # behind the cube
         for i, (p, f) in enumerate(c.cube.places):
             if f == FACES[h]:
                 o.append(f'<path d="{soft([(x + a * s, y + b * s) for a, b in sticker(c.n, p, f, AWAY)], .14)}" fill="{COLOUR[c.colour(i)]}" stroke="#55524b" stroke-width="1"/>')
-    o.append(body(c, x, y, s))
+    o.append((body_bw if c.bw else body)(c, x, y, s))
     for h in c.hidden:
         a, b, turn = {'D': (-0.44 - 3 / s, 0.64 + 0.8165 * AWAY + 6 / s, 30), 'L': (-0.7071 * (0.5 + AWAY), 0.4082 * (0.5 - AWAY) + 0.36, -30), 'B': (0.7071 * (0.5 + AWAY), 0.4082 * (0.5 - AWAY) + 0.36, 30)}[h]
         px, py = x + a * s, y + b * s
@@ -93,7 +118,7 @@ def draw(c, x, y, s):
     if c.front:
         px, py = x - 0.37 * s, y + 0.695 * s
         o.append(f'<text class="q" x="{px:.0f}" y="{py:.0f}" font-size="14" text-anchor="middle" transform="rotate(30 {px:.0f} {py:.0f})">front</text>')
-    for names, colour in ((c.cyan, CYAN), (c.pink, PINK)):
+    for names, colour, more in ((c.cyan, '#000000' if c.bw else CYAN, ' stroke-dasharray="5 3.5"' if c.bw else ''), (c.pink, '#000000' if c.bw else PINK, '')):
         for name in names:
             hit = [(p, f) for i, (p, f) in enumerate(c.cube.places) if c.cube.name(i) == name]
             assert hit, ('no such place', c.n, name)
@@ -101,13 +126,20 @@ def draw(c, x, y, s):
             assert seen, ('this place cannot be seen: a hidden face is missing', c.n, name)
             for p, f in seen:
                 path = soft([(x + a * s, y + b * s) for a, b in sticker(c.n, p, f, AWAY if f[1] < 0 else 0, .07)], .2)
-                o.append(f'<path d="{path}" fill="none" stroke="#fff" stroke-width="6.5"/><path d="{path}" fill="none" stroke="{colour}" stroke-width="4"/>')
+                o.append(f'<path d="{path}" fill="none" stroke="#fff" stroke-width="6.5"/><path d="{path}" fill="none" stroke="{colour}" stroke-width="4"{more}/>')
     for points in c.arrows:                             # a way through places (right, up, front), in cubes of the size 1 from the middle
         q = [(x + a * s, y + b * s) for a, b in (iso(*v) for v in points)]
         (a, b), (e, f) = q[-2:]; w = math.atan2(f - b, e - a); tip = lambda k, r: f'{e + r * math.cos(w + k):.1f},{f + r * math.sin(w + k):.1f}'
         line = 'M' + 'L'.join(f'{u:.1f} {v:.1f}' for u, v in q)
         o.append(f'<path d="{line}" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><polygon points="{tip(0, 17)} {tip(2.2, 15)} {tip(-2.2, 15)}" fill="#fff" stroke="#fff" stroke-width="4"/>'
                  f'<path d="{line}" fill="none" stroke="{PURPLE}" stroke-width="5.5" stroke-linejoin="round"/><polygon points="{tip(0, 15)} {tip(2.2, 12)} {tip(-2.2, 12)}" fill="{PURPLE}"/>')
+    for start, end, *bow in c.go:                           # a bowed arrow from a piece to the place where it goes
+        (a, b), (e, f) = [(x + u * s, y + v * s) for u, v in (middle(c, start, 'F'), middle(c, end, 'F'))]; far = math.hypot(e - a, f - b); ink = '#000000' if c.bw else PURPLE
+        bow = bow[0] if bow else -.16 if 'D' in c.hidden else .16; off = s / c.n * .36      # past the word "front"; the letters on both stickers stay free
+        mx, my = (a + e) / 2 + (f - b) * bow, (b + f) / 2 - (e - a) * bow; w = math.atan2(my - b, mx - a); a, b = a + off * math.cos(w), b + off * math.sin(w); w = math.atan2(f - my, e - mx)
+        u, v = e - (off + 9) * math.cos(w), f - (off + 9) * math.sin(w); line = f'M{a:.1f} {b:.1f}Q{mx:.1f} {my:.1f} {u:.1f} {v:.1f}'
+        tip = ' '.join(f'{u + r * math.cos(w + k):.1f},{v + r * math.sin(w + k):.1f}' for k, r in ((0, 12), (2.2, 9), (-2.2, 9)))
+        o.append(f'<path d="{line}" fill="none" stroke="#fff" stroke-width="8"/><polygon points="{tip}" fill="#fff" stroke="#fff" stroke-width="5"/><path d="{line}" fill="none" stroke="{ink}" stroke-width="4"/><polygon points="{tip}" fill="{ink}"/>')
     return ''.join(o)
 
 
@@ -125,10 +157,18 @@ def words(text, x, y, size, width, cls=''):
     return ''.join(f'<text{f" class=\"{cls}\"" if cls else ""} x="{x:.0f}" y="{y + (k + 1) * size * 1.25 - 3:.0f}" font-size="{size}" text-anchor="middle">{html.escape(t, quote=False)}</text>' for k, t in enumerate(lines)), len(lines) * size * 1.25
 
 
+def at_home(cells):
+    """Every marked piece belongs at the marked place. (Not for a picture on a solved cube, and not where the hole has moved: free)"""
+    for c in cells:
+        if c.pink and c.cyan and not c.free:
+            solved = Cube(c.n); homes = {solved.name(j) for i, j in enumerate(c.cube.state) if c.cube.name(i) in c.pink}
+            assert homes == set(c.cyan), ('the marked piece belongs elsewhere', c.n, c.pink, homes, c.cyan)
+
+
 def chain(name, label, cells, side=None, per_row=None, flow=True):
     """A row of cells with the moves between them. side: the length of a cube's side on a phone, in points of a picture 360 wide.
     flow: the cells follow each other, with an arrow between them on a phone"""
-    boxes = [c.box() for c in cells]
+    at_home(cells); boxes = [c.box() for c in cells]
     l, t, r, b = min(q[0] for q in boxes), min(q[1] for q in boxes), max(q[2] for q in boxes), max(q[3] for q in boxes)
     s = side or min(170, 344 / (r - l))
     # a phone: one below the other
@@ -148,13 +188,15 @@ def chain(name, label, cells, side=None, per_row=None, flow=True):
     need = max([0] + [max(len(part) for part in lines_of(c.then)) * 9.6 + 16 for c in cells[:-1] if c.then])
     gap = max(gap, need)
     if per * cw + gap * (per - 1) > 880: cw = (880 - gap * (per - 1)) / per; s = cw / (r - l)
+    rows = math.ceil(len(cells) / per); s = min(s, (760 - 80 * rows) / rows / (b - t)); cw = (r - l) * s      # not higher than a computer's screen
     for start in range(0, len(cells), per):
-        row = cells[start:start + per]; high = max([words(c.text, 0, 0, 15, cw + gap * .6)[1] for c in row if c.text] + [0])
+        room = min(cw + gap * .6, 880 - (per - 1) * (cw + gap))      # so that the words of the first and the last cube stay in the picture
+        row = cells[start:start + per]; high = max([words(c.text, 0, 0, 15, room)[1] for c in row if c.text] + [0])
         if start and cells[start - 1].then:             # the moves from the last cube of the row above
             last = cells[start - 1].then; o.append(f'<path class="a" d="M14 {y - 4:.0f}V{y + 12:.0f}" stroke="{PURPLE}" stroke-width="3.5"/><path class="h" d="M6 {y + 10:.0f}h16l-8 11z" fill="{PURPLE}"/><text class="m" x="32" y="{y + 14:.0f}" font-size="16">{html.escape(last, quote=False)}</text>'); y += 30
         for k, c in enumerate(row):
             x = k * (cw + gap)
-            if c.text: o.append(words(c.text, x + cw / 2 , y, 15, cw + gap * .6)[0])
+            if c.text: o.append(words(c.text, x + cw / 2, y, 15, room)[0])
             o.append(draw(c, x - l * s, y + high + 6 - t * s, s))
             if c.then and k < len(row) - 1:
                 my = y + high + 6 + (-t) * s; mx = x + cw + gap / 2
@@ -224,8 +266,12 @@ def story():
 
 
 def part1():
+    ring = ('D(2,3)', 'F(2,3)', 'D(3,3)')
+    go = tuple((a, follow(4, '', [C4], a)[1]) for a in ring); assert [b for _, b in go] == [*ring[1:], ring[0]], go
+    chain('three', 'A solved 4x4 with three arrows: the piece at the front left of the bottom centre goes to the upper left of the front centre, that one to the front right of the bottom centre, and that one to the first place',
+          [Cell(4, pink=ring, hidden='D', go=[(*g, bow) for g, bow in zip(go, (-.1, .3, 1.9))])])
     chain('commutator', "A solved 4x4, and after each part of l' F r F' l F r' F': a white piece comes to the front, goes to the top, the column goes back, and the white piece comes back to the front",
-          steps(4, '', ["l'", "F r F'", "l", "F r' F'"], 'D(2,3)', 'F(2,3)', hidden='D', texts=['the white piece to follow, and where it will go', 'it comes up, with its whole column',
+          steps(4, '', ["l'", "F r F'", "l", "F r' F'"], 'D(2,3)', 'F(2,3)', hidden='D', free=True, texts=['the white piece to follow, and where it will go', 'it comes up, with its whole column',
                 'it goes aside, to the top', 'the column goes back without it', 'it comes back: three pieces have changed places']), side=108, per_row=3)
 
 
@@ -254,7 +300,7 @@ def quarters():
     """Fronts from 4x4 to 7x7: in each place of the upper left quarter the two layers"""
     first, second = {2: 'l', 3: '3L'}, {2: 'r', 3: '3R'}
     def front(n, x, y, w):
-        u = w / n; o = [f'<text x="{x + w / 2:.0f}" y="{y - 8:.0f}" font-size="16" text-anchor="middle">{n}x{n}</text><rect x="{x - 2}" y="{y - 2}" width="{w + 4}" height="{w + 4}" rx="4" fill="#26252a"/>']
+        u = w / n; o = [f'<text x="{x + w / 2:.0f}" y="{y - 8:.0f}" font-size="16" text-anchor="middle">{n}x{n}, front</text><rect x="{x - 2}" y="{y - 2}" width="{w + 4}" height="{w + 4}" rx="4" fill="#26252a"/>']
         for a in range(1, n + 1):
             for k in range(1, n + 1):
                 hole = 2 <= a <= n // 2 and 2 <= k <= (n + 1) // 2; inner = 1 < a < n and 1 < k < n
@@ -273,7 +319,7 @@ def pairs(name, n, seqs, piece, goal, hidden='L', texts=None, label='', per_row=
     """The moves from a cube on which they finish the edge at front left"""
     st = inverse(' '.join(seqs)); assert follow(n, st, seqs, piece)[-1] == goal, (name, follow(n, st, seqs, piece))
     cells = steps(n, st, seqs, piece, goal, show=PAIRED, hidden=hidden, texts=texts or [''] * (len(seqs) + 1))
-    for k, place in (hole or {}).items(): cells[k].cyan = place     # the hole has moved with its layer
+    for k, place in (hole or {}).items(): cells[k].cyan, cells[k].free = place, True     # the hole has moved with its layer
     chain(name, label, cells, per_row=per_row)
     return Cube(n).play(st)
 
@@ -281,7 +327,7 @@ def pairs(name, n, seqs, piece, goal, hidden='L', texts=None, label='', per_row=
 def part3():
     chain('edges-goal', 'The goal: the pieces of each edge match; the corners are grey', [Cell(4, show=PAIRED, hidden='LBD')])
     chain('edge-bring', "The edge with the missing piece is at the top back. After U R' it is at the front right; the edge at front left has stayed",
-          steps(4, inverse(f"U R' {PAIR}"), ['U', "R'"], 'UB.3', 'FL.2', show=PAIRED, hidden='LB'))
+          steps(4, inverse(f"U R' {PAIR}"), ['U', "R'"], 'UB.2', 'FL.2', show=PAIRED, hidden='LB'), per_row=2)
     pairs('edge-pair', 4, ['d', FLIP, "d'"], 'FR.3', 'FL.2', texts=['the piece at the front right, and its place', 'slice: the hole is next to the piece', 'flip: the edge at the front right is turned round', 'slice back: the piece is in its place'],
           label="4x4: before, and after each part of d, R F' U R' F, d'", per_row=2, hole={1: ('FR.2',), 2: ()})
     chain('edge-flip', "4x4, before and after R F' U R' F: the edge at the front right is turned round, and the colours in front are the same",
@@ -296,13 +342,18 @@ def part3():
     assert see('FL.2') == {'F': see('FL')['L'], 'L': see('FL')['F']}, 'the piece must be turned round'
     seq = "U R U' l' U R' U' l"; three = ('UF.2', 'FR.3', 'UB.2')
     chain('edge-three', "4x4, solved, and after U R U' l' U R' U' l: the piece from the top front is at the front right, two others have moved on",
-          [Cell(4, '', PAIRED, pink=three[:1], cyan=three[1:2], hidden='B', then=seq), Cell(4, seq, PAIRED, pink=three[1:2], hidden='B')])
+          [Cell(4, '', PAIRED, pink=three[:1], cyan=three[1:2], hidden='B', then=seq, free=True), Cell(4, seq, PAIRED, pink=three[1:2], hidden='B')])
 
 
 def part4():
     chain('last-goal', 'The goal: the last two edges match too, so all twelve do; the corners are grey', [Cell(4, show=PAIRED, hidden='L')])
     pairs('last-two', 4, [FLIP, PAIR], 'FR.2', 'FL.2', texts=['two edges are open, and the colours in front are different', 'now they are the same', 'both edges are done'],
           label="4x4, two edges open: first the flip alone, then d R F' U R' F d'. Both edges are done")
+    low = f"u' {FLIP} u"; st = inverse(f'{PAIR} {low}'); assert Cube(5).play(st).broken() == ['FL', 'FR']
+    for a, b, s in (('FR.4', 'FL.2', st), ('FR.2', 'FL.4', f'{st} {PAIR}')): assert follow(5, s, [PAIR if a == 'FR.4' else low], a)[1] == b
+    chain('last-two-5', f"5x5, two edges open, the colours in front are the same: first {PAIR}, then {low}. Both edges are done",
+          [Cell(5, st, PAIRED, pink=('FR.4',), cyan=('FL.2',), hidden='L', text='the upper piece first', then=PAIR),
+           Cell(5, f'{st} {PAIR}', PAIRED, pink=('FR.2',), cyan=('FL.4',), hidden='L', text='then the lower one', then=low), Cell(5, '', PAIRED, hidden='L', text='both edges are done')])
 
 
 def wrong(n, moves):
@@ -326,7 +377,27 @@ def part5():
 
 
 def part6():
-    chain('sizes', 'The centres in colour on a 4x4, 5x5, 6x6 and 7x7', [Cell(n, show=CENTRES, text=f'{n}x{n}', front=False) for n in (4, 5, 6, 7)], side=120, per_row=4, flow=False)
+    chain('sizes', 'The centres in colour on a 4x4, 5x5, 6x6 and 7x7', [Cell(n, show=CENTRES, text=f'{n}x{n}') for n in (4, 5, 6, 7)], side=120, per_row=4, flow=False)
+
+
+def sheets():
+    """The pictures of the two cheat sheets: one cube for each sequence, as it is before the moves"""
+    def one(name, n, seq, pink, cyan, show=CENTRES, hidden='D', label='', start=None):
+        st = inverse(seq) if start is None else start
+        if cyan: assert [follow(n, st, [seq], a)[1] for a in pink] == list(cyan), (name, [follow(n, st, [seq], a) for a in pink])
+        for bw in (False, True):
+            two = lambda c, i: c.kind(i) == 'centre' or c.kind(i) in EDGES and c.name(i)[:2] in ('FL', 'FR')      # fewer letters: only the two edges
+            c = Cell(n, st, two if bw and hidden == 'L' else show, pink=pink, cyan=cyan, hidden=hidden, go=tuple(zip(pink, cyan)), bw=bw); at_home([c]); l, t, r, b = c.box(); s = 150
+            write(('bw/' if bw else 'cheat-') + name, label, (r - l) * s + 8, (b - t) * s + 8, draw(c, 4 - l * s, 4 - t * s, s))
+    go = ': the marked piece goes to the marked place in front'
+    one('row', 4, "l' F2 l", ('D(2,2)', 'D(2,3)'), ('F(3,3)', 'F(3,2)'), label='4x4: a row at the bottom goes to the front')
+    one('one', 4, C4, ('D(2,3)',), ('F(2,3)',), label='4x4, from the bottom' + go)
+    one('middle', 5, C5M, ('D(2,3)',), ('F(2,3)',), label='5x5, from the bottom' + go)
+    one('top', 4, "l F r' F' l' F r F'", ('U(2,2)',), ('F(2,3)',), hidden='', label='4x4, from the top' + go)
+    one('flip', 4, FLIP, ('FR.2',), (), PAIRED, 'L', '4x4: the edge at the front right has other colours in front than the one at the front left', inverse(f'{FLIP} {PAIR}'))
+    for name, n, k, s in (('pair', 4, 2, 'd'), ('low', 5, 4, "u'"), ('third', 6, 3, '3D')):
+        one(name, n, f'{s} {FLIP} {inverse(s)}', (f'FR.{n + 1 - k}',), (f'FL.{k}',), PAIRED, 'L', f'{n}x{n}: the marked piece goes from the front right to the front left')
+    one('last', 5, CLEAN, ('UF.2', 'UF.4'), (), PAIRED, '', '5x5: one edge left, at the top front; the two pieces next to the corners are turned round', CLEAN)
 
 
 def icon():
@@ -334,11 +405,11 @@ def icon():
     FILES['icon'] = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">{o}</svg>\n'
 
 
-PICTURES = (icon, notation, story, part1, part2, part3, part4, part5, part6)
+PICTURES = (icon, notation, story, part1, part2, part3, part4, part5, part6, sheets)
 
 
 def main(folder=os.path.join(HERE, 'img')):
-    os.makedirs(folder, exist_ok=True)
+    os.makedirs(os.path.join(folder, 'bw'), exist_ok=True)
     for f in PICTURES: f()
     for name, svg in FILES.items():
         with open(os.path.join(folder, name + '.svg'), 'w', encoding='utf-8') as out: out.write(svg)
