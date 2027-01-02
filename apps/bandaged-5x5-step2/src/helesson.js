@@ -57,7 +57,7 @@ export const EXACT_L = {
   'Now the same moves, until this corner has white on top too.': 'עכשיו אותם סיבובים, עד שגם בפינה הזאת הלבן למעלה.',
   'White is not on top yet: the same moves once more.': 'הלבן עוד לא למעלה: אותם סיבובים עוד פעם.',
   'The yellow side is back.': 'הצד הצהוב חזר.',
-  'One last turn of the top, and the 3x3 is solved.': 'עוד סיבוב אחרון של השכבה העליונה, וה-3x3 פתורה.',
+  'One last turn of the top, and the 3x3 is solved.': 'עוד סיבוב אחרון למעלה, וה-3x3 פתורה.',
   'Now some side edges are wrong again. That is normal.': 'עכשיו כמה צלעות צד שוב לא נכונות. זה בסדר גמור.',
   'And this time all white edges come right.': 'והפעם כל הצלעות הלבנות מסתדרות.',
 };

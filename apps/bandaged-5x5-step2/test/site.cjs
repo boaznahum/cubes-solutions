@@ -64,6 +64,7 @@ exports.scrambled = p => p.evaluate(async () => {
 });
 /** Next, until the page has nothing more to say: {title, colours: the cube at the end, steps}. way: quick = Advanced, learn = Step by step, null = as it is */
 exports.toTheEnd = async (p, way = 'quick') => {
+  await p.waitForTimeout(300); const skip = p.locator('#beside button', { hasText: /^(Skip intro|לדלג על ההיכרות)$/ }); if (await skip.count() && await skip.first().isVisible()) { await skip.first().click(); await p.waitForTimeout(300); }      // a new cube begins with the introduction (#230)
   if (way) await p.click(`[data-way=${way}]`);
   return p.evaluate(async key => {
     const $ = id => document.getElementById(id), keep = () => JSON.parse(localStorage.getItem(key)), t0 = performance.now(); let still = 0;
