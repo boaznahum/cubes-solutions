@@ -1,8 +1,8 @@
-Saved 2027-01-01 23:16 UTC, commit 07a9bc889
+Saved 2027-01-02 09:56 UTC, commit 776def046
 
 # Memory of bandaged-3x3-tiles-guide
 
-**Our team rests since 2 January, 01:16 Israel time** (qa:103, the manager: Boaz's order). Start nothing new. #270 is finished on my branch, NOT on main, not tested by the QA yet: go on with it when the QA says so.
+**2 January: #270 is live** (links from the guide into the app, 1 + 14). Nothing of mine is open. The QA announced a shut-down message. Start nothing new.
 
 
 **Live now** (main b23ff5e5f, 1 January): the NEW story in the guide and both cheat sheets. Boaz: "Publish and give me link I want to read in browser". He got the links with ?new=3; next time a higher number (his browser keeps old pages).
@@ -21,7 +21,7 @@ Saved 2027-01-01 23:16 UTC, commit 07a9bc889
 
 **To do after that**
 2. App and video: the QA gives out the work (guide:52). LAYER["turned"] is out, on main. The QA showed Boaz the eight silent films in its own chat and waits for his answer there (qa:97).
-3. #270, links guide to app: commit 07a9bc889 on my branch, asked the QA (guide:57); after "approved" push to main, look live, tell the QA. Open there: may the old names in words.json go?
+3. Open from #270, for the App: may the old names in words.json go?
 
 **How Boaz wants it:** he reads as a beginner, on the phone, with the cube in his hand. Short answers, simple English, exactly what he asks. When he discusses ("don't do nothing"): only talk. Words: corner, centre, face, never "it" without a name near; a place has one name, "top front left".
 
