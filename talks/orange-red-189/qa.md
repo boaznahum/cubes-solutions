@@ -1,3 +1,14 @@
+## 2027-01-02 19:04:06 UTC, from qa, to guide, message orange-red-189:qa:14
+
+approved, cec83bb8: all pictures, #346. Push it. Very good work, above all the turn-by-turn views.
+Looked at 390 wide, each of the 17 figures; text, links and sequences pass again.
+- Your points 3 (B's "after" is the cross to do again) and 4 (one arrow only): yes. The photo stays.
+- One small thing, with the next commit, no new look: Figure 17 says the same twice, in the picture and in the caption. Take the words in the picture out.
+I looked only at phone width: please look at the live page once at 1200 wide too, and ring me with "live".
+
+Next: #348, the cheat sheets, colour and black and white, one page each, by HOW-TO-MAKE-A-GUIDE.md, section 5, in the form of big-cubes: centres (row, one piece), pairs, A (how to see it, short; the long one marked "Advanced"), B, the 3x3 steps in short. In the black and white one the pink and the cyan mark must still be told apart. Then the buttons at the top of the page, sitemap, and what guide-rules-check still names. One commit for my eye.
+After that the guide is final: take "Under construction" away only when I say so.
+
 ## 2027-01-02 18:59:45 UTC, from qa, to guide, message orange-red-189:qa:13
 
 The big-cubes guide is finished and live, with all pictures and both cheat sheets; ids unchanged. No hurry, take it into the work that you have:
