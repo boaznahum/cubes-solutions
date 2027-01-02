@@ -21,10 +21,10 @@ export function travel(place, moves) {
 
 const cyanOf = marks => (marks || []).filter(m => m.colour === 'cyan'), noCyan = marks => (marks || []).filter(m => m.colour !== 'cyan'), plain = l => l.map(({ still, ...m }) => m), whole = m => 'xyz'.includes(m[0]);
 const names = m => [...new Set(m.place.split(' ').flatMap(id => (m.place.includes(' ') ? [id] : pieceOf(id))))].sort().join();
-/** The steps, from n on, that are one row of moves: all turns of its sequence, its other parts, and in step 1 the single turns of one case. */
+/** The steps, from n on, that are one row of moves: all turns of its sequence, and its other parts. */
 function rowAt(steps, n) {
   const s = steps[n], row = [s]; let left = s.sequence.length - s.turn.length;
-  for (let t = steps[n + 1]; t?.sequence && t.turn.length && (left > 0 || t.more && !t.at || s.place?.part === 1 && s.sequence.length === 1 && t.place?.id === s.place.id); t = steps[n + row.length]) { if (left <= 0) left = t.sequence.length; left -= t.turn.length; row.push(t); }
+  for (let t = steps[n + 1]; t?.sequence && t.turn.length && (left > 0 || t.more); t = steps[n + row.length]) { if (left <= 0) left = t.sequence.length; left -= t.turn.length; row.push(t); }
   return row;
 }
 /** The steps, with the cyan outline that is on the page when a turn begins on every turn of it. */

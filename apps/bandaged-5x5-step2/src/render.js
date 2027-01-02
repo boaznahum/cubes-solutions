@@ -96,9 +96,10 @@ export function solid(S, tiles, pairs, marks, t) {
   for (let l = -2; l < 3; l++) { const h = [2.45, 2.45, 2.45], p = [0, 0, 0]; h[axis] = .49; p[axis] = l; S.put(S.shape('slab' + axis, () => box(h, .05)), LIN.body, p, { turn: turnOf(p) }); }
   for (const m of marks) for (const pair of m.tiles) { const turn = m.still ? ONE : turnOf(PLACE[pair[0]]); if (seen(SPIN[pair[0]], turn)) outline(S, m, pair, false, { turn }); }
 }
-/** The three hidden faces: plates that float beside the cube, seen from inside, as if through the cube. */
-export function floating(S, tiles, marks) {
-  for (const [a, b, colour] of tiles) if (hidden(a)) sticker(S, LIN[colour], a, b, true);
-  for (const n of [[-1, 0, 0], [0, 0, -1], [0, -1, 0]]) S.put(S.shape('plate', () => box([2.5, 2.5, .06], .05)), LIN.body, n.map(v => v * (2.5 + OUT + .06)), { spin: facing(n.map(v => -v), n[1] ? [1, 0, 0] : [0, 1, 0]) });
-  for (const m of marks) for (const pair of m.tiles) if (hidden(pair[0])) outline(S, m, pair, true);
+/** The hidden faces, or only some of them: plates that float beside the cube, seen from inside, as if through the cube. */
+export function floating(S, tiles, marks, faces = 'LBD') {
+  const there = id => hidden(id) && faces.includes(id[0]);
+  for (const [a, b, colour] of tiles) if (there(a)) sticker(S, LIN[colour], a, b, true);
+  for (const n of [...faces].map(f => SPIN[f + '33'])) S.put(S.shape('plate', () => box([2.5, 2.5, .06], .05)), LIN.body, n.map(v => v * (2.5 + OUT + .06)), { spin: facing(n.map(v => -v), n[1] ? [1, 0, 0] : [0, 1, 0]) });
+  for (const m of marks) for (const pair of m.tiles) if (there(pair[0])) outline(S, m, pair, true);
 }
