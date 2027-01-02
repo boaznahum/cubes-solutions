@@ -98,8 +98,8 @@ The numbers belong to the places, not to the pieces.|When you turn the whole bar
 Step 1, slowly.|This is the barrel of our story.
 שלב 1, לאט.|זאת החבית מהסיפור שלנו.
 
-Goal: the four corners at the top lie flat.|All the edges don't matter yet, so they are grey.
-המטרה: ארבע הפינות למעלה שוכבות שטוח.|כל הצלעות עוד לא חשובות, ולכן הן אפורות.
+Goal: the four corners at the top lie flat.|The edges don't matter yet, so they are grey.
+המטרה: ארבע הפינות למעלה שוכבות שטוח.|הצלעות עוד לא חשובות, ולכן הן אפורות.
 
 This corner lies flat already: its flat side is on top.
 הפינה הזאת כבר שוכבת שטוח: הצד השטוח שלָהּ למעלה.
@@ -111,7 +111,7 @@ The other one is at the back. Turn the whole barrel,|until this corner is number
 השנייה נמצאת מאחור. מסובבים את כל החבית,|עד שהפינה הזאת היא מספר 1. ושוב סיבוב אחד.
 
 All four lie flat.
-כל הארבע שוכבות שטוח.
+כל ארבע הפינות שוכבות שטוח.
 
 We fill one place after the other.|Hold the place to fill at the top left.
 ממלאים מקום אחרי מקום.|מחזיקים את המקום שרוצים למלא למעלה משמאל.
@@ -201,7 +201,7 @@ Turn the whole barrel until this edge is at the top left.|The same four turns ta
 מסובבים את כל החבית עד שהצלע הזאת למעלה משמאל.|אותם ארבעה סיבובים מוציאים אותָהּ.
 
 Turn the barrel back, with the place to fill at the top left.
-מסובבים את החבית בחזרה, כשהמקום למילוי למעלה משמאל.
+מסובבים את החבית בחזרה, כשהמקום שרוצים למלא למעלה משמאל.
 
 Bring the edge to the launch position, and take it up.
 מביאים את הצלע לעמדת הזינוק, ומעלים אותָהּ.
@@ -248,7 +248,7 @@ Green is home. The recipe moves only three edges.|The first end and the corners 
 הירוקה במקום שלָהּ. המתכון מזיז רק שלוש צלעות.|הקצה הראשון והפינות כמו קודם.
 
 Now the yellow one. We turn its corners to the front left,|and the edge is at the top left. No recipe begins there.
-עכשיו הצהובה. מביאים את הפינות שלָהּ לקדימה משמאל,|והצלע למעלה משמאל. אין מתכון שמתחיל משם.
+עכשיו הצהובה. מסובבים עד שהפינות שלָהּ מקדימה משמאל,|והצלע אז למעלה משמאל. אין מתכון שמתחיל משם.
 
 So turn on, until the yellow corners are at the front right.|Now the edge is at the top in front.
 אז ממשיכים לסובב, עד שהפינות הצהובות מקדימה מימין.|עכשיו הצלע למעלה מקדימה.
@@ -263,7 +263,7 @@ Do 1i 2i 1 2.
 עושים 1i 2i 1 2.
 
 The red one is the last. We turn its corners|to the front left, and the edge is at the back.
-האדומה היא האחרונה. מביאים את הפינות שלָהּ|לקדימה משמאל, והצלע מאחור.
+האדומה היא האחרונה. מסובבים עד שהפינות שלָהּ|מקדימה משמאל, והצלע אז מאחור.
 
 So again, turn on until they are at the front right.|Now the edge is at the top left.
 אז שוב ממשיכים לסובב, עד שהן מקדימה מימין.|עכשיו הצלע למעלה משמאל.
@@ -349,7 +349,7 @@ Another barrel. No end edge at the top|has the colour of its corner.
 חבית אחרת. לאף צלע קצה למעלה|אין את הצבע של הפינה שלָהּ.
 
 Do 2 1i 2i 1 once, from any side.
-עושים 2 1i 2i 1 פעם אחת, מכל צד.
+עושים 2 1i 2i 1 פעם אחת, לא משנה מאיזה צד.
 
 Now one is in its place, and three are wrong.
 עכשיו אחת במקום, ושלוש לא.
@@ -373,7 +373,7 @@ And the blue one at the bottom doesn't lie flat either.|They are in each other's
 וגם הכחולה שלמטה לא שוכבת שטוח.|כל אחת נמצאת במקום של השנייה.
 
 The way out: turn the barrel over,|so that the first end is at the top again.
-הפתרון: הופכים את החבית,|כדי שהקצה הראשון יהיה שוב למעלה.
+כך מתקנים: הופכים את החבית,|כדי שהקצה הראשון יהיה שוב למעלה.
 
 Hold the edge that doesn't lie flat at the top left.|Here it is there already.
 מחזיקים למעלה משמאל את הצלע שלא שוכבת שטוח.|כאן היא כבר שם.
@@ -382,7 +382,7 @@ Now do step 1b again for this colour.|The other blue one is at the bottom in fro
 עכשיו עושים שוב את שלב 1b לצבע הזה.|הכחולה השנייה למטה מקדימה.
 
 The four turns take it up,|and the wrong one comes out.
-ארבעת הסיבובים מעלים אותָהּ,|והלא נכונה יוצאת.
+ארבעת הסיבובים מעלים אותָהּ,|והצלע הלא נכונה יוצאת.
 
 The first end is done now, really done.|Then go on from step 2.
 עכשיו הקצה הראשון באמת מוכן.|ואז ממשיכים משלב 2.
@@ -397,7 +397,7 @@ This is our barrel again, and it is solved:|three steps, and every recipe has on
 זאת שוב החבית שלנו, והיא פתורה:|שלושה שלבים, ובכל מתכון רק ארבעה סיבובים.
 
 The written guide has every case, with pictures,|and a cheat sheet to print.
-במדריך הכתוב יש את כל המקרים, עם תמונות,|ודף עזר להדפסה.
+במדריך הכתוב יש כל המקרים, עם תמונות,|ודף עזר להדפסה.
 
 Thank you for watching, and have fun!
 תודה שצפיתם, ותיהנו!
