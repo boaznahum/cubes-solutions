@@ -89,6 +89,14 @@ Boaz: "Please memorize our discussion all must go to the guide". He calls the le
    - **Not in the leaflet:** the edge is in the first layer already, in a wrong place. Hold it at the top front and do R L' R' L; it goes down to the middle layer. Place after place: in about 45 % of the scrambles; always choosing another place first: still about 5 %.
 3. The first layer is right when: the corners are flat; the edges are flat; all four edges are on the same side of their corners.
 
+### The two blue edges look identical: say this early and clearly
+
+Boaz, when he saw it: "for the human it is the same !!!! Identical like 3x3 cube where the edge has one color [...] there is ambiguity!!! There is one edge actually belong to the first layer". This is the heart of the puzzle, and the guide must say it before the first edge:
+
+- Each colour has two edges, the same in colour and shape. Only one of them belongs to the first layer (once the end and the side are chosen); the other belongs to the last layer.
+- Nobody can tell them apart in the hand. What tells them apart is how they lie: in the middle layer, beside the place to fill, the one that belongs has its flat side to you.
+- The wrong one can be put in, and its colour is correct, but it isn't flat. Not noticed, it comes back at the end as two swapped edges in the last layer.
+
 ### LEFT or RIGHT: choose one side
 
 - RIGHT: the blue corner is on the right of the blue edge (the photos of his solved barrel). LEFT: on its left (the leaflet's pictures). Both can be solved on his barrel.
