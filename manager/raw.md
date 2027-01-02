@@ -7,3 +7,7 @@ last: 1798886263
     - January until 2 January 12:45: 1,713 sentences, by about 60 characters (my mean from the clips and one film) about 103,000 characters, $3.08 at list price. Under the free million: nothing to pay. The ledger has the missing part now. This replaces my 49,000.
     - December: 11,295 sentences, about 680,000 characters by the same mean, also under the million. An estimate: above 88 characters a sentence it would have passed it.
     - The bill itself: only on Google's billing page. hw can look at the count again in 20 seconds when you ask it.
+
+## new 2027-01-02 10:40 UTC, from watch
+    WRONG model or effort:
+    2x2x3-qa claude-sonnet-5-6 medium
