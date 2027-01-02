@@ -1,6 +1,6 @@
 // The lessons of the Tutorial (src/lesson.js): is what they say true on the cube that they show? Every page begins with a cube that can be, every sentence has its Hebrew.   node test/lesson.mjs
 import fs from 'node:fs';
-import { LESSONS, TELL, alone, course, lessonSays, pageAt } from '../src/lesson.js';
+import { LESSONS, TELL, TRIED, alone, course, lessonSays, pageAt } from '../src/lesson.js';
 import { Cube, PLACES, SOLVED } from '../src/cube.js';
 import { legal } from '../src/legal.js';
 import { readPage } from '../src/page.js';
@@ -13,6 +13,7 @@ const up = (c, l) => l.every(p => c.see(p, 'U') === 'Y'), TOP = ['UFL', 'UFR', '
 /** One layer is done: its face in one colour, and the two squares of each side alike. */
 const layer = (c, top) => { const l = PLACES.filter(p => p[0] === top); return l.every(p => c.see(p, top) === c.see(l[0], top)) && [...'FRBL'].every(f => { const [a, b] = l.filter(p => p.includes(f)); return c.see(a, f) === c.see(b, f); }); };
 const same = (c, p) => { const low = 'D' + p.slice(1), of = (q, not) => [...q].map(f => c.see(q, f)).filter(k => k !== not).sort().join(); return of(p, 'Y') === of(low, 'W'); };
+ok(TRIED.id === c08.id && TRIED.colours === c08.colours, 'its mixed cube is the ready cube c08');
 ok(new Set(P.map(p => p.id)).size === P.length && Object.keys(LESSONS).every(k => at(k)?.nr === 1), `${P.length} pages, each with its own id, and every lesson has its first page`);
 ok(P.every(p => [p.cube, p.after].every(c => legal(c.colours).ok || c.solved())), 'every page shows a cube that can be');
 ok(P.filter(p => p.end).length === 1 && P[P.length - 1].end && !alone(P, 'moves').some(p => p.end), 'only the very last page is the end; a lesson alone has none');

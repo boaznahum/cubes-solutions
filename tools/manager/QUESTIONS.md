@@ -78,15 +78,19 @@ Q-d4b5. *Question.* **[Infra]** (1 January, 11:18) The YouTube link of the 2x2 v
 
 Q-47d1. *Question.* **[All apps]** (1 January, 03:00) More Polaris features you haven't decided on (you skipped it): (1) the whole Tutorial page, (2) "Turn it", a live cube on the first screen, (3) "Is this your cube?" keeps its buttons in view, (4) "take new photos" only when the cube came from photos. Which of them in all apps?
 
-Q-8adf. *Task.* **[Bicube 3x3 app]** (2 January, 01:16)
+Q-8adf. *Task.* **[Bicube 3x3 app]** (2 January, 01:16) https://boaznahum.github.io/cubes-solutions/apps/bandaged-3x3-tiles/ : 1.0 is live, with the voice. Please listen, above all to the Hebrew (#251): nobody has heard it yet.
 
-Q-f575. *Notification.* **[2x2 guide]** (2 January, 02:16)
+Q-f575. *Notification.* **[2x2 guide]** (2 January, 02:16) https://boaznahum.github.io/cubes-solutions/guides/2x2/ : new: pictures with numbers, how often to do the sequence (#285), links from the steps into the app (#219), larger small words (#287).
 
-Q-618a. *Task.* **[2x2 app]** (2 January, 03:38)
+Q-618a. *Task.* **[2x2 app]** (2 January, 03:38) https://boaznahum.github.io/cubes-solutions/apps/2x2/ : 2.1 is live with the whole list of features. Look at the introduction, the lessons and the signs; listen to the 7 new sentences in each language: nobody has heard them. 2.1 repairs a fault of 2.0: on a slow phone a new cube looked dead for some seconds. Not tried on a real phone.
 
-Q-a119. *Notification.* **[Polaris app]** (2 January, 03:51)
+Q-a119. *Notification.* **[Polaris app]** (2 January, 03:51) https://boaznahum.github.io/cubes-solutions/apps/polaris-cube/ : 2.6 is live, and with it every feature of the list but "play with the cube": smooth zoom, click, icons with a gear, locks that travel. Not tried on a real phone; nobody has heard the click.
 
-Q-d4bf. *Notification.* **[Bandaged 5x5 video]** (2 January, 03:51) 
+Q-d4bf. *Notification.* **[Bandaged 5x5 video]** (2 January, 03:51) In the night the Video paid Google by mistake to speak 298 stored sentences again, by its estimate under 1 dollar. No film changed. The tool is repaired: a check pays only for new sentences.
+
+Q-0e56. *Task.* **[2x2x3 guide]** (2 January, 04:10) https://boaznahum.github.io/cubes-solutions/guides/2x2x3/ : the guide of the new cube is live, marked "in progress", with both cheat sheets. Look at the story, the name and the colours: all was chosen without you (tools/2x2x3/PLAN.md, section 3).
+
+Q-543b. *Question.* **[2x2x3]** (2 January, 04:10) Please photograph your own 2x2x3: the six faces from straight above, two or three views of a corner, solved and with a layer half turned; and the six faces of a mixed one. Daylight, no flash, full size. And may its voice be made, if it costs money?
 
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 
