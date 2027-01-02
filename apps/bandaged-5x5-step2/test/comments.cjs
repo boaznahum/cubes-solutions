@@ -569,6 +569,7 @@ Object.assign(TESTS, {
     await p.goto(await p.evaluate(() => location.href.split('#')[0])); await p.waitForTimeout(1500); await p.click('#mine'); await p.waitForTimeout(500); const t = (await p.locator('body').innerText()).includes('Cube 1');
     return [t && !p.errors.length, `after Save and a new load "My cubes" ${t ? 'has' : 'lacks'} "Cube 1"`]; } },
   263: shared('on a phone held sideways all fits', 'sideways.cjs'),
+  312: shared('after the phone is turned the rolling text stays whole', '_rolled.cjs'),
   265: script('an arrow from the piece to its place', ['test/script.mjs']),
   266: script('small signs on the pieces', ['test/signs.mjs']),
   267: script('lessons during a step, and back', ['test/tutorial.cjs'], ['test/help.cjs']),
