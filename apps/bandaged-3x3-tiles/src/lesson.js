@@ -2,7 +2,7 @@
 // A link to one page:   #learn=moves&step=Up   (Up: U'). The name of a page never changes.
 //   says    its sentences, one after the other: {t: [English, Hebrew], marks: cube => outlines, lit: cube => the squares in colour, all others grey; null: all, fresh: these outlines begin here}
 //   after   the sentence when its turns are made
-import { LAYER, PARTS, TO_ORANGE, TO_WHITE, armOf, singleOf } from './engine.js';
+import { PAIRS, LAYER, PARTS, TO_ORANGE, TO_WHITE, armOf, singleOf } from './engine.js';
 import { CELLS } from './cube.js';
 
 export const LESSONS = ['puzzle', 'moves', 'shape', 'loop', 'circle'];
@@ -19,9 +19,9 @@ export const MOVES = ['U', "U'", 'U2', 'F', "F'", 'F2', 'R', "R'", 'R2', 'B', "B
 export function lesson(name, E, solved) {
   const pages = [], on = moves => solved.copy().turn(moves), pair = p => c => E.pairAt(c, p), single = c => [pink(singleOf(c))], arms = l => c => l.map(f => pink(armOf(c, f)));
   /** says: [[English, Hebrew, {marks, lit}], ...]; what a sentence doesn't set stays as it was */
-  const page = (id, title, before, says, moves = '', after = null) => {
+  const page = (id, title, before, says, moves = '', after = null, movers = null) => {
     let marks = () => [], lit = null; const list = says.map(([en, he, m = {}]) => { if (m.marks) marks = m.marks; if ('lit' in m) lit = m.lit; return { t: [en, he], marks, lit, fresh: !!m.marks }; });
-    pages.push({ stage: 'lesson', lesson: name, kind: 'lesson', id, title, before: before.copy(), moves: moves.split(' ').filter(Boolean), says: list, after }); return before.copy().turn(moves);
+    pages.push({ stage: 'lesson', lesson: name, kind: 'lesson', id, title, before: before.copy(), moves: moves.split(' ').filter(Boolean), says: list, after, ...(movers && { movers }) }); return before.copy().turn(moves);
   };
   ({ puzzle, moves, shape, loop, circle })[name](); pages.forEach((p, i) => { p.nr = i + 1; }); pages[pages.length - 1].end = true; return pages;
 
@@ -90,10 +90,12 @@ export function lesson(name, E, solved) {
       ['Then orange, until its centre points to the back.', 'אחר כך את הכתומה, עד שהמרכז שלה מצביע אחורה.', { marks: arms(['R']) }], ['A face doesn\'t turn? Then first turn another one that is free.', 'פאה לא מסתובבת? אז קודם מסובבים אחרת, שחופשייה.', { marks: () => [] }], ['Last comes the single corner.', 'בסוף באה הפינה הבודדת.', { marks: single }]]);
   }
   /** One corner on its way: a page for each time the sequence is done */
+  /** movers: the corners that the sequence moves, all of them are outlined in the sentence about it and while it turns; then the one that the page follows */
   function rounds(way, id, title, p, seq, c, first, again, end) {
+    const movers = way.map(x => PAIRS.find(q => E.whereIs(c, q) === x)), all = k => movers.map(q => pink(pair(q)(k)));
     for (let n = 0; n < way.length; n++) {
       const from = way[n], to = way[(n + 1) % way.length], goes = [`This corner is ${PLACES[from][0]}. It goes to the next place, ${PLACES[to][0]}.`, `הפינה הזאת נמצאת ${PLACES[from][1]}. היא עוברת למקום הבא, ${PLACES[to][1]}.`, { marks: k => (E.whereIs(k, p) === from ? [cyan(E.squaresAt(k, to)), pink(pair(p)(k))] : [pink(pair(p)(k))]) }];
-      c = page(`${id}${n + 1}`, title(n + 1), c, [...(n ? [again] : first), goes], seq, n === way.length - 1 ? end : [`Now it is ${PLACES[to][0]}.`, `עכשיו היא ${PLACES[to][1]}.`]);
+      c = page(`${id}${n + 1}`, title(n + 1), c, [...(n ? [again] : first).map(([en, he, m]) => [en, he, { ...m, marks: all }]), goes], seq, n === way.length - 1 ? end : [`Now it is ${PLACES[to][0]}.`, `עכשיו היא ${PLACES[to][1]}.`], movers);
     }
     return c;
   }
@@ -108,7 +110,7 @@ export function lesson(name, E, solved) {
       ['After five loops every corner is back. So the loop brings a corner to any of the five places.', 'אחרי חמש לולאות כל פינה חזרה. כך הלולאה מביאה פינה לכל אחד מחמשת המקומות.']);
     page('out', ['Two corners stay', 'שתי פינות נשארות'], c, [
       ['Two places are not in the loop: bottom front right and bottom back left.', 'שני מקומות אינם בלולאה: למטה מקדימה מימין, ולמטה מאחור משמאל.', { lit: k => ['DFR', 'DBL'].flatMap(x => E.squaresAt(k, x)), marks: k => ['DFR', 'DBL'].map(x => pink(E.squaresAt(k, x))) }],
-      ['A corner whose home is there goes through a home gate: the loop brings it to the gate, and from there one move takes it home.', 'פינה שהבית שלה שם עוברת דרך שער הבית: הלולאה מביאה אותה אל השער, ומשם מהלך אחד מביא אותה הביתה.']]);
+      ['A corner whose home is there goes through a launch position: the loop brings it to this position, and from there one move takes it home.', 'פינה שהבית שלה שם עוברת דרך עמדת הזינוק: הלולאה מביאה אותה אל העמדה, ומשם מהלך אחד מביא אותה הביתה.']]);
   }
   function circle() {
     const top = k => CIRCLE.flatMap(x => E.squaresAt(k, x));

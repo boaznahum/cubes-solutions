@@ -23,6 +23,9 @@ import urllib.error
 import urllib.request
 import wave
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+import paid_voice  # noqa: E402
+
 CACHE = os.path.expanduser("~/.cache/bandaged-video")
 MODEL_SHA = "fbae9257e1e05ffc727e951ef9b9c98418e6d79f1c9b6b13bd59f5c9028a1478"
 RATE = 24000
@@ -77,6 +80,7 @@ def phonemes(text):
 
 def google(text, voice, speed=1.0):
     """The sentence as 16-bit sound, from Google Cloud Text-to-Speech."""
+    paid_voice.allow(text)
     headers = {"Content-Type": "application/json"}
     key = os.environ.get("GOOGLE_TTS_KEY_FILE") or os.path.expanduser("~/.config/cube-solutions/google-tts-key.txt")
     if os.path.exists(key):                # not in the cloud: there the key is added on the way out
@@ -94,6 +98,7 @@ def google(text, voice, speed=1.0):
             if e.code != 429 or not wait:  # 429: too many sentences in a minute, so wait
                 sys.exit(f"Google says {e.code}: {e.read().decode()[:600]}")
             time.sleep(wait)
+    paid_voice.spoke(text, f"en {voice}")
     with wave.open(io.BytesIO(sound)) as f:
         assert (f.getnchannels(), f.getsampwidth(), f.getframerate()) == (1, 2, RATE)
         return f.readframes(f.getnframes())
