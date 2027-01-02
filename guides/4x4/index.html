@@ -51,7 +51,10 @@
   </nav>
 
   <h2 id="pieces">The pieces</h2>
-  <!-- picture pieces: one cube three times, the centre pieces, the edge pairs, the corners in colour, the rest grey -->
+  <figure>
+    <picture><source media="(min-width: 700px), print" srcset="img/pieces-wide.svg?v=0102b"><img src="img/pieces.svg?v=0102b" alt="A 4x4 three times: the 24 centre pieces in colour, the 24 edge pieces in colour, the 8 corners in colour"></picture>
+    <figcaption>The three kinds of pieces.</figcaption>
+  </figure>
   <ul>
     <li><strong>24 centre pieces,</strong> four of each colour. None of them is fixed, so the cube doesn't tell you which colour belongs on which side.</li>
     <li><strong>24 edge pieces.</strong> Two with the same two colours are a <strong>pair</strong>. Joined, they work as one edge of a 3x3.</li>
@@ -68,12 +71,18 @@
     <tr><td><code>z</code></td><td>Turn the whole cube like <code>F</code>. The front stays in front, and the right side goes to the bottom</td></tr>
     <tr><td><code>'</code> and <code>2</code></td><td>As always: <code>r'</code> is the other way, <code>r2</code> is a half turn</td></tr>
   </table>
-  <!-- picture notation: R, r and Rw side by side, then Uw: the turning layers in colour, an arrow -->
+  <figure>
+    <picture><source media="(min-width: 700px), print" srcset="img/notation-wide.svg?v=0102b"><img src="img/notation.svg?v=0102b" alt="R turns the outer layer on the right, r only the layer next to it, Rw both together; Uw turns the two layers at the top"></picture>
+    <figcaption>The turning layers are in colour. The arrow shows which way the front goes.</figcaption>
+  </figure>
   <p><strong>A small letter is one layer, a letter with <code>w</code> is two.</strong> Many other pages write <code>r</code> for two layers together. Here it is always one.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="story">The story</h2>
-  <!-- picture story: mixed, centres, pairs, solved -->
+  <figure>
+    <picture><source media="(min-width: 700px), print" srcset="img/story-wide.svg?v=0102b"><img src="img/story.svg?v=0102b" alt="A mixed cube; then the centres are done; then the pairs are joined; then the cube is solved"></picture>
+    <figcaption>The goals. Grey doesn't matter yet.</figcaption>
+  </figure>
   <ol>
     <li><strong><a href="#centres">Centres.</a></strong> From any mixed cube to six whole centres. The edges are still mixed, so there is little to protect.</li>
     <li><strong><a href="#pairs">Edge pairs.</a></strong> From whole centres to 12 joined pairs. The sequence leaves the centres whole.</li>
@@ -86,40 +95,54 @@
   <p><strong>Goal: the four centre pieces of each side have one colour, and the six colours are in the right order.</strong> Starts from any mixed cube.</p>
   <p><strong>Matters:</strong> the centre pieces.<br><strong>Doesn't matter:</strong> all edges and corners.</p>
   <figure class="one">
-    <img src="img/centres-goal.svg?v=0102a" alt="The goal: all six centres have one colour, edges and corners are grey. Yellow on top, blue in front, red on the right; the hidden faces show orange on the left, green at the back and white at the bottom">
+    <img src="img/centres-goal.svg?v=0102b" alt="The goal: all six centres have one colour, edges and corners are grey. Yellow on top, blue in front, red on the right; the hidden faces show orange on the left, green at the back and white at the bottom">
     <figcaption>The goal. Grey doesn't matter yet. The three hidden faces float beside the cube, as if you looked through it.</figcaption>
   </figure>
   <p><strong>The order of the colours:</strong> white is opposite yellow, blue opposite green, red opposite orange. With yellow on top and blue in front, red is on the right. So do white first, then yellow on the opposite side, then blue, red and green. Orange is then done too. Hold yellow on top only to see which side is next.</p>
   <p>Hold the side that you work on in front. The pieces come from the bottom: turn the whole cube like the front (<code>z</code>) until a side with pieces of your colour is at the bottom. For a whole row it must not be a finished side.</p>
   <p>Are the pieces at the back? <a href="../big-cubes/#centre-side">Bring them to the bottom first</a>.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
   <ul>
     <li><strong>At first, a whole row:</strong> <code>l' F2 l</code>. The row at the bottom in the layer <code>l</code> and the upright row in front in the layer <code>r</code> change places. It breaks edges, so use it only in this step.</li>
     <li><strong>Later, one piece:</strong> <code>l' F r F' l F r' F'</code>. The piece at the front left of the bottom centre goes to the upper left of the front centre. Three centre pieces move, and nothing else.</li>
   </ul>
-  <!-- picture centres-one: before and after, the three pieces with arrows, the bottom as a hidden face -->
-  <p>Every case: <a href="../big-cubes/#centres"><strong>the centres, in the guide to big cubes</strong></a>.</p>
+  <figure>
+    <picture><source media="(min-width: 700px), print" srcset="img/centres-one-wide.svg?v=0102b"><img src="img/centres-one.svg?v=0102b" alt="Before: a white piece at the upper left of the front centre, a blue one at the front left of the bottom centre, with an arrow from the blue one to its place in front. After: the front centre is blue"></picture>
+    <figcaption>The second sequence. Pink: the piece that you bring to the front. Cyan: the two others that move.</figcaption>
+  </figure>
+  <p>Every case, one turn at a time: <a href="../big-cubes/#centres"><strong>the centres, in the guide to big cubes</strong></a>.</p>
   <p><strong>Check the order before you go on.</strong> A mistake here shows at the white corners: some of them fit nowhere.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="pairs">Step 2: edge pairs</h2>
   <p><strong>Goal: all 12 pairs are joined.</strong> Starts from: the centres are done.</p>
   <p><strong>Matters:</strong> the centres, and the pairs that are joined.<br><strong>Doesn't matter:</strong> the corners, and where a pair is.</p>
-  <!-- picture pairs-goal: centres and pairs in colour, corners grey -->
+  <figure class="one">
+    <img src="img/pairs-goal.svg?v=0102b" alt="The goal: all centres are whole and all pairs are joined, only the corners are grey">
+    <figcaption>The goal. Only the corners don't matter yet.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
   <ol>
     <li>Hold an edge that isn't joined at the front left. Its upper piece says the two colours.</li>
     <li>Find the other piece with these two colours. Bring it to the front right with outer turns. The front left stays.</li>
     <li>Look at the front. Is the colour of that piece there the same as on the upper piece at the left? If not, do <code>R F' U R' F</code> first.</li>
     <li>Slice, flip, slice back: <code>d R F' U R' F d'</code>. The pair at the front left is joined.</li>
   </ol>
-  <!-- picture pairs-join: before and after, the two pieces that change places outlined -->
+  <figure>
+    <picture><source media="(min-width: 700px), print" srcset="img/pairs-join-wide.svg?v=0102b"><img src="img/pairs-join.svg?v=0102b" alt="Before: at the front left and at the front right the two pieces don't match; the lower left one and the upper right one change places. After: both pairs are joined"></picture>
+    <figcaption>The two pink pieces change places. Here it joins both pairs at once, as at the very end.</figcaption>
+  </figure>
   <p>The last two pairs need nothing new: one at the front left, one at the front right, then points 3 and 4 join both.</p>
-  <p>Every case: <a href="../big-cubes/#edges"><strong>the edges</strong></a> and <a href="../big-cubes/#last-edges"><strong>the last edges</strong></a>, in the guide to big cubes.</p>
+  <p>Every case, one turn at a time: <a href="../big-cubes/#edges"><strong>the edges</strong></a> and <a href="../big-cubes/#last-edges"><strong>the last edges</strong></a>, in the guide to big cubes.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="like-3x3">Step 3: like a 3x3</h2>
   <p><strong>Goal: the whole cube is solved.</strong> Starts from: centres and pairs are done.</p>
   <p><strong>Matters:</strong> turn only the outer layers, so that centres and pairs stay whole.<br><strong>Doesn't matter:</strong> that there are four layers. A pair is now one edge, and four centre pieces are one centre.</p>
-  <!-- picture like-3x3: a 4x4 beside a 3x3 in the same state -->
+  <figure>
+    <picture><source media="(min-width: 700px), print" srcset="img/like-3x3-wide.svg?v=0102b"><img src="img/like-3x3.svg?v=0102b" alt="A 4x4 and a 3x3 after the same turns, side by side. Each pair has the colours of the edge in the same place"></picture>
+    <figcaption>The same turns on both cubes. Look at the pink places: a pair has the colours of one edge.</figcaption>
+  </figure>
   <p>Follow the 3x3 guide from its first step to its last. At two of its steps, count first:</p>
   <table>
     <tr><th>In the 3x3 guide</th><th>On the 4x4</th></tr>
@@ -144,7 +167,7 @@
     <li><strong>One or three:</strong> this is special case A. Other pages call it "OLL parity".</li>
   </ul>
   <figure>
-    <picture><source media="(min-width: 700px), print" srcset="img/flipped-see-wide.svg?v=0102a"><img src="img/flipped-see.svg?v=0102a" alt="From above, only the yellow of the pairs. On a 4x4 one pair faces up, or three: special case A. On a 3x3 none, two in a line, two in an L, or four"></picture>
+    <picture><source media="(min-width: 700px), print" srcset="img/flipped-see-wide.svg?v=0102b"><img src="img/flipped-see.svg?v=0102b" alt="From above, only the yellow of the pairs. On a 4x4 one pair faces up, or three: special case A. On a 3x3 none, two in a line, two in an L, or four"></picture>
     <figcaption>The top from above. Only the yellow of the pairs is in colour. Yellow on the narrow strips: that pair doesn't face up.</figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
@@ -157,8 +180,13 @@
     <li>Do <a href="#like-3x3">step 3</a> once more from its start.</li>
   </ol>
   <figure>
-    <picture><source media="(min-width: 700px), print" srcset="img/flipped-do-wide.svg?v=0102a"><img src="img/flipped-do.svg?v=0102a" alt="Before: the top front pair, outlined, doesn't face up. After the nine turns four pairs are apart, outlined: top front, top back, bottom front and bottom back"></picture>
+    <picture><source media="(min-width: 700px), print" srcset="img/flipped-do-wide.svg?v=0102b"><img src="img/flipped-do.svg?v=0102b" alt="Before: the top front pair, outlined, doesn't face up. After the nine turns four pairs are apart, outlined: top front, top back, bottom front and bottom back"></picture>
     <figcaption>Pink before: the pair that doesn't face up. Pink after: the four pairs that are apart. The yellow corners are grey, they don't matter.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <figure>
+    <picture><source media="(min-width: 700px), print" srcset="img/flipped-steps-wide.svg?v=0102b"><img src="img/flipped-steps.svg?v=0102b" alt="Six small cubes: the start, after each of the four times r prime U2, and after the last r prime, with the back and the bottom"></picture>
+    <figcaption>Turn by turn. Pink: the two pieces of the pair that began at the top front.</figcaption>
   </figure>
   <p>After A the 3x3 part starts again, and B can still come. A doesn't come a second time.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
@@ -167,7 +195,10 @@
   <p>This one is longer and has no pattern, but only the top front pair turns over. Everything else stays. Hold the cube in the same way, and do:</p>
   <pre>r' U2 l F2 l' F2 r2 U2
 r U2 r' U2 F2 r2 F2</pre>
-  <!-- picture flipped-advanced: before and after, only that pair has turned over -->
+  <figure>
+    <picture><source media="(min-width: 700px), print" srcset="img/flipped-advanced-wide.svg?v=0102b"><img src="img/flipped-advanced.svg?v=0102b" alt="Before: the top front pair doesn't face up. After: it does, and everything else is as it was"></picture>
+    <figcaption>Only the pink pair has turned over.</figcaption>
+  </figure>
   <p>Then go on with step 4a of the 3x3 guide.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
@@ -183,7 +214,10 @@ r U2 r' U2 F2 r2 F2</pre>
     <li><strong>None:</strong> do <code>U R U' L' U R' U' L</code> once or twice, until one or two are in their places. Hold the cube the same way both times.</li>
     <li><strong>Just two:</strong> this is special case B. Other pages call it "PLL parity".</li>
   </ul>
-  <!-- picture swap-see: from above with the sides folded out, the cross quiet in colour, two corners in place, side by side and diagonal, arrows on the two others; beside them a 3x3 with one in its place -->
+  <figure>
+    <picture><source media="(min-width: 700px), print" srcset="img/swap-see-wide.svg?v=0102b"><img src="img/swap-see.svg?v=0102b" alt="From above. On a 4x4 two corners are in their places and two must change places, side by side or diagonal: special case B. On a 3x3 one is in its place, or all four"></picture>
+    <figcaption>The top from above, with the upper row of each side round it. The arrows show where the corners must go. The cross is done.</figcaption>
+  </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="swap-do">What to do</h3>
@@ -192,9 +226,20 @@ r U2 r' U2 F2 r2 F2</pre>
     <li>Do <code>r2 U2 r2 Uw2 r2 Uw2 U2</code>. Only half turns, so there is no direction to remember. The top front pair and the top back pair change places, and nothing else.</li>
     <li>Go back to step 4b of the 3x3 guide, <a href="../beginner-3x3/#yellow-cross-4b-the-cross-s">the cross's side colours</a>, and go on from there. This time the corners come right.</li>
   </ol>
-  <!-- picture swap-do: before and after, the two pairs with arrows, the back as a hidden face; one picture after each turn; then the cross to do again, all below it done -->
+  <figure>
+    <picture><source media="(min-width: 700px), print" srcset="img/swap-do-wide.svg?v=0102b"><img src="img/swap-do.svg?v=0102b" alt="Before: the top front pair is pink, the top back pair cyan, and an arrow shows that they change places. After: they have changed places"></picture>
+    <figcaption>Pink and cyan: the two pairs that change places. After it the cross needs its side colours once more, and everything below is still done.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <figure>
+    <picture><source media="(min-width: 700px), print" srcset="img/swap-steps-wide.svg?v=0102b"><img src="img/swap-steps.svg?v=0102b" alt="Eight small cubes: the start and after each of the seven turns, with the back and the bottom"></picture>
+    <figcaption>Turn by turn. The pink and the cyan pair come apart and come together again.</figcaption>
+  </figure>
   <p>If you solve the last layer in another way, you may see two opposite pairs swapped and the corners right. The same sequence solves that at once.</p>
-  <!-- picture swap-pairs, small: two opposite pairs swapped, the corners right -->
+  <figure class="one">
+    <img src="img/swap-pairs.svg?v=0102b" alt="From above: the corners are right, the front and the back pair must change places">
+    <figcaption>Two opposite pairs swapped, with the corners right.</figcaption>
+  </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="sources">Sources</h2>
