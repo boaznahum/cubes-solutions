@@ -79,8 +79,8 @@ def mixed(a):
     """Five photos of one cube, and one of another."""
     there, other, k = a
     r = read([f"{there}/{n}.jpg" for n in range(1, 7) if n != k] + [f"{other}/{k}.jpg"])
-    # five sides say what the sixth must be: the true cube may come out in spite of the strange photo, and that harms nobody
-    how = "noticed" if r.get("error") or not r.get("solvable") else "true cube" if r["names"] == names([json.load(open(f"{there}/truth.json"))["squares"]]) else "NOT NOTICED"
+    # five sides say what the sixth must be: the true cube may come out in spite of the strange photo, alone or in "Which one is your cube?", and that harms nobody
+    how = "noticed" if r.get("error") or not r.get("solvable") else "true cube" if names([json.load(open(f"{there}/truth.json"))["squares"]])[0] in r["names"] else "NOT NOTICED"
     return how, r, f"{how}  cube {os.path.basename(there)} with a photo of {os.path.basename(other)}: {r.get('error')}, bend {r.get('bend')}, cost {r.get('cost')}"
 
 
