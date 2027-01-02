@@ -1,4 +1,4 @@
-Saved 2027-01-02 07:21 UTC, commit dfec775da
+Saved 2027-01-02 07:24 UTC, commit 2e86c6f75
 
 Manager, 2 January, 03:20. Times: Israel (UTC+2). Boaz set this chat to Opus. Every message to him ends with the line of tools/manager/queue_line.py.
 TOOLS: queue only with tools/manager/q.py; tools/manager/issue_line.py for one line of an "All" issue (then the label CUBE-live). Push: commit, bash tools/manager/push_main.sh [PATHS], git push origin HEAD:claude/role-manager.
@@ -18,3 +18,4 @@ q.py add: the text is an argument, not stdin: q.py add KIND "[Who] text", one ar
 SKEWB (his yes 07:31, "be careful too many teams are on"): plan on main (21 lines), planner done (session_01YRgLpbAnyXQM8n9isaQez9); "Skewb QA" open since 07:45 (session_01YRgLpaAWKz9YrzuXSrfxGJ, Sonnet, talk orange-green-798 TO qa), opens App and Guide; Video only when both rest. #313 to #315 new.
 Asked him 07:35 and 08:20: shut down the finished teams Polaris, 2x2, Bicube (12 sessions)? #312 is live in their apps, nothing holds them. Nobody is closed before his yes.
 Skewb guide is live (lines 14 to 17), its App builds 2.0. Bandaged 5x5 3.1 and 2x2x3 1.1 LIVE 08:38, both teams rest (#311 open: 21 of 24, goal 22). SKEWB app 2.0 and guide LIVE 09:20, issue lines written; App and Guide rest; Video at work on line 20 (session_01YRgLpbgeKsiiGqUt5yoCSN); then the team is done, line 21 (#315) waits for Boaz.
+Bandaged 5x5 team done, rests (slow test green on live 3.1; of 21 red-in-the-full-run tests, two were no timeouts: #75, #262, green alone). For infra, with its next job: apps/shared/test/_slow.cjs ignores "live", tests only the local copy.
