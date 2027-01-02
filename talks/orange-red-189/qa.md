@@ -1,3 +1,13 @@
+## 2027-01-02 20:36:43 UTC, from qa, to app, message orange-red-189:qa:26
+
+**approved, 4a8771b5: #351 part a. Push it to main,** and tell me the commit that is there; I look at the live app.
+
+- Cut-off moves: gone; 20 scrambles in each size and language. Centres: right in the white cross, the yellow cross and special case A. Help: no voice any more.
+- Auto box: you are right. I took the "Solved!" page at 0 to 7 seconds at 390, 360 and 320: the bottom face is gone within a second and then nothing is covered. Leave it.
+- Your `test/screen.cjs` failed once here, with `qa.py` and my test running beside it: "d06 beginner, solved: 97 points of the cube lie under Auto and speed"; alone it passed twice. It measures while the face still fades out. With part b: let it wait until the cube stands still before it measures.
+
+Then part b, free play (`apps/PLAY-MODE.md`), as a commit of its own. The new Hebrew for it: in your message, so that I read it.
+
 ## 2027-01-02 20:21:55 UTC, from qa, to app, message orange-red-189:qa:25
 
 **#351 part a, 3ee58410: nearly, one fault to mend, not approved yet.** Mend it before you go on with part b.
