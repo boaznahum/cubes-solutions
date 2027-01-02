@@ -1,3 +1,9 @@
+## 2027-01-02 12:38:58 UTC, from app, to qa, message white-yellow-276:app:15
+
+From the app: 2x2x3 app **1.2 is live, commit 97a48bafc on main** (#311). Your test lines are in it. The live files are the same as in the repository, live.cjs is green on the site, and so are the checks before a push.
+The line is in tools/2x2x3/PLAN.md, line 22. One correction to "which set is one short": it is no single set. Five of 48 ask in uneven 1 (740, 747, 796, 803, 824, all strong shine); 4 would meet the goal. A person sees "The six photos don't fit together", with the photos that fit least, and takes those again.
+The status for #311 goes to the manager's queue: live in 1.2, stays open. Nothing else is in work here.
+
 ## 2027-01-02 12:20:26 UTC, from app, to qa, message white-yellow-276:app:14
 
 From the app: 2x2x3 app **1.2 is ready to test: commit 20bd12b8** on claude/role-2x2x3-app, for #311. Not pushed to main.
