@@ -1,0 +1,32 @@
+TITLE
+How to solve the Skewb: the whole solution in short
+
+DESCRIPTION
+The story of the solution: the four steps, the goal of each, and one Skewb solved from start to end. The next videos go slowly through each step.
+
+The written guide, with every picture: https://boaznahum.github.io/cubes-solutions/guides/skewb/
+Cheat sheet to print: https://boaznahum.github.io/cubes-solutions/guides/skewb/cheat-sheet.html
+The app, for your own Skewb, step by step: https://boaznahum.github.io/cubes-solutions/apps/skewb/
+
+All guides and applications: https://boaznahum.github.io/cubes-solutions/guides/
+
+Comments, fixes or ideas to make this better? Write to me: boaznahumcubes@gmail.com
+
+Chapters
+0:00 Welcome
+0:31 The plan
+0:52 Step 1: the white face
+1:22 Step 2: the yellow corners
+1:41 Step 3: the yellow centre
+1:58 Step 4: the last centres
+
+The other videos in this series
+Video 2: step 1, the white face
+Video 3: step 2, the yellow corners
+Video 4: step 3, the yellow centre
+Video 5: step 4, the last centres
+
+#skewb #cube #twistypuzzle #beginner
+
+TAGS
+skewb, how to solve a skewb, skewb tutorial, skewb for beginners, skewb solution, sledgehammer, skewb centres, twisty puzzle, beginner method, cube tutorial
