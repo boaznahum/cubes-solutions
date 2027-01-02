@@ -6,6 +6,7 @@
 It stops if a part is missing, or if the lengths don't add up.
 """
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -30,8 +31,10 @@ def check():
 
 
 def seconds(path):
-    return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
-                                stdout=subprocess.PIPE, check=True).stdout)
+    """By ffmpeg itself: not every computer has ffprobe."""
+    said = subprocess.run(["ffmpeg", "-i", path], stderr=subprocess.PIPE, text=True, errors="replace").stderr
+    h, m, s = re.search(r"Duration: (\d+):(\d+):([\d.]+)", said).groups()
+    return int(h) * 3600 + int(m) * 60 + float(s)
 
 
 def main(folder):

@@ -2,7 +2,7 @@
 
 The videos of the guide `guides/skewb/`; Boaz's rules for a video: [`HOW-TO-MAKE-A-VIDEO.md`](../../../how-to-create-a-cube/HOW-TO-MAKE-A-VIDEO.md). The plan: [`PLAN.md`](../PLAN.md), lines 20 and 21.
 
-**Status (2027-01-02, #315): all six films have both voices (Umbriel), with the drawn Skewb.** Not on YouTube yet: the upload is Boaz's. The realistic Skewb (`tools/skewb/real3d.py`) is ready for the guide's pictures, but not built into the films yet.
+**Status (2027-01-02, #315): all six films have both voices (Umbriel), with the drawn Skewb.** All files are in Drive, `Skewb/For YouTube`, made from commit 3ad0db80b. Not on YouTube yet: the upload is Boaz's. The realistic Skewb (`tools/skewb/real3d.py`) is ready for the guide's pictures, but not built into the films yet.
 
 | Script | What it is |
 |---|---|
