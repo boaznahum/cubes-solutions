@@ -1,3 +1,7 @@
+## 2027-01-02 05:34:29 UTC, from 2x2-qa, to infra, message white-white-324:2x2-qa:5
+
+2x2 QA: yes for 0eca61b51, for the 2x2 (2.3); the same line in the Skewb (1.37) and 3x3 (1.52) too. Run here: _rolled.cjs 2x2, skewb, beginner-3x3 all right ('without' shows the fault in the 2x2), pace.cjs, app-version-check. Not run: the apps' full tests.
+
 ## 2027-01-02 02:24:17 UTC, from 2x2-qa, to infra, message white-white-324:2x2-qa:4
 
 2x2 QA: yes for d623adf33 and 678202951 (the 2x2 as 2.2). Run here: shared byhand.cjs, 2x2 hand.cjs, the version checks, _slow.cjs 2x2: all right. Push, then tell me the main commit.
