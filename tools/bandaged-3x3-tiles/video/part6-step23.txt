@@ -14,7 +14,7 @@ goal 2.3 5 step2.3
 text Is it home already? Then go to step 2.4.|Not home? Then it must be in the loop.
 outline yellow-blue-red
 wait 0.5
-text Its home is in the loop too, the first one like that.|So it needs no home gate: the loop itself brings it home.
+text Its home is in the loop too, the first one like that.|So it needs no launch position: the loop itself brings it home.
 outline place bottom back right
 wait 1
 text The number says how many times to do the loop,|until the corner is home.

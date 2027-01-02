@@ -14,7 +14,7 @@ goal 3 5 step3
 text They come home together.|So look at one corner only: the white-green-orange one.
 outline white-green-orange
 wait 0.5
-text Its home is top front left, and that is in the top loop.|So it needs no home gate: the top loop itself brings it home.
+text Its home is top front left, and that is in the top loop. So|it needs no launch position: the top loop itself brings it home.
 outline place top front left
 wait 1
 text The number says how many times to do the top loop,|until the corner is home.

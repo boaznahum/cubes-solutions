@@ -1,6 +1,6 @@
 # Bandaged 3x3 with 2x1 tiles: the videos
 
-**Status (1 January 2027, evening):** V1 (#252), with the new story of the guide (b23ff5e5f): the home gate, the top loop, 2.1.1 straight home, the numbers on the loop, no turn of the whole cube in steps 2 and 3. The silent drawn films are in Drive, `My-Videos-ai/Bandaged 3x3 2x1 Tiles/Temp, not for YouTube`, for Boaz to judge the story. No voice yet (after Gate 2); the realistic films are V2. The rules for a video: `how-to-create-a-cube/HOW-TO-MAKE-A-VIDEO.md` and `HOW-TO-MAKE-A-GUIDE.md`, sections 6 to 8. The plan: [`PLAN.md`](../PLAN.md).
+**Status (1 January 2027, evening):** V1 (#252), with the new story of the guide (b23ff5e5f): the launch position (until 2 January "home gate", #316), the top loop, 2.1.1 straight home, the numbers on the loop, no turn of the whole cube in steps 2 and 3. The silent drawn films are in Drive, `My-Videos-ai/Bandaged 3x3 2x1 Tiles/Temp, not for YouTube`, for Boaz to judge the story. No voice yet (after Gate 2); the realistic films are V2. The rules for a video: `how-to-create-a-cube/HOW-TO-MAKE-A-VIDEO.md` and `HOW-TO-MAKE-A-GUIDE.md`, sections 6 to 8. The plan: [`PLAN.md`](../PLAN.md).
 
 **The words are those of the page on the site** (`guides/bandaged-3x3-tiles/index.html`), not of `words.json`.
 

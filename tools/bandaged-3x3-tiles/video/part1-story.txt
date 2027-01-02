@@ -57,7 +57,7 @@ wait 1
 title Step 2: the bottom layer
 text Like on a 3x3, now the corners go home, layer by layer.|First the four corners with red: they belong in the bottom layer.
 goal 2 5 step2
-text One short sequence does most of the work: the loop. It brings a corner|to its home gate, and from there one move takes it home.
+text One short sequence does most of the work: the loop. It brings a corner|to its launch position, and from there one move takes it home.
 wait 0.5
 text First the yellow-green-red corner.
 outline yellow-green-red

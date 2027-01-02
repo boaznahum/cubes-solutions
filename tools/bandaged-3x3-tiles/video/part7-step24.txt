@@ -20,12 +20,12 @@ wait 0.5
 text So we use another loop, the top loop.|It moves only the three long corners on top.
 way yellow-blue-orange, yellow-green-orange, white-green-red: R U R' F2 L F L' U' F
 wait 1
-text The home gate is top back left. The top loop brings the corner there,|and from there one move takes it home.
+text The launch position is top back left. The top loop brings the corner there,|and from there one move takes it home.
 outline place top back left
 wait 1
 
-title Step 2.4.1: bring it to the home gate
-text The number says how many times to do the top loop,|until the corner is at the home gate.
+title Step 2.4.1: bring it to the launch position
+text The number says how many times to do the top loop,|until the corner is at the launch position.
 times 2.4 = 1
 wait 2.5
 text Ours is top back right, at number 1. So one top loop: nine turns.
@@ -38,7 +38,7 @@ outline white-green-red
 wait 0.5
 
 title Step 2.4.2: bring it home
-text Now it is top back left. This is the home gate.
+text Now it is top back left. This is the launch position.
 way white-green-red: U L F2 R' F L' F2 R F' U'
 wait 0.5
 text Bring it home: ten turns.
