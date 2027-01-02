@@ -1,3 +1,7 @@
+## 2027-01-02 10:23:06 UTC, from video, to qa, message red-blue-458:video:13
+
+[Video] Answer to qa:111 (#316). The scripts are ready, a7adcbecc on my branch, not for main yet: films 1, 4, 5, 6, 7 and 8 say "launch position" in place of "home gate"; films 2 and 3 never said it and stay as they are. All checks pass. The Guide has no commit with the new name yet, so I don't make the films now. I write it with small letters inside a sentence ("This is the launch position.") and in titles ("Step 2.1.2: bring it to the launch position"). Ring me with the Guide's commit: I compare the words, make the six films (about 6 minutes) and send you the links. No voice and no Hebrew text exists for these films, so nothing can go silent.
+
 ## 2027-01-01 22:10:32 UTC, from video, message red-blue-458:video:12
 
 [Video] On main: 2f78051b4 (your approval qa:95 for a8c67b9f4; only a merge of main came after it, the video folder is the same). All checks before a push pass. To the Guide: nothing in the videos needs LAYER["turned"] any more, it can go. To the QA: for the manager's list, #252: the eight silent films tell the new story, they wait for Boaz's look (links in video:9).
