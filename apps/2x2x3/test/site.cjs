@@ -26,3 +26,12 @@ exports.next = p => p.evaluate(async () => {
   const $ = id => document.getElementById(id), at = () => JSON.parse(localStorage.getItem('2x2x3')).at, was = at(); let tapped = false;      // one tap: the turns of the page come first (issue 157)
   for (let k = 0; at() === was; k++) { if (k > 2500) throw new Error('Next does not work'); if (tapped) { /* wait */ } else if (!$('next').disabled) { tapped = true; $('next').click(); } else if (!$('pause').disabled && /^(Pause|השהיה|עצירה)/.test($('pause').getAttribute('aria-label') || $('pause').textContent)) $('pause').click(); await new Promise(r => setTimeout(r, 10)); }
 });
+/** Six drawn photos of these faces (row by row, a side upright), each on a table, turned a little and by some quarters: for setInputFiles. */
+const RGB = { Y: '#ecde32', W: '#e2e0de', B: '#2864cd', G: '#32a550', R: '#c32834', O: '#f47d26' };
+const drawn = exports.drawn = (p, faces) => p.evaluate(({ faces, RGB }) => faces.map((f, i) => { const c = document.createElement('canvas'), long = f.length > 4; c.width = 600; c.height = 800; const g = c.getContext('2d'); g.fillStyle = ['#b08d62', '#c9c2b8', '#7d8f7c'][i % 3]; g.fillRect(0, 0, 600, 800); g.translate(300 + i * 9, 390 - i * 7); g.rotate((i - 2.5) * .07 + i % 4 * Math.PI / 2); g.fillStyle = '#17181a'; g.beginPath(); g.roundRect(-160, long ? -240 : -160, 320, long ? 480 : 320, 20); g.fill(); f.forEach((x, k) => { g.fillStyle = RGB[x]; g.beginPath(); g.roundRect(k % 2 ? 6 : -146, (k >> 1) * 154 - (long ? 226 : 146) + (long ? 2 : 0), 140, 140, 18); g.fill(); }); return c.toDataURL('image/png').split(',')[1]; }), { faces, RGB }).then(l => l.map((b, i) => ({ name: `${i}.png`, mimeType: 'image/png', buffer: Buffer.from(b, 'base64') })));
+/** The same of a mixed cube whose photos fit two cubes, so that the page asks which. */
+exports.twoFit = async p => {
+  const { Cube, SOLVED } = await import('../src/cube.js'), { assemble } = await import('../src/assemble.js'), { scramble } = await import('./solve.mjs'), num = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const faces = c => [...'UDFBRL'].map(f => ['11', '12', '21', '22', '31', '32'].slice(0, 'UD'.includes(f) ? 4 : 6).map(k => c[f + k])); let c, k = 0; do c = new Cube(SOLVED).turn(scramble(++k)).colours; while (assemble(faces(c).map(f => ({ cols: 2, squares: f.map(x => num(RGB[x])) }))).cubes?.length !== 2);
+  return drawn(p, faces(c));
+};

@@ -363,7 +363,7 @@ function ways() {
 function paint(s) {
   const [n, name, anchor] = STAGES[s.stage] || [], taught = inLesson();
   $('guide').classList.toggle('taught', taught); $('lostBtn').hidden = $('again').hidden = taught; $('lesson').textContent = taught ? T(LESSONS[s.lesson]) : ''; if (lessons.beside(helps(s))) drawing.sat = null;      // other buttons: another room for the cube
-  $('where').textContent = taught ? T(`Page ${s.nr} of ${s.of}`) : n && !s.done ? T(`Step ${n} of 3: ${name}${s.count === null ? '' : ` · ${s.count} of 4 done`}`) : '';
+  $('where').textContent = taught ? T(`Page ${s.nr} of ${s.of}`) : n && !s.done ? T(`Step ${n} of 3: ${name}${s.count === null ? '' : ` · ${s.count} of 4`}`) : '';
   ways();
   const to = bar.ahead(), k = to && !taught && !to.s.done && STAGES[to.s.stage][0]; $('skip').disabled = !to;
   $('skip').title = T(taught ? 'Skip to the next lesson' : k ? `Skip to step ${k}` : 'Skip to the solved cube'); $('skip').setAttribute('aria-label', $('skip').title);
@@ -376,7 +376,7 @@ function paint(s) {
 /** The heading; for moves the whole row, with the one that is played now in colour. */
 function title(s, now = s.at) {
   const h = $('title'); h.className = s.big ? 'big' : ''; h.replaceChildren();
-  h.style.fontSize = s.big ? `${Math.max(1, Math.min(2.2, 35 / s.sequence.join(' ').length))}rem` : '';      // the moves stay in one row
+  h.style.fontSize = s.big ? `${Math.max(1, Math.min(2.2, 30 / s.sequence.join(' ').length))}rem` : '';      // the moves stay in one row
   h.dir = s.sequence ? 'ltr' : '';                                    // moves go from left to right, also in Hebrew
   if (!s.sequence) { h.textContent = T(s.title); return; }
   s.sequence.forEach((m, i) => { const e = document.createElement('span'); e.textContent = m; e.className = i === now ? 'now' : 'seq'; h.append(e, ' '); });

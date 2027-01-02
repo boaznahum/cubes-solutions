@@ -1,7 +1,7 @@
 // A phone may take the WebGL picture away while the page is in the background (Boaz, issue 100). Is the cube still drawn: at rest, in the middle of a turn, in the list of ready cubes,
 // and when the phone gives no new picture until the page is back? The drawn cube must be the same, point for point, as on a page where nothing was taken.
 //   NODE_PATH=$(npm root -g) node test/picture_lost.cjs [ADDRESS]
-const { chromium } = require('playwright'), { open } = require('./site.cjs');
+const { chromium } = require('playwright'), { open, drawn } = require('./site.cjs');
 const spy = () => { const get = HTMLCanvasElement.prototype.getContext, all = new Set(); window.no = false;
   HTMLCanvasElement.prototype.getContext = function (kind, ...a) { if (/webgl/.test(kind) && window.no) return null; const g = get.call(this, kind, ...a); if (g && /webgl/.test(kind)) all.add(g); return g; };
   // every canvas of the page, also those that are never on it: a phone may empty them all in the background
@@ -35,7 +35,7 @@ const points = sel => { let n = 0, sum = 0; for (const c of document.querySelect
   // the photos too: the camera itself sends the page to the background (from the 3x3 QA, #196). The six small ones, the big one with a corner that was moved, and the photo of "Which one is your cube?"
   { const { Cube, SOLVED } = await import('../src/cube.js'), { assemble } = await import('../src/assemble.js'), { scramble } = await import('./solve.mjs'), RGB = { Y: '#ecde32', W: '#e2e0de', B: '#2864cd', G: '#32a550', R: '#c32834', O: '#f47d26' };
     const faces = c => [...'UDFBRL'].map(f => ['11', '12', '21', '22', '31', '32'].slice(0, 'UD'.includes(f) ? 4 : 6).map(k => c[f + k])), num = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), two = c => assemble(faces(c).map(f => ({ cols: 2, squares: f.map(x => num(RGB[x])) }))).cubes?.length === 2;
-    const draw = (p, faces) => p.evaluate(({ faces, RGB }) => faces.map((f, i) => { const c = document.createElement('canvas'), long = f.length > 4; c.width = 600; c.height = 800; const g = c.getContext('2d'); g.fillStyle = ['#b08d62', '#c9c2b8', '#7d8f7c'][i % 3]; g.fillRect(0, 0, 600, 800); g.translate(300 + i * 9, 390 - i * 7); g.rotate((i - 2.5) * .07 + i % 4 * Math.PI / 2); g.fillStyle = '#17181a'; g.beginPath(); g.roundRect(-160, long ? -240 : -160, 320, long ? 480 : 320, 20); g.fill(); f.forEach((x, k) => { g.fillStyle = RGB[x]; g.beginPath(); g.roundRect(k % 2 ? 6 : -146, (k >> 1) * 154 - (long ? 226 : 146) + (long ? 2 : 0), 140, 140, 18); g.fill(); }); return c.toDataURL('image/png').split(',')[1]; }), { faces, RGB }).then(l => l.map((b, i) => ({ name: `${i}.png`, mimeType: 'image/png', buffer: Buffer.from(b, 'base64') })));
+    const draw = drawn;
     let cube2, k = 0; do cube2 = new Cube(SOLVED).turn(scramble(++k)).colours; while (!two(cube2));
     const p = await (await b.newContext({ viewport: { width: 390, height: 664 } })).newPage(); await p.addInitScript(spy); p.on('pageerror', e => ok(false, 'an error: ' + e.message)); await p.goto(url); await p.waitForFunction(() => document.getElementById('files').onchange);
     const back = async (sel, what) => { await p.waitForTimeout(500); const was = await p.evaluate(points, sel); await p.evaluate(() => wipe()); await p.waitForTimeout(400); const now = await p.evaluate(points, sel); ok(was.n > 500 && now.sum === was.sum, `emptied, ${what}: ${was.n} coloured points before, ${now.n} after`); };

@@ -53,7 +53,7 @@ export const HE = {
   'Turn D until they are on the right.': 'סובבו D עד שהן מימין.',
   'Turn D until each white is right below a white.': 'סובבו D עד שכל לבנה נמצאת בדיוק מתחת ללבנה.',
   'The yellow one on top, highlighted in pink, must be at the front, on the right.': 'המדבקה הצהובה למעלה, שמסומנת בוורוד, צריכה להיות מקדימה, מימין.',
-  'The white at the bottom, highlighted in pink, must come to the place highlighted in cyan, at the front, on the left. Turn D.': 'הלבנה שלמטה, שמסומנת בוורוד, צריכה להגיע למקום שמסומן בתכלת, מקדימה, משמאל. סובבו D.',
+  'The white at the bottom, highlighted in pink, must come to the place highlighted in cyan. Turn D.': 'הלבנה שלמטה, שמסומנת בוורוד, צריכה להגיע למקום שמסומן בתכלת. סובבו D.',
   'The right side turns by half: all four whites come to the top.': 'הצד הימני מסתובב חצי סיבוב: כל ארבע הלבנות מגיעות למעלה.',
   'The right side turns by half. Then three whites are on top.': 'הצד הימני מסתובב חצי סיבוב. אז שלוש לבנות למעלה.',
   'The right side turns by half. Then two whites are side by side, on top and at the bottom.': 'הצד הימני מסתובב חצי סיבוב. אז שתי לבנות זו ליד זו, גם למעלה וגם למטה.',

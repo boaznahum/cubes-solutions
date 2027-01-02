@@ -31,7 +31,7 @@ export function solve(start, cases = CASES, way = 'beginner') {
   return { answers, moves, cube };
 }
 /** The pages of a cube for the reader, as text. */
-export const pages = (cube, way) => script(cube, CASES, way).map(s => ({ where: s.stage === 'start' ? '' : `Step ${STAGES[s.stage][0]} of 3: ${STAGES[s.stage][1]}${s.count === null ? '' : ` · ${s.count} of 4 done`}`, title: [s.title, s.name, s.sum].filter(Boolean).join(' · '), say: s.acts.map(a => (typeof a === 'string' ? a : a.say)).filter(Boolean), marks: s.marks.map(m => `${m.colour}: ${m.at || m.ids.join(' ')}`), moves: s.turn.join(' ') }));
+export const pages = (cube, way) => script(cube, CASES, way).map(s => ({ where: s.stage === 'start' ? '' : `Step ${STAGES[s.stage][0]} of 3: ${STAGES[s.stage][1]}${s.count === null ? '' : ` · ${s.count} of 4`}`, title: [s.title, s.name, s.sum].filter(Boolean).join(' · '), say: s.acts.map(a => (typeof a === 'string' ? a : a.say)).filter(Boolean), marks: s.marks.map(m => `${m.colour}: ${m.at || m.ids.join(' ')}`), moves: s.turn.join(' ') }));
 if (process.argv[1]?.endsWith('solve.mjs')) {
   const a = process.argv[2] ?? '1', start = a === '-' ? new Cube(JSON.parse(fs.readFileSync(0, 'utf8'))) : new Cube(SOLVED).turn(/^\d+$/.test(a) ? scramble(+a) : a), r = solve(start);
   console.log(JSON.stringify({ start: start.colours, answers: r.answers, moves: r.moves.join(' '), solved: r.cube.solved(), beginner: pages(start, 'beginner'), advanced: pages(start, 'advanced') }, null, 1));

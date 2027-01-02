@@ -1,11 +1,11 @@
 // Voice off: a tap on Next plays the turns of the page, a second tap, also while the cube turns, goes straight to the next move, after the last one to the next page (issues 157, 158).
-//   NODE_PATH=$(npm root -g) node test/next_twice.cjs [live]
+//   NODE_PATH=$(npm root -g) [WAY=beginner] node test/next_twice.cjs [live]
 const { open, ready, next } = require('./site.cjs');
 (async () => {
   const site = await open(process.argv[2]); let bad = 0; const ok = (is, what) => { console.log(`${is ? 'ok   ' : 'WRONG'} ${what}`); if (!is) bad++; };
   const see = p => p.evaluate(() => { const l = [...document.querySelectorAll('#title span')]; return { at: JSON.parse(localStorage.getItem('2x2x3')).at, moves: l.length, now: l.findIndex(e => e.className === 'now') }; });
   const tap = (p, ms) => p.evaluate(ms => { document.getElementById('next').click(); return new Promise(r => setTimeout(r, ms)); }, ms), until = (p, f, a) => p.waitForFunction(f, a, { timeout: 3000, polling: 20 }).then(() => true, () => false);
-  for (const way of ['beginner', 'advanced']) {                                                                       // one after the other: the times count
+  for (const way of process.env.WAY ? [process.env.WAY] : ['beginner', 'advanced']) {                                                                       // one after the other: the times count
     const p = await site.page(); await ready(p, 7); await p.click('#sound'); if (way === 'advanced') await p.click('[data-way=advanced]');
     for (let k = 0; k < 90 && (await see(p)).moves < 3; k++) await next(p);                                                   // the first page with a row of moves
     const s = await see(p); await tap(p, 60);                                                                       // the first tap: the first move begins, also in the middle of a sentence

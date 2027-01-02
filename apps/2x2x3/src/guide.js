@@ -40,7 +40,7 @@ export const SAY = {
   onLeft: 'These two must be on the left.', any: 'Hold the cube any way.',
   lowRight: 'Turn D until they are on the right.', lowBelow: 'Turn D until each white is right below a white.',
   yellowOne: 'The yellow one on top, highlighted in pink, must be at the front, on the right.',
-  lowLeft: 'The white at the bottom, highlighted in pink, must come to the place highlighted in cyan, at the front, on the left. Turn D.',
+  lowLeft: 'The white at the bottom, highlighted in pink, must come to the place highlighted in cyan. Turn D.',
   up: { 'side/side': 'The right side turns by half: all four whites come to the top.', 'side/across': 'The right side turns by half. Then three whites are on top.', 'across/side': 'The right side turns by half. Then three whites are on top.', 'across/across': 'The right side turns by half. Then two whites are side by side, on top and at the bottom.', three: 'These moves bring the last white to the top.' },
   // step 2
   pair: 'A pair: two top stickers beside each other on one side, in one colour.', here: 'Here is one, highlighted in pink.', notHere: 'These two, highlighted in pink, are not a pair.', all: 'Look at all four sides and count the pairs: there are four, one or none.',
