@@ -4,6 +4,7 @@ export const { PACE, timeFor } = pace({
   beforeMoves: 2000,      // the pause before the moves, or before the answer of a case: time to find the outlined tiles on the cube
   nextPage: 700,          // the pause before a page that comes by itself
   outline: 2000,          // the outlines come
+  zoom: 700,              // the cube grows or shrinks, when hidden faces come or go (#271)
   // only in this app
   afterCase: 1200,        // the answer of a case, before the next case
   soonOutline: 700,       // outlines that come without a sentence

@@ -17,6 +17,7 @@ exports.open = async address => {
   /** A phone that has never seen the page. errors: what went wrong in it. clip: seconds of each clip. */
   const page = async (query = '', look = devices['iPhone 13'], clip = 0) => {
     const p = await (await b.newContext(look)).newPage(); p.errors = []; p.on('pageerror', e => p.errors.push(e.message)); p.on('response', r => { if (r.status() >= 400) p.errors.push(`${r.status()} ${r.url()}`); });
+    if (typeof clip === 'function') { await clip(p); clip = 0; }      // as the shared tests ask: what to do before the page opens
     if (clip) { const body = silence(clip); await p.route(/\.m4a$/, r => r.fulfill({ contentType: 'audio/wav', body })); }
     // played: the clips that were asked for; media: the one player
     if (process.env.PLAIN) await p.addInitScript(() => { const get = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (kind, ...more) { return /webgl/.test(kind) ? null : get.call(this, kind, ...more); }; });      // PLAIN=1: the flat drawing (src/plain.js), much faster on a computer without a graphics card
@@ -63,6 +64,7 @@ exports.scrambled = p => p.evaluate(async () => {
 });
 /** Next, until the page has nothing more to say: {title, colours: the cube at the end, steps}. way: quick = Advanced, learn = Step by step, null = as it is */
 exports.toTheEnd = async (p, way = 'quick') => {
+  await p.waitForTimeout(300); const skip = p.locator('#beside button', { hasText: /^(Skip intro|לדלג על ההיכרות)$/ }); if (await skip.count() && await skip.first().isVisible()) { await skip.first().click(); await p.waitForTimeout(300); }      // a new cube begins with the introduction (#230)
   if (way) await p.click(`[data-way=${way}]`);
   return p.evaluate(async key => {
     const $ = id => document.getElementById(id), keep = () => JSON.parse(localStorage.getItem(key)), t0 = performance.now(); let still = 0;
