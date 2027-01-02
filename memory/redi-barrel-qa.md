@@ -1,4 +1,4 @@
-Saved 2027-01-02 15:26 UTC, commit 725cb79c7
+Saved 2027-01-02 15:29 UTC, commit 9cbe8110d
 
 # Redi Barrel QA, memory (2 Jan 2027)
 Talk blue-white-657, I am "qa" there. Plan: tools/redi-barrel/PLAN.md. Start prompt: from the manager session, work until every line is done; questions to the manager; what I approve goes on main without Boaz. Model Opus medium: the manager confirmed it for this QA, keep it.
@@ -13,3 +13,4 @@ At the end: python3 tools/cube-check.py CUBE, tell the manager.
 Private: no photos of Boaz or private links in git; only the manager writes to issues, only Boaz closes.
 **The name stays Redi Barrel (חבית רדי)**: Boaz first said "Redi Barrel Cylinder" in my chat (2 Jan 16:45), then chose "barrel" at the manager. The Guide takes the long name out again (qa:32), and the page says once near the top "a Redi Cube in the shape of a cylinder". Guide and app on the main page with the flag "Under construction" (app with link), 2bb3f6ada.
 Main page live and right (7b1c975af). Boaz FIXES THE GUIDE with the Guide directly in its chat, session session_01YRgLpYkZPYLFBCNdaXvMCB (the method of the leaflet; a question to him open, 17:25 Israel); I test what it brings me. The sentence "shape of a cylinder" still to come. Infra 721396eb6 (word barrel in shared texts, app 1.1) waits until the app goes on: then test node apps/shared/test/thing.cjs redi-barrel, ring infra. No work on app and video.
+**The method changes: Boaz wants the maker's leaflet ("the new") in the guide** (guide:18; LEAFLET.md on the Guide's branch: first, middle, last layer). My check: qa_leaflet.py; finding sent (qa to guide, 17:35 Israel): two wrong colours have two causes (other side: even number not flat; exchanged edges: odd). When the new page comes: a new qa_page.py for its words, sheets, pictures; then the app's recipes and the video texts must follow, when Boaz lets them go on.
