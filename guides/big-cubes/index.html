@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Big cubes: commutators and edge pairing</title>
+<meta name="description" content="Solve the centres and pair the edges of any big cube, from the 4x4 up. What a commutator is, one sequence for the centres, one for the edges, and what each size needs.">
+<link rel="canonical" href="https://boaznahum.github.io/cubes-solutions/guides/big-cubes/">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=1229d">
+<style>
+.chain img { max-width: 400px; margin: 0 auto; }
+@media (min-width: 700px), print { .numbered .chain img { max-width: 100%; } }
+@media print { .numbered .chain img { max-height: 15cm; } }
+</style>
+</head>
+<body class="numbered">
+<main class="whole-moves">
+  <div class="crumb"><img class="logo" src="../assets/logo/logo-round-96.png" width="28" height="28" alt=""><a href="../">← All puzzles</a><a class="print-btn" href="cheat-sheet-bw.html">B&amp;W cheat</a><a class="print-btn" href="cheat-sheet.html">Cheat sheet</a></div>
+  <h1>Big cubes: commutators and edge pairing</h1>
+  <p class="credit"><strong>Credit.</strong> The method and its sequences are those of <a href="https://github.com/boaznahum/cubesolve">cubesolve</a>, a program that solves cubes of every size. Also used: <a href="https://ruwix.com/twisty-puzzles/big-cubes-nxnxn-solution/">Ruwix: big cubes</a> and <a href="https://ruwix.com/twisty-puzzles/4x4x4-rubiks-cube-rubiks-revenge/">Ruwix: 4x4</a>. <a href="#sources">More</a></p>
+  <p class="lead">A 4x4, a 5x5 and every bigger cube are solved the same way: first the centres, then the edges. After that the cube turns like a 3x3, and you solve it like one. This page shows the two parts that a 3x3 doesn't have.</p>
+  <p class="ask">Comments, fixes or ideas to make this better? Write to me: <a href="mailto:boaznahumcubes@gmail.com">boaznahumcubes@gmail.com</a></p>
+  <p class="ask"></p>
+
+  <nav class="toc-box" id="contents" aria-labelledby="contents-title">
+  <h2 id="contents-title">Contents</h2>
+  <ol class="toc">
+    <li><a href="#cheat-sheet">Cheat sheet: all sequences on one page, to print</a></li>
+    <li><a href="#notation">Notation</a>
+      <ol>
+        <li><a href="#pieces">The pieces</a></li>
+        <li><a href="#turns">The turns</a></li>
+      </ol></li>
+    <li><a href="#story">The story</a></li>
+    <li><a href="#commutator">Part 1: what a commutator is</a>
+      <ol>
+        <li><a href="#try-it">Try it on a solved 4x4</a></li>
+        <li><a href="#why">Why only three pieces move</a></li>
+      </ol></li>
+    <li><a href="#centres">Part 2: the centres</a>
+      <ol>
+        <li><a href="#colour-order">Which colour goes where</a></li>
+        <li><a href="#centre-row">First the easy way: a whole row</a></li>
+        <li><a href="#centre-one">Then one piece: the commutator</a></li>
+        <li><a href="#centre-sizes">The same on every size</a></li>
+        <li><a href="#centre-side">The piece is on another side</a></li>
+      </ol></li>
+    <li><a href="#edges">Part 3: the edges</a>
+      <ol>
+        <li><a href="#edge-right">Bring the missing piece to the front right</a></li>
+        <li><a href="#edge-pair">Slice, flip, slice back</a></li>
+        <li><a href="#edge-flip">The colours in front are different</a></li>
+        <li><a href="#edge-layers">The same on every size</a></li>
+        <li><a href="#edge-inside">The missing piece is in the left edge itself</a></li>
+        <li><a href="#edge-curious">For the curious: one edge piece alone</a></li>
+      </ol></li>
+    <li><a href="#last-edges">Part 4: the last edges</a></li>
+    <li><a href="#flipped-edge">Part 5: one edge left, with a piece turned round</a></li>
+    <li><a href="#which-cube">Part 6: which cube needs what</a></li>
+    <li><a href="#sources">Sources</a></li>
+  </ol>
+  </nav>
+
+  <h2 id="cheat-sheet">Cheat sheet</h2>
+  <p>All sequences on one printable page, with pictures: <a href="cheat-sheet.html"><strong>open the cheat sheet</strong></a>, then print it from your browser.</p>
+  <p>For a black-and-white printer, one page too: <a href="cheat-sheet-bw.html"><strong>black-and-white cheat sheet</strong></a>. Letters stand for the colours, and grey pieces don't matter.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h2 id="notation">Notation</h2>
+
+  <h3 id="pieces">The pieces</h3>
+  <ul>
+    <li><strong>Centre pieces</strong> have one colour. They fill the middle of each side.</li>
+    <li><strong>Edge pieces</strong> have two colours. Two or more of them stand in a row between two corners. Together they are one <strong>edge</strong>.</li>
+    <li><strong>Corners</strong> have three colours. This page doesn't solve them.</li>
+  </ul>
+  <p>On a <strong>5x5</strong> and a <strong>7x7</strong> the piece in the very middle of each side is fixed. It tells you the colour of that side. On a <strong>4x4</strong> and a <strong>6x6</strong> no centre piece is fixed.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p><!-- before a high one -->
+  <figure class="chain">
+    <picture><source media="(min-width: 700px), print" srcset="img/pieces-wide.svg?v=0102d"><img src="img/pieces.svg?v=0102d" alt="A 4x4 three times: the centre pieces in colour, the edge pieces, the corners. A 5x5 with only the fixed middle pieces in colour"></picture>
+    <figcaption>Grey: the other pieces.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h3 id="turns">The turns</h3>
+  <p>A letter alone is a quarter turn clockwise, looking straight at that side. With <code>'</code> it goes the other way. With <code>2</code> it is a half turn.</p>
+  <table class="tight">
+    <tr><th>Moves</th><th>What turns</th></tr>
+    <tr><td><code>R L U D F B</code></td><td>The outer layer: right, left, top (up), bottom (down), front, back.</td></tr>
+    <tr><td><code>r l u d f b</code></td><td><strong>Only</strong> the layer next to the outer one, alone.</td></tr>
+    <tr><td><code>Rw</code></td><td>Both together: the outer layer and the one next to it.</td></tr>
+    <tr><td><code>3R</code> <code>3L</code> <code>3U</code> <code>3D</code></td><td>Only the third layer, counted from that side.</td></tr>
+    <tr><td><code>M E S</code></td><td>The middle layer of a 5x5 or a 7x7. <code>M</code> turns like <code>L</code>, <code>E</code> like <code>D</code>, <code>S</code> like <code>F</code>.</td></tr>
+    <tr><td><code>x y z</code></td><td>The whole cube, like <code>R</code>, <code>U</code>, <code>F</code>.</td></tr>
+  </table>
+  <p class="note">On many other pages a small <code>r</code> turns two layers. <strong>Here it turns one,</strong> the inner one.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p><!-- before a high one -->
+  <figure class="chain">
+    <picture><source media="(min-width: 700px), print" srcset="img/turns-wide.svg?v=0102d"><img src="img/turns.svg?v=0102d" alt="Which layers turn: R the outer right one; r only the one next to it; Rw both; 3R only the third; M the middle one of a 5x5, downwards in front"></picture>
+    <figcaption>In colour: what turns. The arrow: which way, without a <code>'</code>.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h2 id="story">The story</h2>
+  <table class="tight">
+    <tr><th>Part</th><th>Starts from</th><th>Goal</th><th>Special case?</th></tr>
+    <tr><td><a href="#centres">The centres</a></td><td>any mixed cube</td><td>the middle of each side has one colour</td><td>no</td></tr>
+    <tr><td><a href="#edges">The edges</a></td><td>the centres are done</td><td>all pieces of each edge match</td><td>not yet</td></tr>
+    <tr><td><a href="#last-edges">The last edges</a></td><td>two edges are open</td><td>both match</td><td>no</td></tr>
+    <tr><td><a href="#flipped-edge">One edge left</a></td><td>one edge is open</td><td>it matches too</td><td>yes, this is one; only from the 5x5 up</td></tr>
+  </table>
+  <p><strong>Why in this order?</strong> Inner layers carry centre pieces. While the centres are open, you may turn anything. When they are done, an inner layer may still turn, but it must come back. The edge sequence does just that.</p>
+  <p><strong>Then it is a 3x3.</strong> Each centre counts as one centre, each edge as one edge. Turn only outer layers, and go on with the <a href="../beginner-3x3/">3x3 guide</a>. A 4x4 and a 6x6 can have <a href="../4x4/#like-3x3">two more special cases</a> there, in the last layer.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p><!-- before a high one -->
+  <figure class="chain">
+    <picture><source media="(min-width: 700px), print" srcset="img/story-wide.svg?v=0102d"><img src="img/story.svg?v=0102d" alt="A 4x4, mixed; then with its centres done; then with its edges done; then solved"></picture>
+    <figcaption>The whole way, on one 4x4. The last arrow is the 3x3 guide.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h2 id="commutator">Part 1: what a commutator is</h2>
+  <p><strong>Do A, do B, undo A, undo B.</strong> That is a commutator: <code>A B A' B'</code>. A and B can each be one turn, or a few.</p>
+  <p>If A and B have <strong>only one place in common</strong>, nearly everything comes back. Only three pieces change places. So you can move one piece where you want it and keep all the rest.</p>
+  <figure class="chain">
+    <picture><source media="(min-width: 700px), print" srcset="img/three-wide.svg?v=0102d"><img src="img/three.svg?v=0102d" alt="A solved 4x4 with three arrows: the piece at the front left of the bottom centre goes to the upper left of the front centre, that one to the front right of the bottom centre, and that one to the first place"></picture>
+    <figcaption>A solved 4x4. Pink: the three places. The arrows: where their pieces go. Everything else stays.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h3 id="try-it">Try it on a solved 4x4</h3>
+  <p>Hold a solved 4x4 with blue in front and white at the bottom. Here A is <code>l'</code> and B is <code>F r F'</code>. To undo B, do it backwards: <code>F r' F'</code>.</p>
+  <pre>l'   F r F'   l   F r' F'</pre>
+  <ol>
+    <li><code>l'</code> brings a white piece up to the front, at the upper left of the centre. Its whole column comes with it.</li>
+    <li><code>F r F'</code> takes that white piece out of the column and puts it aside, on the top.</li>
+    <li><code>l</code> takes the column back to the bottom, without the white piece.</li>
+    <li><code>F r' F'</code> brings the white piece back to the front.</li>
+  </ol>
+  <p>Now one white piece is in the blue centre, and one blue piece is in the white centre. Nothing else has changed. Do the same eight turns two more times, and the cube is solved again.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p><!-- before a high one -->
+  <figure class="chain">
+    <picture><source media="(min-width: 700px), print" srcset="img/commutator-wide.svg?v=0102d"><img src="img/commutator.svg?v=0102d" alt="A solved 4x4, and after each part of l&#x27; F r F&#x27; l F r&#x27; F&#x27;: a white piece comes to the front, goes to the top, the column goes back, and the white piece comes back to the front"></picture>
+    <figcaption>Pink: the white piece. Cyan: where it goes. The bottom is drawn below the cube, seen through it.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h3 id="why">Why only three pieces move</h3>
+  <p>A moves the column of <code>l</code>. B moves other pieces, and only one place of that column: the upper left of the front centre. Every piece that only A moves comes back with <code>A'</code>. Every piece that only B moves comes back with <code>B'</code>. Only what passes through the one common place doesn't come back. That is three pieces.</p>
+  <p>On the solved cube you see only two of them, because two are white.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h2 id="centres">Part 2: the centres</h2>
+  <p><strong>Goal: the middle of each side has one colour.</strong> Starts from any mixed cube.</p>
+  <p><strong>Matters:</strong> the centre pieces.<br><strong>Doesn't matter:</strong> all edges and corners.</p>
+  <figure class="chain">
+    <picture><source media="(min-width: 700px), print" srcset="img/centres-goal-wide.svg?v=0102d"><img src="img/centres-goal.svg?v=0102d" alt="The goal: each side has one colour in the middle; edges and corners are grey. Left orange, back green, bottom white"></picture>
+    <figcaption>The goal. Grey: doesn't matter. The three hidden sides are drawn beside the cube.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p><!-- between -->
+  <p>Work on one side at a time, and <strong>hold it in front</strong>. The pieces come from the bottom. Try in this order:</p>
+  <ol>
+    <li><a href="#centre-row">A whole row</a> from the bottom, as long as it brings you two pieces or more.</li>
+    <li><a href="#centre-one">One piece</a> from the bottom. On a cube bigger than a 4x4: <a href="#centre-sizes">which layers turn</a>.</li>
+    <li>No piece of your colour at the bottom? <a href="#centre-side">Bring another side to the bottom</a>.</li>
+  </ol>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h3 id="colour-order">Which colour goes where</h3>
+  <p><strong>5x5 and 7x7:</strong> the fixed piece in the middle tells you.</p>
+  <p><strong>4x4 and 6x6:</strong> you must put the colours in the right order yourself. White is opposite yellow, blue opposite green, red opposite orange. <strong>Yellow on top and blue in front: red is on the right.</strong></p>
+  <p>Do them in this order:</p>
+  <ol>
+    <li><strong>White</strong>, on any side (5x5 and 7x7: where its fixed piece is).</li>
+    <li><strong>Yellow</strong>, on the opposite side.</li>
+    <li>Hold yellow on top. <strong>Blue</strong>, in front.</li>
+    <li>Turn the whole cube: <code>y</code> brings the right side to the front. <strong>Red.</strong></li>
+    <li><code>y</code> again. <strong>Green.</strong> Then <strong>orange</strong> is done too: no other colour is left.</li>
+  </ol>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h3 id="centre-row">First the easy way: a whole row</h3>
+  <p>Use it while a row at the bottom has <strong>at least two pieces more</strong> of your colour than the row in front that it replaces.</p>
+  <ol>
+    <li>Turn <code>D</code> until the row at the bottom runs from front to back, in the layer <code>l</code>.</li>
+    <li>Turn <code>F</code> until the poorest row in front stands upright, in the layer <code>r</code>.</li>
+    <li>Do <code>l' F2 l</code></li>
+  </ol>
+  <p>The row comes up, the front turns, and the old row goes down in its place. The two rows have changed places. The other four centres stay as they are.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p><!-- before a high one -->
+  <figure class="chain">
+    <picture><source media="(min-width: 700px), print" srcset="img/centre-row-wide.svg?v=0102d"><img src="img/centre-row.svg?v=0102d" alt="Before and after l&#x27; F2 l: a white row in the front centre and a blue row at the bottom change places"></picture>
+    <figcaption>Pink: the blue row. Cyan: the white row that it replaces.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p><!-- between -->
+  <p><strong>Only before the edges are done:</strong> this breaks edges. On a 6x6 and a 7x7 a row in the third layer goes the same way: <code>3L' F2 3L</code>. Then the row in front must be in the layer <code>3R</code>.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h3 id="centre-one">Then one piece: the commutator</h3>
+  <p>It moves three centre pieces and nothing else. So it is right at every moment, also for the last piece.</p>
+  <ol>
+    <li><strong>The hole.</strong> Turn <code>F</code> until a piece of a wrong colour is at the <strong>upper left</strong> of the front centre.</li>
+    <li><strong>The piece.</strong> Turn <code>D</code> until a piece of your colour is at the <strong>front left</strong> of the bottom centre. There <code>l'</code> would bring it to the hole.</li>
+    <li>Do <code>l' F r F' l F r' F'</code></li>
+  </ol>
+  <p>The piece from the bottom is now in the hole. This is all that a 4x4 needs.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p><!-- before a high one -->
+  <figure class="chain">
+    <picture><source media="(min-width: 700px), print" srcset="img/centre-one-wide.svg?v=0102d"><img src="img/centre-one.svg?v=0102d" alt="4x4, before and after l&#x27; F r F&#x27; l F r&#x27; F&#x27;: the blue piece goes to the hole in the front"></picture>
+    <figcaption>4x4. Cyan: the hole. Pink: the blue piece, at the front left of the bottom centre.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h3 id="centre-sizes">The same on every size</h3>
+  <p>A bigger cube has more places in a centre. The sequence stays the same. Only the two inner layers change:</p>
+  <ol>
+    <li>Turn <code>F</code> until the hole is in the <strong>upper left quarter</strong> of the front. On a 5x5 and a 7x7 the left half of the middle row belongs to it.</li>
+    <li><strong>The column of the hole</strong> is the layer that turns first. Count from the left: <code>l</code> or <code>3L</code>.</li>
+    <li><strong>The row of the hole,</strong> counted from the top, is the layer that turns second: <code>r</code>, <code>3R</code>, or the middle layer.</li>
+    <li>Turn <code>D</code> until the piece is where the first layer would bring it <strong>exactly to the hole</strong>.</li>
+  </ol>
+  <p class="back"><a href="#contents">↑ Contents</a></p><!-- before a high one -->
+  <figure class="chain">
+    <picture><source media="(min-width: 700px), print" srcset="img/quarters-wide.svg?v=0102d"><img src="img/quarters.svg?v=0102d" alt="The front of a 4x4, 5x5, 6x6 and 7x7. In each place of the upper left quarter of the centre: the layer that turns first and the layer that turns second"></picture>
+    <figcaption>The front, seen straight on. Above: the layer that turns first. Below: the one that turns second.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <table class="tight">
+    <tr><th>Hole: column from the left, row from the top</th><th>Do</th><th>On</th></tr>
+    <tr><td>column 2, row 2</td><td><code>l' F r F' l F r' F'</code></td><td>all</td></tr>
+    <tr><td>column 2, middle row</td><td><code>l' F M' F' l F M F'</code></td><td>5x5, 7x7</td></tr>
+    <tr><td>column 2, row 3</td><td><code>l' F 3R F' l F 3R' F'</code></td><td>6x6, 7x7</td></tr>
+    <tr><td>column 3, row 2</td><td><code>3L' F r F' 3L F r' F'</code></td><td>6x6, 7x7</td></tr>
+    <tr><td>column 3, row 3</td><td><code>3L' F 3R F' 3L F 3R' F'</code></td><td>6x6, 7x7</td></tr>
+    <tr><td>column 3, middle row</td><td><code>3L' F M' F' 3L F M F'</code></td><td>7x7</td></tr>
+  </table>
+  <p>The outer layer counts as 1, so a centre begins at column 2 and row 2. <code>M</code> turns like <code>L</code>, so <code>M'</code> goes the same way as <code>r</code>.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p><!-- before a high one -->
+  <figure class="chain">
+    <picture><source media="(min-width: 700px), print" srcset="img/centre-5-corner-wide.svg?v=0102d"><img src="img/centre-5-corner.svg?v=0102d" alt="5x5, before and after l&#x27; F r F&#x27; l F r&#x27; F&#x27;: the blue piece goes to the hole in the front"></picture>
+    <figcaption>5x5, column 2, row 2.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p><!-- before a high one -->
+  <figure class="chain">
+    <picture><source media="(min-width: 700px), print" srcset="img/centre-5-middle-wide.svg?v=0102d"><img src="img/centre-5-middle.svg?v=0102d" alt="5x5, before and after l&#x27; F M&#x27; F&#x27; l F M F&#x27;: the blue piece goes to the hole in the front"></picture>
+    <figcaption>5x5, column 2, middle row.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h3 id="centre-side">The piece is on another side</h3>
+  <p><strong>On the left, on the right or on the top:</strong> turn the whole cube like the front, with <code>z</code>, until that side is at the bottom. The front stays in front.</p>
+  <p><strong>From the top without turning the cube:</strong> the same sequence, and the inner layers turn the other way. On a 4x4: <code>l F r' F' l' F r F'</code>. The piece must be where <code>l</code> would bring it to the hole: at the <strong>back left</strong> of the top centre.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p><!-- before a high one -->
+  <figure class="chain">
+    <picture><source media="(min-width: 700px), print" srcset="img/centre-top-wide.svg?v=0102d"><img src="img/centre-top.svg?v=0102d" alt="4x4, before and after l F r&#x27; F&#x27; l&#x27; F r F&#x27;: the blue piece goes to the hole in the front"></picture>
+    <figcaption>4x4, the piece comes from the top.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p><!-- between -->
+  <p><strong>At the back:</strong> bring it to the bottom first.</p>
+  <ol>
+    <li>Turn <code>z</code> until a side that isn't finished is at the bottom.</li>
+    <li><code>x</code> turns the whole cube like <code>R</code>. That side is now in front, and the back is at the bottom.</li>
+    <li>Bring the piece to the front with the commutator, into any hole there.</li>
+    <li><code>x'</code> turns the cube back. Now the piece is at the bottom, and you go on as before.</li>
+  </ol>
+  <p class="back"><a href="#contents">↑ Contents</a></p><!-- before a high one -->
+  <figure class="chain">
+    <picture><source media="(min-width: 700px), print" srcset="img/centre-back-wide.svg?v=0102d"><img src="img/centre-back.svg?v=0102d" alt="A blue piece at the back: x brings the back to the bottom, the commutator brings the piece to the front, x back, and now it is at the bottom"></picture>
+    <figcaption>The piece is at the back. The sides change their colours only because the whole cube turns.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h2 id="edges">Part 3: the edges</h2>
+  <p><strong>Goal: all pieces of each edge have the same two colours, the same way round.</strong> Starts from: the centres are done.</p>
+  <p><strong>Matters:</strong> the centres, and the edges that are finished.<br><strong>Doesn't matter:</strong> the corners, and where a finished edge is. Outer turns never break a finished edge.</p>
+  <figure class="chain">
+    <picture><source media="(min-width: 700px), print" srcset="img/edges-goal-wide.svg?v=0102d"><img src="img/edges-goal.svg?v=0102d" alt="The goal: the pieces of each edge match; the corners are grey"></picture>
+    <figcaption>The goal. Grey: the corners.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p><!-- between -->
+  <p>Build one edge at a time, at the <strong>front left</strong>. Turn the whole cube, or outer layers, until an open edge is there. One piece of it says the two colours:</p>
+  <ul>
+    <li><strong>5x5 and 7x7:</strong> the middle piece.</li>
+    <li><strong>4x4 and 6x6:</strong> the upper one of the two in the middle.</li>
+  </ul>
+  <p>It stays where it is. The others are made to match it, one after the other. Try in this order:</p>
+  <ol>
+    <li><a href="#edge-right">Bring an edge with the missing piece to the front right.</a></li>
+    <li>Are the colours in front different? <a href="#edge-flip">Turn it round.</a></li>
+    <li><a href="#edge-pair">Slice, flip, slice back.</a> On a cube bigger than a 4x4: <a href="#edge-layers">which layer is the slice</a>.</li>
+    <li>No other edge has the piece? <a href="#edge-inside">It is in the left edge itself.</a></li>
+  </ol>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h3 id="edge-right">Bring the missing piece to the front right</h3>
+  <p>Find an edge with a piece of the same two colours. One or two outer turns bring it to the front right. The front left stays.</p>
+  <table class="tight">
+    <tr><th>The edge is at</th><th>Do</th></tr>
+    <tr><td>top right</td><td><code>R'</code></td></tr>
+    <tr><td>bottom right</td><td><code>R</code></td></tr>
+    <tr><td>back right</td><td><code>R2</code></td></tr>
+    <tr><td>top front, back or left</td><td><code>U' R'</code>, <code>U R'</code> or <code>U2 R'</code></td></tr>
+    <tr><td>bottom front, back or left</td><td><code>D R</code>, <code>D' R</code> or <code>D2 R</code></td></tr>
+    <tr><td>back left</td><td><code>B2 R2</code></td></tr>
+  </table>
+  <p class="back"><a href="#contents">↑ Contents</a></p><!-- before a high one -->
+  <figure class="chain">
+    <picture><source media="(min-width: 700px), print" srcset="img/edge-bring-wide.svg?v=0102d"><img src="img/edge-bring.svg?v=0102d" alt="The edge with the missing piece is at the top back. After U R&#x27; it is at the front right; the edge at front left has stayed"></picture>
+    <figcaption>The edge is at the top back: <code>U R'</code>. Cyan: the place where the piece belongs.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p><!-- between -->
+  <p>Now look at the front. Has the piece on the right the <strong>same colour in front</strong> as the piece on the left that says the colours? Then go on here. If not, first <a href="#edge-flip">turn it round</a>.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h3 id="edge-pair">Slice, flip, slice back</h3>
+  <p>The piece is at the front right, in the upper half. Its place is at the front left, as far from the bottom as the piece is from the top.</p>
+  <pre>d   R F' U R' F   d'</pre>
+  <ol>
+    <li><strong>Slice:</strong> <code>d</code> brings the hole next to the piece. The centres are broken for a moment.</li>
+    <li><strong>Flip:</strong> <code>R F' U R' F</code> turns the edge at the front right round.</li>
+    <li><strong>Slice back:</strong> <code>d'</code> brings the piece to the front left. The centres are whole again.</li>
+  </ol>
+  <p>The two pieces have changed places, and the right one matches. The edges that were finished are still finished. Some of them, and some corners, have changed places.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p><!-- before a high one -->
+  <figure class="chain">
+    <picture><source media="(min-width: 700px), print" srcset="img/edge-pair-wide.svg?v=0102d"><img src="img/edge-pair.svg?v=0102d" alt="4x4: before, and after each part of d, R F&#x27; U R&#x27; F, d&#x27;"></picture>
+    <figcaption>4x4. Pink: the piece. Cyan: the hole. In the second picture the hole has come next to the piece.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h3 id="edge-flip">The colours in front are different</h3>
+  <p>Do the flip alone:</p>
+  <pre>R F' U R' F</pre>
+  <p>The edge at the front right is turned round. The colours in front are now the same. A piece that was in the lower half is now in the upper half, and the other way round. Go on with slice, flip, slice back.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p><!-- before a high one -->
+  <figure class="chain">
+    <picture><source media="(min-width: 700px), print" srcset="img/edge-flip-wide.svg?v=0102d"><img src="img/edge-flip.svg?v=0102d" alt="4x4, before and after R F&#x27; U R&#x27; F: the edge at the front right is turned round, and the colours in front are the same"></picture>
+    <figcaption>4x4. Before: blue on the left, orange on the right. After: blue and blue.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h3 id="edge-layers">The same on every size</h3>
+  <p><strong>On a 4x4</strong> the piece with the same colour in front is always in the upper half. So <code>d</code> is the only slice you need.</p>
+  <p><strong>On bigger cubes</strong> the piece can be in any layer. Slice the layer of the hole:</p>
+  <table class="tight">
+    <tr><th>The piece at the front right</th><th>Do</th><th>On</th></tr>
+    <tr><td>next to the corner, above</td><td><code>d R F' U R' F d'</code></td><td>all</td></tr>
+    <tr><td>next to the corner, below</td><td><code>u' R F' U R' F u</code></td><td>from 5x5</td></tr>
+    <tr><td>third layer from the top</td><td><code>3D R F' U R' F 3D'</code></td><td>6x6, 7x7</td></tr>
+    <tr><td>third layer from the bottom</td><td><code>3U' R F' U R' F 3U</code></td><td>7x7</td></tr>
+  </table>
+  <p>The flip in the middle is always the same. Both slices, <code>d</code> and <code>u'</code>, go from the left to the right.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p><!-- before a high one -->
+  <figure class="chain">
+    <picture><source media="(min-width: 700px), print" srcset="img/edge-5-d-wide.svg?v=0102d"><img src="img/edge-5-d.svg?v=0102d" alt="5x5, before and after d R F&#x27; U R&#x27; F d&#x27;"></picture>
+    <figcaption>5x5, next to the corner, above.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p><!-- before a high one -->
+  <figure class="chain">
+    <picture><source media="(min-width: 700px), print" srcset="img/edge-5-u-wide.svg?v=0102d"><img src="img/edge-5-u.svg?v=0102d" alt="5x5, before and after u&#x27; R F&#x27; U R&#x27; F u"></picture>
+    <figcaption>5x5, next to the corner, below.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p><!-- before a high one -->
+  <figure class="chain">
+    <picture><source media="(min-width: 700px), print" srcset="img/edge-6-3d-wide.svg?v=0102d"><img src="img/edge-6-3d.svg?v=0102d" alt="6x6, before and after 3D R F&#x27; U R&#x27; F 3D&#x27;"></picture>
+    <figcaption>6x6, third layer from the top.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p><!-- before a high one -->
+  <figure class="chain">
+    <picture><source media="(min-width: 700px), print" srcset="img/edge-7-3u-wide.svg?v=0102d"><img src="img/edge-7-3u.svg?v=0102d" alt="7x7, before and after 3U&#x27; R F&#x27; U R&#x27; F 3U"></picture>
+    <figcaption>7x7, third layer from the bottom.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h3 id="edge-inside">The missing piece is in the left edge itself</h3>
+  <p>This happens only from the 5x5 up. No other edge has the piece you need. It is already at the front left, but <strong>turned round</strong>: its two colours are the wrong way.</p>
+  <ol>
+    <li>Bring <strong>any other open edge</strong> to the front right.</li>
+    <li>Do the sequence of the table above once, with the slice of the layer where the wrong piece is now. It takes the piece out, to the front right.</li>
+    <li>Now the colours in front are different. Do the flip alone, then slice, flip, slice back.</li>
+  </ol>
+  <p class="back"><a href="#contents">↑ Contents</a></p><!-- before a high one -->
+  <figure class="chain">
+    <picture><source media="(min-width: 700px), print" srcset="img/edge-inside-wide.svg?v=0102d"><img src="img/edge-inside.svg?v=0102d" alt="5x5: the missing piece is in the left edge itself. Once the sequence, then the flip, then the sequence again"></picture>
+    <figcaption>5x5. Pink: the piece. Cyan: where it belongs.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p><!-- between -->
+  <p>Is there no other open edge? Then go to <a href="#flipped-edge">part 5</a>.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h3 id="edge-curious">For the curious: one edge piece alone</h3>
+  <p class="note">There is a commutator for edge pieces too. It moves three of them and nothing else: no centre, no corner. You don't need it for the steps on this page.</p>
+  <p>The piece at the top front, in the layer <code>l</code>, goes</p>
+  <ul>
+    <li>to the front right: <code>U R U' l' U R' U' l</code></li>
+    <li>to the front left: <code>U' L' U l' U' L U l</code></li>
+  </ul>
+  <p>In the first one A is <code>U R U'</code> and B is <code>l'</code>. Again they have only one place in common.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p><!-- before a high one -->
+  <figure class="chain">
+    <picture><source media="(min-width: 700px), print" srcset="img/edge-three-wide.svg?v=0102d"><img src="img/edge-three.svg?v=0102d" alt="4x4, solved, and after U R U&#x27; l&#x27; U R&#x27; U&#x27; l: the piece from the top front is at the front right, two others have moved on"></picture>
+    <figcaption>The first one, on a solved 4x4. Pink: one of the three pieces. Cyan: where it goes.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h2 id="last-edges">Part 4: the last edges</h2>
+  <p><strong>Goal: the last two open edges match.</strong> Starts from: ten edges are finished.</p>
+  <p><strong>Matters:</strong> the centres and the ten finished edges.<br><strong>Doesn't matter:</strong> the corners, and where the edges are.</p>
+  <figure class="chain">
+    <picture><source media="(min-width: 700px), print" srcset="img/last-goal-wide.svg?v=0102d"><img src="img/last-goal.svg?v=0102d" alt="The goal: the last two edges match too, so all twelve do; the corners are grey"></picture>
+    <figcaption>The goal: the front left and the front right match too.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p><!-- between -->
+  <p>Nothing new. Bring one open edge to the front left and the other to the front right, and use the same sequence:</p>
+  <pre>d R F' U R' F d'</pre>
+  <p><strong>On a 4x4</strong> it repairs both edges at once. If the colours in front are different, do the flip alone first.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p><!-- before a high one -->
+  <figure class="chain">
+    <picture><source media="(min-width: 700px), print" srcset="img/last-two-wide.svg?v=0102d"><img src="img/last-two.svg?v=0102d" alt="4x4, two edges open: first the flip alone, then d R F&#x27; U R&#x27; F d&#x27;. Both edges are done"></picture>
+    <figcaption>4x4, the last two edges.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <p><strong>From the 5x5 up</strong> go on, one piece at a time. If no piece on the right fits, <a href="#edge-inside">the missing piece is in the left edge itself</a>.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p><!-- before a high one -->
+  <figure class="chain">
+    <picture><source media="(min-width: 700px), print" srcset="img/last-two-5-wide.svg?v=0102d"><img src="img/last-two-5.svg?v=0102d" alt="5x5, two edges open, the colours in front are the same: first d R F&#x27; U R&#x27; F d&#x27;, then u&#x27; R F&#x27; U R&#x27; F u. Both edges are done"></picture>
+    <figcaption>5x5, the last two edges. Pink: the piece. Cyan: where it belongs.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p><!-- between -->
+  <p>If only one edge is open now, go to <a href="#flipped-edge">part 5</a>.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h2 id="flipped-edge">Part 5: one edge left, with a piece turned round</h2>
+  <p><strong>Goal: the last edge matches too.</strong> Starts from: eleven edges are finished. In the last one, the two pieces next to the corners are turned round against the middle. On a 7x7 it can also be the two in the third layer, or all four.</p>
+  <p><strong>Matters:</strong> the centres.<br><strong>Doesn't matter:</strong> the corners, and that some edges open again.</p>
+  <figure class="chain">
+    <picture><source media="(min-width: 700px), print" srcset="img/flipped-goal-wide.svg?v=0102d"><img src="img/flipped-goal.svg?v=0102d" alt="The goal: all edges match; the corners are grey"></picture>
+    <figcaption>The goal: every edge matches.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p><!-- between -->
+  <p>It can't come up on a 4x4. On a 5x5 it comes up about every second time.</p>
+  <ol>
+    <li>Bring the open edge to the <strong>top front</strong>.</li>
+    <li>Look which pieces don't match the middle. Next to the corners: use <code>r</code>. In the third layer (7x7): use <code>3R</code>. On a 6x6, use <code>r</code>.</li>
+    <li>Do <code>r'</code> and <code>U2</code> four times, and <code>r'</code> once more.</li>
+  </ol>
+  <pre>r' U2  r' U2  r' U2  r' U2  r'</pre>
+  <p>Third layer: the same with <code>3R'</code> in the place of <code>r'</code>.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p><!-- before a high one -->
+  <figure class="chain">
+    <picture><source media="(min-width: 700px), print" srcset="img/flipped-wide.svg?v=0102d"><img src="img/flipped.svg?v=0102d" alt="5x5: one edge left at the top front, its two outer pieces turned round. After r&#x27; U2 four times and r&#x27;, four edges are open"></picture>
+    <figcaption>5x5. Pink: the pieces that don't match the middle of their edge.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <p>Now four edges are open: top front, top back, bottom front and bottom back. The centres are whole. <strong>Pair the edges again</strong> as in <a href="#edges">part 3</a>. This time the last one comes out right.</p>
+  <p>On a 7x7 it can come up twice, once for each of the two layers.</p>
+  <p class="note"><strong>Advanced: lose nothing.</strong> This one turns only the two pieces next to the corners of the top front edge. Every other edge stays. It is longer and has no pattern.</p>
+  <pre>r' U2 l F2 l' F2 r2 U2
+r U2 r' U2 F2 r2 F2</pre>
+  <p class="back"><a href="#contents">↑ Contents</a></p><!-- before a high one -->
+  <figure class="chain">
+    <picture><source media="(min-width: 700px), print" srcset="img/flipped-clean-wide.svg?v=0102d"><img src="img/flipped-clean.svg?v=0102d" alt="5x5: the long sequence turns only the two outer pieces; everything else stays"></picture>
+    <figcaption>5x5. Pink: the two pieces that turn round.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h2 id="which-cube">Part 6: which cube needs what</h2>
+  <figure class="chain">
+    <picture><source media="(min-width: 700px), print" srcset="img/sizes-wide.svg?v=0102d"><img src="img/sizes.svg?v=0102d" alt="The centres in colour on a 4x4, 5x5, 6x6 and 7x7"></picture>
+    <figcaption>In colour: the centres.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p><!-- between -->
+  <table class="tight">
+    <tr><th></th><th>4x4</th><th>5x5</th><th>6x6</th><th>7x7</th></tr>
+    <tr><td>Centre pieces on a side</td><td>4</td><td>9</td><td>16</td><td>25</td></tr>
+    <tr><td>One of them is fixed</td><td>no</td><td>yes</td><td>no</td><td>yes</td></tr>
+    <tr><td>Pieces in an edge</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+    <tr><td>Rows in the table of <a href="#centre-sizes">part 2</a></td><td>1</td><td>2</td><td>4</td><td>6</td></tr>
+    <tr><td><a href="#flipped-edge">Part 5</a> can come up</td><td>never</td><td>once</td><td>once</td><td>twice</td></tr>
+    <tr><td>Special cases later, in the last layer</td><td>two</td><td>none</td><td>two</td><td>none</td></tr>
+  </table>
+  <p>The two special cases of the last layer: <a href="../4x4/#flipped-pair">one edge is turned round as a whole</a>, or <a href="../4x4/#corner-swap">two edges (or two corners) have changed places</a>. Neither can happen on a 3x3. The 4x4 guide shows both.</p>
+  <p>A cube bigger than a 7x7 needs nothing new: more layers, the same sequences.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h2 id="sources">Sources</h2>
+  <ul>
+    <li><a href="https://github.com/boaznahum/cubesolve">cubesolve</a>: the order of the steps, and all sequences.</li>
+    <li><a href="https://ruwix.com/twisty-puzzles/big-cubes-nxnxn-solution/">Ruwix: big cubes</a> and <a href="https://ruwix.com/twisty-puzzles/4x4x4-rubiks-cube-rubiks-revenge/">Ruwix: 4x4</a>: the same edge sequence, for the last two edges.</li>
+    <li><a href="https://speedcubedb.com/a/6x6/6x6L2E">SpeedCubeDB: 6x6, last two edges</a>: the long sequence in part 5.</li>
+  </ul>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <footer class="contact">Questions or corrections: <a href="mailto:boaznahumcubes@gmail.com">boaznahumcubes@gmail.com</a></footer>
+</main>
+<script src="../assets/zoom.js" defer></script>
+<script src="../assets/logo.js" defer></script>
+</body>
+</html>

@@ -108,6 +108,12 @@ Q-2cce. *Task.* **[3x3]** (2 January, 15:43) The 3x3 is finished. Look at the nu
 
 Q-018d. *Task.* **[Polaris app]** (2 January, 16:49) The Polaris is finished. Try 2.9 on your phone: open "Turn it", leave it, go to another app, come back: are all pictures there? https://boaznahum.github.io/cubes-solutions/apps/polaris-cube/
 
+Q-2a7f. *Task.* **[4x4]** (2 January, 20:33) Later, for the app: six photos of your mixed 4x4, one of each side, in the Drive folder 4x4. Nice to have: one with a layer half turned. Not urgent, the app starts after the guide.
+
+Q-028a. *Money.* **[Redi Barrel]** (2 January, 21:33) The app's voice, English and Hebrew: 16,919 characters. January so far about 227,700 of 1,000,000 free: nothing to pay.
+
+Q-7bc0. *Notification.* **[Big cubes]** (2 January, 21:33) The guide is live. The inside of a turning layer, and the shape of the 5x5 and bigger, are guesses: your photos show only a solved 4x4. https://boaznahum.github.io/cubes-solutions/guides/big-cubes/
+
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 
 - **[Review and publish the new videos]** (yours, told to hw, 28 December, about 22:18 UTC: "keep it on the list") As hw reports it: 2x2 (#167), Drive "2x2/For YouTube": 5 videos, English and Hebrew with the Hebrew voice; you said yes to the four parts, the Hebrew voices may not be heard yet. 3x3 GAN (#110), Drive "3x3/For YouTube": only the main video, the full film; the parts are never uploaded (Boaz, 1 January). 3x3 folder: https://drive.google.com/drive/folders/1xGlZQwbPLxuMqYCPmntmPzkRkOWk_Gct . After an upload: "published".
