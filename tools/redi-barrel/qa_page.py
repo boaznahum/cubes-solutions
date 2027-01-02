@@ -18,7 +18,7 @@ html = full[full.index("The edge is at the top right:"):]; LONG["L","front"] = r
 html = full[full.index("The edge is at the top left:"):]; LONG["R","front"] = recipe("The edge is at the top in front:")
 html = full
 OUT = recipe("If one is wrong, turn the whole barrel until it is at the")
-RIGHT, LEFT = recipe("To the right:"), recipe("To the left:")
+RIGHT, LEFT = recipe("The corner at the back right:"), recipe("The corner at the front left:")
 i = re.sub(r"<[^>]+>", " ", html); ALL4 = re.search(r"Do\s+((?:[1-4]i? ){3}[1-4]i?)\s+once, from any side", i).group(1)
 
 class Hand(qa.Barrel):
