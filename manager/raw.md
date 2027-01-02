@@ -12,3 +12,6 @@ last: 1798918361
 ## new 2027-01-02 19:52 UTC, from hw-setup, Boaz
     ANSWERED Q-dc6a: "so i want the same hw:boaz-hw"
     hw-setup: Boaz wants the second computer to be the same role hw, as its own instance named boaz-hw, started with one line like a guide, no long prompt. Manager: have the role added (role.sh, talk.sh, watch.sh, video-server start.md, STATE.md; see my earlier note). Rules for it so far: keeps its own session name; takes a queue order only when Boaz says. I changed nothing.
+
+## new 2027-01-02 19:55 UTC, from 4x4-app
+    #350: status working. The engine of the 4x4 app is finished on claude/role-4x4-app, 420d0290, and waits for the QA's approval. Not on main.
