@@ -32,9 +32,9 @@ export class Drawing extends Moving {
   sound = null; seen = null;                                          // the click of a turn, given by app.js to the large puzzle only; where the puzzle stood on the page before (look)
   signed = true;                                                      // the small signs on the stars: the reader can turn them off (#272)
   patience = 500;                                                     // the phone took the picture away: so long until it is drawn anew
-  again() { if (this.el.clientWidth) super.again(); }
+  /** Also on a screen that isn't open now, in the size it had there: nobody draws it again when that screen comes back (#196). */
   size() {
-    const w = this.el.clientWidth || 300, h = this.small && !this.el.clientHeight ? w : this.el.clientHeight || w, k = this.small ? Math.min(2, devicePixelRatio || 1) : Math.min(Math.max(devicePixelRatio || 1, 2), this.moving ? this.fine : 3), W = Math.round(w * k), H = Math.round(h * k);
+    const open = this.el.clientWidth, w = this.wide = open || this.wide || 300, h = this.high = open ? this.el.clientHeight || w : this.high || w, k = this.small ? Math.min(2, devicePixelRatio || 1) : Math.min(Math.max(devicePixelRatio || 1, 2), this.moving ? this.fine : 3), W = Math.round(w * k), H = Math.round(h * k);
     if (this.el.width !== W || this.el.height !== H) { this.el.width = W; this.el.height = H; }
     const from = this.onWay?.view || this.view || VIEW; lookFrom(from); this.stand = places(this.out);
     if (this.small && !this.simple) { Object.assign(this, { s: this.closed ? Math.min(W, H) / 3.8 : Math.min(W / 4.6, H / 4.4), x: W / 2, y: H / 2 }); if (this.aside) { const [x, y] = this.arrows[0].axis; this.x -= x * .04 * W; this.y += y * .06 * H; } return; }      // aside: the puzzle makes room for its arrow
@@ -90,7 +90,7 @@ export class Drawing extends Moving {
     if (!turning) for (const a of this.arrows) if (!a.axis) arrow(this.g, a.pts.map(p => this.at(p)), this.s * (a.small ? .42 : .62), a);
     this.signs(pose, marks);      // over the arrows
   }
-  get words() { const k = this.el.width / (this.el.clientWidth || this.el.width); return wordOf(this.s / k) * k; }
+  get words() { const k = this.el.width / (this.el.clientWidth || this.wide || this.el.width); return wordOf(this.s / k) * k; }
   /** The word "front" beside the front side: every name of a move counts from this one (#217). The arrow of the lower right corner stands there: then the word is below it, or it waits. */
   get forward() { return this.out.includes('D') ? FRONT_D : FRONT; }
   front() { if (!this.out.includes('D') && this.arrows.some(a => a.axis && nameOf(a.axis) === 'DRF')) return; const [x, y] = this.forward; word(this.g, T('front'), this.x + x * this.s, this.y - y * this.s, { colour: quiet(), size: this.words * 1.1, bold: 700 }); }
