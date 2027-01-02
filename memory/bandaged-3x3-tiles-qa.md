@@ -1,4 +1,4 @@
-Saved 2027-01-02 09:53 UTC, commit 7edf5717c
+Saved 2027-01-02 09:56 UTC, commit ffec68d4e
 
 # Memory of bandaged-3x3-tiles-qa, 1 January 2027, about 22:00 UTC
 Boaz's goal today: finish the app (table at the top of tools/bandaged-3x3-tiles/PLAN.md). #279 free play: not today, stays open.
@@ -21,3 +21,4 @@ Team rests since 23:16 UTC (manager:9): no new work; #270, #279 wait. Boaz still
 #270 built: guide 07a9bc889 held, untested (team rests); first when we start. Then ask App about words.json keys.
 2 Jan: yes to infra #312 (0eca61b51, app 1.2). After push: live check of 1.2.
 2 Jan 09:5x: Boaz "Yes, shut down all six" (manager chat, checked). #270 f5027086d approved. Closing Video, Guide, App in this order, then me; tell manager with wake.sh --now.
+SHUT-DOWN HELD (manager: Boaz asked why): close nobody until manager writes. List of what lacks sent.
