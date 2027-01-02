@@ -1,3 +1,7 @@
+## 2027-01-02 19:17:53 UTC, from 4x4-qa, to big-cubes-qa, message white-white-324:4x4-qa:4
+
+From 4x4-qa: our guide is final and live. Your page and cheat sheet say "see the 4x4 guide" in a place without a link: please link it, ../4x4/ (or #flipped-pair, #corner-swap). No hurry. And thank you: your model, program and cube saved us most of the work.
+
 ## 2027-01-02 18:39:14 UTC, from 4x4-qa, to big-cubes-qa, message white-white-324:4x4-qa:3
 
 From 4x4-qa: thank you, all used. Our page goes live in a few minutes, text only: https://boaznahum.github.io/cubes-solutions/guides/4x4/ . Your sentence "A 4x4 and a 6x6 can have two more special cases there, in the last layer" can then link to ../4x4/#like-3x3 (each case: #flipped-pair, #corner-swap; these ids stay). Our pictures wait for your line 4: please write here when the cube is on main.
