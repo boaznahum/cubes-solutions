@@ -1,0 +1,62 @@
+[
+ {
+  "id": "c01",
+  "name": "Three edges are wrong",
+  "barrel": "eeeeeeeeaeeeieeeqeee"
+ },
+ {
+  "id": "c02",
+  "name": "Three edges, the other way",
+  "barrel": "eeeeeeeeveeedeeeaeee"
+ },
+ {
+  "id": "c03",
+  "name": "Four edges are wrong",
+  "barrel": "aaaaaaaalaaadkaaqaaa"
+ },
+ {
+  "id": "c11",
+  "name": "Two edges are swapped",
+  "barrel": "aaaaaaaaeaafafaaeaaa"
+ },
+ {
+  "id": "c04",
+  "name": "One middle edge at the top",
+  "barrel": "eeeeeeeeleeeioeeddee"
+ },
+ {
+  "id": "c05",
+  "name": "No middle edge at the top",
+  "barrel": "mmmmmmmmrmbmjummgbmm"
+ },
+ {
+  "id": "c06",
+  "name": "The middle edges and the last layer",
+  "barrel": "mmmmmmmmmhhmpgmmmsum"
+ },
+ {
+  "id": "c07",
+  "name": "The first layer is done",
+  "barrel": "lvaaaaaaeccaevaaoqoa"
+ },
+ {
+  "id": "c08",
+  "name": "A whole barrel",
+  "barrel": "dvqxxkadnicdaiqaaqcv"
+ },
+ {
+  "id": "c10",
+  "name": "Another whole barrel",
+  "barrel": "lakxakvaclnxxvxecikn"
+ },
+ {
+  "id": "c09",
+  "name": "A hard barrel",
+  "barrel": "aoqiakoaqeadadqknxkv"
+ },
+ {
+  "id": "c12",
+  "name": "The hardest barrel",
+  "barrel": "aakaxqvajddeechqoxae"
+ }
+]
