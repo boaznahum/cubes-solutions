@@ -6,6 +6,7 @@ model.py's method or words) and solves the cube with it. The model only turns th
 Step 1 from all 440 shapes, steps 2 and 3 and the advanced way from all 2,520 exchanges. Fails on a case that isn't on the page, a
 sequence that is blocked or does something else than its caption says, and a caption, moves or picture that don't belong together."""
 import itertools
+import json
 import os
 import html
 import re
@@ -255,3 +256,14 @@ for k, corner in enumerate(order, 1):
 assert "<strong>Matters:</strong> the three corners on top, and that the bottom layer stays as it is." in HTML
 assert all(play({b: b for b in M.PAIRS}, seq)[b] == b for _, seq, *_ in TABLE["3"] if seq for b in order)
 print("ok  what matters in steps 2.1 to 3")
+
+CUBES = {c["id"]: c for c in json.load(open(os.path.join(GUIDE, "..", "..", "apps", "bandaged-3x3-tiles", "cubes.json"), encoding="utf-8"))}      # the links into the app (#270): a cube that is there, and in steps 2 and 3 with the corner of this step at one of the places in the picture
+links = re.findall(r'src="img/([\w-]+)\.svg[^>]*>(?:(?!</figure>).)*?bandaged-3x3-tiles/#ready=([\w-]+)&(?:amp;)?step=([\d.]+)"', HTML, re.S)
+assert len(links) == 12, links
+for img, cube, step in links:
+    c = CUBES[cube]
+    if step[0] != "1":
+        pair = ([*M.LAYER_ORDER, M.WGO])[int(step[-1]) - 1 if "." in step else 4]
+        place = next(p for p in M.PAIRS if {dict(U="orange", F="white", R="blue", L="green", D="red", B="yellow")[f] for f in c["from"]} == set(p.split("-")))
+        assert c["pair"] == pair and place in ([M.WBR] if img == "straight" else [a for a, _, _ in TABLE[step]]), (img, cube, step)
+print(f"ok  {len(links)} links to a ready cube in the app, each at the step of its picture")

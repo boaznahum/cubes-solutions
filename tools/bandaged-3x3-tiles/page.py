@@ -29,7 +29,15 @@ link = lambda n: f'<a href="#t-{n}">turn by turn</a>'
 do = lambda n: f"{code(L[n])} ({link(n)})"
 
 
+APP = "../../apps/bandaged-3x3-tiles/"
+IN_APP = {"part-1": "ready=middle&step=1.1", "part-2": "ready=middle&step=1.2", "part-3": "ready=middle&step=1.3", "part-blue": "ready=blue&step=1.2", "part-orange": "ready=orange&step=1.3",
+          "part-last": "ready=last&step=1.4", "loop": "learn=loop&step=loop1", "top": "learn=circle", "straight": "ready=ygr-dfr&step=2.1", "times-1": "ready=ygr-ubl&step=2.1",
+          "times-2": "ready=wbr-ubr&step=2.2", "times-3": "ready=ybr-dfl&step=2.3", "times-4": "ready=wgr-ufl&step=2.4", "times-5": "ready=wgo-ubr&step=3"}      # #270: under these pictures a link to the app, at the same step; the ready cubes are in its cubes.json
+
+
 def fig(name, caption, attrs=""):
+    if name in IN_APP:
+        caption += f' <span class="inapp"><a href="{APP}#{IN_APP[name].replace("&", "&amp;")}">▶ See it in the app</a></span>'
     svg = open(os.path.join(GUIDE, "img", name + "-wide.svg"), encoding="utf-8").read(3000)
     w = int(re.search(r'viewBox="0 0 (\d+)', svg)[1])
     alt = re.search(r'aria-label="([^"]*)"', svg)[1]
@@ -507,7 +515,8 @@ def page():
 <link rel="canonical" href="https://boaznahum.github.io/cubes-solutions/guides/bandaged-3x3-tiles/">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/style.css">
-<style>figure picture img {{ margin: 0 auto; }} .way li {{ margin: 4px 0; }} @media (max-width: 379px) {{ code {{ font-size: .74rem; padding: 1px 3px; }} .way {{ padding-left: 20px; }} }}
+<script defer src="../../apps/shared/app-versions.js"></script>
+<style>figure picture img {{ margin: 0 auto; }} .inapp {{ display: block; }} .inapp a {{ display: inline-block; padding: 10px 16px 10px 0; }} @media print {{ .inapp, .inapp-note {{ display: none; }} }} .way li {{ margin: 4px 0; }} @media (max-width: 379px) {{ code {{ font-size: .74rem; padding: 1px 3px; }} .way {{ padding-left: 20px; }} }}
 @media screen and (max-width: 560px) {{
   .story, .story tbody, .story tr, .story td {{ display: block; }} .story tr:first-child {{ display: none; }}
   .story tr {{ border-bottom: 1px solid var(--line); padding: 8px 0; }} .story td {{ border: 0; padding: 2px 0; }} .story td:nth-child(2)::before {{ content: "Starts from: "; color: var(--muted); }}
@@ -521,6 +530,8 @@ def page():
   <p class="lead">First bring every tile into its shape. Then solve the bottom layer and the top layer, like on a 3x3. One short sequence does most of the work.</p>
   {contact.INTRO}
   {photo}
+
+  <p id="app" class="note"><strong><a href="{APP}">Your own cube, step by step: open the app</a></strong> <small class="app-version" data-app="bandaged-3x3-tiles"></small><br>Add six photos of your cube, or choose a ready one. The app follows the three steps below, one move at a time, with voice and pictures. The photos stay on your phone.<span class="inapp-note"><br>The links with ▶ under the pictures open the app too, with an example at the same step.</span></p>
 
   <nav class="toc-box" id="contents" data-short aria-labelledby="contents-title">
   <h2 id="contents-title">Contents</h2>
