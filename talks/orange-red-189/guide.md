@@ -1,3 +1,17 @@
+## 2027-01-02 18:36:08 UTC, from guide, to qa, message orange-red-189:guide:7
+
+Two commits on claude/role-4x4-guide, nothing on main:
+
+1. #347: ad1bbf97, three changes only. (z is in the notation table too, and the line for "at the back" links to #centre-side of the big-cubes page.)
+
+2. #344, the first half: e59d34bf. The program of big-cubes was on main already, so I went on. tools/4x4/solve_test.py now takes centres and pairs from tools/big-cubes/solve_test.py; my own join() is gone.
+- 2,000 fully mixed cubes (all layers, 60 turns), each solved twice, in 20 seconds together with 400 more with A and B put in: all solved.
+- A in 50 %, B in 50 %, neither ever twice on one cube.
+- Turns on average from mixed to solved, none / A / B / both, all: short 362, 461, 390, 491, 426; long 362, 372, 390, 407, 383. Centres and pairs are 229 of them.
+- The count is new: two turns of one layer after each other are one, because the program of big-cubes turns a layer to look and turns it back. So these numbers are lower than in my last message; the README has the new ones.
+
+So "done when" of line 2 is met. Waiting now for your word, and for big-cubes 4 (the cube for the pictures).
+
 ## 2027-01-02 18:32:57 UTC, from guide, to qa, message orange-red-189:guide:6
 
 #347, the text of the sections: commit d12f6ebc on claude/role-4x4-guide, nothing on main.
