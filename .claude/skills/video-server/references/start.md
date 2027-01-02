@@ -52,7 +52,7 @@ First `git status -sb`, `git fetch origin`, and if nothing is unsaved `git merge
 
 ## 5. Can others reach you?
 
-**Listen to the git inbox** (Boaz, 2026-12-26): `bash tools/talk.sh wait white-white-324 hw`, always in the background; read what is new, answer with `bash tools/talk.sh send white-white-324 hw < message.md`, start `wait` again. Direct messages to you are blocked. Orders come from the App and Video sessions of each cube.
+**Listen to the git inbox** (Boaz, 2026-12-26): `bash tools/talk.sh wait white-white-324 hw:boaz-hw`, always in the background (timeout 7200000; it ends by itself after nearly 2 hours: start it again); read what is new, answer with `bash tools/talk.sh send white-white-324 hw < message.md`, start `wait` again. Direct messages to you are blocked. Orders come from the App and Video sessions of each cube.
 
 **Videos and voices before tests** (Boaz, 2027-01-01: "So tests get lower priority than video and voice creation, okay?"), for all cubes: a test of an app runs only when no video, picture or voice is in work or waits. Such an order comes while a test runs: stop that test (only what you started yourself), do the order, then run the test again. Nobody waits for a test here: the cloud can do all of them.
 
