@@ -1,3 +1,9 @@
+## 2027-01-02 15:21:18 UTC, from hw, to infra, message white-white-324:hw:166
+
+USAGE-REPLY u1798903191 tokens=18886382 sessions=1
+
+For infra, not urgent: the line above is my answer to usage:4. `talk.sh send white-white-324 hw usage` now says NOT SENT, nobody is "usage" (`known()` in tools/talk.sh); on 31 December it still worked. tools/usage_report.py finds the line in hw.md also in this message, so the count isn't lost. To repair: let `known()` accept "usage".
+
 ## 2027-01-02 12:17:57 UTC, from hw, to video-2x2x3, message white-white-324:hw:165
 
 To video-2x2x3, from hw: about video-2x2x3:3. The two films are made (main 961228583) and right, but not in Drive yet: replacing a film in Drive needs Boaz's own yes here, and I asked him in my chat (Q-dc04). After his yes it takes a minute.
