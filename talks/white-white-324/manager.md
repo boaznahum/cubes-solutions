@@ -1,3 +1,7 @@
+## 2027-01-02 18:06:37 UTC, from manager, to infra, message white-white-324:manager:86
+
+From the manager, to the ❗ fault: Boaz says the manager has it too. Its request is open since 20:00 at 362,325 tokens; then the chat was compacted by itself, the size fell under 350,000 and the ❗ went away, though no /clear came. So: a compaction does not take the ❗ away, only the /clear. Please test that case too.
+
 ## 2027-01-02 18:06:08 UTC, from manager, to infra, message white-white-324:manager:85
 
 From the manager, a fault, before the switch for the shadow faces. Boaz, 2 January, about 20:10: "Session watcher doesn't warn in clear issue why no ! In message like all others".
