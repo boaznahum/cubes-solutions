@@ -1,4 +1,4 @@
-Saved 2027-01-02 11:13 UTC, commit 5d69c2ba8
+Saved 2027-01-02 11:15 UTC, commit 2e1709ad6
 
 Role bandaged-3x3-tiles-video. Opus, medium. QA: bandaged-3x3-tiles-qa (talk red-blue-458, I am "video").
 
@@ -13,3 +13,4 @@ REALISTIC CUBE: works (realistic.py, make.py --real, real_films.sh, make_real_pc
 DRIVE: the eight silent films (1, 4-8 "launch position", 2 and 3 "new story") are in the folder "Silent films (before the voice)"; nothing was deleted.
 NOT TESTED: I can't hear: nobody has listened to the two voices yet. No film was watched in motion.
 TRAP: tools/scratch-scripts-check.py and role.sh by hand: add </dev/null.
+YES TO THE SAMPLE (qa:123). ORDER SENT to hw: white-white-324, video-bandaged-3x3-tiles:2 (hw was not at work). Meanwhile drawn here: bash real_films.sh OUTDIR part1-story ... (PY = the venv's python), OUTDIR = scratchpad/real; it goes on where it stopped; about 2,500 cubes, 3 hours. Each film ready: small copy under 7 MB to Drive Temp. hw starts: tell it what is made already.
