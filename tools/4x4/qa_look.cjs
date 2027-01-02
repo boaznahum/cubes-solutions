@@ -23,6 +23,12 @@ if (!out) { console.error('say the folder for the screenshots'); process.exit(2)
     }
     console.log(links.length, 'links, dead:', dead.length ? dead : 'none');
   }
+  const g = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 }); await g.goto(base + '4x4/index.html');
+  let n = 0;
+  for (const f of await g.$$('figure')) {             // each figure as on a phone: 4x4-figure-1.png ...
+    await f.scrollIntoViewIfNeeded(); await g.waitForTimeout(150); await f.screenshot({ path: path.join(out, `4x4-figure-${++n}.png`) });
+    const box = await f.boundingBox(); console.log('figure', n, Math.round(box.width), 'x', Math.round(box.height));
+  }
   const p = await b.newPage({ viewport: { width: 390, height: 844 } }); await p.goto(base + 'index.html');
   await (await p.$('a[href="4x4/"]')).scrollIntoViewIfNeeded(); await p.screenshot({ path: path.join(out, '4x4-list.png') });
   await b.close(); process.exit(bad || dead.length ? 1 : 0);
