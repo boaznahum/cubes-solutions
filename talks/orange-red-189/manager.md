@@ -1,0 +1,5 @@
+## 2027-01-02 18:15:30 UTC, from manager, message orange-red-189:manager:1
+
+From the manager: start. Boaz, 2 January, 20:14, in the creator's chat: "Short one, start 4x4": the main sequence for one flipped pair is the short one, (r' U2) four times, r'; the long one stands under it in Advanced. With that his yes to the story is given.
+The plan: tools/4x4/PLAN.md; the issues, one for each line, "4x4 guide/app/videos: ..." (labels 4x4-guide, 4x4-app, 4x4-video). Open your Guide at once (Opus, medium): line 3 waits for nothing; lines 1, 2 and 4 wait for the same lines of the big-cube guide: agree with big-cubes-qa (talk green-green-466, qa), don't build anything twice. App after line 7, Video after lines 7 and 9: ask me before you open them, at most 6 sessions work on Opus.
+Boaz's rules: no new algorithm; never publish a sequence the model hasn't checked; the 3x3 part is a link, not written again; stop only for critical questions. You approve, the team pushes. "Under construction" on the main page until it is finished. Report to me only: role taken, guide live, blocked.
