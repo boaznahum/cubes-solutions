@@ -59,6 +59,8 @@ The two long ones need two different cases and are not on the page; the README n
 
 ## 3. The work
 
+**Lines 1 to 7 are done, the guide is live (2 January 2027).** Next: 8.
+
 All of [`CAPABILITIES.md`](../../how-to-create-a-cube/CAPABILITIES.md) is in these lines. App and videos begin when the guide is final and on `main`.
 
 | No. | Work | Who | Waits for | Done when |
@@ -80,7 +82,7 @@ All of [`CAPABILITIES.md`](../../how-to-create-a-cube/CAPABILITIES.md) is in the
 
 - **"Parity" says nothing to a beginner.** The page says "one pair is flipped" and "two corners to swap"; the word parity stands once beside each, for those who search for it.
 - **A 3x3 reader looks for the mistake in the 3x3 part.** Say at the start of step 3 that these two cases can come, and that no mistake was made.
-- **The centres' colours in a wrong order** show only at the last layer. Step 1 ends with a check by eye.
+- **The centres' colours in a wrong order** show at the white corners (step 2 of the 3x3 guide): at least two of them fit nowhere, because a corner has its three colours in a fixed order round it. Step 1 ends with a check by eye.
 
 ## 5. What still needs Boaz
 
