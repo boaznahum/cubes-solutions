@@ -111,33 +111,33 @@ He can change each of these in the morning.
 
 Guide first. "Quick check" is the check of the line itself; the full test is one line of its own.
 
-| No. | Work | Who | Waits for | Done when |
-| --- | --- | --- | --- | --- |
-| 1 | `guides/2x2x3/model.py`: the puzzle, the sequences of section 2 in `CHECKS`, and a solver that follows only the page | Guide | - | `python3 model.py` passes, solves all 241,920 positions, and gives the numbers of `story_check.py` |
-| 2 | `README.md` of the folder with the story, and the frame of the page: credit, contents, notation with every move before and after, the story | Guide | - | `tools/guide-rules-check.py 2x2x3` finds nothing in these sections |
-| 3 | `figures.py`: the cube in the view of the 2x2 and 3x3, shadow faces, grey, outlines pink and cyan, purple arrows, phone and `-wide`, dark mode | Guide | 1 | one goal picture of each step, looked at by the QA on a phone and a computer |
-| 4 | Step 1 on the page, all its cases, with the hidden bottom drawn | Guide | 2, 3 | each of the six cases has before, after and moves; `tools/guide-rules-check.py` |
-| 5 | Step 2 on the page: one pair, no pair, turn over, the yellow layer | Guide | 2, 3 | as line 4, and the picture after the sequence shows the layer a quarter turn further |
-| 6 | Step 3 on the page: does a piece fit (three examples: fits, colours swapped, wrong piece), the five rows of the table | Guide | 2, 3 | as line 4 |
-| 7 | "Advanced", why a middle piece can look flipped, sources, "Figure 12" numbers, contact lines, logo | Guide | 4, 5, 6 | `tools/contact.py`, `tools/contents-links.js`, `tools/cube-infra/logo_tap.cjs` |
-| 8 | `tools/2x2x3/all_cases.py`: reads the page, solves mixed cubes, fails when a case has no place or no picture | Guide | 7 | it passes, and fails on a page with one case taken out |
-| 9 | Both cheat sheets, colour and black and white | Guide | 7 | `tools/cheat-sheet-fit.js`: one page each |
-| 10 | Approve the guide, then on the site: `guides/index.html` with an icon, `README.md`, `sitemap.xml`, description, canonical link; marked "in progress" until the app is there | QA, Guide | 8, 9 | the checks of `HOW-TO-MAKE-A-GUIDE.md`, section 9, pass, and the live page is right on a phone |
-| 11 | Set up the app: `NEW-APP.md`, sections 1 and 2; copy `apps/2x2`; the column "2x2x3 app" in `CAPABILITIES.md` with each cell `todo` or `no: why`; `PLAN.md` of the app | App | 10 | `tools/app-page-check.py` runs, and no row lacks a cell |
-| 12 | The solution: the rules from the page, the cube against `model.py`, a referee after each case | App | 11 | all 241,920 positions solved, spoiled pages all caught |
-| 13 | The guiding: both ways (explained, Advanced), ready cubes, outlines, arrows, play mode, links from the guide, English and Hebrew texts | App | 12 | `apps/shared/test/outlines.cjs`, `_kept.mjs`, `_back.cjs` for this app |
-| 14 | The first screen: by hand, scramble, "My cubes", ready cubes, Tutorial, settings, help, menu | App | 12 | every row "The first screen" and "Behind it" of the list has its test |
-| 15 | The photos: two faces of 2x2 and four of 2x3, any order, any way round; "Is this your cube?", "Which one is your cube?" | App | 13, 14 | made-up sets, also with uneven light and reflections, are all read right |
-| 16 | The QA's own tests: `qa.py`, one test for each issue, each seen failing once | QA | 11 | the command runs in a few minutes |
-| 17 | **The one full test of the app,** then the push, the list of apps, the link at the top of the guide, "in progress" taken off | QA, App | 13 to 16 | the full test passes on the commit that is pushed, and the live app is right on a phone |
-| 18 | The videos on paper: story, three steps, full; scripts, English and Hebrew subtitles, titles, descriptions, thumbnails, drawn previews without voice | Video | 10 | `make.py SCRIPT --check` passes for each script |
-| 19 | The app's voice clips | App | 17 and Boaz | every sentence has its clip |
-| 20 | Realistic pictures; the photo at the top; the real look in the app; the real photo sets of the app | Guide, App | 10 and Boaz's photos | one sample beside his photo, then all |
-| 21 | The videos with voice and the realistic cube, in Drive | Video | 18, 20 and Boaz | `tools/drive_videos.py` |
+| No. | Work | Who | Waits for | Done when | Issue |
+| --- | --- | --- | --- | --- | --- |
+| 1 | `guides/2x2x3/model.py`: the puzzle, the sequences of section 2 in `CHECKS`, and a solver that follows only the page | Guide | - | `python3 model.py` passes, solves all 241,920 positions, and gives the numbers of `story_check.py` | #290 |
+| 2 | `README.md` of the folder with the story, and the frame of the page: credit, contents, notation with every move before and after, the story | Guide | - | `tools/guide-rules-check.py 2x2x3` finds nothing in these sections | #291 |
+| 3 | `figures.py`: the cube in the view of the 2x2 and 3x3, shadow faces, grey, outlines pink and cyan, purple arrows, phone and `-wide`, dark mode | Guide | 1 | one goal picture of each step, looked at by the QA on a phone and a computer | #292 |
+| 4 | Step 1 on the page, all its cases, with the hidden bottom drawn | Guide | 2, 3 | each of the six cases has before, after and moves; `tools/guide-rules-check.py` | #293 |
+| 5 | Step 2 on the page: one pair, no pair, turn over, the yellow layer | Guide | 2, 3 | as line 4, and the picture after the sequence shows the layer a quarter turn further | #294 |
+| 6 | Step 3 on the page: does a piece fit (three examples: fits, colours swapped, wrong piece), the five rows of the table | Guide | 2, 3 | as line 4 | #295 |
+| 7 | "Advanced", why a middle piece can look flipped, sources, "Figure 12" numbers, contact lines, logo | Guide | 4, 5, 6 | `tools/contact.py`, `tools/contents-links.js`, `tools/cube-infra/logo_tap.cjs` | #296 |
+| 8 | `tools/2x2x3/all_cases.py`: reads the page, solves mixed cubes, fails when a case has no place or no picture | Guide | 7 | it passes, and fails on a page with one case taken out | #297 |
+| 9 | Both cheat sheets, colour and black and white | Guide | 7 | `tools/cheat-sheet-fit.js`: one page each | #298 |
+| 10 | Approve the guide, then on the site: `guides/index.html` with an icon, `README.md`, `sitemap.xml`, description, canonical link; marked "in progress" until the app is there | QA, Guide | 8, 9 | the checks of `HOW-TO-MAKE-A-GUIDE.md`, section 9, pass, and the live page is right on a phone | #299 |
+| 11 | Set up the app: `NEW-APP.md`, sections 1 and 2; copy `apps/2x2`; the column "2x2x3 app" in `CAPABILITIES.md` with each cell `todo` or `no: why`; `PLAN.md` of the app | App | 10 | `tools/app-page-check.py` runs, and no row lacks a cell | #300 |
+| 12 | The solution: the rules from the page, the cube against `model.py`, a referee after each case | App | 11 | all 241,920 positions solved, spoiled pages all caught | #301 |
+| 13 | The guiding: both ways (explained, Advanced), ready cubes, outlines, arrows, play mode, links from the guide, English and Hebrew texts | App | 12 | `apps/shared/test/outlines.cjs`, `_kept.mjs`, `_back.cjs` for this app | #302 |
+| 14 | The first screen: by hand, scramble, "My cubes", ready cubes, Tutorial, settings, help, menu | App | 12 | every row "The first screen" and "Behind it" of the list has its test | #303 |
+| 15 | The photos: two faces of 2x2 and four of 2x3, any order, any way round; "Is this your cube?", "Which one is your cube?" | App | 13, 14 | made-up sets, also with uneven light and reflections, are all read right | #304 |
+| 16 | The QA's own tests: `qa.py`, one test for each issue, each seen failing once | QA | 11 | the command runs in a few minutes | #305 |
+| 17 | **The one full test of the app,** then the push, the list of apps, the link at the top of the guide, "in progress" taken off | QA, App | 13 to 16 | the full test passes on the commit that is pushed, and the live app is right on a phone | #306 |
+| 18 | The videos on paper: story, three steps, full; scripts, English and Hebrew subtitles, titles, descriptions, thumbnails, drawn previews without voice | Video | 10 | `make.py SCRIPT --check` passes for each script | #307 |
+| 19 | The app's voice clips | App | 17 and Boaz | every sentence has its clip | #308 |
+| 20 | Realistic pictures; the photo at the top; the real look in the app; the real photo sets of the app | Guide, App | 10 and Boaz's photos | one sample beside his photo, then all | #309 |
+| 21 | The videos with voice and the realistic cube, in Drive | Video | 18, 20 and Boaz | `tools/drive_videos.py` | #310 |
 
 Side by side: 1 and 2; then 4, 5 and 6 can go in any order; 13 and 14; 16 beside them; 18 beside the app.
 
-**Rows of `CAPABILITIES.md` that don't fit, or wait:** "A cube that can't be solved" is smaller here: any order of the corners is good, only one middle piece flipped alone, a mirrored corner or a wrong colour is not. "A smaller puzzle inside": none. Free play (#279) and the travelling lock (#276): nobody begins before Boaz says so. All other rows are for this cube too.
+**Rows of `CAPABILITIES.md` that don't fit, or wait:** "A cube that can't be solved" is smaller here: any order of the corners is good, only one middle piece flipped alone, a mirrored corner or a wrong colour is not. "A smaller puzzle inside": none. Free play (#279): not yet, Boaz wants it first in the 3x3. The travelling lock (#276) is in the list (the manager's night order, 2 January). All other rows are for this cube too.
 
 ## 5. What went wrong in other cubes, and here
 
