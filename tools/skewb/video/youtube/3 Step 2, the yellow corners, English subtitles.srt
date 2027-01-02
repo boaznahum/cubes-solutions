@@ -1,94 +1,94 @@
 1
-00:00:00,000 --> 00:00:05,350
+00:00:00,000 --> 00:00:05,517
 Step 2, slowly.
 The white face is done, and it stays at the bottom.
 
 2
-00:00:05,400 --> 00:00:15,350
+00:00:05,567 --> 00:00:15,517
 Goal: all four top corners show yellow on top.
 
 3
-00:00:15,400 --> 00:00:20,283
+00:00:15,567 --> 00:00:19,983
 They are in their places already.
 They can only be twisted.
 
 4
-00:00:20,333 --> 00:00:27,917
+00:00:20,033 --> 00:00:27,650
 Look at the four top corners.
 None, two or all four show yellow on top.
 
 5
-00:00:27,967 --> 00:00:30,550
+00:00:27,700 --> 00:00:29,517
 Here there are two.
 
 6
-00:00:30,600 --> 00:00:39,717
+00:00:29,567 --> 00:00:38,417
 Turn the whole Skewb until one of the other two
 is at the top front right.
 
 7
-00:00:39,767 --> 00:00:45,717
+00:00:38,467 --> 00:00:44,217
 The guide's picture: this corner's yellow
 faces the front.
 
 8
-00:00:45,767 --> 00:00:50,183
+00:00:44,267 --> 00:00:47,750
 Does it face the right?
 Then take the other corner.
 
 9
-00:00:50,233 --> 00:00:56,717
+00:00:47,800 --> 00:00:53,983
 Now four moves: Right down, Left down,
 Right up, Left up.
 
 10
-00:00:56,767 --> 00:01:05,350
+00:00:54,033 --> 00:01:01,817
 They are called the sledgehammer.
 
 11
-00:01:05,400 --> 00:01:11,650
+00:01:01,867 --> 00:01:07,650
 Now none shows yellow on top.
 That is the next case.
 
 12
-00:01:11,700 --> 00:01:17,283
+00:01:07,700 --> 00:01:12,483
 The left side and the back, which we can't see,
 float beside the Skewb.
 
 13
-00:01:17,333 --> 00:01:23,550
+00:01:12,533 --> 00:01:17,617
 Two corners beside each other show yellow on the same side.
 Here that is the back.
 
 14
-00:01:23,600 --> 00:01:32,283
+00:01:17,667 --> 00:01:25,483
 Turn the whole Skewb
 until that side is on the right.
 
 15
-00:01:32,333 --> 00:01:37,917
+00:01:25,533 --> 00:01:30,217
 The guide's picture:
 the two yellows are on the right.
 
 16
-00:01:37,967 --> 00:01:46,183
+00:01:30,267 --> 00:01:37,550
 The sledgehammer once more.
 
 17
-00:01:46,233 --> 00:01:50,683
+00:01:37,600 --> 00:01:41,650
 All four show yellow on top.
 
 18
-00:01:50,733 --> 00:01:55,683
+00:01:41,700 --> 00:01:46,017
 Every corner is done,
 and the white face is as it was.
 
 19
-00:01:55,733 --> 00:02:00,050
+00:01:46,067 --> 00:01:50,117
 The moves have mixed the centres.
 They come last.
 
 20
-00:02:00,100 --> 00:02:04,050
+00:01:50,167 --> 00:01:54,183
 Next, step 3: the yellow centre.
 

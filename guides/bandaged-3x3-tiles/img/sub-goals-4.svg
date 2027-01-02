@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 684" role="img" aria-label="Step 2.4: the white-green-red corner is at its home gate, top back left; then it is home, bottom front left"><style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 684" role="img" aria-label="Step 2.4: the white-green-red corner is at its launch position, top back left; then it is home, bottom front left"><style>
 .ink{fill:#1f1f1c}.muted{fill:#6b6a64}.body{fill:#1d1d20}.go{stroke:#1f62c8;fill:none}.goh{fill:#1f62c8}
 text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 @media screen and (prefers-color-scheme: dark){.ink{fill:#ecebe6}.muted{fill:#a6a49b}.body{fill:#0a0a0c;stroke:#4a4a4e}.go{stroke:#8fb6f0}.goh{fill:#8fb6f0}}
-</style><text x="170" y="22" font-size="18" font-weight="600" class="ink" text-anchor="middle">The home gate</text>
+</style><text x="170" y="22" font-size="18" font-weight="600" class="ink" text-anchor="middle">The launch position</text>
 <text x="170" y="41" font-size="14" class="muted" text-anchor="middle">top back left</text>
 <polygon points="254.2,53.0 332.0,97.9 332.0,187.7 254.2,142.8" class="body"/>
 <text x="271" y="179" font-size="13" class="muted" text-anchor="middle">back</text>

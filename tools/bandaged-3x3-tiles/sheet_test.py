@@ -38,7 +38,7 @@ def read_story(name):
         assert pict.startswith("bw-") == ("bw" in name) and say.startswith(f"Step {k},"), (k, pict, say)
         most = {w: int(n) for w, n in re.findall(r"((?:top|bottom) (?:front|back) (?:left|right)) (\d)", say)}
         then = re.search(r": bring it home</h3>\s*<p>Do <code>(.*?)</code>", body)
-        gate = re.search(r"<strong>home gate</strong>: ([a-z ]+)\.", body)
+        gate = re.search(r"<strong>launch position</strong>: ([a-z ]+)\.", body)
         assert bool(gate) == bool(then) and (not gate or gate[1] == goal), (k, goal)
         into = re.search(r": is it ([a-z ]+)\?</h3>\s*<p>No: go to step 2\.1\.2\. Yes: do <code>(.*?)</code> Now it is <b>home</b>: jump to step 2\.2\.", body)
         assert bool(into) == (k == "2.1")

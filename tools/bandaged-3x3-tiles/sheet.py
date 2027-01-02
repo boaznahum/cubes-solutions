@@ -73,35 +73,35 @@ def story(bw):
     {pic("loop", "The loop: each corner goes on, " + ", ".join(ring))}
     <div>
       <h2>Step 2.1: the {a} corner</h2>
-      <p>{start(a, "Jump to step 2.2.")} Its <strong>home gate</strong>: top front left.</p>
+      <p>{start(a, "Jump to step 2.2.")} Its <strong>launch position</strong>: top front left.</p>
       <h3>Step 2.1.1: is it bottom front right?</h3>
       <p>No: go to step 2.1.2. Yes: do {code(L["straight"])} Now it is <b>home</b>: jump to step 2.2.</p>
-      <h3>Step 2.1.2: bring it to the home gate</h3>
+      <h3>Step 2.1.2: bring it to the launch position</h3>
       <p>It is in the loop. Do the loop, {loop} until the corner is <b>top front left</b>.</p>
       <h3>Step 2.1.3: bring it home</h3>
       <p>Do {code(L["back"])}</p>
     </div>
     {times(1)}
-    {last(1, "Step 2.1.3: from the home gate, top front left, to its home")}
+    {last(1, "Step 2.1.3: from the launch position, top front left, to its home")}
   </section>
 
   <section class="cheat-card step two both">
     <div>
       <h2>Step 2.2: the {b} corner</h2>
-      <p>{start(b, "Jump to step 2.3.")} If not, it must be in the loop. Its <strong>home gate</strong>: bottom front left.</p>
-      <h3>Step 2.2.1: bring it to the home gate</h3>
+      <p>{start(b, "Jump to step 2.3.")} If not, it must be in the loop. Its <strong>launch position</strong>: bottom front left.</p>
+      <h3>Step 2.2.1: bring it to the launch position</h3>
       <p>Do the loop, {loop} until the corner is <b>bottom front left</b>.</p>
       <h3>Step 2.2.2: bring it home</h3>
       <p>Do {code(L["front"])}</p>
     </div>
     {times(2)}
-    {last(2, "Step 2.2.2: from the home gate, bottom front left, to its home")}
+    {last(2, "Step 2.2.2: from the launch position, bottom front left, to its home")}
   </section>
 
   <section class="cheat-card step two">
     <div>
       <h2>Step 2.3: the {c} corner</h2>
-      <p>{start(c, "Jump to step 2.4.")} If not, it must be in the loop. Its home is in the loop too, so it needs no gate.</p>
+      <p>{start(c, "Jump to step 2.4.")} If not, it must be in the loop. Its home is in the loop too, so it needs no launch position.</p>
       <p>Do the loop, {loop} until the corner is <b>home</b>.</p>
       <p>From now on, don't use the loop any more: it would move this corner.</p>
     </div>
@@ -111,14 +111,14 @@ def story(bw):
   <section class="cheat-card step two both">
     <div>
       <h2>Step 2.4: the {d} corner</h2>
-      <p>{start(d, "Jump to step 3.")} If not, it must be on top. Its <strong>home gate</strong>: top back left.</p>
-      <h3>Step 2.4.1: bring it to the home gate</h3>
+      <p>{start(d, "Jump to step 3.")} If not, it must be on top. Its <strong>launch position</strong>: top back left.</p>
+      <h3>Step 2.4.1: bring it to the launch position</h3>
       <p>The top loop moves only the three long corners on top. Do the top loop, {top} until the corner is <b>top back left</b>.</p>
       <h3>Step 2.4.2: bring it home</h3>
       <p>Do {code(L["swap"])}</p>
     </div>
     {times(4)}
-    {last(4, "Step 2.4.2: from the home gate, top back left, to its home")}
+    {last(4, "Step 2.4.2: from the launch position, top back left, to its home")}
   </section>
 
   <section class="cheat-card step two">

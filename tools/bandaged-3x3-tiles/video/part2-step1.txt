@@ -1,5 +1,6 @@
 # Part 2, step 1: the shape. Words: the page's. Commands: README.md.
 voice Umbriel
+room hebrew
 card Step 1|The shape
 show solved
 text Step 1: the shape.
