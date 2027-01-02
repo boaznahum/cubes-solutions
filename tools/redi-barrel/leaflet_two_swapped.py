@@ -34,9 +34,9 @@ def reach(st):
     return todo
 
 
-def twin(st, colour):
-    """The two end edges of a colour exchanged: each takes the place, and the one way to lie there, of the other."""
-    a, b = [p for p in EDGES if p[1] and COLOUR[p] == colour]
+def exchange(st, a, b):
+    """Two edges of a solved barrel exchanged: each takes the place of the other, and the one way to lie there. One exchange alone is
+    impossible on a real barrel (every turn moves three edges round), so always use two."""
     def way(p, q):
         todo = [(p, ((1, 0, 0), (0, 1, 0), (0, 0, 1)))]; seen = {p}
         for x, m in todo:
@@ -48,6 +48,13 @@ def twin(st, colour):
                         seen.add(y); todo.append((y, tuple(tuple(sum(t[i][k] * m[k][j] for k in range(3)) for j in range(3)) for i in range(3))))
     out = dict(st); out[a], out[b] = way(a, b), way(b, a)
     return out
+
+
+def twin(colour):
+    """The two end edges of a colour exchanged, and two of the last layer too: possible on a real barrel."""
+    a, b = [p for p in EDGES if p[1] and COLOUR[p] == colour]
+    c, d = [p for p in TOP if p not in (a, b)][:2]
+    return exchange(exchange(start(), a, b), c, d)
 
 
 def table(title, st, side):
@@ -62,5 +69,5 @@ def table(title, st, side):
 
 if __name__ == "__main__":
     table("first layer correct", start(), "right")
-    for c in ("red", "blue"): table(f"first layer with the wrong {c} edge", twin(start(), c), "right")
+    for c in ("red", "blue"): table(f"first layer with the wrong {c} edge", twin(c), "right")
     table("first layer correct, but the last layer aimed at the other side of the corners", start(), "left")

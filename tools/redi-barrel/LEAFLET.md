@@ -100,15 +100,16 @@ The four recipes of the leaflet. Needs a clear rule for a middle edge that is in
 ### Last layer
 
 - Three wrong: the correct one at the back, then R' L R L' or L R' L' R. Four wrong: one of the two once, then three are wrong.
-- **Two swapped** (he met it on his own barrel): when the corners are flat, the middle layer is done and exactly two have a wrong colour, the last layer is aimed at the other side than the first. Nothing to undo: aim at the side of the first layer, and three or four are wrong.
-- All colours correct, but one edge in each layer isn't flat: the two edges of this colour are exchanged. Back to the first layer, and bring the other one.
+- **Two swapped** (he met it on his own barrel): the corners are flat, the middle layer is done, and exactly two have a wrong colour. **Two causes; look at the edges of the first layer:**
+  - One of them isn't flat: it is exchanged with the other edge of its colour. Back to the first layer: take it out, bring the other one, then do the middle and the last layer again.
+  - All four are flat: the last layer is aimed at the other side than the first. Nothing to undo: aim at the side of the first layer, and three or four are wrong.
 - The recipe for one twisted corner is never needed: after the corners are flat they stay flat.
 
 ### Open
 
-- Which side his own first layer has, and whether the two swapped edges are solved by this.
+- His own two swapped edges: is an edge of his first layer not flat?
 - Does the guide teach one side (RIGHT, as in the photos) or both?
 - Letters R, L or numbers 1, 2 in the recipes?
-- The old guide's case "only two look wrong" says that two can be wrong by colour through exchanged edges; the model finds this only with the other side. Check this text when the page is written.
+- The QA's thought: teach one side, RIGHT, and name LEFT in one sentence; it avoids one of the two causes.
 
 Scripts: `leaflet_check.py` (the recipes), `leaflet_solve.py` (20,000 solves by the leaflet alone), `leaflet_two_swapped.py` (the last layer), `names_picture.py` (the picture).
