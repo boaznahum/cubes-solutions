@@ -12,7 +12,7 @@ The list makes itself: `bash tools/role.sh clears`. Write no lines here (2027-01
 
 ## Pending
 
-Nothing.
+**[Token saver]** Q-d7f5 (2 January, 17:26) Two suggestions to save tokens, yes or no to each (nothing is built). 1: A session with nothing left to do writes its memory and "READY FOR SHUTDOWN" at once; a later shutdown archives it without waking it (saves about a tenth on a day like 2 January; its last status is then older, and a session needed again starts new). 2: A script, not the session, looks for news at the end of a turn (saves at most 3%).
 
 ## The queue: answers, notifications, questions, tasks
 
