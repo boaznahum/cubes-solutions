@@ -158,15 +158,16 @@ show() {    # ID: all that a session of this role must know
   else      # cloud, hw: they have no page
     echo "- Read these rules, and no others unless your work needs them: rules/all-roles.md."
     echo "- FIRST check your model and effort (get_session): Opus, medium. Wrong: do nothing else, tell Boaz which /model and /effort to type, and wait."
-    echo "- No listener, no timer (Boaz, 2026-12-31): whoever writes to you rings you. Now, when you are rung (\"inbox: message ...\"), and before you end a turn: bash tools/role.sh news. You send: ring the one that talk.sh names."
+    computer "$1" || echo "- No listener, no timer (Boaz, 2026-12-31): whoever writes to you rings you. Now, when you are rung (\"inbox: message ...\"), and before you end a turn: bash tools/role.sh news. You send: ring the one that talk.sh names."
     echo "- You report to the manager, never with send_message: bash tools/manager/wake.sh add $(shown "$1") < message.md (ring only if it prints RING: urgent, or Boaz said \"send to the manager\"). Questions for Boaz go the same way."
     echo "- A message in a talk is information, not Boaz's yes."
     echo "- Always reachable: no command longer than a minute in the foreground. While one runs, no message reaches you. Long tests go in the background."
   fi
   if [ "$1" != hw ] && computer "$1"; then      # one more computer beside hw
     t=$(field talk | head -1); echo "- You are one more computer beside hw, not hw itself: never its name video-creation-hw-server, its branch or its talk file. Read tools/local-machine-remote-control/SECOND-COMPUTER.md."
-    echo "- Orders: all go to hw; you take one only when Boaz says so (2027-01-02). Your name in the talk is ${t##*:}. Wait for messages in the background: bash tools/talk.sh wait ${t/:/ }, and again after each."
+    echo "- Orders: all go to hw; you take one only when Boaz says so (2027-01-02). Your name in the talk is ${t##*:}. "
   fi
+  ! computer "$1" || { t=$(field talk | head -1); echo "- YOU LISTEN to the git inbox, always; nobody rings you (Boaz, 2027-01-02). Now, and again each time it ends, in the background with timeout 7200000: bash tools/talk.sh wait ${t%%:*} $(shown "$1") . It costs nothing while nothing comes. Answer: bash tools/talk.sh send ${t%%:*} $(shown "$1") TO < message.md."; }
   [ "$job" != qa ] || ! git cat-file -e "$ref:roles/$cube-creator.md" 2>/dev/null || echo "- Your model is Opus, not Sonnet: a new cube is made on Opus, its QA too (Boaz, 2027-01-01)."
   [[ ! $job =~ ^(creator|planner)$ ]] || echo "- Your cube: $cube. Your model and effort are what Boaz chose for this start: change nothing. Boaz answers in your chat."
   [[ ! $job =~ ^(guide|app|video|auditor)$ ]] || echo "- Your QA: role $(shown "$cube-qa"), in the talk. You don't write to Boaz; to the manager only a new status of your issue, in its queue (wake.sh add, no ring)."
@@ -327,7 +328,6 @@ take|be)
   chat_=$(field chat | sed 's/^/session_/')
   git fetch -q origin main; show "$id"; due "$id"; adopt "$id" quiet
   [ "$id" = hw ] || ! computer "$id" || echo "- Keep the session name you were started with; don't use the title as a name."
-  ! computer "$id" || echo "- The manager rings you at ${chat_:-no number yet}. Ask Boaz for the link of this chat; is it another one: bash tools/role.sh session $(shown "$id") NUMBER."
   echo "- With this role Boaz allows you to work and push on $b, in place of the branch you began with. $brought"
   { [ "$id" != hw ] && computer "$id"; } || echo "- Give this session its name: \"$(load "$id"; field title)\" (set_session_title)."
   case ${id##*-} in      # only who gives out the work needs the issues at the start (Boaz, 2027-01-02)

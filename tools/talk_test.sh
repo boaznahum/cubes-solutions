@@ -260,12 +260,10 @@ rm -f "$tmp/origin.git/hooks/pre-receive"
 # the computers at home: only the manager rings them, each at its own chat (Boaz, 2 January 2027); in every list, though they have no session number
 here_at() { (cd "$tmp/qa" && CLAUDE_CODE_REMOTE_SESSION_ID= CLAUDE_CODE_SESSION_ID="$1" CLAUDE_PROJECT_DIR="$tmp/qa" "${@:2}"); }
 to_pc() { echo "for $2" | as qa bash "$here/talk.sh" send c-1 "$1" "$2"; }
-has "computer: no number of its chat yet" "nobody knows the number" "$(to_pc manager hw:pc)"
 has "computer: its number is said" "hw:pc is rung at session_01AAAAAAAAAAAA" "$(as qa bash "$here/role.sh" session hw:pc session_01AAAAAAAAAAAA)"; as qa bash "$here/role.sh" session hw https://claude.ai/code/session_01BBBBBBBBBBBB > /dev/null
 hasnt "computer: only a computer has one" "is rung at" "$(as qa bash "$here/role.sh" session app:x 01CCCCCCCCCCCC)"
-out=$(to_pc manager hw:pc); has "computer: the manager rings the right one" "RING hw:pc NOW: send_message, session_id session_01AAAAAAAAAAAA," "$out"; hasnt "computer: and not the other" 01BBBB "$out"
-out=$(to_pc manager hw:boaz-hw); has "computer: the other one too" "RING hw:boaz-hw NOW: send_message, session_id session_01BBBBBBBBBBBB," "$out"; hasnt "computer: and not the first" 01AAAA "$out"
-out=$(to_pc qa-x hw:pc); has "computer: a QA asks the manager" "ask the manager to ring hw:pc" "$out"; hasnt "computer: a QA rings nobody there" "RING" "$out"
+for who in manager qa-x; do for pc in hw:pc hw:boaz-hw; do out=$(to_pc $who $pc); has "computer: $who writes to $pc, by TYPE:INSTANCE" "($pc listens to the git inbox by itself: nothing to ring)" "$out"; hasnt "computer: no ring, no permission" "RING" "$out"; done; done
+got=$(here_at rec-pc env LISTEN_SECONDS=1 LISTEN_STEP=1 timeout 30 bash "$here/talk.sh" wait c-1 hw:pc); has "computer: it hears what is for it, listening by TYPE:INSTANCE" "for hw:pc" "$got"; hasnt "computer: and not what is for the other" "for hw:boaz-hw" "$got"
 here_at rec-pc env LISTEN_SECONDS=1 LISTEN_STEP=1 timeout 30 bash "$here/talk.sh" wait c-1 pc > /dev/null; for i in 1 2 3 4 5 6 7 8; do [ -n "$(inbox adopted/hw-pc.md)" ] && break; sleep 1; done
 got=$(as qa bash "$here/role.sh" adopted); has "computer: in the trace" "hw:pc                  since" "$got"; has "computer: in list live, with its chat" "session_01AAAAAAAAAAAA" "$(as qa bash "$here/role.sh" list live)"
 full_pc() { printf 'state: ready\nat: %s\n' "$(date +%s)" > clear/hw.md; sed -i 's/^context: .*/context: 355000/' runs/hw.md; }; add full_pc; has "computer: its clear entry has its link" "session_01BBBBBBBBBBBB , on that computer" "$(as qa bash "$here/role.sh" clears)"

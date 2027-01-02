@@ -84,10 +84,8 @@ bell() {    # TALK ME TO MESSAGE-NUMBER: whom the sender must ring. Nobody liste
   local role id t sid; while read -r id t; do
     [ -n "$id" ] && [ "$t" != "$2" ] && [ "$id" != "$2" ] || continue; role=$(git show "$ref:roles/$id.md")
     if [ -n "$3" ]; then [ "$t" = "$3" ] || [ "$id" = "$3" ] || continue; else grep -q "^talk: $1:" <<< "$role" || continue; fi      # to all: those with a line for this talk
-    if computer "$id"; then      # only the manager may ring a computer at home (Boaz, 2027-01-02); its chat: role.sh session
-      sid=$(sed -n 's/^chat: //p' <<< "$role"); if [ -z "$3" ]; then :; elif [ "$2" != manager ]; then echo "(ask the manager to ring $(shown "$id"): bash tools/manager/wake.sh add YOUR-ROLE)"
-      elif [ -n "$sid" ]; then echo "RING $(shown "$id") NOW: send_message, session_id session_$sid, message \"inbox: message $4\""
-      else echo "(nobody knows the number of its chat: bash tools/role.sh session $(shown "$id") NUMBER; until then Boaz writes there)"; fi; continue
+    if computer "$id"; then      # a computer at home listens to this inbox by itself, no permission and no ring (Boaz, 2027-01-02: "use the git inbox i dont want to allow access every time")
+      [ -z "$3" ] || echo "($(shown "$id") listens to the git inbox by itself: nothing to ring)"; continue
     fi
     case $id in
       manager) [ -z "$3" ] || echo "(the manager reads its background queue, not this talk: wake.sh add)"; continue ;; esac
@@ -97,7 +95,7 @@ bell() {    # TALK ME TO MESSAGE-NUMBER: whom the sender must ring. Nobody liste
   done <<< "$(people "$1")"; return 0
 }
 
-listening() { [ $((SECONDS - ${started:=$SECONDS})) -lt "${LISTEN_SECONDS:-3300}" ]; }    # 55 minutes; a test sets less
+listening() { [ $((SECONDS - ${started:=$SECONDS})) -lt "${LISTEN_SECONDS:-3300}" ]; }    # 55 minutes; a computer at home nearly 2 hours, the longest a background command may run; a test sets less
 pause() { sleep "${LISTEN_STEP:-30}"; }
 
 put() {     # FILE, the text of the commit, and the function that prints the new file (the old one is in $old)
@@ -200,7 +198,8 @@ send)
 wait)
   [[ $2 =~ $word && ${3,,} =~ $role_word ]] || { echo "bash talk.sh wait ID ME"; exit 2; }
   get; git cat-file -e "$ref:talks/$2" 2>/dev/null || { echo "no talk has the ID $2"; exit 1; }
-  set -- "$1" "$2" "$(in_talk "$2" "$3" mine)"; while listening; do [ -n "$CLAUDE_CODE_REMOTE_SESSION_ID" ] || at_home "$2" "$3"; news "$2" "$3" && exit 0; pause; get; done
+  computer "$(norm "$3")" && : "${LISTEN_SECONDS:=7000}"; set -- "$1" "$2" "$(in_talk "$2" "$3" mine)"; me_id=$(people "$2" | awk -v t="$3" '$1 == t || $2 == t { print $1; exit }')      # a message names me by my name in this talk or by my role id: both are for me
+  while listening; do [ -n "$CLAUDE_CODE_REMOTE_SESSION_ID" ] || at_home "$2" "$3"; news "$2" "$3" "$me_id" && exit 0; pause; get; done
   echo "nothing new: run it again"; exit 1
   ;;
 read)
