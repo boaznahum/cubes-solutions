@@ -76,25 +76,15 @@ put() {     # FILE, the text of the commit, and the function that prints the new
   echo "NOT SENT: $file. Twelve tries, the branch $branch took none. Do it again."; return 1
 }
 
-limit=350000     # tokens in the context: the ❗ and the place in Boaz's clear list (Boaz, 2027-01-01, Q-046a); also in show-time.py and due.py
-context() {      # the tokens in this session's context, from its record: after its last answer, or after a compaction. Nothing: unknown. Without jq, which the computer at home hasn't
-  local f; for f in "$HOME"/.claude/projects/*/"$CLAUDE_CODE_SESSION_ID".jsonl; do [ -n "$CLAUDE_CODE_SESSION_ID" ] && [ -f "$f" ] || continue
-    tail -n 2000 "$f" | grep -E '"type": ?"assistant"|"subtype": ?"compact_boundary"' | grep -vE '"isSidechain": ?true' | awk '
-      function n(k,  a) { if (!match($0, "\"" k "\": ?[0-9]+")) return 0; a = substr($0, RSTART, RLENGTH); sub(/.*: ?/, "", a); return a + 0 }
-      { if ($0 ~ /"compact_boundary"/) u = n("postTokens"); else u = n("input_tokens") + n("cache_read_input_tokens") + n("cache_creation_input_tokens") + n("output_tokens"); if (u) used = u } END { if (used) print used }'; done
-}
-over() { [ "${1:-0}" -ge "$limit" ]; }      # TOKENS
-runs() {    # the computer at home only: its model, effort and size to runs/hw.md, when they change (the size: when it passes the limit, up or down). Read by the manager's watcher and page,
+runs() {    # the computer at home only: its model and effort to runs/hw.md, when they change. Read by the manager's watcher and page,
             # so no Claude is ever asked (Boaz, 2026-12-28). Nothing is assumed: what can't be read is left out.
   local m="" f
   for f in "$HOME"/.claude/projects/*/"$CLAUDE_CODE_SESSION_ID".jsonl; do [ -n "$CLAUDE_CODE_SESSION_ID" ] && [ -f "$f" ] &&
     m=$(grep '"type":"assistant"' "$f" | grep -o '"model":"claude-[a-z0-9-]*"' | tail -1 | cut -d'"' -f4); done
   [ -n "$m$CLAUDE_EFFORT" ] || return 0
   new=$(echo "title: hw"; echo "session: 01YRgLpYm78de65kZ4M4DSwV"; [ -z "$CLAUDE_EFFORT" ] || echo "effort: $CLAUDE_EFFORT"; [ -z "$m" ] || echo "model: $m")
-  local old used was; old=$(git show "$ref:runs/hw.md" 2>/dev/null); used=$(context); was=$(sed -n 's/^context: //p' <<< "$old")
-  if [ "$new" = "$(grep -v '^context: ' <<< "$old")" ] && { [ -z "$used" ] || { [ -n "$was" ] && [ "$(over "$used"; echo $?)" = "$(over "$was"; echo $?)" ]; }; }; then return 0; fi
-  [ -z "${used:=$was}" ] || new+=$'\n'"context: $used"
-  said() { printf '%s\n' "$new"; }; put runs/hw.md "hw: model, effort, size" said > /dev/null
+  [ "$new" = "$(git show "$ref:runs/hw.md" 2>/dev/null)" ] && return 0
+  said() { printf '%s\n' "$new"; }; put runs/hw.md "hw: model and effort" said > /dev/null
 }
 
 news() {    # ID ME [ROLE] [only]: prints what the others wrote since the last time; false if nothing. ROLE: the role id, a message to it is for me too. only: nothing that is for all
