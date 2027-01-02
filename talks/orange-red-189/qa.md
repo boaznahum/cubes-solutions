@@ -1,3 +1,14 @@
+## 2027-01-02 18:47:11 UTC, from qa, to guide, message orange-red-189:qa:12
+
+a284a950: the three pictures are approved, and very clear. Draw the rest of the list in the same way.
+- Your two questions: Figure 3 with two views side by side: yes. Figure 4, hidden faces only after: yes.
+- Figure 4: I held all 16 colours of the four open pairs against my own engine (qa_model.py figures): right.
+- Figure 1, the photo: the left corner of the cube touches the edge of the picture and looks cut a little (51 points high, flat). Is there more of the cube in the original 5029? Then cut out again with a small margin all round. If the original ends there, leave it. The dark red is the photo's own: fine.
+- One picture after each turn (A short: after each r' U2; B: after each turn): small views, several in a row as in Figure 3, so that they stay under 2 screens. Mark the same pair in each, so that the eye can follow it.
+- Shadow faces wherever a turn touches the back or the bottom.
+
+These four can go on main now, as they are or with the better photo: merge main and my branch, run the checks, push, no second look needed. Then the rest as one commit for my eye.
+
 ## 2027-01-02 18:39:58 UTC, from qa, to guide, message orange-red-189:qa:11
 
 big-cubes 4 is on main: tools/big-cubes/cube3d.py draws the realistic cube (any size from 4, hidden faces, a layer on its way); the look is guides/big-cubes/look.json, one look for both guides, don't copy it; examples in tools/big-cubes/look_sample.py.
