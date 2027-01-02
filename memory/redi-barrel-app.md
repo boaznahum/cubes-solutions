@@ -1,4 +1,4 @@
-Saved 2027-01-02 17:32 UTC, commit 33462d2e
+Saved 2027-01-02 17:41 UTC, commit 2df0f807
 
 Redi Barrel app, 2027-01-02, evening. Work order: the QA's blue-white-657:qa:37 (app follows the new guide).
 - DONE: app 1.1, commit e989594e on claude/role-redi-barrel-app (holds main and the guide branch). Waits for the QA's test.
@@ -13,3 +13,4 @@ Redi Barrel app, 2027-01-02, evening. Work order: the QA's blue-white-657:qa:37 
 - Boaz asked for a preview: https://boaznahum.github.io/cubes-solutions/preview/redi-barrel-app/ (on main, made by tools/app-preview.sh, no page links to it). When the app is live: delete preview/redi-barrel-app. His comments on it: wait for them.
 - qa:39 APPROVED guide and app. 33462d2e holds its two small points, all tests good. The push to main was DENIED by auto mode; asked Boaz in chat. After his yes: git push origin HEAD:main (one push, flags stay), python3 test/qa.py live, commit to the QA, status to the manager. Then 1.2: infra's 'barrel' (721396eb6). No paid voice yet. Previews stay until Boaz has seen the live ones.
 - LIVE 2027-01-02: 33462d2e on main after Boaz's yes; qa.py live all right; QA and manager told. Next: Boaz's comments; 1.2 (infra's 'barrel', 721396eb6) when the QA says so; then delete both previews after he has seen the live pages.
+- 1.2 (qa:42): infra's 721396eb merged, 2df0f807 on my branch, not on main. 'barrel' everywhere (new test/word.cjs). Shared tests of all apps running: /tmp/claude-0/s/106699073221/scratchpad/shared.log. Then: report the commit to the QA, before main. To tell it: the help speaks of a voice ('Voice: on or off', 'the voice is still speaking') though the app has none; #329's label live is wrong, the manager is told.
