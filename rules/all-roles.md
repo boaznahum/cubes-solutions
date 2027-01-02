@@ -51,6 +51,7 @@
 **No session stops to wait for a `/clear`** (Boaz, 2026-12-31: "they must not stop"), in any role.
 
 - The hook says that your context is full, or a talk message "Clear request for ROLE" comes (the manager also gets it in its background queue): finish or note the step you are in, commit, `bash tools/role.sh clear-ready < memory.md`, and **go on working**: the next task, the messages, Boaz. It is for a `/clear`, nothing is closed: your team and your place in the tree stay.
+- **The size is the only truth** (Boaz, 2027-01-02: "remove automatically if size below the threshold, the size is the only true"): the ❗ and the place in the list `role.sh clears` both stand from 350,000 tokens on, and both go by themselves as soon as the chat is smaller, by a `/clear` or by compaction. Smaller than that: no request; "get ready for a clear" then only saves the memory.
 - **Ask only once** (Boaz, 2027-01-01): one `clear-ready`, then none until you were cleared. Don't remind Boaz in your chat either: the ❗ is his reminder.
 - **From then on, after each task:** commit, then `bash tools/role.sh save < memory.md`. Boaz may type `/clear` at any time, and what isn't saved is lost.
 - **The ❗ beside the time of an answer** (Boaz, 2026-12-31) is how Boaz sees it: the context passed 350,000 tokens. `tools/show-time.py` adds it by itself; don't write it yourself. It goes with the `/clear`.

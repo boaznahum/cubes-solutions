@@ -98,8 +98,6 @@ Q-f913. *Task.* **[3x3 app]** (2 January, 13:38) Play with the cube is live, 1.5
 
 Q-0b55. *Task.* **[Bicube video]** (2 January, 13:49) The Bicube is finished. Nine films with the realistic cube, English and Hebrew voice, are in Drive: https://drive.google.com/drive/folders/1h9wWCPcJHPRVMtOGlu5rplIfNhP6dQ7V . Watch and listen; nobody has yet. Your yes, and they go to "For YouTube" for your upload.
 
-Q-dc04. *Question.* **[2x2x3 video]** (2 January, 14:33) The films with both voices are in Drive, "2x2x3/For YouTube". In two of them ("2 Step 1, white on top", "0 The full video") the first English word of step 1 has a tiny click; repaired ones are ready on your computer. May they replace the old two? The old ones go to the Drive trash. My advice: yes.
-
 Q-5856. *Question.* **[Redi Barrel]** (2 January, 14:58) Your photos show only the solved puzzle, no algorithm. The plan uses your own notes, the document "Redi Cube" in your Drive, beside the folder "Cylinder". Is that the algorithm you meant? The team goes on with it meanwhile.
 
 Q-011b. *Task.* **[Redi Barrel]** (2 January, 14:58) Photos of your barrel, when you have time: daylight, no flash, original files, in the same Drive folder. 1. One corner half turned. 2. The barrel scrambled: both ends and four sides. 3. The second end, solved, whole in the picture. Only the app's photo reading waits for them.
