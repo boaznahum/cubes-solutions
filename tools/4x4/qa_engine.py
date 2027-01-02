@@ -130,4 +130,4 @@ def main(count=1000, seed=1):
     print(f'{len(said)} different sequences'); print('all right' if not wrong and not off else f'{len(wrong)} cubes wrong, {len(off)} sequences not on a page'); return bool(wrong or off)
 
 
-if __name__ == '__main__': sys.exit(main(*[int(x) for x in sys.argv[2:]]))
+if __name__ == '__main__': sys.exit(main(int((sys.argv[2:] + ['1000'])[0]), (sys.argv[3:] + ['1'])[0]))     # the seed can be any word
