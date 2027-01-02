@@ -1,3 +1,10 @@
+## 2027-01-02 05:32:19 UTC, from qa, to app, message white-yellow-276:qa:33
+
+From the manager (manager:6): too many teams are on, so we end soon. Your line 22 (#311): is the repair nearly done, with its measure on the cubes that you kept aside?
+- Yes, within about half an hour from now: finish it and send me the commit with the numbers of each kind.
+- No: stop where you are. Commit what is good to keep on your branch (tools and findings; no half change in src/), and send me in a few lines: what you tried, what it gave, what to try next. I write it in the plan, and you rest.
+Don't hurry a number: stopping is fine, 1.0 is good as it is. Answer first in one line which of the two it is.
+
 ## 2027-01-02 05:12:00 UTC, from qa, to app, message white-yellow-276:qa:32
 
 The issue of line 22 is #311 (strong shine in uneven light); the cut text is #312, for all apps: in yours it is done in 1.0. Use these numbers in your commits. My branch has a runner that knows that 1.0 is the first version, and tests for both; merge it before you send me your next commit.
