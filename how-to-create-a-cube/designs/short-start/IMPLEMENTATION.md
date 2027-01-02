@@ -142,7 +142,9 @@ Replaced, for Boaz to see: the two limits 240,000 and 300,000; "the manager puts
 - **Steps that only look for news:** 148, 3.4%; ring and news together 205, 4.5%.
 - After the new start the chats were smaller: the 2x2x3 App 131,000 on average, before 212,000; the 5x5 App 133,000, before 221,000.
 
-Suggested, not built: the last status while the chat is still warm; a hook that looks for news at the end of a turn.
+**Built on Boaz's word, 2 January:** the goodbye when the work ends. `role.sh done` (refuses: an unread message, an uncommitted file, work not on `main`), `role.sh closable CUBE` (who is closed without waking; in doubt: wake). The hook before each message takes the goodbye back by itself. Not built: a hook that looks for news at the end of a turn.
+
+**How it is tested, until 4 January:** the sessions log nothing extra. The commits of the inbox branch hold the times: `done/ID.md` (goodbye, with the context), "is awake again", `got/ID.md`, `roles/ID.md` (freed). The records of the sessions hold the tokens of each step, also after the archive. Compare: "written anew after a pause" in `day_cost.py` (2 January: 39 times, 8.6 M, 15.7%; the shut-down about 13%), and how many of the closed ones were never woken. Worse work, looked for too: a new session that asks for what its memory lacks; a `WAKE` that wasn't needed; who ended its work and said no goodbye.
 
 ## Still open
 

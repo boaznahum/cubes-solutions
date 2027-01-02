@@ -19,6 +19,7 @@ Run by the manager. Another session tells Boaz to say it to the manager, or does
 - **What it says must stay true.** Something of it changes after the closing (its last bit goes on main, say): let it write a new one, the same way.
 - Order: the message is there and right (`list_events`, kinds `result`), then `archive_session`, then the page "Cube sessions".
 
+0. **Don't wake those that said goodbye already** (Boaz, 2027-01-02): `bash tools/role.sh closable CUBE` first; the rule is step 0 in the skill `sessions-watcher`, `references/tree.md`. What stands below is for those marked `WAKE`.
 1. **Which sessions?** If Boaz didn't say it: ask in the chat.
 2. Tell the QA first what comes, so that it gives out no new work. Then each session of that cube, in the order above, gets this message (`send_message`, its id is in `role.sh list`; **refused, for whatever reason, or no answer in 10 minutes: at once `tools/talk.sh send` in its talk**, without asking Boaz and without a box to paste, Boaz, 2026-12-27):
 
