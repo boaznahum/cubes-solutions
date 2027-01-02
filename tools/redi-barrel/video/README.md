@@ -2,7 +2,7 @@
 
 The videos of the guide `guides/redi-barrel/`; the rules for a video: [`HOW-TO-MAKE-A-VIDEO.md`](../../../how-to-create-a-cube/HOW-TO-MAKE-A-VIDEO.md). The plan: [`PLAN.md`](../PLAN.md), line 15 (#331).
 
-**Status (2027-01-02): all texts, English and Hebrew, are approved by the QA.** No voice and no film yet.
+**Status (2027-01-02): all texts, English and Hebrew, are approved by the QA; the drawn story has a sample.** No voice yet. `make.py` can do all of the story; the step videos still need `shadows`, `look`, `tick`, `arrow` and `picture long`.
 
 | File | What it is |
 | --- | --- |
@@ -12,6 +12,9 @@ The videos of the guide `guides/redi-barrel/`; the rules for a video: [`HOW-TO-M
 | `solve.txt`, `solve.py` | the one real solve of all videos, by the page's own rules (`../solve_by_page.py`); `--pick` finds short ones with many cases |
 | `cases.txt`, `cases.py` | a barrel for each case that our solve doesn't have: its set-up, and the page's moves for it, by the page's own reader |
 | `trace.py` | how the barrel is, move after move: to write words and outlines |
+| `make.py` | script to film, silent until there are voices; `--check`: the times, in a second; `--parts "0-5 24-36"`: only these seconds |
+| `draw.py` | the barrel as a picture, 50 times faster than the guide's `barrel.py`; run alone it proves that the shape is the same |
+| `stills.py` | every scene on sheets, in half a minute; `--turns`: the turns too. Look at them before a film |
 | `check.py` | the solve, what the story says about it, that the steps together make exactly this solve, every `see`, every recipe that is said, and that every sentence has its Hebrew |
 
 **The solve** (scramble 921, 34 turns): step 1a one turn for each of two corners; 1b two end edges go up, and for the green place first the wrong green edge is in the launch position; 2a one turn; 2b each of the four recipes once; 3 "three are wrong", to the left. Blue and red are in front at the start and the end of each step, after the barrel is turned over red and blue. Not in it, so on barrels of their own in the step videos (`cases.txt`): a corner that needs two turns, an edge that doesn't touch corner 4, one at the back, one in a wrong place of the first end, no long edge at the top, three wrong to the right, all four wrong, only two look wrong.
@@ -20,7 +23,7 @@ The videos of the guide `guides/redi-barrel/`; the rules for a video: [`HOW-TO-M
 | --- | --- |
 | `title`, `card`, `text`, `wait` | the step's name, the big title, what we say (`\|` = new line), seconds |
 | `show solved`, `show solve`, `show solve 1b`, `show case out` | the barrel: solved, mixed, after that step of `solve.txt`, or that barrel of `cases.txt` |
-| `colour 1a`, `colour 1b blue`, `colour all` | what is in colour: of that step, and the end edges at the bottom of this colour too; the rest is grey |
+| `colour 1a`, `colour 1b blue`, `colour blue`, `colour corners`, `long`, `ends`, `all` | what is in colour: of that step, of one colour, of one kind, and the end edges at the bottom of this colour too; the rest is grey |
 | `goal 1a 5`, `play 1a 4` | the goal of a step fades in, for 5 seconds; the whole step, quickly, in 4 seconds |
 | `demo 1` | how a corner turns, on a solved barrel |
 | `do 4i 2i 4 2` | corners turn slowly, the recipe stands under the barrel |
