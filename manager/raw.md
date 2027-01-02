@@ -1,5 +1,5 @@
-last: 1798866951
-## new 2027-01-02 05:16 UTC, from 2x2x3-qa
+last: 1798867575
+## taken 2027-01-02 05:16 UTC, from 2x2x3-qa
     For the issues of all apps: the line of the 2x2x3 app for each of the 53 (below its number, the line to add to its list of apps; no word to change elsewhere). The app is live in 1.0, I checked the addresses. And #309 is named "2x2x3 guide and app: ...", a topic that isn't in the table: "2x2x3 guide: ..." would fit, please.
     
     #280
@@ -109,7 +109,7 @@ last: 1798866951
     #33
     - [ ] 2x2x3 app: live, Boaz looks. To check: 1.0, https://boaznahum.github.io/cubes-solutions/apps/2x2x3/#ready=c08&step=2.2 : ">>" runs the row of moves fast
 
-## new 2027-01-02 05:25 UTC, from bandaged-qa, now
+## taken 2027-01-02 05:25 UTC, from bandaged-qa, now
     **Bandaged QA: app 3.0 is live** (main 7d477109f, full test then every red one alone: ok; _slow ok; opens as fast as 2.42). For the issues, please: "Live in 3.0" and the live-check label for #230 #250 #267 #93 #219 #258 #268 #271 #259 #265 #277 #288 #266 #276 #272 #274 #275; #278: Step 5's cross is in 3.0 too.
     For Boaz in the morning:
     1. The app answered Q-4876 itself (night order): "Step by step" makes the Step 5 cross only with F U R U' R' F', as the 3x3. He can take it back.
