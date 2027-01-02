@@ -100,6 +100,10 @@ Boaz, when he saw it: "for the human it is the same !!!! Identical like 3x3 cube
 - The model as a human sees it (`leaflet_human.py`, 5,000 scrambles; the earlier solver knew which edge was the correct one): who looks at flat is always solved. Who looks only at colours ends with two swapped edges in about half of the scrambles, with all colours correct but edges that aren't flat in most others, and is solved in only about one of 15.
 - So the first layer has two more cases than the leaflet shows: beside the place the flat side doesn't look at you (take the other edge), and an edge in its place with the correct colour that isn't flat (take it out with R L' R' L, bring the other one).
 
+### By colours alone: the three edges of a colour look the same
+
+Boaz: "for human there is no flat or round!!! Fix !!!" Run so on the model (`leaflet_colours.py`, 4,000 scrambles): by colours alone about half end with two swapped edges; the others end with all colours correct and edges that are not in their own places. So the method needs something besides the colour. The leaflet itself uses the shape in step 2 ("the surface that the needed edge turns to you is the flat one"). **Open, to be seen on a photo of his mixed barrel: how well can one see the shape on the real puzzle?** Until then no page that leans on the words flat and round; if they stay, then with photos of the real barrel, not with words.
+
 ### LEFT or RIGHT: choose one side
 
 - RIGHT: the blue corner is on the right of the blue edge (the photos of his solved barrel). LEFT: on its left (the leaflet's pictures). Both can be solved on his barrel.
@@ -126,4 +130,4 @@ The four recipes of the leaflet. Needs a clear rule for a middle edge that is in
 - Letters R, L or numbers 1, 2 in the recipes?
 - The QA's thought: teach one side, RIGHT, and name LEFT in one sentence; it avoids one of the two causes.
 
-Scripts: `leaflet_check.py` (the recipes), `leaflet_solve.py` (20,000 solves by the leaflet alone), `leaflet_human.py` (the same, seeing only what a human sees), `leaflet_two_swapped.py` (the last layer), `names_picture.py` and `flat_picture.py` (the pictures).
+Scripts: `leaflet_check.py` (the recipes), `leaflet_solve.py` (20,000 solves by the leaflet alone), `leaflet_human.py` (the same, seeing only what a human sees), `leaflet_two_swapped.py` (the last layer), `leaflet_colours.py` (by colours alone), `leaflet_middle.py` (the middle edges), `names_picture.py` and `flat_picture.py` (the pictures).
