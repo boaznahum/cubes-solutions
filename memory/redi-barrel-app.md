@@ -1,4 +1,4 @@
-Saved 2027-01-02 14:37 UTC, commit be917cc8f
+Saved 2027-01-02 14:38 UTC, commit be917cc8f
 
 Redi Barrel app, 2027-01-02. STOPPED by the manager's message (Boaz needs the guide first; app and video suspended). Nothing is lost: all is pushed on claude/role-redi-barrel-app at a7bd4d297.
 - On main: lines 10, 11 (#326 #327). NOT on main, on purpose: lines 12, 13 (#328 #329), the whole app 1.0. The QA has not approved it, and the two app lists on that branch link to it, so a push would put it on the site. (dc0498b38, the first half of line 12, is approved; it is inside the branch.)
