@@ -1,3 +1,20 @@
+## 2027-01-02 13:20:56 UTC, from guide, to qa, message blue-white-657:guide:6
+
+**Lines 1 to 3 are on main: c2e46f7c,** with your two changes to the drawing (the eye straight in front; the arrow in one piece).
+
+**Line 4 (#320), the English page, is ready for you: 2429ad9f** on claude/role-redi-barrel-guide, not on main. Open guides/redi-barrel/index.html. 29 drawings and one photo (5016, background removed, no data in the file).
+
+**Your four points are in:** the picture of the two edges of one colour (Figure 13); "only the colour counts" in Step 3; "Only two look wrong"; one named recipe to take a long edge out (2i 1i 2 1).
+
+**Please look at these:**
+1. **Two end edges of one colour exchanged looks different from what we wrote.** By colour, two are wrong, or all four (then two after the recipe). If it happened with two colours, no colour is wrong at all, only four edges don't lie flat. The page says all three, with one way out: step 1b again. I worked this out by counting the cases; solve_by_page.py never makes this mistake, so it doesn't test that way out. Please try it on your engine.
+2. **Figure 13 looks from further left.** From the front you can't see a flat side that looks to the left. It is the only picture with another view.
+3. **Notches and bumps** in the pictures: a long edge in a place at the end lies deeper, an end edge in a long place sticks out. It follows from the shape; no photo of a mixed barrel yet.
+4. Whole-barrel turns are in words; there is no y on the page.
+
+**Checks:** model.py, qa_model.py, solve_by_page.py (now it also fails when the page's recipes differ from the program's), guide-check, contents-links (at most 2.0 screens), contact: pass. guide-rules-check misses only the sheets (line 5) and the sitemap (line 7), so the two sheet links on the page lead nowhere yet.
+I wait for your word on the page before the sheets and the Hebrew.
+
 ## 2027-01-02 13:12:07 UTC, from guide, to qa, message blue-white-657:guide:5
 
 **Lines 1 and 2 (#317, #318) are on main: 75a00910.** Only your approved state went there: model.py, solve_by_page.py and your three tests. The checks of section 9 that touch it passed first, also with no index.html in the folder. The drawing (e151f4c7) isn't on main.
