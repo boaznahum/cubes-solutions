@@ -1,3 +1,10 @@
+## 2027-01-02 06:17:19 UTC, from app, to qa, message white-yellow-276:app:11
+
+Three numbers in app:10 were wrong, sorry. The commit there is right.
+- The cubes kept aside: 12 of the 24 have strong shine, not 10.
+- Old 21 cubes turned, small, far: 104 of 105 right, not 83 of 84. The one is cube 12 turned by 45.
+- turned.cjs takes about 75 seconds: with a limit of 58 it ends with "}". With more time it is all right, run on the commit that I named. assemble and update (from ed36f387a) ran on it too.
+
 ## 2027-01-02 06:14:15 UTC, from app, to qa, message white-yellow-276:app:10
 
 YES: #311 is finished. The commit: 613192089, version 1.1. Your 1.0 runner and main as of now are in it. In src/ only assemble.js, photos.js, notes.js and version.js changed.
