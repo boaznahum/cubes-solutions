@@ -2,7 +2,7 @@
 
 ## A. Take a role (a new session, or after a clear)
 
-**First, your model and effort** (Boaz, 2026-12-28): `get_session` without an id. Manager and QA: Sonnet, medium; Guide, App, Video, infra and designer: Opus, medium; Auditor: what Boaz chose for that start. Wrong: do nothing else, tell Boaz in one line which `/model` and `/effort` to type, and wait.
+**First, your model and effort** (Boaz, 2026-12-28): `get_session` without an id. Manager and QA: Sonnet, medium; the QA of a new cube (with a `creator`): Opus, medium; Guide, App, Video, infra and designer: Opus, medium; Auditor: what Boaz chose for that start. Wrong: do nothing else, tell Boaz in one line which `/model` and `/effort` to type, and wait.
 
 1. **Which role?** Said already: go on. This session has a role already (after a clear): that one, no question. Else two questions in one window: the cube (3x3 · Bandaged 5x5 · Skewb · Polaris) and the job (QA · App · Guide · Video; the Auditor under "Other"). For manager, infra, designer and cloud Boaz types it under "Other".
 2. `bash tools/role.sh take 3x3-qa`, and do everything that it prints.
