@@ -17,6 +17,7 @@ Lengths: 2:28, 4:16, 1:54, 1:24 and 3:14. The full video, all five joined: 13:17
 4. New or changed sentences: `python3 voice.py --words` shows what the voices get and how many characters; then, with the manager's yes, `PAID_VOICE=skewb:CHARACTERS python3 voice.py` writes `sound/`. Each sentence lasts as long as the longer of its two voices, so the two languages have one film and neither is hurried. Clips spoken already are kept in `~/.cache/bandaged-video`, only as long as the container lives: in a new one all are spoken again (about 37,000 characters).
 5. `python3 make.py SCRIPT OUTDIR`: the film with the English voice, one to three minutes. Never in git. `python3 full.py OUTDIR` joins the five; `python3 full.py --check`: one solve goes through all of them.
 6. After a change of a script or of a voice: `python3 youtube.py youtube`, and `python3 voice.py --full FOLDER`: the Hebrew voices with their names for Drive.
+7. `python3 files_for_drive.py FILMS DEST`: all files of the six videos, in folders, with their names for Drive.
 
 Needs `pillow`, `numpy` and `ffmpeg`. The letters, the background and the logo are those of the other videos, not copies.
 
