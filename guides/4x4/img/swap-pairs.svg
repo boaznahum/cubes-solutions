@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 210" role="img" aria-label="The top from above: the corners are right, the front and the back pair must change places"><style>
+.ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.muted{fill:#6b6a64}.arrow{stroke:#1f62c8;fill:none}.head{fill:#1f62c8}.rule{stroke:#c9c7c0}
+text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+@media screen and (prefers-color-scheme: dark){.ink{fill:#ecebe6}.muted{fill:#a6a49b}.arrow{stroke:#8fb6f0}.head{fill:#8fb6f0}.rule{stroke:#55534c}}
+</style><rect x="118.0" y="19.0" width="29.5" height="29.5" rx="3" fill="#e2dc26" class="ln" stroke-width="1.1"/>
+<rect x="149.5" y="19.0" width="29.5" height="29.5" rx="3" fill="#e2dc26" class="ln" stroke-width="1.1"/>
+<rect x="181.0" y="19.0" width="29.5" height="29.5" rx="3" fill="#e2dc26" class="ln" stroke-width="1.1"/>
+<rect x="212.5" y="19.0" width="29.5" height="29.5" rx="3" fill="#e2dc26" class="ln" stroke-width="1.1"/>
+<rect x="118.0" y="50.5" width="29.5" height="29.5" rx="3" fill="#e2dc26" class="ln" stroke-width="1.1"/>
+<rect x="149.5" y="50.5" width="29.5" height="29.5" rx="3" fill="#e2dc26" class="ln" stroke-width="1.1"/>
+<rect x="181.0" y="50.5" width="29.5" height="29.5" rx="3" fill="#e2dc26" class="ln" stroke-width="1.1"/>
+<rect x="212.5" y="50.5" width="29.5" height="29.5" rx="3" fill="#e2dc26" class="ln" stroke-width="1.1"/>
+<rect x="118.0" y="82.0" width="29.5" height="29.5" rx="3" fill="#e2dc26" class="ln" stroke-width="1.1"/>
+<rect x="149.5" y="82.0" width="29.5" height="29.5" rx="3" fill="#e2dc26" class="ln" stroke-width="1.1"/>
+<rect x="181.0" y="82.0" width="29.5" height="29.5" rx="3" fill="#e2dc26" class="ln" stroke-width="1.1"/>
+<rect x="212.5" y="82.0" width="29.5" height="29.5" rx="3" fill="#e2dc26" class="ln" stroke-width="1.1"/>
+<rect x="118.0" y="113.5" width="29.5" height="29.5" rx="3" fill="#e2dc26" class="ln" stroke-width="1.1"/>
+<rect x="149.5" y="113.5" width="29.5" height="29.5" rx="3" fill="#e2dc26" class="ln" stroke-width="1.1"/>
+<rect x="181.0" y="113.5" width="29.5" height="29.5" rx="3" fill="#e2dc26" class="ln" stroke-width="1.1"/>
+<rect x="212.5" y="113.5" width="29.5" height="29.5" rx="3" fill="#e2dc26" class="ln" stroke-width="1.1"/>
+<rect x="246.0" y="19.0" width="9.0" height="29.5" rx="3" fill="#cb0d07" class="ln" stroke-width="1.1"/>
+<rect x="246.0" y="50.5" width="9.0" height="29.5" rx="3" fill="#cb0d07" class="ln" stroke-width="1.1"/>
+<rect x="246.0" y="82.0" width="9.0" height="29.5" rx="3" fill="#cb0d07" class="ln" stroke-width="1.1"/>
+<rect x="246.0" y="113.5" width="9.0" height="29.5" rx="3" fill="#cb0d07" class="ln" stroke-width="1.1"/>
+<rect x="105.0" y="19.0" width="9.0" height="29.5" rx="3" fill="#f4762a" class="ln" stroke-width="1.1"/>
+<rect x="105.0" y="50.5" width="9.0" height="29.5" rx="3" fill="#f4762a" class="ln" stroke-width="1.1"/>
+<rect x="105.0" y="82.0" width="9.0" height="29.5" rx="3" fill="#f4762a" class="ln" stroke-width="1.1"/>
+<rect x="105.0" y="113.5" width="9.0" height="29.5" rx="3" fill="#f4762a" class="ln" stroke-width="1.1"/>
+<rect x="118.0" y="147.0" width="29.5" height="9.0" rx="3" fill="#0b6cc6" class="ln" stroke-width="1.1"/>
+<rect x="149.5" y="147.0" width="29.5" height="9.0" rx="3" fill="#3fa51f" class="ln" stroke-width="1.1"/>
+<rect x="181.0" y="147.0" width="29.5" height="9.0" rx="3" fill="#3fa51f" class="ln" stroke-width="1.1"/>
+<rect x="212.5" y="147.0" width="29.5" height="9.0" rx="3" fill="#0b6cc6" class="ln" stroke-width="1.1"/>
+<rect x="118.0" y="6.0" width="29.5" height="9.0" rx="3" fill="#3fa51f" class="ln" stroke-width="1.1"/>
+<rect x="149.5" y="6.0" width="29.5" height="9.0" rx="3" fill="#0b6cc6" class="ln" stroke-width="1.1"/>
+<rect x="181.0" y="6.0" width="29.5" height="9.0" rx="3" fill="#0b6cc6" class="ln" stroke-width="1.1"/>
+<rect x="212.5" y="6.0" width="29.5" height="9.0" rx="3" fill="#3fa51f" class="ln" stroke-width="1.1"/>
+<path d="M180.0,43.1 Q180.0,81.0 180.0,118.9" fill="none" stroke-linecap="round" stroke="#ffffff" stroke-width="8"/><path d="M180.0,33.0 L187.0,44.6 L173.0,44.6 Z" fill="#ffffff" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/><path d="M180.0,129.0 L173.0,117.4 L187.0,117.4 Z" fill="#ffffff" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/><path d="M180.0,43.1 Q180.0,81.0 180.0,118.9" fill="none" stroke-linecap="round" stroke="#8f35e6" stroke-width="5"/><path d="M180.0,33.0 L187.0,44.6 L173.0,44.6 Z" fill="#8f35e6"/><path d="M180.0,129.0 L173.0,117.4 L187.0,117.4 Z" fill="#8f35e6"/>
+<text x="180" y="170" font-size="12" class="muted" text-anchor="middle">front</text>
+<text x="180" y="190" font-size="14" class="ink" text-anchor="middle">two opposite pairs swapped</text></svg>

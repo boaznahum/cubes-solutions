@@ -278,7 +278,7 @@ def before_after(name, label, one, two, moves, gap, phone, wide):
     """one, two: what draws the cube before and after: f, ox, oy, s. phone, wide: size of a piece, height, and the middles of both cubes. gap: how far down the phone's arrow is"""
     for end, w, (s, h, a, b) in (('', 360, phone), ('-wide', 760, wide)):
         f = Fig(w, h, label); one(f, *a, s); two(f, *b, s)
-        if end: f.arrow(332, a[1], 402, a[1]); f.text(367, a[1] - 18, moves, 14, mono=True)
+        if end: t = moves.split(); half = (len(t) + 1) // 2; f.arrow(332, a[1], 402, a[1]); f.text(367, a[1] - 38, ' '.join(t[:half]), 14, mono=True); f.text(367, a[1] - 18, ' '.join(t[half:]), 14, mono=True)
         else: f.arrow(60, gap - 20, 60, gap + 20); f.text(214, gap + 5, moves, 15, mono=True)
         f.save(f'{name}{end}.svg')
 
@@ -291,9 +291,9 @@ def centres_one():
             whole(f, c, x, y, s, lambda c, home, here: kind(home) != 1 or here[1] == 3 or here[0] == 3, ('bottom',), [D1 if arrows else F1], [F1, D2] if arrows else [D1, D2])
             if not arrows: return
             at = {p: middle(p, down if p[1] == -3 else front, 4, x, y, s, 4 * FAR if p[1] == -3 else None) for p in places}
-            way_arrow(f, at[D1], at[F1], 5, 1.3 * s); way_arrow(f, at[F1], at[D2], 4, 2 * s); way_arrow(f, at[D2], at[D1], 3)
+            way_arrow(f, at[D1], at[F1], 5, -1.6 * s)          # only this one: three arrows hide the pieces
         return go
-    before_after('centres-one', 'Before: a white piece at the upper left of the front centre, a blue one at the front left of the bottom centre; three arrows show where the three pieces go. After: the front centre is blue, the bottom centre is white',
+    before_after('centres-one', 'Before: a white piece at the upper left of the front centre, a blue one at the front left of the bottom centre; an arrow shows that the blue one goes to the front. After: the front centre is blue, the bottom centre is white',
                  view(before, True), view(played(), False), q, 306, (22, 632, (180, 92), (180, 440)), (24, 310, (150, 100), (590, 100)))
 
 
