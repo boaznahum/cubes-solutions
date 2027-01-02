@@ -1,0 +1,31 @@
+TITLE
+איך פותרים סקיוב: שלב 3, המרכז הצהוב
+
+DESCRIPTION
+אלגוריתם הכוכב מביא את המרכז הצהוב למעלה: הפטיש, חצי סיבוב, ושוב הפטיש. הוא מזיז שלושה מרכזים ואף פינה לא.
+
+המדריך הכתוב (באנגלית), עם כל התמונות: https://boaznahum.github.io/cubes-solutions/guides/skewb/
+דף מהלכים להדפסה: https://boaznahum.github.io/cubes-solutions/guides/skewb/cheat-sheet.html
+האפליקציה, לסקיוב שלכם, שלב אחרי שלב: https://boaznahum.github.io/cubes-solutions/apps/skewb/
+השלב הזה במדריך: https://boaznahum.github.io/cubes-solutions/guides/skewb/#step3
+
+כל המדריכים והאפליקציות: https://boaznahum.github.io/cubes-solutions/guides/
+
+הערות, תיקונים או רעיונות לשיפור? כתבו לי: boaznahumcubes@gmail.com
+
+פרקים
+0:00 שלב 3: המרכז הצהוב
+0:17 הצהוב עובר לאחור
+0:41 אלגוריתם הכוכב
+1:19 שלב 3 גמור
+
+הסרטונים האחרים בסדרה
+סרטון 1: כל הפתרון בקצרה
+סרטון 2: שלב 1, הפאה הלבנה
+סרטון 3: שלב 2, הפינות הצהובות
+סרטון 5: שלב 4, המרכזים האחרונים
+
+#skewb #cube #twistypuzzle #beginner
+
+TAGS
+סקיוב, איך פותרים סקיוב, פתרון סקיוב, קוביית סקיוב, הפטיש, קובייה הונגרית, סקיוב למתחילים

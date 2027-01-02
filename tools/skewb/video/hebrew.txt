@@ -1,0 +1,374 @@
+# The Hebrew subtitles: each English sentence of the scripts, and under it the Hebrew. | = new line. As in the 2x2x3's hebrew.txt.
+# A draft (#314): nobody has gone over it yet, and no voice is made of it. make.py reckons from it how long each sentence will take.
+# Words as in the app (tools/skewb/voice/SENTENCES.md): Skewb = סקיוב, centre = מרכז, moves = מהלכים, sledgehammer = הפטיש,
+# star algorithm = אלגוריתם הכוכב, half round = חצי סיבוב, matches = מתאים.
+
+# Part 1
+
+Hello, and welcome!|This is the Skewb.
+שלום וברוכים הבאים!|זה הסקיוב.
+
+Scrambled, it looks like this.|We solve it in four steps.
+כשהוא מעורבב, הוא נראה כך.|נפתור אותו בארבעה שלבים.
+
+The Skewb has eight corners,|with three colours each.
+לסקיוב יש שמונה פינות,|עם שלושה צבעים בכל אחת.
+
+And it has six centres,|with one colour each.
+ויש לו שישה מרכזים,|עם צבע אחד בכל אחד.
+
+Each turn goes round one corner,|and moves half of the Skewb.
+כל סיבוב הוא סביב פינה אחת,|ומזיז חצי מהסקיוב.
+
+Only two corners turn: the two top corners of the front,|the Left one and the Right one.
+רק שתי פינות מסתובבות: שתי הפינות העליונות מקדימה,|השמאלית והימנית.
+
+First the corners, then the centres.
+קודם הפינות, ואחר כך המרכזים.
+
+Steps 2, 3 and 4 use the same four moves.|So there is not much to learn.
+בשלבים 2, 3 ו-4 יש אותם ארבעה מהלכים.|לכן אין הרבה מה ללמוד.
+
+First we go quickly over the main steps.|Then we go slowly through each one.
+קודם עוברים מהר על השלבים.|אחר כך לאט, על כל שלב.
+
+We start from a scrambled Skewb.|The white centre is at the bottom.
+מתחילים מסקיוב מעורבב.|המרכז הלבן למטה.
+
+Goal: four white corners round the white centre,|and on each side the two bottom corners in one colour.
+המטרה: ארבע פינות לבנות סביב המרכז הלבן,|ובכל צד שתי הפינות התחתונות באותו צבע.
+
+Grey doesn't matter yet.|We bring in the corners, one after the other.
+האפור עוד לא חשוב.|מביאים את הפינות למקום, אחת אחרי השנייה.
+
+The white face is done.|It stays at the bottom.
+הפאה הלבנה גמורה.|היא נשארת למטה.
+
+Goal: all four top corners show yellow on top.|They are in their places already, only twisted.
+המטרה: בכל ארבע הפינות העליונות הצהוב פונה למעלה.|הן כבר במקומות שלהן, רק מסובבות.
+
+Four short moves do it.|Here we need them twice.
+ארבעה מהלכים קצרים עושים את זה.|כאן צריך אותם פעמיים.
+
+Goal: the yellow centre on top.
+המטרה: המרכז הצהוב למעלה.
+
+The same four moves, half round, and the four again.|Three centres move, and no corner.
+אותם ארבעה מהלכים, חצי סיבוב, ושוב הארבעה.|שלושה מרכזים זזים, ואף פינה לא.
+
+Goal: every centre has the colour of its face.
+המטרה: לכל מרכז יש הצבע של הפאה שלו.
+
+We lay the Skewb on its side,|and do the moves of step 3. Here we need them twice.
+משכיבים את הסקיוב על הצד,|ועושים את המהלכים של שלב 3. כאן צריך אותם פעמיים.
+
+The Skewb is solved.|That is the whole story.
+הסקיוב פתור.|זה כל הסיפור.
+
+Now we go slowly, step by step.
+עכשיו נעבור לאט, שלב אחרי שלב.
+
+# Part 2
+
+First, how to hold it. A face towards you is the front.|The top is up.
+קודם, איך מחזיקים אותו. הפאה שפונה אליכם היא הקדמית.|החלק העליון למעלה.
+
+Right down:|the top comes down to the front.
+ימין למטה:|מה שלמעלה יורד לקדימה.
+
+Right up: the front goes up to the top.|It undoes Right down.
+ימין למעלה: מה שמקדימה עולה למעלה.|זה מבטל את ימין למטה.
+
+Left down:|the top comes down to the front.
+שמאל למטה:|מה שלמעלה יורד לקדימה.
+
+Left up: the front goes up to the top.|It undoes Left down.
+שמאל למעלה: מה שמקדימה עולה למעלה.|זה מבטל את שמאל למטה.
+
+Sometimes you turn the whole Skewb.|Turn left: the right face comes to the front.
+לפעמים מסובבים את כל הסקיוב.|סובבו שמאלה: הפאה הימנית עוברת קדימה.
+
+Turn right: the left face comes to the front.
+סובבו ימינה: הפאה השמאלית עוברת קדימה.
+
+Turn half round: the back comes to the front.
+סובבו חצי סיבוב: הפאה האחורית עוברת קדימה.
+
+Step 1, slowly.|This is the Skewb of our story.
+שלב 1, לאט.|זה הסקיוב מהסיפור שלנו.
+
+The bottom, which we can't see, floats below the Skewb.|The white centre stays there for all of step 1.
+הפאה התחתונה, שלא רואים, מרחפת מתחת לסקיוב.|המרכז הלבן נשאר שם לאורך כל שלב 1.
+
+Take any white corner at the bottom. Turn the whole Skewb|until it is at the front right. Here it is there already.
+קחו פינה לבנה כלשהי מלמטה. סובבו את כל הסקיוב|עד שהיא מקדימה מימין. כאן היא כבר שם.
+
+White must face down.|Here it faces the front.
+הלבן צריך לפנות למטה.|כאן הוא פונה קדימה.
+
+The guide's picture: white faces the front.|These four moves twist the corner.
+התמונה מהמדריך: הלבן פונה קדימה.|ארבעת המהלכים האלה מסובבים את הפינה.
+
+Left down, Right up,|Left up, Right down.
+שמאל למטה, ימין למעלה,|שמאל למעלה, ימין למטה.
+
+White faces down:|this corner is done.
+הלבן פונה למטה:|הפינה הזאת גמורה.
+
+No white corner at the bottom? Take one on top,|at the front left. Soon you see how it comes down.
+אין פינה לבנה למטה? קחו אחת מלמעלה,|מקדימה משמאל. עוד מעט תראו איך היא יורדת.
+
+Turn left. The corner that is done goes|to the bottom front left.
+סובבו שמאלה. הפינה הגמורה עוברת|למטה, מקדימה משמאל.
+
+The next empty place comes|to the bottom front right.
+המקום הריק הבא מגיע|למטה, מקדימה מימין.
+
+Which corner goes there? It has white, and the front colour|of the corner beside it. Here that is orange.
+איזו פינה שייכת לשם? יש בה לבן, והצבע הקדמי|של הפינה שלידה. כאן זה כתום.
+
+It is the white, orange and blue corner.|Here it is at the bottom, at the back left.
+זאת הפינה לבן-כתום-כחול.|כאן היא למטה, מאחור משמאל.
+
+Only the second corner can be there.|First it must go to the top.
+רק הפינה השנייה יכולה להיות שם.|קודם היא צריכה לעלות למעלה.
+
+Half round, Right up,|and half round again.
+חצי סיבוב, ימין למעלה,|ושוב חצי סיבוב.
+
+Now it is on top, at the back right.|Right up brings it to its place.
+עכשיו היא למעלה, מאחור מימין.|ימין למעלה מביא אותה למקום שלה.
+
+White faces the right.
+הלבן פונה ימינה.
+
+The guide's picture: for this case|there are four other moves.
+התמונה מהמדריך: למקרה הזה|יש ארבעה מהלכים אחרים.
+
+Right up, Left down,|Right down, Left up.
+ימין למעלה, שמאל למטה,|ימין למטה, שמאל למעלה.
+
+White faces down. Two corners are done.
+הלבן פונה למטה. שתי פינות גמורות.
+
+Turn left again.
+סובבו שוב שמאלה.
+
+The corner that is done has blue in front.|So now we want the white, blue and red corner.
+לפינה הגמורה יש כחול מקדימה.|לכן עכשיו צריך את הפינה לבן-כחול-אדום.
+
+It is on top, at the front left:|Right down brings it to its place.
+היא למעלה, מקדימה משמאל:|ימין למטה מביא אותה למקום שלה.
+
+White faces the right.|You know these moves.
+הלבן פונה ימינה.|את המהלכים האלה אתם כבר מכירים.
+
+Three corners are done.
+שלוש פינות גמורות.
+
+Turn left once more.
+סובבו שמאלה עוד פעם אחת.
+
+The last one is white, red and green.|It is on top, at the back right: Right up.
+האחרונה היא לבן-אדום-ירוק.|היא למעלה, מאחור מימין: ימין למעלה.
+
+White faces down already.|There is nothing to twist.
+הלבן כבר פונה למטה.|אין מה לסובב.
+
+Four white corners round the white centre,|and on each side the two bottom corners in one colour.
+ארבע פינות לבנות סביב המרכז הלבן,|ובכל צד שתי הפינות התחתונות באותו צבע.
+
+Next, step 2: the yellow corners.
+הבא בתור, שלב 2: הפינות הצהובות.
+
+# Part 3
+
+Step 2, slowly.|The white face is done, and it stays at the bottom.
+שלב 2, לאט.|הפאה הלבנה גמורה, והיא נשארת למטה.
+
+Goal: all four top corners show yellow on top.
+המטרה: בכל ארבע הפינות העליונות הצהוב פונה למעלה.
+
+They are in their places already.|They can only be twisted.
+הן כבר במקומות שלהן.|ייתכן רק שהן מסובבות.
+
+Look at the four top corners.|None, two or all four show yellow on top.
+הסתכלו על ארבע הפינות העליונות.|הצהוב פונה למעלה באף אחת, בשתיים או בכל הארבע.
+
+Here there are two.
+כאן יש שתיים.
+
+Turn the whole Skewb until one of the other two|is at the top front right.
+סובבו את כל הסקיוב עד שאחת משתי האחרות|נמצאת למעלה, מקדימה מימין.
+
+The guide's picture: this corner's yellow|faces the front.
+התמונה מהמדריך: הצהוב של הפינה הזאת|פונה קדימה.
+
+Does it face the right?|Then take the other corner.
+הוא פונה ימינה?|אז קחו את הפינה האחרת.
+
+Now four moves: Right down, Left down,|Right up, Left up.
+עכשיו ארבעה מהלכים: ימין למטה, שמאל למטה,|ימין למעלה, שמאל למעלה.
+
+They are called the sledgehammer.
+קוראים להם הפטיש.
+
+Now none shows yellow on top.|That is the next case.
+עכשיו באף אחת הצהוב לא פונה למעלה.|זה המקרה הבא.
+
+The left side and the back, which we can't see,|float beside the Skewb.
+הצד השמאלי והצד האחורי, שלא רואים,|מרחפים ליד הסקיוב.
+
+Two corners beside each other show yellow on the same side.|Here that is the back.
+בשתי פינות סמוכות הצהוב פונה לאותו צד.|כאן זה הצד האחורי.
+
+Turn the whole Skewb|until that side is on the right.
+סובבו את כל הסקיוב|עד שהצד הזה מימין.
+
+The guide's picture:|the two yellows are on the right.
+התמונה מהמדריך:|שני הצהובים מימין.
+
+The sledgehammer once more.
+שוב הפטיש.
+
+All four show yellow on top.
+בכל הארבע הצהוב פונה למעלה.
+
+Every corner is done,|and the white face is as it was.
+כל הפינות גמורות,|והפאה הלבנה נשארה כמו שהייתה.
+
+The moves have mixed the centres.|They come last.
+המהלכים ערבבו את המרכזים.|הם באים בסוף.
+
+Next, step 3: the yellow centre.
+הבא בתור, שלב 3: המרכז הצהוב.
+
+# Part 4
+
+Step 3, slowly.|Every corner is done.
+שלב 3, לאט.|כל הפינות גמורות.
+
+Goal: the yellow centre on top.|The other side centres don't matter yet.
+המטרה: המרכז הצהוב למעלה.|המרכזים האחרים שבצדדים עוד לא חשובים.
+
+Is it on top already?|Then skip this step.
+הוא כבר למעלה?|אז דלגו על השלב הזה.
+
+Here the yellow centre is on the right.
+כאן המרכז הצהוב מימין.
+
+It must be at the back.|Turn the whole Skewb until it is there.
+הוא צריך להיות מאחור.|סובבו את כל הסקיוב עד שהוא שם.
+
+The back, which we can't see,|floats behind the Skewb.
+הפאה האחורית, שלא רואים,|מרחפת מאחורי הסקיוב.
+
+The guide's picture:|the yellow centre is at the back.
+התמונה מהמדריך:|המרכז הצהוב מאחור.
+
+The sledgehammer, half round,|and the sledgehammer again. This is the star algorithm.
+הפטיש, חצי סיבוב,|ושוב הפטיש. זה אלגוריתם הכוכב.
+
+It moves three centres: from the back to the top,|from the top to the front, and from the front to the back.
+הוא מזיז שלושה מרכזים: מאחור למעלה,|מלמעלה קדימה, ומקדימה לאחור.
+
+Every corner comes back to its place.|The other three centres stay.
+כל פינה חוזרת למקום שלה.|שלושת המרכזים האחרים נשארים.
+
+Watch the yellow centre.
+שימו לב למרכז הצהוב.
+
+The yellow centre is on top.
+המרכז הצהוב למעלה.
+
+The Skewb has also turned half round.|That doesn't matter.
+הסקיוב גם הסתובב חצי סיבוב.|זה לא משנה.
+
+Only the four side centres are left.
+נשארו רק ארבעת המרכזים שבצדדים.
+
+Next, step 4: the last centres.
+הבא בתור, שלב 4: המרכזים האחרונים.
+
+# Part 5
+
+Step 4, slowly.|Only the four side centres are left.
+שלב 4, לאט.|נשארו רק ארבעת המרכזים שבצדדים.
+
+Goal: every centre has the colour of its face.|Then the Skewb is solved.
+המטרה: לכל מרכז יש הצבע של הפאה שלו.|ואז הסקיוב פתור.
+
+A centre matches when it has the colour|of the corners round it.
+מרכז מתאים כשיש לו הצבע|של הפינות שסביבו.
+
+Here the front centre is orange, and its corners are blue.|It doesn't match.
+כאן המרכז הקדמי כתום, והפינות שלו כחולות.|הוא לא מתאים.
+
+Look at all four sides.|None, one or all four match.
+הסתכלו על כל ארבעת הצדדים.|מתאימים אף אחד, אחד או כל הארבעה.
+
+All four? Then it is solved.|Here none matches.
+כל הארבעה? אז הוא פתור.|כאן אף אחד לא מתאים.
+
+Lay it on its side: the top goes to the right,|the bottom to the left.
+השכיבו אותו על הצד: החלק העליון עובר ימינה,|והתחתון שמאלה.
+
+White and yellow are at the sides now.|There they stay.
+עכשיו הלבן והצהוב בצדדים.|שם הם נשארים.
+
+Do the star algorithm: the sledgehammer,|half round, and the sledgehammer.
+עשו את אלגוריתם הכוכב: הפטיש,|חצי סיבוב, ושוב הפטיש.
+
+Stand it up, white at the bottom:|again the top goes to the right.
+העמידו אותו, לבן למטה:|שוב החלק העליון עובר ימינה.
+
+Now one matches, with a tick.|Here it is at the back.
+עכשיו אחד מתאים, עם סימן וי.|כאן הוא מאחור.
+
+Turn the whole Skewb|until the centre that matches is on the right.
+סובבו את כל הסקיוב|עד שהמרכז שמתאים מימין.
+
+Lay it on its side. The centre that matches|goes to the bottom, and stays there.
+השכיבו אותו על הצד. המרכז שמתאים|עובר למטה, ונשאר שם.
+
+There it is.
+הנה הוא.
+
+Look at the top centre, and at the corners of the front.|Here both are orange.
+הסתכלו על המרכז העליון, ועל הפינות שמקדימה.|כאן שניהם כתומים.
+
+The guide's picture: the top centre|has the colour of the front.
+התמונה מהמדריך: למרכז העליון|יש הצבע של הפאה הקדמית.
+
+So the star algorithm solves it.|The top centre goes to the front.
+לכן אלגוריתם הכוכב פותר אותו.|המרכז העליון עובר קדימה.
+
+Every centre matches.|The Skewb is solved!
+כל המרכזים מתאימים.|הסקיוב פתור!
+
+Another Skewb, on its side already.|The centre that matches is at the bottom.
+סקיוב אחר, שכבר שוכב על הצד.|המרכז שמתאים למטה.
+
+The top centre is green, and the front corners are blue.|The back corners are green.
+המרכז העליון ירוק, והפינות שמקדימה כחולות.|הפינות שמאחור ירוקות.
+
+So first turn half round.
+לכן קודם סובבו חצי סיבוב.
+
+Now the top centre has the colour of the front.
+עכשיו למרכז העליון יש הצבע של הפאה הקדמית.
+
+And the star algorithm solves it.
+ואלגוריתם הכוכב פותר אותו.
+
+Solved.
+פתור.
+
+This is our Skewb again, and it is solved:|four steps, and mostly the same four moves.
+זה שוב הסקיוב שלנו, והוא פתור:|ארבעה שלבים, ורוב הזמן אותם ארבעה מהלכים.
+
+The written guide has every picture,|and the app helps you with your own Skewb.
+במדריך הכתוב יש את כל התמונות,|והאפליקציה עוזרת לכם עם הסקיוב שלכם.
+
+Thank you for watching, and have fun!
+תודה שצפיתם, ותיהנו!

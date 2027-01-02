@@ -1,0 +1,151 @@
+# Lines of the YouTube descriptions: English, and under it the Hebrew. A draft (#314): nobody has gone over it yet.
+
+TAGS
+סקיוב, איך פותרים סקיוב, פתרון סקיוב, קוביית סקיוב, הפטיש, קובייה הונגרית, סקיוב למתחילים
+
+The written guide, with every picture
+המדריך הכתוב (באנגלית), עם כל התמונות
+
+Cheat sheet to print
+דף מהלכים להדפסה
+
+The app, for your own Skewb, step by step
+האפליקציה, לסקיוב שלכם, שלב אחרי שלב
+
+This step in the guide
+השלב הזה במדריך
+
+Chapters
+פרקים
+
+The other videos in this series
+הסרטונים האחרים בסדרה
+
+How to solve the Skewb: the full solution, step by step
+איך פותרים סקיוב: הפתרון המלא, שלב אחרי שלב
+
+The whole beginner solution of the Skewb, in four steps: first the story in short, then every step slowly, with every case.
+כל הפתרון למתחילים של הסקיוב, בארבעה שלבים: קודם הסיפור בקצרה, ואחר כך כל שלב לאט, עם כל המקרים.
+
+The story
+הסיפור
+
+Step 1: the white face
+שלב 1: הפאה הלבנה
+
+Step 2: the yellow corners
+שלב 2: הפינות הצהובות
+
+Step 3: the yellow centre
+שלב 3: המרכז הצהוב
+
+Step 4: the last centres
+שלב 4: המרכזים האחרונים
+
+the whole solution in short
+כל הפתרון בקצרה
+
+step 1, the white face
+שלב 1, הפאה הלבנה
+
+step 2, the yellow corners
+שלב 2, הפינות הצהובות
+
+step 3, the yellow centre
+שלב 3, המרכז הצהוב
+
+step 4, the last centres
+שלב 4, המרכזים האחרונים
+
+How to solve the Skewb: the whole solution in short
+איך פותרים סקיוב: כל הפתרון בקצרה
+
+The story of the solution: the four steps, the goal of each, and one Skewb solved from start to end. The next videos go slowly through each step.
+הסיפור של הפתרון: ארבעת השלבים, המטרה של כל אחד, וסקיוב אחד שנפתר מההתחלה ועד הסוף. הסרטונים הבאים עוברים לאט על כל שלב.
+
+Welcome
+ברוכים הבאים
+
+The pieces
+החלקים
+
+The plan
+התוכנית
+
+Solved
+פתור
+
+How to solve the Skewb: step 1, the white face
+איך פותרים סקיוב: שלב 1, הפאה הלבנה
+
+How to hold the Skewb, the four moves, and how to bring in the four white corners, one after the other: from every place, and the two ways to twist a corner.
+איך מחזיקים את הסקיוב, ארבעת המהלכים, ואיך מביאים למקום את ארבע הפינות הלבנות, אחת אחרי השנייה: מכל מקום, ושתי הדרכים לסובב פינה.
+
+The hold and the moves
+האחיזה והמהלכים
+
+The first corner
+הפינה הראשונה
+
+The second corner
+הפינה השנייה
+
+The third corner
+הפינה השלישית
+
+The fourth corner
+הפינה הרביעית
+
+Step 1 is done
+שלב 1 גמור
+
+How to solve the Skewb: step 2, the yellow corners
+איך פותרים סקיוב: שלב 2, הפינות הצהובות
+
+Four short moves, the sledgehammer, turn the yellow corners: when two show yellow on top, and when none does.
+ארבעה מהלכים קצרים, הפטיש, מסובבים את הפינות הצהובות: כשהצהוב פונה למעלה בשתיים, וכשהוא לא פונה למעלה באף אחת.
+
+How many show yellow on top?
+בכמה הצהוב פונה למעלה?
+
+Two show yellow on top
+בשתיים הצהוב פונה למעלה
+
+None shows yellow on top
+באף אחת הצהוב לא פונה למעלה
+
+Step 2 is done
+שלב 2 גמור
+
+How to solve the Skewb: step 3, the yellow centre
+איך פותרים סקיוב: שלב 3, המרכז הצהוב
+
+The star algorithm brings the yellow centre to the top: the sledgehammer, half round, and the sledgehammer again. It moves three centres and no corner.
+אלגוריתם הכוכב מביא את המרכז הצהוב למעלה: הפטיש, חצי סיבוב, ושוב הפטיש. הוא מזיז שלושה מרכזים ואף פינה לא.
+
+Yellow goes to the back
+הצהוב עובר לאחור
+
+The star algorithm
+אלגוריתם הכוכב
+
+Step 3 is done
+שלב 3 גמור
+
+How to solve the Skewb: step 4, the last centres
+איך פותרים סקיוב: שלב 4, המרכזים האחרונים
+
+The same moves, with the Skewb on its side, solve the last centres: when one matches, with or without half round, and when none matches.
+אותם מהלכים, כשהסקיוב שוכב על הצד, פותרים את המרכזים האחרונים: כשאחד מתאים, עם חצי סיבוב או בלעדיו, וכשאף אחד לא מתאים.
+
+Which centres match?
+אילו מרכזים מתאימים?
+
+None matches
+אף אחד לא מתאים
+
+One matches
+אחד מתאים
+
+One matches, with half round
+אחד מתאים, עם חצי סיבוב

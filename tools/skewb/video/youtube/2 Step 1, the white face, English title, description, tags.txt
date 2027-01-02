@@ -1,0 +1,34 @@
+TITLE
+How to solve the Skewb: step 1, the white face
+
+DESCRIPTION
+How to hold the Skewb, the four moves, and how to bring in the four white corners, one after the other: from every place, and the two ways to twist a corner.
+
+The written guide, with every picture: https://boaznahum.github.io/cubes-solutions/guides/skewb/
+Cheat sheet to print: https://boaznahum.github.io/cubes-solutions/guides/skewb/cheat-sheet.html
+The app, for your own Skewb, step by step: https://boaznahum.github.io/cubes-solutions/apps/skewb/
+This step in the guide: https://boaznahum.github.io/cubes-solutions/guides/skewb/#step1
+
+All guides and applications: https://boaznahum.github.io/cubes-solutions/guides/
+
+Comments, fixes or ideas to make this better? Write to me: boaznahumcubes@gmail.com
+
+Chapters
+0:00 The hold and the moves
+1:00 Step 1: the white face
+1:24 The first corner
+2:08 The second corner
+3:27 The third corner
+3:59 The fourth corner
+4:17 Step 1 is done
+
+The other videos in this series
+Video 1: the whole solution in short
+Video 3: step 2, the yellow corners
+Video 4: step 3, the yellow centre
+Video 5: step 4, the last centres
+
+#skewb #cube #twistypuzzle #beginner
+
+TAGS
+skewb, how to solve a skewb, skewb tutorial, skewb for beginners, skewb solution, sledgehammer, skewb centres, twisty puzzle, beginner method, cube tutorial
