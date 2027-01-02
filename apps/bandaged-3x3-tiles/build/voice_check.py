@@ -13,7 +13,7 @@ import voice_speed  # noqa: E402   (its measure and syllables; it reads the clip
 
 
 def order():
-    code = "import { aloud, recorded, sentences, spoken } from './build/sentences.mjs'; import { createHash } from 'node:crypto'; const f = t => createHash('sha256').update(t).digest('hex').slice(0, 10) + '.m4a'; console.log(JSON.stringify({ en: sentences('en').map(t => [f(recorded(t)), aloud(t)]), he: sentences('he').map(t => [f(spoken(t)), spoken(t)]) }))"
+    code = "import { aloud, sentences, spoken } from './build/sentences.mjs'; import { createHash } from 'node:crypto'; const f = t => createHash('sha256').update(t).digest('hex').slice(0, 10) + '.m4a'; console.log(JSON.stringify({ en: sentences('en').map(t => [f(t), aloud(t)]), he: sentences('he').map(t => [f(spoken(t)), spoken(t)]) }))"
     return json.loads(subprocess.run(['node', '--input-type=module', '-e', code], cwd=APP, capture_output=True, check=True, text=True).stdout)
 
 
