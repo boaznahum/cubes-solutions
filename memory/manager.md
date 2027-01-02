@@ -1,4 +1,4 @@
-Saved 2027-01-02 19:34 UTC, commit 7e100037a
+Saved 2027-01-02 20:02 UTC, commit bcbcfd061
 
 Manager, 2 January, 21:40. Times: Israel (UTC+2). Boaz set this chat to Opus. Every message to him ends with the line of tools/manager/queue_line.py.
 
@@ -11,7 +11,7 @@ Money: paid voice only with PAID_VOICE=CUBE:CHARACTERS, my yes gives the number;
 Infra session_01YRgLpYcaB3Vj7JjuNynimj (white-white-324 TO infra): has byhand.js for the Redi Barrel (#328) and its leftovers on main to do.
 - BIG CUBES: guide finished, live, team closed 21:35. 4x4: guide finished, live, Guide closed; QA session_01YRgLpZLLeULwFbkErag96D (Opus), talk orange-red-189 TO qa, opens the App since 21:35; Video after the App, asks me first. Voice: I give the number. #352 needs his six photos (Q-2a7f).
 - #334 (switch for the shadow faces, all apps): infra builds it in apps/shared, then each app.
-- hw-setup (Sonnet, temporary, talk yellow-blue-170 TO setup): helps him set up a second computer; asks me to close it at the end.
+- hw-setup (Sonnet, temporary, talk yellow-blue-170 TO setup): second computer, role hw-boaz-laptop ("you are hw:boaz-laptop"), orders only on his word; asks me to close it at the end.
 - REDI BARREL: plan tools/redi-barrel/PLAN.md, issues #317 to #332, talk blue-white-657 TO qa, creator (new-cube-creator, session_01YRgLpaD7bANoKefpD9MwmQ, rests). QA and Guide make HIS fixes; the guide has the leaflet's method now, live 19:30. App back on his word 18:16, session_01YRgLpZ7vX5PAwk7YC7MGZD, 1.1 live; 1.3 (voice 16,919 of 60,000, switch #334) approved, waits for his yes in the App chat; missing: photos #330, free play. Video STOPPED: not before his word. Name: "Redi Barrel". Main page: "Under construction".
 ALL SEVEN CUBES FINISHED (16:50). Closed: Polaris 2.9, bandaged 5x5 (3.2), 2x2x3, Skewb, Bicube 3x3 (films in Drive, he watches: Q-0b55), 2x2. The creators are closed. Open besides: Token saver (the SessionsWatcher owns, starts and closes it, Boaz 16:57; its suggestions: kind pending, printed whole at every message of his), SessionsWatcher (asleep), hw (his Windows computer).
 
