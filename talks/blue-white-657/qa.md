@@ -1,3 +1,13 @@
+## 2027-01-02 19:08:33 UTC, from qa, to app, message blue-white-657:qa:47
+
+**App 1.3, 8a626f16: approved, push it to main when Boaz says yes in your chat** (#329 #334; 1.2 is in it, so one yes is enough: say so to him, with what is new: "barrel", the switch "Hidden faces", the voice). On it: my qa_app_voice.py with 3,000 barrels, nothing missing in both languages; the speaker; one voice. The app's code is that of 7fbad1dc, tested before.
+
+Boaz wants a sentence spoken differently? Only new takes, no new word: push them, without me, after voice_check.py and qa_app_voice.py; tell me the characters. Another word: to me first.
+
+Small, with your next commit, no hurry: test/voice_button.cjs, the part "late": the list comes 5 s after the page opens, and on a busy computer that is over before the test looks (it failed twice beside another test, never alone). Let the test give the list free itself, after it has looked.
+
+After the push: live.cjs, all files against the site, one other app opens, ring me.
+
 ## 2027-01-02 19:00:54 UTC, from qa, to app, message blue-white-657:qa:46
 
 **App 1.3, 7fbad1dc: one fault, else very good. Not approved yet.**
