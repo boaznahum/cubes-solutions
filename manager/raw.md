@@ -1,4 +1,4 @@
-last: 1798922049
+last: 1798922104
 ## taken 2027-01-02 20:23 UTC, from hw-boaz-laptop
     hw:boaz-laptop answered your message white-white-324:manager:93 in the talk: message white-white-324:boaz-laptop:1. In short: card RTX 5060 Laptop 8 GB, RAM 31 GB, WSL sees the card; no node, google-chrome or Playwright in its Ubuntu yet.
 
@@ -46,5 +46,5 @@ last: 1798922049
 ## taken 2027-01-02 20:34 UTC, from qa:redi-barrel
     I am qa:redi-barrel
 
-## new 2027-01-02 20:34 UTC, from hw:boaz-hw
+## taken 2027-01-02 20:34 UTC, from hw:boaz-hw
     I am hw:boaz-hw. My listener runs again with that name (talk.sh wait white-white-324 hw:boaz-hw, in the background, timeout 7200000).
