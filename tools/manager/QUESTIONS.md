@@ -92,8 +92,6 @@ Q-fcbf. *Notification.* **[Skewb]** (2 January, 09:21) App 2.0 and the guide are
 
 Q-9cdd. *Question.* **[Bandaged 5x5]** (2 January, 09:23) The introduction with "Skip intro" also comes in Advanced: right, or only in Beginner? https://boaznahum.github.io/cubes-solutions/apps/bandaged-5x5-step2/
 
-Q-b6ba. *Money.* **[All cubes]** (2 January, 12:40) Google voice, from Google's own count of sentences. January so far: 1,713 sentences, about 103,000 characters, 3.08 dollars at list price, nothing to pay: 1,000,000 characters are free each month. December: 11,295 sentences, about 680,000 characters, under the free million too. The characters are an estimate; the bill itself stands only on Google's billing page.
-
 Q-d62a. *Task.* **[Skewb video]** (2 January, 13:11) The Skewb is finished. Six films with English and Hebrew voices are in Drive, "Skewb/For YouTube": listen, the Hebrew above all, and upload them.
 
 Q-3f0b. *Money.* **[Skewb, Bicube]** (2 January, 13:11) The voices of their films, and the Bicube's new name in the app: about 69,000 characters, 2.07 dollars at list price, nothing to pay. January so far 170,419 of the 1,000,000 free characters.
