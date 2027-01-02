@@ -1,12 +1,12 @@
-Saved 2027-01-02 13:25 UTC, commit 6372ebf2
+Saved 2027-01-02 13:26 UTC, commit 0288352a
 
-- **In work:** nothing. 3.2 is live since 2027-01-02, main 6372ebf2 (with the 3x3 guide #285), looked at on the site, told the QA. Asked the QA: shall I look why the test of #312 (turned phone) is red now and then, also on main?
+- **In work:** nothing. 3.2 is live since 2027-01-02, main 6372ebf2 (with the 3x3 guide #285). Ended on the order of the QA (its message 206). The test of #312 (turned phone) is red now and then, also on main: infra has it (shared rolled.js), not this role.
 - **crude_fixes.py:** the copies now have the logo; only 75 was run since, other ROUGH lines may show new results.
 - **outlines.cjs:** AT=8 and 24 cubes take about 3 minutes.
 - **The new clips** were only measured, nobody listened.
 - **Shared tests are infra's:** never copy or change them here.
 - **Boaz said no** to Back at the top in "Choose a cube" (#204).
-- **Waits for Boaz, `live-check`:** #188, #196, #202, #204, #168, #158, #139 and older ones; in 3.0: #230 #250 #267 #93 #219 #258 #268 #271 #259 #265 #277 #288 #266 #276 #272 #274 #275; in 3.1: #312, #278.
+- **Waits for Boaz, `live-check`:** #188, #196, #202, #204, #168, #158, #139 and older ones; in 3.0: #230 #250 #267 #93 #219 #258 #268 #271 #259 #265 #277 #288 #266 #276 #272 #274 #275; in 3.1: #312, #278; in 3.2: #280.
 - **Tests, in the background:** `bash tools/bandaged-5x5/app_tests.sh OUTDIR [ISSUE ...]` on a clean worktree. `NODE_PATH=$(npm root -g)`.
 - **Voice clips:** made in the cloud, the key is a network secret. Too fast: `CLIP_SPEED=0.88` to `0.96`.
 - **Push:** read the talk right before it; fetch, merge; `git push origin HEAD:main`; then `tools/bandaged-5x5/site_same.py`. Branch push refused as non-fast-forward: the clone is shallow; clone again with `--filter=blob:none`, never forced.
