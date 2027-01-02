@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 326" role="img" aria-label="Seen from above, front at the bottom. How many times to do U R U' L' U R' U' L, for the corner that belongs at the front left. It is there: 0. At the back left: 1. At the back right: 2. The front right corner has a tick: it is in its place"><style>
+.ln{stroke:#1f1f1c}.ink{fill:#1f1f1c}.muted{fill:#6b6a64}.body{fill:#26262a}
+.hot{stroke:#1f1f1c;fill:none}.track{stroke:#f08a24;fill:none}.arrow{stroke:#1f62c8;fill:none}.head{fill:#1f62c8}
+.mv{stroke:#1f1f1c;fill:none}.mvh{fill:#1f1f1c}
+text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+@media screen and (prefers-color-scheme: dark){
+.ink{fill:#ecebe6}.muted{fill:#a6a49b}.body{fill:#0d0d0f}.hot{stroke:#ecebe6}
+.arrow{stroke:#8fb6f0}.head{fill:#8fb6f0}}
+</style><text x="225" y="30" font-size="18" font-weight="600" class="ink" text-anchor="middle">front left: where is its corner?</text>
+<text x="225" y="50" font-size="13" class="muted" text-anchor="middle">the number: how many times</text>
+<rect x="151.5" y="79.5" width="47.0" height="47.0" rx="4" fill="#b0b0ad" class="ln" stroke-width="1.2"/>
+<rect x="131.0" y="79.5" width="16.0" height="47.0" rx="2" fill="#b0b0ad" class="ln" stroke-width="1"/>
+<rect x="151.5" y="59.0" width="47.0" height="16.0" rx="2" fill="#b0b0ad" class="ln" stroke-width="1"/>
+<rect x="251.5" y="129.5" width="47.0" height="47.0" rx="4" fill="#efed45" class="ln" stroke-width="1.2"/>
+<rect x="303.0" y="129.5" width="16.0" height="47.0" rx="2" fill="#d54545" class="ln" stroke-width="1"/>
+<rect x="151.5" y="179.5" width="47.0" height="47.0" rx="4" fill="#b0b0ad" class="ln" stroke-width="1.2"/>
+<rect x="131.0" y="179.5" width="16.0" height="47.0" rx="2" fill="#b0b0ad" class="ln" stroke-width="1"/>
+<rect x="151.5" y="231.0" width="47.0" height="16.0" rx="2" fill="#b0b0ad" class="ln" stroke-width="1"/>
+<rect x="151.5" y="129.5" width="47.0" height="47.0" rx="4" fill="#efed45" class="ln" stroke-width="1.2"/>
+<rect x="131.0" y="129.5" width="16.0" height="47.0" rx="2" fill="#ff7e4a" class="ln" stroke-width="1"/>
+<rect x="251.5" y="79.5" width="47.0" height="47.0" rx="4" fill="#b0b0ad" class="ln" stroke-width="1.2"/>
+<rect x="303.0" y="79.5" width="16.0" height="47.0" rx="2" fill="#b0b0ad" class="ln" stroke-width="1"/>
+<rect x="251.5" y="59.0" width="47.0" height="16.0" rx="2" fill="#b0b0ad" class="ln" stroke-width="1"/>
+<rect x="201.5" y="79.5" width="47.0" height="47.0" rx="4" fill="#efed45" class="ln" stroke-width="1.2"/>
+<rect x="201.5" y="59.0" width="47.0" height="16.0" rx="2" fill="#51ba4e" class="ln" stroke-width="1"/>
+<rect x="251.5" y="179.5" width="47.0" height="47.0" rx="4" fill="#b0b0ad" class="ln" stroke-width="1.2"/>
+<rect x="303.0" y="179.5" width="16.0" height="47.0" rx="2" fill="#b0b0ad" class="ln" stroke-width="1"/>
+<rect x="251.5" y="231.0" width="47.0" height="16.0" rx="2" fill="#b0b0ad" class="ln" stroke-width="1"/>
+<rect x="201.5" y="179.5" width="47.0" height="47.0" rx="4" fill="#efed45" class="ln" stroke-width="1.2"/>
+<rect x="201.5" y="231.0" width="47.0" height="16.0" rx="2" fill="#4769c0" class="ln" stroke-width="1"/>
+<rect x="201.5" y="129.5" width="47.0" height="47.0" rx="4" fill="#efed45" class="ln" stroke-width="1.2"/>
+<text x="225" y="264" font-size="11" class="muted" text-anchor="middle">front</text>
+<rect x="153.0" y="181.0" width="44" height="44" rx="5" fill="none" stroke="#1f1f1c" stroke-width="8"/>
+<rect x="153.0" y="181.0" width="44" height="44" rx="5" fill="none" stroke="#19c8f5" stroke-width="4.5"/>
+<circle cx="175.0" cy="203.0" r="14.5" fill="#fff" stroke="#1f1f1c" stroke-width="1.5"/><text x="175.0" y="210.8" font-size="22" font-weight="700" fill="#1f1f1c" text-anchor="middle">0</text>
+<rect x="153.0" y="81.0" width="44" height="44" rx="5" fill="none" stroke="#1f1f1c" stroke-width="8"/>
+<rect x="153.0" y="81.0" width="44" height="44" rx="5" fill="none" stroke="#ff2bd6" stroke-width="4.5"/>
+<circle cx="175.0" cy="103.0" r="14.5" fill="#fff" stroke="#1f1f1c" stroke-width="1.5"/><text x="175.0" y="110.8" font-size="22" font-weight="700" fill="#1f1f1c" text-anchor="middle">1</text>
+<rect x="253.0" y="81.0" width="44" height="44" rx="5" fill="none" stroke="#1f1f1c" stroke-width="8"/>
+<rect x="253.0" y="81.0" width="44" height="44" rx="5" fill="none" stroke="#ff2bd6" stroke-width="4.5"/>
+<circle cx="275.0" cy="103.0" r="14.5" fill="#fff" stroke="#1f1f1c" stroke-width="1.5"/><text x="275.0" y="110.8" font-size="22" font-weight="700" fill="#1f1f1c" text-anchor="middle">2</text>
+<path d="M264.0,204.0 L272.5,212.5 L287.5,193.5" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M264.0,204.0 L272.5,212.5 L287.5,193.5" fill="none" stroke="#1c8a3c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="225" y="312" font-size="20" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" class="ink" text-anchor="middle">U R U' L' U R' U' L</text></svg>

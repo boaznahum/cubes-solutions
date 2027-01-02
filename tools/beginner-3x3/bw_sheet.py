@@ -23,7 +23,7 @@ import figures as F  # noqa: E402
 import model as M  # noqa: E402
 
 OUT = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else GUIDE
-VERSION = "0101bw4"                 # in the page's picture links: a new one when the pictures change
+VERSION = "0102bw5"                 # in the page's picture links: a new one when the pictures change
 S = 30                              # one sticker, in the pictures' own units
 FAR = 3.05                          # how far out a hidden face floats
 SHADE = {(0, 1, 0): "#f3f3f3", (0, 0, 1): "#e6e6e6", (1, 0, 0): "#d9d9d9"}
@@ -317,37 +317,32 @@ def step4b():
     return out
 
 
-# ---- step 5: from above
+# ---- steps 5 and 6: a number at each place, how many times to do the sequence when the piece is there (#285)
+def numbers(p, at):
+    for (x, y), k in at:
+        p.p.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{.32 * S:.1f}" fill="#fff" stroke="#000" stroke-width="1.5"/>')
+        p.letter(x, y, k, .56)
+
+
 def step5():
-    out, stays = [], M.pos("UFR")
-    for name, title, n in (("once", "This way round", 1), ("twice", "The other way", 2)):
-        st = M.run(" ".join([M.CYCLE] * n))
-        goes = {st[p][0]: p for p in M.layer(1) if M.kind(p) == "corner" and st[p][0] != p}
-        assert len(goes) == 3 and stays not in goes
-        p = Top(M.SOLVED)
-        p.square(stays, UP, "#fff", "#000", 1.4)
-        p.letter(*p.at(stays, UP), "✓", .8)
-        for a, b in goes.items():
-            (x0, y0), (x1, y1) = p.at(a, UP), p.at(b, UP)
-            side = ((x0 + x1) / 2 + S / 3) * (y1 - y0) - ((y0 + y1) / 2 + S / 3) * (x1 - x0)
-            p.arrow((x0, y0), (x1, y1), math.copysign(.45, side), cut=(.2, .2))
-        p.front()
-        out.append(figure(title, ("cycle" + (" ×2" if n == 2 else ""), p.save(f"cycle-{name}.svg", f"Corners to their places, seen from above. {title}. {M.CYCLE}."))))
-    return out
+    p, n, stays = Top(M.SOLVED), M.times_round(), M.pos("UFR")
+    p.square(stays, UP, "#fff", "#000", 1.4)
+    p.letter(*p.at(stays, UP), "✓", .8)
+    for k, i in n.items():
+        p.square(M.pos(k), UP, "#fff", "#000", 1.4 if i else 4)
+    numbers(p, [(p.at(M.pos(k), UP), i) for k, i in n.items()])
+    p.front()
+    alt = f"How many times, for the corner that belongs at the front left: there {n['UFL']}, at the back left {n['UBL']}, at the back right {n['UBR']}. {M.CYCLE}."
+    return [figure("The number where the<br>front left corner is now", ("cycle", p.save("times-round.svg", alt)))]
 
 
-# ---- step 6
 def step6():
-    out, at = [], M.pos("UFR")
-    for name, title, n, face in (("right", "Yellow on the right", 1, RIGHT), ("front", "Yellow in front: the same, twice", 2, FRONT)):
-        seq = " ".join([M.TWIST] * n)
-        st = M.run(M.inverse(seq))
-        assert M.col(st, at, face) == "yellow" and M.fits(M.run(seq, st), at)
-        p = Cube(st)
-        p.show(UP)
-        p.show(at, bold=True)
-        out.append(figure(title, ("(R' D' R D) ×2", p.save(f"twist-{name}.svg", f"Turn the corners. {title}. (R' D' R D) x2."))))
-    return out
+    p, n, at = Cube(M.SOLVED), M.times_twist(), M.pos("UFR")
+    for k in n:
+        p.sticker(at, M.NORMAL[k], "#fff", "#000", 4.5, .46)
+    numbers(p, [(p.at(at, M.NORMAL[k]), i) for k, i in n.items()])
+    alt = f"How many times: yellow on top {n['U']}, on the right {n['R']}, in front {n['F']}. (R' D' R D) x2."
+    return [figure("The number where its yellow is", ("(R' D' R D) ×2", p.save("times-twist.svg", alt)))]
 
 
 PAGE = """<!doctype html>
@@ -428,11 +423,11 @@ PAGE = """<!doctype html>
   </div>
   <div class="two">
   <section>
-    <h2>5. Corners to their places</h2><p class="say">They may be turned. <code>y</code> until one that is in its place (✓) is at the front right. None: any side, once. <b>cycle</b> = <code>@CYCLE@</code></p>
+    <h2>5. Corners to their places</h2><p class="say">They may be turned. <code>y</code> until one that is in its place (✓) is at the front right. None: any side, once. Which corner belongs at the front left? The number where it is now says how many times. <b>cycle</b> = <code>@CYCLE@</code></p>
     <div class="row top">@S5@</div>
   </section>
   <section>
-    <h2>6. Turn the corners</h2><p class="say">No <code>y</code> any more. <code>U'</code> until a wrong corner is at the front right. Repeat. End: <code>U</code>. The layers below look broken between corners: keep going.</p>
+    <h2>6. Turn the corners</h2><p class="say">No <code>y</code> any more. <code>U'</code> until a wrong corner is at the front right. The number where its yellow is says how many times. Repeat. End: <code>U</code>. The layers below look broken between corners: keep going.</p>
     <div class="row">@S6@</div>
   </section>
   </div>
