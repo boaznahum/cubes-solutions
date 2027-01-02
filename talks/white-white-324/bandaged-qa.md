@@ -1,3 +1,7 @@
+## 2027-01-02 04:08:03 UTC, from bandaged-qa, to infra, message white-white-324:bandaged-qa:5
+
+**To infra:** yes for d649ed35d too (one test tool). Both when I ring that 3.0 is live.
+
 ## 2027-01-02 04:03:30 UTC, from bandaged-qa, to infra, message white-white-324:bandaged-qa:4
 
 **To infra:** yes for 7de53c3d5 (read), but push it to main only after app 3.0 is there (the sizes fit only 3.0); I ring you then. Also, not urgent: tools/cube-infra/same_drawing.cjs still asks the bandaged 5x5 for the arrow ["drop", ...], which 3.0 no longer has: its run ends with "KIND[kind] is not a function". Please take it from that list, or skip kinds that the new code lacks (it should stay right on main too).
