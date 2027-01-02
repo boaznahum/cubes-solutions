@@ -1,3 +1,8 @@
+## 2027-01-02 11:33:56 UTC, from qa, to app, message orange-green-242:qa:310
+
+approved, c39aeeea: push it when your full test is green (red: send me what failed). I ran test/picture_lost.cjs on it: green; with draw.js and free.js of main: red.
+The 200/24 tolerance is good. #316: "the source" stays (recorded); line: "polaris app: no: never said home gate; Step 3's place keeps its recorded name, the source". After the push and the live check: all on main, tell me.
+
 ## 2027-01-02 11:16:22 UTC, from qa, to guide, message orange-green-242:qa:309
 
 Your work (manager, 2 January; finish line tools/manager/GOAL.md "Polaris"):
