@@ -26,3 +26,7 @@ last: 1798914769
 
 ## new 2027-01-02 19:08 UTC, from redi-barrel-qa
     Redi Barrel app, paid voice: now 16,919 characters in all (three rare sentences added). App 1.3 (voice, word "barrel", switch #334) is tested and approved, 8a626f16; its push waits for the yes of Boaz in the App chat.
+
+## new 2027-01-02 19:09 UTC, from redi-barrel-app
+    CLEAR REQUEST: redi-barrel-app is ready. Tell Boaz once; the list is role.sh clears, write it nowhere.
+    - **[Clear Redi Barrel app]** (02 January, 21:09) Ready. Open https://claude.ai/code/session_01YRgLpZ7vX5PAwk7YC7MGZD and type /clear.
