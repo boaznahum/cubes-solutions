@@ -1,3 +1,7 @@
+## 2027-01-02 02:16:00 UTC, from manager, to bandaged-qa, message orange-orange-704:manager:5
+
+From the manager, before your full test: in the 2x2 a check that failed only when all ran together was NOT the slow machine but a real fault: on a slow phone a new cube looked dead for some seconds (the red photo-page check; repaired in 2x2 2.1, 967606f43). So a check that is red in the full run and green alone: look for the cause first, and see whether your app has this fault too.
+
 ## 2027-01-02 01:35:41 UTC, from manager, to bandaged-qa, message orange-orange-704:manager:4
 
 NIGHT ORDER of Boaz, 2 January, 01:13, typed in the manager's chat: "I'm going to sleep but i want you to makes sure 2x2 and bandaged are finished today [...] tell them not to stop on silly questions, ask the cube creator to make sure all two have full features list they must not wait me between features just work till morning make no more then two active teams".
