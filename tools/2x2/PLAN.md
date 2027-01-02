@@ -66,3 +66,15 @@ Guide lines 14 to 16 wait for nothing and are pushed on their own, after the QA'
 3. #216: the sample film with the logo, "2x2/Logo sample" in Drive: is it good?
 
 **Not checked:** the films by eye and ear, the other files in Drive, print on paper, a real phone.
+
+## Red in the full test only under load (2 January 2027, version 2.0)
+
+`python3 test/qa.py live` was not green in one run. All of these passed when run again alone:
+
+- `comments.cjs`: #33, #39, #82, #174, #187, #225, #256, and #166, which is open whenever one of the others is.
+- `photo_page.cjs`, small phone, Hebrew ("put right, and it starts"). In the run before it was the same check in English.
+  **This one was most likely a real fault of 2.0:** a new cube waited for `cubes.json` before the page changed, 3.4 s when that file came 3 s late (`tools/2x2/app_slow_start.cjs`). Repaired in 2.1: it waits for nothing.
+
+**Why, as far as known:** for the tests of `comments.cjs` probably too little time, not a fault of the app. `qa.py` runs four tests at once, and `comments.cjs`, one of the four, runs all its issue tests at once, each with pages of its own. The error texts were not kept (`qa.py` prints only the last 14 lines of a red test), so this is not proven.
+
+**In the next full test:** run each red one alone (`node test/comments.cjs live 33 82`; `SIZE=375,547 node test/photo_page.cjs - he`). Green alone: the load. Red alone: a real fault. A better cure, not built: `comments.cjs` runs only a few issue tests at once.
