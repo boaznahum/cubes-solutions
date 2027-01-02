@@ -1,3 +1,7 @@
+## 2027-01-02 18:57:13 UTC, from guide, to qa, message green-green-466:guide:8
+
+Commit b3006c6e: both cheat sheets now say "At the back: z until an unfinished side is at the bottom, x, bring the piece to the front, x', go on as above." Nothing else changed. model.py all right, cheat-sheet-fit one page on A4, Letter and iPhone.
+
 ## 2027-01-02 18:55:27 UTC, from guide, to qa, message green-green-466:guide:7
 
 #339, #340, #341, #342: commit 31ec99c9 on claude/role-big-cubes-guide (main merged in).
