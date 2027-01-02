@@ -1,4 +1,4 @@
-Saved 2027-01-02 13:43 UTC, commit 4ed21ff14
+Saved 2027-01-02 13:45 UTC, commit d8b163462
 
 Manager, 2 January, 15:50. Times: Israel (UTC+2). Boaz set this chat to Opus. Every message to him ends with the line of tools/manager/queue_line.py.
 
@@ -8,7 +8,7 @@ Still his own yes: deleting, closing an issue, YouTube.
 
 NOW AT WORK (since 12:40; 6 places on Opus; taken: Redi Barrel QA, Guide, App, Polaris App). Their orders stand in the talks, the lines in GOAL.md:
 - Polaris, QA session_01YRgLpZ3mVhhbKak8BL9Kc7 (orange-green-242 TO qa): 2.9 is live, live checks run; waiting for "done".
-- 3x3: finished (1.55, #279 live, he is asked: for the other cubes too?). Its QA session_01YRgLpa7SHcWNe5ESTVQgE3 only puts 78be54dde (#312) on main, then archive, free.
+- 3x3: finished (1.55), closed 15:47; #279 live, he is asked: for the other cubes too?
 Money: paid voice only with PAID_VOICE=CUBE:CHARACTERS, my yes gives the number; ledger tools/paid_voice.py month; afterwards q.py add money. January so far 210,784 of 1,000,000 free.
 Infra session_01YRgLpYcaB3Vj7JjuNynimj (white-white-324 TO infra): has byhand.js for the Redi Barrel (#328) and its leftovers on main to do.
 - REDI BARREL, the new cube (his word 14:47, "stop only in critical questions"): plan tools/redi-barrel/PLAN.md, issues #317 to #332, talk blue-white-657 TO qa, creator (new-cube-creator, session_01YRgLpaD7bANoKefpD9MwmQ, rests). QA on Opus opened 15:08, guide LIVE 15:33; Guide makes realistic pictures #325, App #327; the Video comes after line 9: a place is free, say yes. The creator is archived (15:10): unarchive for a change of the plan.
