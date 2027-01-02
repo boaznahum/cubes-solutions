@@ -24,7 +24,8 @@ Fixed on 2 January 2027. **It gets shorter, never longer:** something new that a
    - [ ] app: the lock and the tick travel with the piece (#276), lessons on the page of the guiding (#250), #316
    - [ ] guide: the picture with the numbers (#285)
 5. **Polaris**
-   - [ ] guide: the picture with the numbers (#285); app: the picture after the background, #316
+   - [x] guide: no step repeats one sequence, so no picture with numbers (#285)
+   - [ ] app: the picture after the background, #316
 6. **2x2**
    - [ ] app: the picture after the background, #316
 7. **Bandaged 5x5**
