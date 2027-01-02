@@ -14,6 +14,8 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 PAGE, LIST = "how-to-create-a-cube/HOW-TO-MAKE-AN-APP.md", "how-to-create-a-cube/CAPABILITIES.md"
 MUST = ["README.md", "PLAN.md", "index.html", "test/qa.py", "test/comments.cjs", "test/site.cjs", "test/live.cjs", "test/stress.py", "test/one_voice.cjs", "test/update.cjs"]
 page, features = (open(os.path.join(ROOT, f), encoding="utf-8").read() for f in (PAGE, LIST))
+ISSUES = os.path.join(ROOT, "how-to-create-a-cube/ISSUES.md")      # the table of the issues, once it has a file of its own
+page += "\n" + open(ISSUES, encoding="utf-8").read() if os.path.exists(ISSUES) else ""
 text, bad = page + features, []
 
 
@@ -69,13 +71,14 @@ for r in rows:
             bad.append(f'{label}, "{r[0][:60]}": "{cell}" is not yes, todo, no: why, or an issue')
 
 if "--offline" not in sys.argv:
+    called = {label.lower(): label for label in apps}      # "Polaris app: ..." is the topic "polaris app" too
     named, done, topic, look = {int(n) for n in re.findall(r"#(\d+)", text)}, {}, {}, []
     lines = {}      # (issue for all apps, app): is it live there?
     for a, b in re.findall(r"#(\d+) to #(\d+)", text):
         named |= set(range(int(a), int(b) + 1))
     for i in issues():
         labels, n = [x["name"] for x in i["labels"]], i["number"]
-        topic[n], done[n] = i["title"].split(":")[0], i["state"] == "closed" or "live-check" in labels and "all-apps" not in labels
+        topic[n], done[n] = called.get(i["title"].split(":")[0].lower(), i["title"].split(":")[0]), i["state"] == "closed" or "live-check" in labels and "all-apps" not in labels
         if "all-apps" in labels:
             if "live-check" in labels and i["state"] == "open":
                 bad.append(f'#{n}: an "All apps" issue has "<cube>-live", never "live-check"')

@@ -1,0 +1,6 @@
+// The whole live Bandaged 3x3 guide as a phone shows it, light and dark, in pieces of 3000 points.   NODE_PATH=$(npm root -g) node tools/designer/check/guide_shots.cjs OUTDIR
+const {chromium,devices}=require('playwright');(async()=>{const o=process.argv[2];const b=await chromium.launch();
+const go=async(n,opt)=>{const c=await b.newContext(opt);const p=await c.newPage();await p.goto('https://boaznahum.github.io/cubes-solutions/guides/bandaged-3x3-tiles/',{waitUntil:'networkidle'});
+const h=await p.evaluate(async()=>{for(const i of document.images)i.loading='eager';await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));return [document.documentElement.scrollHeight,document.documentElement.scrollWidth,document.images.length,[...document.images].filter(i=>!i.naturalWidth).map(i=>i.src)]});console.log(n,JSON.stringify(h));
+const cols=5,ch=3000;for(let k=0;k*ch<h[0];k++)await p.screenshot({path:`${o}/${n}-${String(k).padStart(2,'0')}.png`,fullPage:true,clip:{x:0,y:k*ch,width:390,height:Math.min(ch,h[0]-k*ch)}});await c.close()};
+await Promise.all([go('light',{viewport:{width:390,height:844},deviceScaleFactor:1}),go('dark',{viewport:{width:390,height:844},deviceScaleFactor:1,colorScheme:'dark'})]);await b.close()})()

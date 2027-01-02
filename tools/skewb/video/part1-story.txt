@@ -1,0 +1,76 @@
+# Part 1: the story. Edit, then run:  python3 make.py part1-story.txt --check
+# title = the step.  text = what we say (| = new line).  wait = seconds.
+# goal 1 5 = the Skewb splits in two; on the right the goal of step 1 fades in, for 5 seconds; it shrinks.
+# play 1 8 = the whole of step 1 (solve.txt) in 8 seconds, up to the goal; then the two Skewbs merge.
+# All commands: README.md
+
+title Welcome
+card How to solve|the Skewb
+show solved
+text Hello, and welcome!|This is the Skewb.
+wait 3
+show solve
+text Scrambled, it looks like this.|We solve it in four steps.
+wait 3
+
+card off
+title The pieces
+show solved
+text The Skewb has eight corners,|with three colours each.
+outline URF ULF URB ULB DRF DLF DRB
+wait 2
+text And it has six centres,|with one colour each.
+outline U F R
+wait 2
+text Each turn goes round one corner,|and moves half of the Skewb.
+demo R'
+demo R
+text Only two corners turn: the two top corners of the front,|the Left one and the Right one.
+outline ULF URF
+wait 2
+
+title The plan
+text First the corners, then the centres.
+wait 1
+text Steps 2, 3 and 4 use the same four moves.|So there is not much to learn.
+wait 1
+text First we go quickly over the main steps.|Then we go slowly through each one.
+wait 2
+
+show solve
+text We start from a scrambled Skewb.|The white centre is at the bottom.
+wait 2
+
+title Step 1: the white face
+text Goal: four white corners round the white centre,|and on each side the two bottom corners in one colour.
+goal 1 6
+text Grey doesn't matter yet.|We bring in the corners, one after the other.
+play 1 10
+shadows bottom
+text The white face is done.|It stays at the bottom.
+wait 1
+shadows off
+
+title Step 2: the yellow corners
+text Goal: all four top corners show yellow on top.|They are in their places already, only twisted.
+goal 2 5
+text Four short moves do it.|Here we need them twice.
+play 2 7
+
+title Step 3: the yellow centre
+text Goal: the yellow centre on top.
+goal 3 4
+text The same four moves, half round, and the four again.|Three centres move, and no corner.
+play 3 7
+
+title Step 4: the last centres
+text Goal: every centre has the colour of its face.
+goal 4 4
+text We lay the Skewb on its side,|and do the moves of step 3. Here we need them twice.
+play 4 13
+
+title Solved
+text The Skewb is solved.|That is the whole story.
+wait 2
+text Now we go slowly, step by step.
+wait 4

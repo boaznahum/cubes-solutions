@@ -1,0 +1,76 @@
+# Part 3: step 2, slowly. Edit, then run:  python3 make.py part3-step2.txt --check
+# The same solve as the story's (solve.txt, line 2). It has both cases: two show yellow on top, then none.
+# All commands: README.md
+
+speed 1.3
+
+title Step 2: the yellow corners
+colour step1
+show solve_step1
+text Step 2, slowly.|The white face is done, and it stays at the bottom.
+wait 1
+text Goal: all four top corners show yellow on top.
+goal 2 5
+picture off
+text They are in their places already.|They can only be twisted.
+outline URF ULF URB ULB
+wait 1.5
+
+title How many show yellow on top?
+text Look at the four top corners.|None, two or all four show yellow on top.
+wait 1
+text Here there are two.
+outline ULB:U URF:U
+wait 1.5
+
+title Two show yellow on top
+text Turn the whole Skewb until one of the other two|is at the top front right.
+outline URB
+do y
+picture s2-two
+text The guide's picture: this corner's yellow|faces the front.
+wait 1.5
+picture off
+text Does it face the right?|Then take the other corner.
+outline URF:F
+wait 1
+text Now four moves: Right down, Left down,|Right up, Left up.
+wait 1
+text They are called the sledgehammer.
+do R' L R L'
+text Now none shows yellow on top.|That is the next case.
+outline URF:U ULF:U URB:U ULB:U
+wait 1.5
+
+title None shows yellow on top
+shadows left back
+text The left side and the back, which we can't see,|float beside the Skewb.
+wait 1
+text Two corners beside each other show yellow on the same side.|Here that is the back.
+outline URB:B ULB:B
+wait 1.5
+text Turn the whole Skewb|until that side is on the right.
+outline URB:B ULB:B
+do y
+shadows off
+picture s2-none
+text The guide's picture:|the two yellows are on the right.
+wait 1.5
+picture off
+text The sledgehammer once more.
+outline URF URB
+do R' L R L'
+text All four show yellow on top.
+outline URF:U ULF:U URB:U ULB:U
+wait 1.5
+same solve_step2
+
+title Step 2 is done
+shadows left back bottom
+text Every corner is done,|and the white face is as it was.
+outline DRF:D DLF:D DRB:D DLB:D D
+wait 1.5
+text The moves have mixed the centres.|They come last.
+wait 1
+text Next, step 3: the yellow centre.
+wait 4

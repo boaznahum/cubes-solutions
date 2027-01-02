@@ -23,7 +23,7 @@ import figures as F  # noqa: E402
 import model as M  # noqa: E402
 
 OUT = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else GUIDE
-VERSION = "1226bw2"                 # in the page's picture links: a new one when the pictures change
+VERSION = "0101bw4"                 # in the page's picture links: a new one when the pictures change
 S = 30                              # one sticker, in the pictures' own units
 FAR = 3.05                          # how far out a hidden face floats
 SHADE = {(0, 1, 0): "#f3f3f3", (0, 0, 1): "#e6e6e6", (1, 0, 0): "#d9d9d9"}
@@ -55,8 +55,8 @@ class Pic:
         self.box += [(x - .3 * size * S * len(s), y - .5 * size * S), (x + .3 * size * S * len(s), y + .5 * size * S)]
         self.over.append(f'<text x="{x:.0f}" y="{y + .35 * size * S:.0f}" font-size="{size * S:.0f}" class="w">{s}</text>')
 
-    def arrow(self, a, b, bend, cut=(.5, .3)):
-        """From a to b, bowed by `bend` stickers to the left of a -> b; it starts and ends `cut` stickers off."""
+    def arrow(self, a, b, bend, cut=(.5, .3), fine=False):
+        """From a to b, bowed by `bend` stickers to the left of a -> b; it starts and ends `cut` stickers off. fine: thin and whole, for several in one picture."""
         (x0, y0), (x1, y1) = a, b
         dx, dy = x1 - x0, y1 - y0
         ln = math.hypot(dx, dy)
@@ -66,10 +66,10 @@ class Pic:
             dl = math.hypot(qx - x, qy - y)
             ends.append((x + (qx - x) * k * S / dl, y + (qy - y) * k * S / dl))
         (x0, y0), (x1, y1) = ends
-        h, t = 17, math.atan2(y1 - qy, x1 - qx)
+        h, t = 13 if fine else 17, math.atan2(y1 - qy, x1 - qx)
         side = " ".join(f"{x1 - h * math.cos(t + k):.1f},{y1 - h * math.sin(t + k):.1f}" for k in (-.45, .45))
         path = f'<path d="M{x0:.1f},{y0:.1f} Q{qx:.1f},{qy:.1f} {x1 - .75 * h * math.cos(t):.1f},{y1 - .75 * h * math.sin(t):.1f}" fill="none" '
-        self.over.append(path + 'stroke="#fff" stroke-width="8"/>' + path + 'stroke="#000" stroke-width="4" stroke-dasharray="9 4.5"/>'
+        self.over.append(path + f'stroke="#fff" stroke-width="{6 if fine else 8}"/>' + path + ('stroke="#000" stroke-width="2.6"/>' if fine else 'stroke="#000" stroke-width="4" stroke-dasharray="9 4.5"/>')
                          + f'<polygon points="{x1:.1f},{y1:.1f} {side}" fill="#000" stroke="#fff" stroke-width="1.5"/>')
         for k in range(11):                                  # the bow, for the paper's size
             t = k / 10
@@ -268,15 +268,30 @@ def step3():
 # ---- step 4: from above
 def step4a():
     out = []
-    for name, title, up, seq, words in (("line", "Line, left to right", {"UL", "UR"}, M.FRU, M.FRU), ("l", "L, left and back", {"UL", "UB"}, M.FUR, M.FUR),
-                                        ("dot", "Dot", set(), M.FUR + " U " + M.FRU, "")):
-        st = next(st for st in F.ll_states() if F.shape(st) == up and len(F.shape(M.run(seq, st))) == 4)
+    seq = M.FUR                                              # the Beginner way: the same every time, dot -> line -> L -> cross
+    st = next(st for st in F.ll_states() if not F.shape(st) and len(F.shape(M.run(f"{seq} U {seq} {seq}", st))) == 4)
+    for name, title, turn, up in (("dot", "Dot", "", set()), ("line", "Line, left to right", seq + " U", {"UL", "UR"}),
+                                  ("l", "L, left and back", seq, {"UL", "UB"})):
+        st = M.run(turn, st)
+        assert F.shape(st) == up
         p = Top(st)
         p.show(UP, UP)
+        end, ways = M.run(seq, st), F.moved_edges(st, seq)
+        yellow = lambda s, at: next(n for n in M.normals(at) if M.col(s, at, n) == "yellow")
         for k in CROSS:
-            p.show(M.pos(k), next(n for n in M.normals(M.pos(k)) if M.col(st, M.pos(k), n) == "yellow"))
+            p.show(M.pos(k), yellow(st, M.pos(k)), bold=M.pos(k) in ways)
+        signs = []
+        for a, b in ways.items():                            # from where the yellow is to where it ends (#277)
+            near = .3 * S if a[0] * b[0] + a[2] * b[2] == 0 else 0     # neighbours: a little towards the other one
+            (x0, y0), (x1, y1) = ([q + near * c for q, c in zip(p.at(i, yellow(s, i)), (j[0], j[2]))] for s, i, j in ((st, a, b), (end, b, a)))
+            out_ = (y1 - y0) * -x0 - (x1 - x0) * -y0          # > 0: the centre is on the left
+            bow = math.copysign(.3, -out_) if abs(out_) > 1 else .62
+            if yellow(st, a)[1] != yellow(end, b)[1]:        # it turns over
+                signs.append(F.turn_sign((x0, y0), (x1, y1), bow * S, .27 * S, "#000"))
+            p.arrow((x0, y0), (x1, y1), bow, (.1, 0) if near else (.4, .1), fine=True)
+        p.over += signs
         p.front()
-        out.append(figure(title, (words or "as L, U, as line", p.save(f"yellow-{name}.svg", f"Yellow cross, seen from above. {title}. {seq}."))))
+        out.append(figure(title, (seq, p.save(f"yellow-{name}.svg", f"Yellow cross, seen from above. {title}. {seq}."))))
     return out
 
 
@@ -403,7 +418,7 @@ PAGE = """<!doctype html>
   </div>
   <div class="two">
   <section>
-    <h2>4a. Yellow cross</h2><p class="say">From above. <code>U</code> until it looks like this.</p>
+    <h2>4a. Yellow cross</h2><p class="say">From above. <code>U</code> until it looks like this. Again, until the cross.</p>
     <div class="row top">@S4A@</div>
   </section>
   <section>

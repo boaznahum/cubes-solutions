@@ -1,5 +1,11 @@
 // What the menu says about this app (../../shared/menu.js, #141). A new version gets one line here, the newest first: what the reader gets, so short that it stays one line on a 320 px phone.
 export const NOTES = [      // [version, English, Hebrew]
+  ['2.8', 'Text stays whole when you turn', 'הטקסט נשאר שלם כשמסובבים'],
+  ['2.7', 'Small improvements inside', 'שיפורים קטנים מבפנים'],
+  ['2.6', 'Icons at the top; a click', 'סמלים למעלה; צליל בסיבוב'],
+  ['2.5', 'Steps 1 and 3 are clearer', 'שלבים 1 ו-3 ברורים יותר'],
+  ['2.4', 'Small improvements inside', 'שיפורים קטנים מבפנים'],
+  ['2.3', 'Small improvements inside', 'שיפורים קטנים מבפנים'],
   ['2.2', 'Settings: signs on or off', 'הגדרות: סימנים, כן או לא'],
   ['2.1', 'A link keeps the way you chose', 'קישור לא משנה את הדרך שבחרתם'],
   ['2.0', 'Six photos, and the app knows your cube', 'שש תמונות, והאפליקציה מכירה את הקובייה שלכם'],

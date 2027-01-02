@@ -14,4 +14,15 @@ After part B, or when Boaz says "start the 3x3". **First `tools/sessions-watcher
    Then the manager gives Boaz the links to all of them, tappable, each on its own line.
 4. Look at `role.sh list CUBE` until every role is "working" with its new session, and until each has reported: the QA to you, the others to the QA in the talk. Then the proof, part D.
 
+**The designer and infra** (Boaz, 2027-01-01: "Whenever manager start a role [...] the session should start with the right role. This works perfect for the QA, the app, the video, and the guide"): the manager opens them, the same way as all others, with **exactly this and not a word more** in the prompt. What they shall do goes in their talk afterwards. They belong to no cube: no drawn tree (`tree.py`) for them.
+
+| Role | Title | Prompt | Model, effort |
+| --- | --- | --- | --- |
+| `designer` | Cube designer | `You are the designer` | `opus`, `medium` |
+| `infra` | Cube infra | `You are infra` | `opus`, `medium` |
+
+**Before any role is opened: is its session really open?** `role.sh list` says "working" also when Boaz has archived the chat. `get_session` with its id: archived: `bash tools/role.sh free ID`, then open a new one. Open: no second one, give Boaz its link. **"Start it again", "restart the designer":** it saves first (`end-sessions.md`, step 2, for that one role), then `archive_session`, `role.sh free ID`, and a new one.
+
+**After it:** `role.sh list ID` shows the new session as "working" within a minute. Only then tell Boaz: "The designer is open and has its role", with the link. Not there: say so.
+
 **The Auditor** (Boaz, 2026-12-30): not part of a tree start, unless Boaz asks for it with the start (`tree.py up CUBE auditor`). Boaz says "audit the 3x3": the manager tells that cube's QA (opens the QA first, if closed). **Before anything is opened, the manager asks Boaz which model and which effort** (Boaz, 2026-12-30), also when the auditor comes with a tree start, and tells the QA his answer; a QA that hears the ask first sends it to the manager for that question. The QA does `create_session` with exactly that `model` and `effort`, title "3x3 auditor", prompt "You are the 3x3 auditor". Model refused: without it, and Boaz types `/model` there. When the list has arrived, **the auditor is not archived: it stays open and asleep** (Boaz, 2026-12-30). Nobody sends it anything, not the QA, not the SessionsWatcher: each wake costs much. It is archived and freed when Boaz says so, or before a new auditor is opened for that cube.

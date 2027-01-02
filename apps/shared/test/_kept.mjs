@@ -1,5 +1,5 @@
 // What a step has finished: does it stay finished in every later step, and does it keep its colours, never grey or pale (#232, Boaz, 30 December 2026)?
-//   node apps/shared/test/_kept.mjs APP [N mixed cubes, 40; the bandaged one: its ready cubes]      The Polaris has its own: apps/polaris-cube/test/steps_kept.mjs
+//   node apps/shared/test/_kept.mjs APP [N mixed cubes, 40; the bandaged one: its ready cubes]      Two have their own: apps/polaris-cube/test/steps_kept.mjs and apps/bandaged-3x3-tiles/test/kept.mjs (with same_solution.py)
 // The place is looked at where a page ends and no row of moves is under way: inside a row pieces go away and come back. The last step of the 2x2, 3x3 and bandaged one breaks what is done until its end, and says so ("looks broken"): there only the end counts. The colours: on every page. Not looked at: a part that lights up alone while it is said (bandaged, "What is left", #80).
 import fs from 'node:fs';
 const [app, many] = process.argv.slice(2), at = f => new URL(`../../${app}/${f}`, import.meta.url), use = f => import(at(f)), read = f => fs.readFileSync(new URL('../../../guides/' + f, import.meta.url), 'utf8');
@@ -25,6 +25,12 @@ const APPS = {
     return { C, free: 'twist', parts: [{ name: 'the white layer', stage: 'next', mine: n => n.includes('W'), right: c => G.down(c) !== null },
       { name: 'the corners in their places', stage: 'places', mine: () => true, right: c => { const d = c.copy().turn(G.down(c) || ''); return G.down(c) !== null && ['', 'U', 'U2', "U'"].some(m => { const e = d.copy().turn(m); return ['UFR', 'UFL', 'UBR', 'UBL'].every(p => e.piece(p).replace('Y', '') === e.piece('D' + p.slice(1)).replace('W', '')); }); } }],
     *runs() { for (let i = 0; i < N; i++) { const c = mixed(C, ['R', 'U', 'F', 'x', 'y']); for (const way of ['beginner', 'advanced']) yield [`cube ${i + 1}, ${way}`, G.script(c, CASES, way)]; } },
+      grey: (s, c, p, id) => { const m = G.matters(s); return !!m && !m(c.piece(p), c.colours[id], id); } };
+  },
+  '2x2x3': async () => {
+    const C = await use('src/cube.js'), G = await use('src/guide.js'), { CASES } = await use('test/solve.mjs'), ordered = (c, l) => [...'FRBL'].every(f => same(C.CORNERS.filter(p => p[0] === l && p.includes(f)).map(p => c.see(p, f)))), one = (c, l) => same(C.CORNERS.filter(p => p[0] === l).map(p => c.see(p, l)));
+    return { C, free: 'middle', parts: [{ name: 'four whites on one face', stage: 'white', mine: (n, k) => k === 'W', right: c => one(c, 'U') && one(c, 'D') }, { name: 'the first layer', stage: 'first', mine: n => n.includes('W'), right: c => G.down(c) !== null }, { name: 'the corners of both layers', stage: 'last', mine: n => n.length === 3, right: c => G.down(c) !== null && ordered(c, 'U') && ordered(c, 'D') }],
+    *runs() { for (let i = 0; i < N; i++) { const c = mixed(C, ['U', 'D', 'E', 'R2', 'F2', 'y']); for (const way of ['beginner', 'advanced']) yield [`cube ${i + 1}, ${way}`, G.script(c, CASES, way)]; } },
       grey: (s, c, p, id) => { const m = G.matters(s); return !!m && !m(c.piece(p), c.colours[id], id); } };
   },
   skewb: async () => {

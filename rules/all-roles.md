@@ -27,13 +27,13 @@
 6. You wait for an answer: end your turn. Nothing comes for long: at your next wake `bash tools/role.sh silent` names who has a message unread; ring that one.
 7. The manager has its own queue and its own ring, below.
 
-**To the manager: write in its background queue, ring only if urgent or Boaz typed it** (Boaz, 2026-12-31: "Yes, just no timers"; "You wake only on imidatly and from Boaz")
+**To the manager: write in its background queue, ring only if urgent or Boaz says "send to the manager"** (Boaz, 2026-12-31: "Yes, just no timers"; "You wake only on imidatly and from Boaz")
 
 - For everything: `bash tools/manager/wake.sh add YOUR-ROLE < message.md` (role: `3x3-qa`, `infra`, `hw`). Where a rule says "message the manager" or "tell the manager", it means this. No answer comes at once; go on with your work.
 - **Only two kinds ring** (Boaz, 2026-12-31): `--now` and `--boaz`, below. For these it prints "RING manager NOW ...": do that at once, with exactly that line. All else waits in the queue until the manager's next wake: don't ring.
 - **Urgent** (Boaz, 2026-12-28): `--now` after your role: always a ring. Only for a step of a shut-down (ready, NOT READY, refused) and for what Boaz called urgent.
-- **Boaz typed it in your chat: the manager hears it only when it must** (Boaz, 2026-12-31: "only when my decision is needed or you need to pass something to other and is usually done by qa"). `bash tools/manager/wake.sh add YOUR-ROLE --boaz < message.md`, always a ring.
-  - Only when: a decision of Boaz is needed that the manager has to ask him, or the manager has to pass something on to another cube or session. Also when Boaz says "tell the manager".
+- **What Boaz types in your chat is for you. The manager gets it at once only when he says so, "send to the manager" or "tell the manager"** (Boaz, 2027-01-01: "I need to explicitly say send to the manager"; it replaces "the manager hears it only when it must"). `bash tools/manager/wake.sh add YOUR-ROLE --boaz < message.md`, a ring; the script rings only when the words in quotes name the manager.
+  - He didn't say it, but the manager must ask him something, or pass something on to another cube: without `--boaz`, no ring; it waits for the manager's next wake. Tell Boaz so in one line.
   - Passing on is usually the QA's job: Guide, App and Video tell their QA in the inbox, not the manager. A session that has a talk with the one concerned writes to it there.
   - All else stays where he typed it: a "good", "publish it", a comment on your own work.
   - What: his words exactly, in quotes, then one line: what you do, and what the manager should do. A worker also tells its QA in the inbox.
@@ -51,13 +51,13 @@
 **No session stops to wait for a `/clear`** (Boaz, 2026-12-31: "they must not stop"), in any role.
 
 - The hook says that your context is full, or a talk message "Clear request for ROLE" comes (the manager also gets it in its background queue): finish or note the step you are in, commit, `bash tools/role.sh clear-ready < memory.md`, and **go on working**: the next task, the messages, Boaz. It is for a `/clear`, nothing is closed: your team and your place in the tree stay.
+- **Ask only once** (Boaz, 2027-01-01): one `clear-ready`, then none until you were cleared. Don't remind Boaz in your chat either: the ❗ is his reminder.
 - **From then on, after each task:** commit, then `bash tools/role.sh save < memory.md`. Boaz may type `/clear` at any time, and what isn't saved is lost.
-- **The ❗ beside the time of an answer** (Boaz, 2026-12-31) is how Boaz sees it: the context passed 60%. `tools/show-time.py` adds it by itself; don't write it yourself. It goes with the `/clear`.
-- `clear-ready` saves and tells the manager. The manager puts its line under "Clear requests" in `QUESTIONS.md`; Boaz types `/clear` in your chat; you take your role again by itself (the hook) and go on from the memory. The line goes out when the queue says "CLEARED".
-- **When to clear** (Boaz, 2026-12-30; it replaces the 120 minutes): by the context, of 400,000 tokens. Each session is told by its own hook before a message (`role.sh step`, since 2026-12-31; before, the SessionsWatcher asked, on a timer), not `hw` (its ❗ only):
-  - at 60% (240,000): save at your next natural break, the task done and all committed, and go on;
-  - at 75% (300,000): save now, also in the middle of a task, note where you are, and go on.
-  Compaction, by itself at about 367,000, is only the safety net. Boaz may ask it for any session.
+- **The ❗ beside the time of an answer** (Boaz, 2026-12-31) is how Boaz sees it: the context passed 350,000 tokens. `tools/show-time.py` adds it by itself; don't write it yourself. It goes with the `/clear`.
+- `clear-ready` saves; the first time it tells the manager, who tells Boaz once. The list of open requests makes itself: `bash tools/role.sh clears`. Boaz types `/clear` in your chat; you take your role again by itself (the hook) and go on from the memory. With that you are out of the list.
+- **When to clear** (Boaz, 2027-01-01, Q-046a: "350"; it replaces 240,000 and 300,000): by the context, at 350,000 of 400,000 tokens. Each session is told by its own hook before a message (`role.sh step`, since 2026-12-31; before, the SessionsWatcher asked, on a timer), not `hw` (its ❗ only):
+  - save now, also in the middle of a task, note where you are, and go on.
+  Compaction, by itself at about 367,000, is the safety net, and close: get ready at once. Boaz may ask it for any session.
 - **The page "Cube sessions" is made by the SessionsWatcher,** not by the manager. The manager may edit `TODO`, `DO` and `VIDEOS` in `sessions_page.py` and push; it doesn't publish.
 
 **Model and effort** (replaces "the manager should be high")

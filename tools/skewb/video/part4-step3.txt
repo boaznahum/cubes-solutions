@@ -1,0 +1,56 @@
+# Part 4: step 3, slowly. Edit, then run:  python3 make.py part4-step3.txt --check
+# The same solve as the story's (solve.txt, line 3). All commands: README.md
+
+speed 1.3
+
+title Step 3: the yellow centre
+colour step2
+show solve_step2
+text Step 3, slowly.|Every corner is done.
+wait 1
+text Goal: the yellow centre on top.|The other side centres don't matter yet.
+goal 3 5
+picture off
+text Is it on top already?|Then skip this step.
+wait 1
+
+title Yellow goes to the back
+text Here the yellow centre is on the right.
+outline R
+wait 1
+text It must be at the back.|Turn the whole Skewb until it is there.
+outline R
+do y'
+shadows back
+text The back, which we can't see,|floats behind the Skewb.
+outline B
+wait 1.5
+picture s3
+text The guide's picture:|the yellow centre is at the back.
+wait 1.5
+picture off
+
+title The star algorithm
+text The sledgehammer, half round,|and the sledgehammer again. This is the star algorithm.
+wait 1
+text It moves three centres: from the back to the top,|from the top to the front, and from the front to the back.
+outline B
+arrows BU UF FB
+wait 2.5
+text Every corner comes back to its place.|The other three centres stay.
+wait 1
+text Watch the yellow centre.
+outline B
+do R' L R L' y2 R' L R L'
+text The yellow centre is on top.
+outline U
+wait 1.5
+same solve_step3
+
+title Step 3 is done
+text The Skewb has also turned half round.|That doesn't matter.
+wait 1
+text Only the four side centres are left.
+wait 1
+text Next, step 4: the last centres.
+wait 4

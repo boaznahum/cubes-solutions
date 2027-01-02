@@ -267,6 +267,67 @@ def swap_arrow(f, st0, st1, x, y, c):
     purple_arrow(f, pa, pb, .15 * c, math.copysign(.35 * c, -out), both=True)
 
 
+PINK = "#ff2bd6"                          # the outline of every piece that the moves change, as in the apps
+
+
+def moved_edges(st0, seq):
+    """{from: to} for the top edges that seq moves, read from the model."""
+    st1 = M.run(seq, st0)
+    return {p: M.where(st1, M.colours(st0, p)) for p in M.layer(1) if M.kind(p) == "edge" and st0[p] != st1[p]}
+
+
+def turn_sign(a, b, bow, r, colour="#6a14bd"):
+    """The round sign of an edge that turns over, at the middle of the arrow a -> b: a round arrow in a white disc, as the app's turnsOver()."""
+    d, end, q = math.hypot(b[0] - a[0], b[1] - a[1]), -.9, .52 * r
+    x, y = (a[0] + b[0]) / 2 + (b[1] - a[1]) / d * bow / 2, (a[1] + b[1]) / 2 - (b[0] - a[0]) / d * bow / 2
+    at = lambda t: f"{q * math.cos(t):.2f},{q * math.sin(t):.2f}"
+    return (f'<g transform="translate({x:.1f},{y:.1f})"><circle r="{r:.1f}" fill="#fff" stroke="{colour}" stroke-width="{.13 * r:.2f}"/>'
+            f'<path d="M{at(.2)} A{q:.2f},{q:.2f} 0 1 1 {at(end - .25)}" fill="none" stroke="{colour}" stroke-width="{.24 * r:.2f}"/>'
+            f'<path transform="translate({at(end)}) rotate({math.degrees(end):.1f})" d="M{-.42 * r:.2f},{-.2 * r:.2f} L{.42 * r:.2f},{-.2 * r:.2f} L0,{.42 * r:.2f} Z" fill="{colour}"/></g>')
+
+
+def yellow_ways(f, st0, seq, x, y, c):
+    """On a top view: an arrow for each edge that seq moves, from where its yellow is to where its yellow ends, with a sign if the edge turns over (#277)."""
+    st1, strip = M.run(seq, st0), 1.5 + .08 + .16           # the middle of a side's strip, in stickers from the centre
+    signs = []
+    for a, b in moved_edges(st0, seq).items():
+        ends, up = [], []
+        for st, p, other in ((st0, a, b), (st1, b, a)):
+            n = next(n for n in M.normals(p) if M.col(st, p, n) == "yellow")
+            up.append(n[1])
+            at = [p[i] if n[1] else strip * n[i] for i in (0, 2)]
+            if a[0] * b[0] + a[2] * b[2] == 0:             # neighbours: a little towards the other one, so that two arrows at one edge don't meet
+                at = [at[k] + .24 * other[i] for k, i in enumerate((0, 2))]
+            ends.append((x + (at[0] + 1.5) * c, y + (at[1] + 1.5) * c))
+        (ax, ay), (bx, by) = ends
+        out = (by - ay) * (x + 1.5 * c - ax) - (bx - ax) * (y + 1.5 * c - ay)     # > 0: the centre is on the left
+        bow = math.copysign(.3 * c, -out) if abs(out) > 1 else .55 * c
+        purple_arrow(f, *ends, .13 * c, bow)
+        if up[0] != up[1]:
+            signs.append(turn_sign(*ends, bow, .2 * c))
+    assert len(signs) == 2
+    f.p += signs                                            # over all the arrows
+
+
+def pink_edges(f, places, x, y, c):
+    """On a top view: pink round each of these edges, its top and its side together."""
+    g = .32 * c + 3
+    for p in places:
+        x0, y0 = x + (p[0] + 1) * c - (g if p[0] < 0 else 0), y + (p[2] + 1) * c - (g if p[2] < 0 else 0)
+        w, h = c + (g if p[0] else 0), c + (g if p[2] else 0)
+        for colour, k in ((EDGE, 6), (PINK, 3.6)):
+            f.p.append(f'<rect x="{x0:.1f}" y="{y0:.1f}" width="{w:.1f}" height="{h:.1f}" rx="5" fill="none" stroke="{colour}" stroke-width="{k}"/>')
+
+
+def yellow_pair(f, st0, seq, xs, y, c):
+    """Step 4a: the top before (pink edges, arrows) and after seq (the same edges pink), each at its middle in xs."""
+    ways = moved_edges(st0, seq)
+    for st, places, x in ((st0, ways, xs[0]), (M.run(seq, st0), ways.values(), xs[1])):
+        top(f, st, x - 1.5 * c, y, c, show=cross_only, yellow_only=True)
+        pink_edges(f, places, x - 1.5 * c, y, c)
+    yellow_ways(f, st0, seq, xs[0] - 1.5 * c, y, c)
+
+
 def changed(a, b, ps=None):
     return {p for p in (ps or M.PIECES) if a[p] != b[p] and M.kind(p) != "centre"}
 
@@ -687,32 +748,44 @@ def yellow_edges(st, p):
 
 
 def fig_yellow_cross():
+    """Two tutorials (Boaz, 2027-01-01). Beginner, yellow-one-1 to 3: only FUR, dot -> line -> L -> cross, a picture for each time.
+    Advanced, yellow-cross-1 to 3: two sequences; the dot has two rows, because every row of moves has its own before and after."""
     states = ll_states()
     def pick(want, seq):
-        for st in states:
-            if shape(st) == want:
-                after = M.run(seq, st)
-                if len(shape(after)) == 4:
-                    return st
-        raise AssertionError(want)
-    dot = pick(set(), M.FUR + " U " + M.FRU)
-    line = pick({"UL", "UR"}, M.FRU)
-    ell = pick({"UL", "UB"}, M.FUR)
-    show = lambda st, p: M.kind(p) != "corner" and (p[1] != 1 or True)
-    def ys(st, p):    # top: only yellow shown; everything else as is
-        if p[1] == 1 and M.kind(p) != "centre":
-            return False
-        return True
-    def yshow(st, p):
-        return True
-    f_show = lambda st, p: True
-    # draw yellow stickers only on top layer: grey the non-yellow ones by a custom show per sticker
-    case_fig("yellow-cross.svg", "Step 4, the yellow cross, seen from above. Line (left to right): F R U R' U' F'. "
-             "L shape (left and back): F U R U' R' F'. Dot: F U R U' R' F', U, F R U R' U' F'", [
-                 ("line", "left to right", line, M.FRU),
-                 ("L shape", "left and back", ell, M.FUR),
-                 ("dot", "no yellow edge up", dot, M.DOT, "L shape, U, line")],
-             cross_only, view="top-yellow", h=275)
+        return next(st for st in states if shape(st) == want and len(shape(M.run(seq, st))) == 4)
+    dot, line, ell = pick(set(), M.DOT), pick({"UL", "UR"}, M.FRU), pick({"UL", "UB"}, M.FUR)
+    half = M.run(M.FUR + " U", dot)
+    one = pick(set(), M.FUR + " U " + M.FUR + " " + M.FUR)
+    two = M.run(M.FUR + " U", one)
+    three = M.run(M.FUR, two)
+    assert shape(half) == shape(two) == {"UL", "UR"} and shape(three) == {"UL", "UB"}
+    say = "Step 4, the yellow cross, seen from above. The three edges that move are pink, with an arrow from where the yellow of each is to where it ends. "
+    for name, title, sub, rows, words in (
+            ("one-1", "dot", "any way: it becomes a line", [(one, M.FUR)], M.FUR),
+            ("one-2", "line", "left to right: it becomes an L", [(two, M.FUR)], M.FUR),
+            ("one-3", "L shape", "left and back: it becomes the cross", [(three, M.FUR)], M.FUR),
+            ("cross-1", "line", "left to right", [(line, M.FRU)], M.FRU),
+            ("cross-2", "L shape", "left and back", [(ell, M.FUR)], M.FUR),
+            ("cross-3", "dot", "no yellow edge up", [(dot, M.FUR), (half, M.FRU)], "L shape, U, line")):
+        label = say + f"{title}: " + ", U, ".join(seq for _, seq in rows)
+        f, c = Fig(560, 275 + 235 * (len(rows) - 1), label), 38
+        f.text(280, 30, title, 17, True)
+        f.text(280, 50, sub, 13, cls="muted")
+        for k, (st, seq) in enumerate(rows):
+            y = 110 + 235 * k
+            if k:
+                f.text(280, y - 42, "then U: now it is a line, left to right", 15, True)
+            yellow_pair(f, st, seq, (140, 420), y, c)
+            beside(f, 280, y + 8 + 1.5 * c, seq)
+        f.save(f"yellow-{name}.svg")
+        if name.startswith("cross"):                    # the sheets show the Beginner way
+            continue
+        g, c = Fig(360, 236, label), 34
+        yellow_pair(g, *rows[0], (90, 270), 46, c)
+        g.arrow(166, 46 + 1.5 * c, 194)
+        g.text(180, 24, title, 22, True)
+        g.text(180, 228, words, 23, True, mono=True)
+        g.save(f"cheat-yellow-{name}.svg")
 
 
 def cross_only(st, p):

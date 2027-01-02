@@ -57,13 +57,14 @@ told = [r for r in rows if len(r) == len(head) and any(r[1:]) and not re.match(r
 say("The app: not there yet", [f"{r[column]}: {plain(r[0])[:150]}" for r in told])
 # A "yes" is not believed where its row names a test for every app, `apps/shared/test/NAME APP`: the test is run (Boaz, 2027-01-01). --quick: not run, only named.
 proof, unproven = [], []
+OWN = {("_kept.mjs", "polaris-cube"): "apps/polaris-cube/test/steps_kept.mjs", ("_kept.mjs", "bandaged-3x3-tiles"): "apps/bandaged-3x3-tiles/test/kept.mjs"}      # an app with a test of its own for it (#283)
 for r in rows:
     if len(r) == len(head) and r[column] == "yes":
         for name in re.findall(r"`apps/shared/test/(\S+) APP`", r[0]):
             if "--quick" in sys.argv:
                 unproven.append(f"not run: {name}, for: {plain(r[0])[:90]}")
                 continue
-            t = subprocess.run(["node", f"apps/shared/test/{name}", os.path.basename(folder)], cwd=ROOT, capture_output=True, text=True, env={**os.environ, "NODE_PATH": subprocess.run(["npm", "root", "-g"], capture_output=True, text=True).stdout.strip()})
+            t = subprocess.run(["node", *([OWN[name, os.path.basename(folder)]] if (name, os.path.basename(folder)) in OWN else [f"apps/shared/test/{name}", os.path.basename(folder)])], cwd=ROOT, capture_output=True, text=True, env={**os.environ, "NODE_PATH": subprocess.run(["npm", "root", "-g"], capture_output=True, text=True).stdout.strip()})
             if t.returncode:
                 proof.append(f"yes, but {name} says: {' / '.join(l for l in (t.stdout + t.stderr).strip().splitlines() if 'WRONG' in l or 'Error' in l)[:400] or 'exit ' + str(t.returncode)}. For: {plain(r[0])[:90]}")
 say('The app: "yes" in the list, and its test says no', proof)
@@ -73,7 +74,7 @@ told = {int(n) for r in told for n in re.findall(r"#(\d+)", r[0])}      # their 
 
 every, own, other, no_row = [], [], [], []
 label = lambda i: {l["name"] for l in i["labels"]}
-numbers = {int(n) for n in re.findall(r"#(\d+)", listed + read("how-to-create-a-cube/HOW-TO-MAKE-AN-APP.md"))}
+numbers = {int(n) for n in re.findall(r"#(\d+)", listed + "".join(read(f) for f in ("how-to-create-a-cube/HOW-TO-MAKE-AN-APP.md", "how-to-create-a-cube/ISSUES.md") if os.path.exists(os.path.join(ROOT, f))))}
 for i in sorted(issues(), key=lambda i: -i["number"]):
     n, title, names, closed = i["number"], i["title"], label(i), i["state"] == "closed"
     if i.get("state_reason") in ("not_planned", "duplicate"):

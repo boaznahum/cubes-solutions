@@ -109,6 +109,169 @@ const TESTS = {
   } },
 };
 Object.assign(TESTS, require('../../shared/test/_common.cjs')('polaris-cube'));
+// The older issues of all apps, and those from the Polaris for all apps (PLAN.md, lines 4 and 5).
+const LIVE = args.includes('live') ? ['live'] : [], HE = /[א-ת]/;
+/** A page of the guiding of a ready cube; pages are turned with app.go(i). */
+const guided = async (page, id = 'p08', look, at = '', opts = {}) => { const p = await page(look, { at: `#ready=${id}${at}`, ...opts }); await p.waitForSelector('#guide:not([hidden])'); return p; };
+const photos = async (page, files = PHOTOS, look, opts = {}) => { const p = await page(look, { at: '', ...opts }); await p.setInputFiles('#files', files); await p.waitForSelector('#check:not([hidden]), #which:not([hidden])', { timeout: 90000 }); return p; };
+/** Six photos that fit more than one cube (few_turns.mjs draws them, once). */
+let two = null; const fewTurns = () => { if (!two) { two = require('fs').mkdtempSync(path.join(require('os').tmpdir(), 'polaris-few-')); execFileSync('node', [path.join(__dirname, 'few_turns.mjs'), two, '2'], { cwd: path.join(__dirname, '..'), stdio: 'ignore' }); } return [1, 2, 3, 4, 5, 6].map(n => path.join(two, n + '.png')); };
+const where = p => p.evaluate(() => ({ at: app.at, turned: app.turned, stage: app.steps[app.at].stage, round: app.steps[app.at].round, busy: app.busy }));
+/** For every ready cube, in both ways: the pages of Steps 2 and 3 with a row of moves whose moves are not all on the page, and those with no arrows from the pieces to their places before them. */
+const rows = p => p.evaluate(async () => { const load = f => import(new URL(f, location.href.split(/[?#]/)[0]).href), { script } = await load('src/script.js'), { ready } = await load('src/bank.js'), l = await (await fetch('cubes.json')).json(); let many = 0; const cut = [], bare = [];
+  for (const c of l) for (const way of ['beginner', 'advanced']) { const steps = script(ready(c), way, {}); steps.forEach((s, i) => { if (!s.sequence || !['stars', 'leaves'].includes(s.stage) || s.turn.length < 2) return; many++; if (s.turn.length !== s.sequence.length) cut.push(`${c.id} ${way} ${i}`); const first = s.acts.findIndex(a => a.move), before = [...steps.slice(0, i).filter(x => x.round === s.round).flatMap(x => x.acts), ...s.acts.slice(0, first + 1)]; if (!before.some(a => a.flies)) bare.push(`${c.id} ${way} ${i}`); }); }
+  return { many, cut, bare }; });
+Object.assign(TESTS, {
+  33: { says: 'the moves can be run fast (since #82: ">>")', test: async ({ page }) => {
+    const p = await guided(page); const i = await p.evaluate(() => { Object.assign(app.PACE, { sentence: 5000, longest: 8000 }); const i = app.steps.findIndex(s => s.sequence && s.turn.length > 5); app.go(i); return i; });
+    await p.waitForTimeout(600); const grey = await p.isDisabled('#fast'); await p.click('#fast'); let most = 0; for (let k = 0; k < 200; k++) { const r = await p.evaluate(() => [app.drawing.rate, app.at]); most = Math.max(most, r[0]); if (r[1] > i) break; await p.waitForTimeout(50); }
+    const fast = await p.evaluate(() => app.PACE.fast), at = (await where(p)).at; return [!grey && fast >= 3 && most === fast && at > i, `">>" on a row of moves: ${most} times as fast, on to page ${at} from ${i}`, !p.errors.length];
+  } },
+  38: { says: 'a button to the start of the step, then to the previous step', test: async ({ page }) => {
+    const p = await guided(page, 'p08', { viewport: { width: 320, height: 568 }, hasTouch: true }), first = stage => p.evaluate(s => app.steps.findIndex(x => x.stage === s), stage), stars = await first('stars'), corners = await first('corners');
+    const zero = await (async () => { await p.evaluate(() => app.go(0)); return p.isDisabled('#first'); })();
+    await p.evaluate(i => app.go(i + 3), stars); await p.click('#first'); const a = await where(p); await p.click('#first'); const b = await where(p);
+    const small = await p.evaluate(() => ['first', 'back', 'pause', 'next', 'fast', 'skip'].filter(id => { const r = document.getElementById(id).getBoundingClientRect(); return r.width < 40 || r.height < 40 || r.right > innerWidth || r.left < 0; }));
+    const ok = zero && a.at === stars && !a.turned && b.at === corners && !small.length; return [ok, `first tap: page ${a.at} (Step 2 begins at ${stars}); again: page ${b.at} (Step 1 at ${corners}); off on the first page: ${zero}; too small at 320: ${small.join() || 'none'}`, !p.errors.length];
+  } },
+  39: { says: 'all ways to start a cube in one row', test: async ({ page }) => {      // on a computer there is no camera: a phone
+    const said = []; let good = true, clean = true;
+    for (const [width, height, he] of [[390, 664, false], [320, 568, true]]) { const p = await page({ viewport: { width, height }, hasTouch: true, isMobile: true }, { at: '' }); if (he) await p.click('#lang'); await p.setInputFiles('#files', PHOTOS.slice(0, 1)); await p.waitForFunction(() => document.querySelectorAll('#thumbs > div').length && !document.querySelector('#reading.busy'), null, { timeout: 60000 });
+      const r = await p.evaluate(() => { const l = [...document.querySelectorAll('#ways > *')].map(e => e.getBoundingClientRect()); return { n: l.filter(b => b.width).length, one: new Set(l.map(b => Math.round(b.top))).size === 1, high: l.every(b => b.height >= 44), in: l.every(b => b.left >= 0 && b.right <= innerWidth && b.top >= 0 && b.bottom <= innerHeight), mine: document.getElementById('mine').getBoundingClientRect().top >= Math.max(...l.map(b => b.bottom)) }; });
+      const ok = r.n === 5 && r.one && r.high && r.in && r.mine; good &&= ok; clean &&= !p.errors.length; said.push(`${width}: ${ok ? 'five in one row, "My cubes" below' : JSON.stringify(r)}`); }
+    return [good, said.join('; '), clean];
+  } },
+  42: own('"My cubes": a trash icon on each row', '../../shared/test/cubes.cjs', 'polaris-cube', ...LIVE),
+  50: { says: 'save a cube before it is started', test: async ({ page, url }) => {
+    const p = await photos(page), tick = () => p.evaluate(() => !document.querySelector('#save svg').hasAttribute('hidden'));
+    await p.click('#save'); await p.click('.naming button[type=button]'); const cancelled = !(await tick());
+    await p.click('#save'); await p.fill('.naming input', 'Kept one'); await p.click('.naming button[type=submit]'); const ticked = await tick() && await p.isVisible('#checkYes');
+    const mine = async () => { await p.goto('about:blank'); await p.goto(url); await p.waitForFunction(() => globalThis.app); await p.click('#mine'); await p.waitForSelector('#library:not([hidden])'); return p.locator('#mineList .own').allInnerTexts(); };
+    const never = await mine(), kept = never.length === 1 && never[0].includes('Kept one'); await p.click('#mineList .pick'); await p.waitForSelector('#guide:not([hidden])'); const started = await mine(), once = started.length === 1 && started[0].includes('Kept one');
+    return [cancelled && ticked && kept && once, `Cancel saves nothing: ${cancelled}; ✅ after OK: ${ticked}; in "My cubes" without a start, after the page was closed: ${kept}; started: one row: ${once}`, !p.errors.length];
+  } },
+  57: { says: 'photos that fit more than one cube: the reader chooses', test: async ({ page }) => {
+    const p = await photos(page, fewTurns()), asked = await p.isVisible('#which'), n = await p.locator('#cubes button').count(), none = await p.isVisible('#noneBtn, #which [data-none], #which .row button:not(#whichBack)');
+    if (asked) await p.click('#cubes button >> nth=1'); const chosen = await p.isVisible('#check');
+    return [asked && n > 1 && n <= 4 && chosen && none, `"Which one is yours?": ${asked}, ${n} cubes, "None of these": ${none}, a tap on one: "Is this your cube?" ${chosen}`, !p.errors.length];
+  } },
+  65: { says: 'before the start: can the cube be solved?', test: async ({ page }) => {
+    const p = await page(undefined, { at: '' }); await p.evaluate(() => { window.sand = []; const e = document.getElementById('reading'); new MutationObserver(() => { if (e.classList.contains('sand')) sand.push(e.textContent); }).observe(e, { attributes: true }); }); await p.setInputFiles('#files', PHOTOS); await p.waitForSelector('#check:not([hidden])', { timeout: 60000 }); const clock = await p.evaluate(() => sand[0] || '');
+    const bad = await p.evaluate(async () => { const { FIELDS, read } = await import(new URL('src/hand.js', location.href.split(/[?#]/)[0]).href), { ready } = await import(new URL('src/bank.js', location.href.split(/[?#]/)[0]).href), c = read(ready((await (await fetch('cubes.json')).json())[4])), ids = FIELDS.filter(id => id.startsWith('star')), a = ids[0], b = ids.find(id => c[id] !== c[a]); [c[a], c[b]] = [c[b], c[a]]; return FIELDS.map(id => c[id]).join(''); });
+    const q = await page(undefined, { at: `#check=${bad}0` }); await q.waitForTimeout(500); const refused = !await q.isVisible('#checkYes'), why = (await q.locator('.byhand .say.bad').allInnerTexts()).join(' ');
+    return [/Analyzing/.test(clock) && refused && !!why, `photos: "${clock}"; two stars swapped: ${refused ? 'no "Yes, start"' : '"Yes, start" is there'}, "${why.slice(0, 80)}"`, !p.errors.length && !q.errors.length];
+  } },
+  69: { says: '"Back" goes one page back, "Go on" forward again', test: async ({ page }) => {
+    const p = await photos(page); await p.click('#checkBack'); const six = await p.isVisible('#begin') && await p.isVisible('#onward'); await p.click('#onward'); const at = await p.isVisible('#check');
+    const q = await photos(page, fewTurns()); await q.click('#cubes button >> nth=0'); await q.click('#checkBack'); const back = await q.isVisible('#which'); await q.click('#whichBack'); const photosAgain = await q.isVisible('#begin') && await q.isVisible('#onward'); await q.click('#onward'); const asked = await q.isVisible('#which');
+    return [six && at && back && photosAgain && asked, `"Back" to the photos with "Go on": ${six}; "Go on" goes on: ${at}; with the question: back to it ${back}, then the photos ${photosAgain}, "Go on" asks again ${asked}`, !p.errors.length && !q.errors.length];
+  } },
+  82: { says: '">>" runs to the next sub-step', test: async ({ page }) => {
+    const p = await guided(page); await p.evaluate(() => { Object.assign(app.PACE, { sentence: 6000, longest: 9000 }); app.go(app.steps.findIndex(s => s.stage === 'corners')); });
+    const run = async () => { const from = await where(p); await p.click('#fast'); await p.waitForFunction(r => app.steps[app.at].round !== r && !document.getElementById('fast').classList.contains('on'), from.round, { timeout: 90000 }); const to = await where(p); return [from.at, to.at, await p.evaluate(i => app.steps[i - 1].round !== app.steps[i].round, to.at)]; };
+    await p.waitForTimeout(500); const talking = await run();
+    await p.waitForFunction(() => !app.busy, null, { timeout: 90000 }); const waiting = await run();
+    await p.waitForTimeout(500); await p.click('#fast'); await p.click('#pause'); await p.waitForTimeout(2000); const held = await where(p); await p.waitForTimeout(3000); const still = (await where(p)).at === held.at && (await where(p)).turned === held.turned;
+    const two = await p.evaluate(() => { const a = document.getElementById('next').getBoundingClientRect(), b = document.getElementById('fast').getBoundingClientRect(); return a.width > 0 && b.width > 0 && Math.abs(a.x - b.x) > 30; });
+    return [talking[1] > talking[0] && talking[2] && waiting[1] > waiting[0] && waiting[2] && still && two, `while it talks: from page ${talking[0]} to ${talking[1]}, where a sub-step begins: ${talking[2]}; while it waits: page ${waiting[0]} to ${waiting[1]}, a sub-step: ${waiting[2]}; Pause stops it: ${still}; Next and ">>" are two buttons: ${two}`, !p.errors.length];
+  } },
+  90: { says: 'a short text says that the app is safe', test: async ({ page }) => {
+    const said = []; let good = true, clean = true;
+    for (const he of [false, true]) { const p = await page({ viewport: { width: 320, height: 568 }, hasTouch: true }, { at: '' }); if (he) await p.click('#lang'); const r = await p.evaluate(() => { const e = document.getElementById('safe'); return { text: e.innerText, link: e.querySelector('a')?.href || '', below: e.getBoundingClientRect().top >= document.getElementById('ways').getBoundingClientRect().bottom }; });
+      const ok = (he ? HE : /Free, nothing to install, no sign-up.*stay on your phone/).test(r.text) && /github\.com\/boaznahum\/cubes-solutions\/.*apps\/polaris-cube/.test(r.link) && r.below; good &&= ok; clean &&= !p.errors.length; said.push(`${he ? 'Hebrew' : 'English'}: ${ok ? 'there, below the ways, with the link to the code' : JSON.stringify(r)}`); }
+    return [good, said.join('; '), clean];
+  } },
+  94: { says: 'voice off: the text rolls, the pace can be set', test: async ({ page }) => {
+    const p = await guided(page); await p.evaluate(() => { Object.assign(app.PACE, { sentence: 900, letter: 0, shortest: 900, longest: 900 }); app.go(app.steps.findIndex(s => s.stage === 'stars' && s.acts.length > 2)); });
+    await p.waitForFunction(() => document.querySelectorAll('#rolled .old').length, null, { timeout: 30000 }).catch(() => {}); await p.waitForTimeout(700); const r = await p.evaluate(() => ({ old: document.querySelectorAll('#rolled .old').length, top: document.getElementById('rolled').scrollTop, busy: app.busy, next: !document.getElementById('next').disabled, speed: !!document.getElementById('speed')?.clientWidth }));
+    return [r.old > 0 && r.top > 0 && r.next && r.speed, `${r.old} older sentences pushed up (scrolled ${r.top} px), Next on while it rolls: ${r.next}, the speed button: ${r.speed}`, !p.errors.length];
+  } },
+  97: { says: 'the version number at the top, on every screen', test: async ({ page }) => {
+    const p = await page(undefined, { at: '' }), want = await p.evaluate(async () => (await import(new URL('src/version.js', location.href.split(/[?#]/)[0]).href)).VERSION), wrong = [];
+    const look = async where => { const r = await p.evaluate(() => { const e = document.getElementById('version'), b = e.getBoundingClientRect(); return [e.textContent, b.width > 0 && b.top < 60, parseFloat(getComputedStyle(e).fontSize)]; }); if (r[0] !== want || !r[1] || r[2] > 13) wrong.push(`${where}: ${r}`); };
+    await look('first'); await p.click('#tutorialLink'); await look('Tutorial'); await p.click('#mineBack'); await p.click('#mine'); await look('My cubes'); await p.click('#mineBack'); await p.click('#choose'); await p.waitForSelector('#list button'); await look('ready cubes'); await p.click('#list button'); await p.waitForSelector('#guide:not([hidden])'); await look('guiding'); await p.click('#restart'); await p.click('#lang'); await look('Hebrew');
+    return [!wrong.length, wrong.length ? wrong.join('; ') : `"${want}" on six screens`, !p.errors.length];
+  } },
+  107: own('photos in very uneven light', 'photos.mjs', '3', 'real, uneven'),
+  127: { says: 'the version number takes no line of its own', test: async ({ page }) => {
+    const said = []; let good = true, clean = true;
+    for (const [width, he] of [[390, false], [320, false], [390, true], [320, true]]) { const p = await page({ viewport: { width, height: 664 }, hasTouch: true }, { at: '' }); if (he) await p.click('#lang');
+      const r = await p.evaluate(() => { const v = document.getElementById('version'), m = document.getElementById('menuBtn').getBoundingClientRect(), row = document.querySelector('.crumb'), b = v.getBoundingClientRect(), h = () => [row.offsetHeight, document.getElementById('ways').getBoundingClientRect().top]; const was = h(); v.style.display = 'none'; const no = h(); v.style.display = ''; return { same: b.top < m.bottom && b.bottom > m.top, row: was[0], moved: was[1] - no[1] }; });
+      const ok = r.same && r.row <= 52 && !r.moved; good &&= ok; clean &&= !p.errors.length; said.push(`${width}${he ? ' Hebrew' : ''}: ${ok ? 'in the first line' : JSON.stringify(r)}`); }
+    return [good, said.join('; '), clean];
+  } },
+  135: { says: 'a menu at the top left: the guide, release notes, about', test: async ({ page }) => {
+    const said = []; let good = true, clean = true;
+    for (const he of [false, true]) { const p = await page({ viewport: { width: 320, height: 568 }, hasTouch: true }, { at: '' }); if (he) await p.click('#lang'); const b = await p.locator('#menuBtn').boundingBox(), side = he ? b.x > 160 : b.x < 60;
+      await p.click('#menuBtn'); const links = await p.locator('#menu a.m-row').evaluateAll(l => l.map(a => a.getAttribute('href'))); await p.click('#menu [data-part=notes]'); const notes = await p.locator('#menu li').count(), now = await p.locator('#menu .now').innerText(); await p.click('#menu [data-part=about]'); const about = await p.locator('#menu .made').count(); await p.goBack(); const shut = !await p.locator('#menu').count();
+      const ok = side && b.y < 40 && links[0]?.includes('guides/polaris-cube') && links[1] === '../' && notes > 5 && /\d\.\d/.test(now) && about === 1 && shut; good &&= ok; clean &&= !p.errors.length; said.push(`${he ? 'Hebrew' : 'English'}: ${ok ? `guide, all apps, ${notes} versions, about; Back closes it` : JSON.stringify({ side, links, notes, now, about, shut })}`); }
+    return [good, said.join('; '), clean];
+  } },
+  256: { says: 'the ready cubes: Back at the top, and it stays', test: async ({ page }) => {
+    const said = []; let good = true, clean = true;
+    for (const [width, height, he] of [[390, 664, false], [320, 568, true]]) { const p = await page({ viewport: { width, height }, hasTouch: true }, { at: '' }); if (he) await p.click('#lang'); await p.click('#choose'); await p.waitForSelector('#list button'); await p.evaluate(() => scrollTo(0, document.documentElement.scrollHeight)); await p.waitForTimeout(200);
+      const r = await p.evaluate(() => { const b = document.getElementById('bankBack').getBoundingClientRect(); return { moved: scrollY, seen: document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2)?.id === 'bankBack', top: b.top >= 0 && b.bottom < innerHeight / 3, high: b.height >= 44 }; }); await p.click('#bankBack'); const back = await p.isVisible('#begin');
+      const ok = r.moved > 50 && r.seen && r.top && r.high && back; good &&= ok; clean &&= !p.errors.length; said.push(`${width}: ${ok ? 'at the top also at the end of the list' : JSON.stringify({ ...r, back })}`); }
+    return [good, said.join('; '), clean];
+  } },
+  257: { says: '"Moves": every move with its letter, and back to the step', test: async ({ page }) => {
+    const p = await guided(page, 'p08', undefined, '&step=2.2'); const was = await where(p); await p.click('#movesBtn'); const letters = await p.locator('#chart figcaption').allTextContents(); await p.click('#movesDone'); const a = await where(p), gone = !await p.isVisible('#chart figcaption') || (await p.evaluate(() => app.steps[app.at].chart)); await p.click('#movesBtn'); await p.goBack(); const b = await where(p);
+    const all = ['R', 'L', 'B', 'F', 'r', 'f'].every(l => letters.includes(l)); return [all && a.at === was.at && b.at === was.at && !!gone, `the list: ${letters.join(' ')}; "Back to your step": page ${a.at}, the phone's Back: page ${b.at}, from ${was.at}`, !p.errors.length];
+  } },
+  258: { says: 'the hidden faces near the cube, the cube as large as the buttons allow', test: async ({ page }) => {
+    const p = await guided(page, 'p01', { viewport: { width: 390, height: 664 } }); const said = [];
+    for (const [stage, k] of [['corners', 1], ['stars', 1], ['leaves', 2]]) { await p.evaluate(([s, k]) => app.go(app.steps.findIndex(x => x.stage === s && !x.intro) + k), [stage, k]); await p.waitForTimeout(2500);
+      said.push(await p.evaluate(() => { const c = app.drawing.el, d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data, box = c.getBoundingClientRect(), s = c.width / box.width; let x0 = c.width, x1 = 0, y0 = c.height, y1 = 0; for (let y = 0; y < c.height; y += 2) for (let x = 0; x < c.width; x += 2) if (d[(y * c.width + x) * 4 + 3] > 128) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+        let under = 0; for (const id of ['pace', 'movesBtn']) { const e = document.getElementById(id), r = e.getBoundingClientRect(); if (e.hidden || !r.width) continue; for (let y = Math.max(0, Math.round((r.top - box.top) * s)); y < Math.min(c.height, (r.bottom - box.top) * s); y += 2) for (let x = Math.max(0, Math.round((r.left - box.left) * s)); x < Math.min(c.width, (r.right - box.left) * s); x += 2) if (d[(y * c.width + x) * 4 + 3] > 128) under++; }
+        return { fills: +Math.max((x1 - x0) / c.width, (y1 - y0) / c.height).toFixed(2), under }; })); }
+    return [said.every(r => r.fills >= .85 && r.under < 30), `Steps 1, 2, 3: the drawing fills ${said.map(r => r.fills).join(', ')} of its room; points under a button: ${said.map(r => r.under).join(', ')}`, !p.errors.length];
+  } },
+  259: { says: 'arrows first, then all the moves on one page', test: async ({ page }) => { const p = await page(undefined, { at: '' }), r = await rows(p); return [r.many > 50 && !r.cut.length && !r.bare.length, `${r.many} rows of moves: not whole on one page ${r.cut.length}, without arrows before them ${r.bare.length} (${r.bare.slice(0, 3)})`, !p.errors.length]; } },
+  260: { says: 'clearer arrows: an axis and ring for the whole puzzle, thicker in the small pictures', test: async ({ page }) => {
+    const p = await page(undefined, { at: '' }), r = await p.evaluate(async () => { const load = f => import(new URL(f, location.href.split(/[?#]/)[0]).href), { arrows, bodies, SMALL } = await load('src/arrows.js'), { act } = await load('src/way.js'), { camera } = await load('src/render.js'), { VIEW } = await load('src/draw.js'), eye = camera(VIEW.yaw, VIEW.pitch).slice(6); return { hold: arrows(act({ hold: 'UR' }), eye).some(a => a.axis), thick: SMALL > 1 && bodies(act({ turn: 'URF' }), eye, SMALL)[0].bold === SMALL }; });
+    await p.click('#tutorialLink'); await p.click('#puzzle'); await p.waitForSelector('#guide:not([hidden])'); return [r.hold && r.thick, `the whole puzzle has an axis: ${r.hold}; the small pictures have thicker arrows: ${r.thick}`, !p.errors.length];
+  } },
+  261: { says: 'the six photos on one page', test: async ({ page }) => {
+    const p = await photos(page); await p.click('#checkBack'); const r = await p.evaluate(() => ({ n: document.querySelectorAll('#thumbs > div canvas').length, here: !document.getElementById('begin').hidden, camera: !!document.getElementById('shot'), gallery: document.getElementById('files').multiple })); await p.click('#thumbs > div > button'); const dots = await p.isVisible('#corners #big');
+    return [r.n === 6 && r.here && r.camera && r.gallery && dots, `${r.n} photos on the first page, camera ${r.camera}, gallery ${r.gallery}, a tap on one: its four dots ${dots}`, !p.errors.length];
+  } },
+  262: { says: '"Save" on "Is this your cube?"', test: async ({ page }) => {
+    const p = await photos(page), row = await p.evaluate(() => { const [a, b] = ['save', 'checkYes'].map(id => document.getElementById(id).getBoundingClientRect()); return a.width > 0 && Math.abs(a.top - b.top) < 4 && a.height >= 44; }); await p.click('#save'); await p.click('.naming button[type=submit]'); const tick = await p.evaluate(() => !document.querySelector('#save svg').hasAttribute('hidden'));
+    return [row && tick, `beside "Yes, start": ${row}; saved, ✅: ${tick}`, !p.errors.length];
+  } },
+  263: { says: 'on a phone held sideways all fits', test: async ({ page }) => {      // the first screen also: 208
+    const bad = []; let clean = true;
+    for (const [width, height] of [[844, 390], [667, 375], [568, 320]]) for (const he of [false, true]) { const p = await page({ viewport: { width, height }, hasTouch: true }, { at: '' }); if (he) await p.click('#lang');
+      const look = async what => { const r = await p.evaluate(() => { const l = [...document.querySelectorAll('main button, #ways > *')].filter(e => e.offsetParent && !e.closest('#thumbs') && e.id !== 'tutorialLink' || e.matches('#thumbs .link')); return l.filter(e => { const b = e.getBoundingClientRect(); return b.width && (b.bottom > innerHeight + 1 || b.right > innerWidth + 1 || b.left < -1 || b.top < -4); }).map(e => e.id || e.textContent.trim().slice(0, 12) || e.closest('#thumbs') && 'a trash'); }); if (r.length) bad.push(`${width}x${height}${he ? ' he' : ''} ${what}: ${[...new Set(r)]}`); };
+      await look('first'); await p.setInputFiles('#files', PHOTOS); await p.waitForSelector('#check:not([hidden])', { timeout: 60000 }); await p.evaluate(() => scrollTo(0, 0)); await look('check'); await p.click('#checkBack'); await p.evaluate(() => scrollTo(0, 0)); await look('photos'); clean &&= !p.errors.length; await p.context().close(); }
+    return [!bad.length, bad.length ? bad.slice(0, 4).join('; ') : 'the first screen, the six photos and "Is this your cube?" on three sizes, both languages', clean];
+  } },
+  265: { says: 'an arrow from the piece to its place, before the moves (Steps 2 and 3)', test: async ({ page }) => {      // on the screen in Step 2: 221
+    const p = await page(undefined, { at: '' }), r = await rows(p); return [r.many > 50 && !r.bare.length, `${r.many} rows of moves, without such arrows before them: ${r.bare.length} (${r.bare.slice(0, 3)})`, !p.errors.length];
+  } },
+  266: { says: 'small signs on the pieces: done, wrong, safe', test: async ({ page }) => {
+    const p = await guided(page, 'p08', undefined, '&step=2.1'), kinds = await p.evaluate(() => [...new Set(app.steps.flatMap(s => [s.marks, ...s.acts.map(a => a.marks || [])].flat()).map(m => m.badge).filter(Boolean))].sort()), i = await p.evaluate(() => app.steps.findIndex(s => s.stage === 'stars' && s.marks.filter(m => m.badge).length > 3));
+    const points = async () => { await p.evaluate(i => app.go(i), i); await p.waitForTimeout(6000); return p.evaluate(() => { const c = app.drawing.el, d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; return d.join(); }); };
+    await p.evaluate(() => { app.drawing.signed = true; }); const on = await points(); await p.evaluate(() => { app.drawing.signed = false; }); const off = await points(), drawn = on !== off;
+    return [kinds.join() === 'no,safe,yes' && drawn, `kinds of signs: ${kinds}; seen on the picture: ${drawn}`, !p.errors.length];
+  } },
+  267: { says: 'help lessons during a step, which return to it', test: async ({ page }) => {
+    const p = await guided(page, 'p08', undefined, '&step=2.2'), n = await p.locator('#tips button').count(), said = []; let good = n === 2;
+    for (let k = 0; k < n; k++) { const was = await where(p); await p.click(`#tips button >> nth=${k}`); const inside = await p.isVisible('#lessonBack'), title = await p.innerText('#lesson'); await p.click('#lessonBack'); await p.waitForTimeout(300); const now = await where(p), ok = inside && now.at === was.at && await p.isVisible('#tips'); good &&= ok; said.push(`"${title}" and back to page ${now.at}: ${ok}`); }
+    return [good, said.join('; '), !p.errors.length];
+  } },
+  268: { says: 'the best view of the cube for each step', test: async ({ page }) => {
+    const p = await guided(page, 'p01'), views = {}; for (const s of ['corners', 'stars', 'leaves']) { await p.evaluate(s => app.go(app.steps.findIndex(x => x.stage === s && !x.intro)), s); await p.waitForTimeout(300); views[s] = await p.evaluate(() => JSON.stringify(app.drawing.view)); }
+    return [views.leaves !== views.stars, `the view in Steps 1, 2, 3: ${views.corners}, ${views.stars}, ${views.leaves} (that no piece in question is hidden: script.mjs)`, !p.errors.length];
+  } },
+  272: own('a settings icon, with a switch for the signs', '../../shared/test/_settings.cjs', ...LIVE),
+  284: own('Step 1: the 8 corners flash cyan when it says "like a 2x2"', 'like_2x2.cjs', ...LIVE),
+  271: { says: 'a smooth zoom when the hidden faces appear or go', test: () => { process.env.ONLY = 'zoom'; return own('', 'new_26.cjs', ...LIVE).test().finally(() => delete process.env.ONLY); } },
+  274: { says: 'a click when a layer turns', test: () => { process.env.ONLY = 'click'; return own('', 'new_26.cjs', ...LIVE).test().finally(() => delete process.env.ONLY); } },
+  275: { says: 'icons at the top, with a gear', test: () => { process.env.ONLY = 'icons'; return own('', 'new_26.cjs', ...LIVE).test().finally(() => delete process.env.ONLY); } },
+  276: { says: 'the lock and the tick travel with their piece', test: () => { process.env.ONLY = 'locks'; return own('', 'new_26.cjs', ...LIVE).test().finally(() => delete process.env.ONLY); } },
+  312: own('the last sentence is whole after the phone is turned', '../../shared/test/_rolled.cjs', 'polaris-cube', ...LIVE),
+});
 (async () => {
   const site = await open(args.includes('live') ? 'live' : ''), done = {}; let bad = 0;
   for (const n of Object.keys(TESTS).filter(n => !only.length || only.includes(n))) {

@@ -38,7 +38,8 @@ const cubes = []; for (const c of JSON.parse(fs.readFileSync(new URL('../cubes.j
 function differs(a, b) {
   const l = [], turns = k => a.turns.map((x, i) => [x[k], b.turns[i][k]]).filter(([x, y]) => x !== y);
   for (const k of ['orange', 'cyan']) { const d = turns(k); if (d.length) l.push([`${k}, ${d.length} of ${a.turns.length} turns`, `here ${d[0][0]}, 3x3 ${d[0][1]}`]); }
-  if (same(a.arrows) !== same(b.arrows)) l.push(['arrows', `here ${same(a.arrows)}, 3x3 ${same(b.arrows)}`]);
+  const last = a.stage === 'twist' && !b.arrows.length && a.turns[0].orange === '-' && a.arrows.join() === 'layer';      // our own: the last turn of all has an arrow here (#265), none there
+  if (same(a.arrows) !== same(b.arrows) && !last) l.push(['arrows', `here ${same(a.arrows)}, 3x3 ${same(b.arrows)}`]);
   return l;
 }
 const found = new Map(), no = (stage, what, how) => { const k = `${stage}: ${what.replace(/,.*/, '')}`, f = found.get(k) || { n: 0, how: `${what}: ${how}` }; f.n++; found.set(k, f); }; let count = 0, equal = 0, played = 0;

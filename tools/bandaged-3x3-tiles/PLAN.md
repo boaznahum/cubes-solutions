@@ -1,5 +1,61 @@
 # Bandaged 3x3 with 2x1 tiles: the work plan
 
+## Boaz's goal, 1 January 2027: the app is finished today
+
+Boaz, in the QA's chat: "Ok make goal to finish app today with all issues in bandaged the cube creator update the list". All open issues of this app, also the ones that waited for his word. The list, from `python3 tools/cube-check.py bandaged-3x3-tiles`, in the order to build (numbers of the table below):
+
+| Order | Issues | Line |
+| --- | --- | --- |
+| 1 | #280, #263 (0.11, in test) | 1, 2 |
+| 2 | #272, #266; #257; #267 | 3, 4, 5 |
+| 3 | #231: "Back" in "I'm lost" and on the corners page, and Back from "Is this your cube?" when nothing is kept | new |
+| 4 | #260, #265, #259; #258, #268; #271 | 6, 7 |
+| 5 | #275, #274, #276 | waited for his word |
+| 6 | #230; #281; #282 | 8, 9, 10 |
+| not today | #279, free play: **stays open, to remember.** Boaz, 1 January: "No, I want to do it first in the 3 on 3, but I need to leave it as an open. I want to remember that I need to do it." After the 3x3 app has it | waits |
+| 8 | #251, the voice, with the words frozen | 13 |
+| after | #270, the guide links to the app | 14 |
+
+## The plan of 1 January 2027: what the check found
+
+By the Designer, on Boaz's order, with [`CHECK-A-CUBE.md`](../../how-to-create-a-cube/CHECK-A-CUBE.md). Live on that day: the guide, both cheat sheets, app 0.10. The plan of 31 December is below, as history; its sections 1, 5 and 6 (the puzzle, Boaz's answers, the photos) still hold.
+
+**Good, nothing to do:** the guide's model, story, recipes, realistic pictures, hidden faces, figure numbers and dark mode; both sheets print on one page; the app reads real photos, solves every cube as the model does, and all its texts fit on five screens in both languages.
+
+**One issue for each thing** (Boaz, 1 January: "I don't want a global issue for all the application and also" one for this cube). Is there an "All apps" issue: only this cube's line there. #280, #281 and #282 were new.
+
+| No. | Work | Who | Waits for | Done when | Issue |
+| --- | --- | --- | --- | --- | --- |
+| 1 | The light blue outline stays to the last turn (today it goes out at the first turn, 17 of 17 times), and Step 1 has one | App | - | `node apps/shared/test/outlines.cjs bandaged-3x3-tiles` says ok | #280 |
+| 2 | On a phone held sideways the first screen fits (today 196 px too high) | App | - | `test/comments.cjs 263` says FIXED | #263 |
+| 3 | Settings with a gear, and small signs on pieces: `shared/settings.js`, `shared/signs.js` | App | - | the switch takes the signs away, also after a reload | #272, #266 |
+| 4 | "Moves" in the middle of a step, and back to the same turn: `shared/moves.js` | App | - | `apps/shared/test/moves_page.cjs` knows this app and passes | #257 |
+| 5 | Lessons in the middle of a step, and back to the same turn | App | - | from a turn in Step 2 to the lesson of the loop and back: the same turn | #267 |
+| 6 | Arrows: a ring and axis when the whole cube turns (`shared/solid.js`); an arrow from the piece to its place; what the moves will do, before they turn | App | 1 | seen in Steps 1, 2.1 to 2.4 and 3, both ways | #260, #265, #259 |
+| 7 | The hidden faces nearer, the cube larger; the best view for each step | App | 6 | the cube is wider than today at 320 and 390 px, and every text still fits (`test/texts.cjs`) | #258, #268 |
+| 8 | An introduction before Step 1, with "Skip intro" | App | - | a mixed cube begins with it, one tap jumps over it | #230 |
+| 9 | "2 of 4 corners home" in Step 2; the same "Now" and "Goal" not twice in a row (Step 2.3) | App | - | seen in Steps 2.1 to 2.4, both languages | #281 |
+| 10 | A check that compares the app's sentences and names with the guide's page | App | - | a word changed on a copy of the page makes it fail | #282 |
+| 11 | In the app's QA: a test for the picture that comes back after the background, and one for each of #271, #272, #274, #275, #276, #279; "waits for infra" goes out of `comments.cjs`, the shared code is there | QA | - | `python3 test/qa.py live` is all ok | #196 |
+| 12 | Guide: "Matters" and "Doesn't matter" in Steps 2.1 to 2.4 and 3; the photo at the top sharper (2.5 points, needs 3); eight pictures that are taller than a computer's screen | Guide | - | `tools/guide-rules-check.py` and `tools/pictures-sharp.cjs` name only what has a reason | #238 |
+| 13 | The voice, both languages | App | 1 to 10, and the words frozen | no sentence without its clip | #251 |
+| 14 | The guide links to the app, and its steps to ready cubes and lessons | Guide | 13 | the links open the right step on the live site | #270 |
+| 15 | The realistic films with both voices, subtitles, thumbnails, the logo, and descriptions with all links | Video | Boaz on the drawn films, 13, his computer | every folder in Drive is complete | #253, #216, #264 |
+
+**Waits for Boaz's word, nobody begins:** the smooth zoom (#271), the click (#274), the icons at the top (#275), lock and tick that travel (#276), free play (#279).
+
+**What still needs Boaz:**
+
+1. The eight drawn films: are the story, the steps and the speed right? (#252; line 15 waits)
+2. The loop moves five corners, and guide and app outline only the one that the step is about. All five, or stay? (Q-ea3d, asked by the manager; no line waits)
+3. A print of the black-and-white sheet: can the small letters be read? (#238)
+
+**What went wrong before, and here:** a cell said "yes" and nobody had looked (outlines, "Skip intro"). So a line is done only when its check in "Done when" was run on the live site.
+
+---
+
+# History: the plan of 31 December 2026
+
 By the QA, 31 December 2026, on Boaz's order ("plan work for the 3 sessions, you need to design the dependencies"). **Nobody starts before Boaz says "go".** Before that: Guide, App and Video on Opus, the QA on Sonnet; he changes them himself.
 
 ## 1. The puzzle, as measured

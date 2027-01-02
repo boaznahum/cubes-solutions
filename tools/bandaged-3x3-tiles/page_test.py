@@ -6,6 +6,7 @@ model.py's method or words) and solves the cube with it. The model only turns th
 Step 1 from all 440 shapes, steps 2 and 3 and the advanced way from all 2,520 exchanges. Fails on a case that isn't on the page, a
 sequence that is blocked or does something else than its caption says, and a caption, moves or picture that don't belong together."""
 import itertools
+import json
 import os
 import html
 import re
@@ -57,21 +58,7 @@ for tag, inside in re.findall(r"<figure( data-step[^>]*)>(.*?)</figure>", HTML, 
     pictured(inside, seq, said[1], LIES[d["to"]])
     after = re.search(rf"It is {WORDS} now", inside)
     assert not after or AT(after[1]) == d["to"], plain(inside)
-# the corner that is not in the loop: the cube is held as in step 1, where the letters are the model's
-WHITE = {"top": "white", "front": "blue", "right": "orange", "left": "red", "bottom": "yellow", "back": "green"}
-AT_WHITE = lambda words: next(p for p in M.PAIRS if set(p.split("-")) == {WHITE[w] for w in words.split()})
-assert HTML.index('id="stuck"') < HTML.index('id="loop-1"') < HTML.index('id="now-1-5"') < HTML.index('id="part-2"')      # only forward (Boaz, 31 December)
-ROTATE = {"x": "front top back bottom", "y": "front left back right"}      # x: front goes to the top, top to the back ...
-
-
-def rotate(turns, hold):
-    for m in turns.split():
-        ring = ROTATE[m[0]].split()
-        ring = ring[::-1] if m.endswith("'") else ring
-        hold = {**hold, **{b: hold[a] for a, b in zip(ring, ring[1:] + ring[:1])}}
-    return hold
-
-
+assert HTML.index('id="stuck"') < HTML.index('id="loop-1"') < HTML.index('data-times="2.1"') < HTML.index('id="now-1-5"') < HTML.index('id="part-2"')      # only forward (Boaz, 31 December)
 NOW = re.findall(rf'<p[^>]*><strong>Now it is {WORDS}\.([^\n]*)</p>\s*<figure data-(now)="([\d.]+)">(.*?)</figure>', HTML, re.S)
 
 
@@ -85,26 +72,29 @@ def one(place, text, inside):
     return place, seq, to and to[1]
 
 
-FLOW = html.unescape(re.search(r'<figure data-flow="2.1.1">.*?alt="([^"]*)"', HTML, re.S)[1])
-DOES, PLACES = re.findall(r"Do (.*?)\. ", FLOW), re.findall(rf"(?:Before|After): {WORDS}, (orange|white) on top", FLOW)
-assert [c for _, c in PLACES] == ["orange", "white", "white", "white", "orange"] and len(DOES) == 4 and "x y</code>, the loop, the loop again, and <code>y' x'" in HTML
-assert rotate(DOES[0], SIDE) == WHITE and rotate(DOES[3], WHITE) == SIDE and "After <code>x y</code> white is on top and blue in front" in HTML
-AT_BOTH = {"orange": AT, "white": AT_WHITE}
-PLACES = [AT_BOTH[c](w) for w, c in PLACES]
-assert PLACES[0] == PLACES[1] and PLACES[3] == PLACES[4]   # turning the whole cube moves no corner
-TURNED = [(DOES[k], PLACES[k], PLACES[k + 1]) for k in (1, 2)]
-assert len(TURNED) == 2
+# the corner that is not in the loop goes straight home
+STUCK, STRAIGHT, INSIDE = re.search(rf'<h4 id="stuck">Step 2\.1\.1: is it {WORDS}\?</h4>.*?<strong>Yes:</strong> do <code>([^<]*)</code>.*?<figure data-straight="2\.1">(.*?)</figure>\s*<p class="back">.*?</p>\s*<p>Now it is home\. Jump to <a href="#part-2">step 2\.2</a>\.</p>', HTML, re.S).groups()
+TO = re.search(rf"straight home, to {WORDS}\.", INSIDE)[1]
+assert f"before {STRAIGHT}: the" in html.unescape(INSIDE) and f"from {STUCK} to {TO}" in INSIDE
+STUCK, STRAIGHT, TO = AT(STUCK), turned(STRAIGHT), AT(TO)
 TABLE = {}                                              # step -> its places in order, each with its moves and the next place
+for seq, part, inside in re.findall(r'<p><code>([^<]*)</code>[^\n]*</p>\s*<figure data-times="([\d.]+)">(.*?)</figure>', HTML, re.S):      # the picture with a number at each place
+    said = {AT(a): int(k) for a, k in re.findall(rf"{WORDS} (\d)", re.search(r'alt="([^"]*)"', inside)[1])}
+    order = sorted(said, key=said.get, reverse=True)
+    assert sorted(said.values()) == list(range(len(said))) and f"already, {LIES[order[-1]]}." in inside and f"at one of these {({3: 'three', 5: 'five'})[len(said)]} places" in HTML
+    TABLE[part] = [(a, turned(seq), b) for a, b in zip(order, order[1:])]
+    drawn = open(os.path.join(GUIDE, re.search(r'src="(img/[^"?]+)', inside)[1]), encoding="utf-8").read()
+    assert sorted(re.findall(r'text-anchor="middle">(\d)</text>', drawn)) == sorted(map(str, said.values())), part
 for w, text, kind, part, inside in NOW:
     if kind == "now":
         a, q, b = one(w, text, inside)
-        TABLE.setdefault(part, []).append((AT(a), q and turned(q), b and AT(b)))
+        TABLE[part].append((AT(a), q and turned(q), b and AT(b)))
 for part, rows in TABLE.items():
     assert [b for _, _, b in rows[:-1]] == [a for a, _, _ in rows[1:]] and rows[-1][1:] == (None, None), part
 PARTS_2 = re.findall(r'<h3 id="part-\d">Step (2\.\d): the ([\w-]+) corner</h3>', HTML)
 assert len(PARTS_2) == 4 and sorted(TABLE) == [k for k, _ in PARTS_2] + ["3"]
 assert all(f"centre meet: <strong>{LIES[p]}</strong>" in HTML for _, p in PARTS_2)
-print(f"ok  read from the page: the rule of step 1, {len(ROWS)} cases of the advanced way, {sum(map(len, TABLE.values())) + len(TURNED)} places of the corner in steps 2 and 3")
+print(f"ok  read from the page: the rule of step 1, {len(ROWS)} cases of the advanced way, {sum(map(len, TABLE.values())) + 1} places of the corner in steps 2 and 3")
 
 # ---- step 1 ------------------------------------------------------------------------------------------------------------
 small = lambda st: [ps[0] for _, n, ps in M.tiles(st) if n in VIEW and len(ps) == 1]
@@ -120,6 +110,7 @@ def free_sides(st):
 
 
 LOOKS = {k: {M.shape(M.part_start(q)): q for q in v} for k, v in PARTS.items()}   # the picture is drawn from the same start
+assert "Now the single corner goes to its place: on top, in front, on the right." in HTML and all(M.block_places(M.part_start(q), "single")[0] != (1, 1, 1) for q in PARTS["last"])      # so "Is it there already? Then the cube is ready"
 assert "Then your cube is number 1, 3 or 4 here." in HTML and [k for k, q in enumerate(PARTS["blue"], 1) if M.free(M.part_start(q)) == ["U"]] == [1, 3, 4]
 assert "Then it is number 2." in HTML and sorted(M.free(M.part_start(PARTS["blue"][1]))) == ["B", "U"]
 
@@ -202,12 +193,11 @@ def beginner(lies):
         if lies[pair] != pair:
             places = [a for a, _, _ in TABLE[part]]
             if lies[pair] not in places:
-                assert part == "2.1" and LIES[lies[pair]] == "bottom front right"
-                for seq, at, to in TURNED:
-                    assert lies[pair] == at
-                    do(seq)
-                    assert lies[pair] == to
-                assert LIES[lies[pair]] == "top front left"
+                assert part == "2.1" and lies[pair] == STUCK and TO == pair      # in 2.2 to 2.4 the page says: then it must be in the loop, or on top
+                do(STRAIGHT)
+                done.append(pair)
+                assert lies[pair] == pair
+                continue
             for at, seq, _ in TABLE[part][places.index(lies[pair]):]:
                 assert lies[pair] == at
                 if seq:
@@ -246,15 +236,34 @@ assert play({b: b for b in M.PAIRS}, LOOP) == {**{b: b for b in M.PAIRS}, **dict
 assert "4 loops do the same as 1 loop backwards" in HTML and M.run(turned(re.search(r"loop backwards, <code>([^<]*)</code>", HTML)[1])) == M.run(" ".join([LOOP] * 4))
 nxt = dict(re.findall(r"(\w) → (\w)(?=[,.])", re.search(r"each letter is the next one: (.*?)</p>", HTML)[1]))
 assert turned(" ".join(nxt[m[0]] + m[1:] for m in M.to_hand(LOOP).split())) == TABLE["2.2"][-2][1]
-# home with the loop alone: the whole cube is turned, then the loop takes the corner to its home (step 2.2.2)
-BLUE = rotate("y' x'", SIDE)
-assert BLUE["top"] == "blue" and BLUE["front"] == "orange" and "After <code>y' x'</code> blue is on top and orange in front" in html.unescape(HTML)
-FLOW = html.unescape(re.search(r'<figure data-flow="2.2.2">.*?alt="([^"]*)"', HTML, re.S)[1])
-DOES, PLACES = re.findall(r"Do (.*?)\. ", FLOW), re.findall(rf"(?:Before|After): {WORDS}, (orange|blue) on top", FLOW)
-place = lambda words, hold: next(p for p in M.PAIRS if set(p.split("-")) == {hold[w] for w in words.split()})
-PLACES = [place(w, SIDE if c == "orange" else BLUE) for w, c in PLACES]
-assert DOES[0] == "y' x'" and rotate(DOES[2], BLUE) == SIDE and turned(DOES[1]) == LOOP and len(DOES) == 3 and len(PLACES) == 4
-assert PLACES[0] == PLACES[1] == TABLE["2.2"][-2][0] and PLACES[2] == PLACES[3] == dict(PARTS_2)["2.2"]
-HOLD = {"U": "top", "F": "front", "R": "right"}
-assert " ".join(FACE[BLUE[HOLD[m[0]]]] + m[1:] for m in M.to_hand(LOOP).split()) == TABLE["2.2"][-2][1]      # the same turns as the sequence of step 2.2.2
-print("ok  what the loop does, 4 loops = 1 backwards, the way home in front is the loop with the next letters")
+# the home gates: the places where the last move begins; how often the loop is needed at most
+for part, gate, k in (("2.1", "top front left", 4), ("2.2", "bottom front left", 4), ("2.3", None, 4), ("2.4", "top back left", 2), ("3", None, 2)):
+    rows, here = TABLE[part], re.search(rf'<h3 id="part-{part[-1]}">.*?(?=<h[23])' if part != "3" else r'<h2 id="top">.*?(?=<h2)', HTML, re.S)[0]
+    assert re.findall(rf"<strong>home gate</strong>(?: is|,) {WORDS}", here) == [gate] * bool(gate) and (not gate or AT(gate) == rows[-2][0]), part
+    assert len([1 for _, q, _ in rows if q == rows[0][1]]) == k, part
+    for name in ("Bring it to the home gate", "Bring it home") if gate else ():
+        assert re.search(rf"<h4 id=\"[\w-]+\">Step {part}\.\d: {name[0].lower() + name[1:]}</h4>", here), (part, name)
+print("ok  what the loop does, 4 loops = 1 backwards, step 2.2.2 is the loop with the next letters, the home gates and how many loops at most")
+
+# ---- "Matters" in steps 2.1 to 3: the corner of the step, and the ones that stay home really stay in every move of the step -----
+order = [p for _, p in PARTS_2]
+for k, corner in enumerate(order, 1):
+    line = re.search(rf'<h3 id="part-{k}">.*?<strong>Matters:</strong> (.*?)<br><strong>Doesn\'t matter:</strong> the grey corners.</p>', HTML, re.S)[1]
+    home = re.findall(r"the (\w+-\w+-\w+) corner", line)
+    assert home[0] == corner and (home[1:] == order[:k - 1] or k == 4 and "the three corners of steps 2.1 to 2.3 stay home" in line), line
+    for _, seq, *_ in TABLE[f"2.{k}"]:
+        assert not seq or all(play({b: b for b in M.PAIRS}, seq)[b] == b for b in order[:k - 1]), (k, seq)
+assert "<strong>Matters:</strong> the three corners on top, and that the bottom layer stays as it is." in HTML
+assert all(play({b: b for b in M.PAIRS}, seq)[b] == b for _, seq, *_ in TABLE["3"] if seq for b in order)
+print("ok  what matters in steps 2.1 to 3")
+
+CUBES = {c["id"]: c for c in json.load(open(os.path.join(GUIDE, "..", "..", "apps", "bandaged-3x3-tiles", "cubes.json"), encoding="utf-8"))}      # the links into the app (#270): a cube that is there, and in steps 2 and 3 with the corner of this step at one of the places in the picture
+links = re.findall(r'src="img/([\w-]+)\.svg[^>]*>(?:(?!</figure>).)*?bandaged-3x3-tiles/#ready=([\w-]+)&(?:amp;)?step=([\d.]+)"', HTML, re.S)
+assert len(links) == 12, links
+for img, cube, step in links:
+    c = CUBES[cube]
+    if step[0] != "1":
+        pair = ([*M.LAYER_ORDER, M.WGO])[int(step[-1]) - 1 if "." in step else 4]
+        place = next(p for p in M.PAIRS if {dict(U="orange", F="white", R="blue", L="green", D="red", B="yellow")[f] for f in c["from"]} == set(p.split("-")))
+        assert c["pair"] == pair and place in ([M.WBR] if img == "straight" else [a for a, _, _ in TABLE[step]]), (img, cube, step)
+print(f"ok  {len(links)} links to a ready cube in the app, each at the step of its picture")

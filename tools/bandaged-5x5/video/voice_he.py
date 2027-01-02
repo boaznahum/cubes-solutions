@@ -41,6 +41,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", ".."))
+import paid_voice
 from srt_to_ytt import cues
 ARGS = sys.argv[:]
 from youtube import seconds       # (it changes sys.argv)
@@ -104,13 +105,19 @@ def spoken(text):
 
 
 def ask(path, body=None):
+    text = body["input"]["text"] if body else ""             # without: only a question, free
+    if text:
+        paid_voice.allow(text)
     headers = {"Content-Type": "application/json"}
     if os.path.exists(KEY_FILE):                             # not in the cloud: there the key is added on the way out
         headers["X-Goog-Api-Key"] = open(KEY_FILE, encoding="utf-8").read().strip()
     r = urllib.request.Request(URL + path, json.dumps(body).encode() if body else None, headers)
     for wait in (15, 30, 60, 60, None):
         try:
-            return json.load(urllib.request.urlopen(r, timeout=60))
+            a = json.load(urllib.request.urlopen(r, timeout=60))
+            if text:
+                paid_voice.spoke(text, body["voice"]["languageCode"][:2] + " " + body["voice"]["name"].rsplit("-", 1)[-1])
+            return a
         except urllib.error.HTTPError as e:
             if e.code != 429 or not wait:                    # 429: too many sentences in a minute, so wait
                 raise SystemExit(f"Google says {e.code}: {e.read().decode()[:600]}")

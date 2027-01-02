@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2x2x3 Tower Cube Cheat Sheet</title>
+<meta name="description" content="The whole 2x2x3 tower cube on one printable page: every case of the three steps with its picture and its moves.">
+<link rel="canonical" href="https://boaznahum.github.io/cubes-solutions/guides/2x2x3/cheat-sheet.html">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .sheet section { border-top: 2px solid var(--line); margin-top: 14px; padding-top: 6px; line-height: 1.45; }
+  .sheet h2 { margin: 0 0 2px; padding: 0; border: 0; font-size: 1.1rem; }
+  .sheet section > p { margin: 2px 0; }
+  .sheet .row { display: flex; flex-wrap: wrap; justify-content: space-around; align-items: flex-end; gap: 12px 10px; margin-top: 8px; }
+  .sheet figure { margin: 0; text-align: center; font-size: .9rem; line-height: 1.3; }
+  .sheet figure p { margin: 0; }
+  .sheet figure code { font-weight: 700; white-space: nowrap; }
+  .sheet img { display: block; width: auto; height: 190px; max-width: 100%; margin: 4px auto; }
+  .sheet .logo { height: 30px; margin: 4px 0 0; }
+  .sheet .crumb .logo { margin: 0; }
+  @media print {
+    .sheet section { margin-top: 2mm; padding-top: 1mm; break-inside: avoid; }
+    .sheet h2 { font-size: 10.5pt; }
+    .sheet section > p, .sheet > p { font-size: 9pt; line-height: 1.3; margin: 0; }
+    .sheet .row { flex-wrap: nowrap; justify-content: space-evenly; gap: 1mm; margin-top: 1mm; }
+    .sheet figure { font-size: 8.2pt; line-height: 1.25; break-inside: avoid; }
+    .sheet figure code { font-size: 8.6pt; padding: 0; background: none; }
+    .sheet figure img { height: 37mm; max-height: none; margin: .5mm auto; }
+    .sheet .five img { height: 44mm; }
+  }
+</style>
+</head>
+<body class="cheat phone-fit">
+<main class="sheet whole-moves">
+  <div class="crumb"><a href="./">← 2x2x3 tower cube guide</a><button type="button" class="print-btn" onclick="window.print()">Print</button><a class="print-btn" href="cheat-sheet-bw.html">Black and white</a></div>
+  <div class="title"><img class="logo" src="../assets/logo/logo-round-96.png" width="30" height="30" alt=""><h1>2x2x3 tower cube cheat sheet</h1></div>
+  <p><code>U</code>: the layer on top, a quarter turn clockwise. <code>D</code>: the layer at the bottom, clockwise as seen from below. <code>E</code>: the middle layer, like <code>D</code>. <code>'</code>: the other way. <code>R2</code>, <code>F2</code>: the right or the front side, half a turn. <code>y</code>: the whole cube like <code>U</code>. <code>z2</code>: the cube over, the front stays in front.</p>
+
+  <section>
+    <h2>Step 1: white on top</h2>
+    <p>Fewer than two whites on top: <code>z2</code>. <strong>Two or three:</strong> find them here, on top and at the bottom. After the moves count again, until there are four.</p>
+    <div class="row five">
+      <figure><p>Top: on the left.<br>Below: <code>D</code> until<br>on the right</p><img src="img/cheat-two-1.svg?v=0102a" alt="Two whites on the left of the top, two on the right of the bottom: R2, four on top"><p><code>R2</code>: four</p></figure>
+      <figure><p>Top: on the left.<br>Below: across</p><img src="img/cheat-two-2.svg?v=0102a" alt="Two whites on the left of the top, two across from each other at the bottom: R2, three on top"><p><code>R2</code>: three</p></figure>
+      <figure><p>Top: across.<br>Below: <code>D</code> until<br>on the right</p><img src="img/cheat-two-3.svg?v=0102a" alt="Two whites across from each other on top, two on the right of the bottom: R2, three on top"><p><code>R2</code>: three</p></figure>
+      <figure><p>Across on both: <code>D</code><br>until each white is<br>below a white</p><img src="img/cheat-two-4.svg?v=0102a" alt="Whites across from each other on top, and each white at the bottom below one: R2, two side by side"><p><code>R2</code>: two, side by side</p></figure>
+      <figure><p>Three: yellow front right.<br><code>D</code> until the white<br>below is front left</p><img src="img/cheat-three.svg?v=0102a" alt="Three whites on top, yellow at the front right, the white of the bottom at the front left: R2 D R2, four on top"><p><code>R2 D R2</code>: four</p></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Step 2: the corners in order</h2>
+    <p>First the first layer, the white one. Then <code>z2</code>, and the same for the last layer, the yellow one. <strong>A pair:</strong> two top stickers on one side in one colour. <strong>Four pairs:</strong> done. <strong>One:</strong> hold it on the left. <strong>None:</strong> the same sequence from any side, then there is one.</p>
+    <div class="row">
+      <figure><p>One pair: on the left</p><img src="img/cheat-pair-b.svg?v=0102a" alt="The pair is on the left; the two corners on the right change places: R2 U R2 U' R2 F2 U' F2 U F2"><p><code>R2 U R2 U' R2 F2 U' F2 U F2</code></p></figure>
+      <figure><p>Advanced: no pair, in one go, from any side</p><img src="img/cheat-adv-across.svg?v=0102a" alt="No pair: two corners across from each other change places: R2 U2 F2 U R2 U2 F2 U' R2 U2 F2"><p><code>R2 U2 F2 U R2 U2 F2 U' R2 U2 F2</code></p></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Step 3: the middle layer</h2>
+    <p><code>U</code> until the last layer, the yellow one, matches the first. <strong>A middle piece fits when both its colours are those of the corners above and below it</strong> (a tick). <code>E</code> until one fits, then count. <code>(R2 U2) ×3</code> swaps the two on the right. In the middle of it the cube looks broken: go on.</p>
+    <div class="row">
+      <figure><p>Two, side by side:<br>on the left</p><img src="img/cheat-side.svg?v=0102a" alt="Two fit, on the left: (R2 U2) ×3, solved"><p><code>(R2 U2) ×3</code>: solved</p></figure>
+      <figure><p>Two, across: back left<br>and front right</p><img src="img/cheat-across.svg?v=0102a" alt="Two fit, at the back left and the front right: F2 (R2 U2) ×3 F2, solved"><p><code>F2 (R2 U2) ×3 F2</code>: solved</p></figure>
+      <figure><p>One: back left.<br>None: any side</p><img src="img/cheat-one.svg?v=0102a" alt="One fits, at the back left: (R2 U2) ×3, then count again"><p><code>(R2 U2) ×3</code>: count again</p></figure>
+      <figure><p>Advanced, one: back left.<br>Once or twice</p><img src="img/cheat-adv-circle.svg?v=0102a" alt="One fits, at the back left; the other three go round: R2 U D' F2 U' D, once or twice"><p><code>R2 U D' F2 U' D</code></p></figure>
+    </div>
+  </section>
+  <p class="contact">Comments, fixes or ideas? <a href="mailto:boaznahumcubes@gmail.com">boaznahumcubes@gmail.com</a></p>
+</main>
+<script src="../assets/zoom.js" defer></script>
+<script src="../assets/logo.js" defer></script>
+</body>
+</html>

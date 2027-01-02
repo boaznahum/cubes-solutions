@@ -1,5 +1,11 @@
 // What the menu says about this app (../../shared/menu.js, #141). A new version gets one line here, the newest first: what the reader gets, so short that it stays one line on a 320 px phone.
 export const NOTES = [      // [version, English, Hebrew]
+  ['1.52', 'Text stays whole when you turn', 'הטקסט נשאר שלם כשמסובבים'],
+  ['1.51', 'Small improvements inside', 'שיפורים קטנים מבפנים'],
+  ['1.50', 'Beginner: one yellow cross row', 'מתחילים: רצף אחד לצלב הצהוב'],
+  ['1.49', 'Yellow cross: true arrows', 'צלב צהוב: חצים נכונים'],
+  ['1.48', 'Icons at the top; a gear', 'סמלים למעלה; גלגל שיניים'],
+  ['1.47', 'A click when a layer turns', 'צליל כששכבה מסתובבת'],
   ['1.46', 'Small improvements inside', 'שיפורים קטנים מבפנים'],
   ['1.45', 'A Tutorial; small signs', 'הדרכה; סימנים קטנים'],
   ['1.44', 'Small improvements inside', 'שיפורים קטנים מבפנים'],

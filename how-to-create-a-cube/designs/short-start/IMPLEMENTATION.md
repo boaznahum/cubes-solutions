@@ -6,8 +6,8 @@ The design: [`DESIGN.md`](DESIGN.md). The Designer writes the texts, infra the s
 
 1. **Done:** `rules/start/`: `all.md`, `app.md`, `guide.md`, `video.md`, `qa.md`, `manager.md`, `infra.md`, `designer.md`, `auditor.md`, `planner.md`, `watcher.md`. Each QA, infra and the manager read the page of their role once and say what is missing.
 2. **Done:** the skills `manager`, `sessions-watcher`, `video-server`, `usage`, `cube` (`tools/designer/split_skills.py` moved the text; no line got lost).
-3. **`HOW-TO-MAKE-AN-APP.md`:** section 10, the story of the issues (17,500 characters), becomes a file of its own. Old text goes out where a newer rule replaces it: "When messages are blocked" still says to keep `talk.sh wait` running in the background, which Boaz ended on 2026-12-31; `rules/sessions.md`, too.
-4. **`tools/manager/STATE.md`:** one part "Now", written over. The notes of 28 to 31 December go out; git keeps them. **`QUESTIONS.md`:** only what is open; the rest in `tools/manager/ANSWERED.md`.
+3. **`HOW-TO-MAKE-AN-APP.md`:** section 10, the story of the issues (17,500 characters), is a file of its own, `how-to-create-a-cube/ISSUES.md`; the checks read it too. **Done** (1 January). **Done:** the old text about `talk.sh wait` is out, here and in `rules/sessions.md`.
+4. **Done** (2 January, `tools/cube-infra/split_manager_notes.py`). **`tools/manager/STATE.md`:** one part "Now", written over. The notes of 28 to 31 December go out; git keeps them. **`QUESTIONS.md`:** only what is open; the rest in `tools/manager/ANSWERED.md`.
 
 ## The scripts (infra)
 
@@ -70,7 +70,57 @@ What they read and need not (`tools/designer/start_look.py` shows it):
 - Guide and Video: old messages of the talks, 5,000 to 12,000, also through `talk.sh read`. For infra: `news` is enough at the start; `role.sh take` should not name `talk.sh read` any more.
 - Guide, App, Video: `role.sh take` left them on the old branch of the role, without the newest `main` ("unrelated histories", because the clone has little history): files were missing. For infra: `take` ends with the newest `main` in the branch.
 
+## During the work (1 January 2027, the session "Token saver")
+
+What costs most is not the start but a full context: in one piece of the manager's record 30 steps read 9.0 million tokens again and added 73,000 new ones. 292 notes in `runs/` since midnight: 242,000 tokens on average.
+
+| Changed | Before (since midnight) | Tested |
+| --- | --- | --- |
+| A clear request at 350,000 tokens, once (Boaz typed "350" to Q-046a), in place of 240,000 and 300,000. Sessions get fuller than before, so this one costs more tokens, not fewer | 56% of the notes over 240,000 | `talk_test.sh` |
+| The manager's hook says when its queue is empty: no `wake.sh take` then. Every ring stays as it was | 36 of 107 looks were empty, some of them because Boaz wrote | `wake_test.sh`. It also says when something waits: silence was read as "empty" (found by the comparison, repaired the same hour) |
+| The list of clear requests makes itself (`role.sh clears`); one message for each request, none for "cleared" | 103 requests for 10 clears | `talk_test.sh`; the real list has 8, the one written by hand had 9: the 3x3 guide was in it, and it has ended |
+| A restart (`resume`) prints one line; a new start, a `/clear` and a compaction print all | about 2,000 tokens each time (an estimate from the length of the texts) | `talk_test.sh`, not with a real role |
+| A rule changed: the hook shows the changed lines, or the command for them; designs are not named | 38 commits that changed rules or designs | by hand, in a small repository of its own |
+
+**The same small job, old files (`b16957fc`) and new (`3527baea`)** (`tools/cube-infra/compare_tokens.sh`): three managers each, Sonnet, medium, nine messages, a restart before each one, in a closed copy. The mean of three, and the lowest and highest:
+
+| | Old | New | |
+| --- | --- | --- | --- |
+| Tokens read again | 1,206,000 (960,000 to 1,624,000) | 656,000 (561,000 to 761,000) | -46% |
+| New tokens in the chat | 24,100 | 17,200 | -28% |
+| Written by the session | 8,200 | 3,900 | -53% |
+| Steps | 40 (35 to 50) | 26 (25 to 27) | -34% |
+| Cost at list prices | $0.30 (0.23 to 0.37) | $0.17 (0.14 to 0.23) | -42% |
+
+All six answered the three questions with a known answer rightly. The job is made of what was changed (clear requests, a ring for nothing, a changed rule, restarts), so a whole working day saves less. Three of each are few: the dearest new one cost as much as the cheapest old one.
+
+Not tested: a day of real work with these changes; the limit of 350,000. Compaction comes at about 367,000, soon after a request at 350,000: look whether memories are saved in time.
+
+**The manager's notes** (2 January, Boaz's yes). Every line still stands in one of the files; the script checked it. Not measured in a real session yet.
+
+| In characters | Before | After | Where the rest is |
+| --- | --- | --- | --- |
+| `STATE.md` | 16,900 | 1,800 | `HOW-TO-TALK.md` (read after a clear), `STATE-2026-12.md` (search it) |
+| `QUESTIONS.md` | 35,100 | 12,900, and read by `q.py`, one line for each item | `QUEUE-RULES.md` (read after a clear), `ANSWERED.md` (search it) |
+
+`tools/manager/q.py` lists, shows, adds and takes out; nobody edits the queue by hand. `start-size-check.py` now refuses a `STATE.md` over 4,000 characters and an answered item in the queue. Out of the talk rules, to the old notes: "`wake.sh wait` runs in the background" (no timers since 31 December).
+
+**The long rule files** (2 January; `tools/cube-infra/rule_reads.py` on ten saved pages of seven sessions, 1 and 2 January): of 189 calls none read a rule file whole. All calls that touched one gave about 5,000 of 60,000 tokens, other output of the same calls included. So `HOW-TO-MAKE-AN-APP.md` and `HOW-TO-MAKE-A-GUIDE.md` are not split. Not in these pages: a new cube, and the first minutes after a `/clear`.
+
+`tools/capabilities.py` in place of `CAPABILITIES.md` (28,800 characters): `open` shows what is missing in all apps in about 1,600 characters; `show`, `set` and `add` change a cell without reading the file. Test: `tools/capabilities_test.py`.
+
+**The issues at the start** (2 January, Boaz: "Why it reads its issues at all?"). Guide, App and Video read none at the start: their QA gives the number, and that one is read whole. The QA gets `role.sh issues` (`tools/issues.py`): one line each, `*` changed since its last look.
+
+| Open issues of | How many | All their texts, without comments | The list |
+| --- | --- | --- | --- |
+| 3x3 | 72 | 29,000 tokens | 320 |
+| Polaris | 74 | 32,000 | 660 |
+| Bandaged 3x3 | 73 | 28,000 | 300 |
+
+With the marked ones of a day about 1,100. Tests: `tools/issues_test.py`, `talk_test.sh`. Not seen yet in a real start of a team.
+
+Replaced, for Boaz to see: the two limits 240,000 and 300,000; "the manager puts the line under Clear requests in `QUESTIONS.md`" and "CLEARED: take its line out"; "read again those that are yours"; "look at its open issues" at the start, for Guide, App and Video; the App's and Guide's "label `working`", "`live-check` in the issue" (only the manager writes there, 1 January).
+
 ## Still open
 
-- The texts of points 3 and 4 (the Designer).
 - Points 2 to 5 of the scripts may come after the test; point 1 must be there before it.

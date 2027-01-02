@@ -45,8 +45,6 @@ def held_at(top, bottom, front, back, left, right):
     return {b: " ".join(w for w, c in (("top", top), ("bottom", bottom), ("front", front), ("back", back), ("left", left), ("right", right)) if c in b.split("-")) for b in AT}
 
 
-AT_WHITE = held_at("white", "yellow", "blue", "green", "red", "orange")
-AT_BLUE = held_at("blue", "green", "orange", "red", "yellow", "white")
 
 add = lambda a, b, k=1: tuple(x + k * y for x, y in zip(a, b))
 cross = lambda a, b: (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
@@ -177,7 +175,7 @@ def flat_side(sh, p, n, d, ox, oy, s):
             if BW and now != "grey":                    # the letter lies at the end of a long tile: arrows and numbers stand in its middle
                 at = tuple(1.04 * x - .04 * y for x, y in zip(ps[0], ps[-1]))
                 x, y = flat(tuple(n[i] * (1.5 + d) if n[i] else at[i] for i in range(3)), s)
-                sh.p.append(f'<text x="{ox + x:.1f}" y="{oy + y + .16 * s:.1f}" font-size="{.46 * s:.0f}" font-weight="700" fill="#000000" text-anchor="middle">{LETTER[now]}</text>')
+                sh.p.append(f'<text x="{ox + x:.1f}" y="{oy + y + (.22 if p.small else .2) * s:.1f}" font-size="{(.64 if p.small else .58) * s:.0f}" font-weight="700" fill="#000000" stroke="#ffffff" stroke-width="{.14 * s:.1f}" paint-order="stroke" data-letter="" text-anchor="middle">{LETTER[now]}</text>')
 
 
 def colour_of(p, colour, block):
@@ -191,6 +189,13 @@ def cube(sh, p, ox, oy, s):
 
 
 def draw(sh, p, ox, oy, s):
+    start = len(sh.p)
+    draw_all_of(sh, p, ox, oy, s)
+    if BW:                                              # letters lie over the arrows, with a white rim: no arrow hides a colour
+        sh.p[start:] = sorted(sh.p[start:], key=lambda x: "data-letter" in x)
+
+
+def draw_all_of(sh, p, ox, oy, s):
     for h in p.shadows:
         flat_side(sh, p, HIDDEN[h], OUT_BY, ox, oy, s)
     cube(sh, p, ox, oy, s)
@@ -234,8 +239,8 @@ def draw(sh, p, ox, oy, s):
         sh.purple([(ox + x, oy + y) for x, y in pts], .17 * s)
     for place, label in (p.numbers.items() if isinstance(p.numbers, dict) else p.numbers):
         x, y = flat(spot(p, place)[0] if isinstance(place, str) else place, s)
-        sh.p.append(f'<circle cx="{ox + x:.1f}" cy="{oy + y:.1f}" r="{(.31 if BW else .36) * s:.1f}" fill="{WHITE}" stroke="#1f1f1c" stroke-width="1.5"/>')
-        sh.p.append(f'<text x="{ox + x:.1f}" y="{oy + y + .17 * s:.1f}" font-size="{(.42 if BW else .48) * s:.0f}" font-weight="700" fill="#1f1f1c" text-anchor="middle">{label}</text>')
+        sh.p.append(f'<circle cx="{ox + x:.1f}" cy="{oy + y:.1f}" r="{.37 * s:.1f}" fill="{WHITE}" stroke="#1f1f1c" stroke-width="1.5"/>')
+        sh.p.append(f'<text x="{ox + x:.1f}" y="{oy + y + .19 * s:.1f}" font-size="{.54 * s:.0f}" font-weight="700" fill="#1f1f1c" text-anchor="middle">{label}</text>')
     sh.text(ox - 1.5 * s * C30 - .45 * s, oy + 1.5 * s * 1.75 + 2, "front", 13, cls="muted")
 
 
@@ -246,9 +251,13 @@ def lines_of(moves):
     return [" ".join(t[sum(size[:i]):sum(size[:i + 1])]) for i in range(k)]
 
 
+HIGH = 790                      # no picture for a computer is higher: its screen has 800
+
+
 def strip(name, label, panels, cols=2, go=None, big=38, tight=False):
     """Write NAME.svg and NAME-wide.svg. go: the moves between two panels, drawn at an arrow from the one to the other;
-    a list: the moves (and after | a word) between each two, all cubes from top to bottom.
+    a list: the moves (and after | a word) between each two, all cubes one after the other: from top to bottom on a phone,
+    two in a row on a computer, each with its arrow on its left.
     big: how large a cube is at most on a phone. tight: one file, no room beside the cube (cheat sheet). The words stand above the cube, or, beside a back that floats high, in the empty corner."""
     if len(sys.argv) > 1 and not any(a in name for a in sys.argv[1:]):
         return
@@ -256,29 +265,35 @@ def strip(name, label, panels, cols=2, go=None, big=38, tight=False):
     words = 26 * any(p.title for p in panels) + 19 * any(p.sub for p in panels)
     flow = isinstance(go, list)
     for wide in (False, True)[:1 if BW or tight else 2]:
-        file, wide = name + ("-wide" if wide else ""), wide and not flow
+        file, wide = name + ("-wide" if wide else ""), wide
         n = min(cols, len(panels)) if wide else 1
         rows = [range(k, min(k + n, len(panels))) for k in range(0, len(panels), n)]
         broad = max(r[0] + r[1] for r in rs)            # the widest panel sets the size of all cubes
-        s = min(34, (820 / n - 16 - (100 if go else 0)) / broad) if wide else min(big, 324 / broad)
+        s = min(34, (820 / n - 16 - (112 if flow else 100 if go else 0)) / broad) if wide else min(big, 324 / broad)
+        corner = [all(r[2] > 3 and r[0] < r[1] for r in (rs[k] for k in row)) for row in rows]
+        head = lambda c, s: 8 + (max(0, words - 1.6 * s + 4) if c else words)
+        high = lambda s: sum(head(c, s) + sum(max(rs[k][i] for k in row) for i in (2, 3)) * s + 12 for row, c in zip(rows, corner))
+        while wide and high(s) > HIGH:
+            s -= .1
         cw, gap = broad * s + 16, (112 if wide else 74) if go else 0
-        w = n * cw + (n - 1) * gap if wide else broad * s + 8 if tight else 340
+        fine = 13 if wide and not go and max(.47 * 14 * len(p.sub) for p in panels) > cw - 12 else 14        # long moves keep a gap to the next cube's
+        lead = gap if wide and flow else 0              # room for the arrow on the left of the first cube in a row
+        w = n * cw + (n - 1) * gap + lead if wide else broad * s + 8 if tight else 340
         sh, y = Sheet(), 0
-        for row in rows:
+        for row, corner_ in zip(rows, corner):
             up, down = (max(rs[k][i] for k in row) * s for i in (2, 3))
-            corner = all(r[2] > 3 and r[0] < r[1] for r in (rs[k] for k in row))
-            head = 8 + (max(0, words - 1.6 * s + 4) if corner else words)
+            top = head(corner_, s)
             for k in row:
                 p, r = panels[k], rs[k]
-                x = (k % n) * (cw + gap) + (w - cw) / 2 * (not wide)
+                x = lead + (k % n) * (cw + gap) + (w - cw) / 2 * (not wide)
                 mid = x + cw / 2
-                tx = mid + (r[0] - r[1]) * s / 2 - .9 * s * corner              # the middle of the words
+                tx = mid + (r[0] - r[1]) * s / 2 - .9 * s * corner_              # the middle of the words
                 tx = max(tx, x + 4 + max(.31 * 18 * len(p.title), .26 * 14 * len(p.sub)))      # not over the left edge
-                ox, oy = mid + (r[0] - r[1]) * s / 2, y + head + up
+                ox, oy = mid + (r[0] - r[1]) * s / 2, y + top + up
                 if p.title:
                     sh.text(tx, y + 22, p.title, 18, True, "ink mono" if p.mono else "ink")
                 if p.sub:
-                    sh.text(tx, y + 41, p.sub, 14, cls="muted")
+                    sh.text(tx, y + 41, p.sub, fine, cls="muted")
                 draw(sh, p, ox, oy, s)
                 if go and k:
                     seq, _, word = (go[k - 1] if flow else go).partition("|")
@@ -286,14 +301,15 @@ def strip(name, label, panels, cols=2, go=None, big=38, tight=False):
                     if wide:
                         cx = x - gap / 2
                         for i, l in enumerate(ls):
-                            sh.text(cx, oy - 18 - 23 * (len(ls) - 1 - i), l, 18, True, "ink mono")
+                            plain = flow and l == word
+                            sh.text(cx, oy - 18 - 23 * (len(ls) - 1 - i), l, 14 if plain else 18, not plain, "muted" if plain else "ink mono")
                         sh.go(cx - 30, oy, cx + 30, oy)
                     else:
                         cy = y - gap + 8
                         sh.go(56, cy, 56, cy + 54)
                         for i, l in enumerate(ls):
                             sh.text(82, cy + 33 + 23 * (i - (len(ls) - 1) / 2), l, 18, True, "ink mono", "start")
-            h = y + head + up + down + 12
+            h = y + top + up + down + 12
             y = h + (0 if wide else gap)
         sh.save(file + ".svg", w, h, label)
 
@@ -387,7 +403,7 @@ def fig_puzzle():
           [alone(WGR, "At home", WGR), alone(WGR, "Somewhere else", WGR, lying({WGR: YBO}))], 2)
     long, small = ((n, ps) for n, ps in (((0, 0, 1), YBR), ((1, 0, 0), "single")) for n, ps in [next((m, q) for _, m, q, b in M_tiles(s) if m == n and b == ps)])
     strip("tiles", "The solved cube with one long tile and one small tile outlined",
-          [P(s, "L = long tile, S = small tile", shadows=(), marks=[long, small], numbers=[(middle(*long), "L"), (middle(*small), "S")])], 1)
+          [P(s, "L = long tile", "S = small tile", shadows=(), marks=[long, small], numbers=[(middle(*long), "L"), (middle(*small), "S")])], 1)
     strip("hold", "The solved cube in its hold: white on top, blue in front, orange on the right; the left face is red, the back green, the bottom yellow",
           [P(s, shadows=("back", "bottom", "left"))], 1)
 
@@ -472,7 +488,7 @@ def fig_parts():
             P(M.move(now, f + turn), "Good", f"{M.COLOUR[f]} points {way[f]}", show=FRAME, shadows=(), arrows=[arm(M.move(now, f + turn), g) for g in "UFR"[:k + 1]])], 2)
     for part, seqs in M.PARTS.items():
         strip(f"part-{part}", "; ".join(f"{k}: {q.replace(chr(39), '&#39;')}" for k, q in enumerate(seqs, 1)),
-              [P(M.part_start(q), str(k), q, show=FRAME, shadows=(), pink=["single"]) for k, q in enumerate(seqs, 1)], 3)
+              [P(M.part_start(q), str(k), q, show=FRAME, shadows=(), pink=["single"]) for k, q in enumerate(seqs, 1)], 3 if len(seqs) < 9 else 5)
 
 
 def fig_sheet():
@@ -489,28 +505,10 @@ def way_of(name):
 
 
 def fig_rounds():
-    """What the loop and the top circle do, each in one picture."""
-    for nm, say in (("loop", "The loop: arrows from bottom front left to top front left, to bottom back right, to top back right, to top back left, and back to bottom front left. Bottom front right and bottom back left stay grey: they are not in it"), ("top", "The top circle: arrows from top front left to top back right, to top back left, and back to top front left")):
+    """What the loop and the top loop do, each in one picture."""
+    for nm, say in (("loop", "The loop: arrows from bottom front left to top front left, to bottom back right, to top back right, to top back left, and back to bottom front left. Bottom front right and bottom back left stay grey: they are not in it"), ("top", "The top loop: arrows from top front left to top back right, to top back left, and back to top front left")):
         ps = [x for x, _ in way_of(nm)]
-        strip(("bw-" if BW else "") + nm, say, [P(M.SOLVED, show=FRAME + ps, ways=way_of(nm), pink=ps, shadows=EVERY if nm == "loop" and not BW else (), hold="orange")], 1)
-
-
-def fig_turn_the_cube(pair):
-    """The corner lies where the loop doesn't come: the whole cube back to white on top, the loop twice, orange on top again."""
-    st = [lying({pair: WBR})]
-    for _ in range(2):
-        st.append(M.run(M.LAYER["loop"], st[-1]))       # held with white on top, its letters are the model's own
-    at = [where(x, pair) for x in st]
-    k = dict(pink=[pair], show=FRAME + [pair], shadows=LEFT_BACK)
-    loop = M.LAYER["loop"]
-    say = [f"{AT[at[0]]}, orange on top", *(f"{AT_WHITE[x]}, white on top" for x in at), f"{AT[at[2]]}, orange on top"]
-    does = ["x y", loop, loop, "y' x'"]
-    strip("into-loop", (f"The {pair} corner. Before: {say[0]}. " + " ".join(f"Do {m}. After: {s}." for m, s in zip(does, say[1:]))).replace("'", "&#39;"),
-          [P(st[0], "Before: " + AT[at[0]], "orange on top, not in the loop", hold="orange", whole=1, **k),
-           *(P(st[i], "After: " + AT_WHITE[at[i]], "white on top", cyan=[at[i + 1]], ways=[(at[i], at[i + 1])], **k) for i in (0, 1)),
-           P(st[2], "After: " + AT_WHITE[at[2]], "white on top", whole=-1, **k),
-           P(st[2], "After: " + AT[at[2]], "orange on top, in the loop", hold="orange", **k)],
-          go=["x y|the whole cube", loop, loop, "y' x'|the whole cube"])
+        strip(("bw-" if BW else "") + nm, say, [P(M.SOLVED, show=FRAME + ps, ways=way_of(nm), pink=ps, shadows=EVERY if nm == "loop" else LEFT_BACK, hold="orange")], 1)
 
 
 # Steps 2.1 to 2.4: the corner, what carries it round, where it stops, what brings it home from there.
@@ -529,36 +527,42 @@ def now(step):
     return [(f"now-{step}-{i}", *row) for i, row in enumerate(rows, 1)] + [(f"p{step}-goal" if step < 5 else "goal-3", pair, None, None)]
 
 
+def times(step):
+    """{place: how many times to do the loop (or the top loop) until a corner from there is at the home gate, or home}."""
+    _, nm, goal, _ = GO_HOME[step]
+    goes, out, x = dict(way_of(nm)), {goal: 0}, goal
+    back = {y: x for x, y in goes.items()}
+    while back[x] != goal:
+        out[back[x]], x = out[x] + 1, back[x]
+    return out
+
+
 def fig_now():
     k = dict(show=FRAME + [YGR], pink=[YGR], shadows=LEFT_BACK, hold="orange")
-    strip("sub-goals-1", f"The three goals of step 2.1: the {YGR} corner is in the loop, at one of the five places with a blue outline; then it is {AT[WGO]}, the temporary destination; then it is home, {AT[YGR]}",
-          [P(M.SOLVED, "Sub-goal 1: in the loop", "at one of these five places", cyan=[x for x, _ in way_of("loop")], shadows=LEFT_BACK, hold="orange", show=FRAME),
-           P(lying({YGR: WGO}), "Sub-goal 2", "temporary: " + AT[WGO], **k),
-           P(M.SOLVED, "Main goal", "home: " + AT[YGR], **k)], 3)
+    strip("sub-goals-1", f"Step 2.1: the {YGR} corner is at its home gate, {AT[WGO]}; then it is home, {AT[YGR]}",
+          [P(lying({YGR: WGO}), "The home gate", AT[WGO], **k), P(M.SOLVED, "Home", AT[YGR], **k)], 2)
+    strip("straight", f"Orange on top, before {M.LAYER['straight'].replace(chr(39), '&#39;')}: the {YGR} corner goes from {AT[WBR]} to {AT[YGR]}",
+          [P(lying({YGR: WBR}), cyan=[YGR], ways=[(WBR, YGR)], **k)], 1)
     k = dict(show=FRAME + [WBR, YGR], pink=[WBR], shadows=LEFT_BACK, hold="orange")
-    strip("sub-goals-2", f"The two goals of step 2.2: the {WBR} corner is {AT[WGR]}, the temporary destination; then it is home, {AT[WBR]}",
-          [P(lying({YGR: YGR, WBR: WGR}), "Sub-goal", "temporary: " + AT[WGR], **k), P(M.SOLVED, "Main goal", "home: " + AT[WBR], **k)], 2)
-    st, k = [lying({YGR: YGR, WBR: WGR}), M.SOLVED], {**k, "hold": "blue"}      # home with the loop: the whole cube turned so that its home is in the loop
-    strip("loop-home", f"The {WBR} corner. Before: {AT[WGR]}, orange on top. Do y&#39; x&#39;. After: {AT_BLUE[WGR]}, blue on top. "
-          f"Do {M.LAYER['loop']}. After: {AT_BLUE[WBR]}, blue on top. Do x y. After: {AT[WBR]}, orange on top.".replace("'", "&#39;"),
-          [P(st[0], "Before: " + AT[WGR], "orange on top", whole=-1, **{**k, "hold": "orange"}),
-           P(st[0], "After: " + AT_BLUE[WGR], "blue on top", cyan=[WBR], ways=[(WGR, WBR)], **k),
-           P(st[1], "After: " + AT_BLUE[WBR], "blue on top", whole=1, **k),
-           P(st[1], "After: " + AT[WBR], "orange on top, home", **{**k, "hold": "orange"})],
-          go=["y' x'|the whole cube", M.LAYER["loop"], "x y|the whole cube"])
+    strip("sub-goals-2", f"Step 2.2: the {WBR} corner is at its home gate, {AT[WGR]}; then it is home, {AT[WBR]}",
+          [P(lying({YGR: YGR, WBR: WGR}), "The home gate", AT[WGR], **k), P(M.SOLVED, "Home", AT[WBR], **k)], 2)
     home = [YGR, WBR, YBR]
     k = dict(show=FRAME + [WGR, *home], pink=[WGR], shadows=LEFT_BACK, hold="orange")
-    strip("sub-goals-4", f"The two goals of step 2.4: the {WGR} corner is {AT[YGO]}, the temporary destination; then it is home, {AT[WGR]}",
-          [P(lying({**{b: b for b in home}, WGR: YGO}), "Sub-goal", "temporary: " + AT[YGO], **k), P(M.SOLVED, "Main goal", "home: " + AT[WGR], **k)], 2)
-    for step, (pair, *_) in GO_HOME.items():
+    strip("sub-goals-4", f"Step 2.4: the {WGR} corner is at its home gate, {AT[YGO]}; then it is home, {AT[WGR]}",
+          [P(lying({**{b: b for b in home}, WGR: YGO}), "The home gate", AT[YGO], **k), P(M.SOLVED, "Home", AT[WGR], **k)], 2)
+    for step, (pair, nm, goal, last) in GO_HOME.items():
         home = [GO_HOME[k][0] for k in range(1, step)]
-        for name, x, nm, y in now(step)[:-1]:
+        n = times(step)                                 # one picture for all places (Boaz, 1 January: "highlight the all places in the loop and put number distance from home gate this is the number of times to play the loop")
+        strip(f"times-{step}", f"Step {'2.' + str(step) if step < 5 else '3'}, how many times to do the {'loop' if nm == 'loop' else 'top loop'}: " + ", ".join(f"{AT[x]} {k}" for x, k in n.items()),
+              [P(M.SOLVED, show=FRAME + home, pink=[x for x in n if x != goal], cyan=[goal], numbers={x: str(k) for x, k in n.items()}, shadows=LEFT_BACK, hold="orange")], 1)
+        if last:                                        # the last move home
+            name, x, nm, y = now(step)[-2]
             strip(name, f"Orange on top, before {M.LAYER[nm].replace(chr(39), '&#39;')}: the {pair} corner goes from {AT[x]} to {AT[y]}",
-                  [P(lying({**{b: b for b in home}, pair: x}), show=FRAME + [pair, *home] if step < 5 else None, pink=[pair], cyan=[y], ways=[(x, y)], shadows=LEFT_BACK, hold="orange")], 1)
+                  [P(lying({**{b: b for b in home}, pair: x}), show=FRAME + [pair, *home], pink=[pair], cyan=[y], ways=[(x, y)], shadows=LEFT_BACK, hold="orange")], 1)
+
 
 def fig_layer():
     """Steps 2 and 3: the loop, the parts of the bottom layer, the top."""
-    a, b, c, d = M.LAYER_ORDER
     fig_rounds()
     home = []
     for k, pair in enumerate(M.LAYER_ORDER, 1):
@@ -566,13 +570,12 @@ def fig_layer():
         strip(f"p{k}-goal", f"The {pair} corner is home, {AT[pair]}" + (", with those before it" if k > 1 else ""),
               [P(M.SOLVED, show=FRAME + home, pink=[pair], shadows=EVERY, hold="orange")], 1)
     L = M.LAYER
-    fig_turn_the_cube(a)
     fig_now()
 
 
 def fig_turns():
     """Every sequence turn by turn, one pair outlined."""
-    for nm, pair, at in (("loop", WGR, WGR), ("back", YGR, WGO), ("front", WBR, WGR), ("top", WGO, YGO), ("swap", WGR, YGO)):
+    for nm, pair, at in (("loop", WGR, WGR), ("straight", YGR, WBR), ("back", YGR, WGO), ("front", WBR, WGR), ("top", WGO, YGO), ("swap", WGR, YGO)):
         t = M.LAYER[nm].split()
         h = 6 if len(t) > 8 else 9
         k = dict(pink=[pair], show=FRAME + [pair])
@@ -595,6 +598,15 @@ def fig_bw():
     fig_rounds()
     strip("bw-goal-1", "The goal of step 1: every tile lies as on the solved cube; the centres and the single corner have letters, the other corners are grey", [goal_panel(1)], 1)
     fig_sheet()
+    for step, (_, nm, goal, _) in GO_HOME.items():      # how many times to do the loop, as in the guide (Boaz, 1 January: "Add the number pictures to the cheat sheets")
+        n = times(step)
+        strip(f"bw-times-{step}", f"Step {'2.' + str(step) if step < 5 else '3'}, how many times to do the {'loop' if nm == 'loop' else 'top loop'}: " + ", ".join(f"{AT[x]} {k}" for x, k in n.items()),
+              [P(M.SOLVED, show=FRAME + [GO_HOME[k][0] for k in range(1, step)], pink=[x for x in n if x != goal], cyan=[goal], numbers={x: str(k) for x, k in n.items()}, shadows=LEFT_BACK, hold="orange")], 1)
+    for step in (k for k, g in GO_HOME.items() if g[3]):      # the last move, from the home gate home
+        pair = GO_HOME[step][0]
+        _, x, nm, y = now(step)[-2]
+        strip(f"bw-home-{step}", f"Orange on top, before {M.LAYER[nm].replace(chr(39), '&#39;')}: the {pair} corner goes from {AT[x]} to {AT[y]}",
+              [P(lying({**{GO_HOME[k][0]: GO_HOME[k][0] for k in range(1, step)}, pair: x}), show=FRAME + [GO_HOME[k][0] for k in range(1, step + 1)], pink=[pair], cyan=[y], ways=[(x, y)], shadows=LEFT_BACK, hold="orange")], 1)
     BW = False
 
 

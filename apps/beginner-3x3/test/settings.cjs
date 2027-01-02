@@ -10,7 +10,7 @@ const { open } = require('./site.cjs'), { devices } = require('playwright'), pat
   await Promise.all([[390, 664, 'en'], [320, 568, 'he'], [740, 340, 'en']].map(async ([width, height, lang]) => { const p = await site.page('', { ...devices['iPhone 13'], viewport: { width, height }, deviceScaleFactor: 2 }), name = `${width} ${lang}`, shot = k => out && p.screenshot({ path: path.join(out, `signs-${width}-${k}.png`) });
     try {
       if (lang === 'he') await p.click('#lang'); await at(p, '#ready=c06&step=3'); ok(!await signs(p), `${name}: no signs in Step 3`);
-      for (const [k, step] of [['4a', '4a.1'], ['4b', '4b.2'], ['5', '5'], ['6', '6.1']]) { await at(p, `#ready=c06&step=${step}`); ok(await signs(p) > 40, `${name}: signs in Step ${k}`); await shot(k); }
+      for (const [k, step] of [['4a', '4a.1'], ['4b', '4b.2'], ['5', '5'], ['6', '6.1']]) { await at(p, `#ready=${k === '6' ? 'c07' : 'c06'}&step=${step}`); ok(await signs(p) > 40, `${name}: signs in Step ${k}`); await shot(k); }
       await flip(p); ok(!await signs(p), `${name}: off at once`); await p.reload(); await p.waitForSelector('#guide:not([hidden])'); await p.waitForTimeout(900); ok(!await signs(p), `${name}: off after a reload`); await flip(p); ok(await signs(p) > 40, `${name}: on again`);
       if (width === 390) { await p.click('#sound'); await p.evaluate(() => { location.hash = '#ready=c06&step=4a'; }); await p.waitForTimeout(500); ok(/a tick is right/.test(await said(p)), `${name}: Step 4 explains them`); await flip(p); await p.evaluate(() => { location.hash = '#ready=c06&step=4'; }); await p.waitForTimeout(500); ok(!/a tick is right/.test(await said(p)), `${name}: off: not explained`); }
       ok(!p.errors.length, `${name}: no error ${p.errors.join(' ')}`);

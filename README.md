@@ -12,6 +12,7 @@ Everything for the website lives in `guides/`, so other things can sit next to i
 | Puzzle | Folder | Page |
 | --- | --- | --- |
 | 2x2 Cube: Beginner's Method | [`guides/2x2/`](guides/2x2/) | [page](https://boaznahum.github.io/cubes-solutions/guides/2x2/) |
+| 2x2x3 Tower Cube: Beginner's Method | [`guides/2x2x3/`](guides/2x2x3/) | [page](https://boaznahum.github.io/cubes-solutions/guides/2x2x3/) |
 | 3x3 Cube: Beginner's Method (Layer by Layer) | [`guides/beginner-3x3/`](guides/beginner-3x3/) | [page](https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/) |
 | 3x3 Octahedron | [`guides/3x3-octahedron/`](guides/3x3-octahedron/) | [page](https://boaznahum.github.io/cubes-solutions/guides/3x3-octahedron/) |
 | Bandaged 5x5 | [`guides/bandaged-5x5/`](guides/bandaged-5x5/) | [page](https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/) |
@@ -51,6 +52,7 @@ apps/                       web pages that do something with a guide
   PROMPT-beginner-3x3-app.md  how the 3x3 app began (history; a new app: the skill cube)
   PROMPT-beginner-3x3-simple-rules.md  for the same session: the simple rules (2026-12-25)
   2x2/                      reads a 2x2 from six photos and guides to the solved cube (see its README)
+  2x2x3/                    reads a 2x2x3 from six photos and guides to the solved cube (see its README)
   beginner-3x3/             reads a 3x3 from six photos and guides to the solved cube (see its README)
   bandaged-5x5-step2/       reads a bandaged 5x5 from six photos and guides through all steps, from a full scramble (see its README)
   skewb/                    reads a Skewb from six photos and guides to the solved one (see its README)
@@ -101,6 +103,7 @@ cd guides/polaris-cube && python3 model.py && python3 figures.py     # flat draw
 cd guides/void-cube && python3 model.py && python3 figures.py
 cd guides/beginner-3x3 && python3 model.py && python3 ../../tools/beginner-3x3/real3d_guide.py   # not figures.py: it puts the flat cubes back
 cd guides/2x2 && python3 model.py && python3 ../../tools/2x2/real3d_guide.py   # not figures.py: it puts the drawn cubes back
+cd guides/2x2x3 && python3 model.py && python3 figures.py && python3 ../../tools/2x2x3/bw_sheet.py
 cd guides/void-cube-pyraminx && python3 model.py && python3 figures.py
 cd guides/skewb && python3 model.py && python3 figures.py
 cd guides/shengshou-five-axis-5x5 && python3 model.py && python3 figures.py

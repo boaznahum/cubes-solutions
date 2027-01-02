@@ -1,0 +1,48 @@
+# The goal: every cube finished, app, guide and videos
+
+Boaz, 2 January 2027, to the manager: "You job is to make all teams done why every time I get new list of open items the goal is all cubes video app and guide". "No more then two teams working". "You don't stop tests running". "Leave the 1 hour timer permanently to do this housekeeping". "Stop ask me about cost just do it".
+
+## The finish line
+
+Fixed on 2 January 2027. **It gets shorter, never longer:** something new that a team finds goes in an issue and waits for the next round; only a fault that breaks a live page, or Boaz's own word, adds a line here. A line is done when it is on the site, or the film in Drive, with the QA's yes: then `[x]` and the version.
+
+In this order, at most two teams at work (infra counts as one while it works):
+
+1. **Bicube 3x3**
+   - [x] app 1.3: the loop lesson, the picture after the background (live, 2 January)
+   - [ ] "Launch position", "עמדת זינוק" (#316) in the text, then also its voice clips
+   - [ ] the films with a voice (#252, #253), logo and descriptions (#216, #264)
+2. **2x2x3**
+   - [ ] app: the voice (#308); photos in uneven light (#311); the picture after the background
+   - [ ] the films with a voice, with the drawn cube (#310)
+3. **Skewb**
+   - [ ] the films with a voice (#315)
+   - [ ] "Launch position" where there is such a place (#316)
+4. **3x3**
+   - [ ] app: the lock and the tick travel with the piece (#276), lessons on the page of the guiding (#250), #316
+   - [ ] guide: the picture with the numbers (#285)
+5. **Polaris**
+   - [ ] guide: the picture with the numbers (#285); app: the picture after the background, #316
+6. **2x2**
+   - [ ] app: the picture after the background, #316
+7. **Bandaged 5x5**
+   - [ ] app: the outlines to the last turn, checked (#280), #316
+
+**Only Boaz can do these; no team waits for them, and they don't keep a cube from being finished:** upload to YouTube, try a real phone, listen, photograph a puzzle (#309), close issues. They stand in his queue, once. "Play with the cube" (#279) is on his long-term list and not part of this goal.
+
+## Every hour (the scheduled task "Hourly housekeeping of the cube teams"), and at every ring
+
+1. `wake.sh take`; tick what is done here.
+2. Look once at each team at work. Stuck, or waiting for an answer that the files give: ring it with the answer. A running test is never stopped.
+3. **Done, or blocked: suspend it.** All its work goes on `main` first, also unfinished work, in a way that leaves the live page right (a new file that nothing loads yet, or behind a switch that is off; the QA says so). Check that `git diff --stat origin/main...origin/claude/role-ID` is empty, then `archive_session` and `role.sh free`. It starts again from its memory as a new session, or with `unarchive_session`.
+4. Fewer than two teams at work: open the next QA from the list, with its lines from here.
+5. Money: see below.
+6. Nothing changed: end the turn with one line. Boaz hears what is finished, not a new list of what is open.
+
+## Money
+
+Boaz, 2 January 2027: "Stop ask me about cost just do it and add a category to queue "money", you approve qa request and add check balance at google and add to the queue the fact that used balance if you can".
+
+- A QA asks the manager before a paid job: what, how many characters, the price. The manager says yes at once when it belongs to a line above, and the clips don't exist yet. Boaz isn't asked.
+- After the job: one line in the queue, `q.py add money "[Cube] what, characters, price"`, and what Google's account shows, if it can be read. The tools speak only with `PAID_VOICE=CUBE:CHARACTERS` before the command: the manager gives the QA that number with the yes. Each run writes its line in the ledger by itself: `python3 tools/paid_voice.py month`. A test never speaks with the paid voice.
+- Still his own yes: deleting, closing an issue, YouTube.

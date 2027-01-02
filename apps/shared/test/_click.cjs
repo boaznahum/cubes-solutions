@@ -1,0 +1,52 @@
+// The sound of a turning layer (#274, ../click.js) and its switch with the list (../settings.js), on a page of its own with the real menu: what is played is counted at the AudioContext.
+//   NODE_PATH=$(npm root -g) node apps/shared/test/_click.cjs [OUTDIR for pictures]
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), { serve } = require('./cubes.cjs'), out = process.argv[2], NINE = ['soft1', 'soft', 'soft2', 'soft3', 'soft4', 'soft5', 'soft6', 'soft7', 'soft8'];
+let bad = 0; const ok = (is, what) => { if (!is) bad++; console.log(`${is ? 'ok' : 'WRONG'}: ${what}`); };
+const PAGE = first => `<!DOCTYPE html><html lang="en"><meta name="viewport" content="width=device-width"><style>:root{--fg:#1a1a1a;--card:#fff;--line:#ddd;--muted:#666;--accent:#2266d0}body{font-family:sans-serif;margin:0}.home{padding:10px}button{font:inherit}</style>
+<body><p class="home"><a href="/">x</a></p><button id="tap">tap</button><script type="module">import { menu } from '/apps/shared/menu.js'; import { settings } from '/apps/shared/settings.js'; import { clicks, CLICK_AT, SOUNDS, tick } from '/apps/shared/click.js';
+const click = clicks(), set = settings('t', ${first}, name => changed.push(name)), changed = []; Object.assign(window, { click, set, changed, CLICK_AT, SOUNDS, tick }); document.getElementById('tap').onclick = () => click.unlock(); menu({ version: '1.0', guide: '/', code: 't', does: { en: 'x', he: 'x' }, notes: [['1.0', 'x', 'x']], settings: set }); window.there = true;</script>`;
+/** Counts: contexts, and each sound that begins, with its length (a click .2 s, the slide 2 s) and its stop. */
+const COUNT = () => { window.made = 0; window.played = []; const Real = window.AudioContext; window.AudioContext = class extends Real { constructor() { super(); window.made++; window.ctx = this; } createBufferSource() { const s = super.createBufferSource(), start = s.start.bind(s), stop = s.stop.bind(s), me = {}; s.start = (...a) => { me.long = s.buffer.duration; window.played.push(me); start(...a); }; s.stop = t => { if (t === undefined) me.broken = true; stop(t); }; return s; } }; };
+(async () => {
+  const s = await serve(path.join(__dirname, '../../..')), at = `http://localhost:${s.address().port}/`, b = await chromium.launch(); if (out) fs.mkdirSync(out, { recursive: true });
+  const page = async ({ first = '{ signs: true, sound: click }', before = COUNT, width = 390, height = 664, lang = 'en' } = {}) => {
+    const c = await b.newContext({ viewport: { width, height }, hasTouch: true, isMobile: true }), p = await c.newPage(); p.errors = []; p.on('pageerror', e => p.errors.push(e.message));
+    await p.route('**/click-page', r => r.fulfill({ contentType: 'text/html', body: PAGE(first).replace('lang="en"', lang === 'he' ? 'lang="he" dir="rtl"' : 'lang="en"') })); if (before) await p.addInitScript(before); p.open = async () => { await p.goto(`${at}click-page`); await p.waitForFunction(() => window.there); }; await p.open(); return p;
+  };
+  const list = async p => { await p.click('#menuBtn'); await p.click('#menu [data-part=settings]'); }, count = p => p.evaluate(() => played.length), SOUND = '#menu [data-set=sound]', LIST = '#menu [data-list=sound]', pick = id => `${LIST} [data-choice=${id}]`, wait = p => p.waitForTimeout(150);
+  const jobs = {
+    async 'a new reader'() {
+      const p = await page(); ok(await p.evaluate(() => set.now.sound && set.chosen.sound === 'soft1' && made === 0), 'on, with soft1, and no AudioContext before the first tap');
+      await p.evaluate(() => { click.slide(300); click.click(); }); ok(await count(p) === 0, 'before the first tap: nothing, no error'); await p.click('#tap'); await wait(p); ok(await p.evaluate(() => made === 1 && ctx.state === 'running' && !played.length), 'the first tap makes one, silently');
+      await p.evaluate(() => { for (let i = 0; i < 7; i++) { click.slide(300); click.click(i > 3); } }); ok(await count(p) === 7 && await p.evaluate(() => made === 1 && played.every(x => x.long < .3)), 'seven turns: seven clicks, no slide of soft1');
+      await p.evaluate(() => ctx.suspend()); await p.evaluate(() => click.click()); ok(await count(p) === 7, 'asleep in the background: nothing is kept for later'); await p.mouse.click(300, 400); await wait(p); ok(await p.evaluate(() => ctx.state === 'running'), 'any next tap wakes it'); ok(!p.errors.length, `no error ${p.errors}`); await p.context().close();
+    },
+    async 'each of the nine'() {
+      const p = await page(); await list(p); ok((await p.locator(`${LIST} button`).evaluateAll(l => l.map(x => x.dataset.choice))).join() === NINE.join(), 'nine, in the order of the design');
+      for (const [i, id] of NINE.entries()) { await p.click(pick(id)); await wait(p); ok(await count(p) === i + 1 && await p.locator(`${LIST} [aria-checked=true]`).count() === 1 && await p.getAttribute(pick(id), 'aria-checked') === 'true', `${id}: a tap plays it once and marks only it, the settings stay open`); }
+      await p.click(pick('soft3')); await p.open(); ok(await p.evaluate(() => set.chosen.sound) === 'soft3', 'after a reload it is still chosen');
+      await list(p); await p.click(SOUND); ok(await p.evaluate(() => !set.now.sound) && await p.locator(LIST).isHidden(), 'off: no list'); const n = await count(p); await p.evaluate(() => { click.unlock(); click.slide(300); click.click(); }); ok(await count(p) === n, 'off: no sound');
+      await p.open(); await p.click('#tap'); await p.evaluate(() => click.click()); ok(await p.evaluate(() => !set.now.sound && made === 0 && !played.length), 'off after a reload too, and no AudioContext is made'); await list(p); ok(await p.locator(LIST).isHidden(), 'still no list');
+      await p.click(SOUND); await wait(p); ok(await p.locator(LIST).isVisible() && await p.getAttribute(pick('soft3'), 'aria-checked') === 'true' && await count(p) === 1, 'on again: the list, the same choice, heard once'); ok(await p.evaluate(() => set.now.signs), 'the signs are as they were');
+      await p.evaluate(() => localStorage.setItem('t-set-sound-choice', 'speed')); await p.open(); ok(await p.evaluate(() => set.chosen.sound) === 'soft1', 'something unknown is kept: soft1'); ok(!p.errors.length, `no error ${p.errors}`); await p.context().close();
+    },
+    async 'the slide of soft6'() {
+      const p = await page(); await list(p); await p.click(pick('soft6')); await wait(p); const n = await count(p); await p.evaluate(() => click.slide(600)); ok(await p.evaluate(i => played.length === i + 1 && played[i].long === 2, n), 'the slide begins with the turn');
+      await p.evaluate(() => click.stop()); ok(await p.evaluate(i => played.length === i + 1 && played[i].broken, n), 'a turn that is broken off: the slide stops, no click'); await p.evaluate(() => { click.slide(600); click.click(); }); ok(await p.evaluate(i => played.length === i + 3 && played[i + 2].long < .3, n), 'the next turn: slide and click'); ok(!p.errors.length, `no error ${p.errors}`); await p.context().close();
+    },
+    async 'no sound here'() {
+      for (const [what, before] of [['no AudioContext', () => { delete window.AudioContext; delete window.webkitAudioContext; }], ['one that refuses', () => { window.AudioContext = class { constructor() { throw new Error('no'); } }; }], ['nothing kept', () => { Object.defineProperty(window, 'localStorage', { get() { throw new Error('not allowed'); } }); }]]) {
+        const p = await page({ before }); await p.click('#tap'); await p.evaluate(() => { click.slide(300); click.click(); click.stop(); }); await list(p); await p.click(pick('soft4')); await wait(p); ok(await p.getAttribute(pick('soft4'), 'aria-checked') === 'true' && !p.errors.length, `${what}: all goes on, no error ${p.errors}`); await p.context().close();
+      }
+    },
+    async 'an app without signs'() { const p = await page({ first: '{ sound: click }' }); await list(p); ok(await p.locator('#menu .m-switch').count() === 1 && await p.locator(LIST).isVisible(), 'it has the gear, one switch and the list'); await p.context().close(); },
+    async 'the numbers'() { const p = await page(); const r = await p.evaluate(() => SOUNDS.map(x => { const a = tick(x, 1, 44100).data, c = tick(x, 2, 44100).data, top = d => d.reduce((m, v) => Math.max(m, Math.abs(v)), 0); return { id: x.id, top: top(a), differ: a.some((v, i) => Math.abs(v - c[i]) > .05), end: top(a.slice(-400)), ms: a.findIndex(v => Math.abs(v) > .4) / 44.1 }; })); for (const x of r) ok(Math.abs(x.top - .8) < .001 && x.differ && x.end < .02 && x.ms < 3, `${x.id}: as loud as the others, each click a little different, at once (${x.ms.toFixed(1)} ms), and it is over at its end`); ok(await p.evaluate(() => CLICK_AT) === .94, 'CLICK_AT'); await p.context().close(); },
+  };
+  for (const [width, height] of [[390, 664], [320, 568], [844, 390]]) for (const lang of ['en', 'he']) jobs[`${width}x${height} ${lang}`] = async () => {
+    const p = await page({ width, height, lang }); await list(p); const r = await p.evaluate(l => { const m = document.getElementById('menu'), box = m.getBoundingClientRect(); return [...document.querySelectorAll(`${l} button`)].map(x => { x.scrollIntoView({ block: 'nearest' }); const q = x.getBoundingClientRect(), t = x.querySelector('span'); return q.height >= 48 && q.top >= box.top - 1 && q.bottom <= box.bottom + 1 && q.left >= box.left - 1 && q.right <= box.right + 1 && box.bottom <= innerHeight && t.getClientRects().length === 1 && document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2)?.closest('button') === x; }); }, LIST);
+    ok(r.length === 9 && r.every(Boolean), `${width}x${height} ${lang}: all nine are reached, 48 pixels high, one line, inside the menu ${r.map(Number).join('')}`); ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}x${height} ${lang}: nothing leaves the screen`);
+    if (out) { await p.evaluate(() => { document.getElementById('menu').scrollTop = 0; }); await p.screenshot({ path: path.join(out, `click-${width}-${lang}.png`) }); } await p.context().close();
+  };
+  const todo = Object.entries(jobs); await Promise.all([0, 1, 2].map(async () => { while (todo.length) { const [name, f] = todo.shift(); await f().catch(e => { bad++; console.log(`WRONG: ${name}: ${e.message.split('\n')[0]}`); }); } }));
+  await b.close(); s.close(); console.log(bad ? `WRONG: ${bad}` : 'all right'); process.exit(bad ? 1 : 0);
+})();

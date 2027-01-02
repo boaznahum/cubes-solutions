@@ -1,6 +1,6 @@
 // The lessons of the Tutorial: every turn possible, every sentence true where a place or a free face is named, and the tables of the guide's sequences.   node test/lessons.mjs
 import { SOLVED } from './_solved.mjs';
-import { LAYER, PARTS, TO_ORANGE, engine, free, pointsAt, singleOf } from '../src/engine.js';
+import { LAYER, PAIRS, PARTS, TO_ORANGE, engine, free, pointsAt, singleOf } from '../src/engine.js';
 import { dimmed, marks, page } from '../src/guide.js';
 import { CIRCLE, LESSONS, LOOP, MOVES, idOf, lesson } from '../src/lesson.js';
 import { cubeAt } from '../src/parts.js';
@@ -24,4 +24,11 @@ ok(free(c('puzzle', 'find')).every(f => singleOf(c('puzzle', 'find')).some(id =>
 const ready = c('shape', 'ready'); ok(E.homeShape(ready) && !ready.solved() && ['U', 'F', 'R'].map(f => pointsAt(ready, f)).join('') === 'LDB', 'the shape is right, the corners are mixed');
 const no = c('shape', 'not', 0); ok(!E.homeShape(no) && ['U', 'F', 'R'].map(f => pointsAt(no, f)).join('') === 'LDB' && marks(at('shape', 'not'), no, E, 0, 0).length > 0 && E.homeShape(c('shape', 'not', 3)), 'not right yet, then right');
 ok(singleOf(c('loop', 'hold', 0)).slice().sort().join() === singleOf(c('loop', 'hold', 2)).slice().sort().join(), 'the single corner stays'); ok(MOVES.every(m => at('moves', idOf(m))), 'every turn has its page');
+// the loop: in the sentence about it, and in each picture between its first turn and its last, every corner that it moves has a pink outline, and no other piece (#3); before and after, only the one that the page follows
+for (const [n, id, many] of [['loop', 'loop', 5], ['circle', 'circle', 3]]) for (const p of L[n].filter(p => p.id.startsWith(id))) {
+  const end = cubeAt(p), names = PAIRS.filter(q => E.whereIs(p.before, q) !== E.whereIs(end, q)), pink = (c, k, line, turning) => marks(p, c, E, k, line, turning).filter(m => m.colour === 'orange').map(m => [...m.ids].sort().join()).sort().join(' '), want = (c, l) => l.map(q => [...E.pairAt(c, q)].sort().join()).sort().join(' ');
+  ok(names.length === many && p.says.some((_, k) => pink(p.before, 0, k) === want(p.before, names)), `${n} ${p.id}: ${names.length} corners move, the sentence about the loop outlines them`);
+  for (let k = 0; k < p.moves.length; k++) ok(pink(cubeAt(p, k), k, -1, true) === want(cubeAt(p, k), names), `${n} ${p.id}: all outlined in turn ${k + 1}`);
+  ok(pink(p.before, 0, -1).split(' ').length === 1 && pink(end, p.moves.length, -1).split(' ').length === 1, `${n} ${p.id}: one corner before and after`);
+}
 console.log(bad ? `${bad} of ${count} wrong` : `ok  ${LESSONS.length} lessons, ${Object.values(L).flat().length} pages, ${count} checks`); process.exit(bad ? 1 : 0);

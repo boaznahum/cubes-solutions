@@ -17,18 +17,24 @@ wait 1
 text The white centre points left, the blue one down,|the orange one to the back.
 outline tile top white centre, front blue centre, right orange centre
 wait 1
-text The single corner has the only small tiles that you see.|All other tiles in front are long. Their colour doesn't matter: grey.
+text The single corner lies in the middle, where the three faces meet.|It has the only small tiles that you see.
+outline single corner
+wait 0.5
+text All other tiles in front are long. Their colour doesn't matter: grey.
 outline single corner
 wait 1
 text Left, back and bottom you don't have to look at.|When these three faces are right, the others are right too.
 outline none
 wait 0.5
 
-title Before you start
+title The story of step 1
 text
 show solve
 wait 1
 text Here is our mixed cube.
+text Four pieces go to their places, one after the other:|three centres, and then the single corner.
+outline tile top white centre, front blue centre, right orange centre
+wait 1
 text Only the faces at the single corner can turn.|A face doesn't turn? Try the faces at this corner.
 outline single corner
 wait 1
@@ -36,7 +42,7 @@ text The centre of a face is the long tile in its middle.|It points to the edge 
 outline tile top white centre, front blue centre, right orange centre
 wait 1
 
-title Step 1.1: white
+title Step 1.1: the white centre
 text We need the back too, so it floats beside the cube.
 during shadows back
 text Now: the white centre points another way.|The goal: it points left.
@@ -50,7 +56,7 @@ wait 0.5
 text White doesn't turn? Turn another face, until white turns.|Three turns are always enough.
 wait 0.5
 
-title Step 1.2: blue
+title Step 1.2: the blue centre
 text From now on, don't turn white.
 outline none
 text The goal: the blue centre points down.
@@ -71,7 +77,7 @@ text Blue points down, and white still points left.
 outline tile front blue centre, top white centre
 wait 0.5
 
-title Step 1.3: orange
+title Step 1.3: the orange centre
 text From now on, don't turn white and blue.
 outline none
 text The goal: the orange centre points to the back.
@@ -83,16 +89,19 @@ outline tile right orange centre
 wait 0.5
 text Orange doesn't turn? Turn green, until orange turns.
 wait 0.5
+text The single corner is not in its place yet.|That is right: step 1.4 brings it.
+outline single corner
+wait 1
 
-title Step 1.4: the last moves
-text The three centres are right.|Now only ten cubes are possible, and one of them is ready.
+title Step 1.4: the single corner
+text The three centres are right. Now the single corner goes|to its place: on top, in front, on the right.
 outline tile top white centre, front blue centre, right orange centre
 wait 0.5
-text Ours isn't ready. Look where the single corner is.
+text Is it there already? Then the cube is ready. Ours is not.|Look where the single corner is.
 outline single corner
 wait 1
 cases last
-text These are the nine others. Find yours:|look first where the single corner is.
+text Then your cube is one of these nine. Find yours:|look first where the single corner is.
 wait 2
 cases last 3
 text Ours is number 3.
@@ -103,7 +112,7 @@ outline single corner
 speed 1.2
 do U R U' B' R'
 same solve_step1
-text Only three small tiles in front, all at the single corner.|White left, blue down, orange to the back: step 1 is finished.
+text The single corner is in its place: only three small tiles in front.|White left, blue down, orange to the back: step 1 is finished.
 outline single corner
 wait 1.5
 
@@ -127,7 +136,7 @@ cases off
 speed 1
 text Like this.
 do U F R U' R'
-text It is ready. Skip steps 1.3 and 1.4.
+text These moves brought the single corner to its place too.|The cube is ready. Skip steps 1.3 and 1.4.
 outline single corner
 wait 1
 
@@ -146,7 +155,7 @@ wait 1
 cases off
 text Here three turns are enough.
 do F R' F'
-text Ready too. Step 1 is finished.
+text The single corner is in its place, and the cube is ready.|Step 1 is finished.
 outline single corner
 wait 1
 text Next: the new hold, and the loop.

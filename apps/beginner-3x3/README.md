@@ -6,7 +6,7 @@ A web page: six photos of a 3x3 in (or one entered by hand, a scrambled or a rea
 | --- | --- |
 | `src/engine.js` | **the solution**: the guide's six steps and nothing else. The app and the stress test both use it. It gets no cube that it can turn |
 | `src/page.js` | reads the 32 cases from the guide's page itself (its `data-case` marks, put there by `tools/beginner-3x3/marks.py`), so changed moves are followed at once |
-| `src/simple.js` | the beginner mode, one sequence for one job: nothing is turned on the back in the white cross (the whole cube turns first); white corners are taken down only at the front right; the yellow cross has the sequence of the line for the dot, the L and the line |
+| `src/simple.js` | the beginner mode, one sequence for one job: nothing is turned on the back in the white cross (the whole cube turns first); white corners are taken down only at the front right; the yellow cross has one sequence, that of the L, for the dot, the line and the L (#278) |
 | `src/look.js` | how the real cube looks, a copy of `guides/beginner-3x3/look.json`: `node build/look.mjs` writes it, `--check` compares |
 | `src/recipe.js` | a mark of each step's words; if they change, a check fails until someone has looked at `engine.js` |
 | `src/hand.js` | entered by hand (#190): the sides, how the cube is turned to each, and whether what is there so far can be a 3x3. The page itself: `apps/shared/byhand.js` |
@@ -16,7 +16,7 @@ A web page: six photos of a 3x3 in (or one entered by hand, a scrambled or a rea
 | `src/lesson.js` | the lessons of the Tutorial (#230): pages as in `guide.js`, all in one course; `#learn=moves.R2` opens one. "Read the moves" and "The cube looks broken" open in a step too (#267) |
 | `../shared/tutorial.js` | the page "Tutorial", the small button beside the cube, the way out of a step and back to the same turn: shared, nothing of the 3x3 is in it |
 | `src/signs.js` | the small signs on the last layer, steps 4 to 6 (#266): which piece gets a tick, a cross or a lock. Their picture is `../shared/signs.js`; "Settings" in the menu turns them off (#272) |
-| `src/arrows.js` | the arrows before the first turn of an algorithm: what it will do. `play()` in `guide.js` gives them to a step |
+| `src/arrows.js` | the arrows before the first turn of an algorithm: what it will do. `play()` in `guide.js` gives them to a step. The yellow cross (4a): `ways()` gives the three edges that move in pink, and for each the way of its yellow (`go`), with a round sign if it turns over (`turnsOver()`), the same for a dot, an L and a line; `after()` in `app.js` puts the small cube with the result beside it |
 | `../shared/auto.js` | shared by all apps: the group in the corner under the cube: "Auto", the play mode (#211), and the speed, also for the voice (#212); their words and looks, the break between pages, the phone's screen stays on. The design is [../PLAY-MODE.md](../PLAY-MODE.md) |
 | `src/render.js`, `src/draw.js` | the real GAN cube (WebGL): coloured plastic, no black border; its hidden faces and outlines |
 | `src/view.js` | which hidden faces a page of the guiding draws (only those where an outline is; they change only where a new piece or case begins, `BEGINS`), and the largest cube that leaves "Auto" and "Moves" free (#258, #268) |
@@ -109,6 +109,7 @@ node test/view.mjs [N]                                              # the hidden
 node test/moves.mjs [N]                                             # the list "Moves" has every letter of the method, each arrow goes its way (#257, #260)
 NODE_PATH=$(npm root -g) node test/sideways.cjs [OUTDIR]          # a phone on its side, and Back on every page (#263, #231)
 NODE_PATH=$(npm root -g) node test/update.cjs [COMMIT]            # after a new version is pushed: a browser with the old files still starts, with the cube
+NODE_PATH=$(npm root -g) node test/click.cjs                      # the click of a turning layer (#274): one for each turn, none for the whole cube, none when switched off
 NODE_PATH=$(npm root -g) node test/one_voice.cjs                  # only the recorded voice, never the phone's own, also when the clips come late or never
 NODE_PATH=$(npm root -g) node test/start.cjs [OUTDIR]             # Advanced starts from what is done already, Beginner from white
 NODE_PATH=$(npm root -g) node test/hebrew_page.cjs [OUTDIR]       # the page in Hebrew: right to left, nothing left in English, every sentence has room

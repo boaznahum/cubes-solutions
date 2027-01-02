@@ -11,27 +11,37 @@ text Three corners are home.
 during shadows left back bottom
 text The goal: the white-green-red corner is home.|The white, the green and the red centre meet bottom front left.
 goal 2.4 5 step2.4
-text Is it home already? Then go to step 3.|Not home? Then it is on top, at one of three places.
+text Is it home already? Then go to step 3. Not home?|Then it must be on top, for the other three are home.
 outline white-green-red
 wait 0.5
-text No loop now: it would move a corner that is home.|The top circle moves only the three corners on top.
+text We can't use the loop any more: it would move this corner,|the yellow-blue-red one, and that is home.
+outline yellow-blue-red
 wait 0.5
-text Now: it is top back right.|The goal: top back left.
+text So we use another loop, the top loop.|It moves only the three long corners on top.
+way yellow-blue-orange, yellow-green-orange, white-green-red: R U R' F2 L F L' U' F
+wait 1
+text The home gate is top back left. The top loop brings the corner there,|and from there one move takes it home.
+outline place top back left
+wait 1
+
+title Step 2.4.1: bring it to the home gate
+text The number says how many times to do the top loop,|until the corner is at the home gate.
+times 2.4 = 1
+wait 2.5
+text Ours is top back right, at number 1. So one top loop: nine turns.
 lies white-green-red: top back right
-wait 0.3
-text This is the top circle: nine turns.
 follow white-green-red: R U R' F2 L F L' U' F
 speed 1.2
 do R U R' F2 L F L' U' F
 lies white-green-red: top back left
 outline white-green-red
 wait 0.5
-text It is top back left. Not yet? Then do the top circle again.
-wait 0.5
-text Now: it is top back left.|The goal: home, bottom front left.
+
+title Step 2.4.2: bring it home
+text Now it is top back left. This is the home gate.
 way white-green-red: U L F2 R' F L' F2 R F' U'
 wait 0.5
-text This is the way home: ten turns.
+text Bring it home: ten turns.
 follow white-green-red: U L F2 R' F L' F2 R F' U'
 speed 1.3
 do U L F2 R' F L' F2 R F' U'

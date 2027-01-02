@@ -58,6 +58,32 @@ def run(seq, st=None):
     return m3.run(seq, SOLVED if st is None else st)
 
 
+def times_round(home="UFL"):
+    """{place: how many times to do CYCLE until the corner from there is at home}: for the corner that belongs at home."""
+    out = {}
+    for k in TOP[1:]:
+        st, n = {pos(k): SOLVED[pos(k)]}, 0
+        while pos(home) not in st:
+            st, n = run(CYCLE, st), n + 1
+        out[k] = n
+    return out
+
+
+def times_twist():
+    """{face: how many times to do TWIST until the yellow that the top front right corner has on that face is on top}."""
+    out = {}
+    for f in "URF":
+        st, n = _yellow_on(f), 0
+        while col(st, pos("UFR"), NORMAL["U"]) != "yellow":
+            st, n = run(TWIST, st), n + 1
+        out[f] = n
+    return out
+
+
+def _yellow_on(f):
+    return next(st for st in (run(" ".join([TWIST] * k)) for k in range(3)) if col(st, pos("UFR"), NORMAL[f]) == "yellow")
+
+
 def solved(st):
     """Every face in one colour, however the cube is held."""
     return all(len({col(st, p, n) for p in SOLVED if sum(a * b for a, b in zip(p, n)) == 1}) == 1 for n in NORMAL.values())
@@ -429,6 +455,28 @@ def check_beginner():
     print(f"ok  Step 2: every corner that can be chosen, {sum(seen.values())} choices, of the other three in their places: {dict(seen)}; {average(turned)}")
 
 
+def check_times():
+    """The numbers in the pictures times-round and times-twist (#285), for every cube that can come to these steps: after so many
+    times it is done, and not before. Round: for each of the three corners, not only the one of the picture."""
+    assert times_round() == {"UFL": 0, "UBL": 1, "UBR": 2} and times_twist() == {"U": 0, "R": 1, "F": 2}
+    cycles = twists = 0
+    for st in yellow_ways():
+        s = Solver(st)
+        if s.in_place("UFR") and s.count() == 1:
+            for home in TOP[1:]:
+                at = next(k for k in TOP if s.at(k) - {"yellow"} == s.at("D" + home[1:]) - {"white"})
+                n = times_round(home)[at]
+                assert [Solver(run(" ".join([CYCLE] * k), st)).count() == 4 for k in range(1, n + 1)] == [False] * (n - 1) + [True]
+            cycles += 1
+        n = times_twist()[next(f for f in "URF" if s.c("UFR", f) == "yellow")]
+        ends = [run(" ".join([TWIST] * k), st) for k in range(1, n + 1)]
+        assert [col(e, pos("UFR"), NORMAL["U"]) == "yellow" for e in ends] == [False] * (n - 1) + [True] * (n > 0)
+        assert all(e[pos(k)] == st[pos(k)] for e in ends for k in TOP[1:])
+        twists += 1
+    assert (cycles, twists) == (54, 648), (cycles, twists)
+    print(f"ok  The numbers in the pictures: {cycles} cubes with none of the three in its place, {twists} cubes for the front right corner")
+
+
 def check_why():
     """The page's "Why it works": the other three in every order, and which moves are an odd number of swaps."""
     swaps = lambda order: sum(a > b for a, b in itertools.combinations(order, 2)) % 2
@@ -474,7 +522,7 @@ def text_of(check, *args):
 
 
 if __name__ == "__main__":
-    parts = [(check_sequences,), *[(check_step1, i) for i in range(4)], *[(check_steps23, w) for w in WAYS], (check_parity,), (check_beginner,), (check_why,), (check_advanced,), (check_c_last,),
+    parts = [(check_sequences,), *[(check_step1, i) for i in range(4)], *[(check_steps23, w) for w in WAYS], (check_parity,), (check_beginner,), (check_why,), (check_times,), (check_advanced,), (check_c_last,),
              *[(check_whole, w) for w in WAYS]]
     with concurrent.futures.ProcessPoolExecutor() as pool:
         for job in [pool.submit(text_of, *p) for p in parts]:

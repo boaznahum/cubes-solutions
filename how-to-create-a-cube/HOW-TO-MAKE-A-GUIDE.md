@@ -155,7 +155,7 @@ For someone who only wants to remember the sequences: pictures in a grid, the mo
 
 - **Two for every guide:** colour (`cheat-sheet.html`) and black-and-white (`cheat-sheet-bw.html`), linked to each other. Boaz prints in black and white.
 - **One page,** on A4 and Letter with 15 mm margins (`tools/cheat-sheet-fit.js` measures it), and from an iPhone, which prints everything 1.2 times bigger (Boaz printed the bandaged 5x5 sheet from his, 2026-12-25). Too long only there: `<body class="cheat phone-fit">` prints it from a phone at the computer's size. No `break-before: page`: an iPhone can lose the page after it. Black areas are borders or pictures, never a CSS background: phones don't print those. Doesn't fit: cut the sources, then text, and only then make pictures smaller. A sheet that fits may keep its sources.
-- **More pages only where Boaz said so,** with `<meta name="print-pages" content="2">`: both sheets of the Five Axis 5x5 and of the Five Axis 3x3 (2), the bandaged 5x5 (4, first version; its black-and-white sheet 2, for the mirror pictures, 2026-12-25).
+- **More pages only where Boaz said so,** with `<meta name="print-pages" content="2">`: both sheets of the Five Axis 5x5 and of the Five Axis 3x3 (2), the bandaged 5x5 (4, first version; its black-and-white sheet 2, for the mirror pictures, 2026-12-25), both sheets of the Bicube (2, 2027-01-01).
 - **`M`, `E`, `S`:** say what the letter is at every picture whose moves use it: "`E` = middle row, like `D`" (Boaz, 2026-12-26).
 - One picture with arrows and the moves may replace before → after to save space. The guide keeps before → after.
 - `body class="cheat"`, `../assets/zoom.js` (a tap shows a picture full screen), and the Print button in its crumb line: `<button type="button" class="print-btn" onclick="window.print()">Print</button>`. The guide itself has no Print button.
@@ -187,6 +187,7 @@ Moved to [`HOW-TO-MAKE-A-VIDEO.md`](HOW-TO-MAKE-A-VIDEO.md), "How we work on a v
 - The Hebrew thumbnail goes in YouTube Studio, on the video's Languages page, beside the Hebrew audio: add the audio first. (From guides on the web, not tried yet; not every channel has it.)
 - **Vowel points (ניקוד) for the Hebrew voice: only a few** (Boaz, 2026-12-25, after a sample of three: all points "sound awful", a few "is the best"). Only on a word that can be read in two ways: פונֶה, עולָה, שלָהּ, אותָהּ, עֲשו. The list of the 3x3 app: `ONLY` in `apps/beginner-3x3/src/he.js`.
 - Hebrew words: slot = משבצת, case = מקרה, source = מקור, recipe = מתכון.
+- **The place from which the last moves take a piece home: "Launch position", in Hebrew "עמדת זינוק"** (Boaz, 2027-01-02, #316), not "Home gate". What is recorded already stays (the Bicube 3x3); no voice is made again only for this.
 - `tools/srt_to_ytt.py` makes the `.ytt`; `tools/youtube_description_he.py` makes the Hebrew description. Check the subtitles on the normal YouTube page, not in the Studio preview.
 
 ## 8. The files that come with each video
