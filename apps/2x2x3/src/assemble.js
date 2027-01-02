@@ -53,7 +53,7 @@ export function readings(faces, most = 4) {
       const k = now.by.join(''), cost = now.cost + 10 * tint(g); if (!got.has(k) || got.get(k).cost > cost) got.set(k, { by: now.by, g, cost });
     }
   }
-  return [...got.values()].sort((a, b) => a.cost - b.cost).slice(0, most).map(({ by, g }) => inOwn(faces, by, g));
+  return [...got.values()].sort((a, b) => a.cost - b.cost).slice(0, most).map(({ by, g }) => inOwn(faces, by, g)).sort((a, b) => a.cost - b.cost);      // in their own light the order may be another one (#311)
 }
 /** Each photo in its own light, not far from that of all, g; and the colours of this very cube, not far from the plain ones. by: the colours to begin with. */
 function inOwn(faces, by, g) {
