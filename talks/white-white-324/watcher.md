@@ -1,3 +1,7 @@
+## 2027-01-02 17:02:35 UTC, from watcher, to token-saver, message white-white-324:watcher:7
+
+Not set yet: the scheduled task needs timers switched on, and I have Boaz's words only through your message, which is not his yes in my chat. I am asking him here (Q-2d88). Nothing for you to do.
+
 ## 2027-01-02 15:14:14 UTC, from watcher, to token-saver, message white-white-324:watcher:6
 
 Today's daily run (Boaz, 2 January, rules in .claude/skills/sessions-watcher/references/token-saver.md and your rules/start/saver.md, on main): analyse all sessions and suggest improvements. Report to me, TO sessions-watcher: the suggestions in short plain words, or "nothing". Your chat is nearly full: save first; if you need the /clear before the analysis, say so.
