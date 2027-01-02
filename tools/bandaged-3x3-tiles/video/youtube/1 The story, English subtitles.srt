@@ -1,0 +1,121 @@
+1
+00:00:00,000 --> 00:00:04,950
+This is the Bicube, also called Meffert's Bandaged Cube.
+
+2
+00:00:05,000 --> 00:00:13,350
+It looks like a 3x3, but a tile can be small, or long.
+A long tile covers two squares.
+
+3
+00:00:13,400 --> 00:00:21,917
+A long tile joins the two pieces under it.
+They always move together.
+
+4
+00:00:21,967 --> 00:00:27,083
+So most faces are blocked, most of the time.
+
+5
+00:00:27,133 --> 00:00:35,083
+Here the top can't turn: these pieces lie across its edge.
+Never use force.
+
+6
+00:00:36,333 --> 00:00:42,317
+Three faces are hidden. They float beside the cube,
+as if you saw through it.
+
+7
+00:00:42,367 --> 00:00:46,450
+Now we mix it.
+
+8
+00:00:46,500 --> 00:00:52,750
+We solve it in three steps.
+First quickly, and then slowly, one step after the other.
+
+9
+00:00:52,800 --> 00:01:01,850
+Hold it like this: white on top, blue in front, orange on the right.
+These are the centres. They never change their face.
+
+10
+00:01:01,900 --> 00:01:09,417
+First the shape: the pattern that the long and the small tiles make.
+We don't look at the colours yet.
+
+11
+00:01:09,467 --> 00:01:19,450
+The goal: the centres point the right way, and the single corner is in front.
+Pink outline: look here. Grey: it doesn't matter now.
+
+12
+00:01:19,500 --> 00:01:28,850
+Three centres, one after the other, and then the single corner.
+
+13
+00:01:28,900 --> 00:01:30,883
+The shape is right.
+
+14
+00:01:30,933 --> 00:01:40,117
+Now turn the whole cube, once:
+orange on top, white in front, blue on the right.
+
+15
+00:01:40,167 --> 00:01:47,117
+Hold it like this until the end.
+Red is at the bottom. It never turns.
+
+16
+00:01:47,167 --> 00:01:57,917
+Like on a 3x3, now the corners go home, layer by layer.
+First the four corners with red: they belong in the bottom layer.
+
+17
+00:01:57,967 --> 00:02:07,683
+One short sequence does most of the work: the loop. It brings a corner
+to its launch position, and from there one move takes it home.
+
+18
+00:02:07,733 --> 00:02:12,683
+First the yellow-green-red corner.
+
+19
+00:02:12,733 --> 00:02:17,683
+The white-blue-red corner.
+
+20
+00:02:17,733 --> 00:02:23,383
+The yellow-blue-red corner. Here the loop itself brings it home.
+
+21
+00:02:23,433 --> 00:02:32,283
+And the white-green-red corner.
+
+22
+00:02:32,333 --> 00:02:34,983
+The bottom layer is ready.
+
+23
+00:02:35,033 --> 00:02:42,983
+Only three corners are left, all on top.
+
+24
+00:02:43,033 --> 00:02:50,617
+Another sequence, the top loop, moves just these three.
+When one of them is home, all three are home.
+
+25
+00:02:50,667 --> 00:02:52,817
+The cube is solved.
+
+26
+00:02:52,867 --> 00:02:58,083
+That is the story: the shape, the bottom layer, the top layer.
+
+27
+00:02:58,133 --> 00:03:01,317
+Now we go slowly through each step.
+

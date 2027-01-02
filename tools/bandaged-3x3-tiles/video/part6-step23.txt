@@ -1,5 +1,6 @@
 # Part 6, step 2.3: the yellow-blue-red corner. Words: the page's. Commands: README.md.
 voice Umbriel
+room hebrew
 card Step 2.3|The corner|yellow-blue-red
 show solve_step2.2
 colour step2.2

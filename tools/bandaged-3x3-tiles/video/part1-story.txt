@@ -1,5 +1,6 @@
 # Part 1, the story. Words: the page's (corner, centre, face, the shape, the loop). Commands: README.md.
 voice Umbriel
+room hebrew
 card The Bicube|How to solve it
 show solved
 text This is the Bicube, also called Meffert's Bandaged Cube.

@@ -1,0 +1,708 @@
+1
+00:00:00,000 --> 00:00:04,950
+This is the Bicube, also called Meffert's Bandaged Cube.
+
+2
+00:00:05,000 --> 00:00:13,350
+It looks like a 3x3, but a tile can be small, or long.
+A long tile covers two squares.
+
+3
+00:00:13,400 --> 00:00:21,917
+A long tile joins the two pieces under it.
+They always move together.
+
+4
+00:00:21,967 --> 00:00:27,083
+So most faces are blocked, most of the time.
+
+5
+00:00:27,133 --> 00:00:35,083
+Here the top can't turn: these pieces lie across its edge.
+Never use force.
+
+6
+00:00:36,333 --> 00:00:42,317
+Three faces are hidden. They float beside the cube,
+as if you saw through it.
+
+7
+00:00:42,367 --> 00:00:46,450
+Now we mix it.
+
+8
+00:00:46,500 --> 00:00:52,750
+We solve it in three steps.
+First quickly, and then slowly, one step after the other.
+
+9
+00:00:52,800 --> 00:01:01,850
+Hold it like this: white on top, blue in front, orange on the right.
+These are the centres. They never change their face.
+
+10
+00:01:01,900 --> 00:01:09,417
+First the shape: the pattern that the long and the small tiles make.
+We don't look at the colours yet.
+
+11
+00:01:09,467 --> 00:01:19,450
+The goal: the centres point the right way, and the single corner is in front.
+Pink outline: look here. Grey: it doesn't matter now.
+
+12
+00:01:19,500 --> 00:01:28,850
+Three centres, one after the other, and then the single corner.
+
+13
+00:01:28,900 --> 00:01:30,883
+The shape is right.
+
+14
+00:01:30,933 --> 00:01:40,117
+Now turn the whole cube, once:
+orange on top, white in front, blue on the right.
+
+15
+00:01:40,167 --> 00:01:47,117
+Hold it like this until the end.
+Red is at the bottom. It never turns.
+
+16
+00:01:47,167 --> 00:01:57,917
+Like on a 3x3, now the corners go home, layer by layer.
+First the four corners with red: they belong in the bottom layer.
+
+17
+00:01:57,967 --> 00:02:07,683
+One short sequence does most of the work: the loop. It brings a corner
+to its launch position, and from there one move takes it home.
+
+18
+00:02:07,733 --> 00:02:12,683
+First the yellow-green-red corner.
+
+19
+00:02:12,733 --> 00:02:17,683
+The white-blue-red corner.
+
+20
+00:02:17,733 --> 00:02:23,383
+The yellow-blue-red corner. Here the loop itself brings it home.
+
+21
+00:02:23,433 --> 00:02:32,283
+And the white-green-red corner.
+
+22
+00:02:32,333 --> 00:02:34,983
+The bottom layer is ready.
+
+23
+00:02:35,033 --> 00:02:42,983
+Only three corners are left, all on top.
+
+24
+00:02:43,033 --> 00:02:50,617
+Another sequence, the top loop, moves just these three.
+When one of them is home, all three are home.
+
+25
+00:02:50,667 --> 00:02:52,817
+The cube is solved.
+
+26
+00:02:52,867 --> 00:02:58,083
+That is the story: the shape, the bottom layer, the top layer.
+
+27
+00:02:58,133 --> 00:03:01,317
+Now we go slowly through each step.
+
+28
+00:03:01,367 --> 00:03:03,450
+Step 1: the shape.
+
+29
+00:03:03,500 --> 00:03:09,217
+Hold the cube with white on top, blue in front, orange on the right.
+
+30
+00:03:09,267 --> 00:03:15,583
+This is the goal. Only these colours matter:
+the three centres, and the single corner.
+
+31
+00:03:15,633 --> 00:03:20,750
+The white centre points left, the blue one down,
+the orange one to the back.
+
+32
+00:03:20,800 --> 00:03:28,883
+The single corner lies in the middle, where the three faces meet.
+It has the only small tiles that you see.
+
+33
+00:03:28,933 --> 00:03:34,483
+All other tiles in front are long. Their colour doesn't matter: grey.
+
+34
+00:03:34,533 --> 00:03:42,217
+Left, back and bottom you don't have to look at.
+When these three faces are right, the others are right too.
+
+35
+00:03:43,267 --> 00:03:46,450
+Here is our mixed cube.
+
+36
+00:03:46,500 --> 00:03:54,183
+Four pieces go to their places, one after the other:
+three centres, and then the single corner.
+
+37
+00:03:54,233 --> 00:04:02,683
+Only the faces at the single corner can turn.
+A face doesn't turn? Try the faces at this corner.
+
+38
+00:04:02,733 --> 00:04:09,550
+The centre of a face is the long tile in its middle.
+It points to the edge that it covers.
+
+39
+00:04:09,600 --> 00:04:15,250
+We need the back too, so it floats beside the cube.
+
+40
+00:04:15,300 --> 00:04:20,950
+Now: the white centre points another way.
+The goal: it points left.
+
+41
+00:04:21,000 --> 00:04:27,950
+Turn white, until the white centre points left.
+
+42
+00:04:28,000 --> 00:04:35,750
+White doesn't turn? Turn another face, until white turns.
+Three turns are always enough.
+
+43
+00:04:35,800 --> 00:04:39,483
+From now on, don't turn white.
+
+44
+00:04:39,533 --> 00:04:43,050
+The goal: the blue centre points down.
+
+45
+00:04:43,100 --> 00:04:47,883
+But blue doesn't turn: these pieces are in the way.
+
+46
+00:04:47,933 --> 00:04:56,417
+So turn green or orange, until blue turns.
+
+47
+00:04:56,467 --> 00:05:04,517
+Now blue turns. Turn it, until the blue centre points down.
+
+48
+00:05:04,567 --> 00:05:09,117
+Blue points down, and white still points left.
+
+49
+00:05:09,167 --> 00:05:13,350
+From now on, don't turn white and blue.
+
+50
+00:05:13,400 --> 00:05:17,017
+The goal: the orange centre points to the back.
+
+51
+00:05:17,067 --> 00:05:24,183
+Turn orange, until the orange centre points to the back.
+
+52
+00:05:24,233 --> 00:05:29,883
+Orange doesn't turn? Turn green, until orange turns.
+
+53
+00:05:29,933 --> 00:05:36,250
+The single corner is not in its place yet.
+That is right: step 1.4 brings it.
+
+54
+00:05:36,300 --> 00:05:43,817
+The three centres are right. Now the single corner goes
+to its place: on top, in front, on the right.
+
+55
+00:05:43,867 --> 00:05:50,617
+Is it there already? Then the cube is ready. Ours is not.
+Look where the single corner is.
+
+56
+00:05:50,667 --> 00:05:58,017
+Then your cube is one of these nine. Find yours:
+look first where the single corner is.
+
+57
+00:05:58,067 --> 00:06:00,383
+Ours is number 3.
+
+58
+00:06:00,433 --> 00:06:09,683
+Do the moves beside the picture.
+
+59
+00:06:09,733 --> 00:06:19,483
+The single corner is in its place: only three small tiles in front.
+White left, blue down, orange to the back: step 1 is finished.
+
+60
+00:06:20,533 --> 00:06:24,550
+Sometimes blue can't get free.
+
+61
+00:06:24,600 --> 00:06:31,017
+In step 1.2, only white turns, nothing else?
+Or only white and green?
+
+62
+00:06:31,067 --> 00:06:34,583
+Then it is one of these four cubes.
+
+63
+00:06:34,633 --> 00:06:41,283
+Only white and green turn: turn green, until it looks like number 2.
+
+64
+00:06:41,333 --> 00:06:46,717
+Ours is number 1. Do its moves, and the cube is ready.
+
+65
+00:06:46,767 --> 00:06:53,583
+Like this.
+
+66
+00:06:53,633 --> 00:07:02,083
+These moves brought the single corner to its place too.
+The cube is ready. Skip steps 1.3 and 1.4.
+
+67
+00:07:03,133 --> 00:07:08,517
+The same in step 1.3: orange doesn't turn, and green doesn't either.
+
+68
+00:07:08,567 --> 00:07:13,450
+Then it is one of these nine. Look where the single corner is.
+
+69
+00:07:13,500 --> 00:07:15,883
+Ours is number 1.
+
+70
+00:07:15,933 --> 00:07:22,117
+Here three turns are enough.
+
+71
+00:07:22,167 --> 00:07:28,283
+The single corner is in its place, and the cube is ready.
+Step 1 is finished.
+
+72
+00:07:28,333 --> 00:07:31,950
+Next: the new hold, and the loop.
+
+73
+00:07:32,000 --> 00:07:37,083
+The new hold, and the loop: what you need for steps 2 and 3.
+
+74
+00:07:37,133 --> 00:07:40,317
+Step 1 is finished: the shape is right.
+
+75
+00:07:40,367 --> 00:07:50,317
+Now take the whole cube and turn it, without turning any face:
+orange on top, white in front, blue on the right.
+
+76
+00:07:50,367 --> 00:07:55,283
+The single corner stays where it is: on top, in front, on the right.
+
+77
+00:07:55,333 --> 00:08:03,350
+Green is on the left now. Red is at the bottom: it never turns.
+Hold the cube like this until the end.
+
+78
+00:08:03,400 --> 00:08:09,583
+The letters stay the same: U is the top, F the front,
+R the right, L the left.
+
+79
+00:08:09,633 --> 00:08:17,583
+Three words say where a corner lies:
+top or bottom, front or back, left or right.
+
+80
+00:08:17,633 --> 00:08:20,483
+This is top front left.
+
+81
+00:08:20,533 --> 00:08:23,217
+This is bottom back right.
+
+82
+00:08:23,267 --> 00:08:28,917
+And where is its home? Where the three centres of its colours meet.
+
+83
+00:08:29,967 --> 00:08:35,683
+Now the loop. On the solved cube you see best what it does.
+
+84
+00:08:35,733 --> 00:08:45,517
+It sends five long corners on, each to the next place, along its arrow.
+Pink: where it is now. Light blue: where it goes.
+
+85
+00:08:45,567 --> 00:08:51,817
+Only two places are not in the loop:
+bottom front right, and bottom back left.
+
+86
+00:08:51,867 --> 00:08:57,350
+Now slowly. Follow one corner: it is bottom front left.
+
+87
+00:08:57,400 --> 00:09:11,350
+This is the loop: seven turns.
+
+88
+00:09:12,233 --> 00:09:24,417
+Now it is top front left. The loop again.
+
+89
+00:09:24,467 --> 00:09:33,050
+Bottom back right. Again.
+
+90
+00:09:33,100 --> 00:09:42,717
+Top back right. Again.
+
+91
+00:09:42,767 --> 00:09:51,783
+Top back left. Once more.
+
+92
+00:09:51,833 --> 00:09:59,183
+After five loops everything is back.
+So the loop brings a corner to any of these five places.
+
+93
+00:09:59,233 --> 00:10:02,917
+Next: step 2. The corners go home.
+
+94
+00:10:02,967 --> 00:10:08,850
+Step 2: the four corners with red go home, one after the other.
+
+95
+00:10:08,900 --> 00:10:14,650
+Orange is on top, white in front. It stays like this until the end.
+
+96
+00:10:14,700 --> 00:10:23,650
+The first one: the yellow-green-red corner.
+Its home is where these three centres meet: bottom back left.
+
+97
+00:10:23,700 --> 00:10:29,183
+Look for it on your cube. Look at the left, the back and the bottom too.
+
+98
+00:10:29,233 --> 00:10:39,050
+The way home goes through the launch position: top front left. The loop
+brings it there, and from there one move takes it home.
+
+99
+00:10:39,100 --> 00:10:46,950
+Two places are not in the loop. One is the home of this corner.
+The other one is bottom front right.
+
+100
+00:10:47,000 --> 00:10:54,083
+Is your corner there? Then another move takes it straight home.
+You see it at the end of this film.
+
+101
+00:10:54,133 --> 00:10:59,250
+Ours is not there: it is bottom front left. So it is in the loop.
+
+102
+00:10:59,300 --> 00:11:07,917
+The corner is at one of these five places. The number says
+how many times to do the loop, until it is at the launch position.
+
+103
+00:11:07,967 --> 00:11:19,250
+Ours is at number 1. So one loop.
+
+104
+00:11:19,300 --> 00:11:24,883
+Now it is top front left. This is the launch position.
+
+105
+00:11:24,933 --> 00:11:38,883
+Bring it home: seven turns.
+
+106
+00:11:39,467 --> 00:11:42,650
+The yellow-green-red corner is home.
+
+107
+00:11:43,700 --> 00:11:51,650
+Is your corner bottom front right? The loop doesn't come here,
+so it doesn't go through the launch position.
+
+108
+00:11:51,700 --> 00:12:03,617
+This move takes it straight home.
+
+109
+00:12:03,667 --> 00:12:09,050
+It is home. Step 2.1 is finished: go on with step 2.2.
+
+110
+00:12:09,100 --> 00:12:12,817
+Step 2.2: the white-blue-red corner.
+
+111
+00:12:12,867 --> 00:12:16,383
+The yellow-green-red corner is home already.
+
+112
+00:12:16,433 --> 00:12:25,383
+The goal: the white-blue-red corner is home.
+The white, the blue and the red centre meet bottom front right.
+
+113
+00:12:25,433 --> 00:12:31,083
+Look for it on your cube. Is it home already? Then go to step 2.3.
+
+114
+00:12:31,133 --> 00:12:39,417
+Its home is not in the loop. It is the last one like that.
+So if this corner is not home, it must be in the loop.
+
+115
+00:12:39,467 --> 00:12:48,250
+Its launch position is bottom front left. The loop brings it there,
+and from there one move takes it home.
+
+116
+00:12:48,300 --> 00:12:54,450
+The number says how many times to do the loop,
+until the corner is at the launch position.
+
+117
+00:12:54,500 --> 00:13:07,750
+Ours is top back left, at number 1. So one loop.
+
+118
+00:13:07,800 --> 00:13:14,217
+Now it is bottom front left. This is the launch position. Bring it home.
+
+119
+00:13:14,267 --> 00:13:23,783
+Easy to remember: it is the loop, only each letter is the next one.
+F becomes U, U becomes R, and R becomes F.
+
+120
+00:13:23,833 --> 00:13:37,150
+Like this.
+
+121
+00:13:37,200 --> 00:13:40,583
+It is home. Step 2.2 is finished.
+
+122
+00:13:40,633 --> 00:13:45,550
+Step 2.3: the yellow-blue-red corner. This is the easiest one.
+
+123
+00:13:45,600 --> 00:13:50,050
+Two corners are home already. The loop doesn't move them.
+
+124
+00:13:50,100 --> 00:13:59,050
+The goal: the yellow-blue-red corner is home.
+The yellow, the blue and the red centre meet bottom back right.
+
+125
+00:13:59,100 --> 00:14:06,650
+Is it home already? Then go to step 2.4.
+Not home? Then it must be in the loop.
+
+126
+00:14:06,700 --> 00:14:15,917
+Its home is in the loop too, the first one like that.
+So it needs no launch position: the loop itself brings it home.
+
+127
+00:14:15,967 --> 00:14:21,450
+The number says how many times to do the loop,
+until the corner is home.
+
+128
+00:14:21,500 --> 00:14:35,450
+Ours is top front left, at number 1. So one loop.
+
+129
+00:14:35,900 --> 00:14:37,617
+It is home.
+
+130
+00:14:38,667 --> 00:14:43,217
+Is your corner at another place? Then you need more loops.
+
+131
+00:14:43,267 --> 00:14:46,883
+Here it is at number 2. So two loops.
+
+132
+00:14:46,933 --> 00:14:54,783
+The first loop.
+
+133
+00:14:54,833 --> 00:15:02,583
+The second loop.
+
+134
+00:15:02,633 --> 00:15:08,617
+It is home. Step 2.3 is finished. Four loops are the most that you need.
+
+135
+00:15:08,667 --> 00:15:14,817
+From now on, don't use the loop any more.
+It would take this corner away from its home.
+
+136
+00:15:14,867 --> 00:15:18,983
+Step 2.4: the last corner of the bottom layer.
+
+137
+00:15:19,033 --> 00:15:21,350
+Three corners are home.
+
+138
+00:15:21,400 --> 00:15:30,350
+The goal: the white-green-red corner is home.
+The white, the green and the red centre meet bottom front left.
+
+139
+00:15:30,400 --> 00:15:38,483
+Is it home already? Then go to step 3. Not home?
+Then it must be on top, for the other three are home.
+
+140
+00:15:38,533 --> 00:15:46,483
+We can't use the loop any more: it would move this corner,
+the yellow-blue-red one, and that is home.
+
+141
+00:15:46,533 --> 00:15:54,650
+So we use another loop, the top loop.
+It moves only the three long corners on top.
+
+142
+00:15:54,700 --> 00:16:04,150
+The launch position is top back left. The top loop brings the corner there,
+and from there one move takes it home.
+
+143
+00:16:04,200 --> 00:16:11,017
+The number says how many times to do the top loop,
+until the corner is at the launch position.
+
+144
+00:16:11,067 --> 00:16:25,017
+Ours is top back right, at number 1. So one top loop: nine turns.
+
+145
+00:16:29,067 --> 00:16:33,850
+Now it is top back left. This is the launch position.
+
+146
+00:16:33,900 --> 00:16:47,850
+Bring it home: ten turns.
+
+147
+00:16:53,033 --> 00:16:56,650
+It is home, and the bottom layer is ready.
+
+148
+00:16:56,700 --> 00:17:00,550
+Step 2 is finished. Only three corners are left.
+
+149
+00:17:00,600 --> 00:17:03,350
+Step 3: the top layer.
+
+150
+00:17:03,400 --> 00:17:10,583
+The bottom layer is ready. Hold the cube as before:
+orange on top, white in front.
+
+151
+00:17:10,633 --> 00:17:19,583
+The goal: the last three long corners are home, and the cube is solved.
+
+152
+00:17:19,633 --> 00:17:25,883
+They come home together.
+So look at one corner only: the white-green-orange one.
+
+153
+00:17:25,933 --> 00:17:36,683
+Its home is top front left, and that is in the top loop. So
+it needs no launch position: the top loop itself brings it home.
+
+154
+00:17:36,733 --> 00:17:42,883
+The number says how many times to do the top loop,
+until the corner is home.
+
+155
+00:17:42,933 --> 00:17:56,883
+Ours is top back left, at number 1. So one top loop.
+
+156
+00:18:01,667 --> 00:18:06,650
+It is home, and with it the others. The cube is solved.
+
+157
+00:18:07,700 --> 00:18:14,617
+Is your corner top back right? That is number 2: do the top loop twice.
+
+158
+00:18:14,667 --> 00:18:23,950
+The first time.
+
+159
+00:18:24,000 --> 00:18:33,183
+The second time.
+
+160
+00:18:33,233 --> 00:18:34,717
+Solved.
+
+161
+00:18:34,767 --> 00:18:43,050
+That is the whole way: the shape, the bottom layer, the top layer.
+The written guide and the cheat sheet are in the description.
+

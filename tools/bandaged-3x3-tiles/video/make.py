@@ -424,7 +424,7 @@ def play(script, emit=None, voiced=True, lengths=None):
                     if room and voiced:
                         length = max(length, hebrew_seconds(arg))
                     quiet = secs + length + 0.7
-                log.append((secs, cmd, arg))
+                log.append((secs, cmd if arg else "clear", arg))
                 sc["text"], sc["moves"] = arg, []
                 if not sc["goal"]:
                     sc["new"] = frozenset()

@@ -1,0 +1,28 @@
+TITLE
+How to solve the Bicube (bandaged 3x3): the full solution
+
+DESCRIPTION
+The whole solution of the Bicube, also called Meffert's Bandaged Cube: a 3x3 with long tiles that block most turns. First the story in short, then every step slowly.
+
+The written guide, with every picture: https://boaznahum.github.io/cubes-solutions/guides/bandaged-3x3-tiles/
+Cheat sheet to print: https://boaznahum.github.io/cubes-solutions/guides/bandaged-3x3-tiles/cheat-sheet.html
+The app, for your own cube, step by step: https://boaznahum.github.io/cubes-solutions/apps/bandaged-3x3-tiles/
+
+All guides and applications: https://boaznahum.github.io/cubes-solutions/guides/
+
+Comments, fixes or ideas to make this better? Write to me: boaznahumcubes@gmail.com
+
+Chapters
+0:00 The whole solution in short
+3:01 Step 1: the shape
+7:32 The new hold, and the loop
+10:02 Step 2.1: the yellow-green-red corner
+12:09 Step 2.2: the white-blue-red corner
+13:40 Step 2.3: the yellow-blue-red corner
+15:14 Step 2.4: the white-green-red corner
+17:00 Step 3: the top layer
+
+#cube #bandagedcube #bicube
+
+TAGS
+bicube, bandaged cube, meffert's bandaged cube, bandaged 3x3, how to solve a bicube, how to solve a bandaged cube, bandaged 3x3 solution, 2x1 tiles, cube solving, cube tutorial, twisty puzzle

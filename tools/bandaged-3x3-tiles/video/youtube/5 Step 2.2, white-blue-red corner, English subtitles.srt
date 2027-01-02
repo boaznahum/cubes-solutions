@@ -1,0 +1,53 @@
+1
+00:00:00,000 --> 00:00:03,717
+Step 2.2: the white-blue-red corner.
+
+2
+00:00:03,767 --> 00:00:07,283
+The yellow-green-red corner is home already.
+
+3
+00:00:07,333 --> 00:00:16,283
+The goal: the white-blue-red corner is home.
+The white, the blue and the red centre meet bottom front right.
+
+4
+00:00:16,333 --> 00:00:21,983
+Look for it on your cube. Is it home already? Then go to step 2.3.
+
+5
+00:00:22,033 --> 00:00:30,317
+Its home is not in the loop. It is the last one like that.
+So if this corner is not home, it must be in the loop.
+
+6
+00:00:30,367 --> 00:00:39,150
+Its launch position is bottom front left. The loop brings it there,
+and from there one move takes it home.
+
+7
+00:00:39,200 --> 00:00:45,350
+The number says how many times to do the loop,
+until the corner is at the launch position.
+
+8
+00:00:45,400 --> 00:00:58,650
+Ours is top back left, at number 1. So one loop.
+
+9
+00:00:58,700 --> 00:01:05,117
+Now it is bottom front left. This is the launch position. Bring it home.
+
+10
+00:01:05,167 --> 00:01:14,683
+Easy to remember: it is the loop, only each letter is the next one.
+F becomes U, U becomes R, and R becomes F.
+
+11
+00:01:14,733 --> 00:01:28,050
+Like this.
+
+12
+00:01:28,100 --> 00:01:31,483
+It is home. Step 2.2 is finished.
+

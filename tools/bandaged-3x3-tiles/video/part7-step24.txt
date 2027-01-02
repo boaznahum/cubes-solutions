@@ -1,5 +1,6 @@
 # Part 7, step 2.4: the white-green-red corner. Words: the page's. Commands: README.md.
 voice Umbriel
+room hebrew
 card Step 2.4|The corner|white-green-red
 show solve_step2.3
 colour step2.3

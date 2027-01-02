@@ -1,5 +1,6 @@
 # Part 8, step 3: the top layer. Words: the page's. Commands: README.md.
 voice Umbriel
+room hebrew
 card Step 3|The top layer
 show solve_step2.4
 colour step2

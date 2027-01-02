@@ -1,5 +1,6 @@
 # Part 5, step 2.2: the white-blue-red corner. Words: the page's. Commands: README.md.
 voice Umbriel
+room hebrew
 card Step 2.2|The corner|white-blue-red
 show solve_step2.1
 colour step2.1
