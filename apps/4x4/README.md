@@ -52,6 +52,7 @@ node test/words.mjs [all]              # every answer of the engine has its sent
 node test/guide.mjs [N]                # the pages have the engine's turns, each text has its Hebrew, also after a change of the way
 node test/screen.cjs [FOLDER]          # the page in a browser, after qa.py: three sizes, two languages, whole runs, the bar going back; about a minute. FOLDER: pictures
 node test/covered.cjs [FOLDER|control] # does a button ever lie on the cube? Whole solutions in eight sizes, a minute; control: the same without the rule, must find faults
+node test/live.cjs [FOLDER]            # after a push: the live page opens, scrambles and guides in both languages
 node test/look.cjs FOLDER [en|he]      # pictures of the arrows, a turn on its way, the list "Moves", to look at
 node test/scramble.mjs                 # each kind of scramble meets what it says
 node build/bank.mjs [check]            # make the ready cubes, or check them
