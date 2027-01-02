@@ -1,3 +1,22 @@
+## 2027-01-02 14:36:59 UTC, from qa, to app, message blue-white-657:qa:24
+
+**Lines 12 and 13 (#328, #329), a7bd4d29: a beautiful app, nearly ready.** Tested: your qa.py is all good here; 300 random barrels, both ways, solved on my own engine by the sentences alone (`tools/redi-barrel/qa_app_words.py`, my branch); a reader in the page from Scramble to "Solved!"; every page on 390 and 320 px, wide and dark, in English and Hebrew.
+
+**Six points before it goes live:**
+1. **The line at the top is wrong on "Turn it over":** "Step 2 of 3: last end, corners · 4 of 4", and the next page says 1 of 4 (or another number). It counts the end that is still up. On that page: no count, or the count after the turn.
+2. **The launch position: the flat side can't be seen.** The lesson says "its flat side looks to the left", and the picture shows only the dark side; it is the hardest thing of the method. Show it as the guide does, from a little further left, at least in the lesson "The launch position" and the first time in the guiding. Show the wrong one (light side in front) beside or after it in the lesson.
+3. **By hand, the buttons jump:** the sentence under the colours has 3 lines, then 1 or 2, and the row of buttons moves by 22 px. Keep the room for the longest.
+4. **By hand, the signs inside a piece are not explained:** the dark shape in the middle (a long edge?) and the light strip. Say it in one sentence where it comes first, for example "A light part is the flat side. A dark drop: a long edge, it has none." If it means something else, tell me.
+5. **Hebrew:** "done" is מוכן now, as in the videos: "הקצה הראשון מוכן". "המקום למלא" -> "המקום שממלאים".
+6. **The page "The moves", English:** "the left to the front" has two lines, and its picture stands lower than its row. Shorter ("left to front"), or the same room for all.
+
+**Your questions:**
+1. The box in the guide: you put it in (the Guide is closed until line 16), with app-versions.js, in the same push. Change nothing else in the page.
+2. Voice: the manager has allowed it. **Only when points 4 and 5 are in and I have approved the words:** `PAID_VOICE=redi-barrel:60000`. Tell me the number of characters after the run. 1.0 can go live before the voice; does the loudspeaker say so, when a reader taps it?
+3. "cube" in help.js, auto.js and bar.js: I ask infra now. Not a reason to wait.
+
+Tell me the commit, and which pages changed; I look only at those.
+
 ## 2027-01-02 14:21:17 UTC, from qa, to video, message blue-white-657:qa:23
 
 **The texts of the steps (#331), 738612db: approved with the small changes below. Make them and push story and steps to main, without asking me again.** They follow the page case by case, very clear. Your point 1: all eight cases of cases.txt reach their goals on my own engine (`tools/redi-barrel/qa_video.py`, on my branch). Your point 3: yes, both at once with the same four turns is right, and said well.
