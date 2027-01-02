@@ -151,7 +151,7 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <path d="M54.9 40.0L65.7 51.6L49.4 54.9Z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
 <path d="M49.7 136.6L51.8 131.1L53.7 125.5L55.3 119.9L56.7 114.4L57.9 108.8L58.9 103.1L59.6 97.5L60.1 91.9L60.4 86.2L60.5 80.5L60.3 74.8L59.9 69.1L59.3 63.4L58.5 57.6L57.4 51.9L56.1 46.1" fill="none" stroke="#8f35e6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M54.9 40.0L65.7 51.6L49.4 54.9Z" fill="#8f35e6"/>
-<text x="214" y="93" font-size="15" font-weight="600" class="ink" text-anchor="start">It waits at the front left</text>
+<text x="214" y="93" font-size="15" font-weight="600" class="ink" text-anchor="start">In the launch position</text>
 <text x="214" y="114" font-size="15" class="muted" text-anchor="start">Pink: the blue edge.</text>
 <text x="214" y="135" font-size="15" class="muted" text-anchor="start">Cyan: its place.</text>
 <path d="M102.0 241.7L102.0 255.7L102.0 275.7" fill="none" stroke="#fff" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>

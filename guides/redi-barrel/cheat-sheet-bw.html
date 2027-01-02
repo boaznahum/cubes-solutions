@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redi Barrel Cheat Sheet (black and white)</title>
+<!-- Made by tools/redi-barrel/bw_sheet.py: change cheat-sheet.html, not this page. -->
+<meta name="description" content="The whole Redi Barrel on one page, for a black-and-white printer (letters for colours): every case of the three steps with its picture and its moves.">
+<link rel="canonical" href="https://boaznahum.github.io/cubes-solutions/guides/redi-barrel/cheat-sheet-bw.html">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=1229d">
+<style>
+  .sheet section { border-top: 2px solid var(--line); margin-top: 14px; padding-top: 6px; line-height: 1.45; }
+  .sheet h2 { margin: 0 0 2px; padding: 0; border: 0; font-size: 1.1rem; }
+  .sheet section > p { margin: 2px 0; }
+  .sheet .row { display: flex; flex-wrap: wrap; justify-content: space-around; align-items: flex-end; gap: 12px 10px; margin-top: 8px; }
+  .sheet figure { margin: 0; text-align: center; font-size: .9rem; line-height: 1.3; }
+  .sheet figure p { margin: 0; }
+  .sheet figure code { font-weight: 700; white-space: nowrap; }
+  .sheet img { display: block; width: auto; height: 190px; max-width: 100%; margin: 4px auto; }
+  .sheet .logo { height: 30px; margin: 4px 0 0; }
+  @media print {
+    .sheet section { margin-top: 2mm; padding-top: 1mm; break-inside: avoid; }
+    .sheet h2 { font-size: 10.5pt; }
+    .sheet section > p, .sheet > p { font-size: 9pt; line-height: 1.3; margin: 0; }
+    .sheet .row { flex-wrap: nowrap; justify-content: space-evenly; gap: 1mm; margin-top: 1mm; }
+    .sheet figure { font-size: 8.2pt; line-height: 1.25; break-inside: avoid; }
+    .sheet figure code { font-size: 9pt; padding: 0; background: none; }
+    .sheet figure img { height: 32mm; max-height: none; margin: .5mm auto; }
+  }
+  .sheet h1 small { font-size: .6em; font-weight: 600; }
+  .sheet img { background: #fff; }
+  .sheet .logo { background: none; }
+  @media print { .sheet, .sheet code { color: #000; } }
+</style>
+</head>
+<body class="cheat phone-fit">
+<main class="sheet whole-moves">
+  <div class="crumb"><a href="./">← Redi Barrel guide</a><button type="button" class="print-btn" onclick="window.print()">Print</button><a class="print-btn" href="cheat-sheet.html">In colour</a></div>
+  <div class="title"><img class="logo" src="../assets/logo/logo-round-gray-96.png" width="30" height="30" alt=""><h1>Redi Barrel <small>Letters are colours. Grey doesn't matter.</small></h1></div>
+  <p>A small hole of the side looks at you. <code>1</code>: corner 1, a third of a turn clockwise, as you look at that corner. <code>1i</code>: the other way. Arrows: from the edge to its place. <strong>An end edge belongs next to the corner of its colour, clockwise.</strong></p>
+
+  <section>
+    <h2>Step 1: the first end, held up</h2>
+    <p>First turn its four corners until they lie flat. Then one end edge after the other: hold its place at the top left. The place below it, at the front left, is the <strong>launch position</strong>. Bring the edge there with corners of the bottom only.</p>
+    <div class="row">
+      <figure><p>The numbers of<br>the corners</p><img src="img/bw/numbers.svg?v=0102b" alt="Corner 1 top right, 2 top left, 3 bottom right, 4 bottom left"><p>3 only in Step 1</p></figure>
+      <figure><p>A corner is twisted:<br>once or twice</p><img src="img/bw/twist.svg?v=0102b" alt="Corner 1 is twisted; the arrow turns it clockwise"><p><code>1</code></p></figure>
+      <figure><p>To the launch<br>position: corner 4</p><img src="img/bw/bring.svg?v=0102b" alt="The blue edge is at the bottom in front; corner 4 brings it to the launch position"><p><code>4</code> or <code>4i</code></p></figure>
+    </div>
+    <div class="row">
+      <figure><p>Flat side (striped) to the<br>left: the right edge</p><img src="img/bw/looks-right.svg?v=0102b" alt="Seen from further left: the flat side of the edge in the launch position looks to the left"><p>go on</p></figure>
+      <figure><p>To the front: take the<br>other one of this colour</p><img src="img/bw/looks-wrong.svg?v=0102b" alt="Seen from further left: the flat side of the edge in the launch position looks to the front"><p>the other one</p></figure>
+      <figure><p>From the launch<br>position, up</p><img src="img/bw/lift.svg?v=0102b" alt="The blue edge goes from the front left to the top left"><p><code>4i 2i 4 2</code></p></figure>
+      <figure><p>In a wrong place on top:<br>take it out at the top left</p><img src="img/bw/out.svg?v=0102b" alt="A wrong edge, held at the top left"><p><code>4i 2i 4 2</code></p></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Step 2: the long edges</h2>
+    <p>Turn the barrel over. Turn the four corners at the top until they lie flat. Then bring each long edge at the top between the two corners of its colour. <strong>None at the top, but one is wrong:</strong> hold it at the front left and do <code>2i 1i 2 1</code>.</p>
+    <div class="row">
+      <figure><p>Top right,<br>to the front left</p><img src="img/bw/long-1.svg?v=0102b" alt="The red long edge goes from the top right to the front left"><p><code>2i 1i 2 1</code></p></figure>
+      <figure><p>Top front,<br>to the front left</p><img src="img/bw/long-2.svg?v=0102b" alt="The red long edge goes from the top in front to the front left"><p><code>1i 2i 1 2</code></p></figure>
+      <figure><p>Top left,<br>to the front right</p><img src="img/bw/long-3.svg?v=0102b" alt="The blue long edge goes from the top left to the front right"><p><code>1 2 1i 2i</code></p></figure>
+      <figure><p>Top front,<br>to the front right</p><img src="img/bw/long-4.svg?v=0102b" alt="The blue long edge goes from the top in front to the front right"><p><code>2 1 2i 1i</code></p></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Step 3: the last end</h2>
+    <p>Only the colour counts. <strong>Three wrong:</strong> hold the right one at the back. <strong>All four wrong:</strong> <code>2 1i 2i 1</code> from any side, then three are. <strong>Something else?</strong> An end edge of the first end has the right colour but doesn't lie flat: Step 1 again.</p>
+    <div class="row">
+      <figure><p>Front to right, right to left</p><img src="img/bw/last-1.svg?v=0102b" alt="Three end edges go round: front to right, right to left, left to front"><p><code>2 1i 2i 1</code></p></figure>
+      <figure><p>Front to left, left to right</p><img src="img/bw/last-2.svg?v=0102b" alt="Three end edges go round: front to left, left to right, right to front"><p><code>1i 2 1 2i</code></p></figure>
+    </div>
+  </section>
+  <p class="contact">Comments, fixes or ideas? <a href="mailto:boaznahumcubes@gmail.com">boaznahumcubes@gmail.com</a></p>
+</main>
+<script src="../assets/zoom.js" defer></script>
+<script src="../assets/logo.js" defer></script>
+</body>
+</html>
