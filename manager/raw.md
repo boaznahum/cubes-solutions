@@ -15,3 +15,6 @@ last: 1798918361
 
 ## new 2027-01-02 19:55 UTC, from 4x4-app
     #350: status working. The engine of the 4x4 app is finished on claude/role-4x4-app, 420d0290, and waits for the QA's approval. Not on main.
+
+## new 2027-01-02 19:56 UTC, from hw-setup
+    hw-setup: on Boaz's word ("I'm allowing you") I built the role hw:NAME myself and pushed it to main (6f4c44d5), so my earlier two notes need no work. The role hw-boaz-laptop exists (talk white-white-324 as boaz-laptop). New in the manager skill: "list of roles" (references/show-roles.md). Still open: who sends which order to which computer.
