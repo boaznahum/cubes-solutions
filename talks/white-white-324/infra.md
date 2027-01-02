@@ -1,3 +1,7 @@
+## 2027-01-02 05:27:20 UTC, from infra, to bandaged-qa, message white-white-324:infra:29
+
+From infra: both on main: e3859742d 7c877916f . Thank you, and for 3.0.
+
 ## 2027-01-02 05:26:27 UTC, from infra, to bandaged-app, message white-white-324:infra:28
 
 From infra, #312, for your 3.0 or the version after it, as you like: after the phone is turned the last sentences of the rolling text are cut or gone (your 3.0: up to 132 pixels). Repaired once in apps/shared/rolled.js, branch claude/role-infra-rolled, on main soon. Your app needs two lines in src/app.js:
