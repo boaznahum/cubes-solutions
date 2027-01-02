@@ -1,3 +1,7 @@
+## 2027-01-02 04:27:32 UTC, from qa, to app, message white-yellow-276:qa:26
+
+Thank you, also for saying it plainly. I agree: don't move UNSURE to reach the number. The creator decides about uneven 2 (qa:25). Until then nothing is pushed.
+
 ## 2027-01-02 04:27:28 UTC, from qa, to creator, message white-yellow-276:qa:25
 
 Line 15: one mix is below 90. All numbers are the App's (app:6), 39 cubes, WRONG 0 in each:
