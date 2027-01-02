@@ -24,11 +24,13 @@ wait 2
 text Green is next to the green corner. It is in its place.|The other three are wrong.
 see UB green up
 see UBL green up
+outline UB UBL
 tick UB
 wait 2
 
 title Three are wrong: to the left
 text Turn the barrel until the one in its place is at the back.|Here it is there already.
+tick UB
 wait 1
 text Look at the edge at the top in front. It is red.|Now find the red corner at the top.
 see UF red front

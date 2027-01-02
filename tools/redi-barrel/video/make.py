@@ -31,9 +31,13 @@ OW, OH = round(W * UP), round(H * UP)
 INK, MUTED, HOT, GREY, PINK, CYAN = "#1f1f1c", "#4a4944", "#1f62c8", "#8d8b85", "#ff1f9c", "#19c8f5"
 ONE, LEFT, RIGHT = (640, 312, 158), (345, 312, 142), (935, 312, 142)        # the middle and the radius of a barrel: alone, split in two
 BESIDE, SMALL, CARD = (545, 312, 158), (1085, 235, 76), (330, 325, 150)     # beside its small goal; with the title card
-THREE = ((250, 290, 112), (640, 290, 112), (1030, 290, 112))
+THREE, FOUR = [(x, 290, 112) for x in (250, 640, 1030)], [(x, 290, 92) for x in (175, 485, 795, 1105)]
+SHADOW = {("bottom",): (640, 229, 114), ("back", "bottom"): (480, 229, 114)}      # the barrel when hidden sides float beside it
+BESIDE_IT = {"bottom": (0, 1.45), "back": (2.55, 0)}         # where they float, in radii
 SUB_WIDE = (1200, 870)                                       # how wide the lines of a subtitle may be (the address is in the corner)
-FRONT = (0, 32)                                              # the eye: degrees to the right, degrees up
+PURPLE = "#8f35e6"
+EYES = {"front": (0, 32), "left": (-28, 30)}
+FRONT = EYES["front"]                                              # the eye: degrees to the right, degrees up
 STEPS = ("1a", "1b", "over", "2a", "2b", "3")
 SOLVE = dict(l.split(" ", 1) for l in (HERE / "solve.txt").read_text().splitlines())
 CASES = {c[0]: c[1:] for c in (l.split(" | ") for l in (HERE / "cases.txt").read_text().splitlines())}
@@ -86,11 +90,11 @@ def short(move):
 
 
 @functools.lru_cache(6)
-def _labels(key, eye, scale):
-    return D.labels({p: np.array(key[9 * i:9 * i + 9]).reshape(3, 3) for i, p in enumerate(M.PIECES)}, B.View(*eye), scale)
+def _labels(key, eye, scale, part):
+    return D.labels({p: np.array(key[9 * i:9 * i + 9]).reshape(3, 3) for i, p in enumerate(M.PIECES)}, B.View(*eye), scale, part)
 
 
-def labels(st, eye, scale): return _labels(tuple(round(float(x), 5) for p in M.PIECES for row in st[p] for x in row), eye, scale)
+def labels(st, eye, scale, part=None): return _labels(tuple(round(float(x), 5) for p in M.PIECES for row in st[p] for x in row), eye, scale, part)
 
 
 SHADE = {c: [tuple(int(h[i:i + 2], 16) for i in (1, 3, 5)) for h in hs] for c, hs in G.SHADES.items()}
@@ -103,10 +107,10 @@ def grown(mask, px):
     return big[:, 2 * k + 1:] > big[:, :-2 * k - 1]
 
 
-def barrel(im, state, mode, place, eye=FRONT, pink=(), cyan=(), **_):
+def barrel(im, state, mode, place, eye=FRONT, pink=(), cyan=(), part=None, **_):
     """One barrel on the picture im (which has the size of the film). pink: (piece, only its flat side?); cyan: places."""
     cx, cy, r = place; scale = r * UP * 2
-    lab = labels(state, eye, scale); who = np.where(lab >= 0, lab // 4, -1); colour = in_colour(mode)
+    lab = labels(state, eye, scale, part); who = np.where(lab >= 0, lab // 4, -1); colour = in_colour(mode)
     table = np.zeros((128, 4), np.uint8); table[B.BLACK] = (23, 23, 26, 255)
     for p, i in B.ID.items():
         for k in range(3): table[i * 4 + k] = (*SHADE[M.COLOUR[p] if p in colour else "grey"][k], 255)
@@ -122,7 +126,7 @@ def barrel(im, state, mode, place, eye=FRONT, pink=(), cyan=(), **_):
     def ring(mask, col):
         if mask.any(): px[grown(mask, 1.9 * u) & grown(~mask, 1.9 * u)] = (*(int(col[i:i + 2], 16) for i in (1, 3, 5)), 255)
     if cyan:
-        whole = labels(M.start(), eye, scale)
+        whole = labels(M.start(), eye, scale, part)
         for w in cyan: ring(whole // 4 == B.ID[M.place(w)], CYAN)
     for p, flat in pink: ring(lab == B.ID[p] * 4 + B.END if flat else who == B.ID[p], PINK)
     pic = Image.fromarray(px, "RGBA").reduce(2)
@@ -147,8 +151,11 @@ def background(): return LOOK.background(OW, OH).convert("RGB")
 def render(sc, move, part):
     im = background().copy()
     if sc["three"]:
-        for k, (st, mode) in enumerate(sc["three"]): barrel(im, st, mode, THREE[k])
+        for k, one in enumerate(sc["three"]): barrel(im, place=one["at"], **{k: v for k, v in one.items() if k != "at"})
     else: barrel(im, moved(sc["state"], move, part), sc["mode"], sc["place"], sc["eye"], sc["pink"], () if move else sc["cyan"])
+    for side in sc["shadows"]:
+        x, y, r = sc["place"]; dx, dy = BESIDE_IT[side]
+        barrel(im, moved(sc["state"], move, part), sc["mode"], (x + dx * r, y + dy * r, r), sc["eye"], sc["pink"], () if move else sc["cyan"], side)
     if sc["goal"]: barrel(im, **sc["goal"])
     words = Image.new("RGBA", (W * SS, H * SS), (0, 0, 0, 0)); d = ImageDraw.Draw(words)
     centred = lambda x, y, s, f, fill=INK: d.text((x * SS, y * SS), s, font=f, fill=fill, anchor="mm")
@@ -157,7 +164,8 @@ def render(sc, move, part):
         for i, ln in enumerate(rows): d.text((570 * SS, (312 + 76 * (i - (len(rows) - 1) / 2)) * SS), ln, font=font(54, True), fill=INK, anchor="lm")
     else: centred(W / 2, 42, sc["title"], font(36, True))
     if sc["three"]:
-        for k, s in enumerate(("1. The first end", "2. The long edges", "3. The last end")[:len(sc["three"])]): centred(THREE[k][0], 480, s, font(24, True))
+        for one in sc["three"]:
+            for i, s in enumerate(one["words"].split("|")): centred(one["at"][0], 480 + 34 * i, s, font(24, i == 0))
     else:
         x, y = spot((0, -1, 1), sc["place"], sc["eye"])
         if move != "round": d.text((x, y + 20 * SS), "front", font=font(19), fill=MUTED, anchor="mm")
@@ -166,6 +174,23 @@ def render(sc, move, part):
         for n, w in (("1", "UFR"), ("2", "UFL"), ("3", "DFR"), ("4", "DFL")):
             x, y = spot(G.middle(w), sc["place"], sc["eye"]); q = 16 * SS
             d.ellipse((x - q, y - q, x + q, y + q), fill="#ffffff", outline=INK, width=2 * SS); d.text((x, y), n, font=font(20, True), fill=INK, anchor="mm")
+    for side in sc["shadows"]:
+        x, y, r = sc["place"]; dx, dy = BESIDE_IT[side]
+        centred(x + dx * r + (1.12 * r if side == "bottom" else 0), y + dy * r + (1.15 * r if side == "bottom" else 1.38 * r + 18), side + ", seen through", font(19), MUTED) if side == "back" else d.text(
+            ((x + 1.05 * r) * SS, (y + dy * r + .85 * r) * SS), "bottom, seen through", font=font(19), fill=MUTED, anchor="lm")
+    if not move:
+        for w in sc["tick"]:
+            x, y = spot(G.middle(w), sc["place"], sc["eye"]); pts = [(x - 15 * SS, y), (x - 4 * SS, y + 11 * SS), (x + 17 * SS, y - 14 * SS)]
+            for wide, fill in ((13, "#ffffff"), (7, "#15803d")): thick(d, pts, wide * SS, fill)
+        if sc["arrow"]:
+            (x0, y0), (x1, y1) = (spot(G.middle(w), sc["place"], sc["eye"]) for w in sc["arrow"]); mx, my = (x0 + x1) / 2 - (y1 - y0) * .16, (y0 + y1) / 2 + (x1 - x0) * .16
+            pts = [((1 - t) ** 2 * x0 + 2 * t * (1 - t) * mx + t * t * x1, (1 - t) ** 2 * y0 + 2 * t * (1 - t) * my + t * t * y1) for t in np.linspace(0, .9, 24)]
+            t = math.atan2(y1 - pts[-4][1], x1 - pts[-4][0])
+            for wide, grow, fill in ((13, 4, "#ffffff"), (7, 0, PURPLE)):
+                thick(d, pts, wide * SS, fill); q = (24 + 2 * grow) * SS; a, b = x1 + grow * SS * math.cos(t), y1 + grow * SS * math.sin(t)
+                d.polygon([(a, b)] + [(a + q * math.cos(t + z), b + q * math.sin(t + z)) for z in (2.6, -2.6)], fill=fill)
+        if sc["hole"]:
+            x, y = spot((0, 0, 1), sc["place"], sc["eye"]); q = 15 * SS; d.ellipse((x - q, y - q, x + q, y + q), outline=PINK, width=5 * SS)
     if sc["moves"]:                                                       # the recipe; the turn that is made now is blue
         f, gap = font(34, True), 16 * SS; ws = [d.textlength(t, font=f) for t in sc["moves"]]; x = W / 2 * SS - (sum(ws) + gap * (len(ws) - 1)) / 2
         for i, (t, w) in enumerate(zip(sc["moves"], ws)):
@@ -174,6 +199,12 @@ def render(sc, move, part):
     contact.on_video(d, W, H, SS, font); logo_on.video(words, SS)
     words = words.resize((OW, OH), Image.LANCZOS); im.paste(words, (0, 0), words)
     return im.tobytes()
+
+
+def thick(d, pts, wide, fill):
+    """A line with round ends and round corners."""
+    d.line(pts, fill=fill, width=round(wide), joint="curve")
+    for x, y in (pts[0], pts[-1]): d.ellipse((x - wide / 2, y - wide / 2, x + wide / 2, y + wide / 2), fill=fill)
 
 
 _drawn = {}
@@ -249,7 +280,7 @@ def guessed(s): return max(0.8 + 0.058 * len(s), 0.3 + 0.085 * len(hebrew()[s]))
 
 def play(script, emit=lambda pic, n: None):
     """Runs the script; emit(picture, frames) gets every picture. Returns (seconds, [(when, command, words)])."""
-    sc = dict(title="", text="", card="", mode="all", state=M.start(), moves=[], at=0, pink=(), cyan=(), place=ONE, eye=FRONT, goal=None, numbers=False, three=())
+    sc = dict(title="", text="", card="", mode="all", state=M.start(), moves=[], at=0, pink=(), cyan=(), place=ONE, eye=FRONT, goal=None, numbers=False, three=(), shadows=(), tick=(), arrow=(), hole=False)
     at, log, last, until = 0, [], None, 0                                # at: frames until now; until: the sentence isn't over before this frame
 
     def put(pic, n=1):
@@ -280,29 +311,35 @@ def play(script, emit=lambda pic, n: None):
         for t in put_all: put(frame(sc, move, soft(t)))
         if move != "round": sc["state"] = M.run(move, sc["state"])
 
+    def merge():
+        """Our barrel has reached the goal: the two become one."""
+        rest(.9)
+        if not sc["shadows"]: film(1.2, lambda t: frame({**sc, "place": between(BESIDE, ONE, t), "goal": {**sc["goal"], "place": between(SMALL, ONE, t), "label": ""}})); sc["place"] = ONE
+        sc.update(goal=None, moves=[]); rest(.3)
+
     for no, line in enumerate((HERE / script).read_text().splitlines(), 1):
         line = line.strip()
         if not line or line[0] == "#": continue
         cmd, _, arg = line.partition(" "); args = arg.split()
         stop = lambda why: sys.exit(f"{script} line {no}: {why}")  # noqa: E731, B023
-        if cmd == "title": finish(); sc["title"] = arg; log.append((at / FPS, cmd, arg)); sc["moves"] = []
+        if cmd == "title": finish(); sc["title"] = arg; log.append((at / FPS, cmd, arg)); sc.update(moves=[], pink=(), cyan=(), tick=(), arrow=(), hole=False)
         elif cmd == "text":
             finish()
             for wide, row in zip(SUB_WIDE, arg.split("|")):
                 if font(28).getlength(row) / SS > wide: stop(f"too wide: {row!r}")
             sc.update(text=arg, moves=[]); until = at + round((guessed(arg) + .7) * FPS); log.append((at / FPS, cmd, arg))
-            if not sc["goal"] and sc["pink"]: sc["pink"] = ()
+            sc.update(cyan=(), tick=(), arrow=(), hole=False)               # pink stays on a piece that travels, until the script changes it
         elif cmd == "card": finish(); sc["card"], sc["place"] = ("", ONE) if arg == "off" else (arg, CARD)
         elif cmd == "colour": in_colour(arg); sc["mode"] = arg
         elif cmd == "show":
-            finish(); sc.update(pink=(), cyan=(), moves=[])
+            finish(); sc.update(pink=(), cyan=(), moves=[], tick=(), arrow=(), hole=False, goal=None, place=SHADOW[sc["shadows"]] if sc["shadows"] else CARD if sc["card"] else ONE)
             sc["state"] = M.start() if arg == "solved" else M.run(CASES[args[1]][0]) if args[0] == "case" else state_after(args[1] if args[1:] else None)
             if arg == "solve" or arg == "solved": sc["mode"] = "all"
         elif cmd == "outline":
             pieces = [] if arg == "off" else [(M.at(sc["state"], M.place(w.split(":")[0])), w) for w in args if w != "hole"]
             for p, w in pieces:
                 if ":" in w and M.app(sc["state"][p], (0, p[1], 0)) != M.place(w.split(":")[1]): stop(f"the flat side of {w} isn't there")
-            sc["pink"] = tuple((p, ":" in w) for p, w in pieces)
+            sc["pink"] = tuple((p, ":" in w) for p, w in pieces); sc["hole"] = arg == "hole"
         elif cmd == "cyan": sc["cyan"] = tuple(args)
         elif cmd == "numbers": sc["numbers"] = arg == "on"
         elif cmd == "wait": still(round(float(arg) * FPS))                # while the sentence is said; it is always heard to its end
@@ -310,10 +347,19 @@ def play(script, emit=lambda pic, n: None):
             finish()
             if arg == "off": sc["three"] = ()
             elif arg == "story":
-                for st, mode in ((state_after("1b"), "1b"), (state_after("2b"), "2b"), (state_after("3"), "all")):
-                    sc["three"] = (*sc["three"], (st, mode)); rest(1.4)
+                for k, (step, mode, words) in enumerate((("1b", "1b", "1. The first end"), ("2b", "2b", "2. The long edges"), ("3", "all", "3. The last end"))):
+                    sc["three"] = (*sc["three"], dict(state=state_after(step), mode=mode, words=words, at=THREE[k])); rest(1.4)
+            elif arg == "long": sc["three"] = four_recipes()
             else: stop(f"no picture {arg} yet")
+        elif cmd == "look":
+            finish(); a, b = sc["eye"], EYES[arg]; film(.8, lambda t: frame({**sc, "eye": between(a, b, t)})); sc["eye"] = b
+        elif cmd == "tick": sc["tick"] = tuple(args)
+        elif cmd == "arrow": sc["arrow"] = tuple(args)
+        elif cmd == "shadows":
+            finish(); was, sc["moves"] = sc["place"], []; now = ONE if arg == "off" else SHADOW[tuple(args)]
+            sc["shadows"] = (); film(.8, lambda t: frame({**sc, "place": between(was, now, t)})); sc.update(place=now, shadows=() if arg == "off" else tuple(args))
         elif cmd == "goal":
+            if sc["shadows"]: stop("shadows off before a goal")
             # split; on the right the new pieces fade in at their goal places; the goal shrinks; the same pieces get their colour on the left
             step, secs = args; old, mode = GOALS[step]
             if old == "none": sc["mode"] = mode                          # the first step: all that doesn't matter turns grey
@@ -329,7 +375,8 @@ def play(script, emit=lambda pic, n: None):
             if cmd == "do" or cmd == "demo" and sc["numbers"]: sc["moves"], sc["at"] = args, -1; log.append((at / FPS, cmd, arg))
             finish()
             for m in joined(args): sc["at"] += 1; turn(m, 2 if m == "flip" else .7 if m[0].isdigit() else .9 if m in ("y", "y y y") else 1.3)
-            sc["at"] += 1
+            sc["at"] += 1; sc["cyan"] = ()
+            if sc["goal"] and sc["state"] == sc["goal"]["state"]: merge()
         elif cmd == "turn": rest(.5) if until - at < 15 else None; turn("round", 4)
         elif cmd == "play":
             finish(); plan = followed(args[0], sc["state"]) if args[0] != "over" else [["flip", (), False]]; total = float(args[1])
@@ -341,13 +388,25 @@ def play(script, emit=lambda pic, n: None):
             sc["pink"] = ()
             if sc["goal"]:
                 if sc["state"] != sc["goal"]["state"]: stop("the barrel did not reach the goal")
-                rest(.9); film(1.2, lambda t: frame({**sc, "place": between(BESIDE, ONE, t), "goal": {**sc["goal"], "place": between(SMALL, ONE, t), "label": ""}}))
-                sc.update(place=ONE, goal=None); rest(.3)
-        elif cmd in ("see", "same"): pass                                 # check.py looks at these
+                merge()
+        elif cmd == "same": finish(); sc["pink"] = ()                     # reached; check.py tests it
+        elif cmd == "see": pass                                           # check.py tests it
         else: stop(f"{cmd!r} isn't made yet")
     finish()
     print(f"{script}: {at / FPS:.1f} s; the barrel at the end: {'solved' if M.solved(sc['state']) else 'not solved'}", flush=True)
     return at / FPS, log
+
+
+def four_recipes():
+    """The four recipes of 2b, each on the barrel of our solve that it was made on, in the order of the page."""
+    st, moves, out = state_after("2a"), joined(SOLVE["2b"].split()), {}
+    while moves:
+        if not moves[0][0].isdigit(): st = M.run(moves.pop(0), st); continue
+        q, moves = " ".join(moves[:4]), moves[4:]; after = M.run(q, st)
+        goal = next(w for w in ("FL", "FR") if M.app(st[M.at(after, M.place(w))], M.at(after, M.place(w)))[1] == 1); p = M.at(after, M.place(goal))
+        place = M.name(M.app(st[p], p)); words = {"UR": "edge: top right", "UL": "edge: top left", "UF": "edge: top, in front"}[place]
+        out[goal, place] = dict(state=st, mode="2b", pink=((p, False),), cyan=(goal,), words=f"{q}|corners: front {'left' if goal == 'FL' else 'right'}|{words}"); st = after
+    return tuple({**out[k], "at": FOUR[i]} for i, k in enumerate((("FL", "UR"), ("FL", "UF"), ("FR", "UL"), ("FR", "UF"))))
 
 
 def state_(st, mode): return dict(state=st, mode=mode, label="", pink=())

@@ -2,7 +2,7 @@
 
 The videos of the guide `guides/redi-barrel/`; the rules for a video: [`HOW-TO-MAKE-A-VIDEO.md`](../../../how-to-create-a-cube/HOW-TO-MAKE-A-VIDEO.md). The plan: [`PLAN.md`](../PLAN.md), line 15 (#331).
 
-**Status (2027-01-02): all texts, English and Hebrew, are approved by the QA; the drawn story has a sample.** No voice yet. `make.py` can do all of the story; the step videos still need `shadows`, `look`, `tick`, `arrow` and `picture long`.
+**Status (2027-01-02): all texts, English and Hebrew, are approved by the QA; the drawn story has a sample.** No voice yet.
 
 | File | What it is |
 | --- | --- |
@@ -30,7 +30,7 @@ The videos of the guide `guides/redi-barrel/`; the rules for a video: [`HOW-TO-M
 | `hold y y`, `hold flip` | the whole barrel turns (`y` = the left side comes to the front, `flip` = over), nothing is written |
 | `see UL blue up` | not shown: the check stops if the piece there has another colour, or its flat side looks elsewhere (`long` = a long edge) |
 | `same 1b`, `same case` | not shown: the check stops if the barrel isn't as after that step, or the case wasn't made by the page |
-| `numbers on`, `shadows left back bottom`, `look left` | the numbers of the corners; the hidden sides beside the barrel; a little closer, from the left |
+| `numbers on`, `shadows back bottom`, `look left` | the numbers of the corners; the hidden sides beside the barrel, seen through it; the eye goes a little to the left |
 | `cyan UL`, `tick UB`, `arrow UF UL` | cyan round a place; a tick on a piece in its place; an arrow from place to place |
 | `turn round` | the whole barrel turns round once, slowly |
 | `outline UF FL`, `outline UF:U`, `outline off` | pink round these pieces, or only their side on that face |

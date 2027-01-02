@@ -46,8 +46,16 @@ def field(i):
     return np.vstack([v for a, b, v in borders() if i in (a, b)])
 
 
-def labels(rotations, view, scale):
-    """For each dot of a grid, `scale` dots for one radius: the piece that is seen there * 4 + END, SIDE or WALL; BLACK deep inside; -1 beside."""
+def through(view, part):
+    """A hidden side as if the barrel were glass: seen from the other end of the line of sight, left stays left."""
+    v = B.View(); v.right, v.up, v.eye = view.right, view.up, -view.eye
+    return v
+
+
+def labels(rotations, view, scale, part=None):
+    """For each dot of a grid, `scale` dots for one radius: the piece that is seen there * 4 + END, SIDE or WALL; BLACK deep inside; -1 beside.
+    part: "bottom" or "back", only this hidden side, seen through."""
+    if part: view = through(view, part)
     n = int(2 * HALF * scale); g = ((np.arange(n) + .5) / scale - HALF).astype(np.float32)
     depth = np.full((n, n), np.inf, np.float32); label = np.full((n, n), -1, np.int16)
     dot = lambda v: (v + HALF) * scale - .5
@@ -77,6 +85,10 @@ def labels(rotations, view, scale):
         for i in (one, two):
             w = v @ turned[names[i]].T @ axes.T
             for a, b in zip(w[:-1], w[1:]): _wall(depth, label, a, b, i * 4 + WALL, g, dot, n)
+    if part:
+        sx, sy = np.meshgrid(g, -g); p = sx[..., None] * view.right + sy[..., None] * view.up - np.where(np.isinf(depth), 0, depth)[..., None] * view.eye
+        rho = np.hypot(p[..., 0], p[..., 2]); low = -p[..., 1] >= rho - .02
+        label = np.where(low if part == "bottom" else ~low & (p[..., 1] < rho), label, -1); label = np.where(B.big(label >= 0, least=round((150 if part == "bottom" else 600) * (scale / B.SCALE) ** 2)), label, -1)
     return label
 
 
