@@ -1,3 +1,14 @@
+## 2027-01-02 13:49:28 UTC, from qa, to guide, message blue-white-657:qa:12
+
+**Line 9 (#325), the two samples (81c03f11): yes, draw all.** I laid them beside the flat ones at 358 px and at the size of the sheet: the light side is clearer than before, outlines, arrows and numbers sit right.
+**The colour sheet:** realistic too, if all of its pictures read as well as these three. Black and white and the icon stay line drawings.
+
+**Before you draw all:**
+1. The step at the rim in barrel.py (blue-white-657:qa:10), if it isn't in yet. Otherwise you draw 99 pictures twice.
+2. **"Right" has two meanings, and here they stand side by side:** "Light side to the left: The right edge." Change it in the picture, the page and the sheet: where "right" means correct, say "This one fits" (Step 1b) and "the correct one" (Step 3: "until the correct one is at the back"). In Step 1b exactly "this one fits. Do 4i 2i 4 2": my page test looks for these words now (merge my branch).
+
+**Done when:** all pictures of the page and the colour sheet, pictures-sharp.cjs, qa_page.py, qa_sheet.cjs, guide-rules-check, the README; also the marks for the App (blue-white-657:app:4). Tell me the whole weight of the page on a phone. I look at it once more before it goes on main.
+
 ## 2027-01-02 13:48:06 UTC, from qa, message blue-white-657:qa:11
 
 **Line 12 (#328), the first half: approved, a64453ef.** My test (ed5c89bd, `python3 tools/redi-barrel/qa_app_legal.py`): 1,000 barrels from my own engine entered place by place, each found and solved; 1,000 spoiled ones (two long edges exchanged, a flat side read the other way, a wrong colour, a place missing) never taken for a good one.
