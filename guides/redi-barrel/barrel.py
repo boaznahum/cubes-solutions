@@ -63,7 +63,7 @@ def piece_at(x, y, z):
 
 class View:
     """The eye, `yaw` degrees round to the right and `pitch` up. right, up and eye are the axes of the picture."""
-    def __init__(s, yaw=12, pitch=32):
+    def __init__(s, yaw=0, pitch=32):
         a, b = math.radians(yaw), math.radians(pitch)
         s.eye = np.array([math.sin(a) * math.cos(b), math.sin(b), math.cos(a) * math.cos(b)])
         s.right = np.array([math.cos(a), 0, -math.sin(a)])

@@ -1,8 +1,8 @@
 """Draw the pictures of the Redi Barrel guide into img/*.svg, from model.py states and the shape in barrel.py.
 
 Run:  pip install numpy; python3 figures.py [NAME ...]          (names: only these)
-One point of view for the whole page: the gap of the front looks at the reader, the eye a little to the right and above, so the top end
-is seen whole. Grey: doesn't matter now. Pink outline: the piece that is followed; cyan: its place. Purple arrows: where a piece goes,
+One point of view for the whole page: the gap of the front looks straight at the reader, the eye above, so the top end is seen
+whole and both columns of the front are equally wide. Grey: doesn't matter now. Pink outline: the piece that is followed; cyan: its place. Purple arrows: where a piece goes,
 or how a corner turns. What the eye doesn't see is drawn as shadow pictures, seen through the barrel, each pulled straight out of its
 own side: the back to the upper right, the bottom straight down.
 """
@@ -25,7 +25,7 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 SHADES = {"red": ("#d03a4a", "#bb2638", "#7d1422"), "blue": ("#5599c9", "#3a80b2", "#235476"), "yellow": ("#fdf04a", "#f2e01a", "#a99c0a"),
           "green": ("#74c33d", "#5bab2a", "#39701a"), "grey": ("#d3d1ca", "#bfbdb5", "#8a887f")}
 LINE, PURPLE, PINK, CYAN = "#1f1f1c", "#8f35e6", "#ff2bd1", "#19c8f5"
-VIEW = B.View(12, 32)
+VIEW = B.View(0, 32)
 R = 100                                                                 # points for one radius
 
 
@@ -60,7 +60,7 @@ class Fig:
         head = [(x1 + u * q * .6, y1 + v * q * .6), (x1 - u * q * .7 - v * q * .8, y1 - v * q * .7 + u * q * .8), (x1 - u * q * .7 + v * q * .8, y1 - v * q * .7 - u * q * .8)]
         d = "M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in head) + "Z"
         s.line(pts, "#fff", width + 3.5); s.p.append(f'<path d="{d}" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>')
-        s.line(pts[:-1], colour, width); s.p.append(f'<path d="{d}" fill="{colour}"/>')
+        s.line(pts, colour, width); s.p.append(f'<path d="{d}" fill="{colour}"/>')
 
     def barrel(s, cx, cy, st, colour=None, r=R, rings={}, far=False, part=None, view=VIEW, roll=0):
         """colour(piece) -> a name of SHADES, None = its own. rings: {piece: outline colour}."""
