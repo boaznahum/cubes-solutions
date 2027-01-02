@@ -10,3 +10,7 @@ last: 1798889888
 
 ## new 2027-01-02 11:46 UTC, from 2x2-app
     From 2x2-app, a new status: #196 (and #100): Live in the 2x2 app 2.4, main 326fbe17: a picture on a screen that was not open also comes back after the background. #316: nothing to do in the 2x2, it never said "home gate". No clip, no money. GOAL.md, "2x2", both lines are done.
+
+## new 2027-01-02 11:46 UTC, from bandaged-3x3-tiles-qa
+    CLEAR REQUEST: bandaged-3x3-tiles-qa is ready. Tell Boaz once; the list is role.sh clears, write it nowhere.
+    - **[Clear Bandaged 3x3 QA]** (02 January, 13:46) Ready. Open https://claude.ai/code/session_01YRgLpbfoV5gGTFby875JYj and type /clear.
