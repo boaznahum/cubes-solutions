@@ -17,5 +17,5 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <polygon points="249.8,128.8 249.7,130.3 249.4,131.5 248.8,132.6 248.0,133.4 247.1,134.0 246.0,134.2 244.8,134.2 243.5,133.8 242.2,133.2 218.4,119.4 218.2,119.3 218.0,119.0 217.9,118.7 217.9,84.2 218.2,83.4 218.7,83.1 219.5,83.3 249.4,100.6 249.6,100.7 249.8,101.0 249.8,101.3" class="track" fill="none" stroke-width="4.5" stroke-linejoin="round"/>
 <polygon points="252.6,130.4 252.7,132.0 253.1,133.7 253.6,135.4 254.4,137.1 255.3,138.7 256.4,140.2 257.6,141.6 258.9,142.7 260.2,143.6 284.0,157.4 284.3,157.4 284.4,157.3 284.5,157.1 284.5,122.6 284.3,121.6 283.7,120.6 282.9,119.9 253.0,102.6 252.8,102.6 252.6,102.7 252.6,102.9" class="track" fill="none" stroke-width="4.5" stroke-linejoin="round"/>
 <path d="M178.5640646055102,120 L198.5640646055102,120" class="arrow" stroke-width="5"/><path d="M210.5640646055102,120 L194.5640646055102,110 L194.5640646055102,130 Z" class="head"/>
-<text x="47" y="190" font-size="13" class="muted" text-anchor="middle">front</text>
+<text x="44" y="194" font-size="18" class="muted" text-anchor="middle">front</text>
 <text x="180" y="228" font-size="23" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" class="ink" text-anchor="middle">D F D' F'</text></svg>

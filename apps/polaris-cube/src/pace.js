@@ -7,6 +7,7 @@ export const { PACE, timeFor } = pace({
   afterTurn: 600,         // the rest after a step, before the next one comes by itself
   flash: 800,             // the outline that a sentence names: once down and up again (#202)
   outlineNamed: 400,      // it comes faster, so that there is time to flash
+  zoom: 700,              // the puzzle grows or shrinks when what stands beside it changes (#271)
   slowFrame: 45,          // a moving cube with more time than this between two pictures gets coarser ones
   // Auto, the play mode (#211), and the speed with the voice too (#212): ../../PLAY-MODE.md
   autoBreak: 1500,        // the break after a page

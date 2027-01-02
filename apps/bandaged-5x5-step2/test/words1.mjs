@@ -19,7 +19,7 @@ const t = S.topBack, SWAPS = [[S.topWrong, S.topTurned], [S.inFront, S.atBack], 
 let swap = null, heard = new Set(), wrong = new Map(), sentences = 0;
 const tell = x => (!swap || !swap[1] ? x : x === swap[0] ? swap[1] : x === swap[1] ? swap[0] : x), no = (what, where) => wrong.set(what, [...(wrong.get(what) || []), where]);
 function check(cube, way, name) {
-  const steps = script(cube, cases, way, 'bank', later), c = steps[0].cube.copy(), at = {}, seen = new Set(); let mine = null, start = null, told = new Set(), net = {};      // net: how far each side layer is from home
+  const steps = script(cube, cases, way, 'bank', later), c = steps[0].cube.copy(), at = {}, rows = new Set(); let mine = null, start = null, net = {};      // net: how far each side layer is from home
   const col = id => c.colours[id], ctr = f => col(f + '33'), of = l => l.map(col).sort().join(''), where = () => Object.keys(ALL).find(k => of(ALL[k]) === mine), fit = k => ALL[k].every(id => col(id) === ctr(id[0]));
   const goal = () => Object.keys(ALL).find(k => k[0] === 'U' && [...k].map(ctr).sort().join('') === mine), yellow = () => ALL[where()].find(id => col(id) === 'Y')[0], done = L => Object.keys(L).filter(k => k[0] === 'U' && fit(k)).length;
   for (const s of steps.filter(s => s.place?.part === 1 || s.first)) {
@@ -34,7 +34,7 @@ function check(cube, way, name) {
     for (const a of s.acts) {
       const say = tell(typeof a === 'string' ? a : a.say), next = turns[k], is = ok => { heard.add(say); sentences++; if (!ok) no(say, `${name}, ${way}, ${s.title}`); };
       const e = /^Now the yellow and (\w+) edge, highlighted in pink\.$/.exec(say), v = /^Now the yellow, (\w+) and (\w+) corner, highlighted in pink\.$/.exec(say);
-      if (e || v) { mine = ['Y', ...(e || v).slice(1).map(w => NAMES[w])].sort().join(''); is(!!where() && where() !== undefined && !fit(where())); place = start = goal(); told = new Set(); net = {}; }
+      if (e || v) { mine = ['Y', ...(e || v).slice(1).map(w => NAMES[w])].sort().join(''); is(!!where() && where() !== undefined && !fit(where())); place = start = goal(); net = {}; }
       if (a.marks) marked(a.marks, 'said'); if (a.move && a.along) marked(a.along, 'during a turn');
       if (say === SAY5.in3[1]) is(JSON.stringify((a.flash || []).map(m => m.place).sort()) === JSON.stringify([...'UDFRBL'].flatMap(f => ['11', '13', '15', '31', '33', '35', '51', '53', '55'].map(x => f + x)).sort()));
       for (const [part, L] of [['edges1', EDGE], ['corners1', CORNER], ['first', ALL]]) if (say === S.layer1[part]) { const want = [...new Set([...Object.keys(L).filter(x => x[0] === 'U').flatMap(x => L[x]), ...(part === 'corners1' ? [] : ['U33'])])].sort(), got = Object.keys(c.colours).filter(id => !isPale(c, id, a.lit)).sort(); is(ctr('U') === 'Y' && want.join() === got.join()); }
@@ -51,7 +51,7 @@ function check(cube, way, name) {
       if (say === S.under) is(/^Dw/.test(next)); if (say === S.takeOut) is(where()[0] === 'U'); if (say === S.roll1) is(yellow() === 'D');
       if (say === S.comes) is(/^Uw/.test(next));
       if (say === S.up1) is(/^[RL]w/.test(next));
-      if (say === S.known1) { const key = s.place?.id; is(seen.has(key)); } if (s.place?.id && s.sequence?.length === 1) told.add(s.place.id);
+      if (say === S.known1) is(rows.has(turns.slice(k).join(' ')));      // the moves from here on were the end of an earlier row of this cube
       if (say === HOME) is(fit(where()));
       const back = Object.values(t).includes(say) && say;
       if (way === 'learn' && /^B/.test(a.move || '')) no('a move on the back, step by step (#102)', `${name}, ${s.title}`);
@@ -62,7 +62,7 @@ function check(cube, way, name) {
       if (a.move) for (const [w, ok] of then.splice(0)) if (w) { heard.add(w); sentences++; if (!ok()) no(w + ' (after the turn)', `${name}, ${way}, ${s.title}`); }
     }
     for (const [w, ok] of then.splice(0)) if (w) { sentences++; if (!ok()) no(w + ' (at the end)', `${name}, ${way}, ${s.title}`); }
-    start = place; told.forEach(x => seen.add(x)); if (mine) marked(s.marks, 'after');
+    start = place; if (s.sequence) turns.forEach((_, i) => rows.add(turns.slice(i).join(' '))); if (mine) marked(s.marks, 'after');
     if (JSON.stringify(c.colours) !== JSON.stringify(s.after.colours)) return no('the turns are not those of the step', name);
     if (s.acts.includes('The first layer, the yellow one, is done. Step 1 is done.')) { sentences++; if (!['UF', 'UR', 'UB', 'UL', 'UFR', 'UFL', 'UBR', 'UBL'].every(fit)) no('Step 1 is done', name); at.end = true; }
   }

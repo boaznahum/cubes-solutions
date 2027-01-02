@@ -28,6 +28,9 @@ A live Polaris Cube on the phone. The plan: `PLAN.md`. The rules of all apps: `h
 | `test/find_tilted.mjs`, `test/photo_say.mjs` | Is the side found in a tilted photo? What the reader sees in the real photos |
 | `test/moves_close.cjs` | The list "Moves" opens and closes: with its button, the button back and a tap; is the button in sight? |
 | `test/corner_look.cjs` | Pictures of each kind of page, and does the group with Auto cover something of the drawing? |
+| `test/new_26.cjs` | The icons at the top, the click of a turn, the smooth zoom (from Step 2 to 3 the puzzle really turns to the new view: `look()` in `src/draw.js`), the locks that go with their star; `ONLY=` one of them, OUTDIR: pictures |
+| `test/fours.mjs`, `test/fours_look.cjs` | Step 3, "Part 1 of 2": said when its four begin, and true; pictures of it |
+| `test/like_2x2.cjs` | Back above the ready cubes; the 8 corners flash in Step 1 |
 | `test/one_voice.cjs` | The speaker at the top: every sentence, off and on, while loading, clips missing; never the phone's own voice; with made-up clips |
 | `test/real_voice.cjs` | The recorded clips through a whole cube and the lessons, both languages and ways |
 

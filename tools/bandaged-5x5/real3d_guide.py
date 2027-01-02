@@ -22,7 +22,7 @@ are drawn and nothing else in img/ changes. --cache keeps each drawn cube in DIR
 to what lies on top (outlines, arrows, words) then takes seconds, and several runs can share the work (about 20 s a
 picture; three runs with 7 names each are done in about 5 minutes on 4 processors).
 --reuse needs no Blender and takes seconds: each cube is taken out of the picture that is in guides/.../img/ now. Only
-for a change to what lies on top; it stops if a cube has moved or changed size, but it can't see changed colours.
+for a change to what lies on top, or to where a cube stands; it stops if a cube has another size, but it can't see changed colours.
 """
 import base64
 import hashlib
@@ -135,6 +135,7 @@ GREY = "#8d8b86"
 FACE_BY_HEX = {v: k for k, v in G.HEX.items() if k != "grey"}
 K3 = math.sqrt(1.5)       # the guide's drawing: 1 model unit across the view = s * K3 drawing units
 SS = 3                    # picture pixels per drawing unit (sharp when zoomed or on a phone)
+SHOWN_LARGER = 3.4        # the same for a goal picture: the page shows it a little larger than it is drawn (#289)
 
 
 def wanted():
@@ -268,21 +269,21 @@ def half(key):
 
 
 def reused(name, n, key, x, y):
-    """The n-th cube of the picture name as it is in img/ now, checked to stand where figures.py puts it."""
+    """The n-th cube of the picture name as it is in img/ now, put where figures.py puts it; its size must be the same."""
     tag = re.findall(r"<image [^>]*/>", open(os.path.join(GUIDE, "img", name)).read())[n]
     rx, ry = half(key)
-    at = f'<image x="{x - rx:.1f}" y="{y - ry:.1f}" width="{2 * rx:.1f}" height="{2 * ry:.1f}" '
-    assert tag.startswith(at), f"{name}: cube {n + 1} has moved, draw it again without --reuse"
-    return tag
+    size = f' width="{2 * rx:.1f}" height="{2 * ry:.1f}" '
+    assert size in tag, f"{name}: cube {n + 1} has another size, draw it again without --reuse"
+    return f'<image x="{x - rx:.1f}" y="{y - ry:.1f}"{size}' + tag.split(size, 1)[1]
 
 
 def picture(key):
     """key -> (RGBA picture, x, y, w, h in drawing units, relative to where figures.py put the cube)."""
-    if key in CACHE:
-        return CACHE[key]
+    if (key, SS) in CACHE:
+        return CACHE[key, SS]
     view, st, fills, plates, s = key
-    kept = KEEP and os.path.join(KEEP, hashlib.sha1(repr((SAMPLES, view, fills, plates, s, sorted(
-        (c, n) for c, n, _ in R.tiles(st)))).encode()).hexdigest()[:16] + ".png")
+    kept = KEEP and os.path.join(KEEP, hashlib.sha1((repr((SAMPLES, view, fills, plates, s, sorted(
+        (c, n) for c, n, _ in R.tiles(st)))) + (str(SS) if SS != 3 else "")).encode()).hexdigest()[:16] + ".png")
     drawn = kept and os.path.exists(kept)
     rx, ry = half(key)
     if view == "iso":
@@ -315,7 +316,7 @@ def picture(key):
         res[0].save(kept + f".{os.getpid()}.png")
         os.replace(kept + f".{os.getpid()}.png", kept)      # whole or not there: other runs may read it
     print(f"  {'kept' if drawn else 'drawn'}: {view} {len(plates)} hidden faces, {res[0].size}", flush=True)
-    CACHE[key] = res
+    CACHE[key, SS] = res
     return res
 
 
@@ -358,6 +359,8 @@ def bottom(f, st, x, y, c=15, hot=(), track=(), show=None, label=True):
 
 
 def save(self, name):
+    global SS
+    self.check()                      # words too small for a phone: figures.readable draws it again
     if name not in WANTED:
         if NAMES:                     # only the pictures asked for
             return
@@ -377,6 +380,7 @@ def save(self, name):
         if REUSE:
             parts.append(reused(name, int(m.group(1)), key, x, y))
             continue
+        SS = SHOWN_LARGER if re.match(r"goal[1-5]", name) else 3
         img, dx, dy, w, h = picture(key)
         buf = io.BytesIO()
         img.save(buf, "WEBP", quality=88, method=6)

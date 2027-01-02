@@ -1,0 +1,108 @@
+1
+00:00:00,000 --> 00:00:05,717
+Step 2, slowly. White is on top.
+We begin with this layer, the first one.
+
+2
+00:00:05,767 --> 00:00:16,917
+Goal: on each side, the two top stickers in one colour.
+Everything below them doesn't matter yet.
+
+3
+00:00:16,967 --> 00:00:22,517
+The left side and the back, which we can't see,
+float beside the cube.
+
+4
+00:00:22,567 --> 00:00:28,550
+Two top stickers beside each other on one side,
+in one colour: that is a pair.
+
+5
+00:00:28,600 --> 00:00:33,383
+In front there are two colours.
+So there is no pair here.
+
+6
+00:00:33,433 --> 00:00:40,350
+Look at all four sides and count the pairs.
+There are four, one or none.
+
+7
+00:00:40,400 --> 00:00:42,917
+Here there is one.
+
+8
+00:00:42,967 --> 00:00:50,050
+Turn the whole cube until the pair is on the left.
+Here it is there already.
+
+9
+00:00:50,100 --> 00:00:56,583
+The guide's picture: the two corners on the right
+must change places.
+
+10
+00:00:56,633 --> 00:01:08,583
+This is the first sequence to learn.
+Watch the pair, and the two corners on the right.
+
+11
+00:01:14,133 --> 00:01:17,117
+Now every side has a pair.
+
+12
+00:01:17,167 --> 00:01:23,383
+The layer has also made a quarter turn.
+The pair from the left is at the back now.
+
+13
+00:01:23,433 --> 00:01:28,217
+Four pairs: the first layer is done.
+
+14
+00:01:28,267 --> 00:01:36,617
+Turn the whole cube over. Yellow comes to the top,
+and the first layer goes to the bottom.
+
+15
+00:01:36,667 --> 00:01:47,817
+Goal: the same for the last layer, the yellow one.
+The middle layer still doesn't matter.
+
+16
+00:01:47,867 --> 00:01:53,517
+Count the pairs again.
+The colours are different on every side: no pair.
+
+17
+00:01:53,567 --> 00:02:05,517
+Do the same sequence, from any side.
+
+18
+00:02:08,567 --> 00:02:12,683
+Count again. Now there is one pair, in front.
+
+19
+00:02:12,733 --> 00:02:20,650
+You know this case. Turn the whole cube
+until the pair is on the left.
+
+20
+00:02:20,700 --> 00:02:32,650
+And the same sequence once more.
+
+21
+00:02:35,067 --> 00:02:41,950
+Four pairs on top,
+and the first layer, at the bottom, is as it was.
+
+22
+00:02:42,000 --> 00:02:47,717
+The two layers needn't match yet.
+That is the beginning of step 3.
+
+23
+00:02:47,767 --> 00:02:52,717
+Next, step 3: the middle layer.
+
