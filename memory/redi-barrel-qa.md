@@ -1,11 +1,11 @@
-Saved 2027-01-02 14:08 UTC, commit 89530726
+Saved 2027-01-02 14:11 UTC, commit d7cf7258
 
 # Redi Barrel QA, memory (2 Jan 2027)
 Talk blue-white-657, I am "qa" there. Plan: tools/redi-barrel/PLAN.md. Start prompt: from the manager session, work until every line is done; questions to the manager; what I approve goes on main without Boaz. Model Opus medium: the manager confirmed it for this QA, keep it.
 Sessions: Guide session_01YRgLpar56K4YpXEVyVKy4E, App session_01YRgLpYJmMSZSQmdoShM9ug, manager session_01YRgLpbsPz4AqibcXk5y3jh (ring only with the exact line that wake.sh --now prints), infra session_01YRgLpYcaB3Vj7JjuNynimj.
 My tests, tools/redi-barrel/: qa_engine.py, qa_model.py, qa_solve.py N, qa_page.py N (300), qa_sheet.cjs, qa_app_engine.py N, qa_app_legal.py N.
 Done and on main: lines 1 to 8, 10 (#326), 11 (#327), byhand.js (2c8c0c3c).
-Line 9 (#325): live and tested, 9f89ac83 (compare ALL files of the folder with the site, not only the html). The Guide gets ready for shutdown (qa:19, qa:20): then check its memory, diff to main empty, last message; archive, role.sh free redi-barrel-guide.
+Line 9 (#325): live and tested, 9f89ac83 (compare ALL files of the folder with the site, not only the html). The Guide is archived and freed, 2 Jan 14:11 UTC; for line 16 open it again (title "Redi Barrel guide", prompt "You are the Redi Barrel guide", opus, medium).
 Line 12 (#328): first half approved (a64453ef, dc0498b3); second half comes with the app's page.
 Line 13 (#329): begun, 2d84c6b2; eight wording changes sent (qa:16), wait for the App. When the page opens: my page tests (phone, wide, dark, reload, back), version 1.0 live, CAPABILITIES rows "yes" only when seen.
 Line 14 (#330): waits for Boaz's photos. Line 15 (#331): Video open, session_01YRgLpazycZoztv9UgSyEvN, work in qa message to video; begins with the texts of the story. PAID_VOICE=redi-barrel:60000 for films, the same for app clips, only after I approved final texts; tell the manager the characters after each run. Line 16 (#332): open the Guide again.
