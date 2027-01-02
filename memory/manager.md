@@ -1,4 +1,4 @@
-Saved 2027-01-02 14:49 UTC, commit f00c2deb0
+Saved 2027-01-02 15:15 UTC, commit 3bfa1a607
 
 Manager, 2 January, 16:36. Times: Israel (UTC+2). Boaz set this chat to Opus. Every message to him ends with the line of tools/manager/queue_line.py.
 
@@ -11,7 +11,7 @@ NOW AT WORK (since 12:40; 6 places on Opus; taken: Redi Barrel QA, Guide). Their
 Money: paid voice only with PAID_VOICE=CUBE:CHARACTERS, my yes gives the number; ledger tools/paid_voice.py month; afterwards q.py add money. January so far 210,784 of 1,000,000 free.
 Infra session_01YRgLpYcaB3Vj7JjuNynimj (white-white-324 TO infra): has byhand.js for the Redi Barrel (#328) and its leftovers on main to do.
 - REDI BARREL, the new cube (his word 14:47, "stop only in critical questions"): plan tools/redi-barrel/PLAN.md, issues #317 to #332, talk blue-white-657 TO qa, creator (new-cube-creator, session_01YRgLpaD7bANoKefpD9MwmQ, rests). QA on Opus opened 15:08, guide LIVE 15:33; guide final, Guide closed 16:11; App (#329, 1.0 built, tests good, not live) and Video (#331) SUSPENDED and archived on his word 16:30 ("I need the redi cube guide"); the QA stays open ("no workers without QA"), and its Guide (session_01YRgLpYkZPYLFBCNdaXvMCB) make HIS fixes of the guide; guide and app stand on the main page "Under construction". Name by his choice 16:50: "Redi Barrel", not "... Cylinder". Not started again before his word. The creator is archived (15:10): unarchive for a change of the plan.
-ALL SEVEN CUBES FINISHED (16:50). Closed: Polaris 2.9, bandaged 5x5 (3.2; #312 turned phone, text cut in half of the test runs, with infra), 2x2x3 (Q-dc04: two films, hw after his yes), Skewb, Bicube 3x3 (films in Drive, he watches: Q-0b55), 2x2. The creators are closed. Open besides: Token saver (session_01YRgLpbPRjYvFGuM5LrQhia, I archived it, he wanted it back 12:43: never archive it without his word), SessionsWatcher (asleep), hw (his Windows computer).
+ALL SEVEN CUBES FINISHED (16:50). Closed: Polaris 2.9, bandaged 5x5 (3.2), 2x2x3 (Q-dc04: two films, hw after his yes), Skewb, Bicube 3x3 (films in Drive, he watches: Q-0b55), 2x2. The creators are closed. Open besides: Token saver (the SessionsWatcher owns, starts and closes it, Boaz 16:57; its suggestions: kind pending, printed whole at every message of his), SessionsWatcher (asleep), hw (his Windows computer).
 
 TOOLS: queue only with tools/manager/q.py (add KIND "[Who] text", one argument); tools/manager/issue_line.py for one line of an "All" issue (then the label CUBE-live); tools/capabilities.py. Push: commit, bash tools/manager/push_main.sh [PATHS], git push origin HEAD:claude/role-manager. Extras stay off; timers only to change the task.
 "303" by voice = 3x3; "budget 303" = Bicube (Bandaged) 3x3.
