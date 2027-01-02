@@ -1,90 +1,90 @@
 1
-00:00:00,000 --> 00:00:08,950
+00:00:00,000 --> 00:00:08,617
 Hello, and welcome! This is the 2x2x3, a tower:
 two by two, and three layers high.
 
 2
-00:00:09,000 --> 00:00:14,483
+00:00:08,667 --> 00:00:13,317
 Mixed up, it looks like this.
 We solve it in three steps.
 
 3
-00:00:14,533 --> 00:00:19,717
+00:00:13,367 --> 00:00:17,850
 The tower has eight corners,
 four on top and four at the bottom.
 
 4
-00:00:19,767 --> 00:00:25,917
+00:00:17,900 --> 00:00:23,650
 Between them are four middle pieces, with two colours each.
 There are no centres.
 
 5
-00:00:25,967 --> 00:00:30,950
+00:00:23,700 --> 00:00:28,450
 The three layers turn by quarter turns.
 
 6
-00:00:31,000 --> 00:00:36,650
+00:00:28,500 --> 00:00:33,617
 But the four sides turn only by half turns.
 
 7
-00:00:36,700 --> 00:00:42,350
+00:00:33,667 --> 00:00:39,383
 So white and yellow are always on top or at the bottom,
 never on a side.
 
 8
-00:00:42,400 --> 00:00:48,717
+00:00:39,433 --> 00:00:45,483
 First white on top. Then the corners in order.
 And last, the middle layer.
 
 9
-00:00:48,767 --> 00:00:52,450
+00:00:45,533 --> 00:00:48,083
 There are only two sequences to learn.
 
 10
-00:00:52,500 --> 00:00:58,383
+00:00:48,133 --> 00:00:53,683
 First we go quickly over the main steps.
 Then we go slowly through each one.
 
 11
-00:00:58,433 --> 00:01:01,450
+00:00:53,733 --> 00:00:56,583
 We start from a mixed cube.
 
 12
-00:01:01,500 --> 00:01:13,450
+00:00:56,633 --> 00:01:08,583
 Goal: four whites on top.
 Grey doesn't matter yet.
 
 13
-00:01:17,900 --> 00:01:26,850
+00:01:13,033 --> 00:01:21,983
 We begin with the first layer, the white one. Goal:
 on each side, the two top stickers in one colour.
 
 14
-00:01:26,900 --> 00:01:35,250
+00:01:22,033 --> 00:01:30,383
 One sequence does it.
 
 15
-00:01:35,300 --> 00:01:41,883
+00:01:30,433 --> 00:01:35,950
 We turn the whole cube over.
 Yellow is on top now, and the first layer is at the bottom.
 
 16
-00:01:41,933 --> 00:01:53,883
+00:01:36,000 --> 00:01:47,950
 The same goal for the last layer, the yellow one,
 and the same sequence. Here we need it twice.
 
 17
-00:02:04,400 --> 00:02:12,350
+00:01:58,467 --> 00:02:06,417
 Goal: the whole cube solved.
 All corners are in order, only the four middle pieces are left.
 
 18
-00:02:12,400 --> 00:02:24,350
+00:02:06,467 --> 00:02:18,417
 The second sequence moves only middle pieces.
 On the way the cube looks broken. That is expected.
 
 19
-00:02:25,800 --> 00:02:31,750
+00:02:19,867 --> 00:02:25,817
 That is the whole story.
 Now we go slowly, step by step.
 

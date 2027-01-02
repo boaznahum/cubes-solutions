@@ -1,0 +1,582 @@
+{
+"Hello, and welcome! This is the 2x2x3, a tower:|two by two, and three layers high.": [
+6.09,
+7.94,
+"שלום וברוכים הבאים! זאת קוביית 2x2x3, מגדל:|שתיים על שתיים, בגובה שלוש שכבות."
+],
+"Mixed up, it looks like this.|We solve it in three steps.": [
+3.72,
+3.98,
+"כשהיא מעורבבת, היא נראית כך.|נפתור אותה בשלושה שלבים."
+],
+"The tower has eight corners,|four on top and four at the bottom.": [
+3.61,
+3.82,
+"למגדל יש שמונה פינות,|ארבע למעלה וארבע למטה."
+],
+"Between them are four middle pieces, with two colours each.|There are no centres.": [
+4.6,
+5.09,
+"ביניהן ארבעה חלקים אמצעיים, עם שני צבעים בכל אחד.|אין מרכזים."
+],
+"The three layers turn by quarter turns.": [
+2.64,
+2.9,
+"שלוש השכבות מסתובבות ברבעי סיבוב."
+],
+"But the four sides turn only by half turns.": [
+2.92,
+3.24,
+"אבל ארבעת הצדדים מסתובבים רק בחצאי סיבוב."
+],
+"So white and yellow are always on top or at the bottom,|never on a side.": [
+4.16,
+5.04,
+"לכן הלבן והצהוב תמיד למעלה או למטה,|אף פעם לא בצד."
+],
+"First white on top. Then the corners in order.|And last, the middle layer.": [
+4.57,
+5.39,
+"קודם לבן למעלה. אחר כך הפינות בסדר.|ובסוף השכבה האמצעית."
+],
+"There are only two sequences to learn.": [
+1.84,
+1.88,
+"יש רק שני רצפים ללמוד."
+],
+"First we go quickly over the main steps.|Then we go slowly through each one.": [
+4.87,
+4.36,
+"קודם עוברים מהר על השלבים.|אחר כך לאט, על כל שלב."
+],
+"We start from a mixed cube.": [
+1.49,
+2.17,
+"מתחילים מקובייה מעורבבת."
+],
+"Goal: four whites on top.|Grey doesn't matter yet.": [
+3.46,
+4.45,
+"המטרה: ארבע מדבקות לבנות למעלה.|האפור עוד לא חשוב."
+],
+"We begin with the first layer, the white one. Goal:|on each side, the two top stickers in one colour.": [
+5.75,
+6.67,
+"מתחילים בשכבה הראשונה, הלבנה. המטרה:|בכל צד, שתי המדבקות העליונות בצבע אחד."
+],
+"One sequence does it.": [
+1.24,
+1.57,
+"רצף אחד עושה את זה."
+],
+"We turn the whole cube over.|Yellow is on top now, and the first layer is at the bottom.": [
+4.79,
+4.84,
+"הופכים את כל הקובייה.|עכשיו הצהוב למעלה, והשכבה הראשונה למטה."
+],
+"The same goal for the last layer, the yellow one,|and the same sequence. Here we need it twice.": [
+5.19,
+5.95,
+"אותה מטרה לשכבה האחרונה, הצהובה,|ואותו רצף. כאן צריך אותו פעמיים."
+],
+"Goal: the whole cube solved.|All corners are in order, only the four middle pieces are left.": [
+5.99,
+6.14,
+"המטרה: כל הקובייה פתורה.|כל הפינות בסדר, נשארו רק ארבעת החלקים האמצעיים."
+],
+"The second sequence moves only middle pieces.|On the way the cube looks broken. That is expected.": [
+5.75,
+6.66,
+"הרצף השני מזיז רק חלקים אמצעיים.|בדרך הקובייה נראית מקולקלת. זה צפוי."
+],
+"That is the whole story.|Now we go slowly, step by step.": [
+3.66,
+3.77,
+"זה כל הסיפור.|עכשיו נעבור לאט, שלב אחרי שלב."
+],
+"First, how we write the turns.|The side towards you is the front.": [
+4.1,
+4.12,
+"קודם, איך כותבים את הסיבובים.|הצד שפונה אליכם הוא הקדמי."
+],
+"U is the layer on top, a quarter turn clockwise,|seen from above. U with the small line is the other way.": [
+6.65,
+7.2,
+"U היא השכבה העליונה, רבע סיבוב עם כיוון השעון,|במבט מלמעלה. U עם הגרש הקטן היא בכיוון ההפוך."
+],
+"D is the layer at the bottom,|clockwise, seen from below.": [
+3.74,
+4.08,
+"D היא השכבה התחתונה,|עם כיוון השעון, במבט מלמטה."
+],
+"E is the middle layer.|It turns the same way as D.": [
+3.58,
+3.6,
+"E היא השכבה האמצעית.|היא מסתובבת באותו כיוון כמו D."
+],
+"R2 is the right side, half a turn.|F2 is the front side, half a turn.": [
+5.18,
+5.76,
+"R2 הוא הצד הימני, חצי סיבוב.|F2 הוא הצד הקדמי, חצי סיבוב."
+],
+"y turns the whole cube:|the right side comes to the front.": [
+3.16,
+4.76,
+"y מסובב את כל הקובייה:|הצד הימני עובר לקדמת הקובייה."
+],
+"z2 turns the whole cube over, sideways.|The front stays in front.": [
+4.76,
+5.3,
+"z2 הופך את כל הקובייה, הצידה.|הצד הקדמי נשאר מקדימה."
+],
+"Step 1, slowly.|This is the cube of our story.": [
+3.43,
+3.7,
+"שלב 1, לאט.|זאת הקובייה מהסיפור שלנו."
+],
+"Goal: four whites on top. The colours of the sides|and the middle layer don't matter yet, so they are grey.": [
+5.85,
+7.21,
+"המטרה: ארבע מדבקות לבנות למעלה. הצבעים של הצדדים|והשכבה האמצעית עוד לא חשובים, ולכן הם אפורים."
+],
+"The bottom, which we can't see,|floats below the cube.": [
+3.13,
+4.2,
+"הפאה התחתונה, שלא רואים,|מרחפת מתחת לקובייה."
+],
+"Count the whites on top.|There are two, side by side.": [
+3.35,
+4.02,
+"סופרים את המדבקות הלבנות למעלה.|יש שתיים, זו ליד זו."
+],
+"Turn the whole cube until they are on the left.|Here they are there already.": [
+3.79,
+4.09,
+"מסובבים את כל הקובייה עד שהן משמאל.|כאן הן כבר שם."
+],
+"Now look at the two whites at the bottom.|They are across from each other.": [
+3.38,
+4.73,
+"עכשיו מסתכלים על שתי הלבנות למטה.|הן זו מול זו, באלכסון."
+],
+"One of them is on the right, whichever way the bottom is turned.|R2 brings it to the top.": [
+4.98,
+5.94,
+"אחת מהן מימין, לא משנה איך השכבה התחתונה מסובבת.|R2 מביא אותה למעלה."
+],
+"Count again: three whites on top.": [
+2.08,
+2.57,
+"סופרים שוב: שלוש לבנות למעלה."
+],
+"Hold the cube so that the yellow one on top|is at the front right.": [
+3.47,
+4.66,
+"מחזיקים את הקובייה כך שהמדבקה הצהובה שלמעלה|נמצאת מקדימה מימין."
+],
+"Turn the bottom until its white|is at the front left.": [
+2.73,
+4.99,
+"מסובבים את השכבה התחתונה עד שהמדבקה הלבנה שלה|נמצאת מקדימה משמאל."
+],
+"Now R2 D R2.|The white from the bottom goes up, to the back right.": [
+5.2,
+6.61,
+"עכשיו R2 D R2.|הלבנה שלמטה עולה, ועוברת אחורה, מימין."
+],
+"Four whites on top: step 1 is done.": [
+2.28,
+2.5,
+"ארבע לבנות למעלה: שלב 1 גמור."
+],
+"Your cube can begin in another way.|Here are the other cases.": [
+3.32,
+3.77,
+"הקובייה שלכם יכולה להתחיל אחרת.|אלה המקרים האחרים."
+],
+"Another cube. Only one white is on top,|so the other three are at the bottom.": [
+4.06,
+5.12,
+"קובייה אחרת. רק מדבקה לבנה אחת למעלה,|ולכן שלוש האחרות למטה."
+],
+"Turn the whole cube over.": [
+1.39,
+1.21,
+"הופכים את כל הקובייה."
+],
+"Now there are three on top, and you know that case.": [
+2.76,
+3.45,
+"עכשיו יש שלוש למעלה, ואת המקרה הזה אתם מכירים."
+],
+"Another cube. Two whites on top, on the left.|The two at the bottom are side by side too.": [
+5.62,
+5.44,
+"קובייה אחרת. שתי לבנות למעלה, משמאל.|גם השתיים שלמטה זו ליד זו."
+],
+"Turn the bottom until they are on the right.": [
+2.0,
+3.09,
+"מסובבים את השכבה התחתונה עד שהן מימין."
+],
+"R2 takes both up.": [
+1.36,
+1.64,
+"R2 מעלה את שתיהן."
+],
+"Four whites on top. Done in one go.": [
+2.4,
+3.19,
+"ארבע לבנות למעלה. גמרנו בבת אחת."
+],
+"Another cube. The two on top are across from each other.|You can hold it any way.": [
+4.32,
+6.17,
+"קובייה אחרת. השתיים שלמעלה זו מול זו, באלכסון.|אפשר להחזיק אותה איך שרוצים."
+],
+"At the bottom they are side by side.|Turn the bottom until they are on the right.": [
+4.2,
+5.5,
+"למטה הן זו ליד זו.|מסובבים את השכבה התחתונה עד שהן מימין."
+],
+"Then R2.|Two whites go up, and one goes down.": [
+3.61,
+5.04,
+"ואז R2.|שתי לבנות עולות, ואחת יורדת."
+],
+"Three on top. You know that case.": [
+2.11,
+3.42,
+"שלוש למעלה. את המקרה הזה אתם מכירים."
+],
+"Another cube. Two across from each other on top,|and two across at the bottom.": [
+4.3,
+5.09,
+"קובייה אחרת. למעלה שתיים באלכסון,|וגם למטה שתיים באלכסון."
+],
+"Turn the bottom until each white|is right below a white. Don't leave this out.": [
+4.2,
+5.92,
+"מסובבים את השכבה התחתונה עד שכל לבנה|נמצאת בדיוק מתחת ללבנה. אל תוותרו על זה."
+],
+"Without it, R2 can give the same case again.": [
+2.86,
+2.84,
+"בלי זה, R2 יכול לתת שוב את אותו מקרה."
+],
+"Now R2.": [
+0.97,
+1.2,
+"עכשיו R2."
+],
+"Two side by side, on top and at the bottom.|You know that case too.": [
+4.4,
+5.49,
+"שתיים זו ליד זו, למעלה וגם למטה.|גם את המקרה הזה אתם מכירים."
+],
+"This is our cube again.|White is on top, and yellow is at the bottom by itself.": [
+4.64,
+4.81,
+"זאת שוב הקובייה שלנו.|הלבן למעלה, והצהוב כבר למטה מעצמו."
+],
+"Next, step 2: the corners in order.": [
+3.08,
+3.18,
+"הבא בתור, שלב 2: הפינות בסדר."
+],
+"Step 2, slowly. White is on top.|We begin with this layer, the first one.": [
+6.07,
+5.3,
+"שלב 2, לאט. הלבן למעלה.|מתחילים בשכבה הזאת, הראשונה."
+],
+"Goal: on each side, the two top stickers in one colour.|Everything below them doesn't matter yet.": [
+6.25,
+6.75,
+"המטרה: בכל צד, שתי המדבקות העליונות בצבע אחד.|כל מה שמתחתיהן עוד לא חשוב."
+],
+"The left side and the back, which we can't see,|float beside the cube.": [
+3.42,
+4.51,
+"הצד השמאלי והצד האחורי, שלא רואים,|מרחפים ליד הקובייה."
+],
+"Two top stickers beside each other on one side,|in one colour: that is a pair.": [
+4.72,
+5.11,
+"שתי מדבקות עליונות זו ליד זו, באותו צד|ובאותו צבע: זה זוג."
+],
+"In front there are two colours.|So there is no pair here.": [
+3.21,
+3.6,
+"מקדימה יש שני צבעים.|לכן כאן אין זוג."
+],
+"Look at all four sides and count the pairs.|There are four, one or none.": [
+4.83,
+6.4,
+"מסתכלים על כל ארבעת הצדדים וסופרים את הזוגות.|יש ארבעה, אחד או אף אחד."
+],
+"Here there is one.": [
+1.08,
+1.08,
+"כאן יש אחד."
+],
+"Turn the whole cube until the pair is on the left.|Here it is there already.": [
+4.69,
+4.21,
+"מסובבים את כל הקובייה עד שהזוג משמאל.|כאן הוא כבר שם."
+],
+"The guide's picture: the two corners on the right|must change places.": [
+3.78,
+4.22,
+"התמונה מהמדריך: שתי הפינות מימין|צריכות להתחלף."
+],
+"This is the first sequence to learn.|Watch the pair, and the two corners on the right.": [
+4.39,
+4.84,
+"זה הרצף הראשון שלומדים.|שימו לב לזוג, ולשתי הפינות מימין."
+],
+"Now every side has a pair.": [
+1.52,
+2.16,
+"עכשיו יש זוג בכל צד."
+],
+"The layer has also made a quarter turn.|The pair from the left is at the back now.": [
+3.92,
+5.06,
+"השכבה גם הסתובבה רבע סיבוב.|הזוג שהיה משמאל נמצא עכשיו מאחור."
+],
+"Four pairs: the first layer is done.": [
+2.33,
+3.12,
+"ארבעה זוגות: השכבה הראשונה גמורה."
+],
+"Turn the whole cube over. Yellow comes to the top,|and the first layer goes to the bottom.": [
+4.63,
+5.13,
+"הופכים את כל הקובייה. הצהוב עובר למעלה,|והשכבה הראשונה למטה."
+],
+"Goal: the same for the last layer, the yellow one.|The middle layer still doesn't matter.": [
+4.96,
+5.88,
+"המטרה: אותו דבר לשכבה האחרונה, הצהובה.|השכבה האמצעית עדיין לא חשובה."
+],
+"Count the pairs again.|The colours are different on every side: no pair.": [
+3.98,
+4.34,
+"סופרים שוב את הזוגות.|בכל צד הצבעים שונים: אין זוג."
+],
+"Do the same sequence, from any side.": [
+2.24,
+2.82,
+"עושים את אותו רצף, מאיזה צד שרוצים."
+],
+"Count again. Now there is one pair, in front.": [
+3.02,
+3.48,
+"סופרים שוב. עכשיו יש זוג אחד, מקדימה."
+],
+"You know this case. Turn the whole cube|until the pair is on the left.": [
+3.37,
+4.84,
+"את המקרה הזה אתם מכירים. מסובבים את כל הקובייה|עד שהזוג משמאל."
+],
+"And the same sequence once more.": [
+1.52,
+2.24,
+"ושוב אותו רצף, עוד פעם אחת."
+],
+"Four pairs on top,|and the first layer, at the bottom, is as it was.": [
+4.16,
+5.22,
+"ארבעה זוגות למעלה,|והשכבה הראשונה, למטה, נשארה כמו שהייתה."
+],
+"The two layers needn't match yet.|That is the beginning of step 3.": [
+3.42,
+4.34,
+"שתי השכבות עוד לא צריכות להתאים זו לזו.|בזה מתחיל שלב 3."
+],
+"Next, step 3: the middle layer.": [
+2.24,
+3.06,
+"הבא בתור, שלב 3: השכבה האמצעית."
+],
+"Step 3, slowly.|All corners are in order.": [
+3.28,
+3.09,
+"שלב 3, לאט.|כל הפינות בסדר."
+],
+"Goal: the whole cube solved.|Now the four middle pieces matter too.": [
+4.12,
+5.42,
+"המטרה: כל הקובייה פתורה.|עכשיו גם ארבעת החלקים האמצעיים חשובים."
+],
+"First look only at the corners.|On each side, the colour on top must be the one at the bottom.": [
+5.59,
+5.79,
+"קודם מסתכלים רק על הפינות.|בכל צד, הצבע שלמעלה צריך להיות כמו הצבע שלמטה."
+],
+"Turn the top until they match.|Yours can need two or three turns.": [
+3.77,
+5.86,
+"מסובבים את השכבה העליונה עד שהם מתאימים.|אצלכם אולי צריך שניים או שלושה סיבובים."
+],
+"Blue above blue, red above red.|Now all eight corners are right.": [
+4.3,
+5.62,
+"כחול מעל כחול, אדום מעל אדום.|עכשיו כל שמונה הפינות נכונות."
+],
+"Now the middle pieces.|The left side and the back float beside the cube.": [
+4.03,
+5.67,
+"עכשיו החלקים האמצעיים.|הצד השמאלי והצד האחורי מרחפים ליד הקובייה."
+],
+"A piece fits when both its colours are those|of the corners above and below it.": [
+4.08,
+5.37,
+"חלק מתאים כששני הצבעים שלו הם הצבעים|של הפינות שמעליו ומתחתיו."
+],
+"Here it is red in front, between blue and blue.|It doesn't fit.": [
+3.89,
+3.8,
+"כאן הוא אדום מקדימה, בין כחול לכחול.|הוא לא מתאים."
+],
+"No piece fits here. So turn the middle layer,|and stop as soon as one fits.": [
+4.8,
+6.26,
+"כאן אף חלק לא מתאים. לכן מסובבים את השכבה האמצעית,|ועוצרים ברגע שחלק אחד מתאים."
+],
+"A tick: this piece fits, with both colours.": [
+2.72,
+3.57,
+"סימן וי: החלק הזה מתאים, בשני הצבעים."
+],
+"But the one in front, on the right, doesn't fit.|Blue is right, orange isn't. One right colour is not enough.": [
+7.29,
+6.55,
+"אבל החלק מקדימה מימין לא מתאים.|הכחול נכון, הכתום לא. צבע אחד נכון לא מספיק."
+],
+"Now count the pieces that fit.|Here there is one.": [
+2.79,
+3.67,
+"עכשיו סופרים את החלקים שמתאימים.|כאן יש אחד."
+],
+"Turn the whole cube until it is at the back left.": [
+2.84,
+2.97,
+"מסובבים את כל הקובייה עד שהוא מאחור משמאל."
+],
+"The guide's picture: the piece at the back left stays.|The two on the right change places.": [
+5.54,
+5.74,
+"התמונה מהמדריך: החלק שמאחור משמאל נשאר.|השניים מימין מתחלפים."
+],
+"This is the second sequence:|R2 U2, three times.": [
+4.08,
+4.43,
+"זה הרצף השני:|R2 U2, שלוש פעמים."
+],
+"On the way the cube looks broken. That is expected:|go on to the end, and the corners are back.": [
+5.06,
+6.35,
+"בדרך הקובייה נראית מקולקלת. זה צפוי:|ממשיכים עד הסוף, והפינות חוזרות."
+],
+"Count again. Now two fit,|across from each other.": [
+3.09,
+4.66,
+"סופרים שוב. עכשיו שניים מתאימים,|באלכסון, זה מול זה."
+],
+"Hold them at the back left and the front right.|Here they are there already.": [
+3.48,
+4.36,
+"מחזיקים אותם מאחור משמאל ומקדימה מימין.|כאן הם כבר שם."
+],
+"The guide's picture: the other two|must change places.": [
+3.04,
+3.98,
+"התמונה מהמדריך: השניים האחרים|צריכים להתחלף."
+],
+"F2 brings them together on the right. Then the same sequence.|And F2 again brings everything back.": [
+6.36,
+6.97,
+"F2 מביא אותם יחד לצד ימין. אחר כך אותו רצף.|ושוב F2 מחזיר הכול למקום."
+],
+"All four fit. The cube is solved!": [
+2.28,
+2.83,
+"כל הארבעה מתאימים. הקובייה פתורה!"
+],
+"Your cube can come to two more cases.": [
+2.04,
+2.82,
+"הקובייה שלכם יכולה להגיע לעוד שני מקרים."
+],
+"Another cube. Two pieces fit, side by side.|Hold the cube so that they are on the left.": [
+6.0,
+5.66,
+"קובייה אחרת. שני חלקים מתאימים, זה ליד זה.|מחזיקים את הקובייה כך שהם משמאל."
+],
+"The wrong two are on the right.|They change places with the same sequence.": [
+3.44,
+3.68,
+"השניים הלא נכונים מימין.|הם מתחלפים עם אותו רצף."
+],
+"Solved.": [
+0.68,
+0.6,
+"פתורה."
+],
+"Another cube. No piece fits.|Turn the middle layer, and look each time.": [
+4.67,
+6.17,
+"קובייה אחרת. אף חלק לא מתאים.|מסובבים את השכבה האמצעית, ובודקים כל פעם."
+],
+"That was once all the way round.|No piece fits in any position.": [
+3.28,
+3.73,
+"זה היה סיבוב שלם.|אף חלק לא מתאים, בשום מצב."
+],
+"Then do the sequence, from any side.": [
+1.76,
+3.0,
+"אז עושים את הרצף, מאיזה צד שרוצים."
+],
+"Now turn the middle layer again,|until a piece fits. That always works now.": [
+4.06,
+5.78,
+"עכשיו שוב מסובבים את השכבה האמצעית,|עד שחלק אחד מתאים. עכשיו זה תמיד מצליח."
+],
+"Count: one fits. You know this case.|It can also be two.": [
+4.0,
+5.36,
+"סופרים: אחד מתאים. את המקרה הזה אתם מכירים.|יכולים להיות גם שניים."
+],
+"Three never fit alone: when three are right,|the fourth is too.": [
+3.71,
+5.13,
+"אף פעם לא מתאימים בדיוק שלושה: כששלושה נכונים,|גם הרביעי נכון."
+],
+"One more thing. This is the right piece,|but its two colours are swapped.": [
+3.4,
+4.67,
+"עוד דבר אחד. זה החלק הנכון,|אבל שני הצבעים שלו הפוכים."
+],
+"The cube is not broken. The piece doesn't fit, that is all.|The same steps bring it home.": [
+5.1,
+5.64,
+"הקובייה לא מקולקלת. החלק פשוט לא מתאים.|אותם שלבים מביאים אותו למקום."
+],
+"This is our cube again, and it is solved:|three steps, and two sequences.": [
+5.75,
+4.72,
+"זאת שוב הקובייה שלנו, והיא פתורה:|שלושה שלבים, ושני רצפים."
+],
+"The written guide has every picture,|and two shorter ways, for later.": [
+4.13,
+5.38,
+"במדריך הכתוב יש את כל התמונות,|ושתי דרכים קצרות יותר, להמשך."
+],
+"Thank you for watching, and have fun!": [
+1.68,
+2.0,
+"תודה שצפיתם, ותיהנו!"
+]
+}
