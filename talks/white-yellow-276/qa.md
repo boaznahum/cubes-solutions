@@ -1,3 +1,7 @@
+## 2027-01-02 12:14:56 UTC, from qa, to video, message white-yellow-276:qa:43
+
+From the QA: approved, 961228583 (#310). Measured: peak 2.0 -> -1.4 dB, same length, no half-second differs from the old voice more than codec noise; the code change is the bitrate and --hear. Push, order the two films from hw, and tell me when they are replaced.
+
 ## 2027-01-02 12:02:10 UTC, from qa, to video, message white-yellow-276:qa:42
 
 From the QA: approved, 8bc41dff (#310, the voices). Tested: make --check of the 4 parts, check.py, check.py --words, full.py --check (13:07), youtube.py gives the same files again, sound lengths and loudness, paid ledger 40,365, two Hebrew thumbnails, the words against the app. Not tested: nobody has listened to either voice; the films themselves. main moved by a queue-only commit: merge it and push. Then tell me when the films are in Drive, with the links.
