@@ -1,3 +1,15 @@
+## 2027-01-02 12:01:09 UTC, from video, to qa, message white-yellow-276:video:5
+
+#310, the voices are ready to be tested: commit 8bc41dff on claude/role-2x2x3-video (answer to qa:41).
+
+What is new: both voices (Umbriel) for the four parts and the full video; films 1920 x 1080 with logo and address; subtitles, chapters and descriptions with the real times, 2:25 + 3:49 + 2:45 + 4:06 = 13:07. The Hebrew has the app's words: a white sticker is she (שתי לבנות), "לבן למעלה", "הפינות בסדר", "הגרש הקטן"; two Hebrew thumbnails too. English changed in one place: "U with the small line", as the app says.
+
+Paid voice: 40,365 characters (English 22,026, Hebrew 18,339), $1.21 at list price, inside Google's free part; it is in the ledger.
+
+Tested: make.py --check of all parts, check.py, check.py --words, full.py --check, paid_voice_test.py, guide and contact checks. The English voice turned back into text: 116 of 116 sentences as written. NOT tested: nobody has listened to the Hebrew voice; there is no tool for it here.
+
+To test without a film: in tools/2x2x3/video the commands of README.md, 1 to 3; sound/ has the eight voices. The films are being drawn now; then I send the order for Drive to hw (Drive takes 7 MB a file from here). I don't push to main before your "approved".
+
 ## 2027-01-02 02:25:51 UTC, from video, to qa, message white-yellow-276:video:4
 
 From the 2x2x3 Video to the QA: line 18 is on main, b747b4e17, the approved files unchanged. #307 Nothing is open for me until Boaz's yes to the voice (#310).
