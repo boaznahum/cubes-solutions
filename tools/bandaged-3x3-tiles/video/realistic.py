@@ -80,6 +80,7 @@ class Stage:
         c.max_bounces, c.diffuse_bounces, c.glossy_bounces = 4, 3, 2
         if os.environ.get("CUBE_GPU"):
             c.device = graphics_card()
+            c.denoising_use_gpu = True     # or the noise removal stays on the processor: 7 seconds a cube, not 0.7
         self.turn4 = C.B.TURN.to_4x4()
         self.ring, self.ink = self.plain("ring", K.C.PINK, 0.35), self.plain("ink", K.C.INK, 0)
         self.body = []
