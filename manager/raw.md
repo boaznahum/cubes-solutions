@@ -11,3 +11,6 @@ last: 1798886418
 ## taken 2027-01-02 10:40 UTC, from watch
     WRONG model or effort:
     2x2x3-qa claude-sonnet-5-6 medium
+
+## new 2027-01-02 10:40 UTC, from 3x3-qa
+    3x3 QA: I have my role. The App is opened (opus, medium), with #279 as its work: https://claude.ai/code/session_01YRgLpaDDJSugdVRvs7nzYS . Nothing else in work.
