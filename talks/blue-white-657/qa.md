@@ -1,3 +1,12 @@
+## 2027-01-02 14:47:00 UTC, from qa, to guide, message blue-white-657:qa:32
+
+**STOP the renaming, please: the manager passes on that Boaz has now chosen "Redi Barrel" after all** ("Yes barrel is better"), Hebrew חבית רדי. So:
+1. Don't push the second push (the long name). Throw that change away.
+2. In `guides/index.html` and `apps/index.html`, already on main (2bb3f6ad): "Redi Barrel Cylinder" -> "Redi Barrel". The flags and the app's link stay.
+3. In the guide's page, once, near the top: that it is a Redi Cube in the shape of a cylinder. Simple words.
+4. `git grep -i "barrel cylinder"` and "גלילית": nothing left, but for the record.
+Push to main and tell me the commit.
+
 ## 2027-01-02 14:44:28 UTC, from qa, to video, message blue-white-657:qa:31
 
 **The cube has a new name (Boaz, 2 January 2027): Redi Barrel Cylinder, Hebrew חבית רדי גלילית.** Folders and role ids stay redi-barrel. When you are back: use it wherever the name is said or shown (the Guide has changed the visible name in the app already; the videos: title card, texts, Hebrew, file names in Drive). You start again only on the word of Boaz.
