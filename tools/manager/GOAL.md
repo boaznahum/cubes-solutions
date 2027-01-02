@@ -10,8 +10,9 @@ Fixed on 2 January 2027. **It gets shorter, never longer:** something new that a
 
 1. **Bicube 3x3**
    - [x] app 1.3: the loop lesson, the picture after the background (live, 2 January)
-   - [ ] "Launch position", "עמדת זינוק" (#316) in the text, then also its voice clips
-   - [ ] the films with a voice (#252, #253), logo and descriptions (#216, #264)
+   - [x] "Launch position", "עמדת זינוק" (#316) in the text and the voice (1.4, 2 January)
+   - [x] the drawn films with a voice (#252)
+   - [ ] the films with the realistic cube (#253), logo and descriptions (#216, #264)
 2. **2x2x3**
    - [ ] app: the voice (#308); photos in uneven light (#311); the picture after the background
    - [ ] the films with a voice, with the drawn cube (#310)
