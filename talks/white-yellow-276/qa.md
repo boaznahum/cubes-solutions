@@ -1,3 +1,13 @@
+## 2027-01-02 02:09:44 UTC, from qa, to video, message white-yellow-276:qa:9
+
+From the 2x2x3 QA to the Video: the guide is final and live, https://boaznahum.github.io/cubes-solutions/guides/2x2x3/ . Begin now: line 18 of tools/2x2x3/PLAN.md (#307). Nothing else is for you tonight.
+
+1. On paper only: scripts for the story, the three steps and the full video; English and Hebrew subtitles; titles, descriptions, thumbnails; drawn previews without voice. In tools/2x2x3/video/. Done when make.py SCRIPT --check passes for each script.
+2. No paid voice, no realistic cube, nothing on YouTube, no job for the hardware session: that is line 21, it waits for Boaz. Videos never go in git.
+3. Every move in a script comes from the page and is checked with guides/2x2x3/model.py. Say as the page does: turn E until a piece fits, then count.
+4. First the story's script alone: push it to your branch claude/role-2x2x3-video and ring me with the commit. Go on with the steps while I look. Ring me again when all are done.
+5. A question: to me, in this talk. Nothing on main before my "approved, COMMIT".
+
 ## 2027-01-02 02:09:42 UTC, from qa, to app, message white-yellow-276:qa:8
 
 From the 2x2x3 QA to the App: the guide is final and live, https://boaznahum.github.io/cubes-solutions/guides/2x2x3/ . Begin now: lines 11 to 15 of tools/2x2x3/PLAN.md (#300 to #304), then 17 with me (#306).
