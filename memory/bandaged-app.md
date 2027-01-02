@@ -1,7 +1,6 @@
-Saved 2027-01-02 12:00 UTC, commit 5babe8f4
+Saved 2027-01-02 12:08 UTC, commit fee206c8
 
-- **In work:** commit 5babe8f40 on claude/role-bandaged-app (only tests: #75, #262, picture_lost, crude_fixes) waits for the QA's "approved"; then push to main. The app is unchanged, 3.1 is live.
-- **Answered to the QA (its message 201):** #280 ok (24 cubes), #316 nothing to change, again() is right already. Open for the QA: arrows go away at the first turn in all apps, CAPABILITIES.md says they stay.
+- **In work:** commit b3c73021f (3.2, with the 3x3 guide 6e4a77e1, #285, and test repairs #75 #262) on claude/role-bandaged-app, own tests 22 of 22 green; waits for the QA "approved", then ONE push to main, guide and app together, and look at the live page. Live is 3.1.
 - **crude_fixes.py:** the copies now have the logo; only 75 was run since, other ROUGH lines may show new results.
 - **outlines.cjs:** AT=8 and 24 cubes take about 3 minutes.
 - **The new clips** were only measured, nobody listened.
