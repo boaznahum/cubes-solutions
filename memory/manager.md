@@ -1,4 +1,4 @@
-Saved 2027-01-02 01:16 UTC, commit 753b46d34
+Saved 2027-01-02 01:35 UTC, commit bc719d789
 
 Manager, 2 January, 03:20. Times: Israel (UTC+2). Boaz set this chat to Opus. Every message to him ends with the line of tools/manager/queue_line.py.
 TOOLS: queue only with tools/manager/q.py; tools/manager/issue_line.py for one line of an "All" issue (then the label CUBE-live). Push: commit, bash tools/manager/push_main.sh [PATHS], git push origin HEAD:claude/role-manager.
@@ -7,10 +7,10 @@ NIGHT, his order 2 January 01:13: "i want you to makes sure 2x2 and bandaged are
 - The order for teams: text NIGHT ORDER, orange-green-242 manager:47. Money, deleting, closing issues, YouTube still need his yes. At most two active teams.
 - POLARIS: 2.6 live. QA (session_01YRgLpaRn6G3oPe6NKeLoxH, talk orange-green-242 TO qa) takes its last look, sends the lines of #271, #274, #275, #276, then rests.
 - 2x2: 2.0 and the guide live; QA (session_01YRgLparthGYPsYuuSxp7bW, talk blue-blue-773 TO qa) runs the full test. Planner done.
-- BANDAGED 5x5: "Cube creator Bandaged 5x5" (session_01YRgLpaxRaYKNcJiJWd9SbX, Opus, talk white-green-546 TO creator) checks. It rings with issue texts and tools/bandaged-5x5/PLAN.md: write them, then open "Bandaged 5x5 QA" (Sonnet, medium, prompt "You are the bandaged QA", talk orange-orange-704 TO bandaged-qa).
+- BANDAGED 5x5: plan on main (23 lines), planner done (talk white-green-546 TO creator); "Bandaged 5x5 QA" open since 03:35 (session_01YRgLpYbs1MRHBJQNN42csG, talk orange-orange-704 TO bandaged-qa). #288, #289 new.
 - After the 2x2: new cube 2x2x3, role 2x2x3-creator, Opus (NEW-CUBE.md, all Opus). The creator takes a method from a source on the internet and decides the story itself, "without me".
 - Hourly scheduled task trig_01MSN7vSt6xUkEnCKv6MmWCb (minute 15). After 08:00: extras.py on timers, delete the task, extras.py off, morning report.
-MORNING, for Boaz: look at Polaris 2.6, 2x2 2.0, its guide; listen to Bicube 1.0 (#251); the Hebrew words of the 2x2 films; the sample with the logo (#216); Bicube #270 is built, not tested, not published.
+MORNING, for Boaz: Bandaged 5x5: Q-4876, may the box "New (21 December 2026)" in the guide go, the colour cheat sheet (#109), the descriptions of its two YouTube films; look at Polaris 2.6, 2x2 2.0, its guide; listen to Bicube 1.0 (#251); the Hebrew words of the 2x2 films; the sample with the logo (#216); Bicube #270 is built, not tested, not published.
 OPEN besides: infra, Token saver (session_01YRgLpbPRjYvFGuM5LrQhia, asks him in its chat), SessionsWatcher, hw, Bicube team (rests, talk red-blue-458 TO qa). CLOSED on his word: 3x3 team, designer.
 Not before his word: #271, #274, #275, #276 in the Skewb; #279 (first in the 3x3); #285 in the other guides.
 Q-ad4d: his yes typed in MY chat: close #239 and #240 with a comment (#239: all in #247 to #251, #254, #281, #282; #240: in #252, #253).
