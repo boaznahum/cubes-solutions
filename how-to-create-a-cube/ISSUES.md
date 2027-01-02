@@ -6,6 +6,11 @@ Every issue of every app is named here or on [the common page for all apps](HOW-
 
 | Issue | What it was | What to do from the start |
 | --- | --- | --- |
+| #312 | The phone is turned while the text has rolled: the last sentence stays cut (found in the 2x2x3, in the code of other apps too) | When the size changes, the text gets its place again, at once; not when the reader scrolled back. `rolledAgain` in `apps/2x2x3/src/app.js`, and `test/turned.cjs` there |
+| #311 | 2x2x3 app: photos in uneven light and with strong shine ask again too often | Make many cubes with shine for the test, not one in seven, and keep some aside that nobody looks at while repairing. A limit isn't moved to reach a number (`tools/2x2x3/PLAN.md`, line 22) |
+| #300 to #306 | The 2x2x3 app: set up, the solution, the guiding, the first screen, the photos, the tests, live | It was made from the 2x2's app. A tower has faces of two shapes, so the shape of a face in the photo already says much about which face it is (`apps/2x2x3/PLAN.md`, "The photos") |
+| #304 | The photos of a 2x2x3 with strong shine came out as another cube, and the page didn't notice | Far from every light **and** only fitting when the light is bent a lot: ask for new photos (`HARD`, `UNSURE` in `apps/2x2x3/src/assemble.js`) |
+| #308, #309 | The 2x2x3 app: the voice; the realistic pictures | They wait for Boaz, as for every cube: his yes, and photos of his puzzle |
 | #288, #75 | The cyan outline on a place went out while the cube was set up (bandaged 5x5, Step 4) | An outline stays to the last turn of its job: every outline goes to the turn, not only the pink one. `apps/shared/test/outlines.cjs` looks at it |
 | #284, #93 | The app said that a step is like a 2x2, and nothing flashed (Polaris, Step 1) | The pieces of the cube it is like flash in cyan while that sentence is said; with "reduce motion" they are cyan without flashing |
 | #278 | Beginner's one yellow cross row was our choice (`F R U R' U' F'`); Boaz's is `F U R U' R' F'` (3x3) | Where a beginner gets one sequence for a job, Boaz chooses which one. No shorter way is offered |
