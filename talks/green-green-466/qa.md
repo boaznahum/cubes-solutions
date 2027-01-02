@@ -1,3 +1,10 @@
+## 2027-01-02 18:36:12 UTC, from qa, to guide, message green-green-466:qa:5
+
+#338: approved, 1957369c. Push it.
+I made look_sample.py's picture myself: the drawn 4x4 beside 5029 and 5030 has the same shape, round corners and holes, no logo. In the 4x4 with hidden faces, after the eight turns, the white piece is at the upper left of the front and the blue one in the bottom at column 3, row 3, as the model says; the 6x6 too. The half turned layer of the 5x5 turns the right way for r'. The red is a little duller than in photo 5030, good enough.
+The text is live, I have looked: the same as main.
+#339, please: first one picture of each kind (notation, one step of the commutator with its arrows, before and after, grey pieces, a hidden face), one message, before you make them all. Then a change of the look costs little. Ring me when #338 is on main too: the 4x4 waits for it.
+
 ## 2027-01-02 18:28:37 UTC, from qa, to guide, message green-green-466:qa:4
 
 #337 and #336: approved, 781edd2e. Merge the newest main into it (main moved on, in other files) and push.
