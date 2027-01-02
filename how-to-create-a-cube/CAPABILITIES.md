@@ -92,15 +92,15 @@
 | **A green "?" beside the menu opens "How to use the app"** (Boaz, 31 December: "Button in nice color", then "Green"): one text for all apps in `shared/help.js`; an app adds lines of its own with `help: [...]` in `ABOUT` (#226) | yes | yes | yes | yes | yes | yes |
 | **"Back" at the top, beside "Home":** one screen back, to where this cube was opened (the ready cubes, "My cubes", the scramble, "Is this your cube?"), also after a reload; the photos and the scramble are gone then, so the first screen comes (Boaz, 2026-12-31: "For all cubes open issue"). `apps/shared/back.js`, test `apps/shared/test/_back.cjs` (#231) | yes | yes | yes | yes | yes | yes |
 | **What a step has finished keeps its colours** (#232), never grey or pale, in every later step, and no later step destroys it (Boaz, 2026-12-30: "every step that finished should keep its color", for all cubes). Only the last step may look broken on its way, and says so. The check: `apps/shared/test/_kept.mjs APP`, where a new app adds its steps; the Polaris: its `test/steps_kept.mjs`, the Bandaged 3x3: its `test/kept.mjs` | yes | yes | yes | yes | yes | yes |
-| **The first screen has one link "Tutorial"** in place of the list of steps, with a way back (Boaz, 2026-12-31: "too heavy"). For all apps (Boaz, 2027-01-01, #230) | yes | todo | todo | todo | yes | yes |
-| The introduction is a step of its own before Step 1, and can be skipped: "Skip intro" (Boaz, 2027-01-01, #230) | yes | todo | todo | todo | yes | yes |
-| The Tutorial has lessons that are played on the page of the guiding, with its buttons: each sentence with its own outlines, every turn on a page of its own; a link opens one page of a lesson, `#learn=loop&step=loop1` (Bandaged 3x3 app 0.6, #250) | todo | todo | todo | todo | no: Boaz, 2027-01-01: "Keep lessons as now": a row of turns stays on one page | yes |
+| **The first screen has one link "Tutorial"** in place of the list of steps, with a way back (Boaz, 2026-12-31: "too heavy"). For all apps (Boaz, 2027-01-01, #230) | yes | todo | todo | yes | yes | yes |
+| The introduction is a step of its own before Step 1, and can be skipped: "Skip intro" (Boaz, 2027-01-01, #230) | yes | todo | todo | yes | yes | yes |
+| The Tutorial has lessons that are played on the page of the guiding, with its buttons: each sentence with its own outlines, every turn on a page of its own; a link opens one page of a lesson, `#learn=loop&step=loop1` (Bandaged 3x3 app 0.6, #250) | todo | todo | todo | yes | no: Boaz, 2027-01-01: "Keep lessons as now": a row of turns stays on one page | yes |
 | A button straight to the next step, in the bar at the bottom right beside Next: only a symbol, drawn, at least 40 px (Boaz: at the top "this is hidden"); then "Your cube must look like this now." (#29, #30) | yes | yes | yes | yes | yes | yes |
 | A button back, the mirror of it at the other end of the same row, as in a music player: the first press goes to the start of the step, a second one within 2 seconds, or at the start already, to the previous step; no turns are played on the way. All buttons in one row (six, with ">>"), each at least 40 px; Back and Pause become symbols where there is no space (#38, #36, #37) | yes | yes | yes | yes | yes | yes |
 | Advanced starts from what is done already; the beginner always at the same place | yes | yes | yes | yes | yes | yes |
 | A step that is a smaller puzzle inside the big one begins with what is done and what is left, lit up on the cube one after the other; its titles name the smaller puzzle: "Step 5, 3x3: the second layer" (#80) | no: it is the 3x3 itself | yes | no: it has no smaller puzzle inside | no: it has no smaller puzzle inside | no: it has no smaller puzzle inside | no: it has no smaller puzzle inside |
 | A part that is done twice, for two places, says which time it is ("part 1 of 2"), and a turn of the whole cube between them says what goes where (#86) | no: it has no such part | yes | yes | no: it has no such part | yes | no: it has no such part |
-| How much of the step is done, "0 of 4 done" (#281) | yes | no: it says how many tiles are not in place yet | yes | todo: Step 1 counts, Step 3 does not (#286) | yes | yes |
+| How much of the step is done, "0 of 4 done" (#281) | yes | no: it says how many tiles are not in place yet | yes | yes | yes | yes |
 | Grey: what doesn't matter yet | yes | yes | yes | yes | yes | yes |
 | "I'm lost", "Start again", "Home" at the top; "Home" was "New cube" (Boaz, 2026-12-31: "home is better, all cubes", #229) | yes | yes | yes | yes | yes | yes |
 | **The version number at the top,** small and gray, x.y; a new one with every push (section 8) (#97, #98, #99) | yes | yes | yes | yes | yes | yes |
@@ -110,7 +110,7 @@
 | A menu at the top left, in place of "← The guide": the guide, all apps (the page `apps/`, #159), release notes, about. Release notes: the current version, then each version, its features and fixes in one line at most; every new version adds its line (#135, #136, #137); "About" begins with "Made by Boaz Nahum and Claude" (Boaz, 2026-12-26: "Give me credit", "Boaz and Claude", #161); shared code (#141): `apps/shared/menu.js`, and each app's texts in `src/notes.js` | yes | yes | yes | yes | yes | yes |
 | The line at the top says which step it is, and is never cut on a phone (#28) | yes | yes | yes | yes | yes | yes |
 | Pink outline with white edges on the piece that moves, from the first turn to the last, also while a layer turns; **every** piece that changes places has one, not only the one that the step is about (#3). Pink since 2026-12-28 (Boaz, #156), before that orange; the colours: `apps/shared/marks.js`; in the code its mark is still called `orange`. Test: `apps/shared/test/outlines.cjs APP` | yes | yes | yes | yes | yes | todo: the loop moves five corners, and only one has an outline |
-| Cyan outline on the place; it stays from the explanation to the last turn, in every step, also while a layer turns, and goes with the turns that carry it; at the end the piece stands in it (#9, #75). On a cube with pieces that are stuck together too: the outline is round the place, whatever lies there at that moment. Test: `apps/shared/test/outlines.cjs APP` | yes | yes | todo: `outlines.cjs`: gone in 23 of 32 turns; to look (#280) | yes | yes | yes |
+| Cyan outline on the place; it stays from the explanation to the last turn, in every step, also while a layer turns, and goes with the turns that carry it; at the end the piece stands in it (#9, #75). On a cube with pieces that are stuck together too: the outline is round the place, whatever lies there at that moment. Test: `apps/shared/test/outlines.cjs APP` | yes | todo: `outlines.cjs`: gone in Step 4 when `Uw` of a set-up turns | todo: `outlines.cjs`: gone in 23 of 32 turns; to look (#280) | yes | yes | yes |
 | The outline that is named flashes softly while its sentence is said, pink for the piece, cyan for its place, then stands still; not if the phone is set to reduce motion. No English sentence ends in ": pink" or ": cyan": "the edge, highlighted in pink". Hebrew keeps its words, and flashes too (Boaz, 2026-12-28: "Of course", #202) | yes | yes | yes | yes | yes | yes |
 | Purple arrows before the first turn of a sequence, of a set-up move and of a turn of the whole cube; gone when it begins (#2, #3, #14, #63) | yes | yes | yes | yes | yes | yes |
 | A layer is named by its role first, then its colour: "the first layer, the white one", "the second layer", "the last layer, the yellow one"; not "top" or "bottom", which change when the cube is turned over (#1) | yes | yes | no: it has no layers | yes | no: it has no layers | no: after Step 1 the cube is held one way to the end, and the guide says "bottom layer" and "top layer" |
@@ -136,22 +136,22 @@
 | One QA command, and one test for each issue (#18) | yes | yes | yes | yes | yes | yes |
 | **From the Polaris app, common to all** (Boaz, 2027-01-01) |  |  |  |  |  |  |
 | A "Moves" button: every move with its letter, and a clear Back to the step (#257) | yes | yes | yes | yes | yes | yes |
-| Hidden faces drawn near the cube, the cube as large as the buttons allow (#258) | yes | #258 | #258 | #258 | yes | yes |
-| Says with arrows what the moves will do before they turn, then all moves on one page (#259) | yes | #259 | #259 | #259 | yes | yes |
+| Hidden faces drawn near the cube, the cube as large as the buttons allow (#258) | yes | #258 | #258 | yes | yes | yes |
+| Says with arrows what the moves will do before they turn, then all moves on one page (#259) | yes | #259 | #259 | yes | yes | yes |
 | Clearer arrows: an axis and ring when the whole cube turns, thicker in the small pictures (#260) | yes | yes | yes | yes | yes | yes |
 | Six photos on one page: camera, gallery, four dots (#261) | yes | yes | yes | yes | yes | yes |
 | A "Save" button on "Is this your cube?" (#262) | yes | yes | yes | yes | yes | yes |
 | On a phone held sideways all fits: the first screen, the photos, "Is this your cube?" (#263) | yes | yes | yes | yes | yes | yes |
-| An arrow from the piece to its place, before the moves (#265) | yes | #265 | #265 | #265 | yes | yes |
-| Small signs on pieces: done, wrong, safe (#266) | yes | #266 | #266 | #266 | yes | yes |
-| The lock and the tick on a piece travel with it while the cube turns (Boaz, 2027-01-01, #276; not to be started before his word) | todo | todo | todo | todo | todo | yes |
-| Help lessons beside the cube during a step, which return to it (#267) | yes | #267 | #267 | #267 | yes | yes |
-| A settings icon, with a switch for the signs on pieces, on by default (#272) | yes | #272 | #272 | #272 | yes | yes |
-| A click when a layer turns: in the settings a switch for on and off, and while it is on, a choice of nine soft sounds (Boaz, 2027-01-01, #274) ([design](designs/click-sound/DESIGN.md), [how to build it](designs/click-sound/IMPLEMENTATION.md)) | yes | todo | todo | todo | todo | yes |
+| An arrow from the piece to its place, before the moves (#265) | yes | #265 | #265 | yes | yes | yes |
+| Small signs on pieces: done, wrong, safe (#266) | yes | #266 | #266 | yes | yes | yes |
+| The lock and the tick on a piece travel with it while the cube turns (Boaz, 2027-01-01, #276; not to be started before his word) | todo | todo | todo | yes | todo | yes |
+| Help lessons beside the cube during a step, which return to it (#267) | yes | #267 | #267 | yes | yes | yes |
+| A settings icon, with a switch for the signs on pieces, on by default (#272) | yes | #272 | #272 | yes | yes | yes |
+| A click when a layer turns: in the settings a switch for on and off, and while it is on, a choice of nine soft sounds (Boaz, 2027-01-01, #274) ([design](designs/click-sound/DESIGN.md), [how to build it](designs/click-sound/IMPLEMENTATION.md)) | yes | todo | todo | yes | todo | yes |
 | Free play: a pencil on every page of the guiding opens the cube to turn it, with buttons and with the fingers; Back goes on with the solution from there, at the first step that isn't solved (Boaz, 2027-01-01, #279). **Nobody begins before he says so** ([design](designs/free-play/DESIGN.md), [how to build it](designs/free-play/IMPLEMENTATION.md)) | todo | todo | todo | todo | todo | todo |
-| Icons at the top of the guiding in place of the links "I'm lost", "Start again", "Back" and "Home", with the settings icon beside them (Boaz, 2027-01-01, #275) | yes | todo | todo | todo | todo | yes |
-| The cube shows the best view for each step (#268) | yes | #268 | #268 | #268 | yes | yes |
-| A smooth zoom when the hidden faces appear or disappear, without a jump (#271) | yes | #271 | #271 | #271 | #271 | yes |
+| Icons at the top of the guiding in place of the links "I'm lost", "Start again", "Back" and "Home", with the settings icon beside them (Boaz, 2027-01-01, #275) | yes | todo | todo | yes | todo | yes |
+| The cube shows the best view for each step (#268) | yes | #268 | #268 | yes | yes | yes |
+| A smooth zoom when the hidden faces appear or disappear, without a jump (#271) | yes | #271 | #271 | yes | #271 | yes |
 
 ## The videos
 

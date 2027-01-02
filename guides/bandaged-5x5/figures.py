@@ -35,11 +35,40 @@ BAR_HOME = {p for b in M.BARS for p in b}
 PARTNER = {a: b for a, b in M.BARS} | {b: a for a, b in M.BARS}
 
 
+PHONE, LEAST = [0], 9.2        # how wide the page shows the picture on a phone (390 px; 0: not asked), and its smallest word there, in px (#289)
+WORD = [0]                     # the smallest word of the picture that is drawn now, in its own units
+
+
+class TooSmall(Exception):
+    pass
+
+
+def readable(draw, *args, wide=358, **kw):
+    """Draw a picture so that no word in it is under LEAST px on a phone: first as it is; its words are too small for its
+    width: once more with larger ones (a wider picture can need a third time)."""
+    WORD[0], PHONE[0] = 0, wide
+    try:
+        while True:
+            try:
+                return draw(*args, **kw)
+            except TooSmall as e:
+                WORD[0] = e.args[0]
+    finally:
+        WORD[0], PHONE[0] = 0, 0
+
+
 class Fig:
     def __init__(self, w, h, label):
-        self.w, self.h, self.label, self.p = w, h, label, []
+        self.w, self.h, self.label, self.p, self.least = w, h, label, [], 1e9
+
+    def check(self):
+        need = math.ceil(10 * LEAST * self.w / PHONE[0]) / 10 if PHONE[0] else 0
+        if self.least < need:
+            raise TooSmall(need)
 
     def text(self, x, y, s, size=16, bold=False, cls="ink", anchor="middle", mono=False):
+        size = max(size, WORD[0])
+        self.least = min(self.least, size)
         b = ' font-weight="600"' if bold else ""
         m = ' font-family="ui-monospace,SFMono-Regular,Menlo,monospace"' if mono else ""
         self.p.append(f'<text x="{x:.0f}" y="{y:.0f}" font-size="{size}"{b}{m} class="{cls}" '
@@ -50,6 +79,7 @@ class Fig:
                       f'<path d="M{x1},{y} L{x1-16},{y-10} L{x1-16},{y+10} Z" class="head"/>')
 
     def save(self, name):
+        self.check()
         with open(os.path.join(OUT, name), "w") as f:
             f.write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.w:.0f} {self.h:.0f}" role="img" '
                     f'aria-label="{self.label}">{STYLE}' + "\n".join(self.p) + "</svg>\n")
@@ -142,7 +172,9 @@ def cube(f, st, ox, oy, s=13, hot=(), track=(), show=None, bar_line=False, show_
     """The cube from the front, right and above, as in every guide: the front is the left half of
     the drawing, marked "front" (Boaz, 2026-12-20). show(home piece) -> colour (else grey)."""
     if front:
-        f.text(ox - 3.3 * s, oy + 4.6 * s, "front", max(10, round(0.75 * s)), cls="muted")
+        size = max(10, round(0.75 * s), WORD[0])
+        edge = 2.5 * s + (1.03 * s + 1.2 * size) * S30 / C30      # the cube's lower edge over the right end of the word
+        f.text(ox - 3.3 * s, oy + (max(4.6 * s, edge + 0.74 * size + 3) if s > 8 else 4.6 * s), "front", size, cls="muted")
     lines = []
     hidden = [(n, name) for n, name in HIDDEN if only is None or name in only]   # only: the shadow faces to draw
     if shadows:
@@ -460,7 +492,7 @@ def notation_fig():
              ("E", "middle, like D"), ("F", "front face"), ("f", "next to F, like F"),
              ("S", "middle, like F"), ("y", "whole cube, like U")]
     cols = 4
-    cw, ch = 180, 190
+    cw, ch = 180, 206
     rows = -(-len(items) // cols)
     f = Fig(cw * cols, ch * rows, "The moves. Each small cube shows the layer that turns in colour, "
                                    "with an arrow for where its stickers go.")
@@ -471,9 +503,9 @@ def notation_fig():
         x = cw / 2 + cw * colm + cw * (cols - in_row) / 2
         y = ch * row
         f.text(x, y + 22, mv, 20, True, mono=True)
-        f.text(x, y + 40, sub, 12, cls="muted")
+        f.text(x, y + 42, sub, 12, cls="muted")
         ax, layers, k = M.move_spec(mv)
-        ox, oy = x, y + 112
+        ox, oy = x, y + 120
         cube(f, M.SOLVED, ox, oy, s, show=lambda hp, ax=ax, layers=layers: hp[ax] in layers)
         # one arrow on a visible face the layer crosses, along the turn
         k = k if k <= 2 else k - 4  # -1 = clockwise about +axis end
@@ -1192,7 +1224,7 @@ def s5a_fig(name, case, label, cheat=False):
         y = 104 - 10 * (len(lines) - 1)
         for i, ln in enumerate(lines):
             f.text(w / 2, y + 21 * i, ln, 16, True, mono=True)
-        f.arrow(w / 2 - 50, 126, w / 2 + 50)
+        f.arrow(w / 2 - 50, 131, w / 2 + 50)
     f.save(name)
 
 
@@ -1230,7 +1262,7 @@ def s5b_fig(name, case, label, cheat=False):
         y = 104 - 10 * (len(lines) - 1)
         for i, ln in enumerate(lines):
             f.text(w / 2, y + 21 * i, ln, 16, True, mono=True)
-        f.arrow(w / 2 - 50, 126, w / 2 + 50)
+        f.arrow(w / 2 - 50, 131, w / 2 + 50)
     f.save(name)
 
 
@@ -1393,6 +1425,29 @@ def s5d_fig(fname, case, label):
     f.save(fname)
 
 
+def times_fig():
+    """Step 5's last part: one cube with a number on each side of the top front right corner (#285): how many times to do
+    the twist when its white is there. The numbers come from model.times_twist()."""
+    at, seq = M.times_twist(), "(Rw' Dw' Rw Dw) ×2"
+    f = Fig(300, 338, f"How many times to do (Rw' Dw' Rw Dw) x2, for the corner at the top front right. White on top: {at['U']}. "
+                      f"On the right: {at['R']}. In front: {at['F']}.")
+    s, ox, oy, corner = 25, 150, 176, (2, 2, 2)
+    f.text(ox, 24, "Front right corner: where is its white?", 15, True)
+    f.text(ox, 43, "The number: how many times", 13, cls="muted")
+    cube(f, S5B, ox, oy, s, show=lambda hp: hp in CENTRES or hp == home_piece(S5B, M.SIDX[(corner, (0, 1, 0))]))
+    for face, n in sorted(at.items(), key=lambda kv: -kv[1]):
+        nm = M.NORMAL[face]
+        q = pts(quad(face_pt(corner, nm), *axes(nm), 0.47, 0.47), ox, oy, s)
+        f.p.append(f'<polygon points="{q}" class="ln" fill="none" stroke-width="7" stroke-linejoin="round"/>'
+                   f'<polygon points="{q}" class="track" fill="none" stroke-width="4" stroke-linejoin="round"/>')
+    for face, n in at.items():
+        x, y = proj(face_pt(corner, M.NORMAL[face]), ox, oy, s)
+        f.p.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="9.5" fill="#fff" stroke="#1f1f1c" stroke-width="1.3"/>'
+                   f'<text x="{x:.1f}" y="{y + 5.3:.1f}" font-size="15" font-weight="700" fill="#1f1f1c" text-anchor="middle">{n}</text>')
+    f.text(ox, 330, seq, 17, True, mono=True)
+    f.save("times-twist.svg")
+
+
 def two_down_fig(name, other, label):
     """Step 2, two tiles down (Boaz's cube): the cube and its bottom, before and after Dw2 l Dw l."""
     before = M.run(M.STEP2_TWO_MAKE[other])
@@ -1486,10 +1541,12 @@ def list_fig(num, cid, moves, make):
         y = proj((2.5, -2.5, -2.5 - SHADOW_D), 0, 0, S)[1]
         opposite = over or either or front[0][0] == "F" and front[0][1] != back[0][1]     # straight across; L and R as seen from outside each face
         f.text(x, y + 24, "opposite slot:" if opposite else "back slot:", 13, cls="muted", anchor="start")
-        f.text(x, y + 42, "free or occupied" if either else "occupied" if there else "free", 16, True, anchor="start")
+        f.text(x, y + 42 + max(0, WORD[0] - 16), "free or occupied" if either else "occupied" if there else "free", 16, True, anchor="start")
     if "left" in only:
         x, y = proj((-2.5 - SHADOW_D, -2.5, 2.5), 0, 0, S)
-        f.text(x - 4, y + 16, "front edge", 12, cls="muted", anchor="start")
+        size = max(12, WORD[0])
+        for i, word in enumerate(("front", "edge")):           # two lines: one would run into the cube
+            f.text(x - 4, y + 4 + (i + 0.85) * size, word, size, cls="muted", anchor="start")
     ax = _bbox(f.p)[2] + 14
     long = max(96, 11.5 * len(moves) + 16)
     f.text(ax + long / 2, -20, moves, 18, True, mono=True)
@@ -1500,6 +1557,7 @@ def list_fig(num, cid, moves, make):
          shadows=bool(aside), only=aside or None, front=False, away=land)
     SHADOW_D = old
     x0, y0, x1, y1 = _bbox(f.p)
+    y0 = min([y0] + [float(y) - 0.75 * float(k) + 4 for y, k in re.findall(r'<text [^>]*y="(-?[\d.]+)" font-size="([\d.]+)"', "".join(f.p))])      # the top of the words
     f.w, f.h = x1 - x0 + 16, y1 - y0 + 20
     f.p = [f'<g transform="translate({8 - x0:.0f},{12 - y0:.0f})">'] + f.p + ["</g>"]
     f.save(f"s2l-{num}-{cid}.svg")
@@ -1542,9 +1600,9 @@ def main():
         if old != "bw":                      # the black-and-white sheet's: tools/bandaged-5x5/bw_sheet.py
             os.remove(os.path.join(OUT, old))
     solved_fig()
-    names_fig()
-    notation_fig()
-    blocked_fig()
+    readable(names_fig)
+    readable(notation_fig)
+    readable(blocked_fig)
     face3x3_fig()
     chunks_fig()
     st1 = M.run("r2 f2", M.SOLVED, M.BARS, check=True)   # some edge-half tiles still down
@@ -1560,18 +1618,18 @@ def main():
     goal_new("goal5.svg", M.SOLVED, STEP4_KEEP | YELLOW_CENTRES, "Goal of step 5: every face's corners, edge middles and centre in "
              "its colour, like a solved 3x3, and the long tiles still home. Grey pieces don't matter yet.",
              "Goal of step 5")
-    double_view_fig("swap-double.svg", "Two swaps at once",
+    readable(double_view_fig, "swap-double.svg", "Two swaps at once",
                     SHADOW_SAY + "Before: the long tiles left of "
                     "centre on the front and the right face are swapped, and the long tiles right of centre on the "
                     "back and the left face are swapped (thick outlines, two two-headed arrows). "
                     + list(M.STEP4_DOUBLE.values())[0] + ". After: all four on their own faces.")
-    nets_fig()
+    readable(nets_fig)
     for nm, key, title in SWAP_FIGS:
         (fa, sa), (fb, sb) = M.STEP4_SWAP[key]
         where_ = {"F": "front", "B": "back", "L": "left face", "R": "right face"}
         lab2 = (SHADOW_SAY + f"Before: the long tiles {'left' if sa == 'L' else 'right'} of centre on the {where_[fa]} and the "
                 f"{where_[fb]} are swapped (thick outline, two-headed arrow). {M.STEP4[key]}. After: both on their own faces.")
-        swap_view_fig(nm + ".svg", key, title, lab2)
+        readable(swap_view_fig, nm + ".svg", key, title, lab2)
         # the cheat sheet too: floating faces, as the guide (Boaz, 2026-12-22: "redraw the cheat sheet swap
         # pictures with floating faces"; they were the top seen from above, side rows folded out)
         swap_shadow_fig("cheat-" + nm + ".svg", "", lab2.replace(" After: both on their own faces.", " Then both are on "
@@ -1608,7 +1666,7 @@ def main():
                  "After: that tile stands in the place; at most one tile is still down (orange outline).")
     for num, _, _, algs in M.STEP2_LIST:          # step 2's cases (Boaz 2026-12-22)
         for cid, moves, make in algs:
-            list_fig(num, cid, moves, make)
+            readable(list_fig, num, cid, moves, make, wide=338)
     goal_new("goal4.svg", NOW3, STEP5A_SHOW, "Goal of step 4: the 8 small pieces inside the yellow face "
              "yellow; the yellow layer and the long tiles still home. The rest of the 3x3 and the other small pieces "
              "are grey: they don't matter yet.", "Goal of step 4")
@@ -1622,10 +1680,11 @@ def main():
     for case in M.STEP5A:
         lab = (f"Seen from the front and right; the front is the left half. Before: {where5[case[0]]}, which is not "
                f"yellow (grey). Purple arrow. {case[4]}. After: that top spot is yellow.")
-        s5a_fig(f"s5a-{case[0]}.svg", case, lab)
+        readable(s5a_fig, f"s5a-{case[0]}.svg", case, lab)
         if case[0] not in STEP5A_SETUP:     # the sheet gives the front turn in words
             s5a_fig(f"cheat-s5a-{case[0]}.svg", case, lab, cheat=True)
-    step6_fig()
+    times_fig()
+    readable(step6_fig)
     goal_new("goal5b.svg", S5B, STEP5B_SHOW, "Goal of step 6a, the cube turned over: yellow at the bottom, white on "
              "top, blue in front. The upper half of each side edge home, so the side edges are whole; the 3x3, the "
              "long tiles and the yellow face still solved. Grey: the white edges' halves and the centres, which "
@@ -1638,7 +1697,7 @@ def main():
         lab = (f"The cube turned over (yellow at the bottom, white on top), seen from the front and right; the "
                f"front is the left half. Before: an edge half with no white {where} (purple arrow). {case[3]}. "
                f"After: it is home.")
-        s5b_fig(f"s5b-{case[0]}.svg", case, lab)
+        readable(s5b_fig, f"s5b-{case[0]}.svg", case, lab)
     goal_new("goal5c1.svg", S5B, STEP5B_SHOW | {p for p in WHITE_HALVES if abs(p[2]) == 2},
              "Goal of part 1 of step 6b, the cube held as in 6a: the front and back white edges whole. Grey: the "
              "left and right white edges' halves and the centres, which don't matter yet.", "Goal of 6b part 1")
@@ -1651,8 +1710,8 @@ def main():
                f"Before: a half of the front edge in the {SIDE_NAME[src]}, white "
                f"{'on top' if times == 1 else 'on the side'}; a purple arrow takes it to the {SIDE_NAME[tgt]}. "
                f"{M.step5c_moves(seq, times)}. After: it is home.")
-        s5c_fig(f"s5c-{name.replace(chr(39), 'm')}.svg", name, "", seq, times, src, tgt, lab, S5B)
-    s5c_parity_fig("s5c-parity.svg", "The cube held as in 6b (white on top), three pictures. First: the 4 white edges "
+        readable(s5c_fig, f"s5c-{name.replace(chr(39), 'm')}.svg", name, "", seq, times, src, tgt, lab, S5B)
+    readable(s5c_parity_fig, "s5c-parity.svg", "The cube held as in 6b (white on top), three pictures. First: the 4 white edges "
                    "done except two halves of the front edge, swapped (orange outline). u turns only the layer next to "
                    "U (purple arrow): the 4 side halves from 6a move round (thick outline). Then 6a again and 6b "
                    "again, by their recipes: everything solved, nothing swapped.")
@@ -1667,7 +1726,7 @@ def main():
                f"and right. Before: the half for the {SIDE_NAME[tgt]} is in the {SIDE_NAME[src]}, white "
                f"{'on top' if times == 1 else 'on the side'}; the {'right' if tgt == 'FR' else 'left'} half of the "
                f"back edge is home. Purple arrow. {M.step5c_moves(seq, times, setup)}. After: it is home.")
-        s5c_fig(f"s5c-{name.replace(chr(39), 'm')}.svg", name, setup, seq, times, src, tgt, lab, S5C2)
+        readable(s5c_fig, f"s5c-{name.replace(chr(39), 'm')}.svg", name, setup, seq, times, src, tgt, lab, S5C2)
     WHERE5D = {"F22": "row 2 of the front, left", "F24": "row 2 of the front, right", "F23": "row 2 of the front, middle",
                "F32": "row 3 of the front, left", "F34": "row 3 of the front, right",
                "U42": "the top's X-centre next to the front edge, left", "U44": "the top's X-centre next to the front edge, right",
@@ -1680,7 +1739,7 @@ def main():
                f"Before: a piece of the front's colour on top, in {WHERE5D[src]}; the spot in {WHERE5D[tgt]} has a wrong "
                f"piece. Arrows: the top piece (orange outline) drops into the spot, the wrong piece goes up to the top. {seq}. "
                f"After: the spot has the front's colour.")
-        s5d_fig(f"s5d-{nm_.replace(' ', '-')}.svg", case, lab)
+        readable(s5d_fig, f"s5d-{nm_.replace(' ', '-')}.svg", case, lab)
     icon_fig()
 
 
