@@ -133,7 +133,10 @@ export function solid(S, shown, marks, t) {
   S.look(CAM); S.open(t);
   S.put('core', LIN.body);
   for (const id of CELLS) S.put(kind(id), LIN[shown(id)], { spin: matrix(id), turn: turnOf(id) });
-  for (const m of marks) for (const id of m.ids) if (t || !HIDDEN.includes(id[0])) S.mark(id, m, { spin: m.inner ? smaller(matrix(id), id) : matrix(id), turn: m.still ? ONE : turnOf(id) });
+  const mark = (m, id) => S.mark(id, m, { spin: m.inner ? smaller(matrix(id), id) : matrix(id), turn: m.still ? ONE : turnOf(id) }), stays = m => t && m.still && m.ids.some(id => inTurn(t.move, placeOf(id)));
+  // a place whose layer turns (#280): whole, whatever passes through it, and under the outline of the piece
+  S.g.disable(S.g.DEPTH_TEST); for (const m of marks.filter(stays)) for (const id of m.ids) if (!HIDDEN.includes(id[0])) mark(m, id); S.g.enable(S.g.DEPTH_TEST);
+  for (const m of marks) if (!stays(m)) for (const id of m.ids) if (t || !HIDDEN.includes(id[0])) mark(m, id);
 }
 /** The three hidden faces float beside the Skewb, seen from inside, as if through it. */
 export function floating(S, shown, marks) {

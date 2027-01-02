@@ -47,7 +47,7 @@ export class Drawing extends Moving {
     this.size();
     const { width: w, height: h } = this.el, g = this.g;
     const colours = cube => { const grey = {}; if (this.matters) for (const p of PLACES) { const name = cube.piece(p); for (const id of squares(p)) grey[id] = !this.matters(name, cube.colours[id], id); } return id => (grey[id] || this.stays?.(id) ? 'grey' : cube.colours[id]); };      // stays(square): it doesn't go with the move (the list of moves)
-    const order = marks => marks.filter(m => m.colour !== 'cyan' || !marks.some(o => o.colour === 'orange' && !o.along && o.at && o.at === m.at)).sort((a, b) => (b.colour === 'orange') - (a.colour === 'orange'))
+    const order = marks => marks.filter(m => m.colour !== 'cyan' || m.leaves || !marks.some(o => o.colour === 'orange' && !o.along && o.at && o.at === m.at)).sort((a, b) => (b.colour === 'orange') - (a.colour === 'orange'))
       .map(m => ({ ...m, ids: m.ids || squares(m.at), inner: m.colour === 'cyan' && marks.some(o => o.along && o.at === m.at) })), M = order(marks), shown = colours(cube);      // the orange one first: what comes later at the same height is not seen. A place that is not reached yet, under a piece that is only `along`: cyan inside the orange
     const layer = (draw, alpha) => { S.start(w, h, this.s, this.ox, this.oy); draw(); g.save(); g.globalAlpha = alpha; g.drawImage(S.el, 0, 0, w, h, 0, 0, w, h); g.restore(); };
     g.clearRect(0, 0, w, h);
@@ -69,7 +69,7 @@ export class Drawing extends Moving {
   /** Arrows (the kinds in arrows.js) grow on the Skewb; they stay until this.arrows is emptied. */
   grow(cube, marks, list, ms) { return this.growing(cube, marks, drawn(list), ms); }
 
-  /** Plays moves one after the other from `cube`; the outlines go as in carried(), and one of a place fades while the place is empty. follows(): another turn comes right after these. Resolves true when it reached the end. */
+  /** Plays moves one after the other from `cube`; the outlines go as in carried(), and one of a place stays still while the layer under it turns, also when the piece leaves it (leaves, #280). follows(): another turn comes right after these. Resolves true when it reached the end. */
   async play(cube, moves, marks = [], follows = () => false) {
     const run = ++this.run;
     let c = cube.copy();
@@ -79,7 +79,7 @@ export class Drawing extends Moving {
       while (true) {
         const f = over();
         if (run !== this.run) return false;
-        this.show(c, marks.map(x => (goes(x, m) ? x : { ...x, still: true, ...(inTurn(move, placeOf(squares(x.at)[0])) ? { alpha: ends(f) } : {}) })), { move, f: f * f * (3 - 2 * f), part: f, next, then, more });
+        this.show(c, marks.map(x => (goes(x, m) ? x : { ...x, still: true, leaves: inTurn(move, placeOf(squares(x.at)[0])) })), { move, f: f * f * (3 - 2 * f), part: f, next, then, more });
         if (f === 1) break;
         await this.next();
       }
