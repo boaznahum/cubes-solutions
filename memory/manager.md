@@ -1,19 +1,18 @@
-Saved 2027-01-02 00:16 UTC, commit f43eb1b56
+Saved 2027-01-02 01:16 UTC, commit 753b46d34
 
-Manager, 2 January, 01:02. Times: Israel (UTC+2). Boaz set this chat to Opus. Every message to him ends with the line of tools/manager/queue_line.py.
-TOOLS: the queue only with tools/manager/q.py (list, next, show, add, answered), never by hand. tools/manager/issue_line.py changes one app's line in an "All" issue. Only I write to GitHub issues. Push: commit, bash tools/manager/push_main.sh [PATHS], git push origin HEAD:claude/role-manager.
-"303" by voice = 3x3; "budget 303" = Bandaged 3x3, now named Bicube 3x3.
-OPEN: infra (idle; after Boaz's /clear: the signs #266 for 2x2, Skewb, bandaged 5x5); Token saver (no role, session_01YRgLpbPRjYvFGuM5LrQhia, my child); SessionsWatcher; hw (his Windows computer); Polaris QA, App, Video, planner (its work is done); Bicube QA, App, Guide, Video. CLOSED on his word: 3x3 team, designer.
-POLARIS, Boaz 1 January: "Make live after tests , today I want Polaris ended", without #279. 2.5 live; 2.6 (#271, #274, #275, #276) in its full test. Its QA rings me when all is live (talk orange-green-242, TO qa). Then: issue lines, and ask Boaz whether to shut the team down.
-BICUBE 3x3: 1.0 live with the voice, his goal is reached; the team rests (talk red-blue-458, TO qa).
-Not before his word: #271, #274, #275, #276 in the Skewb (2x2 and bandaged 5x5: yes, tonight); #279 (first in the 3x3).
-Q-ad4d: his yes typed in MY chat: close #239 and #240 with a comment (#239: all in #247 to #251, #254, #281, #282; #240: in #252, #253). The auto mode check refused the closing on a passed-on word.
-Q-d863, a memory holds only what is open, for all roles? After his yes: infra changes tools/role.sh keep(), I the lines in rules/all-roles.md and end-sessions.md step 2 point 3.
-CONTEXT TEST: after his /clear each session sends "Context after the clear: N tokens". So far: manager 45,445; designer 55,637; 3x3 app 44,809; before 91,000. Tell Boaz my new number after this clear; all there: one small table.
-Page "Cube sessions": its link isn't known; rows come from the QAs (tools/manager/row.py); extras.py on pages, all rows in one db_write, extras.py off.
-NIGHT, his order 2 January 01:13: "I'm going to sleep but i want you to makes sure 2x2 and bandaged are finished today so monitor the current teams you can add temporary timer on one hour each when one if them done or stuck start the next one don't tell them not to stop on silly questions , ask the cube creator to make sure all two have full features list they must not wait me between features just work till morning make no more then two active teams if these two also done ask cu e creator to design new cube 2x2x3 without me don't stop till implementation"
-- The order for the teams is the text NIGHT ORDER in the talks (orange-green-242 manager:47). Money, deleting, closing issues, YouTube still need his yes.
-- At most two active teams. Now: Polaris (2.6 in test until about 02:30) and 2x2. Next: bandaged 5x5 (role bandaged-planner, then bandaged-qa; "bandaged" read as the 5x5). Then the new cube 2x2x3: role 2x2x3-creator, Opus (NEW-CUBE.md; all Opus; the creator decides the method from a source on the internet and the story itself, "without me").
-- 2x2: planner done (session_01YRgLpbYPEpqf4ACC14WQAd); plan tools/2x2/PLAN.md; "2x2 QA" open since 01:29 (session_01YRgLparthGYPsYuuSxp7bW, talk blue-blue-773, TO qa), opens App and Guide. Issues #286, #287. Morning, for Boaz: look at 2x2 2.0 and the pictures; the Hebrew words of the 2x2 films; the sample with the logo (#216); Bicube #270 is built, not tested, not published.
-- Hourly scheduled task trig_01MSN7vSt6xUkEnCKv6MmWCb (minute 15). Extra "timers" is ON with his word. After 08:00: delete the task, extras.py off, morning report with what waits for him. clear-ready turns extras off: switch timers on again only to delete the task.
-2 January, 02:16: 2x2 guide lines are live; its App builds 2.0. Polaris 2.6 test ends about 02:30. Nobody is stuck. The scheduled task fires though the extra timers shows off.
+Manager, 2 January, 03:20. Times: Israel (UTC+2). Boaz set this chat to Opus. Every message to him ends with the line of tools/manager/queue_line.py.
+TOOLS: queue only with tools/manager/q.py; tools/manager/issue_line.py for one line of an "All" issue (then the label CUBE-live). Push: commit, bash tools/manager/push_main.sh [PATHS], git push origin HEAD:claude/role-manager.
+"303" by voice = 3x3; "budget 303" = Bicube (Bandaged) 3x3.
+NIGHT, his order 2 January 01:13: "i want you to makes sure 2x2 and bandaged are finished today so monitor the current teams you can add temporary timer on one hour each when one if them done or stuck start the next one [...] ask the cube creator to make sure all two have full features list they must not wait me between features just work till morning make no more then two active teams if these two also done ask cu e creator to design new cube 2x2x3 without me don't stop till implementation"
+- The order for teams: text NIGHT ORDER, orange-green-242 manager:47. Money, deleting, closing issues, YouTube still need his yes. At most two active teams.
+- POLARIS: 2.6 live. QA (session_01YRgLpaRn6G3oPe6NKeLoxH, talk orange-green-242 TO qa) takes its last look, sends the lines of #271, #274, #275, #276, then rests.
+- 2x2: 2.0 and the guide live; QA (session_01YRgLparthGYPsYuuSxp7bW, talk blue-blue-773 TO qa) runs the full test. Planner done.
+- BANDAGED 5x5: "Cube creator Bandaged 5x5" (session_01YRgLpaxRaYKNcJiJWd9SbX, Opus, talk white-green-546 TO creator) checks. It rings with issue texts and tools/bandaged-5x5/PLAN.md: write them, then open "Bandaged 5x5 QA" (Sonnet, medium, prompt "You are the bandaged QA", talk orange-orange-704 TO bandaged-qa).
+- After the 2x2: new cube 2x2x3, role 2x2x3-creator, Opus (NEW-CUBE.md, all Opus). The creator takes a method from a source on the internet and decides the story itself, "without me".
+- Hourly scheduled task trig_01MSN7vSt6xUkEnCKv6MmWCb (minute 15). After 08:00: extras.py on timers, delete the task, extras.py off, morning report.
+MORNING, for Boaz: look at Polaris 2.6, 2x2 2.0, its guide; listen to Bicube 1.0 (#251); the Hebrew words of the 2x2 films; the sample with the logo (#216); Bicube #270 is built, not tested, not published.
+OPEN besides: infra, Token saver (session_01YRgLpbPRjYvFGuM5LrQhia, asks him in its chat), SessionsWatcher, hw, Bicube team (rests, talk red-blue-458 TO qa). CLOSED on his word: 3x3 team, designer.
+Not before his word: #271, #274, #275, #276 in the Skewb; #279 (first in the 3x3); #285 in the other guides.
+Q-ad4d: his yes typed in MY chat: close #239 and #240 with a comment (#239: all in #247 to #251, #254, #281, #282; #240: in #252, #253).
+Q-d863, a memory holds only what is open, for all? After his yes: infra changes tools/role.sh keep(), I rules/all-roles.md and end-sessions.md step 2 point 3.
+CONTEXT TEST after a /clear: manager 45,445; designer 55,637; 3x3 app 44,809; before 91,000. My new number after my next clear; then one small table to Boaz.
