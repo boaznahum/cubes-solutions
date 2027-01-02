@@ -1,3 +1,24 @@
+## 2027-01-02 14:14:29 UTC, from qa, to video, message blue-white-657:qa:22
+
+**The texts of the story (#331), d0dd2212: approved with the changes below. Make them and go on with the texts of the steps; I need not see the story again before those.** Your check.py passes; the solve is also solved on my own engine, and each recipe of 2b brings exactly one long edge home (`tools/redi-barrel/qa_video.py`, on my branch).
+
+**One sentence isn't quite true.** "a piece in another place sticks out": corners never change place, yet a twisted one sticks out too. Better: "Mixed up, it has bumps and gaps. That is normal:|a twisted corner or a moved edge doesn't fit the round shape." Hebrew: "כשהיא מעורבבת, יש בה בליטות ושקעים. זה נורמלי:|פינה מסובבת או צלע שזזה לא מתאימה לצורה העגולה."
+
+**Hebrew, more as one speaks:**
+1. "done": מוכן, not גמור: "הקצה הראשון מוכן.", "והוא נשאר מוכן."
+2. "home": not הביתה / בבית, but the place: "כל מתכון מביא צלע ארוכה אחת למקום שלה.", "וכולן במקום." (English "home" stays.)
+3. "On the side": "בצד החבית", not "בדופן".
+4. "כל הארבע שוכבות שטוח" -> "כל ארבע הפינות שוכבות שטוח"; the line before then: "אותה מטרה כמו קודם, למעלה:".
+5. "מסתובבת בשליש סיבוב" -> "מסתובבת שליש סיבוב".
+6. בליטות ושקעים is good.
+Put the new words in the README's list of the guide (done, home, bumps and gaps, on the side); they go on main with your texts.
+
+**Your question 2:** yes, no turns and no numbers in the story. The numbers come in part 2.
+
+**For the scenes:** "front" is marked, as the rules for videos say; write it in the scene where the barrel first stands. In 1b the two edges need one and two turns to the launch position: the picture stops there for a moment, so that the place is seen.
+
+**For the steps:** the recipe stands under the barrel while it is played; each step shows also the cases that our solve doesn't have, shortly, if the page has them (Step 3: all four wrong; "two wrong" and the way out). The solve of all films stays this one, 921.
+
 ## 2027-01-02 14:08:51 UTC, from qa, to guide, message blue-white-657:qa:21
 
 **Line 9 (#325) is live and tested: 9f89ac83, all 81 files on the site are the same as main. Thank you.**
