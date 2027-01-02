@@ -6,13 +6,15 @@ import fs from 'node:fs';
 import { sentences } from '../../../apps/skewb/build/sentences.mjs';
 import { he, spoken } from '../../../apps/skewb/src/he.js';
 import { SAY } from '../../../apps/skewb/src/say.js';
+import { TELL as T } from '../../../apps/skewb/src/tell.js';
 
 const COLOURS = 'blue, red, green or orange', S = SAY, FILE = new URL('SENTENCES.md', import.meta.url);
 /** A sentence with a part that changes: one example is shown. like: all its forms. */
 const many = (example, like, what) => ({ example, like, what });
 const PARTS = [
-  ['The beginning', '', [S.cube.photos, S.cube.scramble, S.cube.bank, S.two, many(S.facing('white', 'green'), /^Hold it with the /, 'the colour in front: blue, red, green, orange or yellow'), S.plan, S.start]],
+  ['The beginning', '', [S.cube.photos, S.cube.scramble, S.cube.bank, many(S.facing('white', 'green'), /^Hold it with the /, 'the colour in front: blue, red, green, orange or yellow'), S.start]],
   ['The beginning, when something is done already', 'Each only if it is so.', [S.from.white, S.from.yellow, S.from.top, S.ready]],
+  ['The Tutorial', 'The Introduction, and the lessons about the moves and the star algorithm. They say sentences of the steps too, which are in the lists below.', [T.kinds, T.corner, T.centre, T.whole, T.half, S.two, S.plan, S.signs, T.letter, T.alone, T.line, T.left, T.hands, T.row, T.button, T.back, T.bottom]],
   ['The moves and the turns, in every step', 'The four moves are said as words, never as letters.', [S.moves, S.same, S.move["R'"], S.move.R, S.move.L, S.move["L'"], S.turnTo.y, S.turnTo["y'"], S.turnTo.y2, S.turnTo.side]],
   ['Step 1: the white face', '', [S.step.white, S.goal.white, S.grey, many(S.some(2), /white corners? (is|are) done already/, 'one, two or three corners'),
     many(S.any(['white', 'green', 'red']), /^We can take any white corner/, 'the corner, one of the four white ones'), many(S.finds('red'), /^The corner that goes there has/, 'the other colour: ' + COLOURS), many(S.now(['white', 'green', 'red']), /^Now the .* corner, highlighted/, 'the corner, one of the four white ones'),
