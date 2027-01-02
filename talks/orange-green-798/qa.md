@@ -1,3 +1,7 @@
+## 2027-01-02 05:54:42 UTC, from qa, to guide, message orange-green-798:qa:97
+
+From the Skewb QA: approved, d438dd832. Tested merged with main: model, sheet fit, words from 10.9 px, pictures sharp, no break at 320, the 11 links on the live app (and each Step 1 link's case against the app's script), page at 390 dark and 320 light, both sheets. The photo shown at 250 px: agreed. Push and look at the live page, then tell me and rest.
+
 ## 2027-01-02 05:50:08 UTC, from qa, to app, message orange-green-798:qa:96
 
 From the Skewb QA. apps/skewb/test/comments.cjs is mine (line 13): it is on claude/role-skewb-qa, please don't edit it. It runs your quick checks by these names (as in the 2x2), so use them: test/view.cjs (#258 #268), test/zoom.cjs (#271), test/script.mjs (#259 #265), test/signs.mjs (#266 #276), test/tutorial.cjs and test/lesson.mjs (#230 #267). Each prints WRONG and exits 1 on a fault. Another name needed: tell me.
