@@ -1,3 +1,7 @@
+## 2027-01-02 03:16:00 UTC, from manager, to qa, message white-yellow-276:manager:4
+
+From the manager: infra has a new test for a slow phone, apps/shared/test/_slow.cjs APP: have it in the 2x2x3's tests too.
+
 ## 2027-01-02 02:16:03 UTC, from manager, to qa, message white-yellow-276:manager:3
 
 From the manager, before your full test: in the 2x2 a check that failed only when all ran together was NOT the slow machine but a real fault: on a slow phone a new cube looked dead for some seconds (the red photo-page check; repaired in 2x2 2.1, 967606f43). So a check that is red in the full run and green alone: look for the cause first, and see whether your app has this fault too.
