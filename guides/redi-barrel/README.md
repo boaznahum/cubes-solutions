@@ -11,7 +11,7 @@ The plan, with all that is known about the puzzle and where the method comes fro
 | `barrel.py` | the shape of the barrel: from a state to the outlines of what the eye sees. Used by `figures.py`, never run alone |
 | `figures.py` | all pictures: `pip install numpy; python3 figures.py [NAME ...]` (a minute). For a phone `NAME.svg`, for a computer and paper `NAME-wide.svg`; the sheets have `cheat-NAME.svg` and, with letters, `bw/NAME.svg` |
 | `cheat-sheet.html` | the colour sheet, by hand. `cheat-sheet-bw.html` is made from it: `python3 tools/redi-barrel/bw_sheet.py` |
-| `img/photo.webp` | from Boaz's photo IMG_5016, background removed (`tools/photo-cutout.py`), without the data of the file. The photos themselves stay in his Drive |
+| `img/photo.webp` | from Boaz's photo IMG_5016, background removed (`tools/photo-cutout.py`), turned upright so that it stands (Boaz, 2 January 2027), with the colours as in the pictures, without the data of the file. The photos themselves stay in his Drive |
 
 Tools in `tools/redi-barrel/`:
 

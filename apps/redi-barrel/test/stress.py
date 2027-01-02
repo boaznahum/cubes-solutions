@@ -9,10 +9,12 @@ sys.path.insert(0, str(ROOT / "guides/redi-barrel"))
 import model as M
 
 FAULTS = [  # file, what is there, what it becomes
-    ("recipe.js", "lift: '4i 2i 4 2'", "lift: '4i 2i 4i 2'"), ("recipe.js", "'last right': '2 1i 2i 1', 'last left': '1i 2 1 2i'", "'last right': '1i 2 1 2i', 'last left': '2 1i 2i 1'"),
-    ("recipe.js", "'right/UL': '1 2 1i 2i'", "'right/UL': '1 2 1i 2'"), ("engine.js", "r.flat('FL') === 'left'", "true"), ("engine.js", "=== 'front' ? 1 : 2", "=== 'front' ? 2 : 1"),
-    ("engine.js", "const BELOW = ['FL', 'DF', 'DL', 'FR'", "const BELOW = ['FL', 'FR', 'DL', 'DF'"), ("engine.js", "'UR' : 'UL', 'UF'].find", "'UF' : 'UF', 'UR'].find"), ("engine.js", "&& r.flat('UL') === 'up'", ""),
-    ("engine.js", "if (n === 4) {", "if (n === 5) {"), ("barrel.js", "D: { FR: 'R', FL: 'F', BL: 'L', BR: 'B' }", "D: { FR: 'F', FL: 'L', BL: 'B', BR: 'R' }"), ("barrel.js", "{ FR: 'red', FL: 'blue'", "{ FR: 'blue', FL: 'red'"),
+    ("recipe.js", "'up right': \"R L' R' L\"", "'up right': \"R L' R' L'\""), ("recipe.js", "'last right': \"L R' L' R\", 'last left': \"R' L R L'\"", "'last right': \"R' L R L'\", 'last left': \"L R' L' R\""),
+    ("recipe.js", "'last two': \"D' R L R' L' D\"", "'last two': \"D R L R' L' D'\""), ("engine.js", "=== 'front' ? 1 : 2", "=== 'front' ? 2 : 1"), ("engine.js", "r.recipe('1b', 'wrong place', 'out'", "r.recipe('1b', 'wrong place', 'up left'"),
+    ("engine.js", "LOW = ['DF', 'DR'", "LOW = ['DR', 'DF'"), ("engine.js", "from = ['UF', 'UL'].find(at)", "from = ['UF', 'UF'].find(at)"), ("engine.js", "{ r.y(-1); r.recipe", "{ r.recipe"),
+    ("engine.js", "part < 2 && wrong()", "part < 1 && wrong()"), ("engine.js", "r.colour('UF') === r.colour(RIGHT.UR)", "r.colour('UF') !== r.colour(RIGHT.UR)"), ("engine.js", "until(() => are('UL,UR'))", "until(() => are('UF,UB'))"),
+    ("engine.js", "UF: 'UFR', UL: 'UFL', UB: 'UBL', UR: 'UBR'", "UF: 'UFL', UL: 'UBL', UB: 'UBR', UR: 'UFR'"), ("engine.js", "const BOTTOM = ['DFR', 'DBR', 'DFL', 'DBL']", "const BOTTOM = ['DBL', 'DFL', 'DBR', 'DFR']"),
+    ("barrel.js", "D: { FR: 'R', FL: 'F', BL: 'L', BR: 'B' }", "D: { FR: 'F', FL: 'L', BL: 'B', BR: 'R' }"), ("barrel.js", "{ FR: 'red', FL: 'blue'", "{ FR: 'blue', FL: 'red'"),
     ("barrel.js", "back = third(PLACE[c]), there = transposed(back)", "there = third(PLACE[c]), back = transposed(there)"),
 ]
 
@@ -28,8 +30,8 @@ def app(files, src=APP / "src"): return subprocess.run(["node", HERE / "solve.mj
 
 def recipes():
     """The app's recipes are those of the page, and model.py checks each one."""
-    mine = set(re.findall(r"'((?:[1-4]i? ){3}[1-4]i?)'", (APP / "src/recipe.js").read_text()))
-    page = {c for c in re.findall(r"<code[^>]*>([^<]+)</code>", (ROOT / "guides/redi-barrel/index.html").read_text()) if " " in c}
+    mine = set(re.findall(r'"((?:[RLD]\'? ){3,5}[RLD]\'?)"', (APP / "src/recipe.js").read_text()))
+    page = {c.replace("\u2019", "'") for c in re.findall(r"<code[^>]*>([^<]+)</code>", (ROOT / "guides/redi-barrel/index.html").read_text()) if " " in c}
     assert mine == page == {s for _, s, _ in M.CHECKS}, (mine ^ page, "the recipes of the app, of the page and of CHECKS aren't the same")
     print("ok  the", len(mine), "recipes are those of the page and of CHECKS in model.py")
 

@@ -6,18 +6,20 @@ Issues: #326 the engine, #327 the barrel in 3D, #328 by hand, #329 the guiding, 
 
 | | The guide says | The app does |
 | --- | --- | --- |
-| 1 | turn a corner once or twice until it lies flat | once: `1` or `1i`; it says that two turns the other way do the same |
-| 2 | fill one place after the other | from the place at the top left, then the next one round the end |
-| 3 | two end edges of one colour | the one in the launch position if it fits, then the nearest one below, then one at the top |
-| 4 | hold the corners of a long edge at the front left or right | the fewest turns of the whole barrel |
-| 5 | four wrong at the last end: once, from any side | as it is held |
+| 1 | turn a corner once or twice until its flat side is on top | once: `R` or `R'`; it says that two turns the other way do the same |
+| 2 | fill one place after the other | from the place at the top front, then the next one round |
+| 3 | of two identical edges take the easier one | front right, front left, then the nearest one lower down, then one in a wrong place at the top |
+| 4 | bring a lower edge to the front right or left with corners at the bottom | the fewest turns, and corner D before one without a letter; such a one is named by its place ("the bottom corner at the back right") |
+| 5 | four wrong in the last layer: once, from any side | as it is held |
 | 6 | a turn of the whole barrel before and after the turning over | only one, after it |
 
-**Beginner** gives the reasons, says where each corner number is when it comes for the first time, and waits after each thought. **Advanced** says what to do. Both make the same turns: the guide has one way for each case.
+**The two edges of a colour are identical.** The app never asks or says which one it is. "Solved" is: each place has the correct kind of piece in the correct colour. In the drawing an edge settles into the shape of its place while the corner turns (`settled` in `src/barrel.js`, `melt` in `src/draw.js`), so a barrel with two of them exchanged also looks solved. By hand, any arrangement with the correct number of each piece is a barrel.
+
+**Beginner** gives the reasons, says where each corner letter is when it comes for the first time, and waits after each thought. **Advanced** says what to do. Both make the same turns: the guide has one way for each case.
 
 ## By hand
 
-Four pages: the upper end, the two long places in front, the two at the back, the other end. The corners have their colours already, because a corner never leaves its place; a `?` says that the way it lies is still open.
+Four pages: the upper end, the two places of the middle layer in front, the two at the back, the other end. The corners have their colours already, because a corner never leaves its place; a `?` says that the way it lies is still open.
 
 ## What it can't do yet
 
