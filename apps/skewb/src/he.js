@@ -1,6 +1,7 @@
 // The Hebrew of every sentence (say.js). The code keeps its English sentences; they are turned into Hebrew only when they are shown or spoken.
 // Words as in the other apps: corner פינה, centre מרכז, face פאה, move מהלך. The reader is addressed in the plural. The texts have no vowel points; the voice gets a few: ONLY below.
 import { SAY } from './say.js';
+import { TELL } from './tell.js';
 const M = { white: 'לבן', yellow: 'צהוב', blue: 'כחול', red: 'אדום', green: 'ירוק', orange: 'כתום' };
 const all = l => l.split(/, | and /).map(c => M[c]).join('-'), row = l => l.replace(/\w+/g, w => M[w] || w).replace(/ and /, ' ו'), centre = c => `המרכז ה${M[c]}`;
 export const HE = {
@@ -28,6 +29,13 @@ export const HE = {
   [SAY.turnTo.side]: 'השכיבו אותו על הצד: החלק העליון עובר ימינה, והתחתון שמאלה.',
   [SAY.stand]: 'העמידו אותו, לבן למטה: שוב החלק העליון עובר ימינה.',
   'Right down.': 'ימין למטה.', 'Right up.': 'ימין למעלה.', 'Left down.': 'שמאל למטה.', 'Left up.': 'שמאל למעלה.',
+  // the lessons of the Tutorial (lesson.js)
+  [TELL.kinds]: 'זה הסקיוב הפתור. יש בו שמונה פינות ושישה מרכזים.', [TELL.corner]: 'לפינה, שמסומנת בוורוד, יש שלושה צבעים.', [TELL.centre]: 'למרכז, שמסומן בוורוד, יש צבע אחד.',
+  [TELL.whole]: 'סיבוב מזיז את כל החלק. הצבעים שלו תמיד נשארים יחד.', [TELL.half]: 'כל סיבוב מזיז חצי מהסקיוב.',
+  [TELL.letter]: 'R מסובב את הפינה הימנית, L מסובב את הפינה השמאלית.', [TELL.alone]: 'האות לבד: שליש סיבוב עם כיוון השעון, כשמסתכלים על הפינה הזאת.', [TELL.line]: 'עם הגרש הקטן: אותה פינה, בכיוון ההפוך.', [TELL.left]: 'הפינה השמאלית, גם עם כיוון השעון: מקדימה היא יורדת.',
+  [TELL.hands]: 'לפעמים מסובבים את כל הסקיוב. אז המילים והחץ אומרים איך.', [TELL.row]: 'שורה של סיבובים: אחד אחרי השני, משמאל לימין.', [TELL.button]: 'הכפתור סיבובים מראה את כל הסיבובים עם האותיות שלהם.',
+  [TELL.back]: 'בשלב 3 המרכז הצהוב מתחיל מאחור.', [TELL.bottom]: 'בשלב 4 המרכז שמתאים מתחיל למטה.',
+  [SAY.signs]: 'סימנים קטנים: וי, נכון. איקס, עוד לא נכון. מנעול, גמור.',
   [SAY.moves]: 'עכשיו עשו את המהלכים.', [SAY.same]: 'את המהלכים האלה אתם כבר מכירים.',
   [SAY.place]: 'המקום שלה למטה, מקדימה מימין: בתכלת.',
   [SAY.left]: 'הפינה הגמורה עוברת לפינה התחתונה הקדמית משמאל. המקום הריק הבא מגיע לקדמת הצד הימני.',
@@ -69,5 +77,13 @@ export function he(t) { if (HE[t]) return HE[t]; for (const [like, make] of LIKE
 
 /** What the voice gets: only these points, each on a word that can be read in two ways. All points sound awful in this voice, a few are the best (2026-12-25, the 3x3 app). */
 const ONLY = { 'פונה': 'פונֶה', 'שלה': 'שלָהּ', 'אותה': 'אותָהּ', 'סובבו': 'סובְבו', 'עשו': 'עֲשו', 'צבע': 'צֶבע', 'שם': 'שָם', 'אלה': 'אֵלה', 'מהן': 'מֵהן' };
+// Said in the same words by another app: with all its points, so that it is the same clip.
+const SAID = Object.fromEntries([
+  'סִימָנִים קְטַנִּים: וִי, נָכוֹן. אִיקְס, עוֹד לֹא נָכוֹן. מַנְעוּל, גָּמוּר.',
+  'לַפִּינָה, שֶׁמְּסוּמֶּנֶת בְּוָורוֹד, יֵשׁ שְׁלוֹשָׁה צְבָעִים.',
+  'סִיבּוּב מֵזִיז אֶת כָּל הַחֵלֶק. הַצְּבָעִים שֶׁלּוֹ תָּמִיד נִשְׁאָרִים יַחַד.',
+  'שׁוּרָה שֶׁל סִיבּוּבִים: אֶחָד אַחֲרֵי הַשֵּׁנִי, מִשְּׂמֹאל לְיָמִין.',
+  'הַכַּפְתּוֹר סִיבּוּבִים מַרְאֶה אֶת כָּל הַסִּיבּוּבִים עִם הָאוֹתִיּוֹת שֶׁלָּהֶם.',
+].map(t => [t.replace(/[\u0591-\u05c7]/g, ''), t]));
 /** As it is spoken: the points of ONLY, also after "and", "the", "to"; no hyphens. */
-export const spoken = t => t.replace(/(?<![א-ת])(וה|ש?ה|ו|ל|מ)?([א-ת]+)/g, (w, a = '', b) => (w === 'האלה' ? w : ONLY[w] || (ONLY[b] ? a + ONLY[b] : w))).replace(/-/g, ' ');
+export const spoken = t => SAID[t] || t.replace(/(?<![א-ת])(וה|ש?ה|ו|ל|מ)?([א-ת]+)/g, (w, a = '', b) => (w === 'האלה' ? w : ONLY[w] || (ONLY[b] ? a + ONLY[b] : w))).replace(/-/g, ' ');
