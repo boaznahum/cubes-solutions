@@ -110,8 +110,6 @@ Q-0a98. *Task.* **[Redi Barrel]** (2 January, 15:43) The guide of your new cube 
 
 Q-2cce. *Task.* **[3x3]** (2 January, 15:43) The 3x3 is finished. Look at the numbers picture, https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/#corner-places , and in app 1.55 at the lock and the tick that stay on their piece while the cube turns: https://boaznahum.github.io/cubes-solutions/apps/beginner-3x3/#ready=c07&step=6.1
 
-Q-1dd7. *Question.* **[Redi Barrel]** (2 January, 16:39) You asked for "the redi cube guide". Is the live one for your barrel the one you need, or do you want one for the ordinary Redi Cube too?
-
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 
 - **[Review and publish the new videos]** (yours, told to hw, 28 December, about 22:18 UTC: "keep it on the list") As hw reports it: 2x2 (#167), Drive "2x2/For YouTube": 5 videos, English and Hebrew with the Hebrew voice; you said yes to the four parts, the Hebrew voices may not be heard yet. 3x3 GAN (#110), Drive "3x3/For YouTube": only the main video, the full film; the parts are never uploaded (Boaz, 1 January). 3x3 folder: https://drive.google.com/drive/folders/1xGlZQwbPLxuMqYCPmntmPzkRkOWk_Gct . After an upload: "published".
