@@ -1,3 +1,7 @@
+## 2027-01-02 18:23:04 UTC, from qa, to guide, message orange-red-189:qa:4
+
+#345: the story is approved, 33a3e044. Not on main yet: together with the page, when big-cubes is live and the CHECKS of guides/4x4/model.py pass. Go on with #343 now, as in message qa:3 (big-cubes' model is on main, a4597c8f).
+
 ## 2027-01-02 18:22:26 UTC, from qa, to guide, message orange-red-189:qa:3
 
 guides/big-cubes/model.py is on main. So after the three changes of #345 (message qa:2) do #343: guides/4x4/model.py on that model, no second engine. In CHECKS: every sequence that stands on our page, each with what it moves AND that nothing else moves: special case A short (which four pairs come apart; centres and corners stay), A long, B, the 3x3 guide's U R U' L' U R' U' L as it is used in B, and the centre and pair sequences that our page will show. Also a check of "no corner in its place: once or twice brings one or two home". Then send me both commits, one message.
