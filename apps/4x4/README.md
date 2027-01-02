@@ -34,7 +34,7 @@ Turns on average, 2,000 mixed cubes (`test/stress.py 1 2000`), turns of the whol
 ## Tests
 
 ```
-python3 test/qa.py                     # all of them, before every push: about a minute
+python3 test/qa.py                     # all of them, before every push: about a minute. With the QA's own test, tools/4x4/qa_engine.py
 python3 test/stress.py SEED N          # the solution on N mixed cubes in both ways; guides/4x4/model.py turns them, a referee looks after every case
 python3 test/stress.py SEED N pairs    # only centres and pairs
 python3 test/stress.py broken          # is that test strict? 53 spoiled pages must be found

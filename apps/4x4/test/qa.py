@@ -7,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 APP, ROOT = os.path.join(HERE, ".."), os.path.join(HERE, "..", "..", "..")
 seed, count = (sys.argv[1:] + ["qa", "1000"][len(sys.argv) - 1:])[:2]
-LONG = [["python3", "test/stress.py", seed, count], ["python3", "test/stress.py", "broken"]]
+LONG = [["python3", "test/stress.py", seed, count], ["python3", "test/stress.py", "broken"], ["python3", "tools/4x4/qa_engine.py", ".", count, seed]]     # the last: the QA's own test, with another cube
 SHORT = [["python3", "test/cube_model.py"], ["node", "test/page.mjs"], ["node", "test/like3.mjs"], ["node", "test/words.mjs"], ["node", "test/scramble.mjs"], ["node", "build/bank.mjs", "check"],
          ["python3", "tools/4x4/marks.py", "--check"], ["python3", "guides/4x4/model.py"], ["python3", "guides/big-cubes/model.py"]]
 
