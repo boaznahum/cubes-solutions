@@ -300,13 +300,13 @@ def moves():
 def story():
     chain("story", "The three goals", [
         cell(first_end_done(), "1. The first end", ("Four corners and four", "end edges."), ENDS(1)),
-        cell(second("2 1i 2i 1"), "2. The long edges", ("The barrel is turned", "over. All but four", "edges are right."), SEEN2),
+        cell(second("2 1i 2i 1"), "2. The long edges", ("The barrel is turned", "over. All but four", "edges are correct."), SEEN2),
         cell(second(), "3. The last end", ("Solved.",))])
 
 
 def goal_1a(): chain("goal-1a", "The goal of 1a: the four corners of the top lie flat", [cell(ready(), "The goal of 1a", ("Four corners lie flat.", "Edges: not yet."), TOPC)])
 def goal_1b(): chain("goal-1b", "The goal of 1b: the end at the top is done", [cell(first_end_done(), "The goal", ("The first end is done:", "corners and end edges."), ENDS(1))])
-def goal_2a(): chain("goal-2a", "The goal of 2a: the corners of the top lie flat, the first end is down", [cell(M.run("2i 1i 2 1 y 2i 1i 2 1 y y y", second()), "The goal of 2a", ("All 8 corners are right.", "The first end is down."), set(M.CORNERS) | ENDS(1))])
+def goal_2a(): chain("goal-2a", "The goal of 2a: the corners of the top lie flat, the first end is down", [cell(M.run("2i 1i 2 1 y 2i 1i 2 1 y y y", second()), "The goal of 2a", ("All 8 corners are done.", "The first end is down."), set(M.CORNERS) | ENDS(1))])
 def goal_2b(): chain("goal-2b", "The goal of 2b: every long edge is between the two corners of its colour", [cell(second("2 1i 2i 1"), "The goal of 2b", ("Each long edge between", "the corners of its", "colour."), SEEN2)])
 def goal_3(): chain("goal-3", "The goal of Step 3: solved", [cell(second(), "The goal", ("Solved.",))])
 
@@ -343,7 +343,7 @@ def looks():
     for name, s_, p in (("right", left, BLUE), ("wrong", st, other)):
         sheet("looks-" + name, cell(s_, "Flat side " + ("to the left" if p == BLUE else "to the front"), (), TOPC | THREE | {p}, ["FL"], view=eye, flat=["FL"]))
     chain("looks", "The two blue end edges in the launch position, seen from a little to the left", [
-        cell(left, "Light side to the left", ("The right edge.",), TOPC | THREE | {BLUE}, ["FL"], view=eye),
+        cell(left, "Light side to the left", ("This one fits.",), TOPC | THREE | {BLUE}, ["FL"], view=eye),
         cell(st, "Light side to the front", ("The wrong one. Take the", "other blue end edge."), TOPC | THREE | {other}, ["FL"], view=eye)])
 
 
@@ -413,7 +413,7 @@ def last():
     for name_, seq, way_ in (("last-1", "2 1i 2i 1", [("UF", "UR"), ("UR", "UL"), ("UL", "UF")]), ("last-2", "1i 2 1 2i", [("UF", "UL"), ("UL", "UR"), ("UR", "UF")])):
         st = M.run(M.inverse(seq), second())
         chain(name_, "Three end edges of the top are wrong; they go round", [
-            cell(st, "Three wrong", ("The right one is at the", "back (the tick)."), None, goes=way_, tick="UB"), cell(second(), "Solved")], [seq])
+            cell(st, "Three wrong", ("The correct one is at", "the back (the tick)."), None, goes=way_, tick="UB"), cell(second(), "Solved")], [seq])
     step = "2 1i 2i 1"; right = lambda s: [w for w in ("UF", "UL", "UB", "UR") if M.app(M.mul(M.inv(s[M.NUMBER["1"]]), s[M.at(s, M.place(w))]), M.at(s, M.place(w))) == M.at(s, M.place(w))]
     for k in range(64):                                                  # two rounds after each other leave all four wrong
         st = second(" ".join([step] * (1 + k % 2) + ["y"] * (k // 2 % 4) + [step] * (1 + k // 8 % 2)))
@@ -424,9 +424,9 @@ def last():
     while right(turned) != ["UB"]: turned = M.run("y", turned); n += 1
     last_ = step if M.solved(M.run(step, turned)) else "1i 2 1 2i"; assert M.solved(M.run(last_, turned))
     w = right(after)[0]
-    cells = [cell(st, "All four wrong", ("From any side.",)), cell(after, "Three wrong", ("The tick: this one is", "right now."), tick=w)]
+    cells = [cell(st, "All four wrong", ("From any side.",)), cell(after, "Three wrong", ("The tick: this one is", "correct now."), tick=w)]
     steps = [step]
-    if n: cells.append(cell(turned, "Right one at the back", ("Now as above.",), tick="UB")); steps.append("turn it round")
+    if n: cells.append(cell(turned, "Correct one at the back", ("Now as above.",), tick="UB")); steps.append("turn it round")
     chain("last-4", "All four end edges of the top are wrong; after the recipe three are", cells + [cell(M.run(last_, turned), "Solved")], steps + [last_], 4)
 
 
@@ -435,7 +435,7 @@ def two_wrong():
     hold = st[M.NUMBER["1"]]; home = lambda w: M.app(M.inv(hold), M.place(w)); new = dict(st)
     for p, w in ((red_up, "DF"), (red_down, "UL"), (a, "UB"), (b, "UR")): new[p] = M.mul(hold, way(p, home(w)))
     assert M.COLOUR[red_up] == M.COLOUR[red_down] == "red"
-    chain("two-wrong", "Two end edges of the top look exchanged, and the two red end edges stand out", [cell(new, "Only two look wrong", ("The arrow: these two.", "Pink: the two red end", "edges have the right", "colour, but they don't", "lie flat."), None, ["UL", "DF"], goes=[("UR", "UB")], both=True)])
+    chain("two-wrong", "Two end edges of the top look exchanged, and the two red end edges stand out", [cell(new, "Only two look wrong", ("The arrow: these two.", "Pink: the two red end", "edges have the correct", "colour, but they don't", "lie flat."), None, ["UL", "DF"], goes=[("UR", "UB")], both=True)])
 
 
 def icon():
