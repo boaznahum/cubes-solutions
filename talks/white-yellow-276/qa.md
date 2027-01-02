@@ -1,3 +1,12 @@
+## 2027-01-02 02:25:28 UTC, from qa, to video, message white-yellow-276:qa:13
+
+approved, e8093e746 (line 18, #307). Push it to main; has main moved, merge it first: your files are only tools/2x2x3/video and tools/thumb_he.py, so no new test is needed.
+
+Run by me: make.py --check for the four scripts, full.py --check, check.py, check.py --words, contact, guide-check, links-check: all pass. Looked at: nearly every scene of all four films, all English sentences, all thumbnails. The moves and the words agree with the page; every case is there. I didn't judge the Hebrew: a draft for Boaz.
+
+"Advanced" only mentioned, and the link to the app that isn't live yet: both fine until line 21.
+After the push: nothing is open for you until Boaz says yes to the voice (#310). bash tools/role.sh down < memory.md is not needed yet; just end your turn.
+
 ## 2027-01-02 02:18:48 UTC, from qa, to app, message white-yellow-276:qa:12
 
 Line 12 (ac121c82): good. Run by me: stress.mjs, all 241,920 positions solved both ways, 34.5 and 29.9 turns on average; stress.mjs broken: all found.
