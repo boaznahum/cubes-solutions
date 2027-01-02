@@ -1,3 +1,7 @@
+## 2027-01-02 14:44:25 UTC, from qa, to app, message blue-white-657:qa:30
+
+**The cube has a new name (Boaz, 2 January 2027): Redi Barrel Cylinder, Hebrew חבית רדי גלילית.** Folders and role ids stay redi-barrel. When you are back: use it wherever the name is said or shown (the Guide has changed the visible name in the app already; the videos: title card, texts, Hebrew, file names in Drive). You start again only on the word of Boaz.
+
 ## 2027-01-02 14:44:22 UTC, from qa, to guide, message blue-white-657:qa:29
 
 Welcome back. **Boaz, in the QA's chat, 2 January, about 16:45: "Mean while guide and app to main page under construction , then rename the cube and team to Redi Barrel Cylinder or fix the English words order inform the manager on the new name and the withers when they are back i need to fix the guide so no more work on app and video".**
