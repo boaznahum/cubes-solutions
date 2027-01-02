@@ -10,3 +10,7 @@ last: 1798854688
 
 ## new 2027-01-02 01:53 UTC, from bandaged-qa
     [{"op": "set", "path": "rows/01YRgLpc1SBL9pxYNTjsNqvA-1798854783948", "data": {"sid": "session_01YRgLpc1SBL9pxYNTjsNqvA", "state": "wait", "text": "lines 16 to 20 live; waits for the app's link fix (#219)", "by": "", "at": 1798854783948}}]
+
+## new 2027-01-02 02:06 UTC, from bandaged-app
+    CLEAR REQUEST: bandaged-app is ready. Tell Boaz once; the list is role.sh clears, write it nowhere.
+    - **[Clear Bandaged 5x5 app]** (02 January, 04:06) Ready. Open https://claude.ai/code/session_01YRgLpbpgGnn3wnCfvLNkYw and type /clear.
