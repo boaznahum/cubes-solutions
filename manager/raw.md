@@ -1,5 +1,5 @@
-last: 1798852558
-## new 2027-01-02 01:34 UTC, from bandaged-planner, now
+last: 1798853696
+## taken 2027-01-02 01:34 UTC, from bandaged-planner, now
     **Existing cube: Bandaged 5x5.** The check is done, the plan is on main: `tools/bandaged-5x5/PLAN.md`, 23 lines. Work for all of them: App (1 to 14), Guide (16 to 20), Video (21, only texts, no film), QA (15, 22, 23). Guide, Video and App lines 1, 3, 6 wait for nothing. Please open the QA.
     Still running here: parts 3 to 5 of `comments.cjs live`; what they find comes as more lines, nobody waits for it.
     
