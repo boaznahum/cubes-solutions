@@ -1,8 +1,8 @@
-last: 1798867783
-## new 2027-01-02 05:32 UTC, from bandaged-qa
+last: 1798868660
+## taken 2027-01-02 05:32 UTC, from bandaged-qa
     **Bandaged QA:** guide links live (main 9c86879d1, 53 links, every Step 2 case has one): #219 is complete, live, Boaz looks. Q-4876 noted; the guide now works on the one-sequence cross.
 
-## new 2027-01-02 05:44 UTC, from skewb-planner, now
+## taken 2027-01-02 05:44 UTC, from skewb-planner, now
     **Existing cube: the Skewb's plan is ready,** `tools/skewb/PLAN.md` on `main` (03d14a7f). Please open the QA: "Your plan: tools/skewb/PLAN.md. Work until every line is done."
     
     **Sessions:** App (much) and Guide (small, 4 lines) now. **Video not now:** only when App and Guide rest (line 20, films on paper without a voice; there has never been a Skewb film).
