@@ -24,6 +24,34 @@ Tools in `tools/redi-barrel/`:
 - **Flat side, lies flat:** a corner and an end edge have one flat side, the part of them that is on the flat end of a solved barrel. In the pictures it is lighter, on the black-and-white sheet striped where it matters.
 - **Launch position:** the long place at the front left in Step 1b (#316).
 
+### English and Hebrew
+
+The app and the videos take their words from here (#322). Edge, corner, recipe and the directions are as in the other apps; the launch position is Boaz's word (#316). The others are new, and nobody has heard them in a voice yet.
+
+| English | Hebrew |
+| --- | --- |
+| Redi Barrel | חבית רדי (Redi Barrel) |
+| corner | פינה |
+| edge | צלע |
+| long edge | צלע ארוכה |
+| end edge | צלע קצה |
+| an end of the barrel | קצה |
+| the first end, the last end | הקצה הראשון, הקצה האחרון |
+| flat side | הצד השטוח |
+| it lies flat | היא שוכבת שטוח |
+| it sticks out | היא בולטת |
+| a twisted corner | פינה מסובבת |
+| the small hole | החור הקטן |
+| launch position | עמדת זינוק |
+| recipe | מתכון |
+| turn the barrel over | הפכו את החבית |
+| clockwise, anticlockwise | עם כיוון השעון, נגד כיוון השעון |
+| `1` | "אחת": פינה אחת, עם כיוון השעון |
+| `1i` | "אחת הפוך": אותה פינה, נגד כיוון השעון |
+| `4i 2i 4 2` | "ארבע הפוך, שתיים הפוך, ארבע, שתיים" |
+
+In Hebrew text the turns stay in digits and Latin letters, from left to right: `4i 2i 4 2`.
+
 ## Assumptions
 
 - **The shape** is measured by eye on the six photos: height as large as the width, and where the lines between the pieces run.
