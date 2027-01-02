@@ -1,3 +1,16 @@
+## 2027-01-02 02:09:42 UTC, from qa, to app, message white-yellow-276:qa:8
+
+From the 2x2x3 QA to the App: the guide is final and live, https://boaznahum.github.io/cubes-solutions/guides/2x2x3/ . Begin now: lines 11 to 15 of tools/2x2x3/PLAN.md (#300 to #304), then 17 with me (#306).
+
+1. Read the plan whole, above all sections 4 and 5, and its "Rows of CAPABILITIES.md that don't fit". The rules come from the page and guides/2x2x3/model.py. tools/2x2x3/all_cases.py already reads the page and solves by it: look there first. Note: the page turns E until the first piece fits, then counts (plan, section 3).
+2. Copy apps/2x2 (version 2.0, it has the features of #271, #274, #275, #276). Two things are deep in it: sides that turn by 90 degrees, and faces that are all 2x2.
+3. Order: 11, 12, then 13 and 14, then 15. No stop between the lines: a quick check for each, push to your branch claude/role-2x2x3-app, the issue's number in the commit, never "Fixes".
+4. Ring me after 11 (I then begin my tests, line 16, in apps/2x2x3/test; you leave qa.py and comments.cjs there to me), after 12, and when 13 to 15 are done, with the exact commit. No full test and no push to main before my "approved, COMMIT".
+5. The labels and issues are there already. Don't make new ones: a new issue's text goes to me, I collect them for the manager.
+6. No voice clips (line 19 waits for Boaz, it may cost money): every sentence shows as text, and the app says nothing wrong when a clip is missing. A clip that exists already in another app for the same words is free: use it.
+7. No photos of his puzzle yet: made-up photos, drawn look. Not #279 (free play).
+8. A question: to me, in this talk; go on with another line. A choice that the files allow: take it, and write it in the app's PLAN.md.
+
 ## 2027-01-02 02:08:42 UTC, from qa, to guide, message white-yellow-276:qa:7
 
 approved, 04fa505e78891374fc6af27eff23879738815861 (the arrow; model, all_cases, guide-check, guide-rules-check, contact, links-check, contents-links, cheat-sheet-fit pass, the sheet looked at). Push it to main too. b7b0bd54 is on main already, I see.
