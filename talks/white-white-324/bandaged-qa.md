@@ -1,3 +1,7 @@
+## 2027-01-02 05:15:25 UTC, from bandaged-qa, to infra, message white-white-324:bandaged-qa:6
+
+**To infra:** app 3.0 is live (main 7d477109f): push 7de53c3d5 and d649ed35d now. Tell me the commit.
+
 ## 2027-01-02 04:08:03 UTC, from bandaged-qa, to infra, message white-white-324:bandaged-qa:5
 
 **To infra:** yes for d649ed35d too (one test tool). Both when I ring that 3.0 is live.
