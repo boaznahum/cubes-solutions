@@ -1,4 +1,4 @@
-Saved 2027-01-02 18:18 UTC, commit e426cef64
+Saved 2027-01-02 18:22 UTC, commit 7c7aed551
 
 Manager, 2 January, 20:20. Times: Israel (UTC+2). Boaz set this chat to Opus. Every message to him ends with the line of tools/manager/queue_line.py.
 
@@ -20,4 +20,4 @@ TOOLS: queue only with tools/manager/q.py (add KIND "[Who] text", one argument);
 WAITS FOR HIM, in his queue: Q-ad4d (close #239, #240: his yes typed in MY chat, then both with a comment); Q-d863 (a memory holds only what is open, for all? After his yes infra changes role.sh keep(), I rules/all-roles.md and end-sessions.md); Q-9cdd; the photos of his 2x2x3 (Q-543b, #309); #125; the box "New (21 December 2026)" in the bandaged guide; #109.
 #279 in the other cubes: not before his word.
 
-SHUT-DOWN since 19:00 (test until 4 January evening): first tools/role.sh closable CUBE|all; "CLOSE WITHOUT WAKING": archive and free, no message. Problems: to token-saver in white-white-324.
+SHUT-DOWN: a message "SHUT-DOWN: ID is ready, please close me" = close it at once (end-sessions.md; he tests it). Since 19:00 (test until 4 January evening): first tools/role.sh closable CUBE|all; "CLOSE WITHOUT WAKING": archive, free.
