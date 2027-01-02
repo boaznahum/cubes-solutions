@@ -19,7 +19,7 @@ Tools in `tools/redi-barrel/`:
 - `qa_engine.py`, `qa_model.py`, `qa_solve.py`, `qa_page.py`: the QA's own model and its tests.
 - `beside_photos.py`: the drawing beside the six photos (they must be in a folder outside the repository).
 - `real3d.py`: the realistic barrel in Blender, from the same lines as `barrel.py`; `--beside PHOTOS` puts it under the photos.
-- `real3d_guide.py`: the same pictures as `figures.py`, with the realistic barrel. In work (#325): until the guide has them, `figures.py` still makes its pictures.
+- `real3d_guide.py`: **makes the pictures of the guide and the colour sheet** with the realistic barrel. Run it INSTEAD of `figures.py`, which alone puts the flat ones back; it uses `figures.py` for all that lies on the barrel, for the black-and-white pictures and the icon.
 
 ## Words of the page
 
