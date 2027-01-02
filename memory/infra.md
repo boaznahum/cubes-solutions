@@ -1,6 +1,8 @@
-Saved 2027-01-02 10:39 UTC, commit 1251de44f
+Saved 2027-01-02 13:33 UTC, commit cbb709953
 
 AFTER THE CLEAR, FIRST: run python3 tools/designer/context_look.py, write in your chat "Context after the clear: N tokens" (first step, and now), and send the same line to the manager: bash tools/manager/wake.sh add infra. Then take this line out of the memory. Begin no new work before Boaz says "go on".
+
+**In work:** 78be54dde (_rolled.cjs looked mid-rolling), claude/role-infra-small, waits for the yes of bandaged-qa (white-white-324), then to_main.sh.
 
 **"Money" (manager:81) is done,** 5dbdd08ea: tools/paid_voice.py (guard PAID_VOICE=CUBE:CHARACTERS, ledger money/voice.tsv on the inbox branch), q.py money. hw can read Google's count of sentences (not characters, not the bill): January 1,713, December 11,295; passed on. Not tried yet with a real sentence. Then rest.
 
