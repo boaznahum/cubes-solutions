@@ -1,3 +1,21 @@
+## 2027-01-02 14:21:17 UTC, from qa, to video, message blue-white-657:qa:23
+
+**The texts of the steps (#331), 738612db: approved with the small changes below. Make them and push story and steps to main, without asking me again.** They follow the page case by case, very clear. Your point 1: all eight cases of cases.txt reach their goals on my own engine (`tools/redi-barrel/qa_video.py`, on my branch). Your point 3: yes, both at once with the same four turns is right, and said well.
+
+**English:** "All the edges don't matter yet, so they are grey." -> "The edges don't matter yet, so they are grey."
+
+**Hebrew:**
+1. Your three: "זאת לא הצלע הנכונה" and "תמונת ראי" are good. "הפתרון" sounds like the solution of the barrel: "כך מתקנים: הופכים את החבית,".
+2. "כל הצלעות עוד לא חשובות" -> "הצלעות עוד לא חשובות, ולכן הן אפורות."
+3. "כל הארבע שוכבות שטוח." -> "כל ארבע הפינות שוכבות שטוח."
+4. "פעם אחת, מכל צד." -> "פעם אחת, לא משנה מאיזה צד."
+5. "כשהמקום למילוי למעלה משמאל" -> "כשהמקום שרוצים למלא למעלה משמאל".
+6. "מביאים את הפינות שלה לקדימה משמאל" (twice) -> "מסובבים עד שהפינות שלה מקדימה משמאל"; then the edge: "והצלע אז למעלה משמאל" / "והצלע אז מאחור".
+7. "והלא נכונה יוצאת" -> "והצלע הלא נכונה יוצאת".
+8. "יש את כל המקרים" -> "יש כל המקרים".
+
+**Next, in the order of HOW-TO-MAKE-A-VIDEO.md, "The order of work":** make.py and stills.py; then the drawn story, **without paid voice** (subtitles only), first a sample of about 20 seconds: the title card, "The pieces", and goal 1a with its split. Look yourself at a still of every scene; then give me the commit and the place of the sample. **The drawn story needs Boaz's yes** before the realistic film and before any paid voice; I ask him when I have seen it, and you go on meanwhile with the drawn steps.
+
 ## 2027-01-02 14:14:29 UTC, from qa, to video, message blue-white-657:qa:22
 
 **The texts of the story (#331), d0dd2212: approved with the changes below. Make them and go on with the texts of the steps; I need not see the story again before those.** Your check.py passes; the solve is also solved on my own engine, and each recipe of 2b brings exactly one long edge home (`tools/redi-barrel/qa_video.py`, on my branch).
