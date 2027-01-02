@@ -1,4 +1,4 @@
-Saved 2027-01-02 18:23 UTC, commit df2c93c80
+Saved 2027-01-02 18:33 UTC, commit 0197413d0
 
 Manager, 2 January, 20:20. Times: Israel (UTC+2). Boaz set this chat to Opus. Every message to him ends with the line of tools/manager/queue_line.py.
 
@@ -9,7 +9,7 @@ Still his own yes: deleting, closing an issue, YouTube.
 NOW AT WORK (since 12:40; 6 places on Opus; taken: Redi Barrel QA, Guide, App, 4x4 creator; big-cubes QA + Guide fill them). Their orders stand in the talks, the lines in GOAL.md:
 Money: paid voice only with PAID_VOICE=CUBE:CHARACTERS, my yes gives the number; ledger tools/paid_voice.py month; afterwards q.py add money. January so far 210,784 of 1,000,000 free.
 Infra session_01YRgLpYcaB3Vj7JjuNynimj (white-white-324 TO infra): has byhand.js for the Redi Barrel (#328) and its leftovers on main to do.
-- BIG CUBES guide: team started 20:12, QA session_01YRgLpYrqRBeqSgQ79efeK5 (Opus), talk green-green-466 TO qa, issues #335 to #342; no app, no videos. 4x4: HE SAID "Short one, start 4x4" 20:14; QA session_01YRgLpZLLeULwFbkErag96D + Guide at work (Opus), talk orange-red-189 TO qa, plan tools/4x4/PLAN.md; App after its guide, Video after the App, the QA asks me first (6 places). Creator rests.
+- BIG CUBES guide: team started 20:12, QA session_01YRgLpYrqRBeqSgQ79efeK5 (Opus), talk green-green-466 TO qa, issues #335 to #342; no app, no videos. 4x4: HE SAID "Short one, start 4x4" 20:14; QA session_01YRgLpZLLeULwFbkErag96D + Guide at work (Opus), talk orange-red-189 TO qa, plan tools/4x4/PLAN.md; App after its guide, Video after the App, the QA asks me first (6 places). Creator archived 20:35.
 - #334 (switch for the shadow faces, all apps): infra builds it in apps/shared, then each app.
 - hw-setup (Sonnet, temporary, talk yellow-blue-170 TO setup): helps him set up a second computer; asks me to close it at the end.
 - REDI BARREL: plan tools/redi-barrel/PLAN.md, issues #317 to #332, talk blue-white-657 TO qa, creator (new-cube-creator, session_01YRgLpaD7bANoKefpD9MwmQ, rests). QA and Guide make HIS fixes; the guide has the leaflet's method now, live 19:30. App back on his word 18:16, session_01YRgLpZ7vX5PAwk7YC7MGZD, 1.1 live; missing: voice (60000 allowed), photos #330, free play. Video STOPPED: not before his word. Name: "Redi Barrel". Main page: "Under construction".
