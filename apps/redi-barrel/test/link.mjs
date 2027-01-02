@@ -14,6 +14,8 @@ const FIXED = {
   c08: 'zcxxvq',
   c09: '12ypnor',
   c10: 'kc39um',
+  c11: 't0au82',
+  c12: '1fskb61',
 };
 const file = f => fs.readFileSync(new URL(f, import.meta.url), 'utf8'), bank = JSON.parse(file('../cubes.json')).map(c => ({ ...c, colours: c.barrel })), guide = file('../../../guides/redi-barrel/index.html');
 links({ FIXED, bank, pageOf, guide, app: 'redi-barrel', steps: ['1', '2', '3'], stepsOf: (c, way) => made([first(ready(c), way)], RECIPES, 'bank'), first: (s, n) => STAGES[s.stage]?.[0] === +n && (!!s.intro || s.title === 'Turn it over'), no: ['#ready=c08&step=4', '#ready=c99&step=1', '#ready=c08&step=1.99'] });

@@ -1,0 +1,3 @@
+// Every page of the app for one scrambled barrel, as text: the sentences, marks and arrows.   node tools/redi-barrel/app_pages.mjs [SEED] [beginner|advanced]
+const A = new URL('../../apps/redi-barrel/', import.meta.url).href;const g=await import(A+'src/guide.js'),{scramble}=await import(A+'src/bank.js'),{RECIPES}=await import(A+'src/recipe.js');let s=+process.argv[2]||5;const rnd=()=>{s=(s*16807)%2147483647;return s/2147483647};
+for(const p of g.script(scramble(rnd),RECIPES,process.argv[3]||'beginner')){console.log('['+p.stage+'] '+p.title+(p.sides?' {'+p.sides+'}':''));for(const a of p.acts)console.log('   '+(a.say??a)+(a.marks?'  <'+a.marks.map(m=>m.colour[0]+m.at)+'>':'')+(a.arrows?'  '+a.arrows.map(x=>x.join('>')):''))}

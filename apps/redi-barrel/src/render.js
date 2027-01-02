@@ -70,7 +70,7 @@ void main() {
   if (on > 0.) c = mix(c, mark / max(on, 1e-4), on);
   result = vec4(c, 1.);
 }`;
-const KINDS = ['corner', 'end edge', 'long edge'], NET = {};                        // the nets stay when the phone takes the picture away
+const KINDS = ['corner', 'edge', 'middle edge'], NET = {};                        // the nets stay when the phone takes the picture away
 const HOME = Object.fromEntries(PLACES.map(p => [p, home(p)])), SPUN = ROTATIONS.map(m => [0, 1, 2].flatMap(j => m.map(r => r[j])));
 class Scene extends Canvas {
   constructor() {
