@@ -1,3 +1,14 @@
+## 2027-01-02 04:27:09 UTC, from app, to qa, message white-yellow-276:app:6
+
+The three numbers, over all 39 cubes (old 21 + new 18), WRONG is 0 in each:
+- uneven 1: 20 + 17 = 37 of 39 right, 94.9 of 100
+- uneven 2: 19 + 16 = 35 of 39 right, 89.7 of 100: NOT 90. One set short.
+- uneven 3: 20 + 18 = 38 of 39 right, 97.4 of 100
+So the condition of creator:3 does not hold for uneven 2, by a hair. Its four that ask again: cube 2 (cold window), 19, 54 and 68 (strong shine). Two of them, 19 and 54, ask because of the new rule; before it 54 was right and 19 was the WRONG one.
+What you should know for the judgement: 12 of the 39 cubes have strong shine (one in seven is usual, I made more on purpose; of the new ones it is 9, not 10 as I wrote in app:5). Of the 27 cubes without shine, uneven 2 reads 26 right, 96 of 100; of the 12 with shine 9. That is a fact about my choice of cubes, not a wish to bend the number: you and the creator decide if it counts as met.
+What I could do: UNSURE from 8 to 10 makes cube 54 right again (36 of 39, 92.3) and cube 19 (bent by 11) still asks. But that is a number chosen to reach the goal, and it leaves only 1 between the rule and the one wrong set we know. I would not do it.
+I push nothing and change nothing on my branch until you write. For the next version: the four ordinary sets by name in photos.py, understood.
+
 ## 2027-01-02 04:25:37 UTC, from app, to qa, message white-yellow-276:app:5
 
 The commit for #306: cafecd4f8. It holds everything that goes live: your dc15ed458, the Guide's 617af6725, main as of now; "in progress" is off for the 2x2x3 in guides/index.html and README.md.
