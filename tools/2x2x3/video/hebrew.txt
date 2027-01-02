@@ -60,3 +60,300 @@ The second sequence moves only middle pieces.|On the way the cube looks broken. 
 
 That is the whole story.|Now we go slowly, step by step.
 זה כל הסיפור.|עכשיו נעבור לאט, שלב אחרי שלב.
+
+# Part 2
+
+First, how we write the turns.|The side towards you is the front.
+קודם, איך כותבים את הסיבובים.|הצד שפונה אליכם הוא הקדמי.
+
+U is the layer on top, a quarter turn clockwise,|seen from above. U with a mark is the other way.
+U היא השכבה העליונה, רבע סיבוב עם כיוון השעון,|במבט מלמעלה. U עם סימן היא בכיוון ההפוך.
+
+D is the layer at the bottom,|clockwise, seen from below.
+D היא השכבה התחתונה,|עם כיוון השעון, במבט מלמטה.
+
+E is the middle layer.|It turns the same way as D.
+E היא השכבה האמצעית.|היא מסתובבת באותו כיוון כמו D.
+
+R2 is the right side, half a turn.|F2 is the front side, half a turn.
+R2 הוא הצד הימני, חצי סיבוב.|F2 הוא הצד הקדמי, חצי סיבוב.
+
+y turns the whole cube:|the right side comes to the front.
+y מסובב את כל הקובייה:|הצד הימני עובר לקדמת הקובייה.
+
+z2 turns the whole cube over, sideways.|The front stays in front.
+z2 הופך את כל הקובייה, הצידה.|הצד הקדמי נשאר מקדימה.
+
+Step 1, slowly.|This is the cube of our story.
+שלב 1, לאט.|זאת הקובייה מהסיפור שלנו.
+
+Goal: four whites on top. The colours of the sides|and the middle layer don't matter yet, so they are grey.
+המטרה: ארבעה לבנים למעלה. הצבעים של הצדדים|והשכבה האמצעית עוד לא חשובים, ולכן הם אפורים.
+
+The bottom, which we can't see,|floats below the cube.
+הפאה התחתונה, שלא רואים,|מרחפת מתחת לקובייה.
+
+Count the whites on top.|There are two, side by side.
+סופרים את הלבנים למעלה.|יש שניים, זה ליד זה.
+
+Turn the whole cube until they are on the left.|Here they are there already.
+מסובבים את כל הקובייה עד שהם משמאל.|כאן הם כבר שם.
+
+Now look at the two whites at the bottom.|They are across from each other.
+עכשיו מסתכלים על שני הלבנים למטה.|הם באלכסון, זה מול זה.
+
+One of them is on the right, whichever way the bottom is turned.|R2 brings it to the top.
+אחד מהם מימין, לא משנה איך השכבה התחתונה מסובבת.|R2 מעלה אותו למעלה.
+
+Count again: three whites on top.
+סופרים שוב: שלושה לבנים למעלה.
+
+Hold the cube so that the yellow one on top|is at the front right.
+מחזיקים את הקובייה כך שהצהוב שלמעלה|נמצא מקדימה מימין.
+
+Turn the bottom until its white|is at the front left.
+מסובבים את השכבה התחתונה עד שהלבן שלה|נמצא מקדימה משמאל.
+
+Now R2 D R2.|The white from the bottom goes up, to the back right.
+עכשיו R2 D R2.|הלבן שלמטה עולה, ועובר לאחור מימין.
+
+Four whites on top: step 1 is done.
+ארבעה לבנים למעלה: שלב 1 גמור.
+
+Your cube can begin in another way.|Here are the other cases.
+הקובייה שלכם יכולה להתחיל אחרת.|אלה המקרים האחרים.
+
+Another cube. Only one white is on top,|so the other three are at the bottom.
+קובייה אחרת. רק לבן אחד למעלה,|ולכן שלושת האחרים למטה.
+
+Turn the whole cube over.
+הופכים את כל הקובייה.
+
+Now there are three on top, and you know that case.
+עכשיו יש שלושה למעלה, ואת המקרה הזה אתם מכירים.
+
+Another cube. Two whites on top, on the left.|The two at the bottom are side by side too.
+קובייה אחרת. שני לבנים למעלה, משמאל.|גם השניים שלמטה זה ליד זה.
+
+Turn the bottom until they are on the right.
+מסובבים את השכבה התחתונה עד שהם מימין.
+
+R2 takes both up.
+R2 מעלה את שניהם.
+
+Four whites on top. Done in one go.
+ארבעה לבנים למעלה. גמור בבת אחת.
+
+Another cube. The two on top are across from each other.|You can hold it any way.
+קובייה אחרת. השניים שלמעלה באלכסון, זה מול זה.|אפשר להחזיק אותה איך שרוצים.
+
+At the bottom they are side by side.|Turn the bottom until they are on the right.
+למטה הם זה ליד זה.|מסובבים את השכבה התחתונה עד שהם מימין.
+
+Then R2.|Two whites go up, and one goes down.
+ואז R2.|שני לבנים עולים, ואחד יורד.
+
+Three on top. You know that case.
+שלושה למעלה. את המקרה הזה אתם מכירים.
+
+Another cube. Two across from each other on top,|and two across at the bottom.
+קובייה אחרת. שניים באלכסון למעלה,|ושניים באלכסון למטה.
+
+Turn the bottom until each white|is right below a white. Don't leave this out.
+מסובבים את השכבה התחתונה עד שכל לבן|נמצא בדיוק מתחת ללבן. לא לוותר על זה.
+
+Without it, R2 can give the same case again.
+בלי זה, R2 יכול לתת שוב את אותו מקרה.
+
+Now R2.
+עכשיו R2.
+
+Two side by side, on top and at the bottom.|You know that case too.
+שניים זה ליד זה, למעלה וגם למטה.|גם את המקרה הזה אתם מכירים.
+
+This is our cube again.|White is on top, and yellow is at the bottom by itself.
+זאת שוב הקובייה שלנו.|הלבן למעלה, והצהוב כבר למטה מעצמו.
+
+Next, step 2: the corners in order.
+הבא בתור, שלב 2: הפינות בסדר הנכון.
+
+# Part 3
+
+Step 2, slowly. White is on top.|We begin with this layer, the first one.
+שלב 2, לאט. הלבן למעלה.|מתחילים בשכבה הזאת, הראשונה.
+
+Goal: on each side, the two top stickers in one colour.|Everything below them doesn't matter yet.
+המטרה: בכל צד, שתי המדבקות העליונות בצבע אחד.|כל מה שמתחתיהן עוד לא חשוב.
+
+The left side and the back, which we can't see,|float beside the cube.
+הצד השמאלי והצד האחורי, שלא רואים,|מרחפים ליד הקובייה.
+
+Two top stickers beside each other on one side,|in one colour: that is a pair.
+שתי מדבקות עליונות זו ליד זו, באותו צד|ובאותו צבע: זה זוג.
+
+In front there are two colours.|So there is no pair here.
+מקדימה יש שני צבעים.|לכן כאן אין זוג.
+
+Look at all four sides and count the pairs.|There are four, one or none.
+מסתכלים על כל ארבעת הצדדים וסופרים את הזוגות.|יש ארבעה, אחד או אף אחד.
+
+Here there is one.
+כאן יש אחד.
+
+Turn the whole cube until the pair is on the left.|Here it is there already.
+מסובבים את כל הקובייה עד שהזוג משמאל.|כאן הוא כבר שם.
+
+The guide's picture: the two corners on the right|must change places.
+התמונה מהמדריך: שתי הפינות מימין|צריכות להתחלף.
+
+This is the first sequence to learn.|Watch the pair, and the two corners on the right.
+זה הרצף הראשון שלומדים.|שימו לב לזוג, ולשתי הפינות מימין.
+
+Now every side has a pair.
+עכשיו יש זוג בכל צד.
+
+The layer has also made a quarter turn.|The pair from the left is at the back now.
+השכבה גם הסתובבה רבע סיבוב.|הזוג שהיה משמאל נמצא עכשיו מאחור.
+
+Four pairs: the first layer is done.
+ארבעה זוגות: השכבה הראשונה גמורה.
+
+Turn the whole cube over. Yellow comes to the top,|and the first layer goes to the bottom.
+הופכים את כל הקובייה. הצהוב עובר למעלה,|והשכבה הראשונה למטה.
+
+Goal: the same for the last layer, the yellow one.|The middle layer still doesn't matter.
+המטרה: אותו דבר לשכבה האחרונה, הצהובה.|השכבה האמצעית עדיין לא חשובה.
+
+Count the pairs again.|The colours are different on every side: no pair.
+סופרים שוב את הזוגות.|בכל צד הצבעים שונים: אין זוג.
+
+Do the same sequence, from any side.
+עושים את אותו רצף, מאיזה צד שרוצים.
+
+Count again. Now there is one pair, in front.
+סופרים שוב. עכשיו יש זוג אחד, מקדימה.
+
+You know this case. Turn the whole cube|until the pair is on the left.
+את המקרה הזה אתם מכירים. מסובבים את כל הקובייה|עד שהזוג משמאל.
+
+And the same sequence once more.
+ושוב אותו רצף, עוד פעם אחת.
+
+Four pairs on top,|and the first layer, at the bottom, is as it was.
+ארבעה זוגות למעלה,|והשכבה הראשונה, למטה, נשארה כמו שהייתה.
+
+The two layers needn't match yet.|That is the beginning of step 3.
+שתי השכבות עוד לא צריכות להתאים זו לזו.|בזה מתחיל שלב 3.
+
+Next, step 3: the middle layer.
+הבא בתור, שלב 3: השכבה האמצעית.
+
+# Part 4
+
+Step 3, slowly.|All corners are in order.
+שלב 3, לאט.|כל הפינות בסדר הנכון.
+
+Goal: the whole cube solved.|Now the four middle pieces matter too.
+המטרה: כל הקובייה פתורה.|עכשיו גם ארבעת החלקים האמצעיים חשובים.
+
+First look only at the corners.|On each side, the colour on top must be the one at the bottom.
+קודם מסתכלים רק על הפינות.|בכל צד, הצבע שלמעלה צריך להיות כמו הצבע שלמטה.
+
+Turn the top until they match.|Yours can need two or three turns.
+מסובבים את השכבה העליונה עד שהם מתאימים.|אצלכם אולי צריך שניים או שלושה סיבובים.
+
+Blue above blue, red above red.|Now all eight corners are right.
+כחול מעל כחול, אדום מעל אדום.|עכשיו כל שמונה הפינות נכונות.
+
+Now the middle pieces.|The left side and the back float beside the cube.
+עכשיו החלקים האמצעיים.|הצד השמאלי והצד האחורי מרחפים ליד הקובייה.
+
+A piece fits when both its colours are those|of the corners above and below it.
+חלק מתאים כששני הצבעים שלו הם הצבעים|של הפינות שמעליו ומתחתיו.
+
+Here it is red in front, between blue and blue.|It doesn't fit.
+כאן הוא אדום מקדימה, בין כחול לכחול.|הוא לא מתאים.
+
+No piece fits here. So turn the middle layer,|and stop as soon as one fits.
+כאן אף חלק לא מתאים. לכן מסובבים את השכבה האמצעית,|ועוצרים ברגע שחלק אחד מתאים.
+
+A tick: this piece fits, with both colours.
+סימן וי: החלק הזה מתאים, בשני הצבעים.
+
+But the one in front, on the right, doesn't fit.|Blue is right, orange isn't. One right colour is not enough.
+אבל החלק מקדימה מימין לא מתאים.|הכחול נכון, הכתום לא. צבע אחד נכון לא מספיק.
+
+Now count the pieces that fit.|Here there is one.
+עכשיו סופרים את החלקים שמתאימים.|כאן יש אחד.
+
+Turn the whole cube until it is at the back left.
+מסובבים את כל הקובייה עד שהוא מאחור משמאל.
+
+The guide's picture: the piece at the back left stays.|The two on the right change places.
+התמונה מהמדריך: החלק שמאחור משמאל נשאר.|השניים מימין מתחלפים.
+
+This is the second sequence:|R2 U2, three times.
+זה הרצף השני:|R2 U2, שלוש פעמים.
+
+On the way the cube looks broken. That is expected:|go on to the end, and the corners are back.
+בדרך הקובייה נראית מקולקלת. זה צפוי:|ממשיכים עד הסוף, והפינות חוזרות.
+
+Count again. Now two fit,|across from each other.
+סופרים שוב. עכשיו שניים מתאימים,|באלכסון, זה מול זה.
+
+Hold them at the back left and the front right.|Here they are there already.
+מחזיקים אותם מאחור משמאל ומקדימה מימין.|כאן הם כבר שם.
+
+The guide's picture: the other two|must change places.
+התמונה מהמדריך: השניים האחרים|צריכים להתחלף.
+
+F2 brings them together on the right. Then the same sequence.|And F2 again brings everything back.
+F2 מביא אותם יחד לצד ימין. אחר כך אותו רצף.|ושוב F2 מחזיר הכול למקום.
+
+All four fit. The cube is solved!
+כל הארבעה מתאימים. הקובייה פתורה!
+
+Your cube can come to two more cases.
+הקובייה שלכם יכולה להגיע לעוד שני מקרים.
+
+Another cube. Two pieces fit, side by side.|Hold the cube so that they are on the left.
+קובייה אחרת. שני חלקים מתאימים, זה ליד זה.|מחזיקים את הקובייה כך שהם משמאל.
+
+The wrong two are on the right.|They change places with the same sequence.
+השניים הלא נכונים מימין.|הם מתחלפים עם אותו רצף.
+
+Solved.
+פתורה.
+
+Another cube. No piece fits.|Turn the middle layer, and look each time.
+קובייה אחרת. אף חלק לא מתאים.|מסובבים את השכבה האמצעית, ובודקים כל פעם.
+
+That was once all the way round.|No piece fits in any position.
+זה היה סיבוב שלם.|אף חלק לא מתאים, בשום מצב.
+
+Then do the sequence, from any side.
+אז עושים את הרצף, מאיזה צד שרוצים.
+
+Now turn the middle layer again,|until a piece fits. That always works now.
+עכשיו שוב מסובבים את השכבה האמצעית,|עד שחלק אחד מתאים. עכשיו זה תמיד מצליח.
+
+Count: one fits. You know this case.|It can also be two.
+סופרים: אחד מתאים. את המקרה הזה אתם מכירים.|יכולים להיות גם שניים.
+
+Three never fit alone: when three are right,|the fourth is too.
+אף פעם לא מתאימים בדיוק שלושה: כששלושה נכונים,|גם הרביעי נכון.
+
+One more thing. This is the right piece,|but its two colours are swapped.
+עוד דבר אחד. זה החלק הנכון,|אבל שני הצבעים שלו הפוכים.
+
+The cube is not broken. The piece doesn't fit, that is all.|The same steps bring it home.
+הקובייה לא מקולקלת. החלק פשוט לא מתאים.|אותם שלבים מביאים אותו למקום.
+
+This is our cube again, and it is solved:|three steps, and two sequences.
+זאת שוב הקובייה שלנו, והיא פתורה:|שלושה שלבים, ושני רצפים.
+
+The written guide has every picture,|and two shorter ways, for later.
+במדריך הכתוב יש את כל התמונות,|ושתי דרכים קצרות יותר, להמשך.
+
+Thank you for watching, and have fun!
+תודה שצפיתם, ותיהנו!

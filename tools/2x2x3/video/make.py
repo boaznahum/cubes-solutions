@@ -172,7 +172,7 @@ def spot(base, faces):
     """Where a cube goes that has these shadow faces: smaller, and moved to make room for them."""
     if not faces:
         return base
-    left, right, up, down = G.room(faces, 1)
+    left, right, up, down = G.room(faces, 1, 0)
     s = min(base[2], (ROOM[1] - ROOM[0]) / (up + down))
     return base[0] + (left - right) / 2 * s, ROOM[0] + up * s, s
 
@@ -187,7 +187,7 @@ def float_out(m, faces, far):
 
 
 def draw_cube(im, d, state, mode, move=None, part=0.0, new=(), cyan=(), there=(), arrows=(), ticks=False, place=ONE, label="", faces=(),
-              far=1.0, show=None):
+              far=1.0, show=None, front=True):
     """new, cyan: stickers that we follow, outlined; there: places outlined in cyan; show: the colours of a picture of the guide."""
     ox, oy, s = (v * SS for v in place)
     if move and part >= 1:
@@ -248,7 +248,7 @@ def draw_cube(im, d, state, mode, move=None, part=0.0, new=(), cyan=(), there=()
         q, r = (at(G.centre(*t, G.far(t[1], faces) or 0)) for t in (a, b))
         arrow(d, q, r, two, u)
     small = font(18)
-    if place[2] > 60 or faces:             # not on the small goal: too tiny to read
+    if front and (place[2] > 60 or faces):             # not on the small goal: too tiny to read
         d.text((ox - 1.5 * s, oy + 2.15 * s), "front", font=small, fill=MUTED, anchor="mm")
     for name in faces if far == 1 else ():
         half = {"left": 1, "back": 1, "bottom": 1.5}[name]
