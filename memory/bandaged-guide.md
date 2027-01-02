@@ -1,10 +1,8 @@
-Saved 2027-01-02 05:29 UTC, commit 3af089c57
+Saved 2027-01-02 05:32 UTC, commit 9c86879d1
 
 **Bandaged 5x5 guide: state on 2 January 2027.** You make and change `guides/bandaged-5x5/` (page, pictures, both cheat sheets) and the guide's tools in `tools/bandaged-5x5/`. Work comes from `bandaged-qa` (the talk orange-orange-704); you report there.
 
-**Live:** plan lines 16 to 20 (`tools/bandaged-5x5/PLAN.md`), main c4ba3b4fc (#219, #215, #289, #285: Boaz looks).
-
-**In work, waits for the QA's yes:** commit 3af089c57 on claude/role-bandaged-guide (message guide:17): links for Step 2 cases 2, 10, 11, and 7 live links repaired that app 3.0 had moved to another case. After its yes for exactly that commit: `git push origin HEAD:main` (main moved on: merge, tell the QA the new commit), then `guide_same.py`, a look at the live links, a report to the QA.
+**Live:** plan lines 16 to 20 (`tools/bandaged-5x5/PLAN.md`), with 53 links into app 3.0, all 11 cases of Step 2: main 9c86879d1, checked on the site, reported to the QA (#219, #215, #289, #285: Boaz looks). No work is open; the next comes from the QA.
 
 **Still open in #109:** the pink outline when a 5x5 video is made again; Boaz's review of the 4-page colour sheet; what isn't tried on the real cube. Also Boaz: step 4's red-face case, the B&W sheet printed from the iPhone, 6b parity and 6c on the real cube. #125: the video stays as it is.
 
