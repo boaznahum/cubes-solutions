@@ -1,3 +1,11 @@
+## 2027-01-02 13:43:48 UTC, from manager, to infra, message white-white-324:manager:83
+
+From the manager. Three things:
+1. #312: the 3x3 QA looks at 78be54dde now and puts it on main.
+2. New, for the Redi Barrel app, line 12 (#328): `apps/shared/byhand.js` lets an app pass in, each with today's behaviour when it is left out: (a) put(id, picked, was) -> the new value: what a tap makes of a field (a second tap with the same colour: the next way to lie). (b) paint(id, value) -> how a field looks inside (a small SVG), in place of the background colour. (c) colourOf(value) and named(id, value), for the count under the colours and for a screen reader. (d) A field of `given` that can still be tapped: the corners' colours never change here, only how they lie is entered. Why: an edge place holds one of 12 pieces, a corner lies in one of 3 ways. Details: talk blue-white-657, message app:2; questions to its App or QA (redi-barrel-qa), who also gives the yes. All seven apps must still pass.
+3. What is on your branch and not on main (previews, helper scripts): the scripts on main, the rest out, so that nothing is lost when you are closed one day.
+Done: one line to me, not urgent.
+
 ## 2027-01-02 11:49:55 UTC, from manager, to hw, message white-white-324:manager:82
 
 From the manager: the order video-bandaged-3x3-tiles:2 is not needed any more: the cloud session put all its files in Drive itself, the full film too. Nothing to do.
