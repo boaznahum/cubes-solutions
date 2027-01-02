@@ -9,6 +9,7 @@ import { changed } from './recipe.js';
 import { SAY, STAGES, history, matters as greyOf } from './guide.js';
 import { LESSONS, TRIED, alone, course, pageAt } from './lesson.js';
 import { asked as linkOf } from '../../shared/link.js';
+import { stays } from '../../shared/rolled.js';
 import { pageOf } from './link.js';
 import { needed } from './view.js';
 import { standing } from './signs.js';
@@ -391,7 +392,7 @@ function roll() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { box.scrollTop = to; return; }
   const move = () => { if (mine !== roll.run) return; const f = over(); box.scrollTop = from + (to - from) * f * (2 - f); if (f < 1) requestAnimationFrame(move); }; move();
 }
-roll.run = 0;
+roll.run = 0; stays($('rolled'), $('subtitle'), () => !voice.on);      // also after the phone is turned (#312)
 const hand = on => { if (voice.on) return; clearTimeout(letGo); inHand = true; roll.run++; if (!on) letGo = setTimeout(() => { inHand = false; if (busy && !bar.paused) roll(); }, PACE.letGo); };
 for (const [event, on] of [['touchstart', true], ['touchend', false], ['touchcancel', false], ['wheel', false]]) $('rolled').addEventListener(event, () => hand(on), { passive: true });
 // How fast it goes, with the voice and without it (#212): the reader's choice, one button for the voice, the text, the pauses and the turns. It is kept for the next visit.
