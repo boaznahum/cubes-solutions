@@ -1,0 +1,602 @@
+{
+"Hello, and welcome!|This is the Skewb.": [
+2.88,
+2.98,
+"שלום וברוכים הבאים!|זה הסקיוב."
+],
+"Scrambled, it looks like this.|We solve it in four steps.": [
+3.15,
+3.91,
+"כשהוא מעורבב, הוא נראה כך.|נפתור אותו בארבעה שלבים."
+],
+"The Skewb has eight corners,|with three colours each.": [
+2.98,
+3.68,
+"לסקיוב יש שמונה פינות,|עם שלושה צבעים בכל אחת."
+],
+"And it has six centres,|with one colour each.": [
+3.16,
+3.57,
+"ויש לו שישה מרכזים,|עם צבע אחד בכל אחד."
+],
+"Each turn goes round one corner,|and moves half of the Skewb.": [
+3.25,
+4.73,
+"כל סיבוב הוא סביב פינה אחת,|ומזיז חצי מהסקיוב."
+],
+"Only two corners turn: the two top corners of the front,|the Left one and the Right one.": [
+5.05,
+6.08,
+"רק שתי פינות מסתובבות: שתי הפינות העליונות מקדימה,|השמאלית והימנית."
+],
+"First the corners, then the centres.": [
+1.93,
+2.53,
+"קודם הפינות, ואחר כך המרכזים."
+],
+"Steps 2, 3 and 4 use the same four moves.|So there is not much to learn.": [
+4.5,
+5.57,
+"בשלבים 2, 3 ו-4 משתמשים באותם ארבעה מהלכים.|לכן אין הרבה מה ללמוד."
+],
+"First we go quickly over the main steps.|Then we go slowly through each one.": [
+4.62,
+4.36,
+"קודם עוברים מהר על השלבים.|אחר כך לאט, על כל שלב."
+],
+"We start from a scrambled Skewb.|The white centre is at the bottom.": [
+3.66,
+3.38,
+"מתחילים מסקיוב מעורבב.|המרכז הלבן למטה."
+],
+"Goal: four white corners round the white centre,|and on each side the two bottom corners in one colour.": [
+5.65,
+6.12,
+"המטרה: ארבע פינות לבנות סביב המרכז הלבן,|ובכל צד שתי הפינות התחתונות באותו צבע."
+],
+"Grey doesn't matter yet.|We bring in the corners, one after the other.": [
+3.64,
+4.43,
+"האפור עוד לא חשוב.|מביאים את הפינות למקום, אחת אחרי השנייה."
+],
+"The white face is done.|It stays at the bottom.": [
+2.6,
+3.17,
+"הפאה הלבנה גמורה.|היא נשארת למטה."
+],
+"Goal: all four top corners show yellow on top.|They are in their places already, only twisted.": [
+6.19,
+6.67,
+"המטרה: בכל ארבע הפינות העליונות הצהוב פונה למעלה.|הן כבר במקומות שלהן, רק מסובבות."
+],
+"Four short moves do it.|Here we need them twice.": [
+2.72,
+3.92,
+"ארבעה מהלכים קצרים עושים את זה.|כאן צריך אותם פעמיים."
+],
+"Goal: the yellow centre on top.": [
+1.94,
+2.41,
+"המטרה: המרכז הצהוב למעלה."
+],
+"The same four moves, half round, and the four again.|Three centres move, and no corner.": [
+5.29,
+6.7,
+"אותם ארבעה מהלכים, חצי סיבוב, ושוב הארבעה.|שלושה מרכזים זזים, ואף פינה לא."
+],
+"Goal: every centre has the colour of its face.": [
+2.74,
+3.61,
+"המטרה: לכל מרכז יש הצבע של הפאה שלו."
+],
+"We lay the Skewb on its side,|and do the moves of step 3. Here we need them twice.": [
+4.86,
+6.11,
+"משכיבים את הסקיוב על הצד,|ועושים את המהלכים של שלב 3. כאן צריך אותם פעמיים."
+],
+"The Skewb is solved.|That is the whole story.": [
+2.23,
+2.37,
+"הסקיוב פתור.|זה כל הסיפור."
+],
+"Now we go slowly, step by step.": [
+2.28,
+2.58,
+"עכשיו נעבור לאט, שלב אחרי שלב."
+],
+"First, how to hold it. A face towards you is the front.|The top is up.": [
+4.54,
+6.35,
+"קודם, איך מחזיקים אותו. הפאה שפונה אליכם היא הקדמית.|החלק העליון למעלה."
+],
+"Right down:|the top comes down to the front.": [
+2.5,
+2.99,
+"ימין למטה:|מה שלמעלה יורד קדימה."
+],
+"Right up: the front goes up to the top.|It undoes Right down.": [
+3.96,
+5.04,
+"ימין למעלה: מה שמקדימה עולה למעלה.|זה מבטל את ימין למטה."
+],
+"Left down:|the top comes down to the front.": [
+2.79,
+3.01,
+"שמאל למטה:|מה שלמעלה יורד קדימה."
+],
+"Left up: the front goes up to the top.|It undoes Left down.": [
+4.02,
+4.93,
+"שמאל למעלה: מה שמקדימה עולה למעלה.|זה מבטל את שמאל למטה."
+],
+"Sometimes you turn the whole Skewb.|Turn left: the right face comes to the front.": [
+4.56,
+6.06,
+"לפעמים מסובבים את כל הסקיוב.|סובבו שמאלה: הפאה הימנית עוברת קדימה."
+],
+"Turn right: the left face comes to the front.": [
+2.44,
+3.15,
+"סובבו ימינה: הפאה השמאלית עוברת קדימה."
+],
+"Turn half round: the back comes to the front.": [
+2.48,
+3.49,
+"סובבו חצי סיבוב: הפאה האחורית עוברת קדימה."
+],
+"Step 1, slowly.|This is the Skewb of our story.": [
+3.82,
+3.75,
+"שלב 1, לאט.|זה הסקיוב מהסיפור שלנו."
+],
+"The bottom, which we can't see, floats below the Skewb.|The white centre stays there for all of step 1.": [
+6.45,
+6.9,
+"הפאה התחתונה, שלא רואים, מרחפת מתחת לסקיוב.|המרכז הלבן נשאר שם לאורך כל שלב 1."
+],
+"Take any white corner at the bottom. Turn the whole Skewb|until it is at the front right. Here it is there already.": [
+5.6,
+6.06,
+"קחו פינה לבנה כלשהי מלמטה. סובבו את כל הסקיוב|עד שהיא מקדימה מימין. כאן היא כבר שם."
+],
+"White must face down.|Here it faces the front.": [
+2.98,
+3.08,
+"הלבן צריך לפנות למטה.|כאן הוא פונה קדימה."
+],
+"The guide's picture: white faces the front.|These four moves twist the corner.": [
+4.85,
+5.83,
+"התמונה מהמדריך: הלבן פונה קדימה.|ארבעת המהלכים האלה מסובבים את הפינה."
+],
+"Left down, Right up,|Left up, Right down.": [
+3.08,
+4.12,
+"שמאל למטה, ימין למעלה,|שמאל למעלה, ימין למטה."
+],
+"White faces down:|this corner is done.": [
+2.28,
+2.65,
+"הלבן פונה למטה:|הפינה הזאת גמורה."
+],
+"No white corner at the bottom? Take one on top,|at the front left. Soon you see how it comes down.": [
+5.02,
+6.19,
+"אין פינה לבנה למטה? קחו אחת מלמעלה,|מקדימה משמאל. עוד מעט תראו איך היא יורדת."
+],
+"Turn left. The corner that is done goes|to the bottom front left.": [
+3.64,
+4.31,
+"סובבו שמאלה. הפינה הגמורה עוברת|למטה, מקדימה משמאל."
+],
+"The next empty place comes|to the bottom front right.": [
+2.79,
+3.36,
+"המקום הריק הבא מגיע|למטה, מקדימה מימין."
+],
+"Which corner goes there? It has white, and the front colour|of the corner beside it. Here that is orange.": [
+5.79,
+6.97,
+"איזו פינה שייכת לשם? יש בה לבן, והצבע הקדמי|של הפינה שלידה. כאן זה כתום."
+],
+"It is the white, orange and blue corner.|Here it is at the bottom, at the back left.": [
+4.84,
+4.22,
+"זאת הפינה לבן-כתום-כחול.|כאן היא למטה, מאחור משמאל."
+],
+"Only the second corner can be there.|First it must go to the top.": [
+3.59,
+4.02,
+"רק הפינה השנייה יכולה להיות שם.|קודם היא צריכה לעלות למעלה."
+],
+"Half round, Right up,|and half round again.": [
+2.83,
+3.83,
+"חצי סיבוב, ימין למעלה,|ושוב חצי סיבוב."
+],
+"Now it is on top, at the back right.|Right up brings it to its place.": [
+4.5,
+4.42,
+"עכשיו היא למעלה, מאחור מימין.|ימין למעלה מביא אותה למקום שלה."
+],
+"White faces the right.": [
+1.24,
+1.5,
+"הלבן פונה ימינה."
+],
+"The guide's picture: for this case|there are four other moves.": [
+3.04,
+3.72,
+"התמונה מהמדריך: למקרה הזה|יש ארבעה מהלכים אחרים."
+],
+"Right up, Left down,|Right down, Left up.": [
+2.52,
+4.27,
+"ימין למעלה, שמאל למטה,|ימין למטה, שמאל למעלה."
+],
+"White faces down. Two corners are done.": [
+2.48,
+2.91,
+"הלבן פונה למטה. שתי פינות גמורות."
+],
+"Turn left again.": [
+0.96,
+1.57,
+"סובבו שוב שמאלה."
+],
+"The corner that is done has blue in front.|So now we want the white, blue and red corner.": [
+5.75,
+5.41,
+"לפינה הגמורה יש כחול מקדימה.|לכן עכשיו צריך את הפינה לבן-כחול-אדום."
+],
+"It is on top, at the front left:|Right down brings it to its place.": [
+4.31,
+4.5,
+"היא למעלה, מקדימה משמאל:|ימין למטה מביא אותה למקום שלה."
+],
+"White faces the right.|You know these moves.": [
+2.72,
+3.81,
+"הלבן פונה ימינה.|את המהלכים האלה אתם כבר מכירים."
+],
+"Three corners are done.": [
+1.76,
+1.93,
+"שלוש פינות גמורות."
+],
+"Turn left once more.": [
+1.22,
+1.91,
+"סובבו שמאלה עוד פעם אחת."
+],
+"The last one is white, red and green.|It is on top, at the back right: Right up.": [
+5.31,
+6.41,
+"האחרונה היא לבן-אדום-ירוק.|היא למעלה, מאחור מימין: ימין למעלה."
+],
+"White faces down already.|There is nothing to twist.": [
+3.24,
+2.88,
+"הלבן כבר פונה למטה.|אין מה לסובב."
+],
+"Four white corners round the white centre,|and on each side the two bottom corners in one colour.": [
+5.79,
+5.45,
+"ארבע פינות לבנות סביב המרכז הלבן,|ובכל צד שתי הפינות התחתונות באותו צבע."
+],
+"Next, step 2: the yellow corners.": [
+2.6,
+2.98,
+"הבא בתור, שלב 2: הפינות הצהובות."
+],
+"Step 2, slowly.|The white face is done, and it stays at the bottom.": [
+4.59,
+4.84,
+"שלב 2, לאט.|הפאה הלבנה גמורה, והיא נשארת למטה."
+],
+"Goal: all four top corners show yellow on top.": [
+3.23,
+4.17,
+"המטרה: בכל ארבע הפינות העליונות הצהוב פונה למעלה."
+],
+"They are in their places already.|They can only be twisted.": [
+3.12,
+3.74,
+"הן כבר במקומות שלהן.|ייתכן רק שהן מסובבות."
+],
+"Look at the four top corners.|None, two or all four show yellow on top.": [
+4.68,
+6.94,
+"הסתכלו על ארבע הפינות העליונות.|בכמה מהן הצהוב פונה למעלה: אפס, שתיים או ארבע?"
+],
+"Here there are two.": [
+1.04,
+1.16,
+"כאן יש שתיים."
+],
+"Turn the whole Skewb until one of the other two|is at the top front right.": [
+4.05,
+5.55,
+"סובבו את כל הסקיוב עד שאחת משתי האחרות|נמצאת למעלה, מקדימה מימין."
+],
+"The guide's picture: this corner's yellow|faces the front.": [
+3.33,
+4.09,
+"התמונה מהמדריך: הצהוב של הפינה הזאת|פונה קדימה."
+],
+"Does it face the right?|Then take the other corner.": [
+2.72,
+2.83,
+"הוא פונה ימינה?|אז קחו את הפינה האחרת."
+],
+"Now four moves: Right down, Left down,|Right up, Left up.": [
+4.62,
+5.52,
+"עכשיו ארבעה מהלכים: ימין למטה, שמאל למטה,|ימין למעלה, שמאל למעלה."
+],
+"They are called the sledgehammer.": [
+1.92,
+1.51,
+"קוראים להם הפטיש."
+],
+"Now none shows yellow on top.|That is the next case.": [
+3.78,
+3.91,
+"עכשיו באף אחת הצהוב לא פונה למעלה.|זה המקרה הבא."
+],
+"The left side and the back, which we can't see,|float beside the Skewb.": [
+4.12,
+4.02,
+"הצד השמאלי והצד האחורי, שלא רואים,|מרחפים ליד הסקיוב."
+],
+"Two corners beside each other show yellow on the same side.|Here that is the back.": [
+4.16,
+4.42,
+"בשתי פינות סמוכות הצהוב פונה לאותו צד.|כאן זה הצד האחורי."
+],
+"Turn the whole Skewb|until that side is on the right.": [
+2.47,
+3.0,
+"סובבו את כל הסקיוב|עד שהצד הזה מימין."
+],
+"The guide's picture:|the two yellows are on the right.": [
+2.87,
+3.0,
+"התמונה מהמדריך:|שני הצהובים מימין."
+],
+"The sledgehammer once more.": [
+1.4,
+1.27,
+"שוב הפטיש."
+],
+"All four show yellow on top.": [
+1.92,
+2.19,
+"בכל הארבע הצהוב פונה למעלה."
+],
+"Every corner is done,|and the white face is as it was.": [
+3.52,
+3.64,
+"כל הפינות גמורות,|והפאה הלבנה נשארה כמו שהייתה."
+],
+"The moves have mixed the centres.|They come last.": [
+2.59,
+3.37,
+"המהלכים ערבבו את המרכזים.|הם באים בסוף."
+],
+"Next, step 3: the yellow centre.": [
+2.71,
+3.35,
+"הבא בתור, שלב 3: המרכז הצהוב."
+],
+"Step 3, slowly.|Every corner is done.": [
+2.87,
+3.05,
+"שלב 3, לאט.|כל הפינות גמורות."
+],
+"Goal: the yellow centre on top.|The other side centres don't matter yet.": [
+4.07,
+5.85,
+"המטרה: המרכז הצהוב למעלה.|המרכזים האחרים שבצדדים עוד לא חשובים."
+],
+"Is it on top already?|Then skip this step.": [
+2.43,
+2.42,
+"הוא כבר למעלה?|אז דלגו על השלב הזה."
+],
+"Here the yellow centre is on the right.": [
+1.76,
+1.62,
+"כאן המרכז הצהוב מימין."
+],
+"It must be at the back.|Turn the whole Skewb until it is there.": [
+3.35,
+3.84,
+"הוא צריך להיות מאחור.|סובבו את כל הסקיוב עד שהוא שם."
+],
+"The back, which we can't see,|floats behind the Skewb.": [
+2.8,
+3.62,
+"הפאה האחורית, שלא רואים,|מרחפת מאחורי הסקיוב."
+],
+"The guide's picture:|the yellow centre is at the back.": [
+2.73,
+3.19,
+"התמונה מהמדריך:|המרכז הצהוב מאחור."
+],
+"The sledgehammer, half round,|and the sledgehammer again. This is the star algorithm.": [
+5.76,
+5.24,
+"הפטיש, חצי סיבוב,|ושוב הפטיש. זה אלגוריתם הכוכב."
+],
+"It moves three centres: from the back to the top,|from the top to the front, and from the front to the back.": [
+5.45,
+5.7,
+"הוא מזיז שלושה מרכזים: מאחור למעלה,|מלמעלה קדימה, ומקדימה לאחור."
+],
+"Every corner comes back to its place.|The other three centres stay.": [
+3.85,
+4.47,
+"כל פינה חוזרת למקום שלה.|שלושת המרכזים האחרים נשארים."
+],
+"Watch the yellow centre.": [
+1.16,
+2.16,
+"שימו לב למרכז הצהוב."
+],
+"The yellow centre is on top.": [
+1.52,
+1.5,
+"המרכז הצהוב למעלה."
+],
+"The Skewb has also turned half round.|That doesn't matter.": [
+2.95,
+3.06,
+"הסקיוב גם הסתובב חצי סיבוב.|זה לא משנה."
+],
+"Only the four side centres are left.": [
+2.0,
+2.65,
+"נשארו רק ארבעת המרכזים שבצדדים."
+],
+"Next, step 4: the last centres.": [
+2.67,
+3.37,
+"הבא בתור, שלב 4: המרכזים האחרונים."
+],
+"Step 4, slowly.|Only the four side centres are left.": [
+3.4,
+4.56,
+"שלב 4, לאט.|נשארו רק ארבעת המרכזים שבצדדים."
+],
+"Goal: every centre has the colour of its face.|Then the Skewb is solved.": [
+4.36,
+5.77,
+"המטרה: לכל מרכז יש הצבע של הפאה שלו.|ואז הסקיוב פתור."
+],
+"A centre matches when it has the colour|of the corners round it.": [
+2.98,
+3.14,
+"מרכז מתאים כשיש לו הצבע|של הפינות שסביבו."
+],
+"Here the front centre is orange, and its corners are blue.|It doesn't match.": [
+4.12,
+4.28,
+"כאן המרכז הקדמי כתום, והפינות שלו כחולות.|הוא לא מתאים."
+],
+"Look at all four sides.|None, one or all four match.": [
+3.69,
+6.12,
+"הסתכלו על כל ארבעת הצדדים.|כמה מרכזים מתאימים: אפס, אחד או ארבעה?"
+],
+"All four? Then it is solved.|Here none matches.": [
+3.64,
+3.73,
+"כל הארבעה? אז הוא פתור.|כאן אף אחד לא מתאים."
+],
+"Lay it on its side: the top goes to the right,|the bottom to the left.": [
+3.4,
+5.67,
+"השכיבו אותו על הצד: החלק העליון עובר ימינה,|והתחתון שמאלה."
+],
+"White and yellow are at the sides now.|There they stay.": [
+3.81,
+3.57,
+"עכשיו הלבן והצהוב בצדדים.|שם הם נשארים."
+],
+"Do the star algorithm: the sledgehammer,|half round, and the sledgehammer.": [
+3.92,
+5.09,
+"עשו את אלגוריתם הכוכב: הפטיש,|חצי סיבוב, ושוב הפטיש."
+],
+"Stand it up, white at the bottom:|again the top goes to the right.": [
+3.32,
+4.28,
+"העמידו אותו, לבן למטה:|שוב החלק העליון עובר ימינה."
+],
+"Now one matches, with a tick.|Here it is at the back.": [
+3.3,
+3.42,
+"עכשיו אחד מתאים, עם סימן וי.|כאן הוא מאחור."
+],
+"Turn the whole Skewb|until the centre that matches is on the right.": [
+2.99,
+3.2,
+"סובבו את כל הסקיוב|עד שהמרכז שמתאים מימין."
+],
+"Lay it on its side. The centre that matches|goes to the bottom, and stays there.": [
+4.3,
+4.6,
+"השכיבו אותו על הצד. המרכז שמתאים|עובר למטה, ונשאר שם."
+],
+"There it is.": [
+0.87,
+0.69,
+"הנה הוא."
+],
+"Look at the top centre, and at the corners of the front.|Here both are orange.": [
+4.51,
+5.0,
+"הסתכלו על המרכז העליון, ועל הפינות שמקדימה.|כאן שניהם כתומים."
+],
+"The guide's picture: the top centre|has the colour of the front.": [
+3.22,
+4.91,
+"התמונה מהמדריך: למרכז העליון|יש הצבע של הפאה הקדמית."
+],
+"So the star algorithm solves it.|The top centre goes to the front.": [
+3.24,
+4.12,
+"לכן אלגוריתם הכוכב פותר אותו.|המרכז העליון עובר קדימה."
+],
+"Every centre matches.|The Skewb is solved!": [
+2.76,
+2.91,
+"כל המרכזים מתאימים.|הסקיוב פתור!"
+],
+"Another Skewb, on its side already.|The centre that matches is at the bottom.": [
+4.04,
+4.48,
+"סקיוב אחר, שכבר שוכב על הצד.|המרכז שמתאים למטה."
+],
+"The top centre is green, and the front corners are blue.|The back corners are green.": [
+4.54,
+6.01,
+"המרכז העליון ירוק, והפינות שמקדימה כחולות.|הפינות שמאחור ירוקות."
+],
+"So first turn half round.": [
+1.4,
+2.19,
+"לכן קודם סובבו חצי סיבוב."
+],
+"Now the top centre has the colour of the front.": [
+2.42,
+3.28,
+"עכשיו למרכז העליון יש הצבע של הפאה הקדמית."
+],
+"And the star algorithm solves it.": [
+1.64,
+2.19,
+"ואלגוריתם הכוכב פותר אותו."
+],
+"Solved.": [
+0.66,
+0.56,
+"פתור."
+],
+"This is our Skewb again, and it is solved:|four steps, and mostly the same four moves.": [
+5.39,
+5.96,
+"זה שוב הסקיוב שלנו, והוא פתור:|ארבעה שלבים, ורוב הזמן אותם ארבעה מהלכים."
+],
+"The written guide has every picture,|and the app helps you with your own Skewb.": [
+3.75,
+5.17,
+"במדריך הכתוב נמצאות כל התמונות,|והאפליקציה עוזרת לכם עם הסקיוב שלכם."
+],
+"Thank you for watching, and have fun!": [
+1.56,
+1.99,
+"תודה שצפיתם, ותיהנו!"
+]
+}

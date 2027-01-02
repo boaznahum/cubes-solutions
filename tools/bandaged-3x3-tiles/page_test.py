@@ -236,14 +236,14 @@ assert play({b: b for b in M.PAIRS}, LOOP) == {**{b: b for b in M.PAIRS}, **dict
 assert "4 loops do the same as 1 loop backwards" in HTML and M.run(turned(re.search(r"loop backwards, <code>([^<]*)</code>", HTML)[1])) == M.run(" ".join([LOOP] * 4))
 nxt = dict(re.findall(r"(\w) → (\w)(?=[,.])", re.search(r"each letter is the next one: (.*?)</p>", HTML)[1]))
 assert turned(" ".join(nxt[m[0]] + m[1:] for m in M.to_hand(LOOP).split())) == TABLE["2.2"][-2][1]
-# the home gates: the places where the last move begins; how often the loop is needed at most
+# the launch positions: the places where the last move begins; how often the loop is needed at most
 for part, gate, k in (("2.1", "top front left", 4), ("2.2", "bottom front left", 4), ("2.3", None, 4), ("2.4", "top back left", 2), ("3", None, 2)):
     rows, here = TABLE[part], re.search(rf'<h3 id="part-{part[-1]}">.*?(?=<h[23])' if part != "3" else r'<h2 id="top">.*?(?=<h2)', HTML, re.S)[0]
-    assert re.findall(rf"<strong>home gate</strong>(?: is|,) {WORDS}", here) == [gate] * bool(gate) and (not gate or AT(gate) == rows[-2][0]), part
+    assert re.findall(rf"<strong>launch position</strong>(?: is|,) {WORDS}", here) == [gate] * bool(gate) and (not gate or AT(gate) == rows[-2][0]), part
     assert len([1 for _, q, _ in rows if q == rows[0][1]]) == k, part
-    for name in ("Bring it to the home gate", "Bring it home") if gate else ():
+    for name in ("Bring it to the launch position", "Bring it home") if gate else ():
         assert re.search(rf"<h4 id=\"[\w-]+\">Step {part}\.\d: {name[0].lower() + name[1:]}</h4>", here), (part, name)
-print("ok  what the loop does, 4 loops = 1 backwards, step 2.2.2 is the loop with the next letters, the home gates and how many loops at most")
+print("ok  what the loop does, 4 loops = 1 backwards, step 2.2.2 is the loop with the next letters, the launch positions and how many loops at most")
 
 # ---- "Matters" in steps 2.1 to 3: the corner of the step, and the ones that stay home really stay in every move of the step -----
 order = [p for _, p in PARTS_2]

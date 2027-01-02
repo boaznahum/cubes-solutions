@@ -1,0 +1,33 @@
+TITLE
+איך פותרים Bicube: שלב 2.2, הפינה לבן-כחול-אדום
+
+DESCRIPTION
+הפינה השנייה בשכבה התחתונה: כמה לולאות היא צריכה, עמדת הזינוק שלה, והמהלך שמביא אותה הביתה.
+
+המדריך הכתוב (באנגלית), עם כל התמונות: https://boaznahum.github.io/cubes-solutions/guides/bandaged-3x3-tiles/
+דף מהלכים להדפסה: https://boaznahum.github.io/cubes-solutions/guides/bandaged-3x3-tiles/cheat-sheet.html
+האפליקציה, לקובייה שלכם, שלב אחרי שלב: https://boaznahum.github.io/cubes-solutions/apps/bandaged-3x3-tiles/
+השלב הזה במדריך: https://boaznahum.github.io/cubes-solutions/guides/bandaged-3x3-tiles/#part-2
+
+כל המדריכים והאפליקציות: https://boaznahum.github.io/cubes-solutions/guides/
+
+הערות, תיקונים או רעיונות לשיפור? כתבו לי: boaznahumcubes@gmail.com
+
+פרקים
+0:00 שלב 2.2: הפינה לבן-כחול-אדום
+0:39 שלב 2.2.1: אל עמדת הזינוק
+0:58 שלב 2.2.2: הביתה
+
+הסרטונים האחרים בסדרה
+סרטון 1: כל הפתרון בקצרה
+סרטון 2: שלב 1, הצורה
+סרטון 3: האחיזה החדשה, והלולאה
+סרטון 4: שלב 2.1, הפינה צהוב-ירוק-אדום
+סרטון 6: שלב 2.3, הפינה צהוב-כחול-אדום
+סרטון 7: שלב 2.4, הפינה לבן-ירוק-אדום
+סרטון 8: שלב 3, השכבה העליונה
+
+#cube #bandagedcube #bicube
+
+TAGS
+ביקיוב, קובייה חסומה, קובייה הונגרית חסומה, קוביית בנדאז', קובייה הונגרית, איך פותרים קובייה חסומה, פתרון ביקיוב

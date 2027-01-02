@@ -1,0 +1,190 @@
+# Lines of the YouTube descriptions: English, and under it the Hebrew. Words as in hebrew.txt.
+
+TAGS
+ביקיוב, קובייה חסומה, קובייה הונגרית חסומה, קוביית בנדאז', קובייה הונגרית, איך פותרים קובייה חסומה, פתרון ביקיוב
+
+The written guide, with every picture
+המדריך הכתוב (באנגלית), עם כל התמונות
+
+Cheat sheet to print
+דף מהלכים להדפסה
+
+The app, for your own cube, step by step
+האפליקציה, לקובייה שלכם, שלב אחרי שלב
+
+This step in the guide
+השלב הזה במדריך
+
+Chapters
+פרקים
+
+The other videos in this series
+הסרטונים האחרים בסדרה
+
+How to solve the Bicube (bandaged 3x3): the full solution
+איך פותרים Bicube (קובייה 3x3 חסומה): הפתרון המלא
+
+The whole solution of the Bicube, also called Meffert's Bandaged Cube: a 3x3 with long tiles that block most turns. First the story in short, then every step slowly.
+כל הפתרון של ה-Bicube, שנקראת גם הקובייה החסומה של מפרט: קובייה 3x3 עם אריחים ארוכים שחוסמים את רוב הסיבובים. קודם הסיפור בקצרה, ואחר כך כל שלב לאט.
+
+The whole solution in short
+כל הפתרון בקצרה
+
+the whole solution in short
+כל הפתרון בקצרה
+
+step 1, the shape
+שלב 1, הצורה
+
+the new hold, and the loop
+האחיזה החדשה, והלולאה
+
+step 2.1, the yellow-green-red corner
+שלב 2.1, הפינה צהוב-ירוק-אדום
+
+step 2.2, the white-blue-red corner
+שלב 2.2, הפינה לבן-כחול-אדום
+
+step 2.3, the yellow-blue-red corner
+שלב 2.3, הפינה צהוב-כחול-אדום
+
+step 2.4, the white-green-red corner
+שלב 2.4, הפינה לבן-ירוק-אדום
+
+step 3, the top layer
+שלב 3, השכבה העליונה
+
+How to solve the Bicube: the whole solution in short
+איך פותרים Bicube: כל הפתרון בקצרה
+
+How to solve the Bicube: step 1, the shape
+איך פותרים Bicube: שלב 1, הצורה
+
+How to solve the Bicube: the new hold, and the loop
+איך פותרים Bicube: האחיזה החדשה, והלולאה
+
+How to solve the Bicube: step 2.1, the yellow-green-red corner
+איך פותרים Bicube: שלב 2.1, הפינה צהוב-ירוק-אדום
+
+How to solve the Bicube: step 2.2, the white-blue-red corner
+איך פותרים Bicube: שלב 2.2, הפינה לבן-כחול-אדום
+
+How to solve the Bicube: step 2.3, the yellow-blue-red corner
+איך פותרים Bicube: שלב 2.3, הפינה צהוב-כחול-אדום
+
+How to solve the Bicube: step 2.4, the white-green-red corner
+איך פותרים Bicube: שלב 2.4, הפינה לבן-ירוק-אדום
+
+How to solve the Bicube: step 3, the top layer
+איך פותרים Bicube: שלב 3, השכבה העליונה
+
+The story of the solution: the shape, the bottom layer, the top layer, and one cube solved from start to end. The next videos go slowly through each step.
+הסיפור של הפתרון: הצורה, השכבה התחתונה, השכבה העליונה, וקובייה אחת שנפתרת מההתחלה ועד הסוף. הסרטונים הבאים עוברים לאט על כל שלב.
+
+Most faces of this cube are blocked, most of the time. Step 1 brings the three centres and the single corner to their places, one after the other. Also what to do when a face can't get free.
+רוב הפאות של הקובייה הזאת חסומות, רוב הזמן. שלב 1 מביא את שלושת המרכזים ואת הפינה הבודדת למקומות שלהם, אחד אחרי השני. וגם: מה עושים כשאי אפשר לשחרר פאה.
+
+For the rest of the solution: how to hold the cube, how we say where a corner lies, and the loop, the one sequence that does most of the work.
+לשאר הפתרון: איך מחזיקים את הקובייה, איך אומרים איפה נמצאת פינה, והלולאה, הרצף שעושה את רוב העבודה.
+
+The first corner of the bottom layer: the loop brings it to its launch position, and from there one move takes it home.
+הפינה הראשונה בשכבה התחתונה: הלולאה מביאה אותה לעמדת הזינוק שלה, ומשם מהלך אחד מביא אותה הביתה.
+
+The second corner of the bottom layer: how many loops it needs, its launch position, and the move that takes it home.
+הפינה השנייה בשכבה התחתונה: כמה לולאות היא צריכה, עמדת הזינוק שלה, והמהלך שמביא אותה הביתה.
+
+The third corner of the bottom layer, the easiest one: the loop itself brings it home.
+הפינה השלישית בשכבה התחתונה, הקלה ביותר: הלולאה עצמה מביאה אותה הביתה.
+
+The last corner of the bottom layer: now with another loop, the top loop, which moves only the three corners on top.
+הפינה האחרונה בשכבה התחתונה: עכשיו עם לולאה אחרת, הלולאה העליונה, שמזיזה רק את שלוש הפינות שלמעלה.
+
+The last three corners come home together, with the top loop, and the cube is solved.
+שלוש הפינות האחרונות מגיעות הביתה ביחד, עם הלולאה העליונה, והקובייה פתורה.
+
+The Bicube
+ה-Bicube
+
+Step 1: the shape
+שלב 1: הצורה
+
+The new hold
+האחיזה החדשה
+
+The new hold, and the loop
+האחיזה החדשה, והלולאה
+
+Step 2: the bottom layer
+שלב 2: השכבה התחתונה
+
+Step 3: the top layer
+שלב 3: השכבה העליונה
+
+The story of step 1
+הסיפור של שלב 1
+
+Step 1.1: the white centre
+שלב 1.1: המרכז הלבן
+
+Step 1.2: the blue centre
+שלב 1.2: המרכז הכחול
+
+Step 1.3: the orange centre
+שלב 1.3: המרכז הכתום
+
+Step 1.4: the single corner
+שלב 1.4: הפינה הבודדת
+
+Only white turns?
+רק הלבנה מסתובבת?
+
+Orange and green don't turn?
+הכתומה והירוקה לא מסתובבות?
+
+Where a corner lies
+איפה נמצאת פינה
+
+The loop
+הלולאה
+
+Step 2.1: the yellow-green-red corner
+שלב 2.1: הפינה צהוב-ירוק-אדום
+
+Step 2.1.1: is it bottom front right?
+שלב 2.1.1: היא למטה מקדימה מימין?
+
+Step 2.1.2: bring it to the launch position
+שלב 2.1.2: אל עמדת הזינוק
+
+Step 2.1.3: bring it home
+שלב 2.1.3: הביתה
+
+Step 2.1.1: yes, it is bottom front right
+שלב 2.1.1: כן, היא למטה מקדימה מימין
+
+Step 2.2: the white-blue-red corner
+שלב 2.2: הפינה לבן-כחול-אדום
+
+Step 2.2.1: bring it to the launch position
+שלב 2.2.1: אל עמדת הזינוק
+
+Step 2.2.2: bring it home
+שלב 2.2.2: הביתה
+
+Step 2.3: the yellow-blue-red corner
+שלב 2.3: הפינה צהוב-כחול-אדום
+
+Step 2.3: more than one loop
+שלב 2.3: יותר מלולאה אחת
+
+Step 2.4: the white-green-red corner
+שלב 2.4: הפינה לבן-ירוק-אדום
+
+Step 2.4.1: bring it to the launch position
+שלב 2.4.1: אל עמדת הזינוק
+
+Step 2.4.2: bring it home
+שלב 2.4.2: הביתה
+
+Step 3: two top loops
+שלב 3: שתי לולאות עליונות

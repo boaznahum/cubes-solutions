@@ -1,0 +1,28 @@
+TITLE
+איך פותרים Bicube (קובייה 3x3 חסומה): הפתרון המלא
+
+DESCRIPTION
+כל הפתרון של ה-Bicube, שנקראת גם הקובייה החסומה של מפרט: קובייה 3x3 עם אריחים ארוכים שחוסמים את רוב הסיבובים. קודם הסיפור בקצרה, ואחר כך כל שלב לאט.
+
+המדריך הכתוב (באנגלית), עם כל התמונות: https://boaznahum.github.io/cubes-solutions/guides/bandaged-3x3-tiles/
+דף מהלכים להדפסה: https://boaznahum.github.io/cubes-solutions/guides/bandaged-3x3-tiles/cheat-sheet.html
+האפליקציה, לקובייה שלכם, שלב אחרי שלב: https://boaznahum.github.io/cubes-solutions/apps/bandaged-3x3-tiles/
+
+כל המדריכים והאפליקציות: https://boaznahum.github.io/cubes-solutions/guides/
+
+הערות, תיקונים או רעיונות לשיפור? כתבו לי: boaznahumcubes@gmail.com
+
+פרקים
+0:00 כל הפתרון בקצרה
+3:02 שלב 1: הצורה
+7:35 האחיזה החדשה, והלולאה
+10:07 שלב 2.1: הפינה צהוב-ירוק-אדום
+12:15 שלב 2.2: הפינה לבן-כחול-אדום
+13:48 שלב 2.3: הפינה צהוב-כחול-אדום
+15:23 שלב 2.4: הפינה לבן-ירוק-אדום
+17:11 שלב 3: השכבה העליונה
+
+#cube #bandagedcube #bicube
+
+TAGS
+ביקיוב, קובייה חסומה, קובייה הונגרית חסומה, קוביית בנדאז', קובייה הונגרית, איך פותרים קובייה חסומה, פתרון ביקיוב

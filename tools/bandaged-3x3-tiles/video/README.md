@@ -1,6 +1,6 @@
 # Bandaged 3x3 with 2x1 tiles: the videos
 
-**Status (1 January 2027, evening):** V1 (#252), with the new story of the guide (b23ff5e5f): the home gate, the top loop, 2.1.1 straight home, the numbers on the loop, no turn of the whole cube in steps 2 and 3. The silent drawn films are in Drive, `My-Videos-ai/Bandaged 3x3 2x1 Tiles/Temp, not for YouTube`, for Boaz to judge the story. No voice yet (after Gate 2); the realistic films are V2. The rules for a video: `how-to-create-a-cube/HOW-TO-MAKE-A-VIDEO.md` and `HOW-TO-MAKE-A-GUIDE.md`, sections 6 to 8. The plan: [`PLAN.md`](../PLAN.md).
+**Status (2 January 2027):** V1 (#252) and the voice: the eight drawn films and the full one have an English voice, a Hebrew one, subtitles, titles and thumbnails in both languages (#253, #216, #264), in Drive, `My-Videos-ai/Bandaged 3x3 2x1 Tiles/Temp, not for YouTube`. Not on YouTube before Boaz says so. Still to do: the realistic cube in the films (`realistic.py` and `make.py --real` don't exist here yet). The rules for a video: `how-to-create-a-cube/HOW-TO-MAKE-A-VIDEO.md` and `HOW-TO-MAKE-A-GUIDE.md`, sections 6 to 8. The plan: [`PLAN.md`](../PLAN.md).
 
 **The words are those of the page on the site** (`guides/bandaged-3x3-tiles/index.html`), not of `words.json`.
 
@@ -15,7 +15,14 @@
 | `subtitle_width.py` | the subtitles that reach the address in the corner: run it after a change of a script |
 | `new_story_edit.py` | the one-time edit to the new story of 1 January, for the record |
 | `free_turns.py` | the free faces after some moves, to choose the moves of a script |
-| `drawn_films.sh` | the silent films, with a small copy for Drive and a sheet of pictures to look at |
+| `drawn_films.sh` | the drawn films, silent or with the voice (`VOICE=1`), each with a small copy for Drive and a sheet of pictures to look at |
+| `hebrew.txt` | the Hebrew of every sentence; `make.py` gives each picture time for it |
+| `sound/` | the voice of each script, English and Hebrew (`.he.m4a`), and the seconds of every English sentence |
+| `voice_he.py`, `voice_he_full.py` | the Hebrew voice of a film, and of the full one |
+| `youtube.py`, `description-he.txt`, `youtube/` | titles, descriptions, tags and subtitles, both languages |
+| `thumb.py`, `thumbnails/` | the thumbnails, with the guide's realistic cube; the Hebrew ones: `tools/thumb_he.py bandaged-3x3-tiles` |
+| `full.py` | joins the eight films, each a chapter |
+| `subtitles.py`, `subtitles_he.py` | parts of the two before: `hebrew.txt` as a table, the Hebrew subtitles |
 
 ## The commands
 
@@ -43,6 +50,14 @@ It stops at: a blocked turn (it names the tile), `do B` without the back face, a
 
 `--silent`: a film without the voice, each sentence as long as it will need. 88 seconds of film took 32 seconds to make.
 
+## A sentence was changed: what to run
+
+1. `hebrew.txt`: the new English line and its Hebrew. `make.py SCRIPT --check`, `check.py`, `subtitle_width.py`.
+2. The voice costs money and needs the manager's number before the command (`tools/paid_voice.py`); what is kept is not paid again: `PAID_VOICE=... python3 make.py SCRIPT --sound`, then `PAID_VOICE=... python3 voice_he.py part1-story` (without `.txt`).
+3. `python3 youtube.py`, then in the background `VOICE=1 bash drawn_films.sh OUTDIR part1-story`; with all eight in OUTDIR `full.py --from OUTDIR`, `voice_he_full.py OUTDIR`.
+
+Two takes of each Hebrew sentence are spoken, four where it is longer than reckoned.
+
 ## What the bandaged 5x5 taught, and what it means here
 
 - **A blocked turn is the subject.** There the tiles in the way are outlined and said before the way round them: `outline blocks`.
@@ -57,4 +72,4 @@ It stops at: a blocked turn (it names the tile), `do B` without the back face, a
 
 1 the story; 2 step 1; 3 the new hold and the loop; 4 to 7 steps 2.1 to 2.4; 8 step 3. Joined later into the full film.
 
-Next: Boaz looks at the silent films. After Gate 2, V2 (#253): the voice, `realistic.py` on the guide's cube, thumbnails, YouTube texts, Hebrew voice, the order to the home computer, the cube in `tools/drive_videos.py`.
+Next: the realistic cube (`realistic.py`, the order to the home computer), and this cube in `tools/drive_videos.py` when films leave Temp.

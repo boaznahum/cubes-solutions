@@ -1,0 +1,57 @@
+1
+00:00:00,000 --> 00:00:02,750
+Step 3: the top layer.
+
+2
+00:00:02,800 --> 00:00:09,983
+The bottom layer is ready. Hold the cube as before:
+orange on top, white in front.
+
+3
+00:00:10,033 --> 00:00:18,983
+The goal: the last three long corners are home, and the cube is solved.
+
+4
+00:00:19,033 --> 00:00:25,283
+They come home together.
+So look at one corner only: the white-green-orange one.
+
+5
+00:00:25,333 --> 00:00:36,083
+Its home is top front left, and that is in the top loop. So
+it needs no launch position: the top loop itself brings it home.
+
+6
+00:00:36,133 --> 00:00:42,283
+The number says how many times to do the top loop,
+until the corner is home.
+
+7
+00:00:42,333 --> 00:00:56,283
+Ours is top back left, at number 1. So one top loop.
+
+8
+00:01:01,067 --> 00:01:06,050
+It is home, and with it the others. The cube is solved.
+
+9
+00:01:07,100 --> 00:01:14,017
+Is your corner top back right? That is number 2: do the top loop twice.
+
+10
+00:01:14,067 --> 00:01:23,350
+The first time.
+
+11
+00:01:23,400 --> 00:01:32,583
+The second time.
+
+12
+00:01:32,633 --> 00:01:34,117
+Solved.
+
+13
+00:01:34,167 --> 00:01:43,950
+That is the whole way: the shape, the bottom layer, the top layer.
+The written guide and the cheat sheet are in the description.
+
