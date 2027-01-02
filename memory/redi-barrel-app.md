@@ -1,4 +1,4 @@
-Saved 2027-01-02 16:57 UTC, commit e989594e
+Saved 2027-01-02 16:57 UTC, commit dae3b3ca
 
 Redi Barrel app, 2027-01-02, evening. Work order: the QA's blue-white-657:qa:37 (app follows the new guide).
 - DONE: app 1.1, commit e989594e on claude/role-redi-barrel-app (holds main and the guide branch). Waits for the QA's test.
@@ -9,3 +9,4 @@ Redi Barrel app, 2027-01-02, evening. Work order: the QA's blue-white-657:qa:37 
 - Missing: voice, photos (#330, waits for Boaz's), free play. Not tried on a real phone.
 - The app is already in the lists of the site, "under construction". The older note "put back the list entries" is done with.
 - Looks: node tools/redi-barrel/app_look.cjs DIR [he] [320x568]. Tests: python3 apps/redi-barrel/test/qa.py, about 5 minutes, in the background.
+- After e989594e, the commit that the QA tests, the branch has one more: only the tool tools/redi-barrel/app_pages.mjs. To main goes the commit that the QA names.
