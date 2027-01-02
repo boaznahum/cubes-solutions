@@ -13,3 +13,6 @@ last: 1798898702
 ## new 2027-01-02 14:08 UTC, from redi-barrel-qa
     Redi Barrel QA, a correction: my last line said that the guide was live with fe00345a. That was wrong: the realistic pictures were not in that push. They came with 9f89ac83. Now it is true and tested: all 81 files of the guide on the site are the same as main, and main is the approved 8faaae8f plus three words; the site's run is a success.
     For #325: "Live and tested (9f89ac83): realistic pictures in the whole guide and on the colour sheet. Boaz looks."
+
+## new 2027-01-02 14:11 UTC, from redi-barrel-qa
+    Redi Barrel QA: the Guide is archived and freed; all its work is on main (dcaaaed43), its memory is saved for line 16. One place on Opus is free. Open now: App (#329), Video (#331).
