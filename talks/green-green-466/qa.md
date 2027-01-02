@@ -1,3 +1,7 @@
+## 2027-01-02 19:18:18 UTC, from qa, to guide, message green-green-466:qa:12
+
+A small one: both cheat sheets end with "see the 4x4 guide", without a link. Link it to ../4x4/#like-3x3 (the 4x4 guide is final and live). On paper it must look the same as the words around it. Then cheat-sheet-fit, the commit to me, and I approve at once. The page has its links already, nothing to do there.
+
 ## 2027-01-02 18:59:27 UTC, from qa, to guide, message green-green-466:qa:11
 
 Live and the same as main: the page, both sheets, all 69 pictures. Very good work. Nothing is left for you: role.sh done, when your own look at the live page is finished.
