@@ -26,6 +26,7 @@ of the piece now there, written as where it started.
 
 Run:  python3 model.py        (prints each check; fails loudly if one is wrong)
 """
+import random
 from itertools import product
 
 AXIS = {"U": (0, 1, 0), "D": (0, -1, 0), "R": (1, 0, 0),
@@ -325,6 +326,13 @@ LEAF_CHECKS = {
     # The same with every twist anticlockwise: the leaves go round the other way (= the line above done twice).
     "URF ulb' URF' ulb' URF ulb' URF'": {"ULB.L": "ULB.U", "ULB.U": "ULB.B", "ULB.B": "ULB.L"},
 }
+# Step 3 since 31 December 2026 (#227), in the page's own hold: source corner URF (Right), target corner DLF (Front), and only
+# the half round ULB (Back) turns. In letters B' r B, and at the very end B' r B r B' r B, or that with r' in place of every r.
+LEAF_CHECKS.update({
+    "ULB' urf ULB": {"DLF.L": "URF.F", "URF.R": "DLF.L", "URF.F": "URF.R"},
+    "ULB' urf ULB urf ULB' urf ULB": {"URF.U": "URF.R", "URF.R": "URF.F", "URF.F": "URF.U"},
+    "ULB' urf' ULB urf' ULB' urf' ULB": {"URF.U": "URF.F", "URF.F": "URF.R", "URF.R": "URF.U"},
+})
 ROUND = "URF ulb URF' ulb URF ulb URF'"
 LEAF_PLACES = [p for p in START if p[0] == "leaf"]
 
@@ -616,6 +624,41 @@ def _rotations():
 ROTATIONS = _rotations()
 
 
+def home_or_none(s):
+    """The puzzle held so that every corner is at the place of its name; None when they aren't all in place."""
+    return next((t for t in (whole(s, r) for r in ROTATIONS) if all(piece_at(t, c) == cname(c) for c in CORNERS)), None)
+
+
+def check_white_then_yellow():
+    """Step 1's rule on every arrangement that the turns can make of the 8 corners (twists move no corner to another place): when the
+    four corners of one side, white or any other, sit round one side of the puzzle as they should, the other four are in place too.
+    -> (how many arrangements, how many of them, held in any way, have the four white corners right)."""
+    at = {c: i for i, c in enumerate(CORNERS)}
+    turns = [[at[rot(a, c)] if dot(c, a) > 0 else at[c] for c in CORNERS] for a in CORNERS]       # where each place goes
+    start = tuple(range(8))
+    seen, todo = {start}, [start]
+    while todo:
+        p = todo.pop()
+        for t in turns:
+            q = [0] * 8
+            for i, k in enumerate(p):
+                q[t[i]] = k
+            q = tuple(q)
+            if q not in seen:
+                seen.add(q)
+                todo.append(q)
+    holds = [[at[r(c)] for c in CORNERS] for r in ROTATIONS]
+    white = 0
+    for p in seen:
+        for side in AXIS.values():
+            four = [at[c] for c in CORNERS if dot(c, side) > 0]
+            for h in holds:                                                  # the puzzle held so: piece k is right when it is at h[k]
+                if all(p[h[k]] == k for k in four):
+                    assert all(p[h[k]] == k for k in range(8)), "four corners of a side are right, the other four are not"
+                    white += FACE[side] == WHITE
+    return len(seen), white
+
+
 def corners_placed(s):
     """All 8 corners in their places relative to each other (each may be turned where it sits)."""
     return any(all(piece_at(whole(s, a), p) == cname(p) for p in CORNERS) for a in ROTATIONS)
@@ -685,6 +728,367 @@ def check_step1(n=2000, seed=3, clockwise=False):
     return max(x for x in lens if x) if not clockwise else sum(1 for x in lens if x)
 
 
+# ---- The letters (2026-12-29, #217): how the page writes the moves -----------------------------------------------
+# A letter is a corner place, as the reader holds the puzzle (front star facing you, one arm up). A capital is a turn, a
+# small letter a twist; plain is one click clockwise as you look straight at that corner, ' one click anticlockwise.
+# The letters are Boaz's of 31 December 2026 ("Because we use f let's maintain also F, and replace T with B"): B is the top back LEFT corner,
+# F and f the bottom front left one, r the small letter of R. F is never used in the solve.
+LETTERS = {"R": "URF", "L": "ULF", "B": "ULB", "F": "DLF", "r": "urf", "f": "dlf"}
+# Where each turn sends the stars, in the words of the page's table: {place: place}.
+LETTER_STARS = {"R": "F U R", "R'": "U F R", "L": "U F L", "L'": "F U L", "B": "U L B", "B'": "U B L", "F": "F D L", "F'": "F L D"}
+STARS_IN_LETTERS = "R' L R L'"                             # then the whole puzzle half way round, then the same four again
+# Step 3 in letters, all in one hold: source corner r (Right), target corner f (Front), the front star between them, and only the
+# half round B (Back) turns. {leaf place after: the place that leaf came from}.
+GET_READY = "r f"                                          # Step 3's example of getting ready, before the elevator
+ELEVATOR = "B' r B"
+LAST, LAST_BACK = "B' r B r B' r B", "B' r' B r' B' r' B"  # the very end: Right's own three leaves, one place round
+LETTER_LEAVES = {
+    ELEVATOR: {"DLF.L": "URF.F", "URF.R": "DLF.L", "URF.F": "URF.R"},              # a leaf from Right to Front, or a wrong one back to Right
+    LAST: {"URF.U": "URF.R", "URF.R": "URF.F", "URF.F": "URF.U"},                 # anticlockwise
+    LAST_BACK: {"URF.U": "URF.F", "URF.F": "URF.R", "URF.R": "URF.U"},            # clockwise
+}
+# The side colours round white, seen from above with white at the bottom, going round anticlockwise (Step 1).
+RING = ("L", "D", "R", "U")                                 # blue, red, green, orange on Boaz's puzzle
+
+
+def spelled(letters):
+    """A sequence of the page in the model's names: "R' L" -> "URF' ULF"."""
+    return " ".join(LETTERS[m.rstrip("'")] + ("'" if m.endswith("'") else "") for m in letters.split())
+
+
+# The whole puzzle: y a quarter round the up-down line, clockwise from above, so that the front goes to the left; y2 twice that.
+WHOLE = {"y": lambda v: (-v[2], v[1], v[0]), "y2": HALF_ROUND}
+
+
+def play(letters, s=START):
+    """A sequence of the page, also with y and y2: the puzzle as the reader then holds it."""
+    for m in letters.split():
+        s = whole(s, WHOLE[m]) if m in WHOLE else run(spelled(m), s)
+    return s
+
+
+STAR_RUN = "R' L R L' y2 R' L R L' y2"                     # the star moves of Step 2: the same five twice; the hold at the end is that of the start
+
+
+def star_places(s):
+    """{side: the side its star belongs to}, as the reader holds the puzzle: every side by the place of the letter."""
+    return {f: s[(AXIS[f], AXIS[f])].split()[1] for f in AXIS}
+
+
+FIRST_STAR = "B"                                            # white: the star to begin with when none is in place
+
+
+def star_next(st, first=None):
+    """Step 2 as the page tells it (Boaz, 2026-12-30), for the stars st = {side: home of the star there} and the star the reader began
+    with: (case, [(top, back)] the holds the page allows, the stars that are safe there at the left, the right and the bottom).
+    1. A first star in place; none: bring white home. 2. Its opposite, the first one at the bottom. 3. The last four, those two at the
+    left and right: one of them in place goes to the bottom; none: the star moves once in any such hold."""
+    if all(a == b for a, b in st.items()):
+        return "done", [], ()
+    at = {star: side for side, star in st.items()}
+    if first is None:
+        assert not any(a == b for a, b in st.items()), "a star is in place: begin with it"
+        w = FIRST_STAR
+        if at[w] == OPP[w]:                                  # white in front, its home at the back
+            return "white opposite", [(t, w) for t in AXIS if t not in (w, OPP[w])], ()
+        return "white", [(w, at[w])], ()
+    assert st[first] == first
+    second = OPP[first]
+    if st[second] != second:
+        return "opposite star", [(second, at[second])], (first,)
+    four = [f for f in AXIS if f not in (first, second)]
+    placed = [f for f in four if st[f] == f]
+    if not placed:
+        return "none of four", [(t, b) for t in four for b in four if b not in (t, OPP[t])], (first, second)
+    assert len(placed) == 1, "two or three of the last four are never in place"
+    return "one of four", [(t, b) for t in four for b in four if OPP[t] == placed[0] and st[b] == t], (first, second, placed[0])
+
+
+def star_arrangements():
+    """All 360 arrangements of the stars that runs can make, {key: st}."""
+    key = lambda st: "".join(st[f] for f in "UDFBLR")                        # noqa: E731
+    home = {f: f for f in AXIS}
+    seen, todo = {key(home): home}, [home]
+    while todo:
+        st = todo.pop()
+        for n in (cyc(st, t, b) for t in AXIS for b in AXIS if b not in (t, OPP[t])):
+            if key(n) not in seen:
+                seen[key(n)] = n
+                todo.append(n)
+    assert len(seen) == 360
+    return seen
+
+
+def check_star_rule():
+    """The rule of Step 2 on all 360 arrangements, with every choice the reader can make. How often the star moves: at most, by part."""
+    most = {}
+
+    def solve(st, first, n):
+        case, holds, safe = star_next(st, first)
+        if case == "done":
+            most["all"] = max(most.get("all", 0), sum(n.values()))
+            return
+        assert holds and all(not {h[0], h[1], OPP[h[1]]} & set(safe) for h in holds), "a safe star would move"
+        part = {"white": "first", "white opposite": "first", "opposite star": "second"}.get(case, "last")
+        n = dict(n, **{part: n.get(part, 0) + 1})
+        most[part] = max(most.get(part, 0), n[part])
+        for t, b in holds:
+            after = cyc(st, t, b)
+            if part == "first":
+                assert after[FIRST_STAR] == FIRST_STAR
+            elif part == "second":
+                assert after[first] == first and after[OPP[first]] == OPP[first]
+            elif case == "none of four":
+                assert sum(after[f] == f for f in AXIS) == 3               # the two at the sides, and exactly one more
+            else:
+                assert all(k == v for k, v in after.items())
+            solve(after, first or FIRST_STAR, n)
+
+    for st in star_arrangements().values():
+        for first in [f for f in AXIS if st[f] == f] or [None]:
+            solve(st, first, {})
+    return most
+
+
+STAR_DEMO = (("U", "B"), ("L", "B"))                       # the star moves, move by move: the orange star at the back, its home on top
+# The page's example of Step 2 from start to end, [(top, back)]: white, yellow, and twice the last four. White goes from the top to the
+# bottom, then to the left; each time as little is turned as can be.
+STAR_STORY = (("B", "L"), ("F", "L"), ("D", "L"), ("U", "L"))
+STAR_WHITE = (("U", "B"), ("U", "R"), ("F", "U"))          # white just opposite its own face, and no star in place
+
+
+def star_example(holds):
+    """[(before, after, top, back)] for the star moves in these holds, made backwards from the solved puzzle."""
+    undo = " ".join(m[:-1] if m.endswith("'") else m + "'" for m in reversed(STAR_ALG.split()))
+    after, out = START, []
+    for top, back in holds[::-1]:
+        before = run(in_hold(undo, top, back), after)
+        out.insert(0, (before, after, top, back))
+        after = before
+    return out
+
+
+def left_of(top, back):
+    """The side at the left in this hold."""
+    return FACE[tuple(-x for x in cross(AXIS[top], AXIS[OPP[back]]))]
+
+
+def check_star_example():
+    ex, cases, first = star_example(STAR_STORY), [], None
+    for before, after, top, back in ex:
+        st = star_places(before)
+        case, holds, safe = star_next(st, first)
+        assert (top, back) in holds and st[back] == top, (case, holds)          # each time the star at the back comes home
+        assert run(in_hold(STAR_ALG, top, back), before) == after and star_places(after)[top] == top
+        cases.append(case)
+        first = FIRST_STAR
+    assert cases == ["white", "opposite star", "none of four", "one of four"] and ex[-1][1] == START
+    assert all(a[1] == b[0] for a, b in zip(ex, ex[1:]))
+    assert left_of(*STAR_STORY[2]) == "B" and left_of(*STAR_STORY[3]) == "F"       # the last hold: half way round first
+    before, after, top, back = star_example(STAR_WHITE)[0]
+    case, holds, _ = star_next(star_places(before))
+    assert case == "white opposite" and (top, back) in holds and star_places(after)["B"] == "B"
+    before, after, top, back = star_example(STAR_DEMO)[0]
+    assert star_places(before)[back] == top == star_places(after)[top]
+    assert play(STAR_RUN) == run(STAR_ALG)                                   # the star moves end in the hold they began with
+
+
+def step1_chain():
+    """The example of Step 1 as the page shows it: [(state, next move or None)], from the first corner in its place at Down to all four."""
+    s, out = whole(step1_example()[0][0], lambda v: (v[2], v[1], -v[0])), []
+    for m in STEP1_MOVES.split():
+        out.append((s, m))
+        s = play(m, s)
+    assert s == step1_example()[-1][1]
+    return out + [(s, None)]
+
+
+def white_down():
+    """The solved puzzle with white at the bottom, red in front, green on the right: as Step 1 holds it."""
+    return whole(START, lambda v: (v[0], v[2], -v[1]))
+
+
+STEP1_EXAMPLE = (("R'", "ULF"), ("R", "URB"), ("R'", "ULF"))      # the second, third and fourth white corner: its move, and where it is before
+
+
+STEP1_MOVES = "y R' y R y R'"                              # the same, with the quarter turn of the whole puzzle before each
+
+
+def step1_example():
+    """The page's example of Step 1, [(before, after, move, place)] for the second, third and fourth corner. Before each the
+    corner just done is at the bottom front left. Made backwards from the solved corners, so all come in with white down."""
+    left = lambda v: (-v[2], v[1], v[0])                     # the whole puzzle a quarter: bottom front right -> front left  # noqa
+    back = lambda v: (v[2], v[1], -v[0])                     # noqa
+    after, out = whole(whole(white_down(), left), left), []
+    for m, place in STEP1_EXAMPLE[::-1]:
+        before = run(spelled(m[0] if m.endswith("'") else m + "'"), after)
+        out.insert(0, (before, after, m, place))
+        after = whole(before, back)
+    return out
+
+
+STEP1_HIDDEN = "y2 R y2 R"                                  # corner 2 is at the bottom back left: up to the top, then down as always
+
+
+def step1_hidden():
+    """Step 1's special case as a chain, as step1_chain: corner 1 at the bottom front left, corner 2 at the bottom back left."""
+    s = step1_example()[0][1]                                # 1 and 2 side by side
+    for m in ("R'", "y2", "R'", "y2"):                      # the undo, last move first
+        s = play(m, s)
+    out = []
+    for m in STEP1_HIDDEN.split():
+        out.append((s, m))
+        s = play(m, s)
+    return out + [(s, None)]
+
+
+def check_step1_hidden():
+    solved, chain = white_down(), step1_hidden()
+    one, two = (piece_at(solved, corner(c)) for c in ("DLF", "DRF"))
+    assert [(piece_at(chain[0][0], corner(a)), piece_at(chain[0][0], corner(b))) for a, b in (("DLF", "DLB"),)] == [(one, two)]
+    where = [next(cname(c) for c in CORNERS if piece_at(s, c) == two) for s, _ in chain]
+    assert [corner(w) for w in where] == [corner(w) for w in ("DLB", "DRF", "ULF", "URB", "DRF")], where
+    assert piece_at(chain[-1][0], corner("DLF")) == one
+
+
+def check_step1_example():
+    """Forwards, as the reader does it: turn the whole puzzle left, the simple cube says which corner comes next (the
+    neighbour at the right of the corner just done), it is where the page says, and the move brings it beside the last one."""
+    left = lambda v: (-v[2], v[1], v[0])                     # noqa
+    names = ("DRF", "DRB", "DLB", "DLF")                     # round the bottom, anticlockwise from above
+    done = white_down()
+    order = [piece_at(done, corner(n)) for n in ("DLF",) + names[:3]]                                     # the first is white-blue-red
+    ex = step1_example()
+    s = ex[0][0]
+    for k, (before, after, m, place) in enumerate(ex):
+        assert s == before
+        assert [piece_at(s, corner(n)) for n in ("DLF", "DLB", "DRB")[:k + 1]] == order[k::-1]              # those done, the last one in front
+        assert piece_at(s, corner(place)) == order[k + 1]
+        s = run(spelled(m), s)
+        assert s == after and piece_at(s, DRF) == order[k + 1]
+        assert all(s[(corner(n), DOWN)].split(".")[1] == WHITE for n in ("DLF", "DLB", "DRB")[:k + 1] + ("DRF",))
+        s = whole(s, left)
+    assert corners_placed(s)
+
+
+def check_letters():
+    for m, way in LETTER_STARS.items():
+        a, b, c = way.split()
+        assert star_moves(run(spelled(m))) == {a: b, b: c, c: a}, m
+    four, y2 = spelled(STARS_IN_LETTERS), HALF_ROUND
+    assert whole(run(four, whole(run(four), y2)), y2) == run(STAR_ALG)              # half way round between the two fours
+    assert star_moves(run(four)) == {"F": "U", "U": "F", "L": "R", "R": "L"}
+    assert [f for f in "FLRB" if star_places(play("y"))[f] == {"F": "R", "L": "F", "B": "L", "R": "B"}[f]] == list("FLRB")      # y: front to the left
+    assert play("y y") == play("y2") and star_places(play("y2"))["F"] == "B"
+    for seq, want in LETTER_LEAVES.items():
+        s = run(spelled(seq))
+        assert leaf_moves(s) == want, (seq, leaf_moves(s))
+        assert all(p[0] == corner("URF") for p in moved(s) if p[0] != "leaf"), seq                 # no star, and no corner but Right
+
+
+def leaves_done(s, c):
+    """Has the corner at place c its own three leaves, each in its right place, however it is twisted?"""
+    return all(s[("leaf", c, f)][5:] == s[(c, f)][7:] for f in faces_of(c))
+
+
+def step3(s, seen=None, pick=random.choice):
+    """Step 3 as Boaz wants it (30 December 2026, "3 target 2 source", "rotate only 5"): every leaf goes from Right to Front with
+    B' r B, a wrong leaf at its own corner first to Right with the same three, corners in the wrong order wait for the very end.
+    First the four bottom corners, then the last four. Gives the solved puzzle back and how many sequences it took."""
+    right_, front, seen, n = corner("URF"), corner("DLF"), seen if seen is not None else set(), 0
+    do = lambda m: run(spelled(m), s)                    # noqa: E731
+    at = lambda leaf: next(q for q in s if q[0] == "leaf" and s[q] == "leaf " + leaf)      # noqa: E731
+    place = lambda p: next(c for c in CORNERS if piece_at(s, c) == p)                          # noqa: E731
+    wrong = lambda c: [f for f in faces_of(c) if s[("leaf", c, f)][5:] != s[(c, f)][7:]]       # noqa: E731
+    mine = lambda c: {s[(c, f)][7:] for f in faces_of(c)}                                      # noqa: E731
+    waits = lambda c: len(wrong(c)) == 3 and {s[("leaf", c, f)][5:] for f in faces_of(c)} == mine(c)      # noqa: E731   one place round
+    bottom = {piece_at(s, c) for c in CORNERS if c[1] < 0}
+    for group in (bottom, {piece_at(s, c) for c in CORNERS} - bottom):
+        while True:
+            todo = [p for p in sorted(group) if wrong(place(p)) and not waits(place(p))]
+            if not todo:
+                break
+            me = pick(todo)
+            s = pick([t for t in (whole(s, q) for q in ROTATIONS) if piece_at(t, front) == me])
+            while wrong(front) and not waits(front):
+                n += 1
+                assert n < 80
+                done = {piece_at(s, c) for c in CORNERS if leaves_done(s, c)}
+                away = [f for f in wrong(front) if at(s[(front, f)][7:])[1] != front]
+                if away:                                     # a leaf that belongs here waits at another corner
+                    leaf = s[(front, pick(away))][7:]
+                    q = at(leaf)[1]
+                    assert dot(q, front) == -1, "the leaf waits at no diagonal corner"
+                    if q != right_:
+                        seen.add("3 round Front")
+                        s = next(t for t in (whole(s, k) for k in ROTATIONS if k(front) == front) if next(x for x in t if x[0] == "leaf" and t[x] == "leaf " + leaf)[1] == right_)
+                    if at(leaf)[2] != AXIS["F"]:
+                        seen.add("3 source twist")
+                        s = next(t for t in (do("r"), do("r'")) if t[("leaf", right_, AXIS["F"])] == "leaf " + leaf)
+                    if s[(front, AXIS["L"])][7:] != leaf:
+                        seen.add("3 target twist")
+                        s = next(t for t in (do("f"), do("f'")) if t[(front, AXIS["L"])][7:] == leaf)
+                    seen.add("3 fetch")
+                    keep = [s[("leaf", front, f)] for f in faces_of(front) if f != AXIS["L"]]
+                    s = do(ELEVATOR)
+                    assert s[("leaf", front, AXIS["L"])] == "leaf " + leaf and keep == [s[("leaf", front, f)] for f in faces_of(front) if f != AXIS["L"]]
+                else:                                        # all three are here, but two are swapped: one of them goes to Right first
+                    seen.add("3 two swapped")
+                    assert len(wrong(front)) == 2
+                    free = [t for t in (whole(s, k) for k in ROTATIONS if k(front) == front) if not leaves_done(t, right_)]
+                    assert free, "no unfinished corner to work with"
+                    s = pick(free)
+                    leaf = s[("leaf", front, pick(wrong(front)))]
+                    while s[("leaf", front, AXIS["L"])] != leaf:
+                        s = do("f")
+                    s = do(ELEVATOR)
+                    assert at(leaf[5:])[1] == right_
+                assert done <= {piece_at(s, c) for c in CORNERS if leaves_done(s, c)}, "a finished corner was mixed up"
+    for me in sorted(piece_at(s, c) for c in CORNERS if not leaves_done(s, c)):
+        assert waits(place(me))
+        s = next(t for t in (whole(s, q) for q in ROTATIONS) if piece_at(t, right_) == me)
+        before, n = s, n + 1
+        ways = [m for m in (LAST, LAST_BACK) if leaves_done(run(spelled(m), before), right_)]
+        assert len(ways) == 1
+        seen.add("3 last clockwise twists" if "'" not in ways[0].split()[1] else "3 last anticlockwise twists")
+        s = do(ways[0])
+        assert all(s[q] == v for q, v in before.items() if q[0] != right_ and q[1] != right_)
+    assert all(leaves_done(s, c) for c in CORNERS)
+    return s, n
+
+
+def check_step3(n=400, seed=11):
+    """Whole puzzles solved with the rules of Step 3 alone."""
+    state, most, seen = random.getstate(), 0, set()
+    random.seed(seed)
+    small = [cname(c).lower() for c in CORNERS]
+    for _ in range(n):                                       # the corners and stars in place, the leaves mixed as only elevators and twists can
+        s = START
+        for _ in range(30):
+            top, back = random.choice([(t, b) for t in AXIS for b in AXIS if b not in (t, OPP[t])])
+            s = run(random.choice(small) + " " + in_hold("ULB' urf ULB", top, back), s)
+        s, k = step3(s, seen)
+        most = max(most, k)
+    random.setstate(state)
+    return most, sorted(seen)
+
+
+def check_ring():
+    """Step 1's introduction: with white at the bottom the side colours always come in the order RING, anticlockwise seen
+    from above, and each white corner, however it is twisted, has white and, anticlockwise from white as you look at the
+    corner, the later of its two ring colours: so the next corner is the one with white and that colour."""
+    held = whole(START, lambda v: (v[0], v[2], -v[1]))
+    assert held[(DOWN, DOWN)] == "star " + WHITE
+    sides = [held[(AXIS[f], AXIS[f])].split()[1] for f in "FRBL"]                       # anticlockwise from above
+    k = sides.index(RING[0])
+    assert tuple(sides[k:] + sides[:k]) == RING
+    for i, name in enumerate(("DRF", "DRB", "DLB", "DLF")):
+        for clicks in range(3):
+            s = run(" ".join([name.lower()] * clicks), held)
+            assert set(piece_at(s, corner(name))) == {WHITE, sides[i], sides[(i + 1) % 4]}
+            assert next_colour(s, corner(name)) == sides[(i + 1) % 4]
+
+
 def main():
     assert len(START) == 8 * 3 + 6 + 24
     names = [cname(p) for p in CORNERS]
@@ -735,6 +1139,25 @@ def main():
     check_leaves()
     check_elevator_ring()
     print("ok  one elevator moves three leaves in a ring: sent leaf -> target, target's wrong leaf -> the gap leaf's place, gap leaf -> the sent leaf's place")
+    check_letters()
+    most, seen = check_step3(100)
+    print(f"ok  Step 3 (every leaf from Right to Front): 100 mixed puzzles solved with its rules alone, at most {most} sequences; met: {len(seen)} cases")
+    print("ok  the letters R L B F r f: where each turn sends the stars, and every sequence of the page written with them")
+    check_ring()
+    print("ok  Step 1's introduction: round white the side colours always come in one order, and a white corner names the next")
+    most = check_star_rule()
+    assert most == {"first": 1, "second": 1, "last": 2, "all": 4}, most
+    print("ok  Step 2's rule (a first star, its opposite, the last four): all 360 arrangements, whatever the reader chooses; the star moves")
+    print("    at most once, once and twice; a safe star never moves; of the last four 0, 1 or 4 are in place, never 2 or 3")
+    check_star_example()
+    step1_chain()
+    check_step1_hidden()
+    print("ok  Step 2's example, Step 1's hidden corner 2 (y2 R y2 R), and Step 1's as one chain of moves with y")
+    check_step1_example()
+    print("ok  Step 1's example: three corners, one after the other, each found and brought in as the page shows it")
+    n, white = check_white_then_yellow()
+    print(f"ok  Step 1: whenever the four corners of one side are right, the other four are too: true for all {n} arrangements the")
+    print(f"    turns can make of the corners ({white} of them have the four white corners right)")
     check_corners_from_skewb()
     same = check_star_face()
     print(f"ok  a star's face: the 4 corners around a face have exactly one colour in common, that face's, however")

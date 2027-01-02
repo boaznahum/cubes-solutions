@@ -13,14 +13,14 @@ import { sentences } from '../build/voice_list.mjs';
 import { broken } from './rules.mjs';
 const { cases } = readPage(fs.readFileSync(new URL('../../../guides/beginner-3x3/index.html', import.meta.url), 'utf8')), WAYS = { beginner: simple(cases), advanced: cases };
 const N = +(process.argv[2] || 60), show = process.argv[3], bad = {}, used = new Set(), all = new Set(sentences(cases)), sounds = all, wrong = t => { bad[t] = (bad[t] || 0) + 1; };
-const crosses = [];
+const crosses = []; let rows = 0;
 // The arrows: does the algorithm do what they show? And has each algorithm of these cases its arrows, before its first turn?
-const ARROWS = 'middle-in middle-out cross-up swap sides places places-none twist'.split(' '), arrowed = {};
+const ARROWS = 'corner-in corner-out middle-in middle-out cross-up swap sides places places-none twist'.split(' '), arrowed = {};
 const near = (p, at) => [...at].some(f => Math.hypot(...PLACE[square(at, f)].map((v, i) => v + SPIN[square(at, f)][i] * .6 - p[i])) < 1), centre = p => 'UFR'.split('').find(f => Math.hypot(...PLACE[f + 22].map((v, i) => v * 1.6 - p[i])) < .2);
 function arrows(steps, way) {
   steps.forEach((s, i) => {
     const has = s.acts.filter(a => a.arrows), row = s.rule && ARROWS.includes(s.rule.case) && s.sequence && s.sequence.length > 1 && s.turn.length && !(s.at > 0), again = s.rule && s.rule.case === 'twist' && !/^1 of/.test(s.sum), whole = s.turn.filter(m => /[xyz]/.test(m)).length;
-    const brings = 'cross corners middle up sides'.split(' ').includes(s.stage) && s.turn.length === 1 && !whole && !(s.at >= 0);      // one turn that brings something to where it must be
+    const brings = 'cross corners middle up sides twist'.split(' ').includes(s.stage) && (s.turn.length === 1 || s.name === 'The next corner') && !whole && !(s.at >= 0) && s.name !== 'The last turn';      // one turn that brings something to where it must be
     if (has.length !== whole + (row && !again || brings ? 1 : 0)) return wrong(`${way}: ${has.length} acts with arrows in ${s.stage} ${s.rule && s.rule.case}: ${s.title}`);
     for (const act of has) {
       const k = s.acts.indexOf(act), next = s.acts.slice(k).find(a => a.move), was = s.cube.copy().turn(s.acts.slice(0, k).filter(a => a.move).map(a => a.move).join(' ')), now = was.copy(), layer = act.arrows[0][0] === 'layer', times = s.rule && s.rule.case === 'twist' ? s.rule.parts.length : 1;
@@ -29,16 +29,20 @@ function arrows(steps, way) {
       const top = was.see('U', 'U'), goes = (a, b) => was.piece(a) === now.piece(b), outlines = s.acts.slice(0, k + 1).filter(a => a.marks).pop()?.marks || s.before;
       for (const [kind, a, ...b] of act.arrows) {
         const true_ = { swap: () => goes(a, b[0]) && goes(b[0], a), round: () => [a, ...b].every((x, k, l) => goes(x, l[(k + 1) % l.length])), in: () => goes('UF', a > 0 ? 'FR' : 'FL') && now.see(a > 0 ? 'FR' : 'FL', 'F') === was.see('UF', 'F'), pop: () => goes('FR', 'UB'),
-          layer: () => { const l = drawn([['layer', a, b[0]]])[0].pts, first = l[0], end = l[l.length - 1], double = a.endsWith('2');      // its two ends: is the end where the piece (or the face) goes, and the start where it was? (A row of D, L or B begins where it is first seen.)
+          layer: () => { const l = drawn([['layer', a, ...b]])[0].pts, first = l[0], end = l[l.length - 1], double = a.endsWith('2');      // its two ends: is the end where the piece (or the face) goes, and the start where it was? (A row of D, L or B begins where it is first seen.)
             const turn = l.slice(1).reduce((t, p, k) => { const [x, y] = [0, 1, 2].filter(i => i !== spec(a)[0]), d = Math.atan2(p[y], p[x]) - Math.atan2(l[k][y], l[k][x]); return t + Math.atan2(Math.sin(d), Math.cos(d)); }, 0) * (spec(a)[0] === 1 ? -1 : 1);      // the way round is the way of the turn on the screen
-            if (a !== next.move || Math.sign(turn) !== Math.sign(quarters(a))) return false;
+            if (a !== next.move || b[0] && Math.sign(turn) !== Math.sign(quarters(a))) return false;
             if (!b[0]) { const [, face, to] = /(?:the (right|back|left) face|white|yellow|blue|green|red|orange) comes to the (front|top)/.exec(act.say) || [], t = { front: 'F', top: 'U' }[to];      // it ends where the sentence says that the face comes to, and that face really comes there
-              return !!t && centre(end) === t && now.see(t, t) === (face ? was.see(face[0].toUpperCase(), face[0].toUpperCase()) : was.see('D', 'D')); }
-            const to = movedTo(b[0], a); return goes(b[0], to) && near(end, to) && (near(first, b[0]) || 'DLB'.includes(a[0])) && (outlines.some(m => m.at === b[0]) || s.stage === 'up' && !outlines.length || s.stage === 'cross' && a[0] === 'U'); },
-          roll: () => was.see(a, b[0]) === top && now.see(a, 'U') === top, drop: () => was.see(a, 'U') === top && now.see(a, 'U') !== top }[kind]();
+              const i = spec(a)[0], [x, y] = [[1, 2], [2, 0], [0, 1]][i], round = l.slice(1).reduce((s, p, k) => s + Math.sign(l[k][x] * p[y] - l[k][y] * p[x]), 0), up = end[x] + end[y] > 1;      // the ring (#260): about the axis of the turn, its way, its head where the reader looks
+              return !!t && Math.sign(round) === Math.sign(quarters(a)) && Math.abs(end[i]) > 1.6 && up && now.see(t, t) === (face ? was.see(face[0].toUpperCase(), face[0].toUpperCase()) : was.see('D', 'D')); }
+            let to = b[0]; for (let i = 0; i < (b[1] || 1); i++) to = movedTo(to, a); if (b[1]) { if (s.turn.length !== b[1] || s.turn.some(m => m !== a) || s.after.piece(to) !== was.piece(b[0])) return false; } else if (!goes(b[0], to)) return false; if (s.stage === 'twist' && to !== 'UFR') return false; return true && near(end, to) && (near(first, b[0]) || 'DLB'.includes(a[0])) && (outlines.some(m => m.at === b[0]) || s.stage === 'up' && !outlines.length || s.stage === 'cross' && a[0] === 'U'); },
+          rise: () => goes('DFR', 'UFR') && was.see('DFR', a) === top && now.see('UFR', 'U') === top && near(drawn([['rise', a]])[0].pts[0], 'DFR') && near(drawn([['rise', a]])[0].pts.at(-1), 'UFR'), tip: () => goes('DFR', 'DFR') && was.see('DFR', 'D') === top && now.see('DFR', 'R') === top, down: () => goes(a, b[0]) && outlines.some(m => m.at === a) && a[0] === 'U' && b[0][0] === 'D',
+          roll: () => was.see(a, b[0]) === top && now.see(a, 'U') === top, go: () => a !== b[1] && goes(a, b[1]) && was.see(a, b[0]) === top && now.see(b[1], b[2]) === top && !!drawn([['go', a, ...b]])[0].over === ((b[0] === 'U') !== (b[2] === 'U')) && outlines.some(m => m.at === a && m.colour === 'orange') }[kind]();
         if (!true_) wrong(`${way}: the arrow ${kind} ${a} ${b} is not what ${layer ? next.move : s.sequence.join(' ')} does`);
       }
-      if (s.rule && s.rule.case === 'cross-up' && !layer && act.arrows.length !== 2) wrong('the yellow cross: not two arrows');
+      if (s.rule && s.rule.case === 'cross-up' && !layer && (act.arrows.length !== 3 || ['UF', 'UR', 'UB', 'UL'].filter(at => was.piece(at) !== now.piece(at)).some(at => !act.arrows.some(x => x[1] === at)))) wrong('the yellow cross: not an arrow for each of the three edges that move');
+      if (way === 'beginner' && s.rule && s.rule.case === 'cross-up' && !layer && s.sequence.join(' ') !== "F U R U' R' F'") wrong('the yellow cross in Beginner: another row than F U R U\' R\' F\' (#278)');
+      if (s.rule && s.rule.case === 'cross-up' && !layer && drawn(act.arrows).filter(a => a.over).length !== 2) wrong('the yellow cross: not two edges that turn over');
       const key = layer ? `${way} ${act.arrows[0][2] ? s.stage : 'the whole cube'} layer` : `${way} ${s.rule.case} ${act.arrows.map(a => a.join('-')).join(' ')}`; arrowed[key] = (arrowed[key] || 0) + 1;
     }
   });
@@ -61,6 +65,12 @@ for (let n = 0; n < N; n++) {
   if (n % 3 === 2) { const s = script(held(cube), cases, 'advanced'), i = rnd(s.length); cube = s[i].cube; }
   for (const way of Object.keys(WAYS)) {
     const steps = script(held(cube), WAYS[way], way), end = steps[steps.length - 1];
+    // all moves of a row on one page, and what they will do is said before the first of them (#259); only Step 1 goes turn by turn
+    for (const s of steps) if (s.rule && ARROWS.includes(s.rule.case) && s.sequence?.length > 1 && s.turn.length) {
+      rows++; const first = s.acts.findIndex(a => a.move), last = s.acts.findLastIndex(a => a.move), own = s.turn.filter(m => !/^[xyz]/.test(m)).join(' ');
+      if (!s.together || !own.endsWith(s.sequence.join(' '))) wrong(`${way}: a row in pieces in ${s.stage} ${s.rule.case}: ${s.turn.join(' ')} of ${s.sequence.join(' ')}`);
+      if (s.acts.slice(first, last).some(a => typeof a === 'string' || a.marks || a.say && !a.move)) wrong(`${way}: words between the moves of a row in ${s.stage} ${s.rule.case}`);
+    }
     for (const t of broken(steps)) wrong(`${way}: ${t}`);
     arrows(steps, way);
     if (n % 3 !== 2) crosses.push(steps.filter(s => s.stage === 'cross').flatMap(s => s.turn).filter(m => m[0] !== 'y').length);
@@ -114,6 +124,7 @@ console.log(`${begun} cubes with a cross or a layer done already, in every colou
 for (const w of Object.keys(WAYS)) console.log(`${w}: for one cube ${total[w].map(v => Math.round(v / N)).join(' / ')} steps / times Next / turns`);
 console.log(`the white cross of a random cube: ${(crosses.reduce((a, b) => a + b) / crosses.length).toFixed(1)} turns, at most ${Math.max(...crosses)}`);
 if (Math.max(...crosses) > 25) wrong('the white cross needs too many turns');
+console.log(`${rows} rows of moves, each on one page`); if (!rows) wrong('no row of moves was looked at');
 console.log(`arrows, all true: ${Object.entries(arrowed).map(([k, v]) => `${k}: ${v}`).join(', ')}`);
 console.log(`${all.size} sentences with a sound file, ${[...all].filter(t => !used.has(t)).length} not used by these cubes: ${[...all].filter(t => !used.has(t)).slice(0, 12).join(' ')}`);
 console.log(Object.keys(bad).length ? Object.entries(bad).map(([t, n]) => `WRONG ${n} times: ${t}`).join('\n') : 'all right');

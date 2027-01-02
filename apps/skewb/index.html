@@ -30,13 +30,20 @@ button, :where(#ways) label { font: inherit; border: 1px solid var(--line); back
 /* the version, in the first line beside the link that every screen has (#128): no line and no height of its own */
 #menuBtn { width: 44px; height: 44px; margin: -.5rem 0; margin-inline-start: -10px; padding: 0; border: 0; background: none; color: var(--accent); display: inline-grid; place-items: center; vertical-align: middle; }
 .home { white-space: nowrap; display: inline-flex; align-items: center; position: relative; } #version { margin-inline-start: 0; font-size: .68rem; line-height: 1; color: var(--muted); pointer-events: none; }
+#helpBtn { width: 40px; height: 44px; min-height: 48px; margin: -.5rem 0; margin-inline-end: 2px; padding: 0; border: 0; background: none; display: inline-grid; place-items: center; } #helpBtn i { display: grid; place-items: center; box-sizing: border-box; width: 26px; height: 26px; padding-top: 1px; border-radius: 50%; background: #0b8457; color: #fff; font: 700 17px/1 system-ui, sans-serif; }
+.guiding #helpBtn { position: relative; } @media (max-width: 374px) { .guiding #menuBtn { width: 34px; margin-inline-start: -6px; } .guiding #helpBtn { width: 28px; } .guiding #helpBtn i { width: 24px; height: 24px; font-size: 16px; } .guiding #helpBtn::after { content: ""; position: absolute; inset: 0; inset-inline-end: -22px; } }      /* four links beside it: closer together, and the version stays (#98, #128). A tap on the version is a tap on the "?" */
+/* the logo (#214): at the top left, also in Hebrew; not where "I'm lost" stands: no room on a small phone. Tested by ../shared/test/logo.cjs */
+#logo { flex: none; width: 28px; height: 28px; margin-right: 12px; } .crumb > .home { margin-inline-end: auto; } [dir=rtl] #logo { order: 9; margin-right: 4px; } .crumb:has(> #tools:not([hidden])) > #logo { display: none; }
 .notice { color: #c0261f; font-weight: 600; }
 @media (prefers-color-scheme: dark) { .notice { color: #ff8b85; } }
 .early { animation: early 1s ease-in-out infinite alternate; } @keyframes early { to { opacity: .4; } }
 #thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; margin: 1rem 0; }
-#thumbs button { padding: 0; overflow: hidden; border-width: 3px; aspect-ratio: 3/4; position: relative; }
-#thumbs i { border: 2px dashed var(--line); border-radius: 10px; aspect-ratio: 3/4; }
-#thumbs button.bad { border-color: #d8312c; }
+#thumbs > div { border: 3px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--card); min-width: 0; }
+#thumbs > div > button { display: block; width: 100%; padding: 0; border: 0; border-radius: 0; overflow: hidden; aspect-ratio: 1; position: relative; }
+/* under each photo: its number, and beside it the trash, big enough for a finger (#209) */
+#thumbs > div > div { display: flex; align-items: center; justify-content: space-between; padding-inline-start: .6rem; } #thumbs b { font-size: 1.4rem; line-height: 1; } #thumbs .link { width: 48px; height: 44px; min-height: 44px; padding: 0; display: grid; place-items: center; } #thumbs svg { width: 1.6rem; height: 1.6rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#thumbs i { border: 2px dashed var(--line); border-radius: 10px; aspect-ratio: 5/7; }
+#thumbs .bad { border-color: #d8312c; }
 #thumbs canvas { width: 100%; height: 100%; object-fit: cover; display: block; }
 #thumbs span { position: absolute; inset: auto 0 0 0; background: rgba(0,0,0,.7); color: #fff; font-size: .8rem; padding: .25rem; }
 #problem, #warn { color: #c0261f; font-weight: 600; }
@@ -64,7 +71,7 @@ button, :where(#ways) label { font: inherit; border: 1px solid var(--line); back
 #safe { color: var(--muted); font-size: .85rem; line-height: 1.45; margin: 1rem 0 0; }
 @media not (pointer: coarse) { #camera { display: none; } }      /* a computer has no camera to open: there the button would be the same as the other one */
 #mine { width: 100%; margin-top: .6rem; }
-.top { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: .8rem; padding: .4rem 0; background: var(--bg); } .top button { flex: none; min-height: 44px; padding: .4rem 1rem; } #library .top h2 { margin: 0; min-width: 0; }      /* Back above a long list, and it stays there while the list moves (issue 204) */
+.top { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: .8rem; padding: .4rem 0; background: var(--bg); } .top button { flex: none; min-height: 44px; padding: .4rem 1rem; } .top h2 { margin: 0; min-width: 0; }      /* Back above a long list, and it stays there while the list moves (issue 204) */
 .list { display: grid; gap: .6rem; margin: 1rem 0; } .pick { display: flex; gap: .8rem; align-items: center; text-align: start; padding: .5rem .7rem; }
 .pick canvas { width: 84px; flex: none; } .pick span { display: block; min-width: 0; overflow-wrap: anywhere; } .pick span span { color: var(--muted); font-size: .9rem; }
 .own { display: flex; align-items: center; gap: .3rem; } .own .pick { flex: 1; min-width: 0; } .own .link { flex: none; width: 44px; padding: 0; display: grid; place-items: center; } .own svg { width: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -88,8 +95,6 @@ h2 .now { color: var(--accent); } h2 .seq { opacity: .4; }
 #rolled { height: 4.05em; margin: .1rem 0; font-size: 1.1rem; line-height: 1.35; } #rolled p { margin: 0; } #rolled:not(.off) #subtitle { height: 100%; } #rolled:not(.off) .old { display: none; }
 /* the voice is off: the sentences roll from the bottom up in the same place, the newest dark, the older ones pale; an empty box above them, so that the first one comes from below too */
 #rolled.off { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; } #rolled.off::-webkit-scrollbar { display: none; } #rolled.off::before { content: ''; display: block; height: 100%; } #rolled .old { color: var(--muted); opacity: .75; }
-/* slow, normal, fast: in the free corner beside the cube, so that nothing moves when they come */
-#cubebox { position: relative; } #pace { position: absolute; bottom: 0; inset-inline-start: 0; display: grid; width: 62px; } #pace button { padding: 0; min-height: 34px; font-size: .8rem; border-radius: 0; } #pace button + button { border-top: 0; } #pace button:first-child { border-radius: 10px 10px 0 0; } #pace button:last-child { border-radius: 0 0 10px 10px; } #pace [aria-pressed=true] { background: var(--fg); color: var(--bg); }
 #bar button:disabled { cursor: default; }
 .go:disabled { background: var(--line); border-color: var(--line); color: var(--muted); cursor: default; }
 #next.calls { animation: calls 1.4s ease-in-out 3; } @keyframes calls { 50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent) 35%, transparent); } }
@@ -103,8 +108,18 @@ h2 .now { color: var(--accent); } h2 .seq { opacity: .4; }
 @media (max-height: 560px) { #rolled { font-size: 1rem; } #guide h2 { height: 2.3rem; line-height: 2.3rem; } #where { margin-top: .1rem; } #stage #bar { padding: .3rem 0; } }
 @media (max-width: 374px) and (min-height: 561px) { #rolled { font-size: 1.02rem; } } @media (max-width: 350px) { #rolled { font-size: .95rem; } #guide h2 { font-size: 1.3rem; } }      /* three rows are enough for the longest sentence, and a title is whole (#178) */
 /* a phone on its side: the cube on the left, the rest on the right */
+:is(#lost, #corners) h2 { border: 0; margin: 0; padding: 0; font-size: 1.15rem; line-height: 1.3; } #lost .row button { padding: .35rem .5rem; line-height: 1.2; }      /* with Back (#231) the buttons are still on the screen */
 @media (max-height: 480px) and (min-width: 560px) {
   main.guiding { max-width: 900px; }
+  /* before the guiding (#263): the two texts side by side, the ways in one row, the photos in one row */
+  main:has(> :is(#photos, #check, #which, #corners, #lost):not([hidden])) { max-width: 900px; } main:has(> #photos:not([hidden])) #name { font-size: 1.3rem; margin: .2rem 0 .3rem; } main:has(> #corners:not([hidden])) #name { display: none; }
+  #photos:not([hidden]) { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1rem; } #photos > * { grid-column: 1 / 3; } #photos > .lead { grid-column: 1; } #photos > .lead + p { grid-column: 2; } #photos > :is(.lead, .lead + p) { margin: 0 0 .5rem; font-size: .93rem; line-height: 1.35; } #ways > * { min-height: 54px; } #mine, #goOn { margin-top: .5rem; } #thumbs { grid-template-columns: repeat(6, 1fr); margin: .6rem 0; }
+  /* "Which one is your cube?": Back beside the heading, the pictures in one row */
+  #cubes { grid-template-columns: repeat(6, minmax(0, 1fr)); } #cubes canvas { max-width: min(100%, calc(50svh - 5rem)); } #which p { margin: .2rem 0; }
+  #which:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; align-items: center; } #which > * { grid-column: 1 / 3; } #which > h2 { grid-area: 1 / 1; } #which > .row { grid-area: 1 / 2; margin: 0; } #which > #cubes { margin: .4rem 0; }
+  /* "Is this your cube?", the four dots, "Does your cube look like this?": the picture on the left, the rest on the right */
+  :is(#check, #corners, #lost):not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); grid-template-rows: repeat(6, auto) 1fr; column-gap: 1rem; align-content: start; } :is(#check, #corners, #lost) > * { grid-column: 2; } :is(#check > .cube, #lost > .cube, #corners > #bigbox) { grid-area: 1 / 1 / 8 / 2; align-self: start; justify-self: center; }
+  :is(#check, #lost) > .cube { max-width: min(100%, calc(100svh - 4rem)); } #corners #big { width: auto; max-width: 100%; max-height: calc(100svh - 4rem); } #lost p { font-size: .92rem; line-height: 1.3; } :is(#lost, #check) .row { margin: .3rem 0; }
   #stage { display: grid; min-height: 0; grid-template: auto auto auto auto minmax(0, 1fr) auto / minmax(0, 1fr) minmax(0, 1.2fr); column-gap: 1rem; }
   #stage > * { grid-column: 2; } #stage > #cubebox { grid-column: 1; grid-row: 1 / -1; } #stage > #bar { grid-row: 6; } #stage > #bar :is(#first, #back, #pause, #fast, #skip) { width: clamp(2.75rem, 6vw, 3.5rem); }
 }
@@ -117,7 +132,7 @@ early.id = ''; early.before = history.state && history.state.tap || ''; document
 </head>
 <body>
 <main>
-  <div class="crumb"><span class="home"><button id="menuBtn" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><span id="version"></span></span><button class="link" id="lang" data-own>עברית</button><span id="tools" hidden><button class="link" id="lostBtn">I'm lost</button><button class="link" id="again">Start again</button><button class="link" id="restart">New Skewb</button></span></div>
+  <div class="crumb"><img id="logo" src="../../guides/assets/logo/logo-round-96.png" width="28" height="28" alt=""><span class="home"><button id="menuBtn" type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button id="helpBtn" type="button"><i>?</i></button><span id="version"></span></span><button class="link" id="lang" data-own>עברית</button><span id="tools" hidden><button class="link" id="lostBtn">I'm lost</button><button class="link" id="again">Start again</button><button class="link" id="out">Back</button><button class="link" id="restart">Home</button></span></div>
   <h1 id="name">Skewb: guided</h1>
   <p class="notice" id="notice" hidden></p>
 
@@ -148,10 +163,9 @@ early.id = ''; early.before = history.state && history.state.tap || ''; document
   </section>
 
   <section id="bank" hidden>
-    <h2>Choose a Skewb</h2>
+    <div class="top"><button id="bankBack">Back</button><h2>Choose a Skewb</h2></div>
     <p>From the last step alone to a whole Skewb.</p>
     <div id="list" class="list"></div>
-    <div class="row"><button id="bankBack">Back</button></div>
   </section>
 
   <section id="mix" hidden>
@@ -167,7 +181,7 @@ early.id = ''; early.before = history.state && history.state.tap || ''; document
   <section id="hand" hidden></section>
 
   <section id="corners" hidden>
-    <h2>Put the four dots on the corners of the face</h2>
+    <div class="top"><button id="cornersBack">Back</button><h2>Put the four dots on the corners of the face</h2></div>
     <div id="bigbox"><canvas id="big"></canvas><canvas id="lens" width="240" height="240" hidden aria-hidden="true"></canvas></div>
     <div class="row"><button id="remove">Remove photo</button><button id="cornersOk" class="go">Done</button></div>
   </section>
@@ -189,7 +203,7 @@ early.id = ''; early.before = history.state && history.state.tap || ''; document
   </section>
 
   <section id="lost" hidden>
-    <h2>Does your Skewb look like this?</h2>
+    <div class="top"><button id="lostBack">Back</button><h2>Does your Skewb look like this?</h2></div>
     <p id="lostHold"></p>
     <canvas id="lostCube" class="cube" role="img" aria-label="How your Skewb should look, from the front and right, the hidden faces next to it"></canvas>
     <p id="lostWhen" aria-live="polite"></p>
@@ -206,7 +220,7 @@ early.id = ''; early.before = history.state && history.state.tap || ''; document
     <h2 id="title" aria-live="polite"></h2>
     <p id="part"></p>
     <div id="rolled"><p id="subtitle"></p></div>
-    <div id="cubebox"><div id="pace" role="group" aria-label="How fast" hidden><button data-pace="slow">Slow</button><button data-pace="normal">Normal</button><button data-pace="fast">Fast</button></div><canvas id="cube" class="cube" role="img" aria-label="Your Skewb now, from the front and right, the hidden faces next to it"></canvas></div>
+    <div id="cubebox"><div id="pace" data-own></div><canvas id="cube" class="cube" role="img" aria-label="Your Skewb now, from the front and right, the hidden faces next to it"></canvas></div>
     <nav class="row" id="bar"><button id="first"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5.5v13l-7-6.5zM12.5 5.5v13l-7-6.5zM3 5.5h2v13H3z"/></svg></button><button id="back" aria-label="Back"><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button id="pause" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button><button id="next" class="go" aria-label="Next"><span>Next</span><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button><button id="fast" aria-label="Fast forward"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l7 7-7 7M13 5l7 7-7 7"/></svg></button><button id="skip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5v13l7-6.5zM11.5 5.5v13l7-6.5zM19 5.5h2v13h-2z"/></svg></button></nav>
     </div>
     <p class="quiet" id="more"></p>

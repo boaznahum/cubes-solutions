@@ -1,7 +1,7 @@
 """Make the 3x3 beginner guide's black-and-white cheat sheet: its pictures (img/bw/) and the page (cheat-sheet-bw.html).
 
 Boaz, 2026-12-25: one page (two at most), small and packed like the bandaged 5x5's. He prints in black and white: no
-colours, a colour is its letter, light grey is what doesn't matter (HOW-TO-MAKE-A-GUIDE.md, section 5). One picture for
+colours, a colour is its letter, light grey is what doesn't matter (how-to-create-a-cube/HOW-TO-MAKE-A-GUIDE.md, section 5). One picture for
 each case, before the moves, with an arrow to where the piece goes (the empty thick frame); mirrors have their own.
 
 The moves are model.py's, and every picture is checked: the moves really bring the piece to the frame.
@@ -17,11 +17,13 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 GUIDE = os.path.abspath(os.path.join(HERE, "..", "..", "guides", "beginner-3x3"))
 sys.path.insert(0, GUIDE)
+sys.path.append(os.path.join(HERE, ".."))
+import contact  # noqa: E402
 import figures as F  # noqa: E402
 import model as M  # noqa: E402
 
 OUT = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else GUIDE
-VERSION = "1226bw2"                 # in the page's picture links: a new one when the pictures change
+VERSION = "0101bw4"                 # in the page's picture links: a new one when the pictures change
 S = 30                              # one sticker, in the pictures' own units
 FAR = 3.05                          # how far out a hidden face floats
 SHADE = {(0, 1, 0): "#f3f3f3", (0, 0, 1): "#e6e6e6", (1, 0, 0): "#d9d9d9"}
@@ -53,8 +55,8 @@ class Pic:
         self.box += [(x - .3 * size * S * len(s), y - .5 * size * S), (x + .3 * size * S * len(s), y + .5 * size * S)]
         self.over.append(f'<text x="{x:.0f}" y="{y + .35 * size * S:.0f}" font-size="{size * S:.0f}" class="w">{s}</text>')
 
-    def arrow(self, a, b, bend, cut=(.5, .3)):
-        """From a to b, bowed by `bend` stickers to the left of a -> b; it starts and ends `cut` stickers off."""
+    def arrow(self, a, b, bend, cut=(.5, .3), fine=False):
+        """From a to b, bowed by `bend` stickers to the left of a -> b; it starts and ends `cut` stickers off. fine: thin and whole, for several in one picture."""
         (x0, y0), (x1, y1) = a, b
         dx, dy = x1 - x0, y1 - y0
         ln = math.hypot(dx, dy)
@@ -64,10 +66,10 @@ class Pic:
             dl = math.hypot(qx - x, qy - y)
             ends.append((x + (qx - x) * k * S / dl, y + (qy - y) * k * S / dl))
         (x0, y0), (x1, y1) = ends
-        h, t = 17, math.atan2(y1 - qy, x1 - qx)
+        h, t = 13 if fine else 17, math.atan2(y1 - qy, x1 - qx)
         side = " ".join(f"{x1 - h * math.cos(t + k):.1f},{y1 - h * math.sin(t + k):.1f}" for k in (-.45, .45))
         path = f'<path d="M{x0:.1f},{y0:.1f} Q{qx:.1f},{qy:.1f} {x1 - .75 * h * math.cos(t):.1f},{y1 - .75 * h * math.sin(t):.1f}" fill="none" '
-        self.over.append(path + 'stroke="#fff" stroke-width="8"/>' + path + 'stroke="#000" stroke-width="4" stroke-dasharray="9 4.5"/>'
+        self.over.append(path + f'stroke="#fff" stroke-width="{6 if fine else 8}"/>' + path + ('stroke="#000" stroke-width="2.6"/>' if fine else 'stroke="#000" stroke-width="4" stroke-dasharray="9 4.5"/>')
                          + f'<polygon points="{x1:.1f},{y1:.1f} {side}" fill="#000" stroke="#fff" stroke-width="1.5"/>')
         for k in range(11):                                  # the bow, for the paper's size
             t = k / 10
@@ -266,15 +268,30 @@ def step3():
 # ---- step 4: from above
 def step4a():
     out = []
-    for name, title, up, seq, words in (("line", "Line, left to right", {"UL", "UR"}, M.FRU, M.FRU), ("l", "L, left and back", {"UL", "UB"}, M.FUR, M.FUR),
-                                        ("dot", "Dot", set(), M.FUR + " U " + M.FRU, "")):
-        st = next(st for st in F.ll_states() if F.shape(st) == up and len(F.shape(M.run(seq, st))) == 4)
+    seq = M.FUR                                              # the Beginner way: the same every time, dot -> line -> L -> cross
+    st = next(st for st in F.ll_states() if not F.shape(st) and len(F.shape(M.run(f"{seq} U {seq} {seq}", st))) == 4)
+    for name, title, turn, up in (("dot", "Dot", "", set()), ("line", "Line, left to right", seq + " U", {"UL", "UR"}),
+                                  ("l", "L, left and back", seq, {"UL", "UB"})):
+        st = M.run(turn, st)
+        assert F.shape(st) == up
         p = Top(st)
         p.show(UP, UP)
+        end, ways = M.run(seq, st), F.moved_edges(st, seq)
+        yellow = lambda s, at: next(n for n in M.normals(at) if M.col(s, at, n) == "yellow")
         for k in CROSS:
-            p.show(M.pos(k), next(n for n in M.normals(M.pos(k)) if M.col(st, M.pos(k), n) == "yellow"))
+            p.show(M.pos(k), yellow(st, M.pos(k)), bold=M.pos(k) in ways)
+        signs = []
+        for a, b in ways.items():                            # from where the yellow is to where it ends (#277)
+            near = .3 * S if a[0] * b[0] + a[2] * b[2] == 0 else 0     # neighbours: a little towards the other one
+            (x0, y0), (x1, y1) = ([q + near * c for q, c in zip(p.at(i, yellow(s, i)), (j[0], j[2]))] for s, i, j in ((st, a, b), (end, b, a)))
+            out_ = (y1 - y0) * -x0 - (x1 - x0) * -y0          # > 0: the centre is on the left
+            bow = math.copysign(.3, -out_) if abs(out_) > 1 else .62
+            if yellow(st, a)[1] != yellow(end, b)[1]:        # it turns over
+                signs.append(F.turn_sign((x0, y0), (x1, y1), bow * S, .27 * S, "#000"))
+            p.arrow((x0, y0), (x1, y1), bow, (.1, 0) if near else (.4, .1), fine=True)
+        p.over += signs
         p.front()
-        out.append(figure(title, (words or "as L, U, as line", p.save(f"yellow-{name}.svg", f"Yellow cross, seen from above. {title}. {seq}."))))
+        out.append(figure(title, (seq, p.save(f"yellow-{name}.svg", f"Yellow cross, seen from above. {title}. {seq}."))))
     return out
 
 
@@ -342,7 +359,7 @@ PAGE = """<!doctype html>
 <meta name="description" content="The whole 3x3 beginner's (layer by layer) solve on one small page, for a black-and-white printer (letters for colours): every case of the six steps with its picture and moves.">
 <link rel="canonical" href="https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/cheat-sheet-bw.html">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/style.css?v=1229c">
 <!-- Made by tools/beginner-3x3/bw_sheet.py: change that, not this page. -->
 <style>
   .bw { --u: 17px; }
@@ -358,6 +375,7 @@ PAGE = """<!doctype html>
   .bw img { display: block; width: calc(var(--w) * var(--u)); max-width: none; height: auto; margin: 3px auto 0; background: #fff; }
   .bw .n2 { display: grid; grid-template-columns: auto auto; justify-content: center; align-content: start; align-items: end; gap: 0 14px; }
   .bw .n2 .t { grid-column: 1 / -1; }
+  .bw .title .logo { width: 30px; height: 30px; margin: 4px 0 0; background: none; }
   .bw .key { display: inline-block; box-sizing: border-box; width: .8em; height: .8em; border: 2px solid currentColor; vertical-align: -.05em; }
   @media (max-width: 500px) { .bw { --u: 3.6vw; } }
   @media print {
@@ -370,6 +388,7 @@ PAGE = """<!doctype html>
     .bw .two { display: flex; gap: 4mm; } .bw .two section { flex: 1 1 0; } .bw .two section.wide { flex: 1.75 1 0; }
     .bw section, .bw .row, .bw figure { break-inside: avoid; }
     .bw .n2 { gap: 0 2mm; }
+    body.cheat .bw .title .logo { width: 6mm; height: 6mm; margin: 0; }
     .bw .key { border-width: 1.2px; }
     .bw figure p { font-size: 7.2pt; line-height: 1.2; }
     .bw figure .mv code { font-size: 8.4pt; }
@@ -380,7 +399,7 @@ PAGE = """<!doctype html>
 <body class="cheat phone-fit">
 <main class="bw">
   <div class="crumb"><a href="./">← 3x3 beginner's method guide</a><button type="button" class="print-btn" onclick="window.print()">Print</button><a class="print-btn" href="cheat-sheet.html">In colour</a></div>
-  <h1>3x3 beginner's method <small>Letters are colours. Grey doesn't matter. <span class="key"></span> it goes here.</small></h1>
+  <div class="title"><img class="logo" src="../assets/logo/logo-round-gray-96.png" width="30" height="30" alt=""><h1>3x3 beginner's method <small>Letters are colours. Grey doesn't matter. <span class="key"></span> it goes here.</small></h1></div>
   <p><code>U D R L F B</code>: that face a quarter turn clockwise, looking straight at it. <code>'</code>: the other way. <code>2</code>: half a turn. <code>y</code>: the whole cube like <code>U</code> (right face to the front). <code>x2</code>: turn the cube over.</p>
   <section>
     <h2>1. White cross</h2><p class="say">White on top. One edge at a time: <code>y</code> until its side colour's centre is in front (here blue). On the bottom: <code>D</code> until it is under its place. On top, wrong place: <code>U</code> until it is on the right, <code>R'</code>, top back.</p>
@@ -399,7 +418,7 @@ PAGE = """<!doctype html>
   </div>
   <div class="two">
   <section>
-    <h2>4a. Yellow cross</h2><p class="say">From above. <code>U</code> until it looks like this.</p>
+    <h2>4a. Yellow cross</h2><p class="say">From above. <code>U</code> until it looks like this. Again, until the cross.</p>
     <div class="row top">@S4A@</div>
   </section>
   <section>
@@ -418,7 +437,8 @@ PAGE = """<!doctype html>
   </section>
   </div>
 </main>
-<script src="../assets/zoom.js" defer></script>
+<script src="../assets/zoom.js?v=1229" defer></script>
+<script src="../assets/logo.js" defer></script>
 </body>
 </html>
 """
@@ -430,7 +450,7 @@ def main():
     for key, figs in (("S1A", s1[:2] + s1[4:5]), ("S1B", s1[2:4] + s1[5:]), ("S2", step2()), ("S3", step3()), ("S4A", step4a()), ("S4B", step4b()), ("S5", step5()), ("S6", step6())):
         page = page.replace(f"@{key}@", "\n".join(figs))
     with open(os.path.join(OUT, "cheat-sheet-bw.html"), "w") as f:
-        f.write(page)
+        f.write(contact.placed(page, f.name))
     print("wrote cheat-sheet-bw.html and", page.count("<img "), "pictures")
 
 

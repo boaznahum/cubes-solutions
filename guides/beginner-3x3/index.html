@@ -7,20 +7,26 @@
 <meta name="description" content="Solve a 3x3 Rubik's-type cube layer by layer, in six steps, with pictures for every case. The method of the cubesolve beginner solver.">
 <link rel="canonical" href="https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/style.css?v=1229d">
+<style>
+.inapp { display: block; } .inapp a { display: inline-block; padding: 10px 16px 10px 0; }      /* the links from a case into the app; high enough for a finger */
+@media print { .inapp, .inapp-note { display: none; } }
+</style>
+<script defer src="../../apps/shared/app-versions.js"></script>
 </head>
 <body>
 <main class="whole-moves">
-  <div class="crumb"><a href="../">← All puzzles</a><a class="print-btn" href="cheat-sheet-bw.html">B&amp;W cheat</a><a class="print-btn" href="cheat-sheet.html">Cheat sheet</a></div>
+  <div class="crumb"><img class="logo" src="../assets/logo/logo-round-96.png" width="28" height="28" alt=""><a href="../">← All puzzles</a><a class="print-btn" href="cheat-sheet-bw.html">B&amp;W cheat</a><a class="print-btn" href="cheat-sheet.html">Cheat sheet</a></div>
   <h1>3x3 Cube: Beginner's Method (Layer by Layer)</h1>
   <p class="credit"><strong>Sources.</strong> The method is the one in the solver <a href="https://github.com/boaznahum/cubesolve">cubesolve</a> (its beginner layer-by-layer solver), with simpler moves for the white cross. Notation as in cubesolve's credits: <a href="https://ruwix.com/the-rubiks-cube/notation/advanced">Ruwix: notation</a> and <a href="https://alg.cubing.net/?alg=mx">alg.cubing.net</a>.</p>
   <p class="lead">Six steps, layer by layer. The first two build the white layer with white on top. Then you turn the cube over and do the rest with yellow on top. Each case has a picture: before on the left, after on the right.</p>
+  <p class="ask">Comments, fixes or ideas to make this better? Write to me: <a href="mailto:boaznahumcubes@gmail.com">boaznahumcubes@gmail.com</a></p>
   <figure>
     <picture><source media="(min-width: 700px), print" srcset="img/steps-wide.svg?v=1227a"><img src="img/steps.svg?v=1227a" alt="Five cubes, one per goal: 1 a white cross on top; 2 the whole white layer; 3 the cube turned over, the bottom two layers done; 4 a yellow cross on top; 5 and 6 the yellow corners: solved"></picture>
     <figcaption>The goals. Grey pieces don't matter yet.</figcaption>
   </figure>
 
-  <p id="app" class="note"><strong><a href="../../apps/beginner-3x3/">Your own cube, step by step: open the app</a></strong><br>Add six photos of your cube, or choose a ready one. The app follows the six steps below, one move at a time, with voice and pictures. The photos stay on your phone.</p>
+  <p id="app" class="note"><strong><a href="../../apps/beginner-3x3/">Your own cube, step by step: open the app</a></strong> <small class="app-version" data-app="beginner-3x3"></small><br>Add six photos of your cube, or choose a ready one. The app follows the six steps below, one move at a time, with voice and pictures. The photos stay on your phone.<span class="inapp-note"><br>The links with ▶ under the pictures open the app too, with another cube at the same case.</span></p>
 
   <nav class="toc-box" id="contents" aria-labelledby="contents-title">
   <h2 id="contents-title">Contents</h2>
@@ -32,7 +38,7 @@
     <li><a href="#middle">Step 3: second layer</a></li>
     <li><a href="#yellow-cross">Step 4: yellow cross</a>
       <ol>
-        <li><a href="#yellow-cross-4a-yellow-up-on">4a. Yellow up on the edges</a></li>
+        <li><a href="#yellow-cross-4a-yellow-up-on">4a. Yellow up on the edges</a>: <a href="#yellow-cross-4a-beginner">Beginner</a>, <a href="#yellow-cross-4a-advanced">Advanced</a></li>
         <li><a href="#yellow-cross-4b-the-cross-s">4b. The cross's side colours</a></li>
       </ol></li>
     <li><a href="#corner-places">Step 5: yellow corners to their places</a></li>
@@ -78,7 +84,7 @@
   <p><strong>The idea is always the same:</strong> turn the top so that the place comes to the edge, put the edge in, turn the top back. The white edges that are done go round with the top and come back with it.</p>
   <figure>
     <picture><source media="(min-width: 700px), print" srcset="img/cross-idea-wide.svg?v=1228a"><img src="img/cross-idea.svg?v=1228a" alt="The white-blue edge at the front right, white in front, turn by turn. U': its place moves to the right, over the edge. R: the edge goes up into it. U: the top goes back, and the edge is in its place"></picture>
-    <figcaption>The white-blue edge, one turn at a time: <code>U' R U</code>.</figcaption>
+    <figcaption>The white-blue edge, one turn at a time: <code>U' R U</code>. <span class="inapp"><a href="../../apps/beginner-3x3/#ready=c07&amp;step=1.3">▶ This case in the app</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <p>Find the edge, and look where its white side faces:</p>
@@ -88,7 +94,7 @@
       <img src="img/cross-side-1.svg?v=1228a" alt="The white-blue edge, outlined in orange, at the front right with blue in front and white on the right side. After F' it is in place on top">
       <img src="img/cross-side-2.svg?v=1228a" alt="The white-blue edge at the front left with blue in front and white on the left side. After F it is in place on top">
     </div>
-    <figcaption>Its other colour already matches the front: <code>F'</code> or <code>F</code>.</figcaption>
+    <figcaption>Its other colour already matches the front: <code>F'</code> or <code>F</code>. <span class="inapp"><a href="../../apps/beginner-3x3/#ready=c08&amp;step=1.3">▶ From the right, in the app</a> <a href="../../apps/beginner-3x3/#ready=c06&amp;step=1.3">▶ From the left, in the app</a></span></figcaption>
   </figure>
   <p><strong>In the second layer, in front, white in front.</strong> From the right: <code data-case="cross-in" data-at="FR" data-shows="white F">U' R U</code>. From the left: <code data-case="cross-in" data-at="FL" data-shows="white F">U L' U'</code>.</p>
   <figure>
@@ -96,7 +102,7 @@
       <img src="img/cross-front-1.svg?v=1228a" alt="The white-blue edge at the front right with white in front. After U' R U it is in place on top">
       <img src="img/cross-front-2.svg?v=1228a" alt="The white-blue edge at the front left with white in front. After U L' U' it is in place on top">
     </div>
-    <figcaption>The top turns towards the edge first, and back at the end.</figcaption>
+    <figcaption>The top turns towards the edge first, and back at the end. <span class="inapp"><a href="../../apps/beginner-3x3/#ready=c07&amp;step=1.3">▶ From the right, in the app</a> <a href="../../apps/beginner-3x3/#ready=c06&amp;step=1.2">▶ From the left, in the app</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <p><strong>In the second layer, at the back.</strong> On the back right:</p>
@@ -115,7 +121,7 @@
       <img src="img/cross-back-1.svg?v=1228a" alt="The white-blue edge at the back right, blue on the right side, white at the back; the back floats beside the cube as its shadow face. After U' R' U it is in place on top">
       <img src="img/cross-back-2.svg?v=1228a" alt="The white-blue edge at the back right, white on the right side, blue at the back; the back floats beside the cube as its shadow face. After y, U2 R U2 and y' it is in place on top">
     </div>
-    <figcaption>At the back right: <code>U' R' U</code>, or <code>y U2 R U2 y'</code>.</figcaption>
+    <figcaption>At the back right: <code>U' R' U</code>, or <code>y U2 R U2 y'</code>. <span class="inapp"><a href="../../apps/beginner-3x3/#ready=c07&amp;step=1.1">▶ White at the back, in the app</a> <a href="../../apps/beginner-3x3/#ready=c07&amp;step=1.4">▶ White on the side, in the app</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <p><strong>On the bottom.</strong> Turn <code>D</code> until the edge is right under its place. White facing down: <code data-case="cross-in" data-at="DF" data-shows="white D">F2</code>. White in front: <span data-case="cross-in" data-at="DF" data-shows="white F"><code>F'</code> takes it to the front right, then <code>U' R U</code></span>.</p>
@@ -124,7 +130,7 @@
       <img src="img/cross-bottom-1.svg?v=1228a" alt="The white-blue edge at the bottom front, under its place, white facing down; the bottom floats under the cube as its shadow face. After F2 it is in place on top">
       <img src="img/cross-bottom-2.svg?v=1228a" alt="The white-blue edge at the bottom front, white in front, blue facing down; the bottom floats under the cube as its shadow face. After F' U' R U it is in place on top">
     </div>
-    <figcaption>Under its place: <code>F2</code> or <code>F' U' R U</code>.</figcaption>
+    <figcaption>Under its place: <code>F2</code> or <code>F' U' R U</code>. <span class="inapp"><a href="../../apps/beginner-3x3/#ready=c08&amp;step=1.4">▶ White facing down, in the app</a> <a href="../../apps/beginner-3x3/#ready=c08&amp;step=1.1">▶ White in front, in the app</a></span></figcaption>
   </figure>
   <p><strong>On top, but wrong</strong> (in another place, or flipped). Take it down first: turn <code>U</code> until the edge is on the right, do <code data-case="cross-out" data-at="UR" data-to="FR">R'</code>, and turn the top back. Now it is at the front right:</p>
   <ul>
@@ -136,7 +142,7 @@
       <img src="img/cross-top-1.svg?v=1228a" alt="The white-blue edge on top at the back, white up. After U R' U' it is at the front right with white in front">
       <img src="img/cross-top-2.svg?v=1227a" alt="The white-blue edge on top at the front, in its place but flipped: blue on top, white in front. After U' R' U F' it is right">
     </div>
-    <figcaption>Left: from the back to the front right, then <code>U' R U</code>. Right: in its place but flipped.</figcaption>
+    <figcaption>Wrong place: from the back to the front right, then <code>U' R U</code>. In place but flipped: down, and in again. <span class="inapp"><a href="../../apps/beginner-3x3/#ready=c08&amp;step=1.2">▶ Wrong place, in the app</a></span></figcaption>
   </figure>
 
   <p class="back"><a href="#contents">↑ Contents</a></p>
@@ -171,7 +177,7 @@
       <img src="img/corners-1.svg?v=1228a" alt="The corner, outlined in orange, at the bottom front right with white facing front. After D' R' D R it is in place at the top front right">
       <img src="img/corners-2.svg?v=1228a" alt="The corner at the bottom front right with white facing right. After D F D' F' it is in place">
     </div>
-    <figcaption>Below its place: <code>D' R' D R</code> (white in front) or <code>D F D' F'</code> (white on the right).</figcaption>
+    <figcaption>Below its place: <code>D' R' D R</code> (white in front) or <code>D F D' F'</code> (white on the right). <span class="inapp"><a href="../../apps/beginner-3x3/#ready=c05&amp;step=2.2">▶ White in front, in the app</a> <a href="../../apps/beginner-3x3/#ready=c07&amp;step=2.2">▶ White on the right, in the app</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <figure>
@@ -179,7 +185,7 @@
       <img src="img/corners-other-1.svg?v=1227a" alt="The corner at the bottom front right with white facing down; the bottom floats under the cube as its shadow face. After R' D2 R D, white faces a side, still below its place">
       <img src="img/corners-other-2.svg?v=1228a" alt="A corner in the top front right, turned the wrong way. After R' D' R it is at the bottom front left, white facing down; the left side and the bottom float beside the cube as its shadow faces">
     </div>
-    <figcaption>The two other cases lead to the first two.</figcaption>
+    <figcaption>The two other cases lead to the first two. <span class="inapp"><a href="../../apps/beginner-3x3/#ready=c08&amp;step=2.3">▶ White facing down, in the app</a> <a href="../../apps/beginner-3x3/#ready=c08&amp;step=2.2">▶ Wrong on top, in the app</a></span></figcaption>
   </figure>
 
   <p class="back"><a href="#contents">↑ Contents</a></p>
@@ -202,7 +208,7 @@
       <img src="img/middle-1.svg?v=1228a" alt="Yellow on top. The blue-red edge at the top front, blue in front, goes down to the front right slot with U R U' R' U' F' U F">
       <img src="img/middle-2.svg?v=1228a" alt="The blue-orange edge at the top front goes down to the front left slot with U' L' U L U F U' F'">
     </div>
-    <figcaption>The orange edge goes from the top front down into its slot. Grey pieces can be anything.</figcaption>
+    <figcaption>The orange edge goes from the top front down into its slot. Grey pieces can be anything. <span class="inapp"><a href="../../apps/beginner-3x3/#ready=c08&amp;step=3.2">▶ To the right, in the app</a> <a href="../../apps/beginner-3x3/#ready=c08&amp;step=3.1">▶ To the left, in the app</a> <a href="../../apps/beginner-3x3/#ready=c04&amp;step=3.1">▶ A stuck edge, in the app</a></span></figcaption>
   </figure>
   <p>If no edge on top is free of yellow, a second-layer edge is stuck in a wrong slot (or flipped in its own). Turn the cube so that slot is at the front right, and do <code data-case="middle-out" data-at="FR">U R U' R' U' F' U F</code>. That lifts it to the top. Then place it as above.</p>
 
@@ -222,7 +228,30 @@
     <img src="img/yellow-up-goal.svg?v=1227a" style="max-width:240px;margin:0 auto" alt="Seen from above: a yellow cross, all else grey">
     <figcaption>The goal, seen from above, front at the bottom.</figcaption>
   </figure>
-  <p>Look at the four top edges only (ignore the corners). Count how many show yellow on top: there is a line, an L, a dot, or the cross already.</p>
+  <p>There are two ways. <a href="#yellow-cross-4a-beginner">Beginner</a>: one sequence for everything. <a href="#yellow-cross-4a-advanced">Advanced</a>: two sequences, fewer moves. Use one of them.</p>
+
+  <h4 id="yellow-cross-4a-beginner">Beginner: one sequence</h4>
+  <p>Always the same sequence, again and again, until all four top edges are yellow:</p>
+  <pre>F U R U' R' F'</pre>
+  <p>Look at the four top edges only (ignore the corners). You see a dot, a line, an L, or the cross already. Start with the one that you see:</p>
+  <ol>
+    <li><strong>Dot</strong> (no yellow edge). Hold it any way. Do <code>F U R U' R' F'</code>. Now there is a line.</li>
+    <li><strong>Line.</strong> Turn <code>U</code> until it lies from left to right. Do <code>F U R U' R' F'</code>. Now there is an L.</li>
+    <li><strong>L shape.</strong> Turn <code>U</code> until it is on the left and at the back. Do <code>F U R U' R' F'</code>. Now there is the cross.</li>
+  </ol>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <figure>
+    <div class="pair">
+      <img src="img/yellow-one-1.svg?v=0101a" alt="Top view, only yellow shown. A dot, no yellow edge up; after F U R U' R' F', a line from front to back. Three edges move: front to back, back to right, right to front">
+      <img src="img/yellow-one-2.svg?v=0101a" alt="A line from left to right; after F U R U' R' F', an L on the left and back. The same three edges move">
+      <img src="img/yellow-one-3.svg?v=0101a" alt="An L on the left and back; after F U R U' R' F', a yellow cross. The same three edges move">
+    </div>
+    <figcaption>Seen from above, front at the bottom. Only the cross edges count here, so only their yellow is shown; the corners are grey. Strips around the edge are the sides' top rows. Pink: the three edges that the moves change. Purple: where the yellow of each one goes. The round sign: this edge turns over. <span class="inapp"><a href="../../apps/beginner-3x3/#ready=c04&amp;step=4a.1&amp;way=beginner">▶ A dot, in the app</a> <a href="../../apps/beginner-3x3/#ready=c08&amp;step=4a.1&amp;way=beginner">▶ A line, in the app</a> <a href="../../apps/beginner-3x3/#ready=c07&amp;step=4a.1&amp;way=beginner">▶ An L, in the app</a></span></figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h4 id="yellow-cross-4a-advanced">Advanced: two sequences</h4>
+  <p>Two sequences, one for the line and one for the L. Fewer moves: a line needs one sequence, not two, and a dot two, not three.</p>
   <table>
     <tr><th>You see</th><th>Hold it</th><th>Do</th></tr>
     <tr><td>Line</td><td>left to right</td><td data-case="cross-up" data-top="UL UR"><code>F R U R' U' F'</code></td></tr>
@@ -233,11 +262,11 @@
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <figure>
     <div class="pair">
-      <img src="img/yellow-cross-1.svg?v=1227a" alt="Top view, only yellow shown. A line from left to right; after F R U R' U' F', a yellow cross">
-      <img src="img/yellow-cross-2.svg?v=1227a" alt="An L shape on the left and back; after F U R U' R' F', a yellow cross">
-      <img src="img/yellow-cross-3.svg?v=1227a" alt="A dot, no yellow edge up; after F U R U' R' F', U, F R U R' U' F', a yellow cross">
+      <img src="img/yellow-cross-1.svg?v=0101b" alt="Top view, only yellow shown. A line from left to right; after F R U R' U' F', a yellow cross. Three edges move: front to right, right to back, back to front">
+      <img src="img/yellow-cross-2.svg?v=0101b" alt="An L shape on the left and back; after F U R U' R' F', a yellow cross. Three edges move: front to back, back to right, right to front">
+      <img src="img/yellow-cross-3.svg?v=0101b" alt="Two rows. A dot, no yellow edge up; after F U R U' R' F' and U, a line from left to right. After F R U R' U' F', a yellow cross. Each time three edges move">
     </div>
-    <figcaption>Seen from above, front at the bottom. Only the cross edges count here, so only their yellow is shown; the corners are grey. Strips around the edge are the sides' top rows.</figcaption>
+    <figcaption>Seen from above, front at the bottom. Only the cross edges count here, so only their yellow is shown; the corners are grey. Strips around the edge are the sides' top rows. Pink: the three edges that the moves change. Purple: where the yellow of each one goes. The round sign: this edge turns over. <span class="inapp"><a href="../../apps/beginner-3x3/#ready=c05&amp;step=4a.1&amp;way=advanced">▶ A line, in the app</a> <a href="../../apps/beginner-3x3/#ready=c07&amp;step=4a.1&amp;way=advanced">▶ An L, in the app</a> <a href="../../apps/beginner-3x3/#ready=c04&amp;step=4a.1&amp;way=advanced">▶ A dot, in the app</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
@@ -260,7 +289,7 @@
   <p>Last, if the left and front edges are swapped: <code>R U R' U R U2 R' U</code>.</p>
   <figure>
     <img src="img/swap.svg?v=1228a" alt="Two top views. The front and left edges of the yellow cross are swapped, the others fit. After R U R' U R U2 R' U the front and left edges are swapped back, and the cross is still yellow">
-    <figcaption>Only the cross is in colour; the corners are grey. The round dots are the side centres: each edge's side colour must match the dot next to it. The swap changes only the front and left edges, and the cross stays yellow.</figcaption>
+    <figcaption>Only the cross is in colour; the corners are grey. The round dots are the side centres: each edge's side colour must match the dot next to it. The swap changes only the front and left edges, and the cross stays yellow. <span class="inapp"><a href="../../apps/beginner-3x3/#ready=c05&amp;step=4b.3">▶ The swap in the app</a> <a href="../../apps/beginner-3x3/#ready=c08&amp;step=4b.2">▶ The back's edge on the left, in the app</a> <a href="../../apps/beginner-3x3/#ready=c07&amp;step=4b.2">▶ The back's edge in front, in the app</a></span></figcaption>
   </figure>
 
   <p class="back"><a href="#contents">↑ Contents</a></p>
@@ -284,7 +313,7 @@
       <img src="img/cycle-1.svg?v=1228a" alt="Top view, yellow cross done, corners grey. The front right corner stays; arrows show the other three going anticlockwise. Do U R U' L' U R' U' L once">
       <img src="img/cycle-2.svg?v=1228a" alt="The same, the three corners must go clockwise. Do the same sequence, U R U' L' U R' U' L, twice">
     </div>
-    <figcaption>Arrows show where each corner must go. One way round: do it once. The other way round: do it twice.</figcaption>
+    <figcaption>Arrows show where each corner must go. One way round: do it once. The other way round: do it twice. <span class="inapp"><a href="../../apps/beginner-3x3/#ready=c07&amp;step=5.1">▶ Once, in the app</a> <a href="../../apps/beginner-3x3/#ready=c06&amp;step=5.1">▶ Twice, in the app</a> <a href="../../apps/beginner-3x3/#ready=c02&amp;step=5.1">▶ No corner in its place, in the app</a></span></figcaption>
   </figure>
   <p class="note">This sequence moves the corners, and on the way it often turns them too. So after this step some corners may show yellow on a side. That's expected: Step 6 orients them.</p>
 
@@ -308,24 +337,25 @@
       <img src="img/twist-1.svg?v=1227a" alt="Top layer in colour. The top front right corner, outlined in orange, has yellow on its right side; after (R' D' R D) x2, yellow is on top">
       <img src="img/twist-2.svg?v=1227a" alt="The corner has yellow in front; after (R' D' R D) x2 twice, yellow is on top">
     </div>
-    <figcaption><code>(R' D' R D) ×2</code> means <code>R' D' R D R' D' R D</code>. It turns only the front right corner of the top layer.</figcaption>
+    <figcaption><code>(R' D' R D) ×2</code> means <code>R' D' R D R' D' R D</code>. It turns only the front right corner of the top layer. <span class="inapp"><a href="../../apps/beginner-3x3/#ready=c02&amp;step=6.1">▶ Yellow on the right, in the app</a> <a href="../../apps/beginner-3x3/#ready=c08&amp;step=6.1">▶ Yellow in front, in the app</a></span></figcaption>
   </figure>
   <figure>
-    <img src="img/twist-mess.svg?v=1227b" alt="A cube after one (R' D' R D) x2: the top layer is fine but some pieces in the second and bottom layers are out of place, outlined">
-    <figcaption>Between corners, the bottom two layers look broken. That's expected: keep going. They come back after the last corner.</figcaption>
+    <img src="img/twist-mess.svg?v=1228a" alt="Between two corners: the front right corner shows yellow on top, the front left one still has yellow in front, and some pieces in the second and bottom layers are out of place, outlined">
+    <figcaption>Between corners, the bottom two layers look broken. That's expected: keep going. They come back after the last corner. <span class="inapp"><a href="../../apps/beginner-3x3/#ready=c07&amp;step=6.2">▶ The next corner, in the app</a></span></figcaption>
   </figure>
 
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <h2 id="sources">Sources</h2>
   <ul>
-    <li>The method, step by step and case by case, is the cubesolve beginner solver: <a href="https://github.com/boaznahum/cubesolve">github.com/boaznahum/cubesolve</a>, files <code>src/<wbr>cube/<wbr>domain/<wbr>solver/<wbr>_3x3/<wbr>shared/<wbr>L1Cross.py</code> and <code>src/<wbr>cube/<wbr>domain/<wbr>solver/<wbr>_3x3/<wbr>beginner/<wbr></code>.</li>
+    <li>The method, step by step and case by case, is the cubesolve beginner solver: <a href="https://github.com/boaznahum/cubesolve">github.com/<wbr>boaznahum/<wbr>cubesolve</a>, files <code>src/<wbr>cube/<wbr>domain/<wbr>solver/<wbr>_3x3/<wbr>shared/<wbr>L1Cross.py</code> and <code>src/<wbr>cube/<wbr>domain/<wbr>solver/<wbr>_3x3/<wbr>beginner/<wbr></code>.</li>
     <li>Notation, as credited in cubesolve's README: <a href="https://ruwix.com/the-rubiks-cube/notation/advanced">Ruwix: notation</a> and <a href="https://alg.cubing.net/?alg=mx">alg.cubing.net</a>.</li>
     <li>Colours as in cubesolve: yellow opposite white, blue opposite green, red opposite orange.</li>
     <li>For a cube with no centres, see the <a href="../void-cube/">Void Cube</a> page: same method, plus one parity fix.</li>
   </ul>
   <p class="back"><a href="#contents">↑ Contents</a></p>
-  <footer class="contact">Questions or corrections: <a href="mailto:boaznahum2@gmail.com">boaznahum2@gmail.com</a></footer>
+  <footer class="contact">Questions or corrections: <a href="mailto:boaznahumcubes@gmail.com">boaznahumcubes@gmail.com</a></footer>
 </main>
-<script src="../assets/zoom.js" defer></script>
+<script src="../assets/zoom.js?v=1229" defer></script>
+<script src="../assets/logo.js" defer></script>
 </body>
 </html>

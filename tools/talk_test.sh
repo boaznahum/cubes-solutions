@@ -1,0 +1,198 @@
+#!/bin/bash
+# The whole flow of the git inbox (rules/all-roles.md, "One inbox"), with a repository of its own in a temporary folder:
+# no network, nothing of this repository is touched. A QA, an App and a Guide session, each in its own clone.
+#
+#     bash tools/talk_test.sh
+here=$(cd "$(dirname "$0")" && pwd)
+tmp=$(mktemp -d); trap 'kill $(jobs -p) 2>/dev/null; rm -rf "$tmp"' EXIT
+export GIT_AUTHOR_NAME=test GIT_AUTHOR_EMAIL=test@example.com GIT_COMMITTER_NAME=test GIT_COMMITTER_EMAIL=test@example.com
+export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1
+export TALK_COMMON=c-1 LISTEN_STEP=1 LISTEN_SECONDS=20
+unset CLAUDE_CODE_SESSION_ID CLAUDE_EFFORT CLAUDE_CODE_REMOTE_SESSION_ID CLAUDE_PROJECT_DIR TALK_TRAILER
+
+fails=0
+ok() { echo "ok    $1"; }
+bad() { echo "FAIL  $1"; fails=$((fails + 1)); }
+has() { if grep -qF -- "$2" <<< "$3"; then ok "$1"; else bad "$1: no \"$2\" in: $3"; fi; }
+hasnt() { if grep -qF -- "$2" <<< "$3"; then bad "$1: \"$2\" in: $3"; else ok "$1"; fi; }
+
+# the origin: main, and the inbox branch with a talk and a role for each
+git init -q --bare -b main "$tmp/origin.git"
+git clone -q "$tmp/origin.git" "$tmp/seed" 2>/dev/null
+cd "$tmp/seed" || exit 1
+mkdir -p rules && cp -r "$here/../rules/start" rules/ && git add rules && git commit -q -m main && git push -q origin HEAD:main
+git switch -q --orphan claude/step2-video-inbox; rm -rf rules
+mkdir -p roles talks/t-1
+for r in qa app guide; do
+  printf 'title: x %s\nbranch: claude/role-x-%s\nsession: %s\nstate: working since 2026-01-01 00:00 UTC\ntalk: t-1:%s\n' $r $r "S$r" $r > roles/x-$r.md
+  : > talks/t-1/$r.md
+done
+git add -A && git commit -q -m inbox && git push -q origin HEAD:claude/step2-video-inbox
+for r in qa app guide; do git clone -q "$tmp/origin.git" "$tmp/$r"; done
+
+as() {      # ROLE COMMAND ...: in that session
+  local r=$1; shift
+  (cd "$tmp/$r" && CLAUDE_CODE_REMOTE_SESSION_ID="session_S$r" CLAUDE_PROJECT_DIR="$tmp/$r" "$@")
+}
+send() { local from=$1 to=$2; echo "$3" | as "$from" bash "$here/talk.sh" send t-1 "$from" $to; }
+listen() { as "$1" timeout 60 bash "$here/role.sh" news; }
+
+# 1. a message says whom to ring, and only that one gets it
+out=$(send qa app "do the menu")
+has "the sender gets the number of the message" "message t-1:qa:1" "$out"
+has "and whom to ring" 'RING x-app NOW, nobody listens: send_message, session_id session_Sapp, message "inbox: message t-1:qa:1"' "$out"
+hasnt "nobody else is rung" "x-guide" "$out"
+out=$(listen app)
+has "the one it is for reads it" "do the menu" "$out"
+hasnt "another one of the talk doesn't see it" "do the menu" "$(listen guide)"
+
+# 2. nothing twice, and one look only: nothing waits
+start=$SECONDS; out=$(listen app)
+has "with nothing new it says so" "nothing new" "$out"
+[ $((SECONDS - start)) -lt 5 ] && ok "and ends at once" || bad "it waited"
+has "the old listener ends at once too, and says not to start it again" "DON'T start this again" "$(as app timeout 20 bash "$here/role.sh" listen)"
+
+# 3. nobody looked (busy): the messages wait, and come together, oldest first
+send qa app "first" > /dev/null; send qa app "second" > /dev/null
+out=$(listen app)
+has "a waiting message is delivered" "message t-1:qa:3" "$out"
+[ "$(grep -o 'first\|second' <<< "$out" | tr '\n' ' ')" = "first second " ] && ok "oldest first" || bad "order: $out"
+
+# 4. without a receiver: all of the talk
+out=$(send qa "" "for all")
+has "both are to be rung" "RING x-app" "$out"; has "both" "RING x-guide" "$out"; hasnt "not the sender" "RING x-qa" "$out"
+has "app gets it" "for all" "$(listen app)"
+has "guide gets it, and not what was for app" "for all" "$(out=$(listen guide); echo "$out")"
+
+# 5. an answer comes back, and the number it answers with it
+send app qa "done, answers t-1:qa:1" > /dev/null
+has "the QA reads the answer" "answers t-1:qa:1" "$(listen qa)"
+
+# 6. talk.sh wait (the computer at home) filters the same way
+send qa guide "only guide" > /dev/null; send qa app "only app" > /dev/null
+out=$(as guide bash "$here/talk.sh" wait t-1 guide)
+has "wait: my message" "only guide" "$out"
+hasnt "wait: not the other's" "only app" "$out"
+
+# 7. a session with a message that it hasn't read is named; an idle one with nothing unread is not
+cd "$tmp/seed" && git fetch -q origin claude/step2-video-inbox && git reset -q --hard origin/claude/step2-video-inbox
+mkdir -p runs; echo "last: $(($(date +%s) - 9000))" > runs/x-app.md; echo "last: $(($(date +%s) - 9000))" > runs/x-guide.md
+printf 'title: manager\nsession: Sm\nstate: working since 2026-01-01 00:00 UTC\n' > roles/manager.md; echo "last: 1" > runs/manager.md
+{ printf '## %s UTC, from qa, to app, message t-1:qa:99\n\nold\n\n' "$(date -u -d '-1 hour' '+%Y-%m-%d %H:%M:%S')"; } > talks/t-1/qa.md; : > talks/t-1/app.md
+git add -A && git commit -q -m runs && git push -q origin HEAD:claude/step2-video-inbox
+out=$(as qa bash "$here/role.sh" silent)
+has "silent: the one that hasn't read its message" "x-app has not read: t-1:qa:99" "$out"
+hasnt "silent: not one that is only idle" "x-guide" "$out"
+hasnt "silent: not the manager" "manager" "$out"
+sed -i 's/^state: .*/state: ready to end/' roles/x-guide.md; git add -A && git commit -q -m ended && git push -q origin HEAD:claude/step2-video-inbox
+out=$(send qa guide "later"); has "a session that has ended is not rung" "x-guide is not at work" "$out"; hasnt "no ring" "RING" "$out"
+
+# 8. the context: a session asks itself for a clear, once, at 350,000
+export HOME="$tmp/home"; mkdir -p "$HOME/.claude/projects/p"; step() { echo "{\"type\":\"assistant\",\"timestamp\":\"$(date -u +%FT%TZ)\",\"message\":{\"model\":\"claude-opus-x\",\"usage\":{\"input_tokens\":$1}}}" >> "$HOME/.claude/projects/p/one.jsonl"; as app env CLAUDE_CODE_SESSION_ID=one bash "$here/role.sh" step; }
+[ -z "$(step 100000)" ] && ok "full: nothing at 25%" || bad "full: said something at 25%"
+[ -z "$(step 349000)" ] && ok "full: nothing under the limit" || bad "full: said something under the limit"
+has "full: at the limit" "now, also in the middle" "$(step 350000)"
+[ -z "$(step 360000)" ] && ok "full: said once" || bad "full: twice"
+step 9000 > /dev/null; has "full: after a clear it counts anew" "now, also in the middle" "$(step 355000)"
+sleep 4; git -C "$tmp/seed" fetch -q origin claude/step2-video-inbox; has "step: the last step is noted" "context: " "$(git -C "$tmp/seed" show FETCH_HEAD:runs/x-app.md)"
+
+# 9. clear requests: asked, ready (to the manager's queue), cleared (out of the queue), and when due again
+mkdir -p "$tmp/seed/tools"; inbox() { git -C "$tmp/seed" fetch -q origin claude/step2-video-inbox; git -C "$tmp/seed" show "FETCH_HEAD:$1" 2>/dev/null; }
+listen qa >/dev/null 2>&1; has "clear: the asker is told to ring" "RING x-qa" "$(as app bash "$here/role.sh" clear-ask x-qa)"
+has "clear: the asked session reads it" "Clear request for x-qa" "$(listen qa)"
+has "clear: noted as asked" "state: asked" "$(inbox clear/x-qa.md)"
+start=$(as qa bash "$here/role.sh" who < /dev/null)
+has "start: the page of every role" "# Every role, at its start" "$start"; has "start: the page of its job" "# QA" "$start"
+hasnt "start: no list of long files" "Read these rules, and no others" "$start"; has "start: its talk" "talk.sh send t-1 qa" "$start"; hasnt "start: no talk.sh read" "talk.sh read" "$start"
+long=$(cat "$here/../rules/start/all.md" "$here/../rules/start/qa.md" | wc -m)
+[ "$long" -le 6000 ] && ok "start: both pages at most 6,000 characters" || bad "start: both pages are $long characters"
+big=$(printf 'x%.0s' {1..4001})
+has "memory: too long is refused" "NOT SAVED" "$(as qa bash "$here/role.sh" save <<< "$big")"
+hasnt "memory: and really not saved" "xxxx" "$(inbox memory/x-qa.md)"
+has "memory: 3,900 characters are saved" "Saved: x-qa" "$(as qa bash "$here/role.sh" save <<< "${big:0:3900}")"
+(cd "$tmp/qa" && mkdir -p .claude tools && cp "$here/../.claude/settings.json" .claude/ && cp "$here/extras.py" tools/ && git add -A && git commit -q -m extras && python3 tools/extras.py on pages > /dev/null)
+ready=$(echo "memory of qa" | as qa bash "$here/role.sh" clear-ready)
+has "extras: clear-ready says it" "All extra tools are off" "$ready"; has "extras: and they are" "pages: off" "$(cd "$tmp/qa" && python3 tools/extras.py)"
+has "clear: the manager is told" "CLEAR REQUEST: x-qa is ready" "$(inbox manager/raw.md)"
+has "clear: with the line for Boaz" "type /clear" "$(inbox manager/raw.md)"
+has "clear: it is in the list" "[Clear x qa]" "$(as app bash "$here/role.sh" clears)"
+has "clear: a second request tells nobody" "nobody is told twice" "$(echo "memory of qa, newer" | as qa bash "$here/role.sh" clear-ready)"
+is1=$(inbox manager/raw.md | grep -c "CLEAR REQUEST: x-qa"); [ "$is1" = 1 ] && ok "clear: one message in the queue" || bad "clear: $is1 messages in the queue"
+echo "memory of app" | as app bash "$here/role.sh" clear-ready > /dev/null; rm -f "$tmp/app/.git/full-told"
+[ -z "$(step 356000)" ] && ok "full: a request is open, the computer started again: not asked twice" || bad "full: asked twice"
+has "clear: the watcher asks nobody who has asked" "has asked already" "$(as app bash "$here/role.sh" clear-ask x-qa)"
+has "clear: but the memory is the new one" "memory of qa, newer" "$(inbox memory/x-qa.md)"
+resume=$(echo '{"source":"resume"}' | as qa bash "$here/role.sh" who); has "resume: who it is" "still the role x-qa" "$resume"; hasnt "resume: not the rules again" "# Every role, at its start" "$resume"
+has "resume: the request stays" "state: ready" "$(inbox clear/x-qa.md)"
+compact=$(echo '{"source":"compact"}' | as qa bash "$here/role.sh" who); has "compaction: all is printed" "# Every role, at its start" "$compact"
+echo '{"source":"compact"}' | as qa bash "$here/role.sh" who >/dev/null
+has "clear: a compaction is not a clear" "state: ready" "$(inbox clear/x-qa.md)"
+echo '{"source":"clear"}' | as qa bash "$here/role.sh" who >/dev/null
+has "clear: the clear is noted" "state: cleared" "$(inbox clear/x-qa.md)"
+hasnt "clear: no message for it" "CLEARED" "$(inbox manager/raw.md)"; hasnt "clear: it is out of the list" "[Clear x qa]" "$(as qa bash "$here/role.sh" clears)"
+has "clear: checked after done" "YES: x-qa was cleared" "$(as qa bash "$here/role.sh" clear-check x-qa)"
+echo "memory of qa" | as qa bash "$here/role.sh" clear-ready >/dev/null
+has "clear: not cleared yet is said" "NO: x-qa is not cleared" "$(as qa bash "$here/role.sh" clear-check x-qa)"
+due=$(cd "$here/sessions-watcher" && python3 -c '
+import due
+s = "working since 2026-01-01 00:00 UTC"; t = 1767225600      # that moment in seconds
+full = {"last": t + 100, "context": 350000}
+print(due.due(s, {}, full, t + 200), due.due(s, {}, {"last": t + 100, "context": 349999}, t + 200),
+      due.due(s, {"state": "cleared", "at": t + 150}, full, t + 200),
+      due.due(s, {"state": "ready", "at": t + 60}, full, t + 90000), due.due(s, {"state": "asked", "at": t + 100, "used": 350000}, full, t + 200),
+      due.due(s, {"state": "asked", "at": t + 100, "used": 350000}, full, t + 7400))')
+out=$(cd "$here/sessions-watcher" && python3 -c '
+import due
+print(due.night(1767225600), due.night(1767225600 + 36000))')     # 02:00 and 12:00 in Jerusalem
+has "clear: nobody is asked at night" "True False" "$out"
+has "clear: due at 350,000, again after two hours with no answer, not while one is open" "350000 None None None None 350000" "$due"
+
+# at a shut-down nothing may be lost: a long memory is saved all the same, and it says so
+out=$(as guide bash "$here/role.sh" down <<< "$big")
+has "memory: down says that it is too long" "Saved all the same" "$out"; has "memory: down keeps it" "xxxx" "$(inbox memory/x-guide.md)"
+
+# a role taken in a short clone gets the newest main, also when the clone has no common commit of the two
+(cd "$tmp/seed" && git switch -q main && git switch -q -c claude/role-x-app && echo app > app.txt && git add app.txt && git commit -q -m "work of the app" && git push -q origin claude/role-x-app
+ git switch -q main; for n in 1 2 3 4; do echo $n > new.txt; git add new.txt; git commit -q -m "main $n"; done; git push -q origin main)
+git clone -q --depth 1 --no-single-branch "file://$tmp/origin.git" "$tmp/short"
+(cd "$tmp/short" && git merge-base origin/main origin/claude/role-x-app > /dev/null) && bad "take: the clone of the test is not short" || ok "take: no common commit in the short clone"
+out=$(cd "$tmp/short" && CLAUDE_CODE_REMOTE_SESSION_ID=session_Sapp CLAUDE_PROJECT_DIR="$tmp/short" bash "$here/role.sh" take x-app 2>&1)
+has "take: it says that main is in it" "The newest main is in it" "$out"
+[ "$(cat "$tmp/short/new.txt" 2>/dev/null)$(cat "$tmp/short/app.txt" 2>/dev/null)" = 4app ] && ok "take: both are there" || bad "take: main or the work is missing: $out"
+
+# a session that looks for the first time gets the newest first, at most 2,000 characters, not the whole history
+look() { rm -rf "$tmp/new"; git clone -q "$tmp/origin.git" "$tmp/new"; again; }
+again() { (cd "$tmp/new" && CLAUDE_CODE_REMOTE_SESSION_ID=session_Sguide CLAUDE_PROJECT_DIR="$tmp/new" bash "$here/role.sh" news); }
+for n in 1 2 3 4 5 6; do send qa guide "history-$n $(printf 'y%.0s' {1..500})" > /dev/null; done
+first=$(look)
+has "the first look: the newest" history-6 "$first"; has "the first look: the third" history-4 "$first"
+hasnt "the first look: not the fourth" history-3 "$first"; has "the first look: says that there are more" "older ones are in" "$first"
+[ "$(grep -n history-6 <<< "$first" | cut -d: -f1)" -lt "$(grep -n history-5 <<< "$first" | cut -d: -f1)" ] && ok "the first look: the newest first" || bad "the first look: the order"
+[ ${#first} -le 2300 ] && ok "the first look: short" || bad "the first look: ${#first} characters"
+send qa guide after-first > /dev/null
+second=$(again)
+has "the second look: the new one" after-first "$second"; hasnt "the second look: nothing old" history-6 "$second"
+send qa guide "long-one $(printf 'z%.0s' {1..5000})" > /dev/null
+has "a later look: whole, never cut" "$(printf 'z%.0s' {1..5000})" "$(again)"
+third=$(look); has "the first look: a long message is cut" "cut here" "$third"; [ ${#third} -le 2400 ] && ok "the first look: and then it is short too" || bad "the first look, cut: ${#third} characters"
+
+# names: a role id works as well as the name in the talk; the talk of all roles reaches a role without a line for it; an unknown name is refused (1 January 2027)
+add() { git -C "$tmp/seed" fetch -q origin claude/step2-video-inbox && git -C "$tmp/seed" checkout -q -f --detach FETCH_HEAD && (cd "$tmp/seed" && "$@" && git add -A && git commit -q -m x && git push -q origin HEAD:claude/step2-video-inbox); }
+common() { mkdir -p talks/c-1; : > talks/c-1/qa-x.md; sed -i 's/^talk: t-1:qa$/&\ntalk: c-1:qa-x/' roles/x-qa.md; }; add common
+csend() { echo "$3" | as "$1" bash "$here/talk.sh" send c-1 "x-$1" $2 2>&1; }
+for r in qa app guide; do listen $r > /dev/null; done
+has "by the role id in the cube's talk: rung" "RING x-app NOW" "$(send qa x-app by-role-id)"; has "and shown" by-role-id "$(listen app)"
+has "the other name in the common talk: rung" "RING x-qa NOW" "$(csend app x-qa to-the-role)"; csend app qa-x to-the-name > /dev/null; got=$(listen qa); has "shown by the role id" to-the-role "$got"; has "and by the name" to-the-name "$got"
+has "a role without a line there: sent, it is not at work" "(x-guide is not at work" "$(csend app x-guide no-line-there)"; csend app "" for-all-there > /dev/null; got=$(listen guide); has "and shown" no-line-there "$got"; hasnt "but not what is for all" for-all-there "$got"; has "nothing twice" "nothing new" "$(listen guide)"
+got=$(send qa nobody lost-words); has "an unknown name is refused" "NOT SENT" "$got"; has "and it says who is there" "x-app (app)" "$got"; hasnt "nothing was sent" lost-words "$(listen app)"
+has "the manager has another way" "wake.sh add" "$(send qa manager x)"
+
+# many at once (1 January 2027: five tries were not enough): three sessions send four messages each, none is lost
+for r in qa app guide; do (for i in 1 2 3 4; do send $r "" "crowd-$r-$i" 2>&1 | grep "NOT SENT"; done) & done > "$tmp/crowd"; wait
+git -C "$tmp/seed" fetch -q origin claude/step2-video-inbox; lost=0; for r in qa app guide; do for i in 1 2 3 4; do git -C "$tmp/seed" show "FETCH_HEAD:talks/t-1/$r.md" | grep -q "crowd-$r-$i" || lost=$((lost + 1)); done; done
+[ "$lost" = 0 ] && [ ! -s "$tmp/crowd" ] && ok "many at once: all twelve are there" || bad "many at once: $lost lost; $(cat "$tmp/crowd")"
+# the inbox takes nothing: said loudly
+printf '#!/bin/sh\nexit 1\n' > "$tmp/origin.git/hooks/pre-receive"; chmod +x "$tmp/origin.git/hooks/pre-receive"; sed 's/^    \[ "$try" = 12 \].*/    :/' "$here/talk.sh" > "$tmp/talk.sh"
+has "the inbox takes nothing: loud" "NOT SENT" "$(echo x | as qa bash "$tmp/talk.sh" send t-1 qa 2>&1)"
+
+[ $fails = 0 ] && echo "all passed" || { echo "$fails failed"; exit 1; }

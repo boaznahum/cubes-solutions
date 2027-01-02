@@ -1,8 +1,11 @@
 // The arrows on the cube, before the first turn of an algorithm: what it will do. Thick, tapered, purple with a white rim.
 // An arrow is a row of points in space; draw.js puts them on the picture.
 import { PLACE, SPIN, quarters, square } from './cube.js';
+import { row } from '../../shared/arrow.js';
+import { whole } from '../../shared/solid.js';
+const OUT = 2.75;      // so far out the hidden faces float, as in render.js
 const LIFT = .1, out = id => PLACE[id].map((v, i) => v + SPIN[id][i] * (.5 + LIFT));      // the middle of a square, a little above it
-const row = f => Array.from({ length: 33 }, (_, i) => f(i / 32)), N = { U: [0, 1, 0], D: [0, -1, 0], F: [0, 0, 1], R: [1, 0, 0], B: [0, 0, -1], L: [-1, 0, 0] };
+const N = { U: [0, 1, 0], D: [0, -1, 0], F: [0, 0, 1], R: [1, 0, 0], B: [0, 0, -1], L: [-1, 0, 0] };
 /** From one square to another on the same face, bowed to the side: bow > 0 to the left of the way. */
 function bow(a, b, face, by = .35, trim = .14) {
   const p = out(square(a, face)), q = out(square(b, face)), n = SPIN[square(a, face)], d = q.map((v, i) => v - p[i]), side = [n[1] * d[2] - n[2] * d[1], n[2] * d[0] - n[0] * d[2], n[0] * d[1] - n[1] * d[0]];
@@ -23,45 +26,53 @@ const PLANE = Object.fromEntries([['UDy', 0, 2, -1], ['RLx', 2, 1, -1], ['FBz', 
 /** How far a turn goes in its plane. */
 export const sweep = move => PLANE[move[0]].sign * quarters(move) * Math.PI / 2;
 /** Along the layer that turns, from a piece to where it goes: a round on a face that is seen, or along its row, as far as that is seen. y, x: the whole cube: the face that is wanted comes to the front (y) or to the top (x). */
-function layer(move, from) {
-  const { a, b, axis, layer: at, seen } = PLANE[move[0]], by = sweep(move), way = Math.sign(by), put = (t, r) => { const p = []; p[a] = r * Math.cos(t); p[b] = r * Math.sin(t); p[axis] = at; return p; };
+function layer(move, from, times = 1) {
+  const { a, b, axis, layer: at, seen } = PLANE[move[0]], by = sweep(move) * times, way = Math.sign(by), put = (t, r) => { const p = []; p[a] = r * Math.cos(t); p[b] = r * Math.sin(t); p[axis] = at; return p; };
   const c = from ? [0, 1, 2].map(i => [...from].reduce((s, f) => s + (N[f]?.[i] ?? 0), 0)) : null, goal = c ? Math.atan2(c[b], c[a]) + by : move[0] === 'y' || way > 0 ? Math.PI / 2 : 0, end = Math.atan2(Math.sin(goal), Math.cos(goal)), start = end - by;
   if (seen) return row(f => put(start + way * .06 + (by - way * .12) * f, 1.08));
   const trim = !c ? 0 : from.length === 3 ? .23 : .1, first = way < 0 ? Math.min(start - trim, Math.PI * .76) : Math.max(start + trim, -Math.PI * .26), last = end - way * trim;      // (behind the edge of the cube nothing is seen)
   return row(f => { const t = first + (last - first) * f; return put(t, (1.5 + LIFT) / (Math.abs(Math.cos(t)) ** 8 + Math.abs(Math.sin(t)) ** 8) ** (1 / 8)); });
 }
+/** The whole cube turns (#260): the axis out of the side that is seen, and a ring round it, whose head comes to the front. */
+export const ring = move => { const { axis } = PLANE[{ x: 'R', y: 'U', z: 'F' }[move[0]]]; return whole([0, 1, 2].map(i => (i === axis ? 1.5 : 0)), Math.sign(quarters(move))); };
 /** From p to q, pulled to c on the way. */
 const curve = (p, c, q) => row(t => p.map((v, i) => v * (1 - t) ** 2 + 2 * c[i] * t * (1 - t) + q[i] * t * t));
+/** A corner goes from one place to another along a face that both have; a hidden face: on its picture, which floats beside the cube (#265). */
+function along(a, b) {
+  const face = [...'FRLB'].find(f => a.includes(f) && b.includes(f)), far = 'LB'.includes(face) ? OUT : 0, n = SPIN[square(a, face)];
+  return bow(a, b, face, -.12, .1).map(p => p.map((v, i) => v + n[i] * far));
+}
+/** The way of one colour of an edge of the top: from its square at a to its square at b, out round the cube; to the other side of the top: round by the left, clear of the two other ways. */
+function go(a, fa, b, fb) {
+  const at = (p, f) => [0, 1, 2].map(i => [...p].reduce((s, x) => s + N[x][i], 0) + N[f][i] * .62), s = at(a, fa), e = at(b, fb), over = N[a[1]].every((v, i) => v === -N[b[1]][i]), tops = [fa, fb].filter(f => f === 'U').length;
+  const side = over ? [-1.1, 0, 0] : N[a[1]].map((v, i) => v + N[b[1]][i]), [wide, high] = tops === 2 ? [.75, .3] : over ? [1, .9] : tops ? [.25, .95] : [.55, .7];
+  const c = s.map((v, i) => (v + e[i]) / 2 + (i === 1 ? high : side[i] * wide)), cut = (x, f) => x.map((v, i) => v + (c[i] - v) * f);
+  return curve(cut(s, fa === 'B' ? .3 : .08), c, cut(e, .06));      // (a yellow at the back is not seen: the arrow begins where it comes over the edge)
+}
+/** The corner at the bottom front right goes up to its place, white from this face to the top: beside the edge of the cube. */
+const rise = face => { const i = face === 'R' ? 0 : 2, put = (x, y) => { const p = [1, y, 1]; p[i] = x; return p; }; return curve(put(1.62, -1), put(1.95, 1.75), put(1, 1.62)); };
 /** What an algorithm does -> what is drawn: ['swap', a, b]: they change places; ['round', a, b, c]: each to the next, on the top; ['in', side]: the top front edge goes down to the right (1) or the left (-1);
- *  ['layer', move, from]: the piece at `from` goes round with its layer; ['layer', move]: the whole cube turns; ['pop']: out of the front right to the top, dashed: it only gets out; ['roll', at, face]: this side comes up; ['drop', at, face]: the top goes down to this side. */
+ *  ['layer', move, from, times]: the piece at `from` goes round with its layer, so many times; ['layer', move]: the whole cube turns; ['pop']: out of the front right to the top, dashed: it only gets out; ['roll', at, face]: this side comes up; ['go', a, face, b, face]: an edge of the top goes from a to b, and its yellow from this face of a to that face of b;
+ *  ['rise', face]: the corner goes up to its place, this side comes to the top; ['tip']: it stays at the bottom, and its lower side comes to the right; ['down', a, b]: a corner goes from a down to b. */
 const KIND = {
   swap: (a, b) => [{ pts: half(a, b), both: true }],
   round: (...l) => l.map((a, i) => ({ pts: bow(a, l[(i + 1) % l.length], 'U', -.12, .1) })),
   in: side => [{ pts: curve([0, 1.6, 1.1], side > 0 ? [.25, 1.1, 1.9] : [-.55, 1.2, 1.9], [side, -.05, 1.6]) }],
-  layer: (move, from) => [{ pts: layer(move, from) }],
+  layer: (move, from, times) => 'xyz'.includes(move[0]) ? ring(move) : [{ pts: layer(move, from, times) }],
   pop: () => [{ pts: curve([1.62, .1, 1], [1.75, 2.1, .55], [.12, 1.6, -.9]), dash: true }],
   roll: (at, face) => [{ pts: roll(at, face) }],
-  drop: (at, face) => [{ pts: roll(at, face).reverse() }],
+  rise: face => [{ pts: rise(face) }],
+  tip: () => [{ pts: curve([1.05, -1.62, 1.05], [1.75, -1.75, 1], [1.62, -.75, 1]) }],
+  down: (a, b) => [{ pts: along(a, b) }],
+  go: (a, fa, b, fb) => { const pts = go(a, fa, b, fb); return [{ pts, over: (fa === 'U') !== (fb === 'U') ? pts[AT] : null }]; },
 };
-export const drawn = list => list.flatMap(([kind, ...a]) => KIND[kind](...a));
-
-const PURPLE = ['#b05cff', '#7a1fd1'];
-/** Draws one: pts on the picture, s = the length of a cubie there. both: a head at each end, for two that change places. */
-export function arrow(g, pts, s, { both = false, dash = false } = {}) {
-  const [light, deep] = PURPLE, len = [0]; pts.forEach((p, i) => { if (i) len.push(len[i - 1] + Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1])); });
-  const all = len[len.length - 1], head = Math.min(.5 * s, all * .42), at = l => { let i = 1; while (i < pts.length - 1 && len[i] < l) i++; const f = (l - len[i - 1]) / (len[i] - len[i - 1] || 1), a = pts[i - 1], b = pts[i], h = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, (b[0] - a[0]) / h, (b[1] - a[1]) / h]; };
-  /** The outline of the piece from l0 to l1, with a head at the end, at the start, or without. */
-  const shape = (l0, l1, tip, tail) => {
-    const left = [], right = [], K = 28, put = (l, w) => { const [x, y, dx, dy] = at(l); left.push([x - dy * w, y + dx * w]); right.push([x + dy * w, y - dx * w]); }, a = l0 + (tail ? head : 0), b = l1 - (tip ? head : 0);
-    if (tail) { left.push(at(l0).slice(0, 2)); put(a, .27 * s); }
-    for (let i = 0; i <= K; i++) { const l = a + (b - a) * i / K; put(l, s * (both || dash ? .115 : .05 + .075 * l / (all - head))); }
-    if (tip) put(b, .27 * s);
-    return [...left, ...(tip ? [pts[pts.length - 1]] : []), ...right.reverse()];
-  };
-  const shapes = []; if (dash) { const n = Math.max(1, Math.round((all - head) / (.62 * s))), one = (all - head) / n; for (let i = 0; i < n; i++) shapes.push(shape(i * one, (i + .56) * one)); shapes.push(shape(all - head, all, true)); } else shapes.push(shape(0, all, true, both));
-  const paint = g.createLinearGradient(...pts[0], ...pts[pts.length - 1]); paint.addColorStop(0, both ? deep : light); paint.addColorStop(1, deep);
-  const path = () => { g.beginPath(); for (const l of shapes) { l.forEach((p, i) => (i ? g.lineTo(...p) : g.moveTo(...p))); g.closePath(); } };
-  g.save(); g.lineJoin = g.lineCap = 'round';
-  g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = .14 * s; g.shadowOffsetY = .05 * s; g.strokeStyle = '#fff'; g.lineWidth = .15 * s; path(); g.stroke(); g.shadowColor = 'transparent';
-  g.fillStyle = paint; g.fill(); g.strokeStyle = 'rgba(0,0,0,.25)'; g.lineWidth = .015 * s; g.stroke(); g.restore();
+const AT = 14;      // where on its arrow the sign stands
+/** The sign on an arrow whose piece turns over on its way (a.over: where it stands): a round arrow in a white disc, when the arrow has grown past it. s: one cubie. */
+export function turnsOver(g, [x, y], s) {
+  const r = .2 * s, q = .52 * r, end = -.9;
+  g.save(); g.translate(x, y); g.beginPath(); g.arc(0, 0, r, 0, 7); g.fillStyle = '#fff'; g.fill(); g.strokeStyle = g.fillStyle = '#6a14bd'; g.lineWidth = .13 * r; g.stroke();
+  g.lineWidth = .24 * r; g.beginPath(); g.arc(0, 0, q, .2, end + 2 * Math.PI - .25); g.stroke();
+  g.translate(q * Math.cos(end), q * Math.sin(end)); g.rotate(end); g.beginPath(); g.moveTo(-.42 * r, -.2 * r); g.lineTo(.42 * r, -.2 * r); g.lineTo(0, .42 * r); g.fill(); g.restore();
 }
+export const grown = a => a.over && a.pts.length > AT + 4;
+export const drawn = list => list.flatMap(([kind, ...a]) => KIND[kind](...a));

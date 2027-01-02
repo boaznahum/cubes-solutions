@@ -50,6 +50,7 @@ What is different from the 3x3:
 - **Matters:** where each yellow corner is. The white layer stays. **Doesn't matter:** which way the yellow corners face.
 - **Can leave behind:** yellow on the sides; Step 3 orients the corners.
 - **Parity:** two corners in their places means that the other two are swapped. The page calls it parity (#187). On a 3x3 an odd exchange of corners always comes with an odd one of edges, not always just two of them, so the page doesn't say "two edges".
+- **Parity is one case** (Boaz, 2026-12-28: "only one fit is same as parity", #167, #197): "only one of the other three", whichever it is; one picture, never two. Guide, app and film say at this step why it is easy: the three-corner cycle, `U2`, the same again, then `U'`; the cycle is used next too (none of the three in its place) and is known from the 3x3, so nothing new to memorize ("Not only from 3x3 but also be used in next").
 
 **In its place: compare the corner with the one right below it.** Leave out the yellow on the top one and the white on the bottom one. **The same two colours are left on both? Then the top corner is in its place,** also when it is turned and the colours don't meet. For example: yellow, red and blue belongs above white, red and blue.
 
@@ -114,7 +115,8 @@ Only the part "to their places" is different; Steps 1 and 3 are the same with ea
 | `img/photo.webp` | The photo at the top: `tools/photo-cutout.py tools/2x2/photos/new-2026-12-27-1531-2.jpg guides/2x2/img/photo.webp --size 900`. 883 points wide, all that the original has: shown at most 290 wide |
 | `../../tools/2x2/look_sample.py`, `look_measure.py` | The drawn cube beside the photos (`review/look-sample.png`), and where the numbers come from. Run them after a change of `look.json` |
 | `figures.py` | Draws every picture in `img/` from `model.py` states. `steps` and `notation` come twice, for phones and wide screens. Arrows on a cube are purple with a white edge, as in the apps (Boaz, 2026-12-28); the arrow from the cube before to the cube after stays blue; the black-and-white sheet has no colours, its arrows stay black |
-| `model.py` | The 8 corners, with the notation, colours and sequences of `../beginner-3x3/model.py`. `CHECKS`: every sequence. `Solver` follows the story and compares only colours that the reader sees; `way` is one of `WAYS`. It plays all 5,670 ways of the white corners, from each of the four first corners, and all 648 ways of the yellow ones with each way: together all 3,674,160 positions |
+| `../../tools/2x2/app_examples.mjs`, `app_cases.mjs` | Which ready cube of the app shows which case; does each link under a picture open the case that it names (run it after a change of the app). In a browser: `tools/beginner-3x3/app_links.cjs OUT 2x2` |
+| `model.py` | The 8 corners, with the notation, colours and sequences of `../beginner-3x3/model.py`. `CHECKS`: every sequence. `times_round`, `times_twist`: the numbers in the pictures `times-*`, how many times to do a sequence. `Solver` follows the story and compares only colours that the reader sees; `way` is one of `WAYS`. It plays all 5,670 ways of the white corners, from each of the four first corners, and all 648 ways of the yellow ones with each way: together all 3,674,160 positions |
 
 ## Sources
 

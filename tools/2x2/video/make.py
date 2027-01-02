@@ -26,6 +26,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SHARED = os.path.join(HERE, "..", "..", "beginner-3x3", "video")       # the voice and the letters are the 3x3's
 sys.path[:0] = [os.path.join(HERE, "..", "..", "..", "guides", "2x2"), HERE]
 sys.path.append(SHARED)
+sys.path.append(os.path.join(HERE, "..", ".."))
+import contact  # noqa: E402
+import logo_on  # noqa: E402
 import figures as G  # noqa: E402
 import model as M  # noqa: E402
 
@@ -69,10 +72,10 @@ def tops():
     """The guide's pictures of 2c to 2e: (the cube, the moves, are there arrows for them on it)."""
     flat = lambda want: G.pick(lambda st: len(G.up(st)) == 4 and G.right(st) == want)  # noqa: E731
     before = lambda seq: M.run(M.inverse(seq), G.PLACES_GOAL)  # noqa: E731
-    twice, elsewhere = f"{M.CYCLE} {M.CYCLE}", flat({"UFR", "UBL"})
-    return {"count-1": (flat(set(M.TOP)), "", False), "count-2": (flat({"UFR"}), "", False), "count-3": (elsewhere, "", False),
+    twice = f"{M.CYCLE} {M.CYCLE}"
+    return {"count-1": (flat(set(M.TOP)), "", False), "count-2": (flat({"UFR"}), "", False), "count-3": (flat({"UFR", "UBL"}), "", False),
             "cycle-1": (before(M.CYCLE), M.CYCLE, True), "cycle-2": (before(twice), twice, True),
-            "parity-1": (before(M.SWAP_LEFT), M.SWAP_LEFT, True), "parity-2": (elsewhere, M.SWAP_LEFT, False)}
+            "parity-1": (before(M.SWAP_LEFT), M.SWAP_LEFT, True)}
 
 
 @functools.lru_cache(None)
@@ -317,6 +320,8 @@ def render(sc, move, part):
             x += w + gap
     for i, ln in enumerate(sc["text"].split("|")):
         centred(653 + 36 * i, ln, font(29))
+    contact.on_video(d, W, H, SS, font)
+    logo_on.video(im, SS)
     return im.resize((OW, OH), Image.LANCZOS).tobytes()
 
 

@@ -90,7 +90,7 @@ const server = http.createServer((q, r) => {
     if (!flashes.length || flashes.some(([, n]) => n < 3) || colour[1] !== 'c-' + colour[0] || !/^Case \d+$/.test(colour[2])) errors.push('the reason does not flash, or the case has not its colour');
     // start again: the first step, the same cube
     const first = await p.evaluate(() => JSON.parse(localStorage.getItem('bandaged-step2')).colours);
-    await p.click('#again'); await p.waitForTimeout(300); if (await p.evaluate(() => { const w = document.querySelector('#where'); return !/New cube\.$/.test(w.textContent) || w.scrollWidth > w.clientWidth; })) errors.push('start again: its line is cut off'); await shot('C-start-again');
+    await p.click('#again'); await p.waitForTimeout(300); if (await p.evaluate(() => { const w = document.querySelector('#where'); return !/Home\.$/.test(w.textContent) || w.scrollWidth > w.clientWidth; })) errors.push('start again: its line is cut off'); await shot('C-start-again');
     const kept = await p.evaluate(() => JSON.parse(localStorage.getItem('bandaged-step2'))); if (kept.at !== 0 || JSON.stringify(kept.colours) !== JSON.stringify(first)) errors.push('start again');
     await p.click('#restart'); const last = await p.evaluate(async () => (await (await fetch('cubes.json')).json()).findIndex(c => c.name.startsWith('The hardest'))); await choose(last); await end('the hardest ready cube, step by step');
   }
@@ -106,7 +106,7 @@ const server = http.createServer((q, r) => {
         if (b) big[t] = (big[t] || 0) + 1; else if (k < 4 && /^(Turn|Hold)/.test(await p.textContent('#title'))) { await wait(200); await shot(`E-step${n}-piece`); }
         if (b && !big.shot) { big.shot = 1; await p.waitForTimeout(3200); await shot(`E-step${n}-move`); }
       }
-      delete big.shot; console.log(`${name}: ${JSON.stringify(big)}`); if (Object.keys(big).length < ({ 3: 4, 4: 6, 5: 0, 6: 0 })[n]) errors.push(`${name}: its cases`);      // step 4: its four cases, a setup and an undo
+      delete big.shot; console.log(`${name}: ${JSON.stringify(big)}`); if (Object.keys(big).length < ({ 3: 4, 4: 4, 5: 0, 6: 0 })[n]) errors.push(`${name}: its cases`);      // step 4: its four cases; the setup and the undo are in the row of their case (#259)
       if (n > 3) await shot(`E-step${n}-done`); await p.click('#restart');
     }
     if (half === '6') continue;
@@ -136,7 +136,7 @@ const server = http.createServer((q, r) => {
   if (photos.length && await part('4')) {
     const t = Date.now(); await p.setInputFiles('#files', photos);
     await p.waitForSelector('#check:not([hidden])', { timeout: 60000 }); console.log(`photos read in ${Date.now() - t} ms`, await p.textContent('#warn'));
-    await p.waitForTimeout(200); await shot('5-check'); await p.click('#no'); await shot('6-photos'); await p.locator('#thumbs button').first().click(); await shot('7-corners'); await p.click('#cornersOk'); await p.click('#yes'); await end('photos');
+    await p.waitForTimeout(200); await shot('5-check'); await p.click('#no'); await shot('6-photos'); await p.locator('#thumbs > div > button').first().click(); await shot('7-corners'); await p.click('#cornersOk'); await p.click('#yes'); await end('photos');
     // hard to read, but it can be solved: the reader may go on. One wrong square in a yellow layer that is done: the app puts it right by itself (yellowDone), so he may go on too. A cube that can't be solved: not (#67)
     const LAYER = "cube.colours.U11 = 'G'; ", FLIPPED = '[cube.colours.F53, cube.colours.D13] = [cube.colours.D13, cube.colours.F53]; ';
     for (const [bad, wrong, hidden] of [[6, '', false], [6, LAYER, false], [0, LAYER, false], [0, FLIPPED, true]]) {

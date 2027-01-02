@@ -1,0 +1,34 @@
+// The lessons of the Tutorial (src/lesson.js): is what they say true on the cube that they show? Every page begins with a cube that can be, every sentence has its Hebrew.   node test/lesson.mjs
+import fs from 'node:fs';
+import { LESSONS, TELL, alone, course, lessonSays, pageAt } from '../src/lesson.js';
+import { Cube, SOLVED } from '../src/cube.js';
+import { legal } from '../src/legal.js';
+import { held } from '../src/guide.js';
+import { readPage } from '../src/page.js';
+import { simple } from '../src/simple.js';
+import { ready } from '../src/bank.js';
+import { he } from '../src/he.js';
+import { T, page as words } from '../src/words.js';
+const here = f => new URL('../' + f, import.meta.url); let bad = 0; const ok = (is, what) => { console.log(`${is ? 'ok' : 'WRONG'}: ${what}`); if (!is) bad++; };
+const rules = simple(readPage(fs.readFileSync(here('../../guides/beginner-3x3/index.html'), 'utf8')).cases), c06 = JSON.parse(fs.readFileSync(here('cubes.json'))).find(c => c.id === 'c06'), P = course(ready(c06).colours, rules), at = id => P[pageAt(P, id)];
+const fits = (c, l) => l.every(p => [...p].every(f => c.see(p, f) === c.colours[f + '22'])), LOW = ['DF', 'DR', 'DB', 'DL', 'FR', 'FL', 'BR', 'BL', 'DFR', 'DFL', 'DBR', 'DBL'], up = (c, l) => l.every(p => c.see(p, 'U') === c.colours.U22);
+ok(new Set(P.map(p => p.id)).size === P.length && Object.keys(LESSONS).every(k => at(k)?.nr === 1), `${P.length} pages, each with its own id, and every lesson has its first page`);
+ok(P.every(p => [p.cube, p.after].every(c => legal(held(c).colours).ok)), 'every page shows a cube that can be');
+ok(P.filter(p => p.end).length === 1 && P[P.length - 1].end && !alone(P, 'moves').some(p => p.end), 'only the very last page is the end; a lesson alone has none');
+ok(at('puzzle').after.solved() && at('puzzle.place').after.solved() && at('puzzle.place').marks.some(m => m.at === 'UFR'), 'the centres stay, and the corner comes home');
+const pair = (a, b) => { const c = at('puzzle.pairs').cube.colours; return c[a] + c[b]; }; ok(pair('U22', 'D22') === 'WY' && pair('F22', 'B22') === 'BG' && ['RO', 'OR'].includes(pair('L22', 'R22')), 'opposite colours are as it says');
+const went = (id, from, to) => { const p = at(id); return p.after.colours[to] === p.cube.colours[from] && p.after.colours[to] !== p.cube.colours[to]; };
+ok(went('moves.L', 'U21', 'F21') && went('moves.U', 'F12', 'L12'), 'L goes down in front; U takes the front to the left');
+ok(went('moves.y', 'R22', 'F22'), 'y: the right face comes to the front');
+ok(up(at('steps.1').after, ['UF', 'UR', 'UB', 'UL']) && fits(at('steps.1').after, ['UF', 'UR', 'UB', 'UL']) && at('steps.1').after.colours.U22 === 'W', 'step 1: the white cross, and the sides fit');
+ok(fits(at('steps.2').after, ['UF', 'UR', 'UB', 'UL', 'UFR', 'UFL', 'UBR', 'UBL']), 'step 2: the whole first layer'); ok(fits(at('steps.3').after, LOW), 'step 3: the first two layers');
+ok(up(at('steps.4a').after, ['UF', 'UR', 'UB', 'UL']) && fits(at('steps.4b').after, ['UF', 'UR', 'UB', 'UL', ...LOW]), 'step 4: the yellow cross, and its sides');
+ok(['UFR', 'UFL', 'UBR', 'UBL'].every(p => [...p].map(f => at('steps.5').after.colours[f + '22']).sort().join() === [...p].map(f => at('steps.5').after.see(p, f)).sort().join()) && at('steps.6').after.solved(), 'step 5: each corner in its place; step 6: solved');
+const b = at('broken.two').cube; ok(fits(b, [...LOW, 'UF', 'UR', 'UB', 'UL', 'UBR', 'UBL']) && !fits(b, ['UFR']) && !fits(b, ['UFL']), 'broken: only the two corners are left');
+ok(!fits(at('broken.first').after, LOW) && up(at('broken.first').after, ['UFR']), 'after the first corner the two layers look broken, and it has yellow on top');
+ok(!up(at('broken.next').cube, ['UFR']) && !up(at('broken.next').after, ['UFR']) && up(at('broken.again').after, ['UFR', 'UFL', 'UBR', 'UBL']), "U' brings the next corner, and the same moves turn it");
+{ const c = at('broken.again').after; ok(fits(c, LOW) && !c.solved() && at('broken.back').after.solved(), 'then the two layers are back, and U solves it'); }
+ok(P.every((p, i) => !i || p.lesson !== 'broken' || P[i - 1].lesson !== 'broken' || Object.keys(SOLVED).every(id => p.cube.colours[id] === P[i - 1].after.colours[id])), 'each page of it goes on with the cube of the one before');
+const says = lessonSays(P), none = says.filter(t => !he(t)); ok(!none.length, `${says.length} sentences, all in Hebrew ${none.join(' | ')}`); ok(Object.values(TELL).every(t => says.includes(t)), 'every sentence of TELL is used');
+words.lang = 'he'; const names = [...Object.values(LESSONS), ...P.filter(p => !p.sequence).map(p => p.title)].filter(t => T(t) === t); ok(!names.length, `the titles in Hebrew ${names.join(' | ')}`);
+process.exit(bad ? 1 : 0);

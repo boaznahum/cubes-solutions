@@ -1,0 +1,55 @@
+# Part 1: the story. You can change any text here.
+# title = the heading.  text = what the voice says (| = new line).  wait = seconds.  outline = the pink outline.
+# goal = the goal of the step beside the puzzle.  play = the whole step, fast.  The solve is the one of solve.txt.
+
+voice Umbriel
+
+title Welcome
+card How to solve|the Polaris Cube
+show solved
+text Hello, and welcome!|This is the Polaris Cube, and here we learn to solve it.
+show mixed
+text Mixed up, it looks like this.|We solve it in three steps.
+
+card off
+title The pieces
+show solved
+outline stars
+text In the middle of each face is a star, with four arms.|There are six stars.
+outline corners
+text The eight big pieces are the corners.|A corner shows three colours.
+outline leaves
+text The small pieces beside them are the leaves. Each corner has three.|A leaf shows two colours.
+
+title It doesn't turn yet
+text In the cube shape nothing turns.|First twist every corner half a click,|anticlockwise, as you look straight at it.
+do open
+text Now it turns. We call this the turning position.|At the very end we twist every corner back.
+
+title The plan
+text First the corners, then the stars, and last the leaves.
+text First we go quickly over the three steps.|Then we go slowly through each one.
+show mixed
+
+title Step 1: the corners
+goal corners
+text Goal: all eight corners in their own places.|Grey pieces don't matter yet.
+play 1
+
+title Step 2: the stars
+goal stars
+text Goal: every star on its own face.|The corners stay in their places.
+play 2
+
+title Step 3: the leaves
+goal leaves
+text Goal: every corner has its own three leaves.|The corners and the stars stay where they are.
+play 3
+
+title Close the puzzle
+text Twist every corner back half a click.|Some need one more click, until their colours fit.
+do close
+
+title Solved
+text That is the whole story.|Now we go slowly, step by step.
+text Do you want help with your own puzzle? Our free app reads it from six photos,|and shows you every move. The link is below the video.

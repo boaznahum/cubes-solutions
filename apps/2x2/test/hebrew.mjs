@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import { HE, he, shown, spoken } from '../src/he.js';
 import { T, page } from '../src/words.js';
-import { sentences } from '../build/voice_list.mjs';
+import { all } from '../build/voice_list.mjs';      // the guiding and the lessons
 import { readPage } from '../src/page.js';
 import { STAGES, script } from '../src/guide.js';
 import { CELLS, Cube, SOLVED } from '../src/cube.js';
@@ -14,7 +14,6 @@ const file = f => fs.readFileSync(new URL(f, import.meta.url), 'utf8'), { cases 
 /** English left over: any Latin letter that is no move and no L of a shape. */
 const left = t => t.replace(/[\u2066\u2069]/g, '').replace(/JPG|PNG|GitHub|2x2/g, '').replace(/(?<![A-Za-z])[UDFBRLxyz]['2]?(?![A-Za-z0-9])/g, '').match(/[A-Za-z]+/);
 const see = (what, t) => { n[what] = (n[what] || 0) + 1; const h = T(t); if (h === t && /[A-Za-z]{2}/.test(t) || left(h) || /undefined|null|NaN/.test(h)) bad.add(`${what}: ${t} -> ${h}`); };
-const all = sentences(cases);
 for (const t of all) {
   see('sentence', t); const h = he(t); if (!h) { bad.add('no Hebrew: ' + t); continue; }
   const points = /[\u05b0-\u05bc\u05c1\u05c2]/, said = spoken(h);
@@ -38,7 +37,8 @@ for (const c of JSON.parse(file('../cubes.json'))) { see('ready cube', c.name); 
 for (let k = 0; k < 400; k++) { const c = mix(), a = () => CELLS[rnd(24)]; for (let i = rnd(3); i >= 0; i--) { const [x, y] = [a(), a()]; [c.colours[x], c.colours[y]] = rnd(2) ? [c.colours[y], c.colours[x]] : [c.colours[x], 'WYBRGO'[rnd(6)]]; } const r = legal(c.colours); if (!r.ok) see(r.unsolvable ? 'not solvable' : 'wrong cube', r.why + (r.unsolvable ? '' : ' Compare, and tap the wrong squares.')); }
 const c = mix(); for (const moves of ['R U', "F L'"]) { const w = c.copy().turn(moves).colours; for (const [x, y] of [['U22', 'R11'], ['F12', 'U22']]) { const t = { ...w }; [t[x], t[y]] = [t[y], t[x]]; const r = legal(t); if (!r.ok) see('not solvable', r.why); } }
 for (const t of ['Skip to step 2', '6 more to go.', '1 more to go.', 'Reading photo 2 of 6…', 'Photo 3: Found', 'Photo 3: Take it again', 'Cube 2', "IMG_1.HEIC: this browser can't open the photo. Use a JPG or PNG.",
-  "The six photos don't fit together. The red ones fit least: tap them, remove them, and take them again. Look that no lamp or window shines on the face, and that no layer was turned between the photos.", "The six photos don't fit together. Look that no lamp or window shines on the face, and that no layer was turned between the photos.",
+  "The six photos don't fit together. Photos 2 and 5 fit least: remove them and take them again. Look that no lamp or window shines on the face, and that no layer was turned between the photos.", "The six photos don't fit together. Look that no lamp or window shines on the face, and that no layer was turned between the photos.",
+  "The six photos don't fit together. Photo 3 fits least: remove it and take it again. Look that no lamp or window shines on the face, and that no layer was turned between the photos.", 'Tap photo 3 and show me the corners.', 'Tap photos 1, 2 and 5 and show me the corners.', 'Remove photo 3', 'Photo 3: Put the four dots on the corners of the face', 'Photos 2 and 5 seem to show the same face. Is it so? Then remove one and add the face that is missing. If not, take both again.',
   'Now.', '1 turn back.', "3 turns back, just after R'.", 'Now, just after U.', '12 turns back, the cube you started with.', ...Object.values(NAMES), 'left', 'right', 'front', 'back', 'bottom', ...['Advanced', 'Beginner'].flatMap(w => ['this piece', 'these moves'].map(m => `${w} starts after ${m}.`)), 'the face of your photo in front, just as in the photo', 'Photo 2: The same face?']) if (!t.startsWith('IMG')) see('made by app.js', t); else if (!/הדפדפן/.test(T(t))) bad.add(t);
 // index.html: every text between tags, and the labels
 const html = file('../index.html').replace(/<script.*?<\/script>/gs, '').replace(/<head>.*?<\/head>/s, '');

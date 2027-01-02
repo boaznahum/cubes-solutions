@@ -1,0 +1,35 @@
+TITLE
+How to solve the 2x2x3 tower cube: step 1, white on top
+
+DESCRIPTION
+How we write the turns, and how to bring the four whites to the top, from any mixed cube: fewer than two on top, two side by side or across from each other, and three.
+
+The written guide, with every picture: https://boaznahum.github.io/cubes-solutions/guides/2x2x3/
+Cheat sheet to print: https://boaznahum.github.io/cubes-solutions/guides/2x2x3/cheat-sheet.html
+The app, for your own cube, step by step: https://boaznahum.github.io/cubes-solutions/apps/2x2x3/
+This step in the guide: https://boaznahum.github.io/cubes-solutions/guides/2x2x3/#white
+
+All guides and applications: https://boaznahum.github.io/cubes-solutions/guides/
+
+Comments, fixes or ideas to make this better? Write to me: boaznahumcubes@gmail.com
+
+Chapters
+0:00 How we write the turns
+0:59 Step 1: white on top
+1:29 Two side by side, below across
+1:47 Three whites on top
+2:17 Fewer than two whites on top
+2:32 Two side by side, and below too
+2:52 Two across, below side by side
+3:16 Two across, and below too
+3:43 Step 1 is done
+
+The other videos in this series
+Video 1: the whole solution in short
+Video 3: step 2, the corners in order
+Video 4: step 3, the middle layer
+
+#cube #2x2x3 #towercube #beginner
+
+TAGS
+2x2x3, 2x2x3 cube, tower cube, 2x2x3 tower cube, how to solve a 2x2x3, cuboid, cuboid puzzle, how to solve a cube, beginner method, cube tutorial, puzzle tutorial

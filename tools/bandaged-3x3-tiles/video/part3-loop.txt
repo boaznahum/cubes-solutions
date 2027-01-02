@@ -1,0 +1,94 @@
+# Part 3: the new hold, the words for a place, and the loop. Words: the page's. Commands: README.md.
+voice Umbriel
+card The new hold|and the loop
+show solve_step1
+colour step1
+text The new hold, and the loop: what you need for steps 2 and 3.
+wait 0.5
+card off
+title The new hold
+text Step 1 is finished: the shape is right.
+during shadows left back bottom
+text Now take the whole cube and turn it, without turning any face:|orange on top, white in front, blue on the right.
+outline single corner
+hold orange
+same solve_hold
+text The single corner stays where it is: on top, in front, on the right.
+outline single corner
+wait 1
+text Green is on the left now. Red is at the bottom: it never turns.|Hold the cube like this until the end.
+outline tile left green centre
+wait 1
+text The letters stay the same: U is the top, F the front,|R the right, L the left.
+outline none
+wait 1
+
+title Where a corner lies
+text Three words say where a corner lies:|top or bottom, front or back, left or right.
+wait 0.5
+text This is top front left.
+outline place top front left
+wait 1
+text This is bottom back right.
+outline place bottom back right
+wait 1
+text And where is its home? Where the three centres of its colours meet.
+outline none
+wait 0.5
+
+title The loop
+text
+show before orange
+colour step1, white-green-red, white-green-orange, yellow-blue-red, yellow-blue-orange, yellow-green-orange
+wait 1
+text Now the loop. On the solved cube you see best what it does.
+text It sends five long corners on, each to the next place, along its arrow.|Pink: where it is now. Light blue: where it goes.
+way white-green-red, white-green-orange, yellow-blue-red, yellow-blue-orange, yellow-green-orange: F R U F R' F2 U'
+wait 2
+text Only two places are not in the loop:|bottom front right, and bottom back left.
+outline white-blue-red, yellow-green-red
+wait 1.5
+text Now slowly. Follow one corner: it is bottom front left.
+lies white-green-red: bottom front left
+colour step1, white-green-red
+outline white-green-red
+wait 0.5
+text This is the loop: seven turns.
+follow white-green-red: F R U F R' F2 U'
+speed 1.6
+do F R U F R' F2 U'
+lies white-green-red: top front left
+outline white-green-red
+wait 0.5
+text Now it is top front left. The loop again.
+follow white-green-red: F R U F R' F2 U'
+speed 1
+do F R U F R' F2 U'
+lies white-green-red: bottom back right
+outline white-green-red
+wait 0.5
+text Bottom back right. Again.
+follow white-green-red: F R U F R' F2 U'
+speed 0.7
+do F R U F R' F2 U'
+lies white-green-red: top back right
+outline white-green-red
+wait 0.5
+text Top back right. Again.
+follow white-green-red: F R U F R' F2 U'
+do F R U F R' F2 U'
+lies white-green-red: top back left
+outline white-green-red
+wait 0.5
+text Top back left. Once more.
+follow white-green-red: F R U F R' F2 U'
+do F R U F R' F2 U'
+lies white-green-red: bottom front left
+outline white-green-red
+wait 0.5
+text After five loops everything is back.|So the loop brings a corner to any of these five places.
+colour all
+outline none
+wait 1
+text Next: step 2. The corners go home.
+wait 1.5

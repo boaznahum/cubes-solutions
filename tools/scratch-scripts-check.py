@@ -6,7 +6,7 @@ Lists the script files (.py .js .mjs .cjs .ts .sh) in Claude's scratch folders (
 folder under /tmp/claude-* or the system temp folder's claude-*) that have no identical copy
 committed in this repository, on this branch or on any pushed one (a QA has the App's branch checked
 out in its scratch folder). Every script written for the work belongs in `tools/<guide>/`
-(shared ones in `tools/`), committed and pushed; see HOW-TO-MAKE-A-GUIDE.md.
+(shared ones in `tools/`), committed and pushed; see how-to-create-a-cube/HOW-TO-MAKE-A-GUIDE.md.
 
 By hand:   python3 tools/scratch-scripts-check.py      (exit 1 and the list if any is left)
 Stop hook: .claude/settings.json runs it when a session is about to stop. If a script is left, it
@@ -95,7 +95,7 @@ def main():
     shown = left[:40] + ([f"... and {len(left) - 40} more"] if len(left) > 40 else [])
     msg = ("Scripts in the scratch folder that are not committed in this repository:\n  "
            + "\n  ".join(shown) +
-           "\nBoaz's rule (HOW-TO-MAKE-A-GUIDE.md): no session leaves a script behind. Move each one you wrote for "
+           "\nBoaz's rule (how-to-create-a-cube/HOW-TO-MAKE-A-GUIDE.md): no session leaves a script behind. Move each one you wrote for "
            "this repository into tools/<guide>/ (shared ones in tools/): import the guide's model.py "
            "rather than a copy, give it a docstring (what it is for, how to run it), commit and push, "
            "then delete the scratch copy. A file written for another project is not ours: leave it.")

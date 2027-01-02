@@ -1,0 +1,7 @@
+// Pictures of what the app asks and shows after a set of Boaz's photos (apps/beginner-3x3/test/sets): "Which one is your cube?" and "Is this your cube?", on two small phones, 375 px English and 320 px Hebrew (#255).
+//   NODE_PATH=$(npm root -g) node tools/beginner-3x3/app_test/sets_look.cjs OUTDIR [SET]      SET: black-shine
+const { open } = require('../../../apps/beginner-3x3/test/site.cjs'), { devices } = require('playwright'), path = require('path'), [O, set = 'black-shine'] = process.argv.slice(2), T = path.join(__dirname, '../../../apps/beginner-3x3/test/sets', set) + '/';
+(async()=>{const s=await open();await Promise.all([[375,547,0],[320,568,1]].map(async([width,height,he])=>{const p=await s.page('',{...devices['iPhone 13'],viewport:{width,height}});if(he){await p.click('#lang');await p.waitForTimeout(200);}
+await p.setInputFiles('#files',[1,2,3,4,5,6].map(k=>T+k+'.jpg'));await p.waitForFunction(()=>['which','check'].some(x=>!document.getElementById(x).hidden),null,{timeout:50000});
+for(let n=1;n<5&&await p.locator('#which').isVisible();n++){await p.waitForTimeout(400);await p.screenshot({path:`${O}/w${width}-${n}.png`});console.log(width,n,await p.evaluate(()=>[document.getElementById('whichHold').textContent,document.querySelectorAll('#cubes button').length,document.documentElement.scrollHeight-innerHeight]));await p.locator('#cubes button').first().click();}
+await p.waitForTimeout(500);await p.screenshot({path:`${O}/c${width}.png`});console.log(p.errors);}));await s.close();})();

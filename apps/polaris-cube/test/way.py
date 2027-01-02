@@ -100,12 +100,24 @@ def judge(step, a, was, now, seen):
         if not M.corners_placed(now):
             return "a corner left its place"
         seen["runs"] += 1
+        n, first = Counter(seen.get("stars", ())), seen.setdefault("first", None)
         before, after = stars_home(was), stars_home(now)
-        if case == "two-opposite":
-            return None if len(before) == 3 and len(after) == 6 else "one run doesn't finish"
-        if case == "at-a-corner":
-            return None if len(before) == 3 and len(after) == 3 else "not the corner case"
-        return None if before < after else "a star left its home, or none came home"
+        seen.setdefault("stars", []).append(case)
+        if first is None:
+            seen["first"] = first = (a["mine"] or {}).get("first")                # the colour of the first star
+        name = {COLOUR[c]: c for c in M.AXIS}[first]
+        opposite = {COLOUR[c]: c for c in M.AXIS}[{"W": "Y", "Y": "W", "B": "G", "G": "B", "R": "O", "O": "R"}[first]]
+        if case.startswith("first"):
+            return None if first == "W" and not before and not n and name in after else "the white star didn't come home, or one was in place already"
+        if name not in before & after:
+            return "the first star wasn't in place, or it left"
+        if case == "second":
+            return None if not n["second"] and opposite not in before and opposite in after else "the opposite star didn't come home, or it was there already"
+        if opposite not in before & after:
+            return "the opposite star wasn't in place, or it left"
+        if case == "none":
+            return None if not n["none"] and len(before) == 2 and len(after) == 3 else "after it not exactly one of the last four is in place"
+        return None if case == "last" and len(before) == 3 and len(after) == 6 else "the last star moves don't finish"
     if step in ("leaves", "end") and not (M.corners_placed(now) and len(stars_home(now)) == 6):
         return "a corner or a star left its place"
     if step == "leaves":
@@ -114,16 +126,16 @@ def judge(step, a, was, now, seen):
             return "a corner that was finished is broken"
         if case == "round":
             return None if len(after - before) == 3 and before < after else "the corner's three leaves aren't right"
-        c = {q: M.piece_at(was, M.corner(q)) for q in (a["corner"], a.get("source") or a["other"])}
-        mine, other = c[a["corner"]], c[a.get("source") or a["other"]]
-        gone, come = before - after, {x for x in after - before if x.split(".")[0] == mine}
-        if len(come) != 1 or any(x.split(".")[0] != other for x in gone) or len(gone) != a["breaks"]:
-            return f"right before and not after: {sorted(gone)}, new at the corner: {sorted(come)}"
-        if case == "elevator" and len(after - before) != 1 + a["second"]:
-            return "it says that more leaves come home, or doesn't say it"
-        names = [x.get("say") for x in acts if x.get("say") in ("Up", "Down")]
-        if names != ["Up", "Down"]:
-            return "not Up and Down"
+        # store: a leaf goes from the source to the target and is right there; away: a wrong leaf goes from the target to the source
+        gone, come = before - after, after - before
+        if len(gone) > (2 if a["first"] else 1):
+            return f"too many leaves that were right are not right any more: {sorted(gone)}"
+        mine = M.piece_at(was, M.corner(a["corner"]))
+        if case == "store" and not [x for x in come if x.split(".")[0] == mine]:
+            return "no leaf came home at the corner"
+        names = [x.get("say") for x in acts if x.get("say") in ("Up", "Down", "in", "out")]
+        if names != ["Down", {"store": "in", "away": "out"}[case], "Up"]:
+            return "not B', r, B"
     return None
 
 
@@ -150,10 +162,6 @@ def solve(job):
             return f"answer {i + 1}, {r['step']} {a['case']}: {wrong}", count, long
         name = f"{r['step']} {a['case']}"
         count[name] += 1
-        if a.get("breaks"):
-            count[name + ", a right leaf goes away"] += 1
-        if a.get("second"):
-            count[f"{name}, {1 + a['second']} leaves come home"] += 1
         if a["case"] == "round":
             count[name + (" clockwise" if a["clockwise"] else " anticlockwise")] += 1
     long["all"] = sum(long[k] for k in ("corners", "stars", "leaves", "end"))
@@ -226,14 +234,15 @@ def test(app, name, many, pool):
 
 CHANGES = [("engine.js", "const white = [...c].find(f => see[`${c}.${f}`] === 'W'); return white && see[`${c}.${after(c, white, 2)}`]", "const white = [...c].find(f => see[`${c}.${f}`] === 'W'); return white && see[`${c}.${after(c, white, 1)}`]", "Step 1 reads the corner clockwise"),
            ("engine.js", "if (at === 'ULF') return play('right-down', [FOUR[0]]", "if (at === 'ULF') return play('right-down', [FOUR[2]]", "Right up in place of Right down"),
-           ("engine.js", "by('beside-top', { U: h, B: f }", "by('beside-top', { U: h, F: f }", "the star in front, not at the back"),
-           ("engine.js", "...(bad(OPP[f]) ? [by('beside-top'", "...(!bad(OPP[f]) ? [by('beside-top'", "the star that also moves is home already"),
-           ("engine.js", "{ U: third, F: home[third] }", "{ U: third, B: home[third] }", "the last run held the wrong way round"),
-           ("engine.js", "twist: wait === 'L' ? 'ulf' : \"ulf'\"", "twist: wait === 'F' ? 'ulf' : \"ulf'\"", "the leaf is twisted out of the gap"),
-           ("engine.js", "m = until('DRF', to, 'R'), gap", "m = 0, gap", "the target corner isn't twisted"),
-           ("engine.js", "const breaks = right(source, gap), second", "const breaks = false, second", "a right leaf goes away without a word"),
-           ("engine.js", "if (lifts.length) return least(lifts);", "if (lifts.length && places.length > 1) return least(lifts);", "a leaf at a diagonal corner is forgotten"),
-           ("engine.js", "t = onward ? \"ulf'\" : 'ulf'", "t = onward ? 'ulf' : \"ulf'\"", "the last leaves go the wrong way round"),
+           ("engine.js", "go('first', { B: star, U: white }", "go('first', { F: star, U: white }", "the white star in front, not at the back"),
+           ("engine.js", "go('first-opposite', { F: star, B: white }", "go('first-opposite', { B: star, F: white }", "white opposite its home: at the back, not in front"),
+           ("engine.js", "go('second', { D: first, B: at(other) }", "go('second', { L: first, B: at(other) }", "the first star at the left, not at the bottom"),
+           ("engine.js", "sides(now) && home[now('B')] === now('U')", "sides(now)", "the star at the back doesn't belong on top"),
+           ("engine.js", "go('none', { B: f }, { ...about, safe: [first, other] }, sides)", "go('none', { B: f }, { ...about, safe: [first, other] })", "the two finished stars aren't at the sides"),
+           ("engine.js", "m = until('URF', h.to[g], 'F')", "m = 0", "the leaf isn't twisted to the front"),
+           ("engine.js", "n = until('DLF', h.to[f], 'L')", "n = 0", "the place isn't twisted to the left"),
+           ("engine.js", "{ turn: 'ULB', say: 'Up' }", "{ turn: \"ULB'\", say: 'Up' }", "the half goes on, not back"),
+           ("engine.js", "last, f, 2), l = 'urf'", "last, f, 1), l = 'urf'", "the last leaves go the wrong way round"),
            ("engine.js", "see[`${c}.${f}`] === see[after(c, f, n)]", "see[`${c}.${f}`] === see[after(c, f, 2 * n)]", "a corner closes with the wrong colours"),
            ("see.js", "see[`${c}:${f}`] = at[f] + at[AFTER[c][f]]", "see[`${c}:${f}`] = at[AFTER[c][f]] + at[f]", "the app sees the leaves the wrong way round")]
 

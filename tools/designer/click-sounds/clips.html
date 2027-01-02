@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Click sound clips</title>
+<meta name="claude:search" content="Short video clips of a turning puzzle cube, each with another click sound. One player; a button for each sound: the soft tick D, eight variants of it, and three other cube sounds. Tap to hear and compare. Also: turn sound samples, cube click videos.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1220);--ink:light-dark(#10182b,#eef2fb);--line:light-dark(#cdd5e5,#33405f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.35 system-ui,sans-serif}
+header{background:#0a47b8;color:#fff;padding:14px 16px 16px;text-align:center}h1{font-size:26px;line-height:1.1;margin-block:0 4px}p{margin-block:0 12px}
+video{width:min(100%,46vh);aspect-ratio:4/5;display:block;margin-inline:auto;border-radius:12px;background:#fff}
+main{padding:16px 16px 40px;max-width:760px;margin-inline:auto}h2{font-size:19px;margin-block:22px 8px}h2:first-child{margin-top:0}
+div{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+button{font:inherit;color:inherit;text-align:start;min-height:64px;border:1.5px solid var(--line);border-radius:12px;background:none;padding:8px 12px;cursor:pointer}button b{font-size:19px;margin-inline-end:4px}button span{display:block;font-size:14px;opacity:.82}
+[aria-pressed=true]{background:#ffd500;color:#111;border-color:#ffd500}:focus-visible{outline:3px solid #0a47b8;outline-offset:2px}
+</style></head><body>
+<header><h1>Which soft tick?</h1><p>Turn the sound on and tap a button below.</p><video id="v" poster="D.jpg" controls playsinline preload="none"></video></header>
+<main><h2>D and its variants</h2><div id="new"></div><h2>The others from before</h2><div id="old"></div></main>
+<script>{
+const NEW=[['D','Soft tick','the one you chose to vary','soft-tick'],['D1','Rounder','lower and rounder'],['D2','Higher','lighter, like a small tap'],['D3','Shorter','very dry, the least noticed'],['D4','Longer','rings a little'],['D5','Double tick','tick, and a soft second one'],['D6','With a soft slide','you hear the layer move, then the tick'],['D7','Muffled','dark, as through cloth'],['D8','Brighter','more snap, like hard plastic']],
+OLD=[['A','Speed cube','a slide, then a plastic clack'],['B','Old cube','scratchy, with a deep clunk'],['C','Magnetic cube','snaps shut']];
+const v=document.getElementById('v'),draw=(id,l)=>{document.getElementById(id).innerHTML=l.map(([k,n,d])=>`<button data-f="${k}-${n.toLowerCase().replaceAll(' ','-')}.mp4" aria-pressed="false"><b>${k}</b>${n}<span>${d}</span></button>`).join('')};draw('new',NEW);draw('old',OLD);
+const all=[...document.querySelectorAll('button')];v.src=all[0].dataset.f;
+all.forEach(b=>b.addEventListener('click',()=>{all.forEach(o=>o.ariaPressed=String(o===b));v.src=b.dataset.f;v.play().catch(()=>{})}));
+}</script>
+</body></html>

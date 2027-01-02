@@ -47,6 +47,7 @@ a428e8d48e.m4a	Its place, highlighted in cyan, is at the top, in front, on the r
 7c64e828e1.m4a	It goes to the left, and the next one comes beside it.	It goes to the left, and the next one comes beside it.
 2bf31fda1c.m4a	Good, it is in its place.	Good, it is in its place.
 89a2a60824.m4a	Now do the moves.	Now do the moves.
+f1b3000a27.m4a	Small signs: a tick is right, a cross is not right yet, a lock is finished.	Small signs: a tick is right, a cross is not right yet, a lock is finished.
 4791218c8d.m4a	You know these moves.	You know these moves.
 997645d52e.m4a	D'.	D prime.
 56a3f26f64.m4a	R'.	R prime.
@@ -103,7 +104,10 @@ e1da8b443c.m4a	The moves take the other three corners one place further.	The mov
 38db3e12b0.m4a	A 3x3 never shows it alone: there, edges are swapped too.	A 3x3 never shows it alone: there, edges are swapped too.
 e583537a11.m4a	It doesn't matter which corner is in its place: the moves swap the two on the left.	It doesn't matter which corner is in its place: the moves swap the two on the left.
 e70819410b.m4a	Hold them at the back. The two swapped ones are in front.	Hold them at the back. The two swapped ones are in front.
-d4e3dd5156.m4a	We do the same moves twice, with a half turn of the top between them.	We do the same moves twice, with a half turn of the top between them.
+e115532430.m4a	Parity needs no new sequence.	Parity needs no new sequence.
+780ab23739.m4a	Do the three-corner cycle, then U2, then the same cycle again, and U' at the end.	Do the three-corner cycle, then U 2, then the same cycle again, and U prime at the end.
+5c558b4166.m4a	You use the same cycle next, when none of the three is in its place.	You use the same cycle next, when none of the three is in its place.
+5c3d347e1f.m4a	And if you know our 3x3 guide, you know it already. So there is nothing new to memorize.	And if you know our 3x3 guide, you know it already. So there is nothing new to memorize.
 622b0a9bf3.m4a	Now the top.	Now the top.
 03780a3c94.m4a	And the top once more.	And the top once more.
 c9920d1346.m4a	The moves swap the two in front, and nothing else.	The moves swap the two in front, and nothing else.
@@ -118,3 +122,29 @@ eedd785942.m4a	Yellow is in front. Do the four moves four times.	Yellow is in fr
 5d02642772.m4a	Every corner shows yellow on top. Turn U until the sides match.	Every corner shows yellow on top. Turn U until the sides match.
 faf3274611.m4a	The cube is solved. Well done!	The cube is solved. Well done!
 f051271fe8.m4a	The guide has no answer for this cube.	The guide has no answer for this cube.
+a9c2b7d000.m4a	This is the solved cube. It has eight corners, and nothing else.	This is the solved cube. It has eight corners, and nothing else.
+d4808384a7.m4a	A corner, highlighted in pink, has three colours.	A corner, highlighted in pink, has three colours.
+7edc8075bf.m4a	A turn moves the whole piece. Its colours always stay together.	A turn moves the whole piece. Its colours always stay together.
+a01517ab1c.m4a	It has no centres. So we compare a corner with the one beside it, or with the one below it.	It has no centres. So we compare a corner with the one beside it, or with the one below it.
+41041c2ac5.m4a	First the white layer. Then the yellow corners go to their places. Then we turn them.	First the white layer. Then the yellow corners go to their places. Then we turn them.
+0fc9930600.m4a	Each letter is one side of the cube.	Each letter is one side of the cube.
+679a1cc4db.m4a	R is the right side, L is the left side.	R is the right side, L is the left side.
+b1e7b55fcf.m4a	U is the top, D is the bottom.	U is the top, D is the bottom.
+fe45878661.m4a	F is the front, B is the back.	F is the front, B is the back.
+46e1dd544e.m4a	The letter alone: a quarter turn clockwise, as you look at that side.	The letter alone: a quarter turn clockwise, as you look at that side.
+e6a739bb50.m4a	With the small line: the same side, the other way.	With the small line: the same side, the other way.
+c53b3f09d8.m4a	With a 2: the same turn twice.	With a 2: the same turn twice.
+04370eefeb.m4a	The left side, clockwise as you look from the left: in front it goes down.	The left side, clockwise as you look from the left: in front it goes down.
+64e7062bd3.m4a	The top, clockwise as you look from above: the front goes to the left.	The top, clockwise as you look from above: the front goes to the left.
+cf7726bf98.m4a	A small letter turns the whole cube.	A small letter turns the whole cube.
+7e24848051.m4a	A row of moves: one after the other, from left to right.	A row of moves: one after the other, from left to right.
+b5274b93d2.m4a	The button Moves shows all moves with their letters.	The button Moves shows all moves with their letters.
+6280550769.m4a	It may still be turned the wrong way. Only its colours count.	It may still be turned the wrong way. Only its colours count.
+bfe720fda8.m4a	Two corners, highlighted in pink, still have to be turned. All else is right.	Two corners, highlighted in pink, still have to be turned. All else is right.
+d62f82b5c7.m4a	We turn the first corner.	We turn the first corner.
+06c64d4052.m4a	The moves take some corners out of this layer. They come back with the last corner.	The moves take some corners out of this layer. They come back with the last corner.
+09b8e2a84e.m4a	Don't turn the whole cube. Only U' brings the next corner.	Don't turn the whole cube. Only U prime brings the next corner.
+499df2d914.m4a	Now the same moves, until this corner has yellow on top too.	Now the same moves, until this corner has yellow on top too.
+f111428bfd.m4a	Yellow is not on top yet: the same moves once more.	Yellow is not on top yet: the same moves once more.
+6875d62388.m4a	The first layer is back.	The first layer is back.
+5403e8bc98.m4a	One last turn of the top, and the cube is solved.	One last turn of the top, and the cube is solved.

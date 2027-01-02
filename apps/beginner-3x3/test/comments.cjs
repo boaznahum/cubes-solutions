@@ -1,10 +1,15 @@
 // Boaz's comments on the app are GitHub issues with the label "3x3 app": is each one fixed?   NODE_PATH=$(npm root -g) node test/comments.cjs [live] [issues] [NUMBER ...: only these]
 // One test for each issue, by its number, in TESTS. It looks at what the app does, not at how it is built. It says FIXED or OPEN; that an issue is open is not an error.
-// issues: also compares with GitHub (gh api): an issue that has no test yet, or no status label, or whose title was changed; one that is closed or "live-check" and isn't fixed (exit 1
+// issues: also compares with GitHub (gh api): an issue that has no test yet, or no status label, or whose title was changed; one that is closed or live (../../shared/test/_live.cjs) and isn't fixed (exit 1
 // for each of these); one that is fixed and has no label yet, or no topic; and what Boaz wrote last, to be read. Only his issues count: the repository is public.
-const { execFileSync } = require('child_process'), { devices } = require('playwright'), { open, ready, next } = require('./site.cjs'), args = process.argv.slice(2), github = args.includes('issues'), only = args.filter(a => /^\d+$/.test(a)), address = args.find(a => a !== 'issues' && !only.includes(a));
-const REPO = 'repos/boaznahum/cubes-solutions', BOAZ = 'boaznahum', TOPIC = '3x3 app', LIVE = 'live-check', STATUS = ['todo', 'working', 'blocked', LIVE], label = topic => topic.toLowerCase().replace(/ /g, '-'), api = q => JSON.parse(execFileSync('gh', ['api', `${REPO}/${q}`], { encoding: 'utf8', maxBuffer: 1e8 }));
+const { live, mark } = require('../../shared/test/_live.cjs'), { execFileSync } = require('child_process'), { devices } = require('playwright'), { open, ready, next } = require('./site.cjs'), args = process.argv.slice(2), github = args.includes('issues'), only = args.filter(a => /^\d+$/.test(a)), address = args.find(a => a !== 'issues' && !only.includes(a));
+const REPO = 'repos/boaznahum/cubes-solutions', BOAZ = 'boaznahum', TOPIC = '3x3 app', CUBE = '3x3', STATUS = ['todo', 'working', 'blocked', 'live-check'], label = topic => topic.toLowerCase().replace(/ /g, '-'), api = q => JSON.parse(execFileSync('gh', ['api', `${REPO}/${q}`], { encoding: 'utf8', maxBuffer: 1e8 }));
 
+/** One of Boaz's photo sets (test/sets) through the whole page. */
+const photoSet = async (page, set) => {
+  const url = (await page()).url().split(/[?#]/)[0], out = await new Promise(r => require('child_process').execFile('node', [require('path').join(__dirname, 'photo_sets.cjs'), '-', url.includes('localhost') ? '' : url, set], { timeout: 100000 }, (_, o) => r(o))), line = out.split('\n').find(l => l.includes(`set sets/${set}`)) || 'WRONG: no result';
+  return [line.startsWith('ok'), line];
+};
 /** Every step of many cubes, in both ways: made by the page's own files. Runs in the page. {way, stage, title, turn, say: [...], top: the colour on top, moves: [{move, arrows}], before, after: outlines} */
 const allSteps = async () => {
   const load = f => import(new URL('src/' + f, location.href.split(/[?#]/)[0]).href), { Cube, SOLVED, CELLS } = await load('cube.js'), { held, script } = await load('guide.js'), { readPage } = await load('page.js'), { carried } = await load('draw.js'), { drawn } = await load('arrows.js'), { simple } = await load('simple.js'), { startOf, table } = await load('colours.js');
@@ -24,7 +29,8 @@ const allSteps = async () => {
         if (was || away) { cyan[1]++; if (same(at(), away ? ride(home, away) : home)) cyan[0]++; }
       }
       for (const a of s.acts) { if (typeof a === 'string') say.push(a); else { if (a.say) say.push(a.say); if (a.arrows) arrows = a.arrows.length; if (a.move) { moves.push({ move: a.move, arrows }); arrows = 0; } } }
-      out.push({ way, base, last: base === 'W' ? 'Y' : table(base).back.Y, stage: s.stage, title: s.title, sequence: (s.sequence || []).join(' '), at: s.at, say, moves, cyan, whole: s.acts.filter(a => /^[xyz]/.test(a.move || '')).map(a => { const p = a.arrows && drawn(a.arrows)[0].pts; return [a.move, p && p[0], p && p[p.length - 1]]; }), up: s.after.colours.U22, down: s.after.colours.D22, before: s.before.map(m => [m.at, m.colour]), after: s.marks.map(m => [m.at, m.colour]) });
+      out.push({ way, base, last: base === 'W' ? 'Y' : table(base).back.Y, stage: s.stage, title: s.title, sequence: (s.sequence || []).join(' '), at: s.at, say, moves, cyan, whole: s.acts.filter(a => /^[xyz]/.test(a.move || '')).map(a => { const r = a.arrows && drawn(a.arrows).find(x => x.axis); if (!r) return [a.move, 0, '']; const x = a.move[0] === 'x', by = p => (x ? Math.atan2(p[1], p[2]) : Math.atan2(p[2], p[0])), d = r.pts.map(by).map((v, i, l) => (i ? ((v - l[i - 1]) * 180 / Math.PI + 540) % 360 - 180 : 0)); return [a.move, Math.round(d.reduce((s, v) => s + v, 0)), 'xyz'[r.axis.findIndex(v => v)]]; })      // how far the ring goes round its axis, in degrees: more than 0 is right to front (y), front to top (x)
+       , up: s.after.colours.U22, down: s.after.colours.D22, before: s.before.map(m => [m.at, m.colour]), after: s.marks.map(m => [m.at, m.colour]) });
     }
   }
   return out;
@@ -42,11 +48,13 @@ const facesOf = (p, n, swap = []) => p.evaluate(async ([n, swap]) => {
 }, [n, swap]);
 /** Adds the photos; what the page says then, and whether it lets the reader start. */
 async function shown(p, photos) {
-  await p.setInputFiles('#files', photos); await p.waitForFunction(() => document.querySelectorAll('#thumbs button').length === 6 && !/^(Reading|Analyzing|Waiting)/.test(document.getElementById('problem').textContent), null, { timeout: 60000 }); await p.waitForTimeout(400);
+  await p.setInputFiles('#files', photos); await p.waitForFunction(() => document.querySelectorAll('#thumbs > div > button').length === 6 && !/^(Reading|Analyzing|Waiting)/.test(document.getElementById('problem').textContent), null, { timeout: 60000 }); await p.waitForTimeout(400);
   return p.evaluate(() => { const at = ['photos', 'which', 'check'].map(x => document.getElementById(x)).find(x => x && !x.hidden) || document.querySelector('main'); return { screen: at.id, text: at.innerText.replace(/\s+/g, ' '), says: [...document.querySelectorAll('[role=alert]')].map(x => x.offsetParent ? x.textContent : '').join(' ').trim(), start: at.id === 'check' && !document.getElementById('yes').disabled }; });
 }
 /** The page's address without the cube. */
 const LIVE_OR = p => (p.first = p.first || p.url().split(/[?#]/)[0]);
+// Issues whose test is a file of its own; all of these are in qa.py
+const ELSEWHERE = { 278: 'test/script.mjs', 277: 'test/script.mjs', 275: '../shared/test/_top.cjs', 274: 'test/click.cjs, ../shared/test/_click.cjs', 262: '51 here', 261: 'test/photo_page.cjs', 268: 'test/view.mjs', 272: 'test/settings.cjs', 266: 'test/signs.mjs, test/settings.cjs', 267: 'test/tutorial.cjs', 230: 'test/lesson.mjs, test/tutorial.cjs', 259: 'test/script.mjs', 258: 'test/view.mjs', 265: 'test/script.mjs, test/arrows.cjs', 257: 'test/moves.mjs, ../shared/test/moves_page.cjs', 260: 'test/moves.mjs', 231: 'test/sideways.cjs, ../shared/test/_back.cjs', 263: 'test/sideways.cjs', 224: '../shared/test/bar.cjs', 226: '../shared/test/help.cjs', 232: '../shared/test/_kept.mjs', 190: 'test/hand.mjs, test/hand.cjs, and 188 here', 196: 'test/picture_lost.cjs', 202: 'tools/beginner-3x3/app_test/flash_look.cjs', 203: "test/hand.mjs and test/hand.cjs, with Boaz's own cube", 211: 'test/auto.cjs', 212: 'test/auto.cjs' };
 const TESTS = {
   1: { says: 'say the role of a layer first, then its colour', test: async ({ steps }) => {      // "the first layer, the white one", "the last layer, the yellow one": in both ways, for every start colour, and it is true
     const wrong = [], all = await steps(), missing = [];
@@ -72,13 +80,13 @@ const TESTS = {
   } },
   3: { says: 'highlight the pieces that change places', test: async ({ steps }) => {      // the pieces that change places have their outline from the first turn to the last
     const count = { places: [0, 0], swap: [0, 0] }, turns = {};      // and an arrow shows what the turn is for: not any face that moves, but the one that must come to the front (Boaz, 2026-12-25: y' went from the front to the right)
-    for (const s of await steps()) for (const [m, from, to] of s.whole) { const t = turns[m] = turns[m] || [0, 0], front = to && Math.abs(to[0]) < .4 && to[2] > 1.4, right = { y: () => front && from[0] > .7, "y'": () => front && from[0] < -.7, y2: () => front, x2: () => to && to[1] > 1.4 }[m]; t[1]++; if (right && right()) t[0]++; }
+    for (const s of await steps()) for (const [m, round, axis] of s.whole) { const t = turns[m] = turns[m] || [0, 0]; t[1]++; if (axis === m[0] && (m.endsWith("'") ? -round : round) > 180) t[0]++; }
     for (const s of await steps()) {
       const kind = s.stage === 'places' && s.sequence === CYCLE ? 'places' : s.stage === 'sides' && s.sequence === SWAP ? 'swap' : null; if (!kind || !s.moves.length) continue;
       const need = kind === 'places' ? 3 : 2, len = kind === 'places' ? 3 : 2, good = l => { const o = l.filter(m => m[1] === 'orange' && m[0].length === len); return new Set(o.map(m => m[0])).size === need && l.every(m => m[1] === 'cyan' || o.includes(m)); };
       count[kind][1]++; if (good(s.after) && (!s.at || good(s.before))) count[kind][0]++;
     }
-    return [count.places[1] > 0 && count.swap[1] > 0 && Object.keys(turns).length > 1 && [...Object.values(count), ...Object.values(turns)].every(([a, b]) => a === b), `all moving pieces have their outline: step 5 in ${count.places.join(' of ')} screens, the swap in ${count.swap.join(' of ')}; the arrow of a whole-cube turn goes to the front (x2: to the top) from the side that comes there: ${Object.entries(turns).map(([m, v]) => `${m} ${v.join(' of ')}`).join(', ')}`];
+    return [count.places[1] > 0 && count.swap[1] > 0 && Object.keys(turns).length > 1 && [...Object.values(count), ...Object.values(turns)].every(([a, b]) => a === b), `all moving pieces have their outline: step 5 in ${count.places.join(' of ')} screens, the swap in ${count.swap.join(' of ')}; a turn of the whole cube has its axis, and the ring goes round it the way the cube turns: ${Object.entries(turns).map(([m, v]) => `${m} ${v.join(' of ')}`).join(', ')}`];
   } },
   4: { says: 'switch the language while solving', test: async ({ page }) => {      // in the middle of a step: Hebrew and back, the same cube at the same step
     const p = await page(); await ready(p, 5); for (let k = 0; k < 4; k++) await next(p);      // a new phone at the normal address: a hidden button is not live
@@ -107,7 +115,7 @@ const TESTS = {
   7: { says: 'no camera on Android, only the gallery', test: async ({ page }) => {      // Android opens the camera only for a button of its own (capture); the gallery must stay
     const p = await page(), look = await p.evaluate(() => [...document.querySelectorAll('#photos input[type=file]')].map(e => { const l = e.closest('label') || document.querySelector(`label[for="${e.id}"]`) || document.body, r = l.getBoundingClientRect(); return { camera: e.hasAttribute('capture'), seen: r.width > 40 && r.height > 30 && l !== document.body, text: l.innerText.trim() }; }));
     const camera = look.find(x => x.camera), gallery = look.find(x => !x.camera); if (!camera || !camera.seen) return [false, `no button for the camera (${look.map(x => `"${x.text}": the gallery`).join(', ')})`];
-    const shots = await photosOf(p, await facesOf(p, 5)); for (const [k, s] of shots.entries()) { await p.setInputFiles('#photos input[type=file][capture]', s); await p.waitForFunction(k => document.querySelectorAll('#thumbs button').length === k && !/^(Reading|Analyzing|Waiting)/.test(document.getElementById('problem').textContent), k + 1, { timeout: 30000 }); await p.waitForTimeout(300); }
+    const shots = await photosOf(p, await facesOf(p, 5)); for (const [k, s] of shots.entries()) { await p.setInputFiles('#photos input[type=file][capture]', s); await p.waitForFunction(k => document.querySelectorAll('#thumbs > div > button').length === k && !/^(Reading|Analyzing|Waiting)/.test(document.getElementById('problem').textContent), k + 1, { timeout: 30000 }); await p.waitForTimeout(300); }
     const on = await p.locator('#check').isVisible(); return [!!gallery && gallery.seen && on && !p.errors.length, `"${camera.text}" opens the camera, six photos one by one ${on ? 'give the cube' : "don't give the cube"}${gallery ? '' : ', but the gallery is gone'}`];
   } },
   8: { says: 'voice off as an icon at the top', test: async ({ page }) => {      // while guiding: a button for the voice at the top, big enough; it works at once and the step stays
@@ -149,9 +157,44 @@ const TESTS = {
     for (const [f, { text, pics, old: drawn }] of Object.entries(files)) { if (!pics) wrong.push(`${f}: no pictures were found`); if (drawn.length) wrong.push(`${f}, in ${drawn.length} of ${pics} pictures: ${drawn.slice(0, 3).join(', ')}`); const l = [...text.matchAll(/.{0,25}\b(?:middle|centre|center) layer.{0,15}/gi)].map(m => m[0].trim()); if (l.length) wrong.push(`${f}, ${l.length} times: "${l[0]}"`); if (!/second layer/i.test(text)) wrong.push(`${f} never says "second layer"`); } if (!files['index.html'].at) wrong.push('the address #middle is gone');
     return [!wrong.length, wrong.join('; ') || `"second layer" in the app (${told.filter(t => /second layer/i.test(t)).length} sentences), in the guide and in both cheat sheets; #middle is still there`];
   } },
+  202: { says: 'the named outline flashes, and new English words for it', test: async ({ page }) => {      // the sentence that names the outline says "highlighted in", and that outline goes away and comes back while it is said, in both languages
+    const bad = [], seen = [];
+    for (const he of [false, true]) {
+      const p = await page(); if (he) await p.click('#lang'); await p.evaluate(async () => { const { Drawing: { prototype: D } } = await import(new URL('src/draw.js', location.href.split(/[?#]/)[0]).href), { flash } = D; window.flashed = []; D.flash = function (cube, marks, colour, ...a) { const n = window.flashed.push({ colour, has: marks.some(m => m.colour === colour) }) - 1, at = performance.now(); const r = flash.call(this, cube, marks, colour, ...a); Promise.resolve(r).then(() => { window.flashed[n].ms = performance.now() - at; }); return r; }; });
+      await p.evaluate(() => { location.hash = 'ready=c06&step=1.1'; }); const both = await p.waitForFunction(() => { const l = ['orange', 'cyan'].map(c => window.flashed.find(f => f.ms && f.colour === c)); return l.every(Boolean) && l; }, null, { timeout: 40000 }).then(h => h.jsonValue(), () => null);      // orange: drawn as pink
+      if (!both) bad.push(`${he ? 'Hebrew' : 'English'}: not both flash, the piece and its place`); for (const got of both || []) { seen.push(`${got.colour === 'cyan' ? 'cyan' : 'pink'}, ${Math.round(got.ms)} ms`); if (!got.has) bad.push(`no ${got.colour} outline there`); if (got.ms < 400) bad.push(`it flashes only ${Math.round(got.ms)} ms`); } bad.push(...p.errors);
+    }
+    const text = await (await page()).evaluate(async () => (await (await fetch('src/guide.js')).text()).match(/[^'`]*highlighted in (pink|cyan)[^'`]*/g) || []); if (!text.some(t => /pink/.test(t)) || !text.some(t => /cyan/.test(t))) bad.push('the words "highlighted in pink" and "in cyan" are not both there');
+    return [!bad.length, bad.join('; ') || `while the sentence is said, English and Hebrew: ${seen.join('; ')}`];
+  } },
+  219: { says: 'a link opens a ready cube at a step', test: async ({ page }) => {      // which page each link opens: test/link.mjs. Here the page itself: a fresh address, another link while the guiding is open, no such cube, the reader's own cube stays
+    const p = await page('#ready=c06&step=2.3'), bad = [], at = async (step, title, line) => { const ok = await p.waitForFunction(([s, t]) => !document.getElementById('guide').hidden && document.getElementById('where').textContent.startsWith(s) && document.querySelector('#guide').innerText.includes(t), [step, title], { timeout: 8000 }).then(() => true, () => false); if (!ok) bad.push(`not at ${step}, ${title}: ${await p.textContent('#where')}`); else if (line !== await p.textContent('#part')) bad.push(`it says "${await p.textContent('#part')}"`); };
+    await at('Step 2 of 6', 'White-blue-orange corner', 'This is an example.'); await p.evaluate(() => { location.hash = 'ready=c03&step=4&way=advanced'; }); await at('Step 4 of 6', 'Yellow cross', 'This is an example.'); if (await p.getAttribute('[data-way=advanced]', 'aria-pressed') !== 'true') bad.push('not the advanced way');
+    await next(p); if (await p.textContent('#part') === 'This is an example.') bad.push('the line stays on the next page'); const was = await p.textContent('#where'); await p.reload(); await p.waitForSelector('#guide:not([hidden])'); if (await p.textContent('#where') !== was) bad.push('a reload goes elsewhere');
+    await p.evaluate(() => { location.hash = 'ready=nothing'; }); await p.waitForSelector('#bank:not([hidden])', { timeout: 5000 }).catch(() => bad.push('no such cube: the list is not there')); const kept = await p.evaluate(() => Object.values(localStorage).join().match(/"from":"bank"/g)?.length || 0); if (kept < 2) bad.push(`${kept} cubes are kept, not 2`);
+    return [!bad.length && !p.errors.length, [...bad, ...p.errors].join('; ') || 'a fresh link, a second one, a reload, no such cube'];
+  } },
+  223: { says: 'after switching apps the page reloads and the step begins again', test: async ({ page }) => {      // the page is dropped in the middle of a sequence: test/reload.cjs
+    const url = (await page()).url().split(/[?#]/)[0], out = await new Promise(r => require('child_process').execFile('node', [require('path').join(__dirname, 'reload.cjs'), ...(url.includes('localhost') ? [] : [url])], { timeout: 170000 }, (_, o) => r(o))), lines = out.trim().split('\n'), bad = lines.filter(l => !l.startsWith('ok'));
+    return [lines.length > 15 && !bad.length, bad.join('; ').slice(0, 300) || `${lines.length} checks: a reload goes on at the same turn`];
+  } },
+  229: { says: 'the button "New cube" should be called "Home"', test: async ({ page }) => {
+    const p = await page(), bad = []; await ready(p, 0); for (const word of ['Home', 'דף הבית']) { const t = (await p.textContent('#restart')).trim(); if (t !== word) bad.push(`it says "${t}", not "${word}"`); await p.click('#lang2'); await p.waitForTimeout(200); } await p.click('#restart'); if (!await p.locator('#photos').isVisible()) bad.push('it does not lead to the first screen');
+    return [!bad.length && !p.errors.length, [...bad, ...p.errors].join('; ') || '"Home", "דף הבית", and it leads to the first screen'];
+  } },
+  225: { says: 'a fourth speed, between normal and fast', test: async ({ page }) => { const p = await page(), l = []; await ready(p, 0); for (let k = 0; k < 4; k++) { l.push(await p.getAttribute('#speed', 'data-now')); await p.click('#speed'); } return [l.join() === 'normal,quick,fast,slow' && !p.errors.length, `the button: ${l}`]; } },
+  256: { says: 'in the list of ready cubes, Back at the top, not at the bottom', test: async ({ page }) => {      // as 204: on a small phone, in both languages, upright and sideways
+    const wrong = [];
+    await Promise.all([[false, 320, 568], [true, 320, 568], [false, 568, 320]].map(async ([he, width, height]) => {
+      const p = await page('', { viewport: { width, height }, hasTouch: true }), how = `${he ? 'Hebrew' : 'English'}, ${width} px`; if (he) { await p.click('#lang'); await p.waitForTimeout(300); } await p.click('#choose'); await p.waitForSelector('#list button'); await p.waitForTimeout(200);
+      const r = await p.evaluate(() => { const box = e => e.getBoundingClientRect(), b = box(document.getElementById('bankBack')), h = box(document.querySelector('#bank h2')), rows = [...document.querySelectorAll('#list button')].map(box), all = [...document.querySelectorAll('#bank button')].filter(e => /^(back|חזרה|אחורה)$/i.test(e.textContent.trim())); return { backs: all.length, over: b.bottom <= rows[0].top, seen: b.top >= 0 && !scrollY, beside: (b.top + b.bottom) / 2 > h.top && (b.top + b.bottom) / 2 < h.bottom, apart: b.right <= h.left || h.right <= b.left || h.width > innerWidth / 2, long: rows.at(-1).bottom > innerHeight, high: b.height >= 44 }; });
+      for (const [k, is] of Object.entries({ ...r, backs: r.backs === 1 })) if (!is) wrong.push(`${how}: not "${k}"`); await p.click('#bankBack'); if (!await p.isVisible('#choose')) wrong.push(`${how}: Back doesn't lead to the first screen`); wrong.push(...p.errors);
+    }));
+    return [!wrong.length, wrong.join('; ') || 'Back is at the top, beside the heading, above the list, in both languages and sideways'];
+  } },
+  255: { says: 'a cube with a lamp shining on most stickers is not recognized', test: async ({ page }) => photoSet(page, 'black-shine') },
   134: { says: 'photos with reflections give a wrong cube', test: async ({ page }) => {      // the six photos of the issue, through the whole page: all six faces right, and it asks which of the eight cubes it is (test/photo_sets.cjs looks at the other sets)
-    const url = (await page()).url().split(/[?#]/)[0], out = await new Promise(r => require('child_process').execFile('node', [require('path').join(__dirname, 'photo_sets.cjs'), '-', url.includes('localhost') ? '' : url, 'white-shine'], { timeout: 100000 }, (_, o) => r(o))), line = out.split('\n').find(l => l.includes('set sets/white-shine')) || 'WRONG: no result';
-    return [line.startsWith('ok'), line];
+    return photoSet(page, 'white-shine');
   } },
   108: { says: 'photos in very uneven light', test: async ({ page }) => {      // the colours read from ten made-up cubes, each photo in another strong light, three mixes (test/uneven.json, by photos.py): all are read right (where the room is "bright" the colours are burnt out, there the page may ask), never a wrong cube without a word; and stickers that were moved are still found
     const all = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, 'uneven.json'), 'utf8')), p = await page(), got = await p.evaluate(async all => {
@@ -183,13 +226,14 @@ const TESTS = {
   136: { says: 'a menu at the top left: the guide, release notes, about', test: async ({ page }) => {      // in place of the link to the guide; the guiding waits behind it, and goes on after it and after a visit to the guide, page by page (apps/shared/test/menu.cjs looks at the rest)
     const p = await page(), bad = [], at = () => p.evaluate(() => JSON.parse(localStorage.getItem('beginner-3x3')).at), items = () => p.evaluate(() => [...document.querySelectorAll('#menu a, #menu button')].map(e => e.innerText.trim()).filter(Boolean)), version = await p.evaluate(async () => (await import(new URL('src/version.js', location.href.split(/[?#]/)[0]).href)).VERSION);
     if (await p.locator('.crumb a:visible').filter({ hasText: 'guide' }).count()) bad.push('the old link to the guide is still there');
-    await p.click('#menuBtn'); const box = await p.locator('#menuBtn').boundingBox(), three = (await items()).filter(w => w !== 'All apps'); if (box.x > 40 || box.y > 40) bad.push('not at the top left'); if (['The guide', 'Release notes', 'About'].some((w, i) => three[i] !== w)) bad.push(`it has ${three.join(', ')}`);
+    await p.click('#menuBtn'); const box = await p.locator('#menuBtn').boundingBox(), three = (await items()).filter(w => w !== 'All apps'); if (box.x > 90 || box.y > 40) bad.push('not at the top left');      // the logo is before it (#214)
+    if (['The guide', 'Settings', 'Release notes', 'About'].some((w, i) => three[i] !== w)) bad.push(`it has ${three.join(', ')}`);
     await p.getByRole('button', { name: 'Release notes' }).click(); const lines = await p.evaluate(async () => (await import(new URL('src/notes.js', location.href.split(/[?#]/)[0]).href)).NOTES), text = await p.locator('#menu').innerText();
     if (!text.includes(`Current version: ${version}`) || lines[0][0] !== version) bad.push(`the release notes don't begin with ${version}`); if (lines.some(l => !text.includes(l[1]) || l.slice(1).some(w => w.length > 45))) bad.push('a version is missing, or its line is long'); await p.click('#menuBtn');
     await ready(p, 1); await p.click('#sound'); await next(p); await p.waitForTimeout(700); await p.click('#menuBtn'); await p.waitForTimeout(500); const look = () => p.locator('#guide').screenshot(), a = [await at(), await look()]; await p.waitForTimeout(6000); if (a[0] !== await at() || !a[1].equals(await look())) bad.push('the guiding goes on behind it');
     await p.route('**/guides/beginner-3x3/**', r => r.fulfill({ status: 204, body: '' })); await p.locator('#menu a').first().click(); await p.waitForTimeout(1000); if (await p.locator('#menu').count()) bad.push('still open after the guide');      // 204: the page stays, as when Safari kept it for Back
     if (await p.getAttribute('#pause', 'aria-label') === 'Go on') await p.click('#pause'); const from = await at(); for (let i = 0; i < 25 && await at() < from + 2; i++) await p.waitForTimeout(1000); if (await at() < from + 2) bad.push('after the guide and Back it stops at the end of the page');
-    return [!bad.length, bad.length ? bad.join('; ') : `the three parts, ${lines.length} versions in short lines, and the guiding waits and goes on`];
+    return [!bad.length, bad.length ? bad.join('; ') : `the guide, settings (#272), release notes and about, ${lines.length} versions in short lines, and the guiding waits and goes on`];
   } },
   128: { says: 'the version number without a line of its own', test: async ({ page }) => {      // beside text that is there already: on the iPhone and a 320 px phone, both languages, on five screens; without the number every other thing stands at the same place
     const bad = []; let seen = 0;
@@ -221,17 +265,17 @@ const TESTS = {
     const changed = git('diff', '--name-only', was, 'HEAD', '--', '../index.html', '../app.css', '../cubes.json', '../src', '../voice'), [a, b] = [file, old || '0.0'].map(v => v.split('.').map(Number)); if (file && old && changed && !(a[0] > b[0] || a[0] === b[0] && a[1] > b[1])) bad.push(`the app changed since version ${old}, but the number is ${file}`);
     return [!bad.length, bad.slice(0, 5).join('; ') || `the version ${file} is at the top, small and gray, on four screens, three phones and in Hebrew`];
   } },
-  95: { says: 'voice off, the text rolls by itself, and the pace can be set', test: async ({ page }) => {      // the sentences come from below in a fixed place, nothing else moves, Next and ">>" work at any moment, slow / normal / fast only without voice, kept for the next visit
+  95: { says: 'voice off, the text rolls by itself, and the pace can be set', test: async ({ page }) => {      // the sentences come from below in a fixed place, nothing else moves, Next and ">>" work at any moment, slow / normal / fast (also with the voice since #212), kept for the next visit
     const wrong = [], state = p => p.evaluate(() => { const $ = id => document.getElementById(id), top = e => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.width, r.height].map(Math.round).join(' '); }, box = $('rolled'), r = box && box.getBoundingClientRect(), pace = $('pace');
       const lines = box ? [...box.querySelectorAll('*')].filter(e => !e.children.length && e.textContent.trim()).map(e => ({ t: e.textContent.trim(), y: e.getBoundingClientRect(), now: e.id === 'subtitle' || !!e.closest('#subtitle') })).filter(l => l.y.bottom > r.top + 4 && l.y.top < r.bottom - 4).map(l => ({ t: l.t, y: l.y.top, now: l.now })) : [];
-      return { at: JSON.parse(localStorage['beginner-3x3']).at, now: $('subtitle').textContent.trim(), lines, place: [box && top(box), top(document.querySelector('#guide canvas')), top($('bar')), scrollY].join(' | '), next: !$('next').disabled, fast: !$('fast').disabled, pace: !!pace && pace.getBoundingClientRect().height > 0, on: pace && [...pace.querySelectorAll('[aria-pressed=true]')].map(b => b.dataset.pace).join(), seen: $('next').getBoundingClientRect().bottom <= innerHeight + 1 }; });
+      return { at: JSON.parse(localStorage['beginner-3x3']).at, now: $('subtitle').textContent.trim(), lines, place: [box && top(box), top(document.querySelector('#guide canvas')), top($('bar')), scrollY].join(' | '), next: !$('next').disabled, fast: !$('fast').disabled, pace: !!pace && pace.getBoundingClientRect().height > 0, on: $('speed')?.dataset.now, seen: $('next').getBoundingClientRect().bottom <= innerHeight + 1 }; });
     const views = [[390, 664, 0], [320, 568, 0], [320, 568, 1], [844, 390, 0]], silent = async (w, h, he) => { const p = await page('', { ...devices['iPhone 13'], viewport: { width: w, height: h }, deviceScaleFactor: 1 }); if (he) { await p.click('#lang'); await p.waitForTimeout(400); } await ready(p, 5); await p.waitForTimeout(300); return p; };
-    await Promise.all(views.map(async ([w, h, he], i) => { const p = await silent(w, h, he), at = `${w}x${h}${he ? ' Hebrew' : ''}: `; if (!i && (await state(p)).pace) wrong.push(at + 'the pace is there with the voice on'); await p.click('#sound'); await p.waitForTimeout(300); const first = await state(p), said = new Set(); let two = 0, grey = 0, moved = '', order = 0;
+    await Promise.all(views.map(async ([w, h, he], i) => { const p = await silent(w, h, he), at = `${w}x${h}${he ? ' Hebrew' : ''}: `; if (!i && !(await state(p)).pace) wrong.push(at + 'the pace is not there with the voice on (#212)'); await p.click('#sound'); await p.waitForTimeout(300); const first = await state(p), said = new Set(); let two = 0, grey = 0, moved = '', order = 0;
       if (!first.pace) wrong.push(at + 'no slow, normal, fast with the voice off'); else if (first.on !== 'normal') wrong.push(`${at}the pace begins with "${first.on}"`); if (!first.seen) wrong.push(at + 'the buttons are not on the screen');
       for (let k = 0; k < 70; k++) { const x = await state(p); if (x.at !== first.at) break; said.add(x.now); if (x.lines.length > 1) { two++; const n = x.lines.find(l => l.now); if (n && x.lines.some(l => l !== n && l.y > n.y + 2)) order++; } if (!x.next || !x.fast) grey++; if (x.place !== first.place) moved = `${first.place} then ${x.place}`; await p.waitForTimeout(100); }
       if (!two) wrong.push(at + 'never two sentences at the same time'); if (order > 3) wrong.push(at + 'the newest sentence is not at the bottom'); if (grey > 2) wrong.push(`${at}Next or ">>" is grey ${grey} times of 70 with the voice off`); if (moved) wrong.push(`${at}something moves: ${moved}`); if (said.size < 3) wrong.push(`${at}only ${said.size} sentences in 7 s`); }));
     const p = await silent(390, 664, 0); await p.click('#sound'); await p.waitForTimeout(700); const was = (await state(p)).at; await p.click('#next', { timeout: 2000 }).catch(() => 0); await p.waitForTimeout(500); if ((await state(p)).at === was) wrong.push('Next in the middle of the text does nothing');
-    const took = {}; if ((await state(p)).pace) { await Promise.all(['slow', 'normal', 'fast'].map(async kind => { const q = await silent(390, 664, 0); await q.click('#sound'); await q.click(`#pace [data-pace=${kind}]`); await q.click('#first', { timeout: 200 }).catch(() => 0) /* grey on the first page */; const t0 = Date.now(), seen = new Set(); while (seen.size < 4 && Date.now() - t0 < 25000) { seen.add((await state(q)).now); await q.waitForTimeout(50); } took[kind] = Date.now() - t0;
+    const took = {}; if ((await state(p)).pace) { await Promise.all(['slow', 'normal', 'fast'].map(async kind => { const q = await silent(390, 664, 0); await q.click('#sound'); for (let k = 0; k < 3 && (await state(q)).on !== kind; k++) await q.click('#speed'); await q.click('#first', { timeout: 200 }).catch(() => 0) /* grey on the first page */; const t0 = Date.now(), seen = new Set(); while (seen.size < 4 && Date.now() - t0 < 25000) { seen.add((await state(q)).now); await q.waitForTimeout(50); } took[kind] = Date.now() - t0;
       if (kind === 'slow') { await q.reload(); await q.waitForTimeout(1500); const x = await state(q); if (x.on !== 'slow') wrong.push('the pace is not kept for the next visit'); } })); if (!(took.slow > took.normal * 1.15 && took.normal > took.fast * 1.15)) wrong.push('slow, normal and fast are not different: ' + JSON.stringify(took)); }
     return [!wrong.length, wrong.slice(0, 5).join('; ') || `voice off: the text rolls in its place on four screens, nothing else moves, Next and ">>" always work; three more sentences take ${['slow', 'normal', 'fast'].map(k => `${k} ${(took[k] / 1000).toFixed(1)} s`).join(', ')}; the pace is kept`];
   } },
@@ -241,8 +285,8 @@ const TESTS = {
     const more = await p.waitForFunction(t => document.getElementById('subtitle').textContent !== t, after, { timeout: 8000 }).then(text, () => after);
     return [!waits(after) && !waits(more) && more !== after && !p.errors.length, `the voice is turned off while it loads: the page says "${after}"${more === after ? ' and stays there' : `, then "${more}"`}`];
   } },
-  29: { says: 'a button straight to the next step', test: async ({ page }) => {      // from the middle of a step, also while it speaks: the start of the next of the six steps, to the solved cube
-    const p = await page(); await ready(p, 5); await next(p); await next(p); const step = () => p.evaluate(() => +(/(\d) of 6/.exec(document.getElementById('where').textContent) || [])[1] || 0), kept = () => p.evaluate(() => JSON.parse(localStorage.getItem('beginner-3x3')).at);
+  29: { says: 'a button straight to the next step', test: async ({ page }) => {      // from the middle of a step, also while it speaks: the start of the next of the six steps, to the solved cube  (cube 6, c07: c06 is solved after Step 5 in Beginner, #278)
+    const p = await page(); await ready(p, 6); await next(p); await next(p); const step = () => p.evaluate(() => +(/(\d) of 6/.exec(document.getElementById('where').textContent) || [])[1] || 0), kept = () => p.evaluate(() => JSON.parse(localStorage.getItem('beginner-3x3')).at);
     const tap = () => p.evaluate(() => { const b = [...document.querySelectorAll('#guide button, #tools button')].find(e => e.id !== 'next' && e.getBoundingClientRect().width > 0 && !e.disabled && /next step|skip|\bstep \d/i.test(`${e.getAttribute('aria-label') || ''} ${e.title || ''} ${e.textContent}`) && !/back|previous|start of/i.test(`${e.getAttribute('aria-label') || ''} ${e.title || ''}`)); if (b) b.click(); return !!b; });
     const way = [await step()]; for (let k = 0; k < 8 && await tap(); k++) { await p.waitForTimeout(250); const now = await step(); if (now && now <= way[way.length - 1]) return [false, `from step ${way[way.length - 1]} it goes to step ${now}`]; if (!now) break; way.push(now); if (k === 0) { const was = await kept(); await p.click('#back'); await p.waitForTimeout(250); const before = await step(); await next(p); if (before >= now || await kept() !== was) return [false, `it goes to the middle of step ${now}, not to its start`]; } }
     if (way.length < 2) return [false, 'no button to the next step'];
@@ -291,7 +335,7 @@ const TESTS = {
       return { bad, top: Math.round(l[0].r.top + scrollY) }; });
     await Promise.all([[390, 664], [360, 640], [320, 568]].flatMap(([w, h]) => [false, true].map(async he => {
       const p = await page(); await p.setViewportSize({ width: w, height: h }); if (he) { await p.click('#lang'); await p.waitForTimeout(300); } const r = await look(p), at = `${w} px${he ? ', Hebrew' : ''}`; if (r.bad) { wrong.push(`${at}: ${r.bad}`); return; }
-      if (w === 390 && !he) { await p.setInputFiles('#files', (await photosOf(p, await facesOf(p, 5))).slice(0, 5)); await p.waitForFunction(() => document.querySelectorAll('#thumbs button').length === 5 && !/^(Reading|Analyzing|Waiting)/.test(document.getElementById('problem').textContent), null, { timeout: 60000 }); const now = await look(p); if (now.bad || Math.abs(now.top - r.top) > 8) wrong.push(`with five photos: ${now.bad || 'the row has moved'}`); }
+      if (w === 390 && !he) { await p.setInputFiles('#files', (await photosOf(p, await facesOf(p, 5))).slice(0, 5)); await p.waitForFunction(() => document.querySelectorAll('#thumbs > div > button').length === 5 && !/^(Reading|Analyzing|Waiting)/.test(document.getElementById('problem').textContent), null, { timeout: 60000 }); const now = await look(p); if (now.bad || Math.abs(now.top - r.top) > 8) wrong.push(`with five photos: ${now.bad || 'the row has moved'}`); }
       if (p.errors.length) wrong.push(p.errors[0]);
     })));
     if (wrong.length) return [false, wrong.sort().slice(0, 3).join('; ')];
@@ -395,10 +439,10 @@ const TESTS = {
     })); return [!wrong.length, [...new Set(wrong)].join('; ') || `cubes to choose from: ${told.join(', ')}, and a tap leads to "Is this your cube?"`];
   } },
   62: { says: 'after choosing photos the page looks stuck', test: async ({ page }) => {      // in every moment until the next page: does something inside the screen say that it reads? And a problem at the end: is it inside the screen?
-    const bad = [], wait = p => p.waitForFunction(() => document.getElementById('photos').hidden || document.querySelectorAll('#thumbs button').length === 6 && !/^(Reading|Analyzing|Waiting)/.test(document.getElementById('problem').textContent) && document.getElementById('problem').textContent, null, { timeout: 90000 }).then(() => p.waitForTimeout(700)),
+    const bad = [], wait = p => p.waitForFunction(() => document.getElementById('photos').hidden || document.querySelectorAll('#thumbs > div > button').length === 6 && !/^(Reading|Analyzing|Waiting)/.test(document.getElementById('problem').textContent) && document.getElementById('problem').textContent, null, { timeout: 90000 }).then(() => p.waitForTimeout(700)),
       one = async (height, wrong) => {
       const p = await page('', { ...devices['iPhone 13'], viewport: { width: height < 600 ? 320 : 390, height } }), faces = await facesOf(p, 5), shots = await photosOf(p, wrong ? [...faces.slice(0, 5), faces[0]] : faces);
-      await p.evaluate(() => { window.seen = []; const inside = r => r.width && r.top >= 0 && r.bottom <= innerHeight + 1, look = () => { if (document.getElementById('photos').hidden) return; const walk = document.createTreeWalker(document.getElementById('photos'), NodeFilter.SHOW_TEXT); let says = false; while (walk.nextNode()) { const e = walk.currentNode; if (!/\b(reading|analyzing)\b/i.test(e.data)) continue; const r = document.createRange(); r.selectNodeContents(e); says ||= inside(r.getBoundingClientRect()); } const m = document.getElementById('problem').textContent; if (m && !/^(Reading|Analyzing|Waiting)/.test(m) && document.querySelectorAll('#thumbs button').length === 6) window.busy = false; if (window.busy) seen.push(says); setTimeout(look, 30); }; look(); });
+      await p.evaluate(() => { window.seen = []; const inside = r => r.width && r.top >= 0 && r.bottom <= innerHeight + 1, look = () => { if (document.getElementById('photos').hidden) return; const walk = document.createTreeWalker(document.getElementById('photos'), NodeFilter.SHOW_TEXT); let says = false; while (walk.nextNode()) { const e = walk.currentNode; if (!/\b(reading|analyzing)\b/i.test(e.data)) continue; const r = document.createRange(); r.selectNodeContents(e); says ||= inside(r.getBoundingClientRect()); } const m = document.getElementById('problem').textContent; if (m && !/^(Reading|Analyzing|Waiting)/.test(m) && document.querySelectorAll('#thumbs > div > button').length === 6) window.busy = false; if (window.busy) seen.push(says); setTimeout(look, 30); }; look(); });
       const [chooser] = await Promise.all([p.waitForEvent('filechooser'), p.locator('#files').evaluate(e => e.click())]); await p.evaluate(() => { document.getElementById('files').addEventListener('change', () => setTimeout(() => { window.busy = true; }, 50), { capture: true }); }); await chooser.setFiles(shots); await wait(p);
       const seen = await p.evaluate(() => { window.busy = false; return seen; }), dark = seen.filter(x => !x).length; if (seen.length && dark > 2 && dark > seen.length * .1) bad.push(`${height} px high: for ${Math.round(100 * dark / seen.length)}% of the time nothing on the screen says that it is reading`);
       if (wrong && !(await p.evaluate(() => { const r = document.getElementById('problem').getBoundingClientRect(); return document.getElementById('problem').textContent.trim() && r.top >= 0 && r.top < innerHeight - 20; }))) bad.push(`${height} px high: the message about a problem is below the screen`); if (p.errors.length) bad.push(p.errors.join(' ')); };
@@ -422,7 +466,7 @@ const TESTS = {
     const start = async m => { const p = await page(); await p.setInputFiles('#files', await photosOf(p, await turned(p, m))); await p.waitForFunction(() => ['which', 'check'].some(x => !document.getElementById(x).hidden), null, { timeout: 60000 }); return p; };
     const must = (what, is, should) => { if (is !== should) wrong.push(`${what}: ${is}, not ${should}`); };
     await Promise.all([(async () => { const p = await start("R U2 F' D L B2 U' R2 F D2"), was = await cube(p); must('the button at "Is this your cube?"', (await p.textContent('#no')).trim(), 'Back'); must('a scramble, Back', await back(p), 'photos'); must('then "Go on"', await on(p), 'check'); if (await where(p) === 'check' && await cube(p) !== was) wrong.push('"Go on" shows another cube');
-      if (await where(p) === 'check') await back(p); await p.locator('#thumbs button').first().click(); await p.click('#remove'); await p.waitForTimeout(400); if ((await on(p)) !== 'no "Go on"') wrong.push('"Go on" with five photos'); wrong.push(...p.errors); })(),
+      if (await where(p) === 'check') await back(p); await p.locator('#thumbs > div > button').first().click(); await p.click('#remove'); await p.waitForTimeout(400); if ((await on(p)) !== 'no "Go on"') wrong.push('"Go on" with five photos'); wrong.push(...p.errors); })(),
     (async () => { const p = await start('U2 R2 F2'); must('the question', await where(p), 'which 8'); await p.locator('#cubes button').first().click(); await p.waitForTimeout(250); const two = await where(p); await p.locator('#cubes button').first().click(); await p.waitForTimeout(250); must('two taps', await where(p), 'check'); must('Back from the cube', await back(p), two); must('Back again', await back(p), 'which 8'); must('and again', await back(p), 'photos'); must('then "Go on"', await on(p), 'which 8'); wrong.push(...p.errors); })()]);
     return [!wrong.length, wrong.slice(0, 6).join('; ') || 'photos, 8 pictures, 2 pictures, the cube, and back one page each time; "Go on" goes forward at once; not with five photos'];
   } },
@@ -442,17 +486,24 @@ const TESTS = {
       const r = await p.evaluate(async ([how, after]) => {
         const load = f => import(new URL('src/' + f, location.href.split(/[?#]/)[0]).href), { Cube } = await load('cube.js'), { held, script } = await load('guide.js'), { readPage } = await load('page.js'), { simple } = await load('simple.js'), { startOf } = await load('colours.js'), { Drawing } = await load('draw.js'), { cases } = readPage(await (await fetch('../../guides/beginner-3x3/index.html')).text());
         const $ = id => document.getElementById(id), sleep = ms => new Promise(r => setTimeout(r, ms)), kept = () => JSON.parse(localStorage['beginner-3x3']), at = () => kept().at, part = kept().parts[0], c = new Cube(part.colours), steps = script(held(c, startOf(c, 'beginner')), simple(cases), 'beginner');
-        const made = [], play = Drawing.prototype.play, begun = []; Drawing.prototype.play = async function (cube, moves, ...more) { const page = at(), t = performance.now(), look = () => document.querySelector('#guide canvas').toDataURL(), was = look(), middle = []; let runs = true; (async () => { while (runs) { await sleep(120); if (runs) middle.push(look()); } })(); const ok = await play.call(this, cube, moves, ...more), end = look(); runs = false; if (ok) made.push({ page, move: moves.join(' '), ms: performance.now() - t, moved: middle.some(m => m !== was && m !== end) }); return ok; };
+        const made = [], D = Drawing.prototype, { play, show } = D, canvas = document.querySelector('#guide canvas'), look = () => canvas.toDataURL(); let middle = null, frames = 0;
+        const frame = () => { frames++; requestAnimationFrame(frame); }; requestAnimationFrame(frame);      // a busy machine can stop for a whole turn: with fewer than 4 pictures of the browser itself, a turn that isn't seen says nothing about the app
+        // what the drawing does, by its own calls: on a busy machine a look from outside every 120 ms misses a turn that is there
+        D.show = function (cube, marks, turning) { const r = show.call(this, cube, marks, turning), part = turning && Math.abs(turning.angle) / (Math.PI / 2); if (middle === '' && this.el === canvas && part > .05 && Math.abs(part - Math.round(part)) > .05) middle = look(); return r; };
+        D.play = async function (cube, moves, ...more) { const page = at(), t = performance.now(), was = look(), first = frames; middle = ''; const ok = await play.call(this, cube, moves, ...more), end = performance.now(); if (ok) made.push({ page, move: moves.join(' '), ms: end - t, moved: middle && middle !== was && middle !== look(), stalled: frames - first < 4 }); return ok; };
+        const work = []; for (const name of ['play', 'fade', 'growing']) { const f = D[name]; D[name] = async function (...a) { const w = [performance.now(), Infinity]; work.push(w); try { return await f.apply(this, a); } finally { w[1] = performance.now(); } }; }
+        const idle = (from, to) => { let sum = 0, t = from; for (const [a, b] of work) { if (b <= t) continue; if (a >= to) break; sum += Math.max(0, a - t); t = Math.max(t, b); } return sum + Math.max(0, to - t); };      // the time in which nothing moves on the cube: a sentence that is still there
         $('again').click(); let taps = 0, late = 0; const pause = how.includes('Pause');
-        for (const t0 = performance.now(); performance.now() - t0 < 50000 && at() < Math.min(14, steps.length - 1);) {
+        for (const t0 = performance.now(); performance.now() - t0 < 50000 && late < 3500 && at() < Math.min(14, steps.length - 1);) {
           const page = at(); await sleep(after || 40); if (at() !== page) continue; if (pause && $('pause').getAttribute('aria-label') === 'Pause') { $('pause').click(); await sleep(60); }
-          if ($('next').disabled) { await sleep(60); continue; } $('next').click(); taps++; const t = performance.now(), left = steps[page].turn.length; while (at() === page && performance.now() - t < 25000) await sleep(20); late = Math.max(late, performance.now() - t - left * 1800);
+          if ($('next').disabled) { await sleep(60); continue; } $('next').click(); taps++; const t = performance.now(); while (at() === page && performance.now() - t < 25000) await sleep(20); late = Math.max(late, idle(t, performance.now()));
         }
         const upTo = at(), bad = []; for (let i = 0; i < upTo; i++) { const got = made.filter(m => m.page === i).map(m => m.move).join(' '), want = steps[i].turn.join(' '); if (got !== want) bad.push(`page ${i}: the turns are ${want}, shown were ${got || 'none'}`); }
-        const hasty = made.filter(m => m.ms < 200 || !m.moved).length; if (hasty) bad.push(`${hasty} turns can't be seen: nothing new on the cube in the middle of them`); if (upTo < 6) bad.push(`only at page ${upTo} after ${taps} taps`); if (late > 3500) bad.push(`the next page comes ${Math.round(late / 1000)} s late: the sentences are still there`);
-        return { bad, upTo, turns: made.length };
-      }, [how, after]); wrong.push(...r.bad.slice(0, 2).map(b => `${how}: ${b}`), ...p.errors); return `${how}: ${r.upTo} pages, ${r.turns} turns`;
+        const hasty = made.filter(m => m.ms < 200 || !m.moved && !m.stalled).length, stalled = made.filter(m => m.stalled).length; if (stalled > made.length / 3) bad.push(`the machine is too busy to judge: ${stalled} of ${made.length} turns without pictures`); if (hasty) bad.push(`${hasty} turns can't be seen: nothing new on the cube in the middle of them`); if (upTo < 6 && late < 3500) bad.push(`only at page ${upTo} after ${taps} taps`); if (late >= 3500) bad.push(`the next page comes ${Math.round(late / 1000)} s late: the sentences are still there`);
+        return { bad, upTo, turns: made.length, late: Math.round(late / 100) / 10 };
+      }, [how, after]); wrong.push(...r.bad.slice(0, 2).map(b => `${how}: ${b}`), ...p.errors); return `${how}: ${r.upTo} pages, ${r.turns} turns, at most ${r.late} s with nothing moving`;
     }));
+    if (wrong.length) return [false, wrong.slice(0, 4).join('; ')];
     // Pause, and the menu, while Next plays the turns: nothing moves until the reader goes on; then the next page comes, and no turn is lost
     for (const [how, stop, on] of [['Pause, then "Go on"', '#pause', '#pause'], ['Pause, then Next', '#pause', '#next'], ['the menu', '#menuBtn', 'Escape']]) {
       const p = await page('', { ...devices['iPhone 13'], deviceScaleFactor: 1 }); await ready(p, 5); await p.click('#sound');
@@ -510,12 +561,13 @@ const TESTS = {
         const $ = id => document.getElementById(id), sleep = ms => new Promise(r => setTimeout(r, ms)), kept = () => JSON.parse(localStorage['beginner-3x3']), at = () => kept().at, part = kept().parts[0], c = new Cube(part.colours), steps = script(held(c, startOf(c, 'beginner')), simple(cases), 'beginner');
         const look = c => JSON.stringify(Object.entries(c.colours).sort()), show = Drawing.prototype.show, shown = []; let turning = false, far = 0, page = 0;      // far: how much of a quarter turn is seen, so that a slow computer changes nothing
         Drawing.prototype.show = function (cube, marks, turn) { turning = !!turn; far = turn ? Math.abs(turn.angle) / (Math.PI / 2) : 0; shown.push({ page: at(), cube: look(cube), turning }); return show.call(this, cube, marks, turn); };
+        const film = Drawing.prototype.film; Drawing.prototype.film = function (old, was, cube, marks) { turning = false; shown.push({ page: at(), cube: look(cube), turning }); return film.call(this, old, was, cube, marks); };      // a page that begins with the smooth zoom (#271) draws its cube in this way
         const bad = []; let taps = 0, many = 0; $('again').click(); for (let k = 0; k < skips; k++) $('skip').click(); const upTo = Math.min(at() + 24, steps.length - 1);
         for (const t0 = performance.now(); performance.now() - t0 < 60000 && at() < upTo;) {
           page = at(); const s = steps[page]; if (voice && $('next').disabled) { $('pause').click(); await sleep(30); }
           if (!s.turn.length) { $('next').click(); await sleep(60); continue; }
           $('next').click(); for (let k = 0; k < 400 && after && !(turning && far >= after) && at() === page; k++) await sleep(5); if (!after) await sleep(60); if (at() !== page || after && !turning) continue;
-          if (voice) { $('pause').click(); await sleep(30); if (at() !== page) continue; } shown.length = 0; $('next').click(); taps++; if (s.turn.length > 1) many++; const now = at(), first = shown[0];
+          if (voice) { $('pause').click(); await sleep(30); if (at() !== page) continue; } shown.length = 0; $('next').click(); taps++; if (s.turn.length > 1) many++; const now = at(); for (let k = 0; k < 20 && !shown.length; k++) await null; const first = shown[0];      // before the browser draws anything
           if (now !== page + 1) { bad.push(`page ${page}: after the second tap it is page ${now}`); continue; } if (!first || first.turning || first.cube !== look(steps[now].cube)) bad.push(`page ${now}: not the right cube at once`);
           await sleep(150); if (shown.some(x => x.page === now && !x.turning && x.cube !== look(steps[now].cube) && x.cube !== look(steps[now].after))) bad.push(`page ${now}: another cube is drawn after it`); if (at() !== now && steps[now].turn.length) bad.push(`page ${now}: it goes on by itself`);
         }
@@ -523,6 +575,21 @@ const TESTS = {
       }, [voice, after, skips]); wrong.push(...r.bad.slice(0, 2).map(b => `${how}: ${b}`), ...p.errors); return `${how}: ${r.taps} pages, ${r.many} of them with more turns than one`;
     }));
     return [!wrong.length, wrong.slice(0, 4).join('; ') || `the next page at once, with its cube: ${told.join('; ')}`];
+  } },
+  271: { says: 'a smooth zoom when the hidden faces appear or disappear', test: async ({ page }) => {      // through a whole cube, voice off: when the hidden faces of a page are others, the picture starts at the size and place that was there, ends at the new one, and has sizes in between
+    const p = await page('', { ...devices['iPhone 13'], deviceScaleFactor: 1 }); await ready(p, 5); await p.click('#sound');
+    const r = await p.evaluate(async () => {
+      const { Drawing } = await import(new URL('src/draw.js', location.href.split(/[?#]/)[0]).href), $ = id => document.getElementById(id), D = Drawing.prototype, { show, film } = D, bad = [], spot = d => [d.s, d.ox, d.oy], near = (a, b) => a.every((v, i) => Math.abs(v - b[i]) < .5);
+      let last = null, faces = null, zooms = 0, grew = 0, pictures = 0;
+      D.show = function (...a) { const out = show.apply(this, a); if (this.el.id !== 'cube') return out; if (faces !== null && faces !== this.faces) bad.push(`from "${faces}" to "${this.faces}" in one jump`); faces = this.faces; last = spot(this); return out; };
+      D.film = function (...a) {
+        const from = last, draw = film.apply(this, a); if (!draw) return draw; let first = true; zooms++; faces = this.faces;
+        return f => { if (first && from) { first = false; draw(0); if (!near(spot(this), from)) bad.push('it does not start where the cube was'); draw(1); const end = spot(this), seat = this.seat, k = devicePixelRatio || 1; if (!near(end, [seat.s, seat.ox, seat.oy].map(v => v * k))) bad.push('it does not end at the new place'); draw(.5); if (Math.abs(end[0] - from[0]) > 1) { grew++; if (Math.abs(this.s - (from[0] + end[0]) / 2) > Math.abs(end[0] - from[0]) / 3) bad.push('no size in between'); } } pictures++; draw(f); last = spot(this); };
+      };
+      for (const t0 = performance.now(); performance.now() - t0 < 30000 && zooms < 8;) { if (!$('next').disabled) $('next').click(); await new Promise(r => setTimeout(r, 350)); }
+      return { bad, zooms, grew, pictures };
+    });
+    return [!r.bad.length && r.zooms > 3 && r.grew > 0 && r.pictures > r.zooms * 2 && !p.errors.length, r.bad.slice(0, 3).join('; ') || `${r.zooms} times other hidden faces, ${r.grew} of them with another size, ${r.pictures} pictures on the way; no jump ${p.errors.join(' ')}`];
   } },
   188: { says: 'enter the cube by hand, colour by colour, without photos', test: async ({ page }) => {      // a whole scrambled cube, side by side, as the turns say; the guiding begins with this cube. All the rest: hand.mjs, hand.cjs
     const p = await page(); if (!await p.locator('#byHand').count()) return [false, 'there is no button "By hand" on the first page']; await p.click('#byHand');
@@ -532,6 +599,31 @@ const TESTS = {
     const good = await p.textContent('#hand .say'); await p.click('#hand [data-do=on]'); const warn = await p.textContent('#warn'), start = await p.isEnabled('#yes'); await p.click('#yes'); await p.waitForSelector('#guide:not([hidden])');
     const same = await p.evaluate(async want => { const { Cube } = await import(new URL('src/cube.js', location.href.split(/[?#]/)[0]).href), c = new Cube(JSON.parse(localStorage.getItem('beginner-3x3')).parts[0].colours); return [1, 2, 3].flatMap(r => [1, 2, 3].map(k => c.colours[`F${r}${k}`])).join('') === want; }, held[0].join(''));
     return [/^40 squares/.test(first) && /fit/.test(good) && !warn && start && same && says.slice(1).every(t => /middle square comes to the front/.test(t)) && !p.errors.length, `${says.length} sides entered, "${good}"; the guiding begins with ${same ? 'this cube' : 'ANOTHER cube'}`];
+  } },
+  204: { says: 'in "My cubes", Back at the top, not at the bottom', test: async ({ page }) => {      // with a long list, on a small phone: Back is beside the heading, above every cube, on the screen without scrolling; a tap leads to the first screen
+    const wrong = [];
+    await Promise.all([false, true].map(async he => {
+      const p = await page('', { viewport: { width: 320, height: 568 }, hasTouch: true }), how = he ? 'Hebrew' : 'English'; for (const n of [0, 1, 2, 3, 5]) { await ready(p, n); await p.click('#restart'); } if (he) { await p.click('#lang'); await p.waitForTimeout(300); }
+      await p.click('#mine'); await p.waitForSelector('#library:not([hidden])'); await p.waitForTimeout(200);
+      const r = await p.evaluate(() => { const box = e => e.getBoundingClientRect(), all = [...document.querySelectorAll('#library button')].filter(b => box(b).width && /^(back|חזרה|אחורה)$/i.test(b.textContent.trim())), rows = [...document.querySelectorAll('#mineList > *')].map(box), h = box(document.querySelector('#library h2')), b = all[0] && box(all[0]); return { backs: all.length, rows: rows.length, long: rows.at(-1)?.bottom > innerHeight, scrolled: scrollY, top: b?.top, bottom: b?.bottom, first: rows[0]?.top, middle: b && (b.top + b.bottom) / 2, h: [h.top, h.bottom] }; });
+      if (r.backs !== 1) wrong.push(`${how}: ${r.backs} buttons "Back"`); else if (r.bottom > r.first) wrong.push(`${how}: Back is not above the cubes`); else if (r.top < 0 || r.scrolled) wrong.push(`${how}: Back is not on the screen at once`); else if (r.middle < r.h[0] || r.middle > r.h[1]) wrong.push(`${how}: Back is not beside the heading`);
+      if (r.rows < 5 || !r.long) wrong.push(`${how}: the list is not long enough to test it: ${r.rows} cubes`); if (r.backs) { await p.click('#mineBack'); if (!await p.isVisible('#mine')) wrong.push(`${how}: Back doesn't lead to the first screen`); } wrong.push(...p.errors);
+    }));
+    return [!wrong.length, wrong.join('; ') || 'Back is at the top, beside the heading, above a list that is longer than the screen, in both languages'];
+  } },
+  209: { says: 'a number and a trash icon on each photo, and texts that name photos by number', test: async ({ page }) => {
+    // Two pictures without a cube; the reader's way with real faces, both of one face and a seventh photo: photo_page.cjs
+    const wrong = [], said = [];
+    for (const lang of ['en', 'he']) {
+      const p = await page('', { viewport: { width: 320, height: 568 }, hasTouch: true }); if (lang === 'he') await p.click('#lang');
+      const one = await p.evaluate(() => { const c = document.createElement('canvas'); c.width = 300; c.height = 400; const g = c.getContext('2d'); g.fillStyle = '#999'; g.fillRect(0, 0, 300, 400); return c.toDataURL().split(',')[1]; }), file = name => ({ name, mimeType: 'image/png', buffer: Buffer.from(one, 'base64') });
+      const see = async (numbers, text) => { await p.waitForFunction(n => [...document.querySelectorAll('#thumbs b')].map(b => b.textContent).join('') === n && !document.getElementById('problem').classList.contains('busy'), numbers, { timeout: 60000 }); const t = await p.textContent('#problem'); said.push(t); if (!text.test(t) || /\bred\b|אדומ/.test(t)) wrong.push(`photos ${numbers}: "${t}"`); };
+      await p.setInputFiles('#files', [file('a.png'), file('b.png')]); await see('12', /photos 1 and 2 |תמונות 1 ו-2 /);
+      if (await p.locator('#thumbs .link').evaluateAll(l => l.length !== 2 || l.some(b => { const r = b.getBoundingClientRect(); return r.width < 44 || r.height < 44; }))) wrong.push('a trash is missing or too small');
+      await p.locator('#thumbs .link').first().click(); if (!await p.isVisible('#photos')) wrong.push('the trash opens a page'); await see('2', /photo 2 |תמונה 2 /);
+      await p.setInputFiles('#files', [file('c.png')]); await see('12', /1 (and|ו-)/); wrong.push(...p.errors);
+    }
+    return [!wrong.length, wrong.length ? few(wrong) : few(said)];
   } },
   186: { says: 'draw the real GAN cube', test: async ({ page }) => {      // coloured plastic to the edge: between two squares of one colour there is only a fine line, no black border; round each centre dark holes (the fourth is behind the centre, seen from here). On the three sides that are seen and on the three that float, light and dark
     const bad = [], lines = [], p = await page();
@@ -553,6 +645,7 @@ const TESTS = {
     return [!bad.length, bad.slice(0, 4).join('; ') || `no black border on six sides, light and dark (at most ${Math.max(...lines)} of 100 points are dark), and dark holes round each centre`];
   } },
 };
+Object.assign(TESTS, require('../../shared/test/_common.cjs')('beginner-3x3'));
 
 process.on('unhandledRejection', e => console.log(`(a part of a test failed: ${String(e.message).split('\n')[0]})`));      // one test that fails must not stop all the others: the test itself says it too
 
@@ -567,16 +660,20 @@ process.on('unhandledRejection', e => console.log(`(a part of a test failed: ${S
     const list = []; for (let page = 1, got; page === 1 || got.length === 100; page++) list.push(...(got = api(`issues?state=all&creator=${BOAZ}&per_page=100&page=${page}`)));      // GitHub gives at most 100 at a time
     const all = list.filter(i => !i.pull_request), has = (i, l) => i.labels.some(x => x.name === l), wrong = t => { bad++; console.log(t); };
     for (const i of all.filter(i => !has(i, label(i.title.split(':')[0])))) console.log(`NO TOPIC  #${i.number} ${i.title}: the title starts with a topic and a colon, and the label has the same name, in small letters with hyphens`);
-    for (const { number: n, title, state, labels, comments, ...i } of all.filter(i => (has(i, label(TOPIC)) || i.title.startsWith(TOPIC + ':')) && (!only.length || only.includes(String(i.number))))) {
-      const status = labels.map(l => l.name).filter(l => STATUS.includes(l)); if (state === 'open' && status.length !== 1) wrong(`NO STATUS  #${n} ${title}: ${status.length ? `it has ${status.join(' and ')}, only one can be true` : `give it one of: ${STATUS.join(', ')}`}`);
-      const t = TESTS[n], done = state === 'closed' || labels.some(l => l.name === LIVE), said = comments ? api(`issues/${n}/comments?per_page=100`).filter(c => c.user.login === BOAZ).pop() : null;
+    for (const { number: n, title, state, labels, comments, body: text, ...i } of all.filter(i => (has(i, label(TOPIC)) || i.title.startsWith(TOPIC + ':')) && (!only.length || only.includes(String(i.number))))) {
+      const names = labels.map(l => l.name), LIVE = mark(names, CUBE), every = names.includes('all-apps'), line = every && (text || '').split(/\r?\n/).find(l => new RegExp(`^- \\[[ x]\\] ${TOPIC}: `).test(l)) || '', old = +(/before: #(\d+)/.exec(line) || [])[1], name = TESTS[n] ? n : TESTS[old] ? old : n;      // one issue for all apps: our line in it says where it stands, and the test may have the number of our old copy
+      if (every && !line) { wrong(`NO LINE  #${n} ${title}: it has the label "${label(TOPIC)}", but no line "${TOPIC}: ..." at the top`); continue; } if (/: no: /.test(line)) continue;
+      const status = names.filter(l => STATUS.includes(l)); if (every ? status.includes('live-check') : state === 'open' && status.length !== 1) wrong(`NO STATUS  #${n} ${title}: ${every ? `it has live-check; for all apps it is "${LIVE}"` : status.length ? `it has ${status.join(' and ')}, only one can be true` : `give it one of: ${STATUS.join(', ')}`}`);
+      const t = TESTS[name], done = state === 'closed' || /^- \[x\]/.test(line) || live(names, CUBE), said = comments ? api(`issues/${n}/comments?per_page=100`).filter(c => c.user.login === BOAZ).pop() : null;
       if (said && state === 'open' && !/Generated by \[Claude Code\]/.test(said.body)) console.log(`READ  #${n}: Boaz wrote last: ${said.body.replace(/\s+/g, ' ').slice(0, 200)}`);
       if (!t && labels.some(l => l.name === 'need-confirmation')) { console.log(`WAITS  #${n} ${title}: a suggestion of ours; no test before Boaz says yes there`); continue; }
       if (!t && state === 'open' && status.includes('blocked')) { console.log(`WAITS  #${n} ${title}: nothing is built yet, so no test`); continue; }
+      if (!t && ELSEWHERE[n]) { console.log(`ELSEWHERE  #${n} ${title}: ${ELSEWHERE[n]}`); continue; }
       if (!t) { if (i.state_reason !== 'not_planned') wrong(`NO TEST  #${n} ${title}`); continue; }
-      if (title !== `${TOPIC}: ${t.says}`) wrong(`CHANGED  #${n} ${title}: does its test still fit?`);
-      if (done && !result[n][0] && i.state_reason !== 'not_planned') wrong(`NOT TRUE  #${n} is ${state === 'closed' ? 'closed' : `"${LIVE}"`}, and it isn't fixed`);
-      if (!done && result[n][0]) console.log(`TO MARK  #${n}: fixed; give it the label "${LIVE}"${address ? '' : ' when it is on the site'}`);
+      if (only.length && !result[name]) continue;
+      if (!every && title !== `${TOPIC}: ${t.says}`) wrong(`CHANGED  #${n} ${title}: does its test still fit?`);
+      if (done && !result[name][0] && i.state_reason !== 'not_planned') wrong(`NOT TRUE  #${n} is ${state === 'closed' ? 'closed' : `"${LIVE}"`}, and it isn't fixed`);
+      if (!done && result[name][0]) console.log(`TO MARK  #${n}: fixed; give it the label "${LIVE}"${address ? '' : ' when it is on the site'}`);
     }
     for (const n of Object.keys(TESTS)) if (!all.some(i => i.number === +n)) wrong(`GONE  #${n} is not on GitHub`);
   }

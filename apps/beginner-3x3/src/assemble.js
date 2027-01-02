@@ -34,6 +34,12 @@ function distances(all, centre) {
 const ownLooks = faces => ownLights(faces, 3).map(({ centre, lamps }) => ({ centre, look: distances(faces.map((f, i) => f.squares.map(q => labOf(linear(q).map((v, k) => v / lamps[i][k])))), centre) }));
 /** Red and orange the wrong way round? In any one light, also with shine on it, orange has more green for its blue than red has: true on every cube, also where orange is nearly red (issue 134). */
 const redOrange = (C, p) => { const green = c => { const [, g, b] = C[p.indexOf(c)]; return Math.log((g + .003) / (b + .003)); }; return green('O') < green('R'); };
+/** The same with all nine of each, where they shine least: how much lighter the orange ones are than the red ones, 2 to 6 on real photos in every light. One middle square alone can mislead, and a cube with a pattern is often a real one with both colours exchanged too. look: [photo][square]{colour: distance}; no `deep`: nothing is known, 9. */
+function lighter(faces, look) {
+  if (!faces.every(f => f.deep)) return 9;
+  const red = c => { const l = look.flatMap((g, i) => g.map((d, k) => (CS.every(x => d[c] <= d[x]) ? linear(faces[i].deep[k]) : null)).filter(Boolean)).map(([r, , b]) => Math.max(0, r - b)); return l.length ? mid(l) : 0; };
+  return (red('O') + .002) / (red('R') + .002);
+}
 const swapped = p => p.map(c => ({ R: 'O', O: 'R' }[c] || c));
 /** The six centres first. Then for each photo, each square: how far it is from each colour. */
 function colours(faces) {
@@ -42,7 +48,10 @@ function colours(faces) {
   const looks = [1, .5, 0].map(t => { const lampT = lamp.map(v => v ** t); return distances(faces.map((f, i) => inLight(f, centre[i], lampT)), centre); });
   // the same face photographed twice? Then its other squares look the same too. (A glare on one centre looks like it, and is not.)
   const again = twice.filter(i => faces.some((o, j) => j !== i && nearness(faces[i], o) < SAME));
-  if (again.length) return { error: 'twice', twice: again.map(i => own[i]), missing: again.map(i => centre[i]) };
+  if (again.length) {
+    const other = i => faces.map((_, j) => j).filter(j => j !== i).reduce((a, b) => (nearness(faces[i], faces[b]) < nearness(faces[i], faces[a]) ? b : a));
+    return { error: 'twice', twice: [...new Set(again.map(i => own[i]))], missing: again.map(i => centre[i]), photos: [...new Set([...again, ...again.map(other)])].sort((a, b) => a - b) };
+  }
   return { centre, looks };
 }
 
@@ -68,19 +77,45 @@ function counted(d) {
   const ids = CELLS.filter(id => !id.endsWith('22')), to = assign(ids.map(id => ids.map((_, j) => d[id][CS[j >> 3]])));
   return Object.fromEntries(CELLS.map(id => [id, id.endsWith('22') ? CS.find(c => d[id][c] === 0) : CS[to[ids.indexOf(id)] >> 3]]));
 }
-/** faces: six of readFace(). Returns {error: 'twice', twice, missing}: a face is there twice; {error: 'misfit', photos}: no cube fits, these photos fit least; {error: 'moved'}: the photos are clear, but many stickers are in wrong places; or {cubes, unsure}: cubes = the cube, or several when the photos fit more than one;
+/** faces: six of readFace(). Returns {error: 'twice', twice, missing, photos}: a face is there twice, in these photos; {error: 'misfit', photos}: no cube fits, these photos fit least; {error: 'moved'}: the photos are clear, but many stickers are in wrong places; or {cubes, unsure}: cubes = the cube, or several when the photos fit more than one;
  *  moved = with a few stickers in wrong places: these squares; the cube is then as the photos show it, and no real one;
  *  unsure = squares whose own colour looked different from what the cube must have. solvable = false: no real cube that can be solved fits. */
 export function assemble(faces) {
-  const c = colours(faces); let r = c.error ? c : judged(c.looks.map(l => [l, c.centre])); const middles = [c.centre];
-  if (c.error || !clean(r)) for (const o of ownLooks(faces)) { middles.push(o.centre); if (!clean(r)) { const x = judged([[o.look, o.centre]]); if (clean(x)) r = x; } }
-  if (c.error || (clean(r) && !r.strain && middles.length < 2)) return r;                  // every square by itself already says the same: nothing better to find
+  const c = colours(faces); let r = c.error ? c : judged(c.looks.map(l => [l, c.centre])); const middles = [c.centre], right = x => clean(x) && lighter(faces, x.look) >= 1;
+  if (c.error || !right(r)) for (const o of ownLooks(faces)) { middles.push(o.centre); if (!right(r)) { const x = judged([[o.look, o.centre]]); if (right(x)) r = x; } }
+  if (c.error || (right(r) && !r.strain && middles.length < 2)) return r;                  // every square by itself already says the same: nothing better to find
   // Which photo has which middle square? In strong light the first guess can be wrong, so the others are tried too. Each colour is only compared with its own middle square here,
   // so a cube with two names exchanged fits as well as the right one: how good the names are counts too.
   const C = faces.map(f => linear(f.squares[4])), names = new Map(middles.map(m => (redOrange(C, m) ? swapped(m) : m)).map(m => [m.join(''), m])); let best = null, least = 1e9;
-  for (const m of names.values()) { const x = judged([[shining(faces, m), m]]), all = x.cost + named(C, m)[0]; if (clean(x) && x.cost < BAD && all < least) { best = x; least = all; } }
-  if (best && best.strain <= SHINY && !(clean(r) && r.strain <= best.strain && r.cost < best.cost + 200)) return best;
-  return clean(r) && r.cost > POOR ? misfit(r) : r;                  // it is a real cube, but hardly any square looks like it: better new photos than a false cube
+  for (const m of names.values()) { const x = judged([[shining(faces, m), m]]), all = x.cost + named(C, m)[0]; if (right(x) && x.cost < BAD && all < least) { best = x; least = all; } }
+  if (!right(r) && faces.every(f => f.deep) && !(best && !best.strain)) { const x = underShine(faces); if (x && !(best && best.strain < x.strain)) return x; }      // both read a cube: the one that needs less bending
+  if (best && best.strain <= SHINY && !(right(r) && r.strain <= best.strain && r.cost < best.cost + 200)) return best;
+  return clean(r) && (r.cost > POOR || !right(r)) ? misfit(r) : r;                  // it is a real cube, but hardly any square looks like it: better new photos than a false cube
+}
+// Shine on most of the stickers, on the middle squares too: only where nothing else reads the photos. Each square is read where it shines least (`deep`, photos.js), and is a middle square's colour, darker or lighter, with white light on top;
+// here the middle square may itself have white light on it, so a part of that is also taken away.
+const DARK = Array.from({ length: 21 }, (_, i) => -1.8 + i * .15), WHITE = Array.from({ length: 21 }, (_, i) => i * .04), LESS = [0, .5, .8, .95];
+/** All that a colour can look like: [[lightness and colour, what it costs to believe it], ...] */
+const looksOf = (bases, white, shines) => bases.flatMap(b => DARK.flatMap(a => (shines ? WHITE : [0]).map(g => [labOf(b.map((v, k) => Math.min(1, v * Math.exp(a) + g * white[k]))), 4 * Math.abs(a) + 10 * g])));
+const nearestLook = (p, l) => l.reduce((s, [q, price]) => (price < s ? Math.min(s, price + Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2])) : s), 45);
+const orders = l => (l.length < 2 ? [l] : l.flatMap((x, i) => orders([...l.slice(0, i), ...l.slice(i + 1)]).map(p => [x, ...p])));
+/** So many ways to name the six middle squares are tried. */
+const NAMED = 4;
+/** ... and it must need hardly any bending: with 12 or 30, two swapped stickers in extreme light became a cube more often than before (test/deep_wrong.mjs, issue 255); Boaz's photos need 0 or 1. */
+const HARDLY = 5;
+function underShine(faces) {
+  const all = faces.map(f => f.deep.map(linear)), plain = CS.map(c => looksOf([linear(PLAIN[c])], [1, 1, 1], c !== 'W')), like = all.map(f => plain.map(l => nearestLook(labOf(f[4]), l)));
+  const names = orders(CS).map(p => [p.reduce((s, c, i) => s + like[i][CS.indexOf(c)], 0), p]).sort((a, b) => a[0] - b[0]).slice(0, NAMED).flatMap(([off, p]) => [[off, p], [off, swapped(p)]]).filter(([, p], i, l) => l.findIndex(n => n[1].join('') === p.join('')) === i);      // red and orange both ways: `lighter` says which
+  let best = null, least = 1e9;
+  for (const [off, centre] of names) {
+    const w = all[centre.indexOf('W')][4], top = Math.max(...w, .05), white = w.map(v => Math.max(.02, v / top));
+    const could = CS.map(c => { const m = all[centre.indexOf(c)][4], most = Math.min(...m.map((v, k) => v / white[k])); return c === 'W' ? looksOf([m], white, false) : looksOf(LESS.map(t => m.map((v, k) => Math.max(0, v - t * most * white[k]))), white, true); });
+    const look = all.map((f, i) => f.map((v, k) => { const p = labOf(v); return Object.fromEntries(CS.map((c, n) => [c, k === 4 ? (c === centre[i] ? 0 : 45) : nearestLook(p, could[n])])); }));
+    if (lighter(faces, look) < 1.4) continue;
+    const x = judged([[look, centre]]);
+    if (clean(x) && x.strain <= HARDLY && x.cost < BAD && x.cost + off < least) { best = x; least = x.cost + off; }
+  }
+  return best;
 }
 /** 1400 readings in every light: right cubes cost up to 750 (one in 30 more), nine of ten false ones more (issue 134). */
 const POOR = 750;
@@ -151,5 +186,5 @@ function together(look, centre) {
   const seen = new Set(), cubes = found.filter(f => { const k = CELLS.map(id => f.col[id]).join(''); return !seen.has(k) && seen.add(k); });
   const { d, col } = cubes[0], bend = id => d[id][col[id]] - d[id][first(d[id])], total = ids => Math.round(ids.reduce((t, id) => t + bend(id), 0));
   const shown = counted(d), off = CELLS.filter(id => shown[id] !== col[id]), more = (a, b) => Math.round(CELLS.reduce((t, id) => t + d[id][a[id]] - d[id][b[id]], 0));
-  return { shown, over: more(col, shown), doubt: more(shown, Object.fromEntries(CELLS.map(id => [id, first(d[id])]))), off, cubes: cubes.map(f => new Cube(f.col)), solvable: good.length > 0, cost: low, strain: total(CELLS), bent: centre.map(c => total(CELLS.filter(id => id[0] === FACE_OF[c]))), unsure: CELLS.filter(id => bend(id) > 0), unsures: cubes.map(f => CELLS.filter(id => f.d[id][f.col[id]] > f.d[id][first(f.d[id])])) };
+  return { look, shown, over: more(col, shown), doubt: more(shown, Object.fromEntries(CELLS.map(id => [id, first(d[id])]))), off, cubes: cubes.map(f => new Cube(f.col)), solvable: good.length > 0, cost: low, strain: total(CELLS), bent: centre.map(c => total(CELLS.filter(id => id[0] === FACE_OF[c]))), unsure: CELLS.filter(id => bend(id) > 0), unsures: cubes.map(f => CELLS.filter(id => f.d[id][f.col[id]] > f.d[id][first(f.d[id])])) };
 }

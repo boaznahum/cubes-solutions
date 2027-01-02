@@ -4,6 +4,7 @@
 import { STAGES1, next as ask } from './engine1.js';
 import { STAGES, next as ask5 } from './engine5.js';
 import { moved, spot, yellowLayer } from './cube.js';
+import { leads } from './arrows.js';
 import { simple } from './page.js';
 import { NAMES } from './assemble.js';
 import { SAY34, SAY_Y } from './guide34.js';
@@ -63,7 +64,7 @@ export function part1({ cube, step: add, next, slow, later, known }) {
   const carry = (marks, moves) => marks.map(m => (m.colour === 'cyan' ? { ...m, place: after(m.place, moves.filter(x => 'Uy'.includes(x[0]))) } : { ...m, place: after(m.place, moves) }));
   const legend = { text: 'Pink: the piece. Cyan: where it goes.' }, right = name => GOAL[name].filter(at => [...at].every(f => see(at, f) === see(f, f))).length;
   let stage = null;
-  const step = s => add({ part: 1, pale: stage ? stage + '1' : 'all', ...s, place: { part: 1, stage: stage && stage + '1', ...s.place } });
+  const step = s => add({ part: 1, pale: stage ? stage + '1' : 'all1', ...s, place: { part: 1, stage: stage && stage + '1', ...s.place } });
   const turns = (moves, marks) => moves.map(move => { const along = marks; marks = carry(marks, [move]); return { move, say: SAY_Y[move] || `${move}.`, along, ...(move[0] === 'y' && { arrows: [['turn', move]] }) }; });
   const whole = (moves, marks) => moves.map(move => ({ move, say: SAY_Y[move], along: marks }));
 
@@ -99,23 +100,17 @@ export function part1({ cube, step: add, next, slow, later, known }) {
   }
   /** A turn of the bottom that brings the piece under its place. */
   function set(title, words, moves, marks, lines) { step({ title: `Turn ${moves.join(' ')}`, acts: words.length ? [...words, ...turns(moves, marks)] : turns(moves, marks).map(a => ({ ...a, say: `Turn ${a.move}${{ Dw: ': the bottom two layers', Dw2: ': the bottom two layers, twice', "Dw'": ': the bottom two layers, the other way' }[a.move]}.` })), before: marks, marks: carry(marks, moves), lines, wait: slow() }); }
-  /** A row of moves: the first time one for each Next, after that all together. */
+  /** A row of moves, all on one page (#259); the first time there is a moment before them. */
   function play(rule, words, marks, tail, lines) {
     const moves = rule.moves, row = moves.join(' '), fresh = slow() && moves.length > 1 && !known.has(row), at = moves.reduce((l, m) => [...l, carry(l[l.length - 1], [m])], [marks]), acts = turns(moves, marks), done = why(tail);
     const base = { big: true, place: { id: rule.case }, sequence: moves, lines }; known.add(row);
-    if (fresh) moves.forEach((m, i) => step({ ...base, title: m, at: i, acts: [...(i ? [] : [...words, 'Now do the moves.']), acts[i], ...(i === moves.length - 1 ? done : [])], before: at[i], marks: at[i + 1] }));
-    else step({ ...base, title: row, together: true, acts: [...words, ...acts, ...done], before: marks, marks: at[moves.length] });
+    step({ ...base, title: row, together: true, acts: [...words, ...(fresh ? ['Now do the moves.', { rest: true }] : []), ...acts, ...done], before: marks, marks: at[moves.length] });
   }
-  /** The cross, one turn after the other, each with its reason. list: [move, its reasons]. Advanced: the row, all together. */
-  function thoughts(key, list, marks, lines, last = true) {
-    if (!slow()) { const moves = list.map(l => l[0]); step({ title: moves.join(' '), big: true, place: { id: key }, sequence: moves, together: true, acts: turns(moves, marks), before: marks, marks: carry(marks, moves), lines }); return carry(marks, moves); }
-    const again = known.has('case ' + key); known.add('case ' + key);
-    list.forEach(([move, say], k) => {
-      const end = last && k === list.length - 1;
-      step({ title: move, big: true, place: { id: key }, sequence: [move], together: true, acts: [...(again && !k ? [S.known1] : []), ...say.filter(Boolean), ...turns([move], marks), ...(end && /^in/.test(key) ? [SAY5.home] : [])], before: marks, marks: carry(marks, [move]), lines, wait: !again || end });
-      marks = carry(marks, [move]);
-    });
-    return marks;
+  /** The cross, all turns on one page (#259), each after its reason. list: [move, its reasons]. Advanced: the row without them. */
+  function thoughts(key, list, marks, lines) {
+    const moves = list.map(l => l[0]), acts = turns(moves, marks), held = moves[0][0] === 'y', way = held ? leads(ride(marks, moves.slice(0, 1)).filter(m => m.colour === 'orange').map(m => m.place), moves.slice(1, -1)) : [];      // the whole cube turns first: after that the arrow from the piece to its place
+    const again = known.has('case ' + key); if (slow()) known.add('case ' + key);
+    step({ title: moves.join(' '), big: true, place: { id: key }, sequence: moves, together: true, acts: [...(again && slow() ? [S.known1] : []), ...list.flatMap(([, say], k) => { const l = slow() ? say.filter(Boolean) : []; if (k === 1 && way.length) { if (l.length) l[0] = { say: l[0], arrows: way }; else acts[k] = { ...acts[k], arrows: way }; } return [...l, acts[k]]; }), ...(slow() && /^in/.test(key) ? [SAY5.home] : [])], before: marks, marks: carry(marks, moves), lines });
   }
   /** The top turns so that the place comes to the edge, the edge goes in, the top goes back. */
   function cross(what, hit, now, marks, lines) {
@@ -133,7 +128,8 @@ export function part1({ cube, step: add, next, slow, later, known }) {
     }
     if (parts.length === 2) {                                         // to the front right first; from there it is the case of that place
       if (!slow()) return thoughts('in ' + at + side, moves.map(m => [m, []]), marks, lines);
-      return thoughts('in FRF', row(parts[1], [S.faces1.F]), thoughts('side', [[moves[0], [where, S.faces1[side], S.toSide]]], marks, lines, false), lines);
+      const same = known.has('case in FRF'); known.add('case in FRF');
+      return thoughts('in ' + at + side, [[moves[0], [where, S.faces1[side], S.toSide]], ...row(parts[1], [same && S.known1, S.faces1.F])], marks, lines);
     }
     if (moves.length === 1) return thoughts('in ' + at + side, [[moves[0], at === 'DF' ? [where, S.faces1.D, S.straight] : [where, S.fitsFront]]], marks, lines);
     return thoughts('in ' + at + side, row(moves, [where, S.faces1[side]]), marks, lines);

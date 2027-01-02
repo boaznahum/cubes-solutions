@@ -1,0 +1,43 @@
+// After a reload the app is where the reader was, also in the middle of a page (#223): the same page, as many turns made, the same cube; Next makes the others. As a phone does it: the page is dropped while it runs.
+//   NODE_PATH=$(npm root -g) node test/reload.cjs [live, or an address]
+// What is right comes from the same page played without a break: each turn, with the cube before it.
+const { open } = require('./site.cjs');
+(async () => {
+  const site = await open(process.argv[2]); let bad = 0; const ok = (is, what) => { console.log(`${is ? 'ok' : 'WRONG'}: ${what}`); if (!is) bad++; };
+  /** The page's own drawing tells what it shows and plays; nothing is drawn, so it is quick. turn: how long one takes. */
+  const watch = (p, turn = 60) => p.evaluate(async turn => {
+    const load = f => import(new URL('src/' + f, location.href.split(/[?#]/)[0]).href), { PACE } = await load('pace.js'), { Drawing: { prototype: D } } = await load('draw.js'), { CELLS } = await load('cube.js'), text = c => CELLS.map(id => c.colours[id]).join(''); window.played = [];
+    Object.assign(PACE, { sentence: 60, letter: 0, shortest: 60, beforeMoves: 60, outline: 60, outlineNamed: 60, arrow: 60, firstWords: 20, nextPage: 600000, turn, wholeTurn: turn });
+    if (!D.watched) { D.watched = true; const { play } = D; D.show = function (c, ...a) { if (this.canvas?.id !== 'lostCube') window.shown = text(c); this.last = [c, ...a]; }; D.play = function (c, m, ...a) { window.played.push([text(c), m.join()]); return play.call(this, c, m, ...a); }; }
+  }, turn);
+  const place = p => p.evaluate(() => { const [at, done] = decodeURIComponent(location.hash).split(';')[2].split('.'); return [+at, +done]; }), waits = p => p.waitForFunction(() => !document.getElementById('guide').hidden && !/^(Pause|השהיה|עצירה)/.test(document.getElementById('pause').title) && !document.getElementById('next').disabled, null, { timeout: 30000 });
+  const now = p => p.evaluate(() => { dispatchEvent(new Event('resize')); return window.shown; }), again = async p => { await p.reload(); await p.waitForSelector('#guide:not([hidden])'); await watch(p); const is = [...await place(p), await now(p)]; await quiet(p); return is; };
+  /** Where nothing is kept the voice is on again each time. */
+  const quiet = async p => { await p.waitForSelector('#guide:not([hidden])'); if (!await p.evaluate(() => document.getElementById('sound').classList.contains('muted'))) await p.click('#sound'); };
+  const begin = async (link, closed) => { const p = await site.page(); if (closed) { await p.addInitScript(() => { for (const f of ['getItem', 'setItem', 'removeItem']) Storage.prototype[f] = () => { throw new Error('not allowed'); }; }); await p.reload(); await p.waitForFunction(() => document.getElementById('choose').onclick); } else { await p.evaluate(() => localStorage.setItem('beginner-3x3-sound', JSON.stringify({ time: Date.now(), on: false }))); await p.reload(); await p.waitForFunction(() => document.getElementById('choose').onclick); } await watch(p); await p.evaluate(h => { location.hash = h; }, link); await quiet(p); return p; };
+  /** To the first page from here with so many turns. Returns its turns, each with the cube before it, and the cube at its end. */
+  const long = async (p, least) => { for (let k = 0; k < 40; k++) { await p.waitForFunction(() => /^#cube=/.test(location.hash)); await waits(p); const l = await p.evaluate(() => window.played), [at, n] = await place(p); if (n >= least && l.length === n) return { at, l, end: await now(p) }; await p.evaluate(() => { window.played = []; }); await p.click('#next'); await p.waitForFunction(at => +decodeURIComponent(location.hash).split(';')[2].split('.')[0] !== at, at); } throw new Error(`no page with ${least} turns`); };
+  /** The page again, and it is dropped after n of its turns. */
+  const dropped = async (p, n) => { await p.evaluate(() => { window.played = []; }); await p.click('#pause'); await p.waitForFunction(n => +decodeURIComponent(location.hash).split(';')[2].split('.')[1] === n, n, { polling: 5 }); return again(p); };
+  const job = async (name, link, least, part, closed) => { const p = await begin(link, closed); p.setDefaultTimeout(30000); try { await part(p, await long(p, least), (is, t) => ok(is, `${name}: ${t}`)); } catch (e) { ok(false, `${name}: ${e.message.split('\n')[0]}`); } ok(!p.errors.length, `${name}: no errors ${p.errors}`); await p.context().close(); };
+  const middle = async (p, { at, l, end }, say) => {
+    const [a, n, cube] = await dropped(p, 1); say(a === at && n >= 1 && n < l.length && cube === l[n][0], `the page is dropped after ${n} of ${l.length} turns: it waits there, with that cube`);
+    await p.click('#next'); await waits(p); const rest = await p.evaluate(() => window.played.map(([, m]) => m).join(' ')); say((await place(p)).join() === [at, l.length].join() && rest === l.slice(n).map(([, m]) => m).join(' ') && await now(p) === end, `Next makes the others: ${rest}`);
+    const [b, all, last] = await again(p); say(b === at && all === l.length && last === end, 'a reload at the end of the page stays there'); await p.click('#next'); await p.waitForFunction(at => +decodeURIComponent(location.hash).split(';')[2].split('.')[0] === at + 1, at); say(true, 'and Next goes to the next page');
+  };
+  await Promise.all([
+    job('Step 4', 'ready=c06&step=4&way=advanced', 3, middle), job('Step 6', 'ready=c06&step=6&way=advanced', 4, middle), job('nothing is kept', 'ready=c06&step=6&way=advanced', 3, middle, true),
+    job('the buttons', 'ready=c06&step=6&way=advanced', 3, async (p, { at, l, end }, say) => {
+      let [, n, cube] = await dropped(p, 1); await p.click('#pause'); await waits(p); say((await place(p)).join() === [at, l.length].join() && await now(p) === end, '"Go on" makes the other turns');
+      [, n, cube] = await dropped(p, 1); await p.click('#lang2'); await waits(p); say((await place(p))[0] === at && await now(p) === end, 'the other language goes on from there'); await p.click('#lang2'); await waits(p);
+      [, n, cube] = await dropped(p, 1); await p.click('#back'); await p.waitForFunction(at => +decodeURIComponent(location.hash).split(';')[2].split('.')[0] === at - 1, at); say(true, 'Back leads to the page before'); await waits(p); await p.click('#next'); await waits(p); if ((await place(p))[0] !== at) { await p.click('#next'); await waits(p); }
+      for (const named of [false, true]) {      // left with Home, and opened in "My cubes"; a cube with a name is kept in another list
+        if (named) await p.evaluate(() => { const r = JSON.parse(localStorage.getItem('beginner-3x3-recent')).list; localStorage.setItem('beginner-3x3-mine', JSON.stringify({ time: 1, list: [{ ...r[0], name: 'Mine' }] })); });
+        [, n, cube] = await dropped(p, 1); await p.click('#restart'); await p.click('#mine'); await p.evaluate(() => { window.shown = null; window.played = []; }); await p.locator('#mineList .pick').first().click(); await waits(p); const first = await p.evaluate(() => window.played[0]?.[0]); say((await place(p))[0] === at && first === cube, `"My cubes"${named ? ', with a name' : ''}: on from the same turn`);
+      }
+      // what an older version kept has no number: the end of the page, as before
+      await p.evaluate(() => { history.replaceState(null, '', decodeURIComponent(location.hash).replace(/^(#cube=[^;]*;[^;]*;\d+)\.\d+/, '$1')); }); const [a, , c] = await again(p); say(a === at && c === end, 'an address of an older version opens');
+    }),
+  ]);
+  await site.close(); process.exit(bad ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(1); });

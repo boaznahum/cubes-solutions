@@ -51,7 +51,7 @@ Voice: the script's `voice` line, or `--voice am_michael` to try another (see `v
 
 Two helpers: `python3 check_video.py X.mp4 sheet.png` checks the drawing and puts the whole video on one picture; `python3 pick_scramble.py 300` lists the scrambles with the shortest solves.
 
-The ideas behind the video, and how to use this for another cube: [`PRINCIPLES.md`](PRINCIPLES.md).
+The ideas behind the video, and how to use this for another cube: [`HOW-TO-MAKE-A-VIDEO.md`](../../../how-to-create-a-cube/HOW-TO-MAKE-A-VIDEO.md).
 
 ## Where the videos are
 
@@ -91,10 +91,14 @@ Not on the website yet.
 `python3 youtube.py OUTDIR` writes, for each part, one text file (title, description with links and chapters, tags, script)
 and the subtitles (`.srt`, upload "With timing"). `python3 youtube.py OUTDIR full` joins the nine videos into one, with
 its own text and subtitles. All the files are kept in Google Drive, `My-Videos-ai/Bandaged Cube/For YouTube`,
-one folder per video (names: `HOW-TO-MAKE-A-GUIDE.md`, section 8). The Drive connection takes files up to about 7 MB: the videos are copied on Boaz's computer.
+one folder per video (names: `how-to-create-a-cube/HOW-TO-MAKE-A-VIDEO.md`. The Drive connection takes files up to about 7 MB: the videos are copied on Boaz's computer.
 
 Every title-and-description file that goes to Drive also has a `TAGS` part (the words for YouTube's Tags box, with commas
 between them), and its name ends in `.txt` (Boaz, 2026-12-23). The scripts write it; the words are `VIDEO_TAGS` in `youtube.py`.
+
+**The title, description and tags of all eleven films are in [`youtube/`](youtube/)**, English and Hebrew (#264): `python3 youtube_texts.py` writes
+and checks them in seconds, without a video; `--check` only compares. The cubes of the step 2 films have their step 1 moves in `step2_film_cubes.txt`
+and `../step2_advanced_cubes.txt`: the 3x3 solver finds other moves when the 3x3 guide changes.
 
 **Hebrew needs four things for every video: subtitles, title, description and tags** (Boaz, 2026-12-23).
 `python3 youtube_he.py YTDIR OUTDIR` makes them all, one `.ytt` (subtitles) and one `.txt` per video, and an `.srt` with the same subtitles.

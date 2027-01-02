@@ -1,0 +1,132 @@
+# Part 2: step 1, slowly. Edit, then run:  python3 make.py part2-step1.txt --check
+# The same solve as the story's (solve.txt, line 1), then the other cases, each on the cube of the guide's picture.
+# All commands: README.md
+
+speed 1.1
+
+title How we write the turns
+show solved
+text First, how we write the turns.|The side towards you is the front.
+wait 1
+text U is the layer on top, a quarter turn clockwise,|seen from above. U with a mark is the other way.
+demo U U'
+text D is the layer at the bottom,|clockwise, seen from below.
+demo D D'
+text E is the middle layer.|It turns the same way as D.
+demo E E'
+text R2 is the right side, half a turn.|F2 is the front side, half a turn.
+demo R2 R2
+demo F2 F2
+text y turns the whole cube:|the right side comes to the front.
+demo y y'
+text z2 turns the whole cube over, sideways.|The front stays in front.
+demo z2 z2
+
+title Step 1: white on top
+show solve
+text Step 1, slowly.|This is the cube of our story.
+wait 1
+text Goal: four whites on top. The colours of the sides|and the middle layer don't matter yet, so they are grey.
+goal 1 5
+picture off
+during shadows bottom
+text The bottom, which we can't see,|floats below the cube.
+wait 1
+text Count the whites on top.|There are two, side by side.
+outline UFL:U UBL:U
+wait 1
+text Turn the whole cube until they are on the left.|Here they are there already.
+outline UFL:U UBL:U
+wait 1
+
+title Two side by side, below across
+text Now look at the two whites at the bottom.|They are across from each other.
+outline DFR:D DBL:D
+wait 1
+text One of them is on the right, whichever way the bottom is turned.|R2 brings it to the top.
+outline DFR:D
+do R2
+text Count again: three whites on top.
+outline UFL:U UBL:U UBR:U
+wait 1
+
+title Three whites on top
+text Hold the cube so that the yellow one on top|is at the front right.
+outline UFR:U
+wait 1
+text Turn the bottom until its white|is at the front left.
+outline DBL:D
+do D
+text Now R2 D R2.|The white from the bottom goes up, to the back right.
+outline DFL:D
+do R2 D R2
+text Four whites on top: step 1 is done.
+outline UFL:U UFR:U UBR:U UBL:U
+wait 1
+same solve_step1
+text Your cube can begin in another way.|Here are the other cases.
+wait 1
+
+title Fewer than two whites on top
+show picture over 1
+text Another cube. Only one white is on top,|so the other three are at the bottom.
+marks over 1
+wait 1
+text Turn the whole cube over.
+do z2
+text Now there are three on top, and you know that case.
+wait 1.5
+
+title Two side by side, and below too
+show picture two-1 1
+text Another cube. Two whites on top, on the left.|The two at the bottom are side by side too.
+outline UFL:U UBL:U DFL:D DFR:D
+wait 1
+text Turn the bottom until they are on the right.
+outline DFL:D DFR:D
+do D
+text R2 takes both up.
+marks two-1 2
+wait 1
+do R2
+text Four whites on top. Done in one go.
+wait 1.5
+
+title Two across, below side by side
+show picture two-3 1
+text Another cube. The two on top are across from each other.|You can hold it any way.
+outline UFR:U UBL:U
+wait 1
+text At the bottom they are side by side.|Turn the bottom until they are on the right.
+outline DFL:D DFR:D
+do D
+text Then R2.|Two whites go up, and one goes down.
+marks two-3 2
+wait 1
+do R2
+text Three on top. You know that case.
+wait 1.5
+
+title Two across, and below too
+show picture two-4 1
+text Another cube. Two across from each other on top,|and two across at the bottom.
+marks two-4 1
+wait 1
+text Turn the bottom until each white|is right below a white. Don't leave this out.
+outline DFL:D DBR:D
+do D
+text Without it, R2 can give the same case again.
+marks two-4 2
+wait 1
+text Now R2.
+do R2
+text Two side by side, on top and at the bottom.|You know that case too.
+wait 1.5
+
+title Step 1 is done
+show solve_step1
+text This is our cube again.|White is on top, and yellow is at the bottom by itself.
+wait 1
+shadows off
+text Next, step 2: the corners in order.
+wait 5

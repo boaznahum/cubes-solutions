@@ -84,7 +84,7 @@ The numbers below are older. They let `model.py`'s own search functions do step 
 - `guides/bandaged-5x5/algs.py`: `algs.json` lists every case on the page with an id and a secret id (a hash of step, id and moves); the page carries `data-alg="id:secret"`. `python3 algs.py` before each push that adds or changes a sequence.
 - `guides/bandaged-5x5/solve_test.py`: follows the page on random cubes. Steps 1 and 3: the 3x3 beginner solver with two-layer turns; 2, 4, 5a, 5b: `model.py`'s page-rule functions; 5c and 5d: any of the page's cases (from `algs.json`), in any hold, each one bringing the step closer. Every turn is checked against the long tiles.
 - A real scramble = `solve_test.make("full", seed, i)` (120 random turns the tiles allow). Seeds 1 to 4, cubes 0 to 999.
-- GitHub Action `.github/workflows/bandaged-5x5.yml`: on each push to the folder, `algs.py check`, `model.py`, 10 + 100 cubes; every night 1000 + 5000.
+- The GitHub Action that ran these was removed on 29 December 2026: run them by hand.
 
 ## Whole guide, end to end
 

@@ -1,10 +1,11 @@
 // The language of the page. The code keeps its English texts; T() turns one into Hebrew when it is shown. The sentences of the guiding are in he.js.
 import { he } from './he.js';
+import { CALLED, calledHe } from '../../shared/photos.js';
 export const page = { lang: 'en' };
 const M = { white: 'לבן', yellow: 'צהוב', blue: 'כחול', red: 'אדום', green: 'ירוק', orange: 'כתום' }, ltr = t => `\u2066${t}\u2069`;
 const UI = {
   // the first screen
-  'Skewb: guided': 'סקיוב: פתרון מודרך', '← The guide': '→ המדריך', "I'm lost": 'התבלבלתי', 'Start again': 'מההתחלה', 'New Skewb': 'סקיוב חדש',
+  'Skewb: guided': 'סקיוב: פתרון מודרך', '← The guide': '→ המדריך', "I'm lost": 'התבלבלתי', 'Start again': 'מההתחלה', 'Home': 'דף הבית',
   'Free, nothing to install, no sign-up. Your photos stay on your phone. This is a plain web page on GitHub, and everyone can read': 'בחינם, בלי התקנה ובלי הרשמה. התמונות נשארות בטלפון שלכם. זה דף אינטרנט פשוט ב-GitHub, וכל אחד יכול לקרוא', 'its code': 'את הקוד שלו',
   'My Skewbs': 'הסקיובים שלי', 'Tap a Skewb to go on with it. The last five stay here, and all those with a name.': 'לחצו על סקיוב כדי להמשיך איתו. חמשת האחרונים נשמרים כאן, וגם כל אלה שיש להם שם.',
   'No Skewbs yet. A Skewb that you start is kept here, and you can give it a name.': 'אין עדיין סקיובים. סקיוב שמתחילים לפתור נשמר כאן, ואפשר לתת לו שם.',
@@ -22,8 +23,7 @@ const UI = {
   'Take six photos, one of each face, in any order and any way round. Then the app shows you each move.': 'צלמו שש תמונות, אחת של כל פאה, בכל סדר ובכל כיוון. אחר כך האפליקציה מראה לכם כל מהלך.', "Hold the phone straight above each face, and don't turn anything between the photos.": 'החזיקו את הטלפון ישר מעל כל פאה, ואל תסובבו כלום בין התמונות.',
   'Camera': 'מצלמה', 'Gallery': 'גלריה', 'Take a photo': 'לצלם', 'Add photos': 'הוספת תמונות', 'Waiting for your photos…': 'מחכים לתמונות שלכם…', 'Analyzing your Skewb…': 'בודקים את הסקיוב שלכם…', 'Save': 'שמירה', 'Saved': 'נשמר', 'Change the name': 'שינוי השם',
   'Put the four dots on the corners of the face': 'שימו את ארבע הנקודות על פינות הפאה', 'Remove photo': 'להסיר את התמונה', 'Done': 'סיימתי', 'Tap: show the corners': 'לחצו: סמנו את הפינות', 'Take it again': 'צלמו שוב', 'Found': 'נמצאה', 'The same face': 'אותה פאה',
-  'The two red photos show the same face. Remove one of them and add the face that is missing.': 'שתי התמונות האדומות מראות את אותה פאה. הסירו אחת מהן והוסיפו את הפאה שחסרה.',
-  'Tap the red photos and show me the corners.': 'לחצו על התמונות האדומות וסמנו את הפינות.', 'There are more than six photos. Tap the extra ones and remove them.': 'יש יותר משש תמונות. לחצו על המיותרות והסירו אותן.',
+  'There are more than six photos. Remove the extra ones with the trash icon.': 'יש יותר משש תמונות. הסירו את המיותרות עם סמל הפח.',
   'Which one is your Skewb?': 'איזה מהם הסקיוב שלכם?', 'Hold your Skewb with the white centre at the bottom. Which one is yours?': 'החזיקו את הסקיוב כשהמרכז הלבן למטה. איזה מהם שלכם?', 'the white centre at the bottom': 'המרכז הלבן למטה',
   'Is this your Skewb?': 'זה הסקיוב שלכם?', 'Hold it with': 'החזיקו אותו כאשר', ', and compare. Is a field wrong? Tap it.': ', והשוו. יש שדה לא נכון? לחצו עליו.', 'Yes, start': 'כן, להתחיל', 'The right colour': 'הצבע הנכון', 'Your Skewb from the front and right, the hidden faces next to it': 'הסקיוב שלכם מקדימה ומימין, והפאות הנסתרות לידו',
   'The fields with a pink frame were hard to read. Compare them well.': 'היה קשה לקרוא את השדות עם המסגרת הוורודה. השוו אותם היטב.', 'Are several fields different? The light may be the reason: take the photos again, all in the same light.': 'כמה שדות שונים? אולי האור הוא הסיבה: צלמו שוב את כל התמונות, באותו אור.',
@@ -38,12 +38,11 @@ const UI = {
   // lost
   'Does your Skewb look like this?': 'הסקיוב שלכם נראה כך?', 'No, go one turn back': 'לא, סיבוב אחד אחורה', 'Yes, go on from here': 'כן, להמשיך מכאן', 'You know which turn went wrong? Undo it on your Skewb, then compare again.': 'אתם יודעים איזה סיבוב השתבש? בטלו אותו בסקיוב, והשוו שוב.', 'Nothing fits: take new photos': 'שום דבר לא מתאים: לצלם שוב',
   // the guiding
-  'Slow': 'לאט', 'Normal': 'רגיל', 'Fast': 'מהר', 'How fast': 'כמה מהר',
   'Beginner': 'מתחילים', 'Advanced': 'מתקדמים', 'Pause': 'עצירה', 'Go on': 'להמשיך', 'Repeat': 'שוב', 'Next': 'הבא', 'Fast forward': 'קדימה מהר', 'Turn the voice off': 'לכבות את הקול', 'Turn the voice on': 'להפעיל את הקול',
   'White face': 'הפאה הלבנה', 'Yellow corners': 'הפינות הצהובות', 'Yellow centre': 'המרכז הצהוב', 'Last centres': 'המרכזים האחרונים',
   'Your Skewb': 'הסקיוב שלכם', 'The Skewb you chose': 'הסקיוב שבחרתם', 'The scrambled Skewb': 'הסקיוב המעורבב', 'The next corner': 'הפינה הבאה', 'Two with yellow on top': 'שתיים עם צהוב למעלה', 'No yellow on top': 'אין צהוב למעלה', 'The yellow centre': 'המרכז הצהוב', 'One matches': 'אחד מתאים', 'None matches': 'אף אחד לא מתאים',
-  'Turn half round': 'חצי סיבוב', 'Lay it on its side': 'להשכיב על הצד', 'Stand it up': 'להעמיד', 'Solved!': 'פתור!', 'No answer': 'אין תשובה',
-  'The voice is loading …': 'הקול נטען…', 'Press Next to go on.': 'לחצו על הבא כדי להמשיך.', 'Your Skewb must look like this now.': 'עכשיו הסקיוב שלכם צריך להיראות כך.', 'Your Skewb must look like this, or press New Skewb.': 'הסקיוב שלכם צריך להיראות כך, או לחצו על סקיוב חדש.',
+  'Turn left': 'לסובב שמאלה', 'Turn half round': 'חצי סיבוב', 'Lay it on its side': 'להשכיב על הצד', 'Stand it up': 'להעמיד', 'Solved!': 'פתור!', 'No answer': 'אין תשובה',
+  'The voice is loading …': 'הקול נטען…', 'Press Next to go on.': 'לחצו על הבא כדי להמשיך.', 'This is an example.': 'זו דוגמה.', 'Your Skewb must look like this now.': 'עכשיו הסקיוב שלכם צריך להיראות כך.', 'Your Skewb must look like this, or press Home.': 'הסקיוב שלכם צריך להיראות כך, או לחצו על דף הבית.',
   'Advanced starts after these moves.': 'עוברים למתקדמים אחרי המהלכים האלה.', 'Beginner starts after these moves.': 'עוברים למתחילים אחרי המהלכים האלה.', 'Advanced starts after this corner.': 'עוברים למתקדמים אחרי הפינה הזאת.', 'Beginner starts after this corner.': 'עוברים למתחילים אחרי הפינה הזאת.',
   'Skip to the solved Skewb': 'לדלג לסקיוב הפתור', 'Back to the start of the step. Twice: the previous step': 'חזרה לתחילת השלב. פעמיים: לשלב הקודם',
   'The guide has changed. This page may not follow it yet.': 'המדריך השתנה. ייתכן שהדף עוד לא מתאים לו.', 'The guide could not be read. Check your connection and open the page again.': 'אי אפשר לקרוא את המדריך. בדקו את החיבור ופתחו את הדף שוב.', 'The Skewbs could not be loaded. Check your connection and try again.': 'אי אפשר לטעון את הסקיובים. בדקו את החיבור ונסו שוב.',
@@ -74,7 +73,9 @@ const LIKE = [
   [/^(?:Now|(\d+) turns? back)(?:, just after ([^,]+?)|(, the Skewb you started with))?\.$/, (_, n, move, first) => `${n ? `${turns(n)} אחורה` : 'עכשיו'}${move ? `, מיד אחרי ${WHOLE[move] || SAID[move] && `${SAID[move]} (${ltr(move)})` || move}` : first ? ', הסקיוב שהתחלתם איתו' : ''}.`],
   [/^(\d) more to go\.$/, (_, n) => (n === '1' ? 'חסרה עוד תמונה אחת.' : `חסרות עוד ${n} תמונות.`)], [/^Reading photo (\d+) of (\d+)…$/, (_, a, b) => `קוראים תמונה ${a} מתוך ${b}…`],
   [/^Photo (\d+): (.*)$/, (_, n, t) => `תמונה ${n}: ${T(t)}`], [/^Skewb (\d+)$/, (_, n) => `סקיוב ${n}`], [/^(.*): this browser can't open the photo\. Use a JPG or PNG\.$/, (_, name) => `${ltr(name)}: הדפדפן לא יכול לפתוח את התמונה. השתמשו ב-JPG או PNG.`],
-  [/^The six photos don't fit together\.( The red ones.*?again\.)? Look.*$/, (_, red) => `שש התמונות לא מתאימות זו לזו.${red ? ' האדומות מתאימות הכי פחות: לחצו עליהן, הסירו אותן וצלמו שוב.' : ''} בדקו שמנורה או חלון לא משתקפים בפאה, ושלא סובבתם כלום בין התמונות.`],
+  [new RegExp(`^Tap ${CALLED} and show me the corners\\.$`), (_, l) => `לחצו על ${calledHe(l)} וסמנו את הפינות.`], [/^Remove photo (\d+)$/, (_, n) => `להסיר את תמונה ${n}`],
+  [new RegExp(`^${CALLED} show the same face\\. Remove one of them and add the face that is missing\\.$`), (_, l) => `${calledHe(l)} מראות את אותה פאה. הסירו אחת מהן והוסיפו את הפאה שחסרה.`],
+  [new RegExp(`^The six photos don't fit together\\.(?: ${CALLED} fits? least.*?again\\.)? Look.*$`), (_, l) => `שש התמונות לא מתאימות זו לזו.${l ? ` ${calledHe(l)} ${/and/.test(l) ? 'מתאימות הכי פחות: הסירו אותן וצלמו אותן שוב' : 'מתאימה הכי פחות: הסירו אותה וצלמו אותה שוב'}.` : ''} בדקו שמנורה או חלון לא משתקפים בפאה, ושלא סובבתם כלום בין התמונות.`],
 ];
 const WHOLE = { 'the turn to the left': 'הסיבוב שמאלה', 'the turn to the right': 'הסיבוב ימינה', 'half round': 'חצי הסיבוב', 'it was laid on its side': 'שהשכבתם אותו על הצד' };
 /** A text of the page in its language. A text without a Hebrew one stays English: test/hebrew.mjs finds it. */

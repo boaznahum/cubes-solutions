@@ -11,6 +11,7 @@
 <!-- Made by tools/2x2/bw_sheet.py: change that, not this page. -->
 <style>
   .bw { --u: 1px; }
+  .bw .title .logo { margin: 4px 0 0; background: none; }
   .bw h1 small { font-size: .6em; font-weight: 600; }
   .bw section { border-top: 2px solid currentColor; margin-top: 12px; padding-top: 5px; line-height: 1.45; }
   .bw h2 { display: inline; margin: 0 5px 0 0; padding: 0; border: 0; font-size: 1.05rem; }
@@ -30,7 +31,7 @@
     .bw .duo { --u: .15mm; }
     .bw .row { display: flex; } .bw .row.five { --u: .126mm; gap: .5mm; flex-wrap: nowrap; justify-content: space-between; }
     .bw .row.five figure p { font-size: 7.6pt; } .bw .row.five .mv code { font-size: 8.4pt; }
-    body.cheat .bw h1 { font-size: 12.5pt; margin: 0 0 1mm; }
+    body.cheat .bw h1 { font-size: 12.5pt; } body.cheat .bw .title { margin: 0 0 1mm; } body.cheat .bw .title .logo { margin: 0; }
     .bw > p, .bw .say { font-size: 8.8pt; line-height: 1.28; } .bw > p { margin: 0 0 1mm; }
     .bw section { margin-top: 1.8mm; padding-top: .6mm; border-top-width: 1pt; }
     .bw h2 { font-size: 10pt; }
@@ -45,35 +46,35 @@
 <body class="cheat phone-fit">
 <main class="bw">
   <div class="crumb"><a href="./">← 2x2 beginner's method guide</a><button type="button" class="print-btn" onclick="window.print()">Print</button><a class="print-btn" href="cheat-sheet.html">In colour</a></div>
-  <h1>2x2 beginner's method <small>Letters are colours. Grey doesn't matter. <span class="key"></span> it goes here.</small></h1>
+  <div class="title"><img class="logo" src="../assets/logo/logo-round-gray-96.png" width="30" height="30" alt=""><h1>2x2 beginner's method <small>Letters are colours. Grey doesn't matter. <span class="key"></span> it goes here.</small></h1></div>
   <p><code>U D R L F B</code>: that face a quarter turn clockwise, looking straight at it. <code>'</code>: the other way. <code>2</code>: half a turn. <code>y</code>: the whole cube like <code>U</code> (right face to the front). <code>x2</code>: turn the cube over.</p>
   <section>
     <h2>1. The first layer, the white one</h2><p class="say">White on top. Any white corner at the top front left is the first. <strong>Next: the other corner with white and its front colour</strong> (here blue). It goes beside it. <code>D</code> until it is below its place. On top, wrong: <code>y</code> until it is at the top front right, take it down, turn the cube back. After each corner <code>y</code>.</p>
-    <div class="row"><figure><p>White in front</p><p class="mv"><code>D' R' D R</code></p><img src="img/bw/corner-front.svg?v=1227h" style="--w:181" alt="White in front. D' R' D R"></figure>
-<figure><p>White on the right</p><p class="mv"><code>D F D' F'</code></p><img src="img/bw/corner-right.svg?v=1227h" style="--w:181" alt="White on the right. D F D' F'"></figure>
-<figure><p>White down: turn it first</p><p class="mv"><code>R' D2 R D</code></p><img src="img/bw/corner-down.svg?v=1227h" style="--w:181" alt="White down: turn it first. R' D2 R D"></figure>
-<figure><p>On top, wrong: take it down</p><p class="mv"><code>R' D' R</code></p><img src="img/bw/corner-stuck.svg?v=1227h" style="--w:181" alt="On top, wrong: take it down. R' D' R"></figure></div>
+    <div class="row"><figure><p>White in front</p><p class="mv"><code>D' R' D R</code></p><img src="img/bw/corner-front.svg?v=0102a" style="--w:181" alt="White in front. D' R' D R"></figure>
+<figure><p>White on the right</p><p class="mv"><code>D F D' F'</code></p><img src="img/bw/corner-right.svg?v=0102a" style="--w:181" alt="White on the right. D F D' F'"></figure>
+<figure><p>White down: turn it first</p><p class="mv"><code>R' D2 R D</code></p><img src="img/bw/corner-down.svg?v=0102a" style="--w:181" alt="White down: turn it first. R' D2 R D"></figure>
+<figure><p>On top, wrong: take it down</p><p class="mv"><code>R' D' R</code></p><img src="img/bw/corner-stuck.svg?v=0102a" style="--w:181" alt="On top, wrong: take it down. R' D' R"></figure></div>
   </section>
   <section>
-    <h2>2. Yellow corners to their places</h2><p class="say"><code>x2</code>: yellow on top. <strong>In its place: without Y and W, the same two letters as the corner below it.</strong> <code>U</code> until one is in its place, <code>y</code> until it is at the top front right; from here don't turn the whole cube. <strong>Count the other three.</strong> All: step 3. None: once or twice. Only one, any of them (parity): that sequence, then count the three again: all or none.</p>
-    <div class="row five"><figure><p>In its place:<br>R B, R B</p><img src="img/bw/in-place.svg?v=1227h" style="--w:181" alt="In its place, although turned: red and blue on both corners"></figure>
-<figure><p>Not in its place:<br>R G, R B</p><img src="img/bw/not-in-place.svg?v=1227h" style="--w:181" alt="Not in its place: red and green above red and blue"></figure>
-<figure><p>None, this way<br>round: once</p><p class="mv"><code>U R U' L'<br>U R' U' L</code></p><img src="img/bw/cycle-once.svg?v=1227h" style="--w:372" alt="None of the other three: they go anticlockwise. U R U' L' U R' U' L"></figure>
-<figure><p>None, the other way<br>round: twice</p><p class="mv"><code>(U R U' L'<br>U R' U' L) ×2</code></p><img src="img/bw/cycle-twice.svg?v=1227h" style="--w:372" alt="The others go clockwise: the same sequence twice"></figure>
-<figure><p>Only one: parity.<br>Then count again</p><p class="mv"><code>U R U' L'<br>U R' U' L U2<br>U R U' L'<br>U R' U' L U'</code></p><img src="img/bw/parity.svg?v=1227h" style="--w:372" alt="Only one of the other three is in its place: parity. The two at the left are swapped. U R U' L' U R' U' L U2 U R U' L' U R' U' L U'"></figure></div>
+    <h2>2. Yellow corners to their places</h2><p class="say"><code>x2</code>: yellow on top. <strong>In its place: without Y and W, the same two letters as the corner below it.</strong> <code>U</code> until one is in its place, <code>y</code> until it is at the top front right; from here don't turn the whole cube. <strong>Count the other three.</strong> All: step 3. None: which corner belongs at the front left? The number where it is now says how many times. Only one, any of them (parity): that sequence, then count the three again: all or none.</p>
+    <div class="row five"><figure><p>In its place:<br>R B, R B</p><img src="img/bw/in-place.svg?v=0102a" style="--w:181" alt="In its place, although turned: red and blue on both corners"></figure>
+<figure><p>Not in its place:<br>R G, R B</p><img src="img/bw/not-in-place.svg?v=0102a" style="--w:181" alt="Not in its place: red and green above red and blue"></figure>
+<figure><p>None: the number where the<br>front left corner is now</p><p class="mv"><code>U R U' L'<br>U R' U' L</code></p><img src="img/bw/times-round.svg?v=0102a" style="--w:181" alt="None of the other three. How many times, for the corner that belongs at the front left: there 0, at the back left 1, at the back right 2. U R U' L' U R' U' L"></figure>
+<figure><p>Only one: parity.<br>Then count again</p><p class="mv"><code>U R U' L'<br>U R' U' L U2<br>U R U' L'<br>U R' U' L U'</code></p><img src="img/bw/parity.svg?v=0102a" style="--w:372" alt="Only one of the other three is in its place: parity. The two at the left are swapped. U R U' L' U R' U' L U2 U R U' L' U R' U' L U'"></figure></div>
   </section>
   <div class="duo">
   <section>
-    <h2>3. Orient the yellow corners</h2><p class="say">Don't turn the whole cube. <code>U'</code> until a corner with yellow not on top is at the top front right. After it <code>U'</code> to the next one. The first layer looks broken until the last corner. At the end <code>U</code> until the sides match.</p>
-    <div class="row"><figure><p>Yellow on the right: once</p><p class="mv"><code>(R' D' R D) ×2</code></p><img src="img/bw/twist-right.svg?v=1227h" style="--w:181" alt="Yellow on the right. (R' D' R D) x2"></figure>
-<figure><p>Yellow in front: twice</p><p class="mv"><code>(R' D' R D) ×2, twice</code></p><img src="img/bw/twist-front.svg?v=1227h" style="--w:181" alt="Yellow in front. (R' D' R D) x2, twice"></figure></div>
+    <h2>3. Orient the yellow corners</h2><p class="say">Don't turn the whole cube. <code>U'</code> until a corner with yellow not on top is at the top front right. The number where its yellow is says how many times. After it <code>U'</code> to the next one. The first layer looks broken until the last corner. At the end <code>U</code> until the sides match.</p>
+    <div class="row"><figure><p>The number where its yellow is</p><p class="mv"><code>(R' D' R D) ×2</code></p><img src="img/bw/times-twist.svg?v=0102a" style="--w:181" alt="How many times: yellow on top 0, on the right 1, in front 2. (R' D' R D) x2"></figure></div>
   </section>
   <section>
     <h2>Advanced: swap two corners</h2><p class="say">If you like, in place of the sequences in step 2: <code>U</code> until two side by side are in their places, and hold them at the back. Never two side by side or all four: once, then <code>U</code> again.</p>
-    <div class="row" style="display:flex"><figure><p>The two in front change places</p><p class="mv"><code>R' F R' B2 R F' R' B2 R2 U'</code></p><img src="img/bw/swap.svg?v=1227h" style="--w:372" alt="Two in their places at the back, the two in front change places. R' F R' B2 R F' R' B2 R2 U'"></figure></div>
+    <div class="row" style="display:flex"><figure><p>The two in front change places</p><p class="mv"><code>R' F R' B2 R F' R' B2 R2 U'</code></p><img src="img/bw/swap.svg?v=0102a" style="--w:372" alt="Two in their places at the back, the two in front change places. R' F R' B2 R F' R' B2 R2 U'"></figure></div>
   </section>
   </div>
+  <p class="contact">Comments, fixes or ideas? <a href="mailto:boaznahumcubes@gmail.com">boaznahumcubes@gmail.com</a></p>
 </main>
 <script src="../assets/zoom.js" defer></script>
+<script src="../assets/logo.js" defer></script>
 </body>
 </html>

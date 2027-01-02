@@ -18,6 +18,7 @@ open(menu, "w", encoding="utf-8").write(s.replace("APPS, '../'", "APPS, '" + SIT
 for f in ("app.css", "cubes.json"):
     shutil.copy(os.path.join(APP, f), OUT)
 shutil.copy(os.path.join(GUIDES, "assets/style.css"), os.path.join(OUT, "style.css"))
+shutil.copy(os.path.join(GUIDES, "assets/logo/logo-round-96.png"), os.path.join(OUT, "logo.png"))
 html = open(os.path.join(GUIDES, "bandaged-5x5/index.html"), encoding="utf-8").read()
 end = html.index('<h2 id="step6">')
 open(os.path.join(OUT, "guide-index.html.txt"), "w", encoding="utf-8").write(html[html.index('<h2 id="step2">'):end] + '<h2 id="step6">')
@@ -36,7 +37,7 @@ def change(name, pairs):
 
 change("src/app.js", [("../beginner-3x3/index.html", "3x3.html"), ("fetch('../../guides/bandaged-5x5/' + name", "fetch('guide-' + name + '.txt'"), ("../../guides/", SITE)])
 change("index.html", [('<link rel="icon" href="../../guides/bandaged-5x5/img/icon.svg" type="image/svg+xml">\n', '<meta name="claude:search" content="A phone page that reads a bandaged 5x5 cube from six photos and guides the reader through step 2 of its guide, move by move, with a drawn cube, a voice and subtitles.">\n'),
-                      ("../../guides/assets/style.css", "style.css")])
+                      ("../../guides/assets/style.css", "style.css"), ("../../guides/assets/logo/logo-round-96.png", "logo.png")])
 # the private page is served whole, one version at a time: no loader that asks for the newest files
 page = os.path.join(OUT, "index.html")
 text = open(page, encoding="utf-8").read()

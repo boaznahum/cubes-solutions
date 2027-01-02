@@ -3,6 +3,7 @@
 token"; "the process that start tree should be the same, graphic").
 
     python3 tools/sessions-watcher/tree.py up all             a start begins (a cube, or "all"); draws it
+    python3 tools/sessions-watcher/tree.py up 3x3 app          only the app and its QA
     python3 tools/sessions-watcher/tree.py down bandaged      a shut-down begins: who is in it now; draws it
     python3 tools/sessions-watcher/tree.py                    draws it
     python3 tools/sessions-watcher/tree.py wait               in the background: ends, with the tree, when it changes
@@ -20,7 +21,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 REF = "origin/claude/step2-video-inbox"
-CUBES = ["2x2", "3x3", "bandaged", "skewb", "polaris"]
+CUBES = ["2x2", "3x3", "bandaged", "bandaged-3x3-tiles", "skewb", "polaris"]
 
 
 def git(*args):
@@ -50,11 +51,11 @@ def got_since(name, start):
 
 def members_of(kind, what, now):
     cubes = CUBES if what == "all" else [what]
-    wanted = [f"{c}-{job}" for c in cubes for job in ("qa", "guide", "app", "video")]
+    wanted = [f"{c}-{job}" for c in cubes for job in ("qa", "guide", "app", "video", "auditor")]
     if what == "all":
-        wanted = ["manager", "infra"] + wanted
-    if kind == "up":
-        return [n for n in wanted if n in now]
+        wanted = ["manager", "infra", "designer"] + wanted
+    if kind == "up":      # an auditor is opened only when Boaz asks, never with the tree
+        return [n for n in wanted if n in now and not n.endswith("-auditor")]
     return [n for n in wanted if n in now and open_(now[n])]
 
 
@@ -64,7 +65,7 @@ def draw(run):
 
     def children(name):
         if name == "manager":
-            return [m for m in members if m == "infra" or m.endswith("-qa")]
+            return [m for m in members if m in ("infra", "designer") or m.endswith("-qa")]
         if name.endswith("-qa"):
             return [m for m in members if m.startswith(name[:-2]) and m != name]
         return []
@@ -92,7 +93,7 @@ def draw(run):
     lines = []
 
     def node(name, prefix, branch, below):
-        lines.append(f"{prefix + branch + name:<24}{state(name)}")
+        lines.append(f"{prefix + branch + name:<36} {state(name)}")
         kids = children(name)
         for i, kid in enumerate(kids):
             last = i == len(kids) - 1
@@ -112,7 +113,12 @@ def main():
     if "kind" in runs:                             # a file of the older form: one tree only
         runs = {}
     if command in ("up", "down"):
-        runs[args[0]] = {"kind": command, "members": members_of(command, args[0], roles()),
+        extra = [f"{args[0]}-{job}" for job in args[1:] if job == "auditor"]      # "up polaris auditor": only when Boaz asks
+        only = [f"{args[0]}-{job}" for job in ("qa", *args[1:]) if job != "auditor"]
+        members = members_of(command, args[0], roles())
+        if command == "up" and len(only) > 1:          # "up 3x3 app": the app and its QA, nothing more
+            members = [n for n in members if n in only]
+        runs[args[0]] = {"kind": command, "members": members + extra,
                          "start": int(time.time()), "got": [], "note": {}}
     for run in runs.values():
         if command == "got":

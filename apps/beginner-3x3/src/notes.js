@@ -1,5 +1,32 @@
 // What the menu says about this app (../../shared/menu.js, #141). A new version gets one line here, the newest first: what the reader gets, so short that it stays one line on a 320 px phone.
 export const NOTES = [      // [version, English, Hebrew]
+  ['1.51', 'Small improvements inside', 'שיפורים קטנים מבפנים'],
+  ['1.50', 'Beginner: one yellow cross row', 'מתחילים: רצף אחד לצלב הצהוב'],
+  ['1.49', 'Yellow cross: true arrows', 'צלב צהוב: חצים נכונים'],
+  ['1.48', 'Icons at the top; a gear', 'סמלים למעלה; גלגל שיניים'],
+  ['1.47', 'A click when a layer turns', 'צליל כששכבה מסתובבת'],
+  ['1.46', 'Small improvements inside', 'שיפורים קטנים מבפנים'],
+  ['1.45', 'A Tutorial; small signs', 'הדרכה; סימנים קטנים'],
+  ['1.44', 'Small improvements inside', 'שיפורים קטנים מבפנים'],
+  ['1.43', 'A larger cube', 'קובייה גדולה יותר'],
+  ['1.42', 'A list of the moves; more arrows', 'רשימת הסיבובים; עוד חצים'],
+  ['1.41', 'Back on each page; sideways', 'חזרה בכל דף; טלפון שוכב'],
+  ['1.40', 'A reload keeps your place', 'טעינה מחדש שומרת את המקום'],
+  ['1.39', 'A fourth speed: "Quick"', 'מהירות רביעית: "זריז"'],
+  ['1.38', 'Photos: a shiny cube is read too', 'מזהה גם קובייה מבריקה'],
+  ['1.37', 'New: "?", how to use the app', 'חדש: "?", איך משתמשים'],
+  ['1.36', '"Back" at the top, by "Home"', '"חזרה" למעלה, ליד "דף הבית"'],
+  ['1.35', 'Home; pauses when you leave', 'דף הבית; עוצר כשיוצאים'],
+  ['1.34', 'Small improvements inside', 'שיפורים קטנים מבפנים'],
+  ['1.33', 'Small improvements inside', 'שיפורים קטנים מבפנים'],
+  ['1.32', 'The new logo', 'הלוגו החדש'],
+  ['1.31', 'Small improvements inside', 'שיפורים קטנים מבפנים'],
+  ['1.30', 'Auto, and speed for the voice', 'אוטומטי, ומהירות גם לקול'],
+  ['1.29', 'Small improvements inside', 'שיפורים קטנים מבפנים'],
+  ['1.28', 'If the voice hangs, Next works', 'הקול נתקע? אפשר להמשיך'],
+  ['1.27', 'Photos: a number and a trash', 'לכל תמונה מספר ופח'],
+  ['1.26', 'Small improvements inside', 'שיפורים קטנים מבפנים'],
+  ['1.25', 'New email: write to me', 'מייל חדש: כתבו לי'],
   ['1.24', 'Small repairs', 'תיקונים קטנים'],
   ['1.23', 'The named outline flashes', 'המסגרת מהבהבת כשמדברים עליה'],
   ['1.22', 'My cubes: Back is at the top', 'הקוביות שלי: "חזרה" למעלה'],
@@ -27,6 +54,7 @@ export const NOTES = [      // [version, English, Hebrew]
   ['1.0', 'From photos to a solved cube', 'מתמונות עד קובייה פתורה'],
 ];
 export const ABOUT = {
+  help: true,      // the "?" beside the menu (#226); lines for this app alone: ../../shared/help.js
   guide: '../../guides/beginner-3x3/', code: 'https://github.com/boaznahum/cubes-solutions/tree/main/apps/beginner-3x3',
   does: { en: 'Photograph your 3x3, and the app guides you to a solved cube, move by move, with voice and pictures.', he: 'מצלמים את הקובייה, והאפליקציה מובילה אתכם מהלך אחר מהלך עד קובייה פתורה, עם קול ותמונות.' },
 };

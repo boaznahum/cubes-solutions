@@ -71,6 +71,7 @@ f1130c90a9.m4a	Now the red and green edge, highlighted in pink.	Now the red and 
 a428e8d48e.m4a	Its place, highlighted in cyan, is at the top, in front, on the right.	Its place, highlighted in cyan, is at the top, in front, on the right.
 2bf31fda1c.m4a	Good, it is in its place.	Good, it is in its place.
 89a2a60824.m4a	Now do the moves.	Now do the moves.
+f1b3000a27.m4a	Small signs: a tick is right, a cross is not right yet, a lock is finished.	Small signs: a tick is right, a cross is not right yet, a lock is finished.
 4791218c8d.m4a	You know these moves.	You know these moves.
 ac8eb7ffd6.m4a	F'.	F prime.
 fd0a559e71.m4a	F.	F.
@@ -134,12 +135,12 @@ afd5008ce1.m4a	None: only a dot.	None: only a dot.
 7f2b0ae10d.m4a	Two, opposite each other: a line.	Two, opposite each other: a line.
 b79b1b024e.m4a	Turn U until the L is at the left and at the back.	Turn U until the L is at the left and at the back.
 51d73ee2af.m4a	Turn U, so that the line goes from left to right.	Turn U, so that the line goes from left to right.
-94a185932a.m4a	The same moves make an L of the dot.	The same moves make an L of the dot.
-c8369eec21.m4a	The same moves make a line of the L.	The same moves make a line of the L.
-5afa0254dd.m4a	The same moves make the cross of the line.	The same moves make the cross of the line.
-f1481754e5.m4a	These moves make an L of the dot.	These moves make an L of the dot.
-9e85b9a486.m4a	These moves make a line of the L.	These moves make a line of the L.
-a8d1e87df9.m4a	These moves make the cross of the line.	These moves make the cross of the line.
+0d017b9aa9.m4a	The same moves make a line of the dot.	The same moves make a line of the dot.
+035f3835be.m4a	The same moves make an L of the line.	The same moves make an L of the line.
+9239e01f2f.m4a	The same moves make the cross of the L.	The same moves make the cross of the L.
+017c071482.m4a	These moves make a line of the dot.	These moves make a line of the dot.
+3b44803a0b.m4a	These moves make an L of the line.	These moves make an L of the line.
+a667a93821.m4a	These moves make the cross of the L.	These moves make the cross of the L.
 7966880fd2.m4a	These moves make the cross.	These moves make the cross.
 21e6b75425.m4a	Turn U until the right edge fits the right centre.	Turn U until the right edge fits the right centre.
 ad3d3c48e9.m4a	The edge for the back, highlighted in pink, is on the left.	The edge for the back, highlighted in pink, is on the left.
@@ -364,3 +365,33 @@ da10a56ed2.m4a	These moves turn it, so that orange doesn't face down.	These move
 7a2b33f335.m4a	Red is on the right. Do the four moves two times.	Red is on the right. Do the four moves two times.
 73b43ecfdd.m4a	Red is in front. Do the four moves four times.	Red is in front. Do the four moves four times.
 5f894c73dc.m4a	Every corner shows red on top. Turn U until the faces fit.	Every corner shows red on top. Turn U until the faces fit.
+96f1b5a428.m4a	This is the solved cube. It has three kinds of pieces.	This is the solved cube. It has three kinds of pieces.
+1dc8b8c0f3.m4a	A centre, highlighted in cyan, has one colour: the colour of its face.	A centre, highlighted in cyan, has one colour: the colour of its face.
+c597756cd3.m4a	When a face turns, its centre stays in the middle.	When a face turns, its centre stays in the middle.
+fef1b8fc7c.m4a	An edge, highlighted in pink, has two colours. There are twelve.	An edge, highlighted in pink, has two colours. There are twelve.
+c6e6f3f31b.m4a	A corner, highlighted in pink, has three colours. There are eight.	A corner, highlighted in pink, has three colours. There are eight.
+7edc8075bf.m4a	A turn moves the whole piece. Its colours always stay together.	A turn moves the whole piece. Its colours always stay together.
+23f92b3906.m4a	The place of a piece is between the centres of its colours.	The place of a piece is between the centres of its colours.
+f0e9b17576.m4a	Now it is in its place.	Now it is in its place.
+087c804288.m4a	Opposite colours: white and yellow, blue and green, red and orange.	Opposite colours: white and yellow, blue and green, red and orange.
+0fc9930600.m4a	Each letter is one side of the cube.	Each letter is one side of the cube.
+679a1cc4db.m4a	R is the right side, L is the left side.	R is the right side, L is the left side.
+b1e7b55fcf.m4a	U is the top, D is the bottom.	U is the top, D is the bottom.
+fe45878661.m4a	F is the front, B is the back.	F is the front, B is the back.
+46e1dd544e.m4a	The letter alone: a quarter turn clockwise, as you look at that side.	The letter alone: a quarter turn clockwise, as you look at that side.
+e6a739bb50.m4a	With the small line: the same side, the other way.	With the small line: the same side, the other way.
+c53b3f09d8.m4a	With a 2: the same turn twice.	With a 2: the same turn twice.
+04370eefeb.m4a	The left side, clockwise as you look from the left: in front it goes down.	The left side, clockwise as you look from the left: in front it goes down.
+64e7062bd3.m4a	The top, clockwise as you look from above: the front goes to the left.	The top, clockwise as you look from above: the front goes to the left.
+cf7726bf98.m4a	A small letter turns the whole cube.	A small letter turns the whole cube.
+7e24848051.m4a	A row of moves: one after the other, from left to right.	A row of moves: one after the other, from left to right.
+b5274b93d2.m4a	The button Moves shows all moves with their letters.	The button Moves shows all moves with their letters.
+bfe720fda8.m4a	Two corners, highlighted in pink, still have to be turned. All else is right.	Two corners, highlighted in pink, still have to be turned. All else is right.
+d62f82b5c7.m4a	We turn the first corner.	We turn the first corner.
+11ab0b099a.m4a	Now the first two layers look broken. That is normal.	Now the first two layers look broken. That is normal.
+afb5af941e.m4a	The moves take some pieces out of these layers. They come back with the last corner.	The moves take some pieces out of these layers. They come back with the last corner.
+09b8e2a84e.m4a	Don't turn the whole cube. Only U' brings the next corner.	Don't turn the whole cube. Only U prime brings the next corner.
+499df2d914.m4a	Now the same moves, until this corner has yellow on top too.	Now the same moves, until this corner has yellow on top too.
+f111428bfd.m4a	Yellow is not on top yet: the same moves once more.	Yellow is not on top yet: the same moves once more.
+4a63f19d80.m4a	The first two layers are back.	The first two layers are back.
+5403e8bc98.m4a	One last turn of the top, and the cube is solved.	One last turn of the top, and the cube is solved.

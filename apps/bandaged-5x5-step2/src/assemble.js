@@ -29,7 +29,7 @@ const ownReads = faces => ownLights(faces, 5).map(({ centre, lamps }) => ({ cent
 /** The colour of every square, from the six photos: the centres first (six different colours, one light), then each photo. */
 function colours(faces) {
   const { centre, lamp, own, twice } = centres(faces);
-  if (twice.length) return { error: 'twice', twice: twice.map(i => own[i]), missing: twice.map(i => centre[i]) };
+  if (twice.length) return { error: 'twice', twice: twice.map(i => own[i]), missing: twice.map(i => centre[i]), photos: own.flatMap((c, i) => (twice.some(k => own[k] === c) ? [i] : [])) };
   // read[t][i]: photo i in the light of the six centres (t = 0), in plain light (2), in between (1). A phone may colour each photo its own way.
   const read = [1, 0, .5].map(t => faces.map((f, i) => squaresIn(inLight(f, centre[i], lamp.map(v => v ** t)), centre[i])));
   return { centre, read };

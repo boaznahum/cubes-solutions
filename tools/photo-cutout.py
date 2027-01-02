@@ -1,4 +1,4 @@
-"""Take the background out of a photo of a puzzle, for the top of a guide (HOW-TO-MAKE-A-GUIDE.md, section 4).
+"""Take the background out of a photo of a puzzle, for the top of a guide (how-to-create-a-cube/HOW-TO-MAKE-A-GUIDE.md, section 4).
 
     pip install rembg onnxruntime pillow
     python3 tools/photo-cutout.py PHOTO.jpg OUT.png        # cropped, at most 800 px; the first run loads 170 MB

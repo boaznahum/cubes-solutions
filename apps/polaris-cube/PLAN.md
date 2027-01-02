@@ -1,6 +1,6 @@
 # Polaris Cube: the app (#154)
 
-**First part: the Polaris as a live cube to turn.** The flag "Under construction" went away with 1.0 (Boaz, 2026-12-28). Then the guide's steps (Boaz, 2026-12-27: they may begin), their words and the voice (Boaz, 2026-12-28: record it). Every picture is drawn by the app from the model: no picture file of the guide in the app (Boaz, the same day). Photos of the reader's cube are not decided yet.
+**First part: the Polaris as a live cube to turn.** The flag "Under construction" went away with 1.0 , was back from 1.10 on (both Boaz, 2026-12-28) and is gone since 1.24 (Boaz, 2026-12-31); the guide lost it in the list of guides on 2027-01-01 (Boaz). Then the guide's steps (Boaz, 2026-12-27: they may begin), their words and the voice (Boaz, 2026-12-28: record it). Every picture is drawn by the app from the model: no picture file of the guide in the app (Boaz, the same day). Photos of the reader's cube are not decided yet.
 
 | Part | State |
 | --- | --- |
@@ -54,7 +54,7 @@ python3 test/stills.py DIR; node test/look.cjs DIR OUT.png       # the cube besi
 python3 test/colours.py DIR OUT.png               # after these two: the colour of each star, to fit the light
 ```
 
-**To do, from the common page** ([the features](../HOW-TO-MAKE-AN-APP.md#the-features), column "polaris app"): what says "todo" there.
+**To do, from the common page** ([the features](../../how-to-create-a-cube/CAPABILITIES.md#the-features), column "polaris app"): what says "todo" there.
 
 **The cube by hand (#188), version 0.9.** `src/hand.js` on the shared page `apps/shared/byhand.js`. Six sides of 13 fields (star, 4 corners, 8 leaves), their shapes from the model; the cube is in its cube shape.
 

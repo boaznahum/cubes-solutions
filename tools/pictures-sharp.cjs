@@ -1,4 +1,4 @@
-// Is every picture of a guide sharp ("Sharp on a phone", HOW-TO-MAKE-A-GUIDE.md, section 4)? Measured on the page as it is shown:
+// Is every picture of a guide sharp ("Sharp on a phone", how-to-create-a-cube/HOW-TO-MAKE-A-GUIDE.md, section 4)? Measured on the page as it is shown:
 // the points of the pixel file for each point of its width, 3 on a phone (390 wide) and 2 on a computer (1280 x 800), also for the
 // pixel pictures inside an SVG; and no picture taller than the screen of a computer.
 //

@@ -1,5 +1,23 @@
 // What the menu says about this app (../../shared/menu.js, #141). A new version gets one line here, the newest first: what the reader gets, so short that it stays one line on a 320 px phone.
 export const NOTES = [      // [version, English, Hebrew]
+  ['1.36', 'Small improvements inside', 'שיפורים קטנים מבפנים'],
+  ['1.35', 'Small improvements inside', 'שיפורים קטנים מבפנים'],
+  ['1.34', 'Small improvements inside', 'שיפורים קטנים מבפנים'],
+  ['1.33', 'Photos: a number and a trash', 'לכל תמונה מספר ופח'],
+  ['1.32', 'New: "Moves", all in a list', 'חדש: "סיבובים", כולם ברשימה'],
+  ['1.31', 'Sideways phone; more "Back"', 'טלפון שוכב; עוד "חזרה"'],
+  ['1.30', '"Quick" speed; Back on top', 'מהירות "זריז"; "חזרה" למעלה'],
+  ['1.29', 'New: "?", how to use the app', 'חדש: "?", איך משתמשים'],
+  ['1.28', '"Back" at the top, by "Home"', '"חזרה" למעלה, ליד "דף הבית"'],
+  ['1.27', 'Home; pauses when you leave', 'דף הבית; עוצר כשיוצאים'],
+  ['1.26', 'Small improvements inside', 'שיפורים קטנים מבפנים'],
+  ['1.25', 'Auto, and speed for the voice', 'אוטומטי, ומהירות גם לקול'],
+  ['1.24', 'Small improvements inside', 'שיפורים קטנים מבפנים'],
+  ['1.23', 'The new logo', 'הלוגו החדש'],
+  ['1.22', 'Small improvements inside', 'שיפורים קטנים מבפנים'],
+  ['1.21', 'If the voice hangs, Next works', 'הקול נתקע? אפשר להמשיך'],
+  ['1.20', 'Small improvements inside', 'שיפורים קטנים מבפנים'],
+  ['1.19', 'New email: write to me', 'מייל חדש: כתבו לי'],
   ['1.18', 'The outline flashes in Hebrew', 'המסגרת שמוזכרת מהבהבת'],
   ['1.17', 'The named outline flashes', 'בהזנה ביד: מילים ברורות יותר'],
   ['1.16', 'My Skewbs: Back is at the top', 'הסקיובים שלי: חזרה למעלה'],
@@ -21,6 +39,7 @@ export const NOTES = [      // [version, English, Hebrew]
   ['1.0', 'From a scramble to solved', 'מסקיוב מעורבב לפתור'],
 ];
 export const ABOUT = {
+  help: true,      // the "?" beside the menu (#226); lines for this app alone: ../../shared/help.js
   guide: '../../guides/skewb/', code: 'https://github.com/boaznahum/cubes-solutions/tree/main/apps/skewb',
   does: { en: 'Photograph your Skewb, and the app guides you to a solved Skewb, move by move, with pictures and a voice.', he: 'מצלמים את הסקיוב, והאפליקציה מובילה אתכם מהלך אחר מהלך עד סקיוב פתור, עם תמונות וקול.' },
 };

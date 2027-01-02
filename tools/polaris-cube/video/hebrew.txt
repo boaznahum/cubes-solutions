@@ -1,0 +1,324 @@
+# The Hebrew of every sentence of the scripts: the English, and under it the Hebrew. | = new line. Words as in the app (apps/polaris-cube/src/he.js).
+# You can change any Hebrew line here. film.py stops when a sentence has none.
+
+Hello, and welcome!|This is the Polaris Cube, and here we learn to solve it.
+שלום וברוכים הבאים!|זה הפולאריס קיוב, וכאן לומדים לפתור אותו.
+
+Mixed up, it looks like this.|We solve it in three steps.
+מעורבב הוא נראה כך.|פותרים אותו בשלושה שלבים.
+
+In the middle of each face is a star, with four arms.|There are six stars.
+באמצע כל פאה יש כוכב עם ארבע זרועות.|יש שישה כוכבים.
+
+The eight big pieces are the corners.|A corner shows three colours.
+שמונה החלקים הגדולים הם הפינות.|בכל פינה רואים שלושה צבעים.
+
+The small pieces beside them are the leaves. Each corner has three.|A leaf shows two colours.
+החלקים הקטנים שלידן הם העלים. לכל פינה יש שלושה.|בכל עלה רואים שני צבעים.
+
+In the cube shape nothing turns.|First twist every corner half a click,|anticlockwise, as you look straight at it.
+כשהצורה היא קובייה, שום דבר לא מסתובב.|קודם פתלו כל פינה חצי נקישה,|נגד כיוון השעון, כשמסתכלים ישר על הפינה.
+
+Now it turns. We call this the turning position.|At the very end we twist every corner back.
+עכשיו אפשר לסובב. זה נקרא מצב הסיבוב.|ממש בסוף מפתלים כל פינה חזרה.
+
+First the corners, then the stars, and last the leaves.
+קודם הפינות, אחר כך הכוכבים, ולבסוף העלים.
+
+First we go quickly over the three steps.|Then we go slowly through each one.
+קודם עוברים מהר על שלושת השלבים.|אחר כך עוברים לאט על כל אחד מהם.
+
+Goal: all eight corners in their own places.|Grey pieces don't matter yet.
+המטרה: כל שמונה הפינות במקומות שלהן.|החלקים האפורים עוד לא חשובים.
+
+Goal: every star on its own face.|The corners stay in their places.
+המטרה: כל כוכב על הפאה שלו.|הפינות נשארות במקומות שלהן.
+
+Goal: every corner has its own three leaves.|The corners and the stars stay where they are.
+המטרה: בכל פינה שלושת העלים שלה.|הפינות והכוכבים נשארים במקום.
+
+Twist every corner back half a click.|Some need one more click, until their colours fit.
+פתלו כל פינה חצי נקישה חזרה.|חלק מהן צריכות עוד נקישה, עד שהצבעים מתאימים.
+
+That is the whole story.|Now we go slowly, step by step.
+זה כל הסיפור.|עכשיו עוברים לאט, שלב אחר שלב.
+
+Do you want help with your own puzzle? Our free app reads it from six photos,|and shows you every move. The link is below the video.
+רוצים עזרה עם הפאזל שלכם? האפליקציה החינמית שלנו קוראת אותו משש תמונות,|ומראה לכם כל מהלך. הקישור נמצא מתחת לסרטון.
+
+Step 1, slowly: the corners.
+שלב ראשון, לאט: הפינות.
+
+Goal: all eight corners in their own places.|How a corner is twisted doesn't matter. The stars and the leaves don't matter yet.
+המטרה: כל שמונה הפינות במקומות שלהן.|לא חשוב איך פינה מפותלת. גם הכוכבים והעלים עוד לא חשובים.
+
+We need only one corner for the moves: the Right corner.|It is at the top front right.
+למהלכים צריך רק פינה אחת: פינת ימין.|היא למעלה, מקדימה מימין.
+
+R: one click clockwise, as you look straight at the corner.
+R: נקישה אחת עם כיוון השעון, כשמסתכלים ישר על הפינה.
+
+R prime: one click the other way.
+R': נקישה אחת לכיוון השני.
+
+y: the whole puzzle a quarter to the left.|The right side is the new front.
+y: כל הפאזל רבע סיבוב שמאלה.|הצד הימני הוא עכשיו החזית.
+
+y2: the whole puzzle half way round.
+y2: כל הפאזל חצי סיבוב.
+
+Here is a simple cube with the same eight corners, white at the bottom.|It is our map.
+הנה קובייה פשוטה עם אותן שמונה פינות, לבן למטה.|היא המפה שלנו.
+
+Around the white side the corners come in this order.|The next corner always shares two colours with the last one.
+סביב הצד הלבן הפינות באות בסדר הזה.|לפינה הבאה יש תמיד שני צבעים משותפים עם הקודמת.
+
+Take any corner with white. Ours is white, red and green.
+קחו פינה כלשהי שיש בה לבן. שלנו היא לבן, אדום וירוק.
+
+Hold the puzzle so that it is at the bottom front right.|We call this place Down. So the first corner is done.
+החזיקו את הפאזל כך שהיא למטה, מקדימה מימין.|המקום הזה נקרא מטה. אז הפינה הראשונה גמורה.
+
+Turn the whole puzzle: y. The place beside our corner|is waiting for the next one.
+סובבו את כל הפאזל: y. המקום שליד הפינה שלנו|מחכה לפינה הבאה.
+
+The map says: next comes white, green and orange.
+המפה אומרת: הבאה היא לבן, ירוק וכתום.
+
+It is at Down already. So there is nothing to do.
+היא כבר במקום ששמו מטה. אז לא עושים כלום.
+
+Again y.
+שוב y.
+
+Next comes white, orange and blue.
+הבאה היא לבן, כתום וכחול.
+
+It is at the top back right. R brings it down.
+היא למעלה, מאחור מימין. המהלך R מוריד אותה.
+
+Once more y.
+עוד פעם אחת y.
+
+Next comes white, blue and red.
+הבאה היא לבן, כחול ואדום.
+
+It is at the Left corner. R prime brings it down.
+היא בפינת שמאל. המהלך R' מוריד אותה.
+
+Its white looks to the front, not down. That is fine:|only the place matters in this step.
+הלבן שלה פונה קדימה ולא למטה. זה בסדר:|בשלב הזה רק המקום חשוב.
+
+The four white corners are in place.|Then the other four are in place too. It is always so.
+ארבע הפינות הלבנות במקום.|אז גם ארבע האחרות במקום. זה תמיד כך.
+
+Only the second corner can hide: behind the first one, at the bottom back left.
+רק הפינה השנייה יכולה להתחבא: מאחורי הראשונה, למטה, מאחור משמאל.
+
+Then bring it to the top first: y2, R, y2.|And now down as always: R.
+אז קודם מביאים אותה למעלה: y2, R, y2.|ועכשיו למטה, כמו תמיד: R.
+
+All eight corners are in their places.|Next come the stars.
+כל שמונה הפינות במקומות שלהן.|הבאים בתור: הכוכבים.
+
+Step 2, slowly: the stars.
+שלב שני, לאט: הכוכבים.
+
+Goal: every star on its own face.|The corners stay in their places. The leaves don't matter yet.
+המטרה: כל כוכב על הפאה שלו.|הפינות נשארות במקומות שלהן. העלים עוד לא חשובים.
+
+There is only one sequence to learn.|We call it the star moves.
+יש רק רצף אחד ללמוד.|אנחנו קוראים לו מהלכי הכוכבים.
+
+It goes round two corners: Right and Left.|They are between the upper arms of the star that faces you.
+הוא משתמש בשתי פינות: ימין ושמאל.|הן נמצאות בין הזרועות העליונות של הכוכב שמולכם.
+
+R prime, L, R, L prime.|Then y2: the whole puzzle half way round.
+R', L, R, L'.|ואז y2: כל הפאזל חצי סיבוב.
+
+And the same line once more.
+ועוד פעם אותה שורה.
+
+Three stars go one place further.|The back star goes to the top, the top star to the front, and the front star to the back.
+שלושה כוכבים עוברים מקום אחד הלאה.|הכוכב האחורי עובר למעלה, העליון קדימה, והקדמי אחורה.
+
+The stars at the left, at the right and at the bottom|end where they were. These places are safe.
+הכוכבים משמאל, מימין ולמטה|חוזרים למקום שבו היו. המקומות האלה שמורים.
+
+Look at the four corners round a star.|The star is in place when all four have its colour.
+הסתכלו על ארבע הפינות סביב הכוכב.|הכוכב במקום כשבכל ארבע הפינות יש את הצבע שלו.
+
+On our puzzle no star is in place.|Then we begin with the white one.
+בפאזל שלנו אף כוכב לא במקום.|אז מתחילים עם הלבן.
+
+Hold the white star at the back,|and its home on top. Its home has four corners with white.
+החזיקו את הכוכב הלבן מאחור,|ואת הבית שלו למעלה. בבית שלו יש לבן בכל ארבע הפינות.
+
+Now the star moves.
+עכשיו מהלכי הכוכבים.
+
+The white star is home.
+הכוכב הלבן בבית.
+
+Next comes the star of the opposite face. For white it is yellow.
+הבא הוא הכוכב של הפאה שממול. ללבן זה הצהוב.
+
+Hold white at the bottom, where it is safe.|Turn the puzzle until the yellow star is at the back.
+החזיקו את הלבן למטה, שם הוא שמור.|סובבו את הפאזל עד שהכוכב הצהוב מאחור.
+
+Its home is on top. So again the star moves.
+הבית שלו למעלה. אז שוב מהלכי הכוכבים.
+
+Yellow is home too, and white has stayed.
+גם הצהוב בבית, והלבן נשאר.
+
+Hold the two finished stars at the left and at the right.|Now count: how many of the other four are in place?
+החזיקו את שני הכוכבים הגמורים משמאל ומימין.|עכשיו ספרו: כמה מארבעת האחרים במקום?
+
+Here it is one, the blue star. Hold it at the bottom.
+כאן זה אחד, הכוכב הכחול. החזיקו אותו למטה.
+
+The green star is at the back, and it belongs on top.|So the star moves will finish this step.
+הכוכב הירוק מאחור, והמקום שלו למעלה.|אז מהלכי הכוכבים יסיימו את השלב הזה.
+
+If it didn't belong there, you would turn the puzzle half way round first.
+אם המקום שלו לא היה למעלה, הייתם מסובבים קודם את הפאזל חצי סיבוב.
+
+All six stars are home.
+כל ששת הכוכבים בבית.
+
+Sometimes none of the last four is in place.|Then do the star moves once. After that exactly one is, and you go on as we did.
+לפעמים אף אחד מארבעת האחרונים לא במקום.|אז עושים את מהלכי הכוכבים פעם אחת. אחר כך בדיוק אחד במקום, וממשיכים כמונו.
+
+Is the white star just opposite its home? Hold it in front,|and do the star moves. The front star goes to the back.
+הכוכב הלבן בדיוק מול הבית שלו? החזיקו אותו מקדימה,|ועשו את מהלכי הכוכבים. הכוכב הקדמי עובר אחורה.
+
+The corners and the stars are finished.|Next come the leaves.
+הפינות והכוכבים גמורים.|הבאים בתור: העלים.
+
+Step 3, slowly: the leaves.
+שלב שלישי, לאט: העלים.
+
+Goal: every corner has its own three leaves, each in its right place.|The corners and the stars stay where they are.
+המטרה: בכל פינה שלושת העלים שלה, כל אחד במקום הנכון.|הפינות והכוכבים נשארים במקום.
+
+A leaf lies between two faces of its corner.|It is right when each of its colours lies beside the same colour of the corner.
+עלה נמצא בין שתי פאות של הפינה שלו.|הוא במקום הנכון כשכל צבע שלו נמצא ליד אותו צבע של הפינה.
+
+We hold the puzzle always in the same way.|Front, at the bottom front left, is the target. Here we put the leaves right.
+מחזיקים את הפאזל תמיד באותה צורה.|הפינה קדימה, למטה, מקדימה משמאל, היא המטרה. כאן מסדרים את העלים.
+
+Right, at the top front right, is the source.|It holds the leaf that we need.
+ימין, למעלה, מקדימה מימין, היא המקור.|בה נמצא העלה שצריך.
+
+Back, at the top back left, is the only corner that we turn around.
+אחור, למעלה, מאחור משמאל, היא הפינה היחידה שמסתובבים סביבה.
+
+Small letters are twists. r and f twist only that corner, with its three leaves.
+אותיות קטנות הן פיתולים. r ו-f מפתלות רק את הפינה הזאת, עם שלושת העלים שלה.
+
+Every leaf has a twin with the same two colours.|So where do we look for the right one?
+לכל עלה יש תאום עם אותם שני צבעים.|אז איפה מחפשים את הנכון?
+
+At the corner itself, or at one of its three diagonal corners.|Diagonal corners are opposite corners of one star.
+בפינה עצמה, או באחת משלוש הפינות שבאלכסון אליה.|פינות באלכסון הן פינות מנוגדות של כוכב אחד.
+
+If the leaf isn't at Right, turn the whole puzzle round the Front corner, until it is.
+אם העלה לא בפינת ימין, סובבו את כל הפאזל סביב הפינה קדימה, עד שהוא שם.
+
+Our target is the corner with red, blue and yellow.|It needs the leaf with red and blue, and that leaf is at Right.
+המטרה שלנו היא הפינה עם אדום, כחול וצהוב.|חסר לה העלה עם אדום וכחול, והוא בפינת ימין.
+
+The leaf must be in the gap of the front star. It is there already.
+העלה צריך להיות ברווח של הכוכב הקדמי. הוא כבר שם.
+
+Its place must be in the gap of the left star.|So we twist the target: f.
+המקום שלו צריך להיות ברווח של הכוכב השמאלי.|אז מפתלים את המטרה: f.
+
+Both corners are ready. Now the elevator: B prime, r, B.
+שתי הפינות מוכנות. עכשיו המעלית: B', r, B.
+
+B prime: the left star comes up, with the place in its gap.
+B': הכוכב השמאלי עולה, עם המקום ברווח שלו.
+
+r: the twist puts the leaf into that gap.
+r: הפיתול מכניס את העלה לרווח הזה.
+
+B: the star goes home, and the leaf rides down to the target.
+B: הכוכב חוזר הביתה, והעלה יורד איתו אל המטרה.
+
+Next is the leaf with blue and yellow.
+הבא הוא העלה עם כחול וצהוב.
+
+r brings it to the front star's gap.|f prime brings its place to the left star's gap.
+r מביא אותו לרווח של הכוכב הקדמי.|f' מביא את המקום שלו לרווח של הכוכב השמאלי.
+
+And the elevator.
+ועכשיו המעלית.
+
+The same for the leaf with yellow and red.
+אותו דבר לעלה עם צהוב ואדום.
+
+The first corner has its three leaves.
+לפינה הראשונה יש את שלושת העלים שלה.
+
+The elevator changes only the Right corner.|So a finished corner stays finished, when you don't use it as the source.
+המעלית משנה רק את פינת ימין.|לכן פינה גמורה נשארת גמורה, אם לא משתמשים בה כמקור.
+
+The next target is the corner with red, blue and white.|It needs three leaves too.
+המטרה הבאה היא הפינה עם אדום, כחול ולבן.|גם לה חסרים שלושה עלים.
+
+Red and white: f, and the elevator.
+אדום ולבן: f, והמעלית.
+
+White and blue: r, f prime, and the elevator.
+לבן וכחול: r, f', והמעלית.
+
+Blue and red: the same again.
+כחול ואדום: שוב אותו דבר.
+
+This corner needs only one leaf: green and orange.
+לפינה הזאת חסר רק עלה אחד: ירוק וכתום.
+
+And look: the wrong leaf went to Right, and it belongs there.|So one elevator has finished two corners.
+ותראו: העלה הלא נכון עבר לפינת ימין, ושם המקום שלו.|אז מעלית אחת סיימה שתי פינות.
+
+The same here, with green and white.|Both corners are ready already.
+גם כאן, עם ירוק ולבן.|שתי הפינות כבר מוכנות.
+
+One corner is left. It has its own three leaves,|but each of them is one place round.
+נשארה פינה אחת. יש לה את שלושת העלים שלה,|אבל כל אחד מהם זז מקום אחד.
+
+Leave such a corner to the very end, and hold it at Right.
+השאירו פינה כזאת לסוף, והחזיקו אותה בימין.
+
+Look straight at it. Our leaves must go anticlockwise.|That is the elevator twice, with one more r between them.
+הסתכלו ישר עליה. העלים שלנו צריכים לזוז נגד כיוון השעון.|זאת המעלית פעמיים, ועוד r אחד ביניהן.
+
+If they must go clockwise, all three twists are r prime.
+אם הם צריכים לזוז עם כיוון השעון, כל שלושת הפיתולים הם r'.
+
+All the leaves are home.
+כל העלים בבית.
+
+Sometimes a corner has its own three leaves, one is right,|and the other two sit in each other's places.
+לפעמים לפינה יש את שלושת העלים שלה, אחד במקום,|ושני האחרים התחלפו ביניהם.
+
+Then send one of the two away first, with the elevator.|After that bring the leaves back, as always.
+אז קודם שולחים אחד מהשניים החוצה, עם המעלית.|אחר כך מחזירים את העלים, כמו תמיד.
+
+Now twist every corner back half a click, clockwise.
+עכשיו פתלו כל פינה חצי נקישה חזרה, עם כיוון השעון.
+
+Four corners don't fit yet. That is normal:|they were twisted where they sat.
+ארבע פינות עוד לא מתאימות. זה רגיל:|הן היו מפותלות במקום שלהן.
+
+Give each of them one more click. With other puzzles it can be two.
+תנו לכל אחת מהן עוד נקישה אחת. בפאזלים אחרים ייתכן שצריך שתיים.
+
+And the Polaris Cube is solved!
+והפולאריס קיוב פתור!
+
+The written guide and the app are below the video. The app reads your own puzzle|from six photos, and goes with you through every move.
+המדריך הכתוב והאפליקציה נמצאים מתחת לסרטון. האפליקציה קוראת את הפאזל שלכם|משש תמונות, ועוברת איתכם על כל מהלך.
+

@@ -2,7 +2,7 @@
 
 The name of the session, of Remote Control, of the folder and of the branch is `video-creation-hw-server`. Only this file's folder has an older name, `local-machine-remote-control`.
 
-State on 2026-12-24. For the next Claude session: read this first, then `CLAUDE.md`, `HOW-TO-MAKE-A-GUIDE.md` (section 6) and
+State on 2026-12-24. For the next Claude session: read this first, then `CLAUDE.md`, `how-to-create-a-cube/HOW-TO-MAKE-A-VIDEO.md` and
 the README of the video you work on ([5x5](../bandaged-5x5/video/README.md), [3x3](../beginner-3x3/video/README.md)).
 
 ## What this project is
@@ -12,11 +12,14 @@ The Claude session that runs on Boaz's Windows computer and makes the guide vide
 this file is its memory: update it when something changes, commit it and push to `main` (Boaz, 2026-12-23).
 
 **Always keep the instructions up to date, and push them to `main`** (Boaz, 2026-12-24). As soon as something is learned, set up, moved or decided, and
-at the latest when a job ends: this file, the video READMEs, `HOW-TO-MAKE-A-GUIDE.md` or the skill, whichever it belongs in. Commit, push to `main`,
+at the latest when a job ends: this file, the video READMEs, `how-to-create-a-cube/HOW-TO-MAKE-A-GUIDE.md` or the skill, whichever it belongs in. Commit, push to `main`,
 check that it arrived, and tell Boaz in one line. No need to ask for this: instructions that are only on a branch or in a chat are lost for the next session.
 
 **To start it:** in `D:\dev\code\python\cube-solutions\video-creation-hw-server`, `claude --name video-creation-hw-server --remote-control video-creation-hw-server`, then say "video server". That
 runs the skill `.claude/skills/video-server/SKILL.md`, which reads all this and checks the session (Boaz, 2026-12-24).
+
+**After a restart of the computer it starts by itself** (Boaz, 2026-12-30): a shortcut in the startup folder of Windows runs `start-at-logon.ps1` when Boaz logs on. It
+resumes the newest session of this folder, with Remote Control and the order to take the role hw, and starts the speaker timer. `-Uninstall` takes it away, `-DryRun` only shows.
 
 ## One session at a time
 
@@ -30,12 +33,11 @@ one takes over from the other; they never draw side by side.
 - If it names another session, ask Boaz before you take over.
 - When you stop: bring this file up to date, set the line back to "nobody", commit and push.
 - Other sessions that need pictures or a video drawn ask the serving session; they don't start a drawing themselves.
-- A job from another session: the answer goes to that session, and Boaz isn't called aloud when it is finished (2026-12-25). Before each turn of such a job ends, make the quiet file
-  (`~/.claude/hooks/quiet-SESSION_ID`, see `call-boaz.ps1`). Call Boaz only for a decision that is theirs, or if the job failed.
+- A job from another session: the answer goes to that session, and Boaz isn't called aloud when it is finished (2026-12-25). Since 2026-12-30 a finished answer is always silent (`call-boaz.ps1`). Call Boaz only for a decision that is theirs, or if the job failed.
 
 ## Orders and the queue (Boaz, 2026-12-26)
 
-The rules: `HOW-TO-MAKE-A-GUIDE.md`, "The sessions of a cube". This session is `hw` in the git talk `white-white-324`.
+The rules: `how-to-create-a-cube/HOW-TO-MAKE-A-GUIDE.md`, "The sessions of a cube". This session is `hw` in the git talk `white-white-324`.
 
 - **Always keep this running in the background,** and start it again after each message (it also ends by itself after 110 minutes):
   `bash tools/talk.sh wait white-white-324 hw`. Answer: `bash tools/talk.sh send white-white-324 hw < message.md`.
@@ -75,7 +77,7 @@ If it moves, only this line and the two commands below change; no tool has the p
 | `NW\video-output\bandaged-5x5` | output of the 5x5 videos (until 2026-12-24 `cubes-video-out`), about 8 GB: `cubes\` (every drawn picture, reused), `wsl-lib\` (pillow and ffmpeg for Ubuntu), `PART-real.mp4`, `full\`, logs |
 | `NW\video-output\beginner-3x3` | the same for the 3x3 videos (until 2026-12-24 `D:\cube-video-3x3`), 1.9 GB |
 | `D:\dev\code\python\guide-video-render-remote-controlled` | the folder of the session before 2026-12-24; nothing in it that isn't on `main` |
-| `G:\My Drive\Puzzles\Cubic-Solvig\My-Videos-ai` | Boaz's Drive, sorted by cube on 2026-12-24: `For YouTube\<video>\` and `Temp, not for YouTube\` (`HOW-TO-MAKE-A-GUIDE.md`, section 8). `python tools/drive_videos.py` checks it |
+| `G:\My Drive\Puzzles\Cubic-Solvig\My-Videos-ai` | Boaz's Drive, sorted by cube on 2026-12-24: `For YouTube\<video>\` and `Temp, not for YouTube\` (`how-to-create-a-cube/HOW-TO-MAKE-A-VIDEO.md`. `python tools/drive_videos.py` checks it |
 
 **Git:**
 
@@ -109,7 +111,7 @@ on 2026-12-24: Ubuntu 24.04, 20 processors, 15 GB of memory, 932 GB free on its 
 
 - Good for: ffmpeg, the Linux-only shell scripts (`make_part.sh`, `make_real_all.sh`), work that splits over many processors, tools that are hard to
   install on Windows. Many small files are faster on its own disk (`~/`) than on `/mnt/d`.
-- **Voices no longer need this computer** (Boaz, 2026-12-26): the cloud session makes them itself (`HOW-TO-MAKE-A-GUIDE.md`, section 7). What stands below still works.
+- **Voices no longer need this computer** (Boaz, 2026-12-26): the cloud session makes them itself (`how-to-create-a-cube/HOW-TO-MAKE-A-GUIDE.md`, section 7). What stands below still works.
 - **The English voice is made there** (`voice.py`; Umbriel, from Google, for new videos; the offline `af_heart` until 2026-12-24), How: below.
 - **The Hebrew voice is made there too** (`voice_he.py`, Umbriel, Google Cloud; Kore until 2026-12-24; every video needs it: Boaz, 2026-12-24). Tested with one sentence; not yet with a whole video. How: below.
 - Not tried yet: drawing with Blender there with the card (Windows works, about 50 pictures a minute). Measure a small sample first; change over only if it is really faster or does something Windows can't.
@@ -117,15 +119,27 @@ on 2026-12-24: Ubuntu 24.04, 20 processors, 15 GB of memory, 932 GB free on its 
 - It has no pip and no ffmpeg of its own: python packages go into a folder with Windows' pip, as `make_real_pc.py --setup` does. Ask Boaz before
   installing anything in the system. Keep nothing important only on its disk.
 
-**The computer calls Boaz** (Boaz, 2026-12-24): every local session, in every project, speaks on the speakers, with the session's name and the reason:
+**The computer calls Boaz** (Boaz, 2026-12-30: "You need my help or decision for any reason. You put the question on chat. Wait 3 minutes. No response call the speakers. 3 no response call the phone"):
 
-- "Boaz, Claude needs your help. Session NAME. ..." when it asks for permission, asks a question with buttons, or shows a plan;
-- "Boaz, session NAME is finished, and waits for you." when it has waited about a minute after its answer. Boaz wants both.
+- Permission, a question with buttons, a plan: by itself, in every local session.
+- **A question written in the chat has no hook: the session starts the clock itself,** just before it writes the question. Only when the work stops until Boaz answers; not for an offer:
+  `powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:/Users/boazn/.claude/hooks/call-boaz.ps1" -Ask "May I delete the old films?"`
+- A hidden script waits, without tokens; anything Boaz writes, here, in the app or on the phone, stops it. No phone from 00:00 to 07:00: then at 07:00. A finished answer is silent.
 
 Hooks in `~/.claude/settings.json` (`Notification`; `PreToolUse` for `AskUserQuestion` and `ExitPlanMode`) run `~/.claude/hooks/call-boaz.ps1`; hooks never ask
 for permission. The script's copy in git is [`call-boaz.ps1`](call-boaz.ps1): change it here, then copy it there. Its last calls: `~/.claude/hooks/call-boaz.log`.
-"Don't call me" for one task: make the empty file `~/.claude/hooks/quiet-SESSION_ID`; it skips one "is finished" call.
 The name is the one of `/rename` or `--name`, so give sessions clear names, and a question's button box a clear header: it is read aloud.
+
+## Tests of the apps (Boaz, 2027-01-01)
+
+Always in WSL2, never in Windows ("No no use wsl2!!!!"), and only when no video, picture or voice is in work or waits. Nothing has to be installed:
+
+- `~/bench-3x3/node_modules/playwright`: Playwright 1.58 that starts Ubuntu's own `google-chrome`. A test run alone: `NODE_PATH=~/bench-3x3/node_modules`.
+- `all.py` and `qa.py` ask `npm root -g`: `npm_config_prefix=~/bench-3x3/prefix` leads them there.
+- numpy and Pillow: `~/code/cubesolve/.venv/bin` first in `PATH`.
+- The checkout on Ubuntu's own disk, not `/mnt/d`: `git clone --depth 1 -b BRANCH` from GitHub, then `git fetch --depth 1 origin +main:refs/remotes/origin/main` (the test "version" needs it).
+- `~/infra-run.sh LOG NAME ...` does all this for the Polaris app in `~/infra-tests`. Several at once with different names: 9 tests at a time went well.
+- Times: the 12 tests of `tools/beginner-3x3/bench.py` 102 s with 3 at a time (the cloud 107 s), 70 s with 10. 18 tests of the Polaris app 1227 s, all of it the one test "guiding, on its side: walk".
 
 ## How to make a video here
 
@@ -214,7 +228,7 @@ Checking a script in WSL needs it too: `python3 make.py PART.txt --check --old-s
   14402 pictures, 8.1 GB; 3x3 3308 pictures, 1.7 GB). To get them back, unpack it in `NW\video-output\<guide>`. After new pictures, make that zip again
   (not compressed: they are PNG), and compare it with the pictures before it replaces the old one. Both are in the cloud at
   their full size (checked 2026-12-24).
-- One version of each file. Folder and file names: `HOW-TO-MAKE-A-GUIDE.md`, section 8.
+- One version of each file. Folder and file names: `how-to-create-a-cube/HOW-TO-MAKE-A-VIDEO.md`.
 - A " (1)" in a name on `G:` only means that the old file of that name is in the trash; in Drive itself the name is right (so says "Bandaged cube solution video", 2026-12-24).
   `drive_videos.py` knows this.
 - Replacing a file: deleting the old one and at once giving the new one its name makes Drive swap the two; the old video then lies in the trash under

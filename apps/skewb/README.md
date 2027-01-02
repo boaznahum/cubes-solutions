@@ -14,6 +14,8 @@ A web page: a scrambled or a ready Skewb, then it guides to the solved one with 
 | `src/render.js`, `src/draw.js`, `src/arrows.js` | the realistic Skewb (WebGL), hidden faces, outlines, arrows |
 | `src/app.js`, `src/pace.js`, `src/lasting.js` | the page, with the voice of `apps/shared/voice.js` ; the times that are other than in `apps/shared/pace.js`; keeping on the private page |
 | `src/version.js` | the version, x.y: `python3 tools/app-version-check.py` |
+| `src/link.js` | a link into the app (#219): `#ready=c05&step=1.3&way=advanced` opens the ready Skewb c05 at Step 1, its third corner. An id in `cubes.json` never changes; `node test/link.mjs list` shows every address |
+| `src/moves.js` | the list "Moves" (#257): which letters stand in it, and the small picture of each. `node test/moves.mjs` compares them with the steps and the model |
 | `cubes.json`, `src/bank.js`, `build/bank.mjs` | the ready Skewbs; together they use all 10 cases |
 | `build/preview.py` | a copy that stands alone, to try it as a private page |
 
@@ -37,6 +39,7 @@ A web page: a scrambled or a ready Skewb, then it guides to the solved one with 
 | `python3 test/qa.py [live] [--done]` | **everything at once,** about 80 seconds; `live` when the app is on the site |
 | `node test/comments.cjs [live] [issues] [148]` | one test for each issue, in a browser: FIXED or OPEN. Needs `NODE_PATH=$(npm root -g)`, as all `.cjs` |
 | `node test/features.cjs [live] [WORD]` | the features of the common list that no other test looks at: My Skewbs, the way changed anywhere, small phones, `>>`, the pace, outlines |
+| `node ../shared/test/_auto.cjs skewb [OUTDIR or -] [live]` (`ONLY='the end'`: the parts with these words) | Auto and the speed, also with the voice (#211, #212, [../PLAY-MODE.md](../PLAY-MODE.md)): every state and button, the break, whole solutions with one tap, all screens, Hebrew |
 | `node test/update.cjs`, `node test/early.cjs` | an update while the page is open; a tap before the app is ready, on a slow connection |
 | `node test/live.cjs [here]` | four screens, 240 quick taps, a reload |
 | `python3 ../../tools/skewb/marks.py --check`, `node test/page.mjs`, `node test/links.mjs` | the marks, the guide's words, the links into the guide |

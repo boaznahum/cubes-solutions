@@ -1,0 +1,40 @@
+"""A copy of the app that stands alone, to try it as a private artifact before it is on the site.   python3 build/preview.py OUTDIR
+The site's style is packed in; the clips become .mp3, a few files of data (new sentences have none: they stay with the subtitle). Publish the folder with publish_files."""
+import base64, glob, json, os, re, shutil, subprocess, sys  # noqa: E401
+from concurrent.futures import ThreadPoolExecutor
+APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+GUIDES, OUT, SITE = os.path.join(APP, "../../guides"), os.path.abspath(sys.argv[1]), "https://boaznahum.github.io/cubes-solutions/guides/"
+for d in ("src", "shared", "voice/he"):
+    os.makedirs(os.path.join(OUT, d), exist_ok=True)
+SOURCES = [(f, "src") for f in glob.glob(os.path.join(APP, "src/*.js"))] + [(f, "shared") for f in glob.glob(os.path.join(APP, "../shared/*.js"))]
+for f, d in SOURCES:
+    s = open(f, encoding="utf-8").read().replace("'../../shared/", "'../shared/").replace("../../guides/", SITE)
+    if os.path.basename(f) == "menu.js":
+        assert "APPS, '../'" in s; s = s.replace("APPS, '../'", "APPS, '" + SITE.replace("/guides/", "/apps/") + "'")      # "All apps": the page on the site
+    if os.path.basename(f) == "version.js":
+        s = re.sub(r"VERSION = '([\d.]+)'", r"VERSION = '\1 test'", s)
+    open(os.path.join(OUT, d, os.path.basename(f)), "w", encoding="utf-8").write(s)
+shutil.copy(os.path.join(APP, "cubes.json"), OUT)
+shutil.copy(os.path.join(GUIDES, "assets/style.css"), os.path.join(OUT, "style.css"))
+shutil.copy(os.path.join(GUIDES, "assets/logo/logo-round-96.png"), os.path.join(OUT, "logo.png"))
+s = open(os.path.join(APP, "index.html"), encoding="utf-8").read()
+for a, b in [('<link rel="icon" href="icon.png" type="image/png">\n', '<meta name="claude:search" content="A phone page that guides through a Polaris Cube, move by move, with a drawn cube, a voice and subtitles, in English and Hebrew. A copy to try before it is on the site.">\n'), ("../../guides/assets/style.css", "style.css"), ("../../guides/assets/logo/logo-round-96.png", "logo.png")]:
+    assert a in s, a; s = s.replace(a, b)
+i = s.index('<script type="module">'); j = s.index("</script>", i)      # served whole, one version at a time: no loader that asks for the newest files
+open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(s[:i] + '<script type="module" src="src/app.js">' + s[j:])
+
+
+def mp3(f):
+    return "data:audio/mpeg;base64," + base64.b64encode(subprocess.run(["ffmpeg", "-v", "error", "-i", f, "-ac", "1", "-b:a", "40k", "-f", "mp3", "-"], check=True, capture_output=True).stdout).decode()
+
+
+for name in ("voice/index.json", "voice/he/index.json"):
+    index, folder = json.load(open(os.path.join(APP, name), encoding="utf-8")), os.path.dirname(os.path.join(APP, name))
+    with ThreadPoolExecutor(4) as pool:
+        data = dict(zip(index, pool.map(lambda f: mp3(os.path.join(folder, f)), index.values())))
+    json.dump(data, open(os.path.join(OUT, name), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+for folder, _, names in os.walk(OUT):      # nothing may point out of the copy
+    for n in names:
+        if n.endswith((".js", ".html")):
+            text = open(os.path.join(folder, n), encoding="utf-8").read(); assert not any("../../" in x.split("//")[0] for x in text.split("\n")), (n, "points out of the copy")
+print(sum(len(f) for _, _, f in os.walk(OUT)), "files,", sum(os.path.getsize(os.path.join(d, n)) for d, _, f in os.walk(OUT) for n in f) // 1024, "KB in", OUT)

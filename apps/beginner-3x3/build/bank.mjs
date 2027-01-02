@@ -14,7 +14,7 @@ for (const [k, [stage, name]] of [...NAMES.entries()].reverse()) {              
   const all = many.filter(s => s.some(x => x.stage === stage && x.intro)).map(s => { const i = s.findIndex(x => x.stage === stage && x.intro), c = held(s[i].cube); return [c, script(c, cases, 'advanced', { base: 'W' })]; }).sort((a, b) => turns(b[1]) - turns(a[1]));
   const some = name === 'The hardest cube' ? all.slice(0, 40) : name === 'A hard cube' ? all.slice(1, 300) : name === 'A whole cube' ? all.slice(300) : all.filter(x => turns(x[1]) > 6);
   const best = some.map(x => [[...used(x[1])].filter(c => !seen.has(c)).reduce((n, c) => n + (c.startsWith('cross-in') ? 3 : 1), 0), x]).sort((a, b) => b[0] - a[0])[0][1];
-  used(best[1]).forEach(c => seen.add(c)); list[k] = { name, colours: packed(best[0]) };
+  used(best[1]).forEach(c => seen.add(c)); list[k] = { id: `c0${k + 1}`, name, colours: packed(best[0]) };
 }
 // (cross-turn: the beginner's way for two of the cross-in cases, the same edges)
 const miss = cases.filter(c => c.case !== 'cross-turn').filter(c => c.moves.length > 1 && !seen.has(id(c)) || c.moves.length === 1 && !seen.has(id(c)) && c.case !== 'cross-up');

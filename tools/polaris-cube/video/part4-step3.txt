@@ -1,0 +1,114 @@
+# Part 4: step 3, slowly, and the end. You can change any text here.
+# The same solve as in the story (solve.txt, lines 3 and close). In colour: the corners, the stars, the leaves that are right,
+# and the leaf that travels. Pink outline: the leaf. Cyan outline: its place.
+
+voice Umbriel
+
+title Step 3: the leaves
+show after-2
+text Step 3, slowly: the leaves.
+goal leaves
+text Goal: every corner has its own three leaves, each in its right place.|The corners and the stars stay where they are.
+
+title When is a leaf right?
+text A leaf lies between two faces of its corner.|It is right when each of its colours lies beside the same colour of the corner.
+
+title Three corners
+letters r f B
+text We hold the puzzle always in the same way.|Front, at the bottom front left, is the target. Here we put the leaves right.
+text Right, at the top front right, is the source.|It holds the leaf that we need.
+text Back, at the top back left, is the only corner that we turn around.
+text Small letters are twists. r and f twist only that corner, with its three leaves.
+letters off
+
+title Find the leaf
+text Every leaf has a twin with the same two colours.|So where do we look for the right one?
+text At the corner itself, or at one of its three diagonal corners.|Diagonal corners are opposite corners of one star.
+text If the leaf isn't at Right, turn the whole puzzle round the Front corner, until it is.
+
+title The first leaf
+outline corner red blue yellow
+text Our target is the corner with red, blue and yellow.|It needs the leaf with red and blue, and that leaf is at Right.
+leaf 1
+text The leaf must be in the gap of the front star. It is there already.
+text Its place must be in the gap of the left star.|So we twist the target: f.
+do f
+text Both corners are ready. Now the elevator: B prime, r, B.
+text B prime: the left star comes up, with the place in its gap.
+do B'
+text r: the twist puts the leaf into that gap.
+do r
+text B: the star goes home, and the leaf rides down to the target.
+do B
+
+title The second leaf
+leaf 2
+text Next is the leaf with blue and yellow.
+text r brings it to the front star's gap.|f prime brings its place to the left star's gap.
+do r f'
+text And the elevator.
+do B' r B
+
+title The third leaf
+leaf 3
+text The same for the leaf with yellow and red.
+do r f'
+do B' r B
+text The first corner has its three leaves.
+text The elevator changes only the Right corner.|So a finished corner stays finished, when you don't use it as the source.
+
+title The next corner
+do hold:L,F
+outline corner red blue white
+text The next target is the corner with red, blue and white.|It needs three leaves too.
+leaf 4
+text Red and white: f, and the elevator.
+do f B' r B
+leaf 5
+text White and blue: r, f prime, and the elevator.
+do r f' B' r B
+leaf 6
+text Blue and red: the same again.
+do r f' B' r B
+
+title Two at once
+do hold:F,R
+outline corner orange green white
+leaf 7
+text This corner needs only one leaf: green and orange.
+do r' f'
+do B' r B
+text And look: the wrong leaf went to Right, and it belongs there.|So one elevator has finished two corners.
+do hold:R,F
+outline corner red green white
+leaf 8
+text The same here, with green and white.|Both corners are ready already.
+do B' r B
+
+title The last corner
+do hold:U,R
+outline corner orange blue yellow
+text One corner is left. It has its own three leaves,|but each of them is one place round.
+text Leave such a corner to the very end, and hold it at Right.
+text Look straight at it. Our leaves must go anticlockwise.|That is the elevator twice, with one more r between them.
+do B' r B r B' r B
+text If they must go clockwise, all three twists are r prime.
+text All the leaves are home.
+
+outline none
+title Two leaves swapped?
+text Sometimes a corner has its own three leaves, one is right,|and the other two sit in each other's places.
+text Then send one of the two away first, with the elevator.|After that bring the leaves back, as always.
+
+title Close the puzzle
+text Now twist every corner back half a click, clockwise.
+do close-half
+outline wrong-corners
+text Four corners don't fit yet. That is normal:|they were twisted where they sat.
+text Give each of them one more click. With other puzzles it can be two.
+do close-clicks
+
+title Solved
+outline none
+text And the Polaris Cube is solved!
+text The written guide and the app are below the video. The app reads your own puzzle|from six photos, and goes with you through every move.

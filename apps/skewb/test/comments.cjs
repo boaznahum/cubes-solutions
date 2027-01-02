@@ -1,7 +1,7 @@
 // Is each issue of the Skewb app done? From outside, as a reader on a phone.   NODE_PATH=$(npm root -g) node test/comments.cjs [live] [issues] [NUMBER ...: only these]
 // One test for each issue, by its number. It says FIXED or OPEN; that an issue is open is not an error.
-// issues: also compares with GitHub: an open issue of the app without a test here, or "live-check" and not done (exit 1 for each).
-const { execFileSync } = require('child_process'), { devices } = require('playwright'), { open, ready, next } = require('./site.cjs'), args = process.argv.slice(2), only = args.filter(a => /^\d+$/.test(a));
+// issues: also compares with GitHub: an open issue of the app without a test here, or live (../../shared/test/_live.cjs) and not done (exit 1 for each).
+const { live } = require('../../shared/test/_live.cjs'), { execFileSync } = require('child_process'), { devices } = require('playwright'), { open, ready, next } = require('./site.cjs'), args = process.argv.slice(2), only = args.filter(a => /^\d+$/.test(a));
 const GUIDE = '**/guides/skewb/index.html', state = p => p.evaluate(() => JSON.parse(localStorage.getItem('skewb'))), title = p => p.evaluate(() => document.getElementById('title').textContent.trim());
 const few = l => [...new Set(l)].slice(0, 4).join(' | ');
 /** Next, until the last page; look(p) on each. How many pages there were. */
@@ -43,12 +43,12 @@ const TESTS = {
     const p = await page(); if (!await p.locator('#files').count()) return [false, 'no photos yet'];
     const dir = require('path').join(__dirname, '../../../tools/skewb/photos/solved-'), W = 620, H = 827;      // the corners in a photo of this size; two of the faces are cut by its edge
     const Q = [['white-front-green-top', [110, 245], [584, 208], [579, 617], [132, 662]], ['red-front-green-top', [173, 165], [619, 135], [619, 568], [185, 598]], ['blue-front-yellow-top', [68, 132], [611, 134], [602, 612], [92, 614]], ['yellow-front-green-top', [213, 200], [619, 185], [619, 622], [223, 632]], ['green-front-white-top', [8, 133], [553, 130], [552, 608], [50, 610]], ['orange-front-green-top', [68, 263], [512, 225], [516, 617], [97, 654]]];
-    const rest = () => p.waitForFunction(() => document.querySelectorAll('#thumbs button').length === 6 && !/^(Reading|Analyzing|Waiting)/.test(document.getElementById('problem').textContent), null, { timeout: 90000 });
-    await p.setInputFiles('#files', Q.map(q => `${dir}${q[0]}.jpg`)); await rest(); await p.waitForTimeout(600); const alone = 6 - await p.locator('#thumbs button.bad').count(); let taps = 0;
+    const rest = () => p.waitForFunction(() => document.querySelectorAll('#thumbs > div').length === 6 && !/^(Reading|Analyzing|Waiting)/.test(document.getElementById('problem').textContent), null, { timeout: 90000 });
+    await p.setInputFiles('#files', Q.map(q => `${dir}${q[0]}.jpg`)); await rest(); await p.waitForTimeout(600); const alone = 6 - await p.locator('#thumbs .bad > button').count(); let taps = 0;
     if (alone < 6) {
-      await p.locator('#thumbs button.bad').first().click();
+      await p.locator('#thumbs .bad > button').first().click();
       for (; taps < 6 && await p.isVisible('#corners'); taps++) {
-        const i = await p.evaluate(() => [...document.querySelectorAll('#thumbs button')].findIndex(b => b.classList.contains('bad'))), b = await p.locator('#big').boundingBox();
+        const i = await p.evaluate(() => [...document.querySelectorAll('#thumbs > div')].findIndex(b => b.classList.contains('bad'))), b = await p.locator('#big').boundingBox();
         for (const [x, y] of Q[i].slice(1)) { const at = [b.x + x * b.width / W, b.y + y * b.height / H]; await p.mouse.move(...at); await p.mouse.down(); await p.mouse.move(at[0] + 1, at[1], { steps: 2 }); await p.mouse.up(); }
         await p.click('#cornersOk'); await p.waitForTimeout(200);
       }
@@ -83,6 +83,12 @@ const TESTS = {
     const squares = l => l.reduce((w, k, n) => w.then(() => put(n, k)), Promise.resolve()); await squares(['W', 'W', 'B', 'W', 'W']); await p.click('#hand [data-do=on]'); await put(0, 'W'); const early = await say(); await put(1, 'W'); const fault = await say(), framed = await p.locator('#hand .sides i.wrong').count(); await p.reload(); await p.waitForSelector('#hand:not([hidden])'); const kept = await p.locator('#hand .sides i.has').count(); await p.click('#hand [data-do=undo]'); const after = await say();
     return [/24 fields/.test(early) && /There are 6 white/.test(fault) && framed === 6 && kept === 7 && /24 fields/.test(after) && !p.errors.length, `"${early}", a fault: "${fault}", ${framed} squares framed; ${kept} there after a reload; one tap back: "${after}"`];
   } },
+  256: { says: 'in the list of ready cubes, Back at the top, not at the bottom', test: async ({ page }) => {      // on a 320 px phone: whole on the screen when the list opens, still there at its end, and it leads to the first screen
+    const p = await page('', { ...devices['iPhone 13'], viewport: { width: 320, height: 568 } }), at = () => p.evaluate(() => { const b = document.getElementById('bankBack'), q = b.getBoundingClientRect(); return !!(b.compareDocumentPosition(document.getElementById('list')) & 4) && q.top >= 0 && q.bottom <= innerHeight && q.height >= 44 && document.elementFromPoint(q.x + q.width / 2, q.y + q.height / 2) === b && document.documentElement.scrollWidth <= innerWidth; }), got = [];
+    await p.click('#choose'); await p.waitForSelector('#list button'); got.push(await at()); await p.evaluate(() => scrollTo(0, 1e6)); await p.waitForTimeout(200); got.push(await at()); await p.click('#bankBack'); got.push(await p.isVisible('#photos')); return [got.every(Boolean) && !p.errors?.length, `first, at the end of the list, back: ${got}`];
+  } },
+  219: { says: 'a link opens a ready cube at a step', test: async () => new Promise(r => require('child_process').execFile('node', [require('path').join(__dirname, '../../shared/test/link.cjs'), 'skewb', ...(args.includes('live') ? ['live'] : [])], { encoding: 'utf8' }, (e, out) => r([!e, out.trim().replace(/\n/g, '; ')]))) },      // which page each link opens: link.mjs
+  225: { says: 'a fourth speed, between normal and fast', test: async ({ page }) => { const p = await page(), l = []; await ready(p, 5); for (let k = 0; k < 4; k++) { l.push(await p.getAttribute('#speed', 'data-now')); await p.click('#speed'); } return [l.join() === 'normal,quick,fast,slow' && !p.errors.length, `the button: ${l}`]; } },
   204: { says: '"My Skewbs": Back at the top, not at the bottom', test: async ({ page }) => {
     // Twelve Skewbs with names on a 320 px phone: Back above the first row, whole on the screen when the list opens, and still there at its end; it works from both places
     const wrong = []; for (const he of [false, true]) { const p = await page(); await p.setViewportSize({ width: 320, height: 568 }); if (he) await p.click('#lang');
@@ -134,6 +140,7 @@ const TESTS = {
     return [r.black < .02 && r.dark > .005 && r.yellow > .03, `black ${(r.black * 100).toFixed(1)} %, seams and black ${(r.dark * 100).toFixed(1)} %, the guide's yellow ${(r.yellow * 100).toFixed(1)} %`];
   } },
 };
+Object.assign(TESTS, require('../../shared/test/_common.cjs')('skewb'));
 TESTS[146] = { says: 'the whole app', test: async ({ done }) => { const l = Object.keys(TESTS).filter(n => +n > 146), open = l.filter(n => !done[n]); return [!open.length, open.length ? `still open: ${open.map(n => '#' + n).join(', ')}` : 'all its stages are done']; } };
 (async () => {
   const site = await open(args.includes('live') ? 'live' : '', false), done = {}; let bad = 0;
@@ -142,7 +149,7 @@ TESTS[146] = { says: 'the whole app', test: async ({ done }) => { const l = Obje
   const numbers = Object.keys(TESTS).filter(n => !only.length || only.includes(n)).sort((a, b) => (a === '146') - (b === '146') || a - b), run = async n => { let r; try { r = await TESTS[n].test({ page, site, done }); } catch (e) { r = [false, 'ERROR ' + e.message.split('\n')[0]]; bad++; } done[n] = r[0]; console.log(`${r[0] ? 'FIXED' : 'OPEN '} #${n} ${TESTS[n].says}: ${r[1]}`); };
   await Promise.all(numbers.filter(n => n !== '146').map(run)); if (numbers.includes('146')) { if (only.length) console.log('#146 needs all the others'); else await run('146'); }
   if (args.includes('issues')) for (const i of JSON.parse(execFileSync('gh', ['api', 'repos/boaznahum/cubes-solutions/issues?state=open&labels=skewb-app&per_page=100'], { encoding: 'utf8' }))) {
-    if (!TESTS[i.number]) { bad++; console.log(`WRONG #${i.number} has no test: ${i.title}`); } else if (i.labels.some(l => l.name === 'live-check') && done[i.number] === false) { bad++; console.log(`WRONG #${i.number} is live-check and not done`); }
+    if (!TESTS[i.number]) { bad++; console.log(`WRONG #${i.number} has no test: ${i.title}`); } else if (live(i.labels.map(l => l.name), 'skewb') && done[i.number] === false) { bad++; console.log(`WRONG #${i.number} is live and not done`); }
   }
   await site.close(); process.exit(bad ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(2); });

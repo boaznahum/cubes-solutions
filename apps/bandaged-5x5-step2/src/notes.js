@@ -1,8 +1,29 @@
 // What the menu says about this app (../../shared/menu.js, #141). A new version gets one line here, the newest first: what the reader gets, so short that it stays one line on a 320 px phone.
 export const NOTES = [      // [version, English, Hebrew]
+  ['3.0', 'New: a Tutorial, larger cube', 'חדש: הדרכה, וקובייה גדולה יותר'],
+  ['2.42', 'Small improvements inside', 'שיפורים קטנים מבפנים'],
+  ['2.41', 'Small improvements inside', 'שיפורים קטנים מבפנים'],
+  ['2.40', 'Small improvements inside', 'שיפורים קטנים מבפנים'],
+  ['2.39', 'Small improvements inside', 'שיפורים קטנים מבפנים'],
+  ['2.38', 'Photos: a number and a trash', 'לכל תמונה מספר ופח'],
+  ['2.37', 'New: "Moves", all in a list', 'חדש: "סיבובים", כולם ברשימה'],
+  ['2.36', 'Sideways phone; more "Back"', 'טלפון שוכב; עוד "אחורה"'],
+  ['2.35', '"Quick" speed; Back on top', 'מהירות "זריז"; "אחורה" למעלה'],
+  ['2.34', 'New: "?", how to use the app', 'חדש: "?", איך משתמשים'],
+  ['2.33', 'Finished parts keep colours', 'מה שגמור נשאר צבעוני'],
+  ['2.32', '"Back" at the top, by "Home"', '"אחורה" למעלה, ליד "דף הבית"'],
+  ['2.31', 'Home; pauses when you leave', 'דף הבית; עוצר כשיוצאים'],
+  ['2.30', 'Small improvements inside', 'שיפורים קטנים מבפנים'],
+  ['2.29', 'Auto, and speed for the voice', 'אוטומטי, ומהירות גם לקול'],
+  ['2.28', 'Small improvements inside', 'שיפורים קטנים מבפנים'],
+  ['2.27', 'The new logo', 'הלוגו החדש'],
+  ['2.26', 'Small improvements inside', 'שיפורים קטנים מבפנים'],
+  ['2.25', 'If the voice hangs, Next works', 'הקול נתקע? אפשר להמשיך'],
+  ['2.24', 'Small improvements inside', 'שיפורים קטנים מבפנים'],
+  ['2.23', 'New email: write to me', 'מייל חדש: כתבו לי'],
   ['2.22', 'The outline flashes in Hebrew', 'המסגרת שמדברים עליה מהבהבת'],
   ['2.21', 'The named outline flashes', 'שיפורים קטנים מבפנים'],
-  ['2.20', 'My cubes: Back is at the top', 'הקוביות שלי: "חזרה" למעלה'],
+  ['2.20', 'My cubes: Back is at the top', 'הקוביות שלי: "אחורה" למעלה'],
   ['2.19', 'The outline is pink, easy to see', 'המסגרת ורודה, קל לראות אותה'],
   ['2.18', 'By hand: hold a side any way', 'בהזנה ביד: מחזיקים איך שנוח'],
   ['2.17', 'Enter your cube by hand', 'אפשר להזין קובייה ביד'],
@@ -26,6 +47,7 @@ export const NOTES = [      // [version, English, Hebrew]
   ['1.0', 'From photos to a solved cube', 'מתמונות עד קובייה פתורה'],
 ];
 export const ABOUT = {
+  help: true,      // the "?" beside the menu (#226); lines for this app alone: ../../shared/help.js
   guide: '../../guides/bandaged-5x5/', code: 'https://github.com/boaznahum/cubes-solutions/tree/main/apps/bandaged-5x5-step2',
   does: { en: 'Photograph your bandaged 5x5, and the app guides you to a solved cube, move by move, with voice and pictures.', he: 'מצלמים את הקובייה, והאפליקציה מובילה אתכם מהלך אחר מהלך עד קובייה פתורה, עם קול ותמונות.' },
 };

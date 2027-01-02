@@ -1,4 +1,4 @@
-"""List, for every guide, where its page, cheat sheet or pictures don't follow the house rules in HOW-TO-MAKE-A-GUIDE.md and Boaz's later
+"""List, for every guide, where its page, cheat sheet or pictures don't follow the house rules in how-to-create-a-cube/HOW-TO-MAKE-A-GUIDE.md and Boaz's later
 rules (no model talk on the page, a goal with "Matters / Doesn't matter" in every step, "front" written on cube pictures...).
 It only reads files and finds what a script can see; pictures still need a look by eye. Contents boxes and back links have
 their own checks (tools/guide-check.py, tools/contents-links.js).
@@ -9,6 +9,9 @@ import glob, os, re, sys
 SITE = 'https://boaznahum.github.io/cubes-solutions/'
 NOT_CUBES = {'shengshou-3-layer-pentahedron', 'shengshou-five-axis-5x5', '3x3-octahedron', 'void-cube-pyraminx',
              'star-square-1', 'skewb', 'polaris-cube'}   # other shapes or their own view: no check for the word "front"
+
+
+STEP = re.compile(r'(step|part|phase)\s*\d|\d+[a-z]\b', re.I)      # the title of a step or sub-step
 
 
 def text(html):
@@ -46,9 +49,10 @@ def check(folder):
     # every step and sub-step: goal, matters, doesn't matter, goal picture
     heads = [(m.start(), m.group(1), text(m.group(2))) for m in re.finditer(r'<h([23])[^>]*>(.*?)</h\1>', main, re.S)]
     for k, (at, level, title) in enumerate(heads):
-        if not re.match(r'(step|part|phase)\s*\d|\d+[a-z]\b', title, re.I):
+        if not STEP.match(title):
             continue
-        end = next((h[0] for h in heads[k + 1:]), len(main))
+        # down to the next step, or the next heading as large as this one: a smaller heading ("How do you know?") still belongs to the step
+        end = next((h[0] for h in heads[k + 1:] if h[1] <= level or STEP.match(h[2])), len(main))
         body = main[at:end]
         t = text(body)
         miss = [w for w, ok in (('goal', re.search(r'\bgoal\b', t, re.I)), ('matters', re.search(r'(?<!t )\bmatters?\b', t, re.I)),

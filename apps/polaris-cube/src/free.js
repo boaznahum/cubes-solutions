@@ -6,7 +6,7 @@ import { PACE } from './pace.js';
 import { T } from './words.js';
 
 const $ = id => document.getElementById(id);
-const canvas = $('live'), { yaw, pitch } = GUIDE.clips.stars, view = { yaw, pitch }, OPEN = { kind: 'all', what: 60 }, CLOSE = { kind: 'all', what: -60 };      // view: from where we look; first as in the clips, then as the finger turns it
+const canvas = $('live'), { yaw, pitch } = GUIDE.view, view = { yaw, pitch }, OPEN = { kind: 'all', what: 60 }, CLOSE = { kind: 'all', what: -60 };      // view: from where we look; first as on all pages, then as the finger turns it
 let render = null, pose = null, live = null, fine = 3, before = 0, away = 0, finger = null;      // fine: at most so many points of the picture for one of the page; less on a slow phone, while something moves; before: the time that the last one took; away: when the page was hidden or came back; finger: the one that turns the whole cube
 let chosen = 'URF';      // the corner that the buttons mean, named as the cube is held now
 const size = () => { const { width, height } = canvas.getBoundingClientRect(); return { width, height, one: Math.min(width, height) / 3.55 }; };      // 3.55: the turned half fits in it too

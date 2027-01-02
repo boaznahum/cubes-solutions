@@ -1,0 +1,55 @@
+# Part 8, step 3: the top layer. Words: the page's. Commands: README.md.
+voice Umbriel
+card Step 3|The top layer
+show solve_step2.4
+colour step2
+text Step 3: the top layer.
+wait 0.5
+card off
+title Step 3: the top layer
+text The bottom layer is ready. Hold the cube as before:|orange on top, white in front.
+during shadows left back bottom
+text The goal: the last three long corners are home, and the cube is solved.
+goal 3 5 step3
+text They come home together.|So look at one corner only: the white-green-orange one.
+outline white-green-orange
+wait 0.5
+text Its home is top front left, and that is in the top loop.|So it needs no home gate: the top loop itself brings it home.
+outline place top front left
+wait 1
+text The number says how many times to do the top loop,|until the corner is home.
+times 3 = 1
+wait 2.5
+text Ours is top back left, at number 1. So one top loop.
+lies white-green-orange: top back left
+follow white-green-orange: R U R' F2 L F L' U' F
+speed 1.2
+do R U R' F2 L F L' U' F
+lies white-green-orange: top front left
+merge
+text It is home, and with it the others. The cube is solved.
+outline none
+wait 1.5
+
+title Step 3: two top loops
+text
+show before orange R U R' F2 L F L' U' F R U R' F2 L F L' U' F
+wait 1
+text Is your corner top back right? That is number 2: do the top loop twice.
+lies white-green-orange: top back right
+times 3 = 2
+wait 1.5
+text The first time.
+follow white-green-orange: R U R' F2 L F L' U' F
+speed 0.8
+do R U R' F2 L F L' U' F
+lies white-green-orange: top back left
+text The second time.
+follow white-green-orange: R U R' F2 L F L' U' F
+do R U R' F2 L F L' U' F
+lies white-green-orange: top front left
+text Solved.
+outline none
+wait 1
+text That is the whole way: the shape, the bottom layer, the top layer.|The written guide and the cheat sheet are in the description.
+wait 2

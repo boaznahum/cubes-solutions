@@ -18,7 +18,7 @@ export const TURNS = [
 /** How the cube is held for this side: the matrix from the first hold. */
 export const heldFor = n => whole(TURNS.slice(0, n + 1).flatMap(t => t[0]).reduce((m, t) => times(t, m), ONE));
 export const FIELDS = PIECES.flatMap(q => Object.keys(GUIDE.pieces[q].faces).map(f => `${q}|${f}`));
-const OUTLINE = {};      // of each field on its side, from 0 to 1
+export const OUTLINE = {};      // of each field on its side, from 0 to 1
 const pct = v => `${Math.round(v * 1000) / 10}%`;
 /** For byhand.js: the 13 fields of each side, a star, 4 corners and 8 leaves, with their shapes from the model. */
 export const SIDES = TURNS.map(([, how], n) => {
@@ -46,8 +46,9 @@ const turned = cols => (cols.length < 3 ? [cols] : [0, 1, 2].map(i => cols.map((
 export const HOME = new Map(SPOTS.flatMap(s => turned(s.fields.map(id => COLOUR[id.split('|')[1]])).map(c => [s.kind + c.join(''), s.q])));      // the colours of a place, always in the same direction round -> the piece
 const AWAY = Object.fromEntries([['U', 'D'], ['F', 'B'], ['R', 'L']].flatMap(([a, b]) => [[COLOUR[a], COLOUR[b]], [COLOUR[b], COLOUR[a]]])), big = t => t[0].toUpperCase() + t.slice(1), words = l => l.map(k => NAMES[k]).join('-');
 /** Is this order of numbers made by an even number of swaps? */
-const even = l => { let n = 0; for (let i = 0; i < l.length; i++) for (let j = 0; j < i; j++) n += l[j] > l[i]; return n % 2 === 0; };
-const QUARTER = whole(spin(AXIS.U, 90)), away = Object.fromEntries(PIECES.map(q => { const v = on(QUARTER, GUIDE.pieces[q].middle); return [q, PIECES.filter(x => kind(x) === kind(q)).reduce((a, b) => (near(b, v) < near(a, v) ? b : a))]; }));      // where each place goes when the whole cube is turned once to the side
+export const even = l => { let n = 0; for (let i = 0; i < l.length; i++) for (let j = 0; j < i; j++) n += l[j] > l[i]; return n % 2 === 0; };
+const QUARTER = whole(spin(AXIS.U, 90));
+export const away = Object.fromEntries(PIECES.map(q => { const v = on(QUARTER, GUIDE.pieces[q].middle); return [q, PIECES.filter(x => kind(x) === kind(q)).reduce((a, b) => (near(b, v) < near(a, v) ? b : a))]; }));      // where each place goes when the whole cube is turned once to the side
 function near(q, v) { return GUIDE.pieces[q].middle.reduce((s, x, i) => s + (x - v[i]) ** 2, 0); }
 
 /** {wrong, why}: the fields that can't be so, and the first reason. An empty field is no fault.
@@ -83,7 +84,7 @@ export function possible(colours) {
 
 // ---- a side may be held any way round (#203): the colours of each side are right, how the side was turned is found here
 /** Where each field goes when the whole cube is turned like this: field -> field. */
-const carried = r => Object.fromEntries(FIELDS.map(id => { const [q, f] = id.split('|'), v = on(r, GUIDE.pieces[q].middle); return [id, `${PIECES.filter(x => kind(x) === kind(q)).reduce((a, b) => (near(b, v) < near(a, v) ? b : a))}|${faceOf(on(r, AXIS[f]))}`]; }));
+export const carried = r => Object.fromEntries(FIELDS.map(id => { const [q, f] = id.split('|'), v = on(r, GUIDE.pieces[q].middle); return [id, `${PIECES.filter(x => kind(x) === kind(q)).reduce((a, b) => (near(b, v) < near(a, v) ? b : a))}|${faceOf(on(r, AXIS[f]))}`]; }));
 /** ROUND[side][n]: the whole cube turned n quarters clockwise, as the reader sees that side. */
 const ROUND = SIDES.map((_, side) => { const m = heldFor(side); return [0, 1, 2, 3].map(n => carried(whole(times(back(m), times(spin(AXIS.F, -90 * n), m))))); });
 const move = (colours, to, ids = FIELDS) => Object.fromEntries(ids.filter(id => colours[id]).map(id => [to[id], colours[id]])), IDS = SIDES.map(s => s.cells.map(c => c[0]));
@@ -116,7 +117,7 @@ function fewest(colours) {
   const from = Object.fromEntries(best.turns.flatMap((n, side) => IDS[side].map(id => [ROUND[side][n][id], id]))); return { wrong: best.wrong.map(id => from[id]), why: best.why };
 }
 
-const ROTATIONS = Object.values(AXIS).flatMap(u => Object.values(AXIS).filter(f => !dot(u, f)).map(f => [u[1] * f[2] - u[2] * f[1], u[2] * f[0] - u[0] * f[2], u[0] * f[1] - u[1] * f[0], ...u, ...f]).map(back));
+export const ROTATIONS = Object.values(AXIS).flatMap(u => Object.values(AXIS).filter(f => !dot(u, f)).map(f => [u[1] * f[2] - u[2] * f[1], u[2] * f[0] - u[0] * f[2], u[0] * f[1] - u[1] * f[0], ...u, ...f]).map(back));
 /** The cube with these colours, held for this side, as every other cube of the app: with the moves that lead to it from the solved one. They come from the guide's own way to solve it, backwards. */
 export function entered(colours, n = 0) {
   const pose = {}, m = heldFor(n);

@@ -1,0 +1,12 @@
+// The signs of a row while it is played, four pictures for each turn, to look at (#276):   NODE_PATH=$(npm root -g) node tools/bandaged-3x3-tiles/sign_shots.cjs OUT.png [READY CUBE, wgr-ufl] [PAGE, the first with moves and signs]
+const { chromium } = require('playwright'), path = require('path'), { serve } = require('../../apps/shared/test/cubes.cjs');
+(async () => {
+  const [out, ready = 'wgr-ufl', page = '0'] = process.argv.slice(2), s = await serve(path.join(__dirname, '../..')), b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1380, height: 900 } }); p.on('pageerror', e => console.log(e.message)); await p.goto(`http://localhost:${s.address().port}/apps/bandaged-3x3-tiles/`);
+  console.log(await p.evaluate(async ([ready, page]) => {
+    const load = f => import(new URL('src/' + f, location.href).href), [{ Drawing }, { engine }, { marks, dimmed, signsAt }, { cubeAt }, { spec, quarters, CELLS }, { solvedFrom, GUIDE }, { lookIs }, { needed }] = await Promise.all(['draw.js', 'engine.js', 'guide.js', 'parts.js', 'cube.js', 'solved.js', 'render.js', 'view.js'].map(load)), json = f => fetch(f).then(r => r.json());
+    lookIs(await json(GUIDE + 'look.json')); const solved = solvedFrom(await json(GUIDE + 'cube.json')), E = engine(solved), { byColours } = await load('hand.js'), { reader } = await load('assemble.js'), read = { ...reader(solved), ...byColours(solved, reader(solved)) }, c = (await json('cubes.json')).find(c => c.id === ready), all = E.solve(read.cubeOf(Object.fromEntries(CELLS.map((id, i) => [id, c.colours[i]]))), 'beginner'), i = +page || all.findIndex(q => q.moves.length && signsAt(q, E, 0).length), q = all[i];
+    document.body.innerHTML = ''; document.body.style.cssText = 'margin:8px;max-width:none;background:#fff;color:#000;display:flex;flex-wrap:wrap';
+    for (let n = 0; n <= q.moves.length; n++) for (const t of n < q.moves.length ? [0, .25, .5, .75] : [0]) { const e = document.createElement('canvas'); e.style.cssText = 'width:170px;height:180px;display:block'; document.body.append(e); const d = new Drawing(e), cube = cubeAt(q, n), [axis, layers] = t ? spec(q.moves[n]) : []; d.faces = needed(all, E)[i]; d.signs = signsAt(q, E, n); d.show(dimmed(q, cube, E), marks(q, cube, E, n), t ? { axis, layers, angle: quarters(q.moves[n]) * Math.PI / 2 * t } : undefined); }
+    return `page ${i}: ${q.sub} ${q.kind} ${q.moves.join(' ')}`;
+  }, [ready, page])); await p.screenshot({ path: out, fullPage: true }); await b.close(); s.close();
+})();

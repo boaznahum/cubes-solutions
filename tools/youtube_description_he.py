@@ -7,8 +7,12 @@ lines, English and then Hebrew, and one block "TAGS" with the Hebrew tags. Links
 English file as they are. It stops when a line has no Hebrew, when the moves or numbers differ, or when YouTube's limits are
 passed. Invisible direction marks keep the moves in the right order inside the Hebrew text.
 """
+import os
 import re
 import sys
+
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+import contact  # noqa: E402
 
 LRM = "\u200e"
 MOVE = r"(?:[UDFLRB]w|[UDFBLRMESTXywurlfd])(?:[2']|(?![A-Za-z0-9]))"
@@ -33,6 +37,10 @@ def words(path):
 def line_he(line, w):
     if KEEP.match(line):
         return line
+    if line == contact.LINE:
+        return contact.LINE_HE
+    if line == contact.ALL:
+        return contact.ALL_HE
     if m := re.match(r"(.+): (https://\S+)$", line):
         return f"{line_he(m[1], w)}: {m[2]}"
     if m := re.match(r"(\d+:\d\d) (.+)$", line):

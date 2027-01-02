@@ -2,7 +2,7 @@
 
 Boaz, 2026-12-24: "work on bw too, give me the smallest that still looks good"; "No need for 3x3 steps": so steps 2, 3,
 4 and 6 only. He prints in black and white: no colours, a colour is a letter, light grey is what doesn't matter
-(HOW-TO-MAKE-A-GUIDE.md, section 5). A picture for each case, before the moves, and one for its mirror ("I think there
+(how-to-create-a-cube/HOW-TO-MAKE-A-GUIDE.md, section 5). A picture for each case, before the moves, and one for its mirror ("I think there
 missing cases in step 2 b&w"; "add the mirror pictures, two pages is ok"; "add the mirrors for steps 3 and 6 too",
 2026-12-25). Step 2 is page 1, the other steps are page 2. Step 2's marks: black = the tile, thick frame = where it goes, ring = must be free too, black ring
 filled = a tile stands there, cross = no tile exactly there.
@@ -21,6 +21,8 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 GUIDE = os.path.abspath(os.path.join(HERE, "..", "..", "guides", "bandaged-5x5"))
 sys.path.insert(0, GUIDE)
+sys.path.append(os.path.join(HERE, ".."))
+import contact  # noqa: E402
 import figures as F  # noqa: E402
 import model as M  # noqa: E402
 
@@ -426,9 +428,10 @@ PAGE = """<!doctype html>
   .bw .s2 { --u: min(11px, 2.5vw); }
   .bw .key { display: inline-block; box-sizing: border-box; width: .5em; height: .95em; border: 2px solid currentColor; vertical-align: -.12em; }
   .bw .key.t { border-width: .5em .3em; }   /* no background: phones don't print it */
+  .bw .title .logo { margin: 4px 0 0; background: none; }
   @media print {
     .bw { color: #000; }
-    body.cheat .bw h1 { font-size: 11pt; margin: 0 0 .8mm; }
+    body.cheat .bw h1 { font-size: 11pt; margin: 0; } body.cheat .bw .title { margin: 0 0 .8mm; } body.cheat .bw .title .logo { margin: 0; }
     .bw section { margin-top: 1.2mm; padding-top: .4mm; border-top-width: 1pt; font-size: 7.6pt; line-height: 1.22; }
     .bw .sub { margin-top: .8mm; padding-top: .5mm; border-top-width: .7pt; break-inside: avoid; } .bw .s6 p { font-size: 7.6pt; } .bw .s6 figure p { font-size: 7pt; }
     .bw .beside { flex-wrap: nowrap; gap: 0 6mm; break-inside: avoid; } .bw .beside > div:first-child { flex: 1 1 0; }
@@ -451,7 +454,7 @@ PAGE = """<!doctype html>
 <body class="cheat">
 <main class="bw">
   <div class="crumb"><a href="./">← Bandaged 5x5 guide</a><button type="button" class="print-btn" onclick="window.print()">Print</button><a class="print-btn" href="cheat-sheet.html">In colour</a></div>
-  <h1>Bandaged 5x5 <small>Letters are colours. Grey doesn't matter.</small></h1>
+  <div class="title"><img class="logo" src="../assets/logo/logo-round-gray-96.png" width="30" height="30" alt=""><h1>Bandaged 5x5 <small>Letters are colours. Grey doesn't matter.</small></h1></div>
   <section>
     <h2>1. First layer, the yellow one</h2><p class="say"><b>Goal: yellow on top, its sides match the centres.</b> Like a 3x3's cross and corners, with <code>w</code>.</p>
   </section>
@@ -486,6 +489,7 @@ PAGE = """<!doctype html>
   </section>
 </main>
 <script src="../assets/zoom.js"></script>
+<script src="../assets/logo.js" defer></script>
 </body>
 </html>
 """
@@ -500,7 +504,7 @@ def main():
     for key, figs in (("S2", s2), ("S3", s3), ("S4", s4), ("S6A", s6a), ("S6B1", b1), ("S6B2", b2), ("S6C", s6c)):
         page = page.replace(f"@{key}@", "\n".join(figs))
     with open(os.path.join(OUT, "cheat-sheet-bw.html"), "w") as f:
-        f.write(page)
+        f.write(contact.placed(page, f.name))
     print("wrote cheat-sheet-bw.html and", len(os.listdir(os.path.join(OUT, "img", "bw"))), "pictures")
 
 

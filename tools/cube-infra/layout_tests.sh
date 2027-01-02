@@ -1,0 +1,3 @@
+# The tests that a change of the layout, the links or "Back" can touch, in the 2x2, Skewb and bandaged 5x5 apps. Long: run it in the background, from the root of a checkout.   NODE_PATH=$(npm root -g) bash tools/cube-infra/layout_tests.sh
+for a in 2x2 skewb bandaged-5x5-step2; do echo "== sideways $a"; timeout 600 node apps/shared/test/sideways.cjs $a 2>&1 | tail -3; done
+python3 apps/shared/test/all.py --only "screen" --only narrow --only link --only comments --only jump --only "the speed" --only Hebrew --only version --only "common page" --only "ready" --only "by hand, the page" --only "shared page" --only "?" --only menu 2>&1

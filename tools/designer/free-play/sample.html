@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Play with the cube: a sample</title>
+<meta name="claude:search" content="A live 3x3 cube to turn on the screen: buttons for every move, a swipe on a layer turns it, a swipe beside the cube looks round it. With undo, scramble and reset. A design sample of a virtual Rubik's cube, on a light page.">
+<style>
+:root { --bg: #fbfaf6; --fg: #1f1e1a; --muted: #6b6a64; --line: #e0ddd3; --card: #fff; --accent: #2b6bd6; }
+* { box-sizing: border-box; } html, body { height: 100%; margin: 0; overscroll-behavior: none; } body { background: var(--bg); color-scheme: light; color: var(--fg); font: 17px/1.4 system-ui, sans-serif; }
+main { max-width: 700px; height: 100svh; margin: 0 auto; padding: .5rem 1rem calc(.6rem + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: .5rem; }
+header { display: flex; align-items: center; justify-content: space-between; min-height: 40px; } header b { font-size: 1.1rem; } header a { color: var(--accent); }
+#box { position: relative; flex: 1 1 0; min-height: 0; } #cube { display: block; width: 100%; height: 100%; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+button { min-height: 48px; padding: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--fg); font: inherit; touch-action: manipulation; -webkit-user-select: none; user-select: none; } button:active { background: #e8eefb; } button:disabled { opacity: .4; }
+#front { position: absolute; top: 0; right: 0; width: 64px; height: 46px; font-size: .8rem; line-height: 1.1; color: var(--accent); }
+#say { min-height: 1.5em; margin: 0; text-align: center; color: var(--muted); } #say b { color: var(--fg); font-family: ui-monospace, Menlo, monospace; }
+#moves { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px 4px; direction: ltr; } #moves button { font: 700 1.2rem ui-monospace, Menlo, monospace; }
+#row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; } #row button { font-size: .95rem; }
+@media (max-height: 480px) and (min-width: 560px) { main { max-width: 900px; display: grid; grid-template: auto 1fr auto auto / minmax(0, 1fr) minmax(0, 1.1fr); column-gap: 1rem; } header { grid-area: 1 / 1 / 2 / 3; } #box { grid-area: 2 / 1 / 5 / 2; } #say { grid-area: 2 / 2; align-self: end; } #moves { grid-area: 3 / 2; } #row { grid-area: 4 / 2; } }
+</style></head><body><main>
+<header><b>Play with the cube</b><a href="#" id="out">Back</a></header>
+<div id="box"><canvas id="cube" role="img" aria-label="The cube"></canvas><button id="front" hidden>Front view</button></div>
+<p id="say" aria-live="polite"></p><div id="moves"></div>
+<div id="row"><button id="undo">Undo</button><button id="mix">Scramble</button><button id="reset">Reset</button><button id="more" aria-pressed="false">M E S</button></div>
+</main><script type="module">
+import { angle, held, look, meant, named, quartersAt, round, START, touched } from 'x/touch.js';
+import { Cube, SOLVED, quarters, spec } from 'x/cube.js';
+import { scene, solid } from 'x/render.js';
+const $ = id => document.getElementById(id), el = $('cube'), g = el.getContext('2d'), view = { ...START }, HINT = 'Swipe a layer to turn it. Swipe beside the cube to look round it.';
+const TURN = 250, QUICK = 110, TAP = 10, LONGEST = 24, ROOM = .88;      // ROOM: the cube's widest picture takes so much of the box, the rest is for the finger beside it
+let cube = new Cube(SOLVED), done = [], row = [], now = null, grip = null, mixed = false, more = false, asked = 0;
+const LAYERS = ['LMR', 'DES', 'BSF'], NAME = [['L', 'M', 'R'], ['D', 'E', 'U'], ['B', 'S', 'F']];
+const unit = () => Math.min(el.clientWidth, el.clientHeight) * ROOM / (3 * Math.sqrt(3));      // CSS pixels for one piece: whichever way it is turned, the cube is never wider than its diagonal
+function show() {
+  asked = 0; const r = Math.min(devicePixelRatio || 1, 3), w = Math.round(el.clientWidth * r), h = Math.round(el.clientHeight * r), S = scene(); if (!S || !w) return; if (el.width !== w || el.height !== h) { el.width = w; el.height = h; }
+  S.start(w, h, unit() * r / Math.sqrt(1.5), w / 2, h / 2); solid(S, id => cube.colours[id], [], now && { axis: now.axis, layers: now.layers, angle: now.angle }, held(view)); g.clearRect(0, 0, w, h); g.drawImage(S.el, 0, 0, w, h, 0, 0, w, h);
+}
+const draw = () => { asked ||= requestAnimationFrame(show); };
+function look2() { $('undo').disabled = !done.length; $('front').hidden = Math.abs(view.yaw - START.yaw) < 1 && Math.abs(view.pitch - START.pitch) < 1; }
+const asSeen = m => { const back = (4 - round(view.yaw)) % 4; if ('MS'.includes(m[0]) && back % 2) return m; return named(m[0], back) + m.slice(1); };
+const said = m => { $('say').innerHTML = mixed && cube.solved() ? 'Solved!' : 'You turned <b>' + asSeen(m) + '</b>'; };
+const inverse = m => (m.endsWith('2') ? m : m.endsWith("'") ? m[0] : m + "'");
+const name = (axis, layer, q) => { const l = NAME[axis][layer], k = ((q % 4) + 4) % 4; if (!k) return null; return k === 2 ? l + '2' : Math.sign(quarters(l)) === (k === 1 ? 1 : -1) ? l : l + "'"; };
+/** Turns the rest of the way; then the move counts. */
+function turnTo(axis, layers, from, to, ms, then) {
+  const t0 = performance.now(), me = now = { axis, layers, angle: from, end: () => { if (now !== me) return; now = null; then(); } };
+  const go = t => { if (now !== me) return; const f = Math.max(0, Math.min(1, (t - t0) / ms)), e = 1 - (1 - f) ** 3; me.angle = from + (to - from) * e; if (f === 1) { me.end(); draw(); next(); } else { show(); requestAnimationFrame(go); } }; requestAnimationFrame(go);
+}
+function next() { if (now || grip || !row.length) { look2(); return; } const m = row.shift(), [axis, layers] = spec(m); turnTo(axis, layers, 0, quarters(m) * Math.PI / 2, row.length ? QUICK : TURN, () => { cube = cube.copy().turn(m); said(m); look2(); }); look2(); }
+const play = m => { done.push(m); row.push(m); next(); };      // done: all that counts, also what still waits; Undo takes the last of it back
+function buttons() { const l = more ? ['M', 'E', 'S', 'x', 'y', 'z'] : ['U', 'F', 'R', 'D', 'B', 'L']; $('moves').replaceChildren(...[0, 1].flatMap(p => l.map(c => { const b = document.createElement('button'), m = c + (p ? "'" : ''); b.textContent = m; b.onclick = () => play('MSxz'.includes(c) ? turned(m) : named(c, round(view.yaw)) + m.slice(1)); return b; }))); $('more').textContent = more ? 'U F R' : 'M E S'; $('more').setAttribute('aria-pressed', more); }
+/** M, S, x and z when the cube has been looked round: the letter means the layer as it is seen now. */
+const turned = m => { const k = round(view.yaw); let [c, rest] = [m[0], m.slice(1)]; const like = { M: 'L', S: 'F', x: 'R', z: 'F' }[c], to = named(like, k), pair = 'MS'.includes(c) ? { L: 'M', R: "M'", F: 'S', B: "S'" } : { R: 'x', L: "x'", F: 'z', B: "z'" }, out = pair[to]; return rest ? inverse(out) : out; };
+buttons(); $('more').onclick = () => { more = !more; buttons(); };
+$('undo').onclick = () => { if (done.length) { row.push(inverse(done.pop())); next(); } };
+const fresh = c => { now = grip = null; row = []; done = []; cube = c; draw(); look2(); };
+$('mix').onclick = () => { const c = new Cube(SOLVED), l = []; while (l.length < 25) { const f = 'UDFBRL'[Math.floor(Math.random() * 6)]; if (f !== l.at(-1)?.[0]) l.push(f + ['', "'", '2'][Math.floor(Math.random() * 3)]); } mixed = true; fresh(c.turn(l.join(' '))); $('say').textContent = HINT; };
+$('reset').onclick = () => { mixed = false; Object.assign(view, START); fresh(new Cube(SOLVED)); $('say').textContent = HINT; };
+$('front').onclick = () => { Object.assign(view, START); draw(); look2(); }; $('out').onclick = e => e.preventDefault();
+// ---- the finger
+const at = e => { const r = el.getBoundingClientRect(), u = unit(); return [(e.clientX - r.left - r.width / 2) / u, -(e.clientY - r.top - r.height / 2) / u]; }, fingers = new Map();
+const letGo = () => { const f = grip; grip = null; return f; };
+el.onpointerdown = e => {
+  if (e.button) return; el.setPointerCapture(e.pointerId); const p = at(e); fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (fingers.size > 1) { if (grip?.m) back(letGo()); grip = { orbit: true }; return; }
+  now?.end(); for (const m of row) cube = cube.copy().turn(m); row = [];      // what still waits is done at once, so a quick finger is never refused
+  const hit = touched(p, view, 1.5); grip = hit ? { hit, from: p, px: [e.clientX, e.clientY], id: e.pointerId, trail: [[e.timeStamp, 0]] } : { orbit: true };
+};
+el.onpointermove = e => {
+  const f = fingers.get(e.pointerId); if (!f || !grip) return; const dx = e.clientX - f.x, dy = e.clientY - f.y; f.x = e.clientX; f.y = e.clientY;
+  if (grip.orbit) { const turn = 57.3 / (unit() * 1.5 * Math.sqrt(1.5)) / fingers.size; view.yaw -= dx * turn; view.pitch = Math.max(-80, Math.min(80, view.pitch + dy * turn)); draw(); look2(); return; }
+  const p = at(e), d = [p[0] - grip.from[0], p[1] - grip.from[1]], far = Math.hypot(e.clientX - grip.px[0], e.clientY - grip.px[1]);
+  if (!grip.m) { if (far < TAP) return; grip.m = meant(grip.hit, d, view, 3, far < LONGEST ? .12 : -1); if (!grip.m) return; const a = angle(grip.m, d); grip.start = Math.sign(a) * Math.min(Math.abs(a), TAP / unit() / grip.m.per); }      // the layer begins where the finger was sure, not with a jump; no more than that is taken off, because a slow phone reports a whole flick at once
+ 
+  const a = angle(grip.m, d) - grip.start; grip.angle = Math.max(-Math.PI, Math.min(Math.PI, a)); grip.trail.push([e.timeStamp, grip.angle]); while (grip.trail.length > 2 && grip.trail[1][0] < e.timeStamp - 80) grip.trail.shift();      // the last 80 thousandths, by the clock of the finger (e.timeStamp): on a slow phone the page hears of it late; always one from before, because a slow phone reports a whole flick at once
+  now = { axis: grip.m.axis, layers: [grip.m.layer - 1], angle: grip.angle, end() {} }; draw();
+};
+function back({ m, angle: a }) { turnTo(m.axis, [m.layer - 1], a, 0, 150, () => {}); }
+const up = lost => e => {
+  if (!fingers.delete(e.pointerId)) return; if (grip?.orbit) { if (!fingers.size) { grip = null; next(); } return; } const f = letGo(); if (!f?.m) return next(); if (lost) return back(f);
+  const [t0, a0] = f.trail[0], t1 = e.timeStamp, q = quartersAt(f.angle, (f.angle - a0) / Math.max(16, t1 - t0)), m = name(f.m.axis, f.m.layer, q); if (!m) return back(f);
+  turnTo(f.m.axis, [f.m.layer - 1], f.angle, q * Math.PI / 2, 150, () => { cube = cube.copy().turn(m); done.push(m); said(m); look2(); });
+};
+el.onpointerup = up(false); el.onpointercancel = up(true);
+addEventListener('keydown', e => { const c = e.key.toUpperCase(); if (!e.metaKey && !e.ctrlKey && 'UDFBRL'.includes(c) && c.length === 1) play(named(c, round(view.yaw)) + (e.shiftKey ? "'" : '')); });
+new ResizeObserver(show).observe(el); document.addEventListener('visibilitychange', draw); $('say').textContent = HINT; look2();
+globalThis.sample = { view, state: () => ({ solved: cube.solved(), done: [...done], busy: !!now || !!grip || !!row.length }), unit, touched, look };
+</script></body></html>

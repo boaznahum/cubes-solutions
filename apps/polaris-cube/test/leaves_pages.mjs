@@ -1,0 +1,4 @@
+// Step 3, to read: every row of moves of the ready cubes, with the rare cases by name (AWAY, ROUND) and where the leaf goes.   node test/leaves_pages.mjs [p01 p09 ...]
+import fs from 'node:fs'; import { script } from '../src/script.js'; import { ready } from '../src/bank.js'; import { leafPlace } from '../src/see.js'; import { SAY } from '../src/say.js';
+const ids = process.argv.slice(2), cubes = JSON.parse(fs.readFileSync(new URL('../cubes.json', import.meta.url), 'utf8'));
+for (const c of cubes.filter(c => !ids.length || ids.includes(c.id))) { let k = 0; for (const s of script(ready(c), 'beginner')) if (s.stage === 'leaves' && s.sequence) console.log(c.id, ++k, s.part === 'The last corner: wrong order' ? 'ROUND' : s.acts.includes(SAY.leaf.away.home) ? 'AWAY' : '', s.sequence.join(' '), '  ', s.marks.map(m => m.place || `${leafPlace(s.cube, m.piece)}>${leafPlace(s.after, m.piece)}`).join(', ')); }

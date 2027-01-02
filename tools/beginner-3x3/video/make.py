@@ -22,6 +22,9 @@ from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "guides", "beginner-3x3"))
+sys.path.append(os.path.join(HERE, "..", ".."))
+import contact  # noqa: E402
+import logo_on  # noqa: E402
 import figures as G  # noqa: E402
 import model as M  # noqa: E402
 
@@ -331,6 +334,8 @@ def render(sc, move, part):
             x += w + gap
     for i, ln in enumerate(sc["text"].split("|")):
         centred(653 + 36 * i, ln, font(29))
+    contact.on_video(d, W, H, SS, font)
+    logo_on.video(im, SS)
     return im.resize((OW, OH), Image.LANCZOS).tobytes()
 
 
@@ -541,6 +546,7 @@ def saved_sound(script):
 def play(script, emit=None, voiced=True, half=False, lengths=None):
     """Runs the script; emit(picture, frames) gets every picture. Returns (seconds, [(when, wav)], [(when, kind, words)]).
     voiced False: every picture that may have to wait for the voice is held, so that realistic.py sees them all.
+    voiced "guess": about how long each sentence is; nothing is spoken, so it costs nothing.
     lengths: the seconds of every sentence, when the voice itself is not here."""
     sc = {"title": "", "text": "", "card": "", "colour": "all", "state": M.SOLVED, "moves": [], "at": 0, "new": (),
           "place": ONE, "goal": None, "faces": (), "far": FAR}
@@ -581,6 +587,8 @@ def play(script, emit=None, voiced=True, half=False, lengths=None):
                 secs = finish()
                 if not voiced:
                     length = 60
+                elif voiced == "guess":
+                    length = 0.8 + 0.058 * len(arg)
                 elif lengths is not None:
                     if arg not in lengths:
                         sys.exit(f"sound/ has no voice for {arg!r}: run make.py where the voice is")

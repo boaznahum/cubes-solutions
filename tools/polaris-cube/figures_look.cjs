@@ -1,4 +1,4 @@
-// Every figure of the Polaris guide by its number, one picture each, on a phone 320 wide (light and dark) and a desktop.
+// Every figure of the Polaris guide by its number, one picture each, on a phone 320 wide (light and dark) and a laptop (1280 x 720).
 // Says for each: the file, its own size, the size on the page; and what is wrong (missing, no caption, two pictures, sticks out).
 // Run:  NODE_PATH=$(npm root -g) node tools/polaris-cube/figures_look.cjs OUT_FOLDER [URL of the page]
 const { chromium } = require('playwright');
@@ -12,14 +12,14 @@ const url = process.argv[3] || 'file://' + path.resolve(__dirname, '../../guides
   let bad = 0;
   for (const [name, o] of [['phone', { viewport: { width: 320, height: 640 }, deviceScaleFactor: 2 }],
     ['dark', { viewport: { width: 320, height: 640 }, deviceScaleFactor: 2, colorScheme: 'dark' }],
-    ['desk', { viewport: { width: 1200, height: 900 } }]]) {
+    ['desk', { viewport: { width: 1280, height: 720 } }]]) {
     const p = await b.newPage(o);
     await p.goto(url, { waitUntil: 'networkidle' });
     const list = await p.evaluate(() => [...document.querySelectorAll('figure')].map(f => {
       const i = f.querySelectorAll('img, svg'), c = f.querySelectorAll('figcaption'), m = i[0], r = m && m.getBoundingClientRect();
       return { file: m && (m.getAttribute('src') || 'svg'), own: m && [m.naturalWidth, m.naturalHeight], page: r && [Math.round(r.width), Math.round(r.height)],
         bad: [i.length !== 1 && 'pictures: ' + i.length, c.length !== 1 && 'captions: ' + c.length, m && m.naturalWidth === 0 && 'missing',
-          r && (r.left < 0 || r.right > innerWidth) && 'sticks out',
+          r && (r.left < 0 || r.right > innerWidth) && 'sticks out', innerWidth > 700 && r && r.height > innerHeight && 'higher than a laptop window',
           c[0] && !getComputedStyle(c[0], '::before').content.includes('Figure') && 'no number'].filter(Boolean) };
     }));
     const wide = await p.evaluate(() => document.documentElement.scrollWidth);

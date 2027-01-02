@@ -26,21 +26,20 @@ SEQUENCES = {"stars": "Star algorithm", "elevator": "Elevator"}      # the clips
 
 # The sentences that the app says in the guide's own words: name: (part of the page, how the sentence begins). A sentence that isn't there any more is an error.
 SENTENCES = {
-    "nothing": ("corners", "In the cube shape nothing"), "half": ("corners", "First twist every corner"), "can": ("corners", "Now the puzzle can turn"),
-    "goal": ("corners", "Goal: all 8 corners"), "common": ("corners", "A corner may still be twisted"),
-    "right": ("corners", "Right is the top"), "goes": ("corners", "The corner you just did goes"),
-    "look": ("corners", "Look straight at the corner"), "round": ("corners", "Start at its white"), "four": ("corners", "When the 4 white corners"),
+    "nothing": ("corners", "In the cube shape nothing"), "can": ("corners", "Now the puzzle can turn"),
+    "goal": ("corners", "Goal: all 8 corners"), "goes": ("corners", "The corner you just did is now"),
+    "beside": ("corners", "The place beside it, Down"), "four": ("corners", "The 4 yellow corners on top"),
     # the lessons (src/lesson.js): the puzzle and how it moves
     "face": ("check", "Look at one face while"), "parts": ("check", "It should have 13 parts: 1 star"), "parts4": ("check", "4 corner pieces"), "parts8": ("check", "8 leaves, the small"),
     "corner": ("turns", "Corner: one of"), "corner3": ("turns", "It shows three"), "star": ("turns", "Star: the piece"), "star6": ("turns", "There are 6"), "leafIs": ("turns", "Leaf: one of"), "leaf3": ("turns", "Each corner has 3 leaves"), "leaf2": ("turns", "A leaf shows two"),
     "solvedStill": ("turns", "The solved cube doesn't"), "halfFirst": ("turns", "Twist every corner half"), "gap": ("turns", "Gap: the space"), "inGap": ("turns", "In the turning position every leaf"), "halfBack": ("turns", "At the end, twist every"),
-    "rotation": ("turns", "Rotation corner: the"), "full": ("turns", "Full corner: a corner"), "fullHalf": ("turns", "It is half the"), "turn": ("turns", "A turn goes around one"), "click": ("turns", "One click is a third"),
+    "rotation": ("turns", "Rotation corner: the"), "full": ("turns", "Full corner: a corner"),
     "turns": ("turns", "Turns (the full corner): the"), "stays": ("turns", "Stays: the far"), "cut": ("turns", "Look where the cut"), "leafGoes": ("turns", "So the corner stays, but"), "built": ("turns", "The leaves step is"),
-    "twist": ("turns", "In the turning position a corner also"), "twistIs": ("turns", "That is a twist"), "twistCut": ("turns", "The cut is only"), "nextGap": ("turns", "Each leaf goes to the gap of the next star. 3 clicks"), "story": ("story", "First the corners, then"),
+    "twistCut": ("turns", "The cut is only"), "nextGap": ("turns", "Each leaf goes to the gap of the next star. 3 clicks"), "story": ("story", "First the corners, then"),
     # Step 2: on a solved cube, and the wrong corner
-    "demoHold": ("stars", "Hold the solved cube with"), "demoOpen": ("stars", "Twist all 8 corners"), "demoClose": ("stars", "Twist the corners back"), "demoThree": ("stars", "Three stars moved round"), "demoLeaves": ("stars", "Some leaves changed place"), "demoBack": ("stars", "To put the stars back"),
-    "placesNot": ("stars", "Left and Right are places"), "placesAre": ("stars", "They are always the two corners"), "placesLook": ("stars", "The piece sitting there"), "ddUu": ("stars", "Down, down, up, up. Each corner"), "firstUp": ("stars", "The one that went down first"),
-    "after4": ("stars", "Check after each four moves. The front"), "after4sides": ("stars", "So have the left"), "after4corners": ("stars", "All 8 corners are back"), "after4top": ("stars", "The four top ones"), "slips": ("stars", "Two slips do no"), "slipLeft": ("stars", "Starting with Left"), "slipUndo": ("stars", "Undoing in the wrong"),
+    "demoHold": ("stars", "Try it once on a solved puzzle"), "demoLeaves": ("stars", "Some leaves changed place"), "demoBack": ("stars", "Do the star moves two more times"), "oneSequence": ("stars", "There is only one sequence"), "calledSo": ("stars", "We call it the star moves"), "look4": ("stars", "Look at the 4 corners round the star"), "whenPlace": ("stars", "A star is in place when"), "itsHome": ("stars", "That face is its home"),
+    "placesNot": ("stars", "L and R are places"), "placesAre": ("stars", "They are always the two corners"), "placesLook": ("stars", "The piece there changes"), "turns2": ("stars", "The two corners take turns"), "downUp": ("stars", "The first two moves bring"),
+    "after4": ("stars", "Check after each four moves. The front"), "after4sides": ("stars", "So have the left"), "after4corners": ("stars", "All 8 corners are back"),
 }
 STEPS = {"check": "turns", "turns": "story", "story": "corners", "corners": "stars", "stars": "leaves", "leaves": "sources"}      # the parts of the guide, and the one after each
 
@@ -118,7 +117,7 @@ def guide():
                        "steps": [{"kind": s[0], "what": s[1], "text": s[2]} for s in steps if s[0] not in ("rest", "tour")]}
     text = words()
     data = {"pieces": pieces, "colours": {k: list(v) for k, v in P.COLOUR.items()}, "dark": list(P.DARK), "grey": list(P.GREY),
-            "light": {"watts": [P.LIGHT * w for w in (900, 950, 850, P.BELOW)], "sky": P.WORLD}, "clips": clips, "seconds": moves.SECONDS, "pause": moves.PAUSE,
+            "view": {"yaw": P.VIEW[0], "pitch": P.VIEW[1]}, "light": {"watts": [P.LIGHT * w for w in (900, 950, 850, P.BELOW)], "sky": P.WORLD}, "clips": clips, "seconds": moves.SECONDS, "pause": moves.PAUSE,
             "says": sentences(text), "words": {k: hashlib.sha256(v.encode()).hexdigest()[:12] for k, v in text.items()}}
     lines = ",\n".join(f"  {json.dumps(k)}: " + ("{\n" + ",\n".join(f"    {json.dumps(n)}: {json.dumps(p)}" for n, p in v.items()) + "\n  }"
                                                   if k in ("pieces", "clips", "says") else json.dumps(v)) for k, v in data.items())
@@ -136,8 +135,15 @@ def stamp():
 def shape():
     """One star, one corner and one leaf as real3d.py builds them, with their round edges and all that goes with them (their
     children: the skirts below the stars, the thin plates in the hairlines), and how big the dark ball inside is."""
-    import bpy
+    import bpy  # noqa: I001   (first: bmesh comes with it)
+    import bmesh
     made = P.build()
+    for o in [made[q] for q in FIRST.values()]:                 # points that lie on each other: the rounding of the lips breaks on them (points that are no numbers)
+        b = bmesh.new()
+        b.from_mesh(o.data)
+        bmesh.ops.remove_doubles(b, verts=b.verts, dist=1e-5)
+        b.to_mesh(o.data)
+        b.free()
     graph = bpy.context.evaluated_depsgraph_get()
     ball = [o for o in bpy.context.scene.objects if o.type == "MESH" and not o.parent and o not in made.values()]
     assert len(ball) == 1, ball                                 # nothing else in the picture that the app doesn't know

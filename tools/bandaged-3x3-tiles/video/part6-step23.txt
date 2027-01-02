@@ -1,0 +1,58 @@
+# Part 6, step 2.3: the yellow-blue-red corner. Words: the page's. Commands: README.md.
+voice Umbriel
+card Step 2.3|The corner|yellow-blue-red
+show solve_step2.2
+colour step2.2
+text Step 2.3: the yellow-blue-red corner. This is the easiest one.
+wait 0.5
+card off
+title Step 2.3: the yellow-blue-red corner
+text Two corners are home already. The loop doesn't move them.
+during shadows left back bottom
+text The goal: the yellow-blue-red corner is home.|The yellow, the blue and the red centre meet bottom back right.
+goal 2.3 5 step2.3
+text Is it home already? Then go to step 2.4.|Not home? Then it must be in the loop.
+outline yellow-blue-red
+wait 0.5
+text Its home is in the loop too, the first one like that.|So it needs no home gate: the loop itself brings it home.
+outline place bottom back right
+wait 1
+text The number says how many times to do the loop,|until the corner is home.
+times 2.3 = 1
+wait 2.5
+text Ours is top front left, at number 1. So one loop.
+lies yellow-blue-red: top front left
+follow yellow-blue-red: F R U F R' F2 U'
+speed 1
+do F R U F R' F2 U'
+merge
+same solve_step2.3
+text It is home.
+outline yellow-blue-red
+wait 1
+
+title Step 2.3: more than one loop
+text
+show before orange F R U F R' F2 U' F R U F R' F2 U'
+wait 1
+text Is your corner at another place? Then you need more loops.
+lies yellow-blue-red: bottom front left
+outline yellow-blue-red
+wait 1
+text Here it is at number 2. So two loops.
+times 2.3 = 2
+wait 1.5
+text The first loop.
+follow yellow-blue-red: F R U F R' F2 U'
+speed 0.8
+do F R U F R' F2 U'
+lies yellow-blue-red: top front left
+text The second loop.
+follow yellow-blue-red: F R U F R' F2 U'
+do F R U F R' F2 U'
+lies yellow-blue-red: bottom back right
+text It is home. Step 2.3 is finished. Four loops are the most that you need.
+outline yellow-blue-red
+wait 1
+text From now on, don't use the loop any more.|It would take this corner away from its home.
+wait 1.5

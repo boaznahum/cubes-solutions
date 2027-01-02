@@ -19,7 +19,7 @@ A web page: six photos of the cube in, then it guides through the steps of the g
 | `src/guide34.js` | the same for steps 3 and 4. A case is explained move by move the first time, then its moves flow |
 | `src/render.js` | the realistic cube, drawn live with WebGL: measures and colours as in the realistic pictures of the guide; `draw.js` calls it (pictures: `node test/drawn_shots.cjs OUT.png`) |
 | `src/plain.js` | the same cube, flat: only for a phone without WebGL (picture: `node test/drawn_shots.cjs OUT.png plain`) |
-| `src/guide5.js`, `src/he5.js` | step 5, and its Hebrew. `pale`: the squares that don't matter now are drawn pale (`isPale`, used by `draw.js`) |
+| `src/guide5.js`, `src/he5.js` | step 5, and its Hebrew. `pale`: the squares that don't matter now are drawn pale (`isPale`, used by `draw.js`); the long tiles and the yellow side are finished then and keep their colours (#232) |
 | `src/guide6.js`, `src/he6.js` | step 6, and its Hebrew; `pale6`: the pale squares of 6a and 6b |
 | `src/mine.js` | "My cubes": what is kept in the browser. Every cube from photos or with a name stays in the list; of the other ready ones the last five |
 | `src/words.js`, `src/he.js` | the language: the code has its texts in English, and `he.js` has the Hebrew of each. The button עברית / English changes it, also while solving, and the choice is kept. On the first screen it is a word, while solving עב / EN beside the speaker. `?lang=he` opens the page in Hebrew at once |
@@ -27,15 +27,20 @@ A web page: six photos of the cube in, then it guides through the steps of the g
 | `src/apart.js` | step 4, "Elsewhere on the front": the guide's short row apart: the setup, the case, the undo (#63) |
 | `src/scramble.js` | "Scramble a cube": moves for a solved cube that its long tiles let through (#76) |
 | `src/slot.js` | the cyan outline: stays from the explanation to the end of the row, and travels with the turns that take its place (#75) |
-| `src/arrows.js` | the purple arrows before a turn (#14). A turn before a case gets one by itself (`app.js`); a case has `arrows` in its `acts` |
+| `src/arrows.js` | the purple arrows before a turn (#14). Every row of moves has one: it shows where the piece goes, or which layer begins (#265). All moves of a row are on one page, after its words and arrows (#259) |
 | `src/draw.js`, `src/voice.js`, `src/app.js` | the drawing, the voice, the page |
+| `src/link.js` | a link into the app (#219): `#ready=c23&step=4.2&way=advanced` opens the ready cube c23 at Step 4, its second case; also `6b`, `5.middle.2`. An id in `cubes.json` never changes; `node test/link.mjs list` shows every address |
+| `src/lesson.js`, `src/helesson.js` | the Tutorial (#230, #250): seven lessons and the goals of the six steps, played on the guiding's own page; the introduction of a new scrambled cube; the lesson that a button beside the cube opens during Steps 1, 2, 5 and 6b (#267). A link: `#learn=moves.R2`, or `#learn=moves&step=4`. Its page is [`apps/shared/tutorial.js`](../shared/tutorial.js). Pictures of all pages: `node test/lesson_look.cjs DIR [he]` |
+| `src/view.js` | which hidden faces a page draws: only those that matter (#258, #268); and the largest cube that leaves the buttons free. A change of faces is a soft zoom (`look()` in `draw.js`, #271). Pictures: `node test/view_look.cjs DIR HASH` |
+| `src/signs.js` | the tick, the cross and the lock on the pieces (#266); they travel with the piece (#276). The switch for them, and the click of a turn (#274), are in Settings (#272), from `apps/shared/` |
+| `src/moves.js` | the list "Moves" (#257): which letters stand in it, and the small picture of each. `node test/moves.mjs` compares them with the steps and the model |
 | `cubes.json`, `src/bank.js` | the ready cubes to choose from (made by `build/bank.py`: add a cube there); the app solves them live |
 | `voice/sentences.txt` | every sentence, for the recorded voice (made by `build/voice_list.mjs`). A sentence without a clip is only a subtitle, never the phone's own voice, so make the clips before an update. Clips that aren't used any more stay for one update. Hebrew: `voice/he/`, the same way (`node build/voice_list.mjs he`); the clips with `python3 ../beginner-3x3/build/voice_he_clips.py LIST OUTDIR` (LIST: `file\|spoken words`, the first and third column), then `python3 build/voice_speed.py he`. Only a few vowel points (`ONLY` in he.js) |
 
 ## The buttons of the guiding page
 
 - One row: to the start of the step (again, or at the start: the step before), back, pause, **Next**, to the next step. All but Next are symbols; the name of each is there for a screen reader (`#pause span` has the word that a tap does now).
-- **All times are in `src/pace.js`** (#96), with the names of the common page. The voice off: the text rolls in `#rolled` (`line()`, `roll()` in app.js), Next works at any moment, the reader chooses slow, normal or fast. Test: `test/pace.cjs`; pictures: `test/pace_look.cjs OUTDIR`.
+- **All times are in `src/pace.js`** (#96), with the names of the common page. The voice off: the text rolls in `#rolled` (`line()`, `roll()` in app.js), Next works at any moment, the reader chooses slow, normal or fast in one button, also with the voice (#212), below Auto, the play mode (#211): `../PLAY-MODE.md`, test `../shared/test/_auto.cjs`. Test: `test/pace.cjs`; pictures: `test/pace_look.cjs OUTDIR`.
 - Steps 1 and 5 open with the 3x3 (#93): `open3()` in guide5.js; `flash` in a sentence: these outlines flash while it is said. Pictures: `node test/three_shots.cjs OUT.png`.
 - Step 6b has two parts, as in the guide (#86): `place.half` 1 or 2, seen in the line at the top. Pictures: `node test/parts6_shots.cjs OUT.png`.
 - **The outline that a sentence names flashes until the sentence is over** (#202): `namedIn()` in app.js finds it in the words ("highlighted in pink", "the cyan outline"), `glow()` in draw.js draws it. In Hebrew too: the app finds it in the English sentence, which it always has. Not with reduce motion, and it waits on Pause. No English sentence ends in a colour. Test: `test/named.cjs [live] [OUTDIR]`, about 7 minutes.
@@ -110,7 +115,7 @@ GitHub runs those that need no browser and no photos after every change of the g
 python3 test/qa.py --photos DIR [--quick] [--done]
 ```
 
-It says which version is on the site and if it is new since the last QA (`test/qa_last.json`; `--done` writes it), runs every test above (about 4 minutes), and looks at the site itself. `--quick`: only the site. How the issues work: `HOW-TO-MAKE-A-GUIDE.md`, section 1.
+It says which version is on the site and if it is new since the last QA (`test/qa_last.json`; `--done` writes it), runs every test above (about 4 minutes), and looks at the site itself. `--quick`: only the site. How the issues work: `how-to-create-a-cube/HOW-TO-MAKE-A-GUIDE.md`, section 1.
 
 - **A new issue needs a test:** `NO TEST` says so, and `CHANGED` when its title changed. Add it to `TESTS` in `test/comments.cjs`, by its number, and a crude fix in `test/crude_fixes.py`: the test must say OPEN on the app of today and FIXED on that copy.
 - `TO MARK`: fixed on the site: give it the label `live-check`. `NOT TRUE`: it has that label, or is closed, and it isn't fixed. `READ`: Boaz wrote last.

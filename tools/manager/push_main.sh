@@ -2,7 +2,7 @@
 # Bring the last commit of the manager's branch to main: only the paths given, on top of the newest main, never forced.
 #   bash tools/manager/push_main.sh [PATH ...]      default: tools/manager .claude/skills/manager
 # Another session pushed in the same second? It begins again from the new main, up to five times.
-# A file that others change too (HOW-TO-MAKE-A-GUIDE.md): look first that yours has main's lines, `git diff origin/main -- FILE`.
+# A file that others change too (how-to-create-a-cube/HOW-TO-MAKE-A-GUIDE.md): look first that yours has main's lines, `git diff origin/main -- FILE`.
 cd "$(git rev-parse --show-toplevel)" || exit 1
 paths=("$@"); [ $# -gt 0 ] || paths=(tools/manager .claude/skills/manager)
 top=$(git rev-parse HEAD); dir=$(mktemp -d)/main

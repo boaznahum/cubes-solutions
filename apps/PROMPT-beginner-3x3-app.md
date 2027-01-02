@@ -1,6 +1,6 @@
 # Prompt: the guided app for the beginner 3x3
 
-**History** (2026-12-24). For a new app say only "new app" and the puzzle: the skill `new-app` and [the common page](HOW-TO-MAKE-AN-APP.md) hold everything.
+**History** (2026-12-24). For a new app say only "new app" and the puzzle: the skill `cube` and [the common page](../how-to-create-a-cube/HOW-TO-MAKE-AN-APP.md) hold everything.
 
 Copy everything below the line into a new Claude session on `boaznahum/cubes-solutions`.
 
@@ -18,8 +18,8 @@ You are making a guided app for my beginner 3x3 guide, like the one that already
 
 If a file is not on `main` yet, it is on the branch `claude/kind-mayer-ro3i5s`: `git fetch origin claude/kind-mayer-ro3i5s`.
 
-1. `CLAUDE.md` and `HOW-TO-MAKE-A-GUIDE.md`: the rules of the project.
-2. **`apps/HOW-TO-MAKE-AN-APP.md`: everything learned from the first app.** The parts, my reviews, photos, voice, tests, and how to work with my computer. Follow it; don't learn it again.
+1. `CLAUDE.md` and `how-to-create-a-cube/HOW-TO-MAKE-A-GUIDE.md`: the rules of the project.
+2. **`how-to-create-a-cube/HOW-TO-MAKE-AN-APP.md`: everything learned from the first app.** The parts, my reviews, photos, voice, tests, and how to work with my computer. Follow it; don't learn it again.
 3. `apps/bandaged-5x5-step2/README.md` and `PLAN.md`, then its code: `src/guide.js`, `src/app.js`, `src/voice.js`, `src/draw.js`, `src/photos.js`, `src/assemble.js`, `src/engine.js`.
 4. `guides/beginner-3x3/README.md`, `index.html` and `model.py`. `model.py` has a 3x3, every sequence of the page in `CHECKS`, and a `Solver` that plays the whole method.
 5. Your memory notes about this repository, if you have them.

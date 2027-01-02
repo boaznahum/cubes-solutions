@@ -46,7 +46,9 @@ export class Voice {
   /** One sentence: its clip, a second try, or the time to read it. */
   async one(text, still) {
     const src = this.on && this.clips[this.key(text)];
-    if (src && (await this.clip(src) || still() && await this.clip(src)) || !still()) return;
+    let done = src ? await this.clip(src) : null;
+    if (done === false && still()) done = await this.clip(src);
+    if (done || !still()) return;
     const speed = this.speed;
     for (let left = this.time(text), t = performance.now(); left > 0 && still();) { await later(Math.max(4, Math.min(50, left / speed()))); const now = performance.now(); if (!this.held()) left -= (now - t) * speed(); t = now; }
   }
@@ -54,8 +56,21 @@ export class Voice {
   time = pace().timeFor; speed = () => 1; held = () => false;
   /** The words by which the list of the clips knows a sentence: as it was written, unless the app says otherwise (the bandaged app: as it is shown). */
   key = text => text;
-  /** Plays a clip; false: it can't be played here. */
-  clip(src) { return new Promise(r => { const a = this.audio; a.onended = () => r(true); a.onerror = () => r(false); a.onpause = () => { if (!a.ended) r(true); }; a.src = src; a.play().catch(e => r(e.name === 'AbortError')); }); }
+  /** Plays a clip; false: it can't be played here; null: it hangs, so no second try (#207). */
+  clip(src) {
+    const a = this.audio, mine = this.playing = {}; let watch;
+    return new Promise(r => {
+      a.onended = () => r(true); a.onerror = () => r(false); a.onpause = () => { if (!a.ended) r(true); };
+      a.src = src; a.play().catch(e => r(e.name === 'AbortError'));
+      let at = a.currentTime, still = 0;                                    // looks are counted, not the clock: a page that slept in the background has not hung
+      watch = setInterval(() => {
+        if (this.playing !== mine) return r(true);                          // another clip has the player
+        if (a.currentTime !== at) { at = a.currentTime; still = 0; } else if (++still >= 20) { r(null); a.pause(); }
+      }, this.hang / 20);
+    }).finally(() => clearInterval(watch));
+  }
+  /** So long (ms) may a clip stand still, before or in the middle, until its sentence is left to the subtitle. */
+  hang = 10000;
 }
 /** A clip that is packed in the index itself (build/preview.py). */
 const packed = uri => URL.createObjectURL(new Blob([Uint8Array.from(atob(uri.split(',')[1]), c => c.charCodeAt(0))], { type: 'audio/mpeg' }));

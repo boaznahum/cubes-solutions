@@ -1,29 +1,29 @@
 // The arrows on the puzzle, before a movement: which way it goes. An arrow is a row of points in space; draw.js puts them on the picture.
 import { AXIS, corner, dot, held, on, spin } from './cube.js';
-const unit = v => { const l = Math.hypot(...v); return v.map(x => x / l); }, row = f => Array.from({ length: 33 }, (_, i) => f(i / 32));
-/** Part of a circle round an axis, `high` above the middle: its middle lies towards `to`, it goes `degrees` far, anticlockwise if they are more than 0. */
-function arc(axis, to, high, wide, degrees) {
-  const a = unit(axis), k = dot(a, to), u = unit(to.map((v, i) => v - k * a[i])), start = u.map(v => v * wide);
-  return row(f => on(spin(a, degrees * (f - .5)), start).map((v, i) => v + a[i] * high));
+import { row } from '../../shared/arrow.js';
+const unit = v => { const l = Math.hypot(...v); return v.map(x => x / l); };
+/** A turn or a twist: a ring round the axis of the corner, open at the front, where its head is; draw.js puts the axis through it (#217). Seen from its edge a ring is only a line: then it leans a little towards the reader, as in the guide. Wide for half the puzzle, narrow for the corner alone. */
+function round(c, eye, back, wide, high = RING) {
+  const lean = Math.abs(dot(unit(c), unit(eye))) < .2 ? .36 : 0, a = unit(unit(c).map((v, i) => v + lean * unit(eye)[i])), k = dot(a, eye), u = unit((k > .97 ? [-1, -1, 1] : eye).map((v, i) => v - (k > .97 ? dot(a, [-1, -1, 1]) : k) * a[i])).map(v => v * wide), way = back ? 1 : -1;
+  return Object.assign(row(f => on(spin(a, way * (-245 + 285 * f)), u).map((v, i) => v + c[i] * high), 60), { axis: c, far: .97 + Math.max(.53, Math.min(1.05, .35 / Math.sqrt(1 - k * k))) });      // far: the end of the axis; longer if it points at us
 }
-/** The arrows of a movement (a step of cube.js), seen from `eye`. A corner behind has its arrow on the side towards us: a clockwise turn would look the other way on its far side. A twist has it on the outer side of the corner, so that the leaves in front stay free. */
-export function arrows({ kind, what }, eye) {
-  if (kind === 'turn' || kind === 'twist') { const back = what.endsWith("'"), c = corner(what.replace("'", '')), out = ['L', 'B', 'D'].filter(f => dot(AXIS[f], c) > 0); return [arc(c, c.map((v, i) => (kind === 'twist' && out.length === 1 ? (AXIS[out[0]][i]) : i === (c[2] < 0 ? 2 : 0) ? 0 : v)), kind === 'turn' ? 1.02 : 1.35, kind === 'turn' ? 1.08 : .62, (back ? 1 : -1) * (kind === 'turn' ? 120 : 200))]; }
-  if (kind === 'all') return ['URF', 'ULF', 'URB', 'DRF'].map(corner).map(c => arc(c, eye.map((v, i) => v + AXIS.U[i]), 1.5, .5, Math.sign(what) * 230));
+/** What a run of moves does with the stars, before it begins: from each star to the face where it comes, as in the guide (#217). list: [from, to, along], two points in space (draw.js, flown); along: what only moves along has a broken arrow. */
+export function flights(list, cam, near = 9) {      // near: at most so far from the middle of each end
+  const [right, up] = [cam.slice(0, 3), cam.slice(3, 6)], middle = [0, 1, 2].map(i => list.reduce((s, [p]) => s + p[i], 0) / list.length);
+  return list.map(([p, q, along]) => {
+    const d = q.map((v, i) => v - p[i]), x = dot(d, right), y = dot(d, up), gap = Math.min(.12, near / Math.hypot(x, y)), side = up.map((v, i) => x * v - y * right[i]), out = list.length > 2 && dot(side, p.map((v, i) => (v + q[i]) / 2 - middle[i])) < 0 ? -1 : 1, pull = p.map((v, i) => (v + q[i]) / 2 + .34 * out * side[i]);      // bowed to the left of its way; the three of a run outwards: a loop, open in the middle
+    return { pts: row(f => { const t = gap + (1 - 2 * gap) * f; return p.map((v, i) => v * (1 - t) ** 2 + 2 * pull[i] * t * (1 - t) + q[i] * t * t); }), dash: !!along };
+  });
+}
+const RING = 1.24;      // where the ring is, in corners from the middle
+/** The same, ready for a drawing. bold: so many times thicker; in a small picture the arrow is hard to see otherwise (#218). */
+export const SMALL = 1.5;
+export const bodies = (m, eye, bold = 1) => arrows(m, eye, bold > 1 ? 1.2 : 1).map(pts => ({ pts, axis: pts.axis, far: pts.far, bold }));
+/** The arrows of a movement (a step of cube.js), seen from `eye`. */
+export function arrows({ kind, what }, eye, k = 1) {
+  if (kind === 'turn' || kind === 'twist') { return [round(corner(what.replace("'", '')), eye, what.endsWith("'"), kind === 'turn' ? .66 * k : .42 * k ** 1.7)]; }
+  if (kind === 'all') return ['URF', 'ULF', 'ULB', 'DLF', 'DRF'].map(corner).map(c => Object.assign(round(c, eye, what < 0, .36, 1.1), { far: 0 }));      // every corner: the ring alone, the axes would hide the puzzle
   const [axis, degrees] = kind === 'cube' ? [AXIS.U, what] : held(what); if (!degrees) return [];
-  const near = dot(unit(axis), eye), to = Math.abs(near) > .9 ? AXIS.U : eye.map((v, i) => v - near * unit(axis)[i]);      // round the side that we see
-  return [arc(axis, to, near < 0 ? -.55 : .1, 1.72, Math.sign(degrees) * 95)];
-}
-const PURPLE = ['#b05cff', '#7a1fd1'];
-/** Draws one, thick, growing and purple with a white rim: pts on the picture, s: how big. */
-export function arrow(g, pts, s) {
-  const [light, deep] = PURPLE, len = [0]; pts.forEach((p, i) => { if (i) len.push(len[i - 1] + Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1])); });
-  const all = len[len.length - 1], head = Math.min(.5 * s, all * .42), left = [], right = [], K = 28;
-  const at = l => { let i = 1; while (i < pts.length - 1 && len[i] < l) i++; const f = (l - len[i - 1]) / (len[i] - len[i - 1] || 1), a = pts[i - 1], b = pts[i], h = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, (b[0] - a[0]) / h, (b[1] - a[1]) / h]; };
-  const put = (l, w) => { const [x, y, dx, dy] = at(l); left.push([x - dy * w, y + dx * w]); right.push([x + dy * w, y - dx * w]); };
-  for (let i = 0; i <= K; i++) { const l = (all - head) * i / K; put(l, s * (.05 + .075 * l / (all - head))); } put(all - head, .27 * s);
-  const shape = [...left, pts[pts.length - 1], ...right.reverse()], paint = g.createLinearGradient(...pts[0], ...pts[pts.length - 1]); paint.addColorStop(0, light); paint.addColorStop(1, deep);
-  g.save(); g.lineJoin = g.lineCap = 'round'; g.beginPath(); shape.forEach((p, i) => (i ? g.lineTo(...p) : g.moveTo(...p))); g.closePath();
-  g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = .14 * s; g.shadowOffsetY = .05 * s; g.strokeStyle = '#fff'; g.lineWidth = .15 * s; g.stroke(); g.shadowColor = 'transparent';
-  g.fillStyle = paint; g.fill(); g.strokeStyle = 'rgba(0,0,0,.25)'; g.lineWidth = .015 * s; g.stroke(); g.restore();
+  const a = unit(axis), side = dot(a, eye) < 0 ? -1 : 1;      // the whole puzzle: the same axis and ring, out of the side that we see (#218)
+  return [round(a.map(v => v * side * 1.2), eye, degrees * side < 0, .8)];
 }

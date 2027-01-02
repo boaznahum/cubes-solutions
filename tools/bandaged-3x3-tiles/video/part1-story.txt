@@ -1,0 +1,87 @@
+# Part 1, the story. Words: the page's (corner, centre, face, the shape, the loop). Commands: README.md.
+voice Umbriel
+card The Bicube|How to solve it
+show solved
+text This is the Bicube, also called Meffert's Bandaged Cube.
+wait 1
+card off
+title The Bicube
+text It looks like a 3x3, but a tile can be small, or long.|A long tile covers two squares.
+outline tile front yellow-blue-red, right single corner
+wait 1
+text A long tile joins the two pieces under it.|They always move together.
+outline yellow-blue-orange
+wait 0.6
+speed 1.2
+move R
+wait 0.4
+move R'
+text So most faces are blocked, most of the time.
+move F2
+wait 0.3
+text Here the top can't turn: these pieces lie across its edge.|Never use force.
+outline blocks U
+wait 1.5
+text
+outline none
+move F2
+text Three faces are hidden. They float beside the cube,|as if you saw through it.
+during shadows left back bottom
+wait 1
+text Now we mix it.
+show solve
+wait 1.5
+text We solve it in three steps.|First quickly, and then slowly, one step after the other.
+text Hold it like this: white on top, blue in front, orange on the right.|These are the centres. They never change their face.
+outline tile top white centre, front blue centre, right orange centre
+wait 1
+
+title Step 1: the shape
+text First the shape: the pattern that the long and the small tiles make.|We don't look at the colours yet.
+outline none
+colour none
+wait 1.5
+text The goal: the centres point the right way, and the single corner is in front.|Pink outline: look here. Grey: it doesn't matter now.
+goal 1 5 step1
+text Three centres, one after the other, and then the single corner.
+play 1 7
+text The shape is right.
+wait 1
+
+title The new hold
+text Now turn the whole cube, once:|orange on top, white in front, blue on the right.
+hold orange
+text Hold it like this until the end.|Red is at the bottom. It never turns.
+wait 1
+
+title Step 2: the bottom layer
+text Like on a 3x3, now the corners go home, layer by layer.|First the four corners with red: they belong in the bottom layer.
+goal 2 5 step2
+text One short sequence does most of the work: the loop. It brings a corner|to its home gate, and from there one move takes it home.
+wait 0.5
+text First the yellow-green-red corner.
+outline yellow-green-red
+play 2.1 5
+text The white-blue-red corner.
+outline white-blue-red
+play 2.2 5
+text The yellow-blue-red corner. Here the loop itself brings it home.
+outline yellow-blue-red
+play 2.3 3
+text And the white-green-red corner.
+outline white-green-red
+play 2.4 6.5
+text The bottom layer is ready.
+wait 1
+
+title Step 3: the top layer
+text Only three corners are left, all on top.
+goal 3 4 step3
+text Another sequence, the top loop, moves just these three.|When one of them is home, all three are home.
+play 3 4
+text The cube is solved.
+wait 1.5
+text That is the story: the shape, the bottom layer, the top layer.
+wait 1
+text Now we go slowly through each step.
+wait 1.5
