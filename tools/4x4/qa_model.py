@@ -48,18 +48,35 @@ def look(cube):
 
 
 page = open(os.path.join(ROOT, 'guides/4x4/index.html'), encoding='utf-8').read()
-part = lambda i: page.split(f'id="{i}"')[1].split('<h3')[0]
-long_codes = lambda i: [c for c in re.findall(r'<code>(.*?)</code>', part(i)) if ' ' in c]
-A, A_OUT, A_LONG = long_codes('story-flipped')
-B_CORNERS, B = long_codes('story-swap')
+def codes(i):
+    """The sequences of one section, by its id, up to the next heading"""
+    part = re.split(r'<h[23]', page.split(f'id="{i}"')[1])[0]
+    return [' '.join(c.split()) for c in re.findall(r'<(?:code|pre)>(.*?)</(?:code|pre)>', part, re.S) if ' ' in c.strip()]
+ROW, PIECE = codes('centres')
+TURN, PAIR = codes('pairs')
+A, = codes('flipped-do')
+A_LONG, = codes('flipped-advanced')
+B_CORNERS, = codes('swap-see')
+B, = codes('swap-do')
 see = lambda text: look(play(start(), text))
 
-assert play(start(), A) == play(start(), A_OUT); print('ok  case A: the short way to write it and the long one are the same')
+c = play(start(), ROW); home = {p: o for p, o in c.items() if len(sides(p)) == 1}
+assert {p for p, o in home.items() if face(o) != face(p)} == {(x, y, 4) for x in (1,) for y in (-1, 1)} | {(-1, -4, z) for z in (-1, 1)}
+assert all(home[1, y, 4][1] == -4 and home[1, y, 4][0] == -1 for y in (-1, 1)); print('ok  a row: bottom in the layer l and front in the layer r change places; the other centres stay')
+c = play(start(), PIECE); m = {p: o for p, o in c.items() if p != o}
+assert len(m) == 3 and m[-1, 1, 4] == (-1, -4, 1); print('ok  one piece: front left of the bottom centre to the upper left of the front centre; three centre pieces move, nothing else')
+c = play(start(), TURN); assert all(face(c[p]) == face(p) for p in c if len(sides(p)) == 1)
+assert sides(c[3, 1, 4]) == sides(c[4, 1, 3]) == {'F', 'R'} and face(c[3, 1, 4]) == 'R' and c[3, 1, 4][1] == -1
+assert sides(c[-3, 1, 4]) == {'F', 'L'} and c[-3, 1, 4] == (-3, 1, 4); print('ok  the flip alone: front right turned round, its upper and lower piece change, front left and the centres stay')
+apart = play(start(), PAIR); assert look(apart)[0]                          # the centres are whole
+# the two pieces that PAIR puts together at the front left: the upper one of the front left, and the upper one of the front right
+up, low = apart[-3, 1, 4], apart[-3, -1, 4]; assert up == (-3, 1, 4) and sides(low) == {'F', 'R'} and low[1] == 1, (up, low)
+assert face(low) == 'F'; print('ok  slice, flip, slice back: the upper piece of front right comes under the upper one of front left, its front colour in front')
 assert see(A) == (True, {'FU', 'BU', 'DF', 'BD'}, {}, 0); print('ok  case A: exactly these four come apart: top front, top back, bottom front, bottom back')
 assert see(A_LONG) == (True, set(), {'FU': ('FU', True)}, 0); print('ok  case A, long: only the top front pair turns over')
 assert see(B) == (True, set(), {'FU': ('BU', True), 'BU': ('FU', True)}, 0), see(B); b = play(start(), B)
 assert all(face(o) == 'U' for p, o in b.items() if face(p) == 'U'); print('ok  case B: the two pairs change places, nothing else; yellow stays up')
 c = see(B_CORNERS); assert c[:3] == (True, set(), {}) and c[3] == 3; c = play(start(), B_CORNERS)
 assert all(p == o for p, o in c.items() if sides(p) == {'U', 'F', 'R'}); print('ok  the corner sequence: three corners, the front right one stays')
-assert see("R L F2 U' B") [1] == set() and len(re.findall('OLL parity|PLL parity', page)) == 2
+assert see("R L F2 U' B")[1] == set() and len(re.findall('OLL parity|PLL parity', page)) == 2
 print('all right')
