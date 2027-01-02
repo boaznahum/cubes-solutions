@@ -1,5 +1,7 @@
 title: Bandaged 5x5 QA
 branch: claude/role-bandaged-qa
-session: 
-state: ready for a new session, since 2026-12-28 19:44 UTC
+session: 01YRgLpYbs1MRHBJQNN42csG
+state: working since 2027-01-02 01:35 UTC
 talk: orange-orange-704:bandaged-qa
+effort: medium
+model: claude-sonnet-5-6
