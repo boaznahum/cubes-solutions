@@ -424,7 +424,7 @@ def play(script, emit=None, voiced=True, lengths=None):
                     if room and voiced:
                         length = max(length, hebrew_seconds(arg))
                     quiet = secs + length + 0.7
-                log.append((secs, cmd, arg))
+                log.append((secs, cmd if arg else "clear", arg))
                 sc["text"], sc["moves"] = arg, []
                 if not sc["goal"]:
                     sc["new"] = frozenset()
@@ -545,6 +545,8 @@ def play(script, emit=None, voiced=True, lengths=None):
             stop(why)
     during = False
     secs = finish()
+    if room and voiced:                    # the Hebrew of the last sentence may begin late, when the one before it is long
+        secs += hold(emit, frame(sc), 1.5)
     print(f"moves ok, {secs:.1f} s; the cube at the end: {'solved' if sc['state'] in (C.START, C.run('c')) else 'not solved'}", flush=True)
     return secs, said, log
 

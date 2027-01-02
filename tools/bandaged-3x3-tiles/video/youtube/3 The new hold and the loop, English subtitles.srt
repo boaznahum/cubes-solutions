@@ -1,0 +1,91 @@
+1
+00:00:00,000 --> 00:00:05,083
+The new hold, and the loop: what you need for steps 2 and 3.
+
+2
+00:00:05,133 --> 00:00:08,317
+Step 1 is finished: the shape is right.
+
+3
+00:00:08,367 --> 00:00:18,317
+Now take the whole cube and turn it, without turning any face:
+orange on top, white in front, blue on the right.
+
+4
+00:00:18,367 --> 00:00:23,283
+The single corner stays where it is: on top, in front, on the right.
+
+5
+00:00:23,333 --> 00:00:31,350
+Green is on the left now. Red is at the bottom: it never turns.
+Hold the cube like this until the end.
+
+6
+00:00:31,400 --> 00:00:37,583
+The letters stay the same: U is the top, F the front,
+R the right, L the left.
+
+7
+00:00:37,633 --> 00:00:45,583
+Three words say where a corner lies:
+top or bottom, front or back, left or right.
+
+8
+00:00:45,633 --> 00:00:48,483
+This is top front left.
+
+9
+00:00:48,533 --> 00:00:51,217
+This is bottom back right.
+
+10
+00:00:51,267 --> 00:00:56,917
+And where is its home? Where the three centres of its colours meet.
+
+11
+00:00:57,967 --> 00:01:03,683
+Now the loop. On the solved cube you see best what it does.
+
+12
+00:01:03,733 --> 00:01:13,517
+It sends five long corners on, each to the next place, along its arrow.
+Pink: where it is now. Light blue: where it goes.
+
+13
+00:01:13,567 --> 00:01:19,817
+Only two places are not in the loop:
+bottom front right, and bottom back left.
+
+14
+00:01:19,867 --> 00:01:25,350
+Now slowly. Follow one corner: it is bottom front left.
+
+15
+00:01:25,400 --> 00:01:39,350
+This is the loop: seven turns.
+
+16
+00:01:40,233 --> 00:01:52,417
+Now it is top front left. The loop again.
+
+17
+00:01:52,467 --> 00:02:01,050
+Bottom back right. Again.
+
+18
+00:02:01,100 --> 00:02:10,717
+Top back right. Again.
+
+19
+00:02:10,767 --> 00:02:19,783
+Top back left. Once more.
+
+20
+00:02:19,833 --> 00:02:27,183
+After five loops everything is back.
+So the loop brings a corner to any of these five places.
+
+21
+00:02:27,233 --> 00:02:32,417
+Next: step 2. The corners go home.
+

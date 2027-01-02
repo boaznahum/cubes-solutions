@@ -4,184 +4,184 @@ First, how to hold it. A face towards you is the front.
 The top is up.
 
 2
-00:00:07,067 --> 00:00:13,717
+00:00:07,067 --> 00:00:13,817
 Only two corners turn: the two top corners of the front,
 the Left one and the Right one.
 
 3
-00:00:13,767 --> 00:00:19,083
+00:00:13,867 --> 00:00:18,817
 Right down:
 the top comes down to the front.
 
 4
-00:00:19,133 --> 00:00:26,150
+00:00:18,867 --> 00:00:25,883
 Right up: the front goes up to the top.
 It undoes Right down.
 
 5
-00:00:26,200 --> 00:00:31,450
+00:00:25,933 --> 00:00:30,917
 Left down:
 the top comes down to the front.
 
 6
-00:00:31,500 --> 00:00:38,517
+00:00:30,967 --> 00:00:37,850
 Left up: the front goes up to the top.
 It undoes Left down.
 
 7
-00:00:38,567 --> 00:00:46,583
+00:00:37,900 --> 00:00:46,050
 Sometimes you turn the whole Skewb.
 Turn left: the right face comes to the front.
 
 8
-00:00:46,633 --> 00:00:52,250
+00:00:46,100 --> 00:00:51,350
 Turn right: the left face comes to the front.
 
 9
-00:00:52,300 --> 00:01:00,717
+00:00:51,400 --> 00:00:59,417
 Turn half round: the back comes to the front.
 
 10
-00:01:00,767 --> 00:01:04,950
+00:00:59,467 --> 00:01:03,950
 Step 1, slowly.
 This is the Skewb of our story.
 
 11
-00:01:05,000 --> 00:01:16,950
+00:01:04,000 --> 00:01:15,950
 Goal: four white corners round the white centre,
 and on each side the two bottom corners in one colour.
 
 12
-00:01:17,200 --> 00:01:24,783
+00:01:16,200 --> 00:01:23,783
 The bottom, which we can't see, floats below the Skewb.
 The white centre stays there for all of step 1.
 
 13
-00:01:24,833 --> 00:01:32,983
+00:01:23,833 --> 00:01:30,550
 Take any white corner at the bottom. Turn the whole Skewb
 until it is at the front right. Here it is there already.
 
 14
-00:01:33,033 --> 00:01:38,683
+00:01:30,600 --> 00:01:35,550
 White must face down.
 Here it faces the front.
 
 15
-00:01:38,733 --> 00:01:46,550
+00:01:35,600 --> 00:01:43,083
 The guide's picture: white faces the front.
 These four moves twist the corner.
 
 16
-00:01:46,600 --> 00:01:57,083
+00:01:43,133 --> 00:01:53,617
 Left down, Right up,
 Left up, Right down.
 
 17
-00:01:57,133 --> 00:02:00,917
+00:01:53,667 --> 00:01:56,983
 White faces down:
 this corner is done.
 
 18
-00:02:00,967 --> 00:02:08,483
+00:01:57,033 --> 00:02:03,883
 No white corner at the bottom? Take one on top,
 at the front left. Soon you see how it comes down.
 
 19
-00:02:08,533 --> 00:02:15,783
+00:02:03,933 --> 00:02:10,850
 Turn left. The corner that is done goes
 to the bottom front left.
 
 20
-00:02:15,833 --> 00:02:20,383
+00:02:10,900 --> 00:02:14,917
 The next empty place comes
 to the bottom front right.
 
 21
-00:02:20,433 --> 00:02:30,183
+00:02:14,967 --> 00:02:24,817
 Which corner goes there? It has white, and the front colour
 of the corner beside it. Here that is orange.
 
 22
-00:02:30,233 --> 00:02:36,583
+00:02:24,867 --> 00:02:30,383
 It is the white, orange and blue corner.
 Here it is at the bottom, at the back left.
 
 23
-00:02:36,633 --> 00:02:42,617
+00:02:30,433 --> 00:02:35,117
 Only the second corner can be there.
 First it must go to the top.
 
 24
-00:02:42,667 --> 00:02:54,617
+00:02:35,167 --> 00:02:47,117
 Half round, Right up,
 and half round again.
 
 25
-00:02:54,767 --> 00:03:02,717
+00:02:47,567 --> 00:02:54,517
 Now it is on top, at the back right.
 Right up brings it to its place.
 
 26
-00:03:02,767 --> 00:03:06,717
+00:02:54,567 --> 00:02:57,917
 White faces the right.
 
 27
-00:03:06,767 --> 00:03:12,817
+00:02:57,967 --> 00:03:03,350
 The guide's picture: for this case
 there are four other moves.
 
 28
-00:03:12,867 --> 00:03:23,350
+00:03:03,400 --> 00:03:14,050
 Right up, Left down,
 Right down, Left up.
 
 29
-00:03:23,400 --> 00:03:27,183
+00:03:14,100 --> 00:03:17,683
 White faces down. Two corners are done.
 
 30
-00:03:27,233 --> 00:03:31,550
+00:03:17,733 --> 00:03:21,917
 Turn left again.
 
 31
-00:03:31,600 --> 00:03:38,250
+00:03:21,967 --> 00:03:28,383
 The corner that is done has blue in front.
 So now we want the white, blue and red corner.
 
 32
-00:03:38,300 --> 00:03:45,750
+00:03:28,433 --> 00:03:35,383
 It is on top, at the front left:
 Right down brings it to its place.
 
 33
-00:03:45,800 --> 00:03:56,550
+00:03:35,433 --> 00:03:45,617
 White faces the right.
 You know these moves.
 
 34
-00:03:56,600 --> 00:03:59,417
+00:03:45,667 --> 00:03:48,250
 Three corners are done.
 
 35
-00:03:59,467 --> 00:04:04,417
+00:03:48,300 --> 00:03:52,817
 Turn left once more.
 
 36
-00:04:04,467 --> 00:04:12,517
+00:03:52,867 --> 00:04:01,750
 The last one is white, red and green.
 It is on top, at the back right: Right up.
 
 37
-00:04:12,567 --> 00:04:17,050
+00:04:01,800 --> 00:04:05,717
 White faces down already.
 There is nothing to twist.
 
 38
-00:04:17,100 --> 00:04:24,183
+00:04:05,767 --> 00:04:12,217
 Four white corners round the white centre,
 and on each side the two bottom corners in one colour.
 
 39
-00:04:24,233 --> 00:04:28,183
+00:04:12,267 --> 00:04:16,217
 Next, step 2: the yellow corners.
 

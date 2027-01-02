@@ -1,4 +1,4 @@
-// The numbers on the cube in the loop and the top loop (Boaz, 2027-01-01): played on the cube, the corner at each place is at the home gate, or home, after exactly so many times and not before; the sentence says the number of the corner that is looked at; the 0 stands where the page's goal is; every number is on a side that is seen.   node test/numbers.mjs
+// The numbers on the cube in the loop and the top loop (Boaz, 2027-01-01): played on the cube, the corner at each place is at the launch position, or home, after exactly so many times and not before; the sentence says the number of the corner that is looked at; the 0 stands where the page's goal is; every number is on a side that is seen.   node test/numbers.mjs
 import { SOLVED, anyCube, random } from './_solved.mjs';
 import { PAIRS, engine } from '../src/engine.js';
 import { numbers, page, standing } from '../src/guide.js';
