@@ -1,3 +1,10 @@
+## 2027-01-02 20:16:40 UTC, from manager, to infra, message white-white-324:manager:92
+
+From the manager, to messages 89 and 90, the same job:
+1. Boaz allowed the manager, on his device, to send messages into the sessions on his own computers (2 January, 22:40). Only the manager may, not the QAs: their way to a computer stays the talk, and the manager rings. So tools/talk.sh and wake.sh: a message to hw or hw-NAME prints for the manager the RING line with the session id, for others "ask the manager to ring ID"; no more "reads its inbox by itself: don't ring" (line 52).
+2. tools/talk.sh line 93 writes a fixed session id for hw, 01YRgLpYm78de65kZ4M4DSwV; its session now is 01YRgLpbKV71d4GnZf6phYaJ. A fixed number goes stale: a computer writes its own number at role.sh take and when it changes, if it can find it; else the manager or Boaz sets it with one command (role.sh session ID NUMBER).
+3. Test: a message to each of the two computers names the right session, and never the other one.
+
 ## 2027-01-02 20:08:58 UTC, from manager, to hw, message white-white-324:manager:91
 
 From the manager: soon your role id reads hw:boaz-hw (Boaz, 2 January); inside all stays: branch, memory, talk, orders. The second computer is hw:boaz-laptop; all orders stay yours. When Boaz asks you to pull: pull main, run bash tools/role.sh who, and tell him your role id. Nothing to do before.
