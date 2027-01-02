@@ -68,20 +68,47 @@ The edge is in none of these places? Do any of these recipes with the other top 
 
 R L' R' L' R L' R' L' (1 2i 1i 2i 1 2i 1i 2i) turns only the top left corner, one third anticlockwise. All the rest stays. The leaflet says: better to avoid this case.
 
-## To discuss: the leaflet and our guide
+## The discussion with Boaz, 2 January 2027: all of this goes into the guide
 
-All the recipes above were tried on the computer model, and they do what is written here. The order of the steps is the same as in our guide. The differences:
+Boaz: "Please memorize our discussion all must go to the guide". He calls the leaflet's method **"the new"**. Don't mix it with our old method ("dont try to combine").
 
-1. **Step 2, the biggest difference.** The leaflet: the empty place is in front, and the edge comes from the middle right or the middle left, with the top corners only. Our guide: the empty place is at the top left, the edge comes from one launch position, with corners 4 and 2 (4i 2i 4 2).
-2. **Fewer things to learn.** In the leaflet the two recipes of step 2 come back in step 4, and every recipe uses only R and L.
-3. **Step 4.** The leaflet also moves a long edge straight from one middle place to the other. Our guide first takes it up, then down.
-4. **Left or right of the corner.** On your barrel both ways work, and give two different solved patterns. Our guide teaches only one, as in your photos. The leaflet's pattern A is the other one.
-5. **What the leaflet leaves out.** An end edge that is in the wrong place of the first end. Also, two end edges of one colour that are exchanged, so that only two look wrong. Our guide has both.
+### How to speak
 
-**Proposal:** take step 2 and the straight moves of step 4 from the leaflet, and keep our pattern and our two extra cases.
+- Three steps, in these words: **first layer, middle layer, last layer**. The corners of the last layer (turn the barrel over, make them flat) belong to the step "middle layer".
+- Don't mix the step with the place where a piece is now: "the edge goes down to the middle layer" confused him while the step was the first layer. Say first which step we are in, then where the edge is.
+- Words alone are hard to follow. Show a picture with the names on it: corner, edge, middle edge, first / middle / last layer (`names_picture.py`).
+- To compare two pictures, show **the same colour** in both, the blue edge in front.
 
-Questions for you:
+### First layer
 
-- Step 2 as in the leaflet, or as it is now?
-- Numbers (1, 2) or letters (R, L)?
-- Only the pattern of your photos, or both?
+1. The four corners: turn each one until it is flat.
+2. The edges. Hold the place to fill at the top front. Every case ends in the first one, with two recipes only:
+   - The edge is in the middle layer: R L' R' L from the right, L' R L R' from the left. Its flat side must look at you; if not, take the other edge of this colour.
+   - The edge is in the last layer: turn a bottom corner, sometimes two, until the edge is in the middle layer. The leaflet draws only the one at the bottom front; at the side or the back is in 97 % of the scrambles.
+   - **Not in the leaflet:** the edge is in the first layer already, in a wrong place. Hold it at the top front and do R L' R' L; it goes down to the middle layer. Place after place: in about 45 % of the scrambles; always choosing another place first: still about 5 %.
+3. The first layer is right when: the corners are flat; the edges are flat; all four edges are on the same side of their corners.
+
+### LEFT or RIGHT: choose one side
+
+- RIGHT: the blue corner is on the right of the blue edge (the photos of his solved barrel). LEFT: on its left (the leaflet's pictures). Both can be solved on his barrel.
+- **The same side in the first and in the last layer.** Each layer is looked at while it is at the top. The leaflet says this only in half a sentence of step 2, and not what happens if not.
+
+### Middle layer
+
+The four recipes of the leaflet. Needs a clear rule for a middle edge that is in none of the four pictures (80 % of the scrambles): a recipe that doesn't take out a middle edge that is already correct. There is always one.
+
+### Last layer
+
+- Three wrong: the correct one at the back, then R' L R L' or L R' L' R. Four wrong: one of the two once, then three are wrong.
+- **Two swapped** (he met it on his own barrel): when the corners are flat, the middle layer is done and exactly two have a wrong colour, the last layer is aimed at the other side than the first. Nothing to undo: aim at the side of the first layer, and three or four are wrong.
+- All colours correct, but one edge in each layer isn't flat: the two edges of this colour are exchanged. Back to the first layer, and bring the other one.
+- The recipe for one twisted corner is never needed: after the corners are flat they stay flat.
+
+### Open
+
+- Which side his own first layer has, and whether the two swapped edges are solved by this.
+- Does the guide teach one side (RIGHT, as in the photos) or both?
+- Letters R, L or numbers 1, 2 in the recipes?
+- The old guide's case "only two look wrong" says that two can be wrong by colour through exchanged edges; the model finds this only with the other side. Check this text when the page is written.
+
+Scripts: `leaflet_check.py` (the recipes), `leaflet_solve.py` (20,000 solves by the leaflet alone), `leaflet_two_swapped.py` (the last layer), `names_picture.py` (the picture).
