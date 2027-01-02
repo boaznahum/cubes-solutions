@@ -1,10 +1,9 @@
-Saved 2027-01-02 09:57 UTC, commit 36f27c2f0
+Saved 2027-01-02 13:26 UTC, commit d8be118c2
 
-**Memory for the next one** (2027-01-02; Boaz: "Yes, shut down all six": team closed)
+**Memory for the next one** (2027-01-02; the manager's goal lines for the Bandaged 5x5 are done)
 
-- **In work: nothing.** All 23 lines of `tools/bandaged-5x5/PLAN.md` are done and live: app 3.1, the guide with the one-sequence yellow cross (Boaz said yes, Q-4876), the video texts.
-- **Live check of 3.1:** full `qa.py --quick` marked parts 1-3 red; all 21 tests passed alone on the live site, `_slow` green. Likely slow loading in parallel, not proven.
-- **Waits for Boaz:** his look at the app issues of 3.0 and 3.1 and the older ones; #109 (4-page colour sheet); #125 (YouTube description line).
-- **Never asked of Boaz yet:** should the introduction also appear in "Advanced", as it does now?
-- **Not tested:** a real phone, paper, his own photos (private set absent), about 100 new voice clips.
-- **How to test a commit:** `bash tools/bandaged-5x5/qa_commit.sh COMMIT OUT` (background, 30-75 min). A red comment test: alone, `node test/comments.cjs N`. After a push: `python3 test/qa.py --quick --done` in apps/bandaged-5x5-step2 (background, no short timeout), then `bash tools/checks.sh`. `_slow.cjs` tests only the local copy.
+- **In work: nothing.** 3.2 live (main 6372ebf2, with the 3x3 guide #285). #280, #75, #262, #316 done. App archived and freed.
+- **#312 (turned phone, text cut)** is red about half the runs, also on 3.1: told infra (shared rolled.js). Repeat it: `bash tools/bandaged-5x5/rolled_repeat.sh OUT` after qa_commit.sh filled OUT.
+- **Waits for Boaz:** his look at the app issues (3.0 to 3.2 and older); #109; #125.
+- **Not tested:** a real phone, paper, his own photos (private set absent: the two photo-set tests are red for that alone).
+- **How to test a commit:** `bash tools/bandaged-5x5/qa_commit.sh COMMIT OUT` (background, about 45 min). A red comment test alone: `PART=N node test/comments.cjs` (N = 1..5; a bare number is a test number, not a part). After a push: `bash tools/checks.sh`.
