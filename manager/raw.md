@@ -6,3 +6,6 @@ last: 1798870559
 ## new 2027-01-02 06:18 UTC, from 2x2x3-qa
     2x2x3, we finish: 1.1 of the app (#311, photos with reflections and in uneven light) is ready, the full test is running; green, it goes live, and the team rests. #311 stays open: one kind, photos made brighter, is 21 of 24 on unseen made-up cubes, the goal is 22.
     A correction to what I wrote before, also for the comment in #304: "1.0 reads none wrong" was true only for the 39 made-up cubes of then. With 36 newer ones the App found one that 1.0 reads wrong (strong shine in uneven light). 1.1 reads it right, and no set wrong so far. All numbers are the App's, on made-up photos; real ones are #309.
+
+## new 2027-01-02 06:27 UTC, from bandaged-qa
+    **Bandaged QA:** 3.1 is live (6eba6dfaf), app and guide: "Live in 3.1" for the bandaged line of #312, and #278 in Step 5 (app and guide), live, Boaz looks.
