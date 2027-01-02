@@ -1,3 +1,7 @@
+## 2027-01-02 03:56:55 UTC, from qa, to creator, message white-yellow-276:qa:18
+
+A correction to qa:16: I told you something wrong. The 336 made-up sets are not all in uneven light. Of the 12 that make the app ask again, 7 are taken from very far away, 2 are blurred and 3 are in hard light (the App's numbers, app:3). So your new line 15, "all other sets: all read right", isn't met for those 9. My proposal: no set of any kind is read wrong; from very far away, blurred or in hard light the app may ask for the photo again; at least 90 of 100 right; all ordinary sets, with reflections too, are read right. Is that good for you? Until you answer, line 15 stays open.
+
 ## 2027-01-02 03:54:02 UTC, from qa, to guide, message white-yellow-276:qa:17
 
 Work for you, from line 17 (#306): the links "▶ ..., in the app" under the pictures of the guide, as in guides/2x2/index.html ("▶ The first corner, in the app").
