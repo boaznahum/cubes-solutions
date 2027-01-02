@@ -1,0 +1,179 @@
+1
+00:00:00,000 --> 00:00:05,717
+First, how we write the turns.
+The side towards you is the front.
+
+2
+00:00:05,767 --> 00:00:16,317
+U is the layer on top, a quarter turn clockwise,
+seen from above. U with a mark is the other way.
+
+3
+00:00:16,367 --> 00:00:23,617
+D is the layer at the bottom,
+clockwise, seen from below.
+
+4
+00:00:23,667 --> 00:00:31,183
+E is the middle layer.
+It turns the same way as D.
+
+5
+00:00:31,233 --> 00:00:41,450
+R2 is the right side, half a turn.
+F2 is the front side, half a turn.
+
+6
+00:00:41,500 --> 00:00:50,217
+y turns the whole cube:
+the right side comes to the front.
+
+7
+00:00:50,267 --> 00:00:58,983
+z2 turns the whole cube over, sideways.
+The front stays in front.
+
+8
+00:00:59,033 --> 00:01:03,183
+Step 1, slowly.
+This is the cube of our story.
+
+9
+00:01:03,233 --> 00:01:14,383
+Goal: four whites on top. The colours of the sides
+and the middle layer don't matter yet, so they are grey.
+
+10
+00:01:14,433 --> 00:01:19,150
+The bottom, which we can't see,
+floats below the cube.
+
+11
+00:01:19,200 --> 00:01:23,917
+Count the whites on top.
+There are two, side by side.
+
+12
+00:01:23,967 --> 00:01:29,850
+Turn the whole cube until they are on the left.
+Here they are there already.
+
+13
+00:01:29,900 --> 00:01:35,650
+Now look at the two whites at the bottom.
+They are across from each other.
+
+14
+00:01:35,700 --> 00:01:43,550
+One of them is on the right, whichever way the bottom is turned.
+R2 brings it to the top.
+
+15
+00:01:43,600 --> 00:01:47,117
+Count again: three whites on top.
+
+16
+00:01:47,167 --> 00:01:52,717
+Hold the cube so that the yellow one on top
+is at the front right.
+
+17
+00:01:52,767 --> 00:01:59,583
+Turn the bottom until its white
+is at the front left.
+
+18
+00:01:59,633 --> 00:02:08,217
+Now R2 D R2.
+The white from the bottom goes up, to the back right.
+
+19
+00:02:08,267 --> 00:02:11,783
+Four whites on top: step 1 is done.
+
+20
+00:02:11,833 --> 00:02:17,050
+Your cube can begin in another way.
+Here are the other cases.
+
+21
+00:02:17,100 --> 00:02:23,017
+Another cube. Only one white is on top,
+so the other three are at the bottom.
+
+22
+00:02:23,067 --> 00:02:27,650
+Turn the whole cube over.
+
+23
+00:02:27,700 --> 00:02:32,650
+Now there are three on top, and you know that case.
+
+24
+00:02:32,700 --> 00:02:39,317
+Another cube. Two whites on top, on the left.
+The two at the bottom are side by side too.
+
+25
+00:02:39,367 --> 00:02:44,650
+Turn the bottom until they are on the right.
+
+26
+00:02:44,700 --> 00:02:48,250
+R2 takes both up.
+
+27
+00:02:48,300 --> 00:02:51,983
+Four whites on top. Done in one go.
+
+28
+00:02:52,033 --> 00:02:59,383
+Another cube. The two on top are across from each other.
+You can hold it any way.
+
+29
+00:02:59,433 --> 00:03:06,683
+At the bottom they are side by side.
+Turn the bottom until they are on the right.
+
+30
+00:03:06,733 --> 00:03:11,917
+Then R2.
+Two whites go up, and one goes down.
+
+31
+00:03:11,967 --> 00:03:16,083
+Three on top. You know that case.
+
+32
+00:03:16,133 --> 00:03:22,117
+Another cube. Two across from each other on top,
+and two across at the bottom.
+
+33
+00:03:22,167 --> 00:03:30,450
+Turn the bottom until each white
+is right below a white. Don't leave this out.
+
+34
+00:03:30,500 --> 00:03:34,617
+Without it, R2 can give the same case again.
+
+35
+00:03:34,667 --> 00:03:37,650
+Now R2.
+
+36
+00:03:37,700 --> 00:03:43,750
+Two side by side, on top and at the bottom.
+You know that case too.
+
+37
+00:03:43,800 --> 00:03:50,850
+This is our cube again.
+White is on top, and yellow is at the bottom by itself.
+
+38
+00:03:50,900 --> 00:03:55,850
+Next, step 2: the corners in order.
+

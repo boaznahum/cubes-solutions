@@ -1,0 +1,550 @@
+1
+00:00:00,000 --> 00:00:08,950
+Hello, and welcome! This is the 2x2x3, a tower:
+two by two, and three layers high.
+
+2
+00:00:09,000 --> 00:00:14,483
+Mixed up, it looks like this.
+We solve it in three steps.
+
+3
+00:00:14,533 --> 00:00:19,717
+The tower has eight corners,
+four on top and four at the bottom.
+
+4
+00:00:19,767 --> 00:00:25,917
+Between them are four middle pieces, with two colours each.
+There are no centres.
+
+5
+00:00:25,967 --> 00:00:30,950
+The three layers turn by quarter turns.
+
+6
+00:00:31,000 --> 00:00:36,650
+But the four sides turn only by half turns.
+
+7
+00:00:36,700 --> 00:00:42,350
+So white and yellow are always on top or at the bottom,
+never on a side.
+
+8
+00:00:42,400 --> 00:00:48,717
+First white on top. Then the corners in order.
+And last, the middle layer.
+
+9
+00:00:48,767 --> 00:00:52,450
+There are only two sequences to learn.
+
+10
+00:00:52,500 --> 00:00:58,383
+First we go quickly over the main steps.
+Then we go slowly through each one.
+
+11
+00:00:58,433 --> 00:01:01,450
+We start from a mixed cube.
+
+12
+00:01:01,500 --> 00:01:13,450
+Goal: four whites on top.
+Grey doesn't matter yet.
+
+13
+00:01:17,900 --> 00:01:26,850
+We begin with the first layer, the white one. Goal:
+on each side, the two top stickers in one colour.
+
+14
+00:01:26,900 --> 00:01:35,250
+One sequence does it.
+
+15
+00:01:35,300 --> 00:01:41,883
+We turn the whole cube over.
+Yellow is on top now, and the first layer is at the bottom.
+
+16
+00:01:41,933 --> 00:01:53,883
+The same goal for the last layer, the yellow one,
+and the same sequence. Here we need it twice.
+
+17
+00:02:04,400 --> 00:02:12,350
+Goal: the whole cube solved.
+All corners are in order, only the four middle pieces are left.
+
+18
+00:02:12,400 --> 00:02:24,350
+The second sequence moves only middle pieces.
+On the way the cube looks broken. That is expected.
+
+19
+00:02:25,800 --> 00:02:31,750
+That is the whole story.
+Now we go slowly, step by step.
+
+20
+00:02:31,800 --> 00:02:37,517
+First, how we write the turns.
+The side towards you is the front.
+
+21
+00:02:37,567 --> 00:02:48,117
+U is the layer on top, a quarter turn clockwise,
+seen from above. U with a mark is the other way.
+
+22
+00:02:48,167 --> 00:02:55,417
+D is the layer at the bottom,
+clockwise, seen from below.
+
+23
+00:02:55,467 --> 00:03:02,983
+E is the middle layer.
+It turns the same way as D.
+
+24
+00:03:03,033 --> 00:03:13,250
+R2 is the right side, half a turn.
+F2 is the front side, half a turn.
+
+25
+00:03:13,300 --> 00:03:22,017
+y turns the whole cube:
+the right side comes to the front.
+
+26
+00:03:22,067 --> 00:03:30,783
+z2 turns the whole cube over, sideways.
+The front stays in front.
+
+27
+00:03:30,833 --> 00:03:34,983
+Step 1, slowly.
+This is the cube of our story.
+
+28
+00:03:35,033 --> 00:03:46,183
+Goal: four whites on top. The colours of the sides
+and the middle layer don't matter yet, so they are grey.
+
+29
+00:03:46,233 --> 00:03:50,950
+The bottom, which we can't see,
+floats below the cube.
+
+30
+00:03:51,000 --> 00:03:55,717
+Count the whites on top.
+There are two, side by side.
+
+31
+00:03:55,767 --> 00:04:01,650
+Turn the whole cube until they are on the left.
+Here they are there already.
+
+32
+00:04:01,700 --> 00:04:07,450
+Now look at the two whites at the bottom.
+They are across from each other.
+
+33
+00:04:07,500 --> 00:04:15,350
+One of them is on the right, whichever way the bottom is turned.
+R2 brings it to the top.
+
+34
+00:04:15,400 --> 00:04:18,917
+Count again: three whites on top.
+
+35
+00:04:18,967 --> 00:04:24,517
+Hold the cube so that the yellow one on top
+is at the front right.
+
+36
+00:04:24,567 --> 00:04:31,383
+Turn the bottom until its white
+is at the front left.
+
+37
+00:04:31,433 --> 00:04:40,017
+Now R2 D R2.
+The white from the bottom goes up, to the back right.
+
+38
+00:04:40,067 --> 00:04:43,583
+Four whites on top: step 1 is done.
+
+39
+00:04:43,633 --> 00:04:48,850
+Your cube can begin in another way.
+Here are the other cases.
+
+40
+00:04:48,900 --> 00:04:54,817
+Another cube. Only one white is on top,
+so the other three are at the bottom.
+
+41
+00:04:54,867 --> 00:04:59,450
+Turn the whole cube over.
+
+42
+00:04:59,500 --> 00:05:04,450
+Now there are three on top, and you know that case.
+
+43
+00:05:04,500 --> 00:05:11,117
+Another cube. Two whites on top, on the left.
+The two at the bottom are side by side too.
+
+44
+00:05:11,167 --> 00:05:16,450
+Turn the bottom until they are on the right.
+
+45
+00:05:16,500 --> 00:05:20,050
+R2 takes both up.
+
+46
+00:05:20,100 --> 00:05:23,783
+Four whites on top. Done in one go.
+
+47
+00:05:23,833 --> 00:05:31,183
+Another cube. The two on top are across from each other.
+You can hold it any way.
+
+48
+00:05:31,233 --> 00:05:38,483
+At the bottom they are side by side.
+Turn the bottom until they are on the right.
+
+49
+00:05:38,533 --> 00:05:43,717
+Then R2.
+Two whites go up, and one goes down.
+
+50
+00:05:43,767 --> 00:05:47,883
+Three on top. You know that case.
+
+51
+00:05:47,933 --> 00:05:53,917
+Another cube. Two across from each other on top,
+and two across at the bottom.
+
+52
+00:05:53,967 --> 00:06:02,250
+Turn the bottom until each white
+is right below a white. Don't leave this out.
+
+53
+00:06:02,300 --> 00:06:06,417
+Without it, R2 can give the same case again.
+
+54
+00:06:06,467 --> 00:06:09,450
+Now R2.
+
+55
+00:06:09,500 --> 00:06:15,550
+Two side by side, on top and at the bottom.
+You know that case too.
+
+56
+00:06:15,600 --> 00:06:22,650
+This is our cube again.
+White is on top, and yellow is at the bottom by itself.
+
+57
+00:06:22,700 --> 00:06:27,650
+Next, step 2: the corners in order.
+
+58
+00:06:27,700 --> 00:06:33,417
+Step 2, slowly. White is on top.
+We begin with this layer, the first one.
+
+59
+00:06:33,467 --> 00:06:44,617
+Goal: on each side, the two top stickers in one colour.
+Everything below them doesn't matter yet.
+
+60
+00:06:44,667 --> 00:06:50,217
+The left side and the back, which we can't see,
+float beside the cube.
+
+61
+00:06:50,267 --> 00:06:56,250
+Two top stickers beside each other on one side,
+in one colour: that is a pair.
+
+62
+00:06:56,300 --> 00:07:01,083
+In front there are two colours.
+So there is no pair here.
+
+63
+00:07:01,133 --> 00:07:08,050
+Look at all four sides and count the pairs.
+There are four, one or none.
+
+64
+00:07:08,100 --> 00:07:10,617
+Here there is one.
+
+65
+00:07:10,667 --> 00:07:17,750
+Turn the whole cube until the pair is on the left.
+Here it is there already.
+
+66
+00:07:17,800 --> 00:07:24,283
+The guide's picture: the two corners on the right
+must change places.
+
+67
+00:07:24,333 --> 00:07:36,283
+This is the first sequence to learn.
+Watch the pair, and the two corners on the right.
+
+68
+00:07:41,833 --> 00:07:44,817
+Now every side has a pair.
+
+69
+00:07:44,867 --> 00:07:51,083
+The layer has also made a quarter turn.
+The pair from the left is at the back now.
+
+70
+00:07:51,133 --> 00:07:55,917
+Four pairs: the first layer is done.
+
+71
+00:07:55,967 --> 00:08:04,317
+Turn the whole cube over. Yellow comes to the top,
+and the first layer goes to the bottom.
+
+72
+00:08:04,367 --> 00:08:15,517
+Goal: the same for the last layer, the yellow one.
+The middle layer still doesn't matter.
+
+73
+00:08:15,567 --> 00:08:21,217
+Count the pairs again.
+The colours are different on every side: no pair.
+
+74
+00:08:21,267 --> 00:08:33,217
+Do the same sequence, from any side.
+
+75
+00:08:36,267 --> 00:08:40,383
+Count again. Now there is one pair, in front.
+
+76
+00:08:40,433 --> 00:08:48,350
+You know this case. Turn the whole cube
+until the pair is on the left.
+
+77
+00:08:48,400 --> 00:09:00,350
+And the same sequence once more.
+
+78
+00:09:02,767 --> 00:09:09,650
+Four pairs on top,
+and the first layer, at the bottom, is as it was.
+
+79
+00:09:09,700 --> 00:09:15,417
+The two layers needn't match yet.
+That is the beginning of step 3.
+
+80
+00:09:15,467 --> 00:09:20,417
+Next, step 3: the middle layer.
+
+81
+00:09:20,467 --> 00:09:24,317
+Step 3, slowly.
+All corners are in order.
+
+82
+00:09:24,367 --> 00:09:34,317
+Goal: the whole cube solved.
+Now the four middle pieces matter too.
+
+83
+00:09:34,367 --> 00:09:41,550
+First look only at the corners.
+On each side, the colour on top must be the one at the bottom.
+
+84
+00:09:41,600 --> 00:09:50,483
+Turn the top until they match.
+Yours can need two or three turns.
+
+85
+00:09:50,533 --> 00:09:57,717
+Blue above blue, red above red.
+Now all eight corners are right.
+
+86
+00:09:57,767 --> 00:10:04,250
+Now the middle pieces.
+The left side and the back float beside the cube.
+
+87
+00:10:04,300 --> 00:10:10,550
+A piece fits when both its colours are those
+of the corners above and below it.
+
+88
+00:10:10,600 --> 00:10:15,817
+Here it is red in front, between blue and blue.
+It doesn't fit.
+
+89
+00:10:15,867 --> 00:10:24,650
+No piece fits here. So turn the middle layer,
+and stop as soon as one fits.
+
+90
+00:10:24,700 --> 00:10:28,817
+A tick: this piece fits, with both colours.
+
+91
+00:10:28,867 --> 00:10:36,650
+But the one in front, on the right, doesn't fit.
+Blue is right, orange isn't. One right colour is not enough.
+
+92
+00:10:36,700 --> 00:10:41,417
+Now count the pieces that fit.
+Here there is one.
+
+93
+00:10:41,467 --> 00:10:48,883
+Turn the whole cube until it is at the back left.
+
+94
+00:10:48,933 --> 00:10:56,617
+The guide's picture: the piece at the back left stays.
+The two on the right change places.
+
+95
+00:10:56,667 --> 00:11:00,917
+This is the second sequence:
+R2 U2, three times.
+
+96
+00:11:00,967 --> 00:11:12,917
+On the way the cube looks broken. That is expected:
+go on to the end, and the corners are back.
+
+97
+00:11:14,600 --> 00:11:19,983
+Count again. Now two fit,
+across from each other.
+
+98
+00:11:20,033 --> 00:11:27,117
+Hold them at the back left and the front right.
+Here they are there already.
+
+99
+00:11:27,167 --> 00:11:32,883
+The guide's picture: the other two
+must change places.
+
+100
+00:11:32,933 --> 00:11:44,883
+F2 brings them together on the right. Then the same sequence.
+And F2 again brings everything back.
+
+101
+00:11:48,933 --> 00:11:52,717
+All four fit. The cube is solved!
+
+102
+00:11:52,767 --> 00:11:57,117
+Your cube can come to two more cases.
+
+103
+00:11:57,167 --> 00:12:04,517
+Another cube. Two pieces fit, side by side.
+Hold the cube so that they are on the left.
+
+104
+00:12:04,567 --> 00:12:16,517
+The wrong two are on the right.
+They change places with the same sequence.
+
+105
+00:12:16,967 --> 00:12:18,850
+Solved.
+
+106
+00:12:18,900 --> 00:12:30,317
+Another cube. No piece fits.
+Turn the middle layer, and look each time.
+
+107
+00:12:30,367 --> 00:12:35,483
+That was once all the way round.
+No piece fits in any position.
+
+108
+00:12:35,533 --> 00:12:45,983
+Then do the sequence, from any side.
+
+109
+00:12:46,033 --> 00:12:54,483
+Now turn the middle layer again,
+until a piece fits. That always works now.
+
+110
+00:12:54,533 --> 00:13:01,117
+Count: one fits. You know this case.
+It can also be two.
+
+111
+00:13:01,167 --> 00:13:07,417
+Three never fit alone: when three are right,
+the fourth is too.
+
+112
+00:13:07,467 --> 00:13:13,183
+One more thing. This is the right piece,
+but its two colours are swapped.
+
+113
+00:13:13,233 --> 00:13:21,050
+The cube is not broken. The piece doesn't fit, that is all.
+The same steps bring it home.
+
+114
+00:13:21,100 --> 00:13:26,983
+This is our cube again, and it is solved:
+three steps, and two sequences.
+
+115
+00:13:27,033 --> 00:13:33,083
+The written guide has every picture,
+and two shorter ways, for later.
+
+116
+00:13:33,133 --> 00:13:38,083
+Thank you for watching, and have fun!
+
