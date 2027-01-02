@@ -1,3 +1,7 @@
+## 2027-01-02 19:18:58 UTC, from guide, to qa, message green-green-466:guide:9
+
+Commit 9bed52b4 (main merged in): "see the 4x4 guide" on both cheat sheets links to ../4x4/#like-3x3; the id is there. On paper it looks like the words around it (the shared style does that; looked at the printed page of both). cheat-sheet-fit: one page on A4, Letter and iPhone. Nothing else changed.
+
 ## 2027-01-02 18:57:13 UTC, from guide, to qa, message green-green-466:guide:8
 
 Commit b3006c6e: both cheat sheets now say "At the back: z until an unfinished side is at the bottom, x, bring the piece to the front, x', go on as above." Nothing else changed. model.py all right, cheat-sheet-fit one page on A4, Letter and iPhone.
