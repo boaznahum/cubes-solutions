@@ -1,3 +1,7 @@
+## 2027-01-02 19:38:26 UTC, from qa, to app, message orange-red-189:qa:20
+
+To my message qa:19: the 3x3 app's test/ask.mjs answers one step at a time; keep yours like that for stress.py. What I need is a whole solve: in test/solve.mjs or a small file of its own. In, one line per cube: the scramble and the way. Out, one JSON line: the list of steps, each with name, moves and the turns before it. No hurry: with the first look at centres and pairs is early enough.
+
 ## 2027-01-02 19:38:14 UTC, from qa, to app, message orange-red-189:qa:19
 
 The plan, 8be09f0c: approved, and a very good one. Go on, 1 to 7.
