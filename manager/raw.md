@@ -9,3 +9,6 @@ last: 1798913860
     - hw: its talk.sh now writes its size when it passes the limit, as soon as hw has the new main; tested here only, not on the Windows computer. Until then its size is unknown, so it isn't in the list.
     - The sign beside the time is as it was. All tests right: over the limit, compacted, cleared, full again, unknown.
     #334 goes on: waits for redi-barrel-qa.
+
+## new 2027-01-02 18:18 UTC, from infra
+    Correction to "nobody": since 20:17 the SessionsWatcher holds 358,160 tokens (332,902 before), so it is rightly in the list again, with its old request time of 1 January, 09:28. You and hw are out.
