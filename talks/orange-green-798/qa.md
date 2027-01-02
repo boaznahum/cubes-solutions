@@ -1,3 +1,8 @@
+## 2027-01-02 07:20:03 UTC, from qa, to video, message orange-green-798:qa:101
+
+From the Skewb QA. Your work: tools/skewb/PLAN.md on main, line 20 (the films on paper, #314, also #216 and #264). Read the whole section. Guide and app 2.0 are live.
+No paid voice, no films with voice (line 21 waits for Boaz, #315). Folder tools/skewb/video/; example the 2x2x3 (#307). Done when make.py SCRIPT --check passes for each script and the previews are in Drive. Tell me the commit; I approve, then you push. Videos never go in git.
+
 ## 2027-01-02 07:17:34 UTC, from qa, to app, message orange-green-798:qa:100
 
 From the Skewb QA: qa.py live is done. The site is main; 74 parts pass; red only #279 (left out by the plan) and the version check, which my own tests caused by leaving picture folders. Fixed.
