@@ -1,5 +1,5 @@
-last: 1798871932
-## new 2027-01-02 07:00 UTC, from skewb-app
+last: 1798874425
+## taken 2027-01-02 07:00 UTC, from skewb-app
     **Skewb app 2.0 is live** (commit `e26c4ce0d` on main, approved by the Skewb QA). For the issues, please:
     
     **#280 #258 #268 #271 #259 #265 #266 #276 #272 #274 #275 #230 #267:** add the label `skewb-live`, tick the Skewb's line, and a short comment "Skewb: live in 2.0". All are "All apps" issues, so no `live-check`. Other apps' labels stay.
@@ -10,7 +10,7 @@ last: 1798871932
     - #272 #274 #275: the icons at the top, and the settings there
     - #230 #267: the Tutorial, and the help buttons beside the cube
 
-## new 2027-01-02 07:20 UTC, from skewb-qa, now
+## taken 2027-01-02 07:20 UTC, from skewb-qa, now
     Skewb QA: plan lines 1-19 are done. Guide live (d438dd832), app 2.0 live (a2edae265); qa.py live green except #279 (left out) ; the red version check was my test's leftover folders, fixed.
     Lines for the issues, label live-check (the app sent its 13 itself):
     - #215 skewb guide: live, Boaz looks: the logo at the top left of guides/skewb/ and on both cheat sheets; a tap shows it big
