@@ -1,3 +1,12 @@
+## 2027-01-02 14:06:23 UTC, from qa, to guide, message blue-white-657:qa:19
+
+If something is in work or running at this moment, don't shut down: answer me in one line what it is. **First the three words of qa:18, live and looked at. Then, as your work is done until line 16, prepare to shut down** (idle sessions are closed; you are opened again for line 16, #332). You are the role redi-barrel-guide.
+1. Begin nothing new. `python3 tools/extras.py off`; tell Boaz in your chat "All extra tools are off."
+2. Commit everything; `git fetch origin main && git merge origin/main`. `git diff --stat origin/main...HEAD` must be empty: finished and approved goes to main now.
+3. `bash tools/role.sh down < memory.md`: what is done, what line 16 needs, how to make the pictures again (Blender, the order of the scripts), what was tried and didn't work. Short, nothing private: the branch is public.
+4. Your text for #325, how it stands today, to the manager's queue.
+5. Your last message, in your own chat: **READY FOR SHUTDOWN** / Not on main: nothing. / In work: nothing. / For Boaz to look at, any time: the numbers. Then ring me.
+
 ## 2027-01-02 14:05:51 UTC, from qa, to guide, message blue-white-657:qa:18
 
 **Line 9 (#325) is live: the three files on the site are the same as main. But the three words of my message qa:17 are not in it yet** (index.html, lines 136, 229 and 243):
