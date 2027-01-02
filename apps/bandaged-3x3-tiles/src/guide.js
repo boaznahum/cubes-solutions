@@ -108,11 +108,11 @@ function goal(p, E) {
   return ids && !ids.every(id => (p.kind === 'point' ? armOf(p.before, p.side) : singleOf(p.before)).includes(id)) ? [ids, end] : null;
 }
 /** The outlines: pink what the page speaks of, cyan where it goes. cube: as it is now; made: how many turns of the page are made. The cyan one stays to the last turn (slot.js). line: in a lesson each sentence has its own; -1: the last one */
-export function marks(part, cube, E, made = 0, line = -1) {
+export function marks(part, cube, E, made = 0, line = -1, turning = made > 0 && made < part.moves.length) {
   const p = part, pink = ids => ({ ids, colour: 'orange' }), whole = made === p.moves.length, place = (ids, c) => slot(ids, c, p.moves, made);
   if (p.says) {      // (in a lesson the places are those of its first picture)
     const { marks: of } = p.says.at(line), is = c => m => m.colour === c, to = whole && made ? [] : of(p.before).filter(is('cyan'));
-    return [...to.map(m => (p.moves.length ? place(m.ids, p.before) : m)), ...of(cube).filter(is('orange'))];
+    return [...to.map(m => (p.moves.length ? place(m.ids, p.before) : m)), ...(turning && p.movers ? p.movers.map(x => pink(E.pairAt(cube, x))) : of(cube).filter(is('orange')))];      // the loop: while it turns, every corner that it moves has its outline (#3), not only the one that the page follows
   }
   const to = whole && made ? null : goal(p, E), cyan = to ? [place(...to)] : [];
   if (p.pair) return [...cyan, pink(E.pairAt(cube, p.pair))];
