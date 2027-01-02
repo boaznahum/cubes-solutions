@@ -143,7 +143,7 @@ show() {    # ID: all that a session of this role must know
   fi
   if [[ $1 == hw-* ]]; then      # one more computer beside hw
     t=$(field talk | head -1); echo "- You are one more computer beside hw, not hw itself: never its name video-creation-hw-server, its branch or its talk file. Read tools/local-machine-remote-control/SECOND-COMPUTER.md."
-    echo "- Orders: only those sent to you by name (${t##*:}) and what Boaz asks here. An order to hw is not yours. Wait for them in the background: bash tools/talk.sh wait ${t/:/ }, and again after each."
+    echo "- Orders: all go to hw; you take one only when Boaz says so (2027-01-02). Your name in the talk is ${t##*:}. Wait for messages in the background: bash tools/talk.sh wait ${t/:/ }, and again after each."
   fi
   [ "$job" != qa ] || ! git cat-file -e "$ref:roles/$cube-creator.md" 2>/dev/null || echo "- Your model is Opus, not Sonnet: a new cube is made on Opus, its QA too (Boaz, 2027-01-01)."
   [[ ! $job =~ ^(creator|planner)$ ]] || echo "- Your cube: $cube. Your model and effort are what Boaz chose for this start: change nothing. Boaz answers in your chat."
