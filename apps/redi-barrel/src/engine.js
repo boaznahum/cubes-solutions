@@ -52,7 +52,7 @@ function toLaunch(r, where, about) {
   path.forEach((corner, k) => {
     const goal = k === path.length - 1 ? ['FL'] : ROUND[path[k + 1]], way = ['', 'i'].find(i => goal.includes(moved(where, corner + i))), [turn, number] = HOLD[corner], to = moved(where, corner + way);
     const seen = p => { for (let n = 0; n < turn; n++) p = moved(p, 'y'); return p; };
-    r.y(turn); r.act('1b', 'elsewhere', number + way, { ...about, edge: seen(where), to: seen(to), corner: seen(corner), part: k, of: path.length }); r.y(-turn);
+    r.y(turn); r.act('1b', 'elsewhere', number + way, { ...about, edge: seen(where), to: seen(to), corner: seen(corner), goal: seen('UL'), part: k, of: path.length }); r.y(-turn);
     where = to; yes(r.is(where, 'end edge', colour), 'the edge is lost');
   });
 }
@@ -64,13 +64,13 @@ function firstEnd(r) {
       yes(tries < 9, 'goes round in circles');
       let below = BELOW.filter(p => r.is(p, 'end edge', want)), other = false; const top = TOP.filter(p => r.is(p, 'end edge', want));
       if (below[0] === 'FL') {                                       // "Flat side to the left: this is the right one."
-        if (r.flat('FL') === 'left') { r.recipe('1b', 'launch', 'lift', about); continue; }
+        if (r.flat('FL') === 'left') { r.recipe('1b', 'launch', 'lift', { ...about, goal: 'UL', edge: 'FL', to: 'UL' }); continue; }
         below = below.slice(1); other = true;                        // "Flat side to the front: the other one of this colour belongs here."
       }
       if (below.length) { toLaunch(r, below[0], { ...about, other }); continue; }
       yes(top.length, 'an end edge is missing');
       const n = TOP.indexOf(top[0]) - TOP.indexOf('UL');             // "The same four turns take it out."
-      r.y(n); r.recipe('1b', 'wrong place', 'lift', { ...about, other }); r.y(-n);
+      r.y(n); r.recipe('1b', 'wrong place', 'lift', { ...about, other, goal: TOP[((TOP.indexOf('UL') - n) % 4 + 4) % 4], edge: 'UL' }); r.y(-n);
     }
     r.y();
   }
