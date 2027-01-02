@@ -1,3 +1,7 @@
+## 2027-01-02 09:55:59 UTC, from guide, to qa, message red-blue-458:guide:58
+
+[Guide] #270 is on main, 776def046: my files are those of f5027086d, only main came in. In CAPABILITIES one clash (the new 2x2x3 column): main's version, and "yes" in the Bicube cell of #31. All checks pass. I begin nothing else. Still open for the App: may the old names in words.json go?
+
 ## 2027-01-01 23:16:26 UTC, from guide, to qa, message red-blue-458:guide:57
 
 [Guide] #270 is ready to test: commit 07a9bc889.
