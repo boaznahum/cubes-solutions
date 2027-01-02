@@ -100,14 +100,14 @@ export function together(d, small, cap = CAP) {
   const best = [cap, cap], found = [];
   for (const [low, at, mid] of tries) {
     if (low > Math.min(...best) + NEAR) break;
-    // which corner is where: each of the eight once
-    let now = new Map([[0, [0, []]]]);
-    for (const a of at) { const next = new Map(), c = homes.map(h => cost(a, h)); for (const [k, [sum, by]] of now) homes.forEach((_, n) => { if (k & 1 << n) return; const to = k | 1 << n, all = sum + c[n], was = next.get(to); if (all <= cap && (!was || was[0] > all)) next.set(to, [all, [...by, n]]); }); now = next; }
-    const top = now.get(255); if (!top) continue;
-    // the middle pieces: each of the four once; all look the same way round (legal.js), or the cube can't be solved
-    const fit = {}; for (const o of ORDERS[4]) for (let w = 0; w < 16; w++) { const way = o.map((h, k) => (h + k + (w >> k & 1)) % 2), s = way.every(v => v === way[0]) ? 'ok' + way[0] : 'odd', c = top[0] + o.reduce((t, h, k) => t + two(mid[k], pairs[h], w >> k & 1), 0); if (c <= cap && (!fit[s] || fit[s][0] > c)) fit[s] = [c, o, w]; }
-    for (const [kind, [sum, o, w]] of Object.entries(fit)) {
-      const s = kind === 'odd' ? 1 : 0; if (sum > best[s] + NEAR) continue; best[s] = Math.min(best[s], sum); const read = Array(d.length), colours = {}, where = {}, set = (q, id, c) => { read[q] = c; colours[id] = CS[c]; where[id] = q; };
+    // which corner is where: each of the eight once. The two best ways: the second one may be another cube that is nearly as likely (#311)
+    let now = new Map([[0, [[0, []]]]]);
+    for (const a of at) { const next = new Map(), c = homes.map(h => cost(a, h)); for (const [k, l] of now) homes.forEach((_, n) => { if (k & 1 << n) return; const to = k | 1 << n; for (const [sum, by] of l) { const all = sum + c[n], was = next.get(to) || []; if (all <= cap && !(was[1]?.[0] <= all)) next.set(to, [...was, [all, [...by, n]]].sort((x, y) => x[0] - y[0]).slice(0, 2)); } }); now = next; }
+    const tops = now.get(255); if (!tops) continue;
+    // the middle pieces: each of the four once; all look the same way round (legal.js), or the cube can't be solved. Here too the two best ways
+    const fit = {}; for (const o of ORDERS[4]) for (let w = 0; w < 16; w++) { const way = o.map((h, k) => (h + k + (w >> k & 1)) % 2), s = way.every(v => v === way[0]) ? 'ok' + way[0] : 'odd', c = tops[0][0] + o.reduce((t, h, k) => t + two(mid[k], pairs[h], w >> k & 1), 0), was = fit[s] || []; if (c <= cap && !(was[1]?.[0] <= c)) fit[s] = [...was, [c, o, w]].sort((x, y) => x[0] - y[0]).slice(0, 2); }
+    for (const [kind, top, [sum, o, w]] of Object.entries(fit).flatMap(([kind, l]) => [...l.map(m => [kind, tops[0], m]), ...tops.slice(1).map(t => [kind, t, [l[0][0] + t[0] - tops[0][0], ...l[0].slice(1)]])])) {
+      const s = kind === 'odd' ? 1 : 0; if (sum > cap || sum > best[s] + NEAR) continue; best[s] = Math.min(best[s], sum); const read = Array(d.length), colours = {}, where = {}, set = (q, id, c) => { read[q] = c; colours[id] = CS[c]; where[id] = q; };
       at.forEach((a, i) => a.forEach((q, j) => set(q, SPOTS[i][j], homes[top[1][i]][j]))); mid.forEach((a, k) => a.forEach((q, j) => set(q, RING[k][j], pairs[o[k]][w >> k & 1 ? 1 - j : j]))); found.push({ s, cost: sum, read: read.join(''), colours, where });
     }
   }
