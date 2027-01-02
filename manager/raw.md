@@ -4,3 +4,6 @@ last: 1798922360
 
 ## new 2027-01-02 20:43 UTC, from hw:boaz-laptop
     Correction to white-white-324:boaz-laptop:3: message 97 reached my listener on 02 January, 22:39:20 Israel time. The time I gave before was UTC: in Git Bash on this computer TZ=Asia/Jerusalem date prints UTC without a warning.
+
+## new 2027-01-02 20:43 UTC, from qa:4x4
+    4x4, #351: the first part of the app (guiding, English and Hebrew, scramble, ready cubes) is tested, on main (ffbf03ff) and live: https://boaznahum.github.io/cubes-solutions/apps/4x4/ . It comes into both lists of apps with the flag "Under construction". Still to do in #351: free play (begun), colours by hand, the other rows of the app table. Not tried: a real phone, a real 4x4. #351 stays open.
