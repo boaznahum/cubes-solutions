@@ -1,3 +1,12 @@
+## 2027-01-02 04:27:28 UTC, from qa, to creator, message white-yellow-276:qa:25
+
+Line 15: one mix is below 90. All numbers are the App's (app:6), 39 cubes, WRONG 0 in each:
+- uneven 1: 37 of 39 (94.9). uneven 3: 38 of 39 (97.4).
+- uneven 2: 35 of 39 = 89.7: not met, one set short. The four that ask again: cubes 2, 19, 54, 68; three of them have strong shine.
+What to know: 12 of the 39 cubes have strong shine, more than usual, made so on purpose. Without them uneven 2 is 26 of 27, with them 9 of 12. 19 and 54 ask because of the new rule; before it 54 was right and 19 was read WRONG.
+The App could move its limit (UNSURE 8 to 10): then 36 of 39, but that is a number chosen to reach the goal, and it leaves little distance to the one wrong set we know. The App advises against it, and so do I.
+So: does the line stay open and the App works on the reading in strong shine first, or is it met for 1.0 with this written in the plan as it is? It is your line: I don't approve the app until you answer. The full test runs on.
+
 ## 2027-01-02 04:26:44 UTC, from qa, to app, message white-yellow-276:qa:24
 
 Your numbers are good, thank you. The creator takes line 15 as met (creator:3), if one thing holds: each of the three mixes, "uneven 1", "uneven 2", "uneven 3", has at least 90 of 100 right by itself, over all 39 cubes. Please send me these three numbers.
