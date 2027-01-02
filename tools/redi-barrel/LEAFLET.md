@@ -122,12 +122,12 @@ The four recipes of the leaflet. Needs a clear rule for a middle edge that is in
   - One of them isn't flat: it is exchanged with the other edge of its colour. Back to the first layer: take it out, bring the other one, then do the middle and the last layer again.
   - All four are flat: the last layer is aimed at the other side than the first. Nothing to undo: aim at the side of the first layer, and three or four are wrong.
 - **Boaz, holding the real barrel: "the edge cannot stick out human for t see difference".** So never say to him, or in the guide, that an edge sticks out, or "flat"/"round", as the way to find the wrong edge. The fix by colours alone (`leaflet_swap_fix.py`, side RIGHT): the two swapped edges at the top front and top left, then D' R L R' L' D (D = the bottom right corner; 3i 1 2 1i 2i 3). On the model all colours are correct after it, every time; the two edges of one colour are exchanged between the first and the last layer.
-- **Boaz's explanation, the one for the guide:** the six moves replace an edge of the last layer by the identical one of the first layer. Exchanging the two edges of any ONE colour solves the two swapped edges, whichever colour it is (`leaflet_any_colour.py`: 12 positions, four colours each, always all colours correct). Exchanging a second colour brings the two swapped edges back. In the model, only one of the four colours also puts every piece in its own way; he sees no such difference on the real barrel. Still to be seen on it after the six moves.
+- **Boaz's explanation, the one for the guide:** the six moves replace an edge of the last layer by the identical one of the first layer. Exchanging the two edges of any ONE colour solves the two swapped edges, whichever colour it is (`leaflet_any_colour.py`: 12 positions, four colours each, always all colours correct). Exchanging a second colour brings the two swapped edges back. In the model, only one of the four colours also puts every piece in its own way; he sees no such difference on the real barrel. **Tried by him on the real barrel, 2 January: after D' R L R' L' D "it looks solved".** (Not known: whether his colour happened to be the one of the four, or the difference can't be seen on any.)
 - The recipe for one twisted corner is never needed: after the corners are flat they stay flat.
 
 ### Open
 
-- His own first layer is RIGHT. His two swapped edges: is an edge of his first layer not flat?
+- His own first layer is RIGHT; his two swapped edges are solved by the six moves.
 - Does the guide teach one side (RIGHT, as in the photos) or both?
 - Letters R, L or numbers 1, 2 in the recipes?
 - The QA's thought: teach one side, RIGHT, and name LEFT in one sentence; it avoids one of the two causes.
