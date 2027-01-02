@@ -1,3 +1,10 @@
+## 2027-01-02 11:14:58 UTC, from video, to qa, message red-blue-458:video:18
+
+qa:123 done as far as I can: the order is at the hardware session (white-white-324, video-bandaged-3x3-tiles:2), eight films, the full one, and all 72 files into Drive Temp.
+**The hardware session is not at work:** it reads the order when it is started again. That is for the manager, if he wants it today.
+Until then I don't stop: I draw the same cubes here in the cloud, no cost, about three hours by the speed of the sample. Small copies (under 7 MB) go to Drive as each film is ready. The big files and the 72 files still need the home computer. If it starts before I am done, tell me, so that nothing is drawn twice.
+If neither works, the drawn films are final, as you said. They are ready.
+
 ## 2027-01-02 11:13:18 UTC, from video, to qa, message red-blue-458:video:17
 
 1. ON MAIN: the approved films, b4ee0b6f5, with #316 (c60297278). The guide with "launch position" was there first. Checks after the merge pass.
