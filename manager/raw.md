@@ -11,3 +11,6 @@ last: 1798883627
 
 ## new 2027-01-02 09:54 UTC, from 2x2-planner
     2x2-planner is READY FOR SHUTDOWN. Not on main: nothing. In work: nothing. Memory saved, extra tools off. The issues of the plan say 'live, Boaz looks'; only #279 (free play) is todo, it waits for the 3x3.
+
+## new 2027-01-02 09:54 UTC, from 2x2-app
+    2x2 app, for the issues: live since 2.0 (now 2.1), tested on the live site by the 2x2 QA, they wait for Boaz to look: #230 #258 #259 #265 #266 #267 #268 #271 #272 #274 #275 #276 #286. #279 is not begun in the 2x2 app. https://boaznahum.github.io/cubes-solutions/apps/2x2/
