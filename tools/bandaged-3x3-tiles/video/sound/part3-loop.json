@@ -1,0 +1,23 @@
+{
+"The new hold, and the loop: what you need for steps 2 and 3.": 4.4,
+"Step 1 is finished: the shape is right.": 2.04,
+"Now take the whole cube and turn it, without turning any face:|orange on top, white in front, blue on the right.": 6.64,
+"The single corner stays where it is: on top, in front, on the right.": 4.24,
+"Green is on the left now. Red is at the bottom: it never turns.|Hold the cube like this until the end.": 6.04,
+"The letters stay the same: U is the top, F the front,|R the right, L the left.": 5.52,
+"Three words say where a corner lies:|top or bottom, front or back, left or right.": 6.44,
+"This is top front left.": 1.96,
+"This is bottom back right.": 1.96,
+"And where is its home? Where the three centres of its colours meet.": 4.92,
+"Now the loop. On the solved cube you see best what it does.": 4.0,
+"It sends five long corners on, each to the next place, along its arrow.|Pink: where it is now. Light blue: where it goes.": 9.12,
+"Only two places are not in the loop:|bottom front right, and bottom back left.": 5.44,
+"Now slowly. Follow one corner: it is bottom front left.": 4.32,
+"This is the loop: seven turns.": 1.84,
+"Now it is top front left. The loop again.": 4.0,
+"Bottom back right. Again.": 2.52,
+"Top back right. Again.": 3.56,
+"Top back left. Once more.": 2.2,
+"After five loops everything is back.|So the loop brings a corner to any of these five places.": 5.96,
+"Next: step 2. The corners go home.": 2.92
+}

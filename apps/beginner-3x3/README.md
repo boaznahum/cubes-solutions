@@ -15,12 +15,13 @@ A web page: six photos of a 3x3 in (or one entered by hand, a scrambled or a rea
 | `src/guide.js` | the steps for the reader and every sentence, for "Beginner" and "Advanced" |
 | `src/lesson.js` | the lessons of the Tutorial (#230): pages as in `guide.js`, all in one course; `#learn=moves.R2` opens one. "Read the moves" and "The cube looks broken" open in a step too (#267) |
 | `../shared/tutorial.js` | the page "Tutorial", the small button beside the cube, the way out of a step and back to the same turn: shared, nothing of the 3x3 is in it |
-| `src/signs.js` | the small signs on the last layer, steps 4 to 6 (#266): which piece gets a tick, a cross or a lock. Their picture is `../shared/signs.js`; "Settings" in the menu turns them off (#272) |
+| `src/signs.js` | the small signs on the last layer, steps 4 to 6 (#266): which piece gets a tick, a cross or a lock. Their picture is `../shared/signs.js`; they travel with their piece, and change only when the last layer is whole again (#276); "Settings" in the menu turns them off (#272) |
 | `src/arrows.js` | the arrows before the first turn of an algorithm: what it will do. `play()` in `guide.js` gives them to a step. The yellow cross (4a): `ways()` gives the three edges that move in pink, and for each the way of its yellow (`go`), with a round sign if it turns over (`turnsOver()`), the same for a dot, an L and a line; `after()` in `app.js` puts the small cube with the result beside it |
 | `../shared/auto.js` | shared by all apps: the group in the corner under the cube: "Auto", the play mode (#211), and the speed, also for the voice (#212); their words and looks, the break between pages, the phone's screen stays on. The design is [../PLAY-MODE.md](../PLAY-MODE.md) |
 | `src/render.js`, `src/draw.js` | the real GAN cube (WebGL): coloured plastic, no black border; its hidden faces and outlines |
 | `src/view.js` | which hidden faces a page of the guiding draws (only those where an outline is; they change only where a new piece or case begins, `BEGINS`), and the largest cube that leaves "Auto" and "Moves" free (#258, #268) |
 | `src/voice.js`, `src/app.js` | the voice, the page |
+| `src/play.js`, `src/touch.js` | "Play with the cube" (#279): the page with the buttons, the finger on a layer and beside the cube, Undo, Scramble, Reset, what is kept (`beginner-3x3-play`); touch.js: only its numbers. Nothing of the 3x3 is in them, so infra can move them to `../shared/`. What this cube gives them, the pencil in the guiding, "Turn it" on the first screen and the question after Back (`#played`: the solution goes on at the first step that isn't solved) are in `app.js`. The design: `how-to-create-a-cube/designs/free-play/` |
 | `src/pace.js` | **all times of the guiding** (Boaz, issue 95): change a number there and it is changed for every reader |
 | `src/version.js` | **the version**, x.y, shown at the top (Boaz, issue 98). Every push that changes the app needs a higher one: `python3 tools/app-version-check.py` |
 | `src/notes.js` | what the menu says (`apps/shared/menu.js`): one line for each version, and "about" |
@@ -90,6 +91,9 @@ python3 test/photos.py DIR sets           # AFTER EVERY CHANGE of the photo read
 python3 test/make_photos.py DIR [A B] [stickerless]     # realistic made-up photos (Blender: pip install bpy pillow), about a minute a cube
 node test/signs.mjs                       # the signs against 200 solutions
 node test/settings.cjs [live] [OUTDIR]    # the signs on the page, and their switch in the menu
+node test/touch.mjs                       # play with the cube (#279), the numbers: which layer a finger means, from every side; the letters follow the eye
+[PART=touch|same|changed|ways|sizes] [SLOW=6] node test/play.cjs [live]   # the same in the browser, with real touches: nothing changed = the same page; changed = the first step that isn't solved, and it ends solved; reload, the phone's Back, sizes. Five parts side by side, a minute. SLOW: a phone so many times slower
+node test/play_look.cjs OUTDIR            # pictures of it, on five phones
 node test/lesson.mjs                      # the Tutorial: is what each page says true on its cube? Hebrew, ids
 [PART=1|2] node test/tutorial.cjs [live]  # the Tutorial in the browser: every way back from a lesson to the same turn of the step, >>, links, four sizes
 node test/tutorial_look.cjs OUTDIR        # pictures of it, on three phones

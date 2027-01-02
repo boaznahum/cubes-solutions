@@ -1,0 +1,35 @@
+TITLE
+How to solve the Bicube: step 2.1, the yellow-green-red corner
+
+DESCRIPTION
+The first corner of the bottom layer: the loop brings it to its launch position, and from there one move takes it home.
+
+The written guide, with every picture: https://boaznahum.github.io/cubes-solutions/guides/bandaged-3x3-tiles/
+Cheat sheet to print: https://boaznahum.github.io/cubes-solutions/guides/bandaged-3x3-tiles/cheat-sheet.html
+The app, for your own cube, step by step: https://boaznahum.github.io/cubes-solutions/apps/bandaged-3x3-tiles/
+This step in the guide: https://boaznahum.github.io/cubes-solutions/guides/bandaged-3x3-tiles/#part-1
+
+All guides and applications: https://boaznahum.github.io/cubes-solutions/guides/
+
+Comments, fixes or ideas to make this better? Write to me: boaznahumcubes@gmail.com
+
+Chapters
+0:00 Step 2.1: the yellow-green-red corner
+0:36 Step 2.1.1: is it bottom front right?
+0:56 Step 2.1.2: bring it to the launch position
+1:16 Step 2.1.3: bring it home
+1:39 Step 2.1.1: yes, it is bottom front right
+
+The other videos in this series
+Video 1: the whole solution in short
+Video 2: step 1, the shape
+Video 3: the new hold, and the loop
+Video 5: step 2.2, the white-blue-red corner
+Video 6: step 2.3, the yellow-blue-red corner
+Video 7: step 2.4, the white-green-red corner
+Video 8: step 3, the top layer
+
+#cube #bandagedcube #bicube
+
+TAGS
+bicube, bandaged cube, meffert's bandaged cube, bandaged 3x3, how to solve a bicube, how to solve a bandaged cube, bandaged 3x3 solution, 2x1 tiles, cube solving, cube tutorial, twisty puzzle

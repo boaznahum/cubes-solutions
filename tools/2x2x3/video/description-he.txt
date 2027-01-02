@@ -1,7 +1,7 @@
-# Lines of the YouTube descriptions: English, and under it the Hebrew. A draft (#307): nobody has gone over it yet.
+# Lines of the YouTube descriptions: English, and under it the Hebrew. The names are those of the app.
 
 TAGS
-קובייה 2x2x3, קוביית מגדל, קובייה הונגרית, קוביית רוביק, איך פותרים קובייה 2x2x3, פתרון קובייה, קובייה למתחילים
+קובייה 2x2x3, קוביית מגדל, איך פותרים קובייה 2x2x3, פתרון קובייה, קובייה למתחילים
 
 The written guide, with every picture
 המדריך הכתוב (באנגלית), עם כל התמונות
@@ -31,10 +31,10 @@ The story
 הסיפור
 
 Step 1, white on top
-שלב 1, הלבן למעלה
+שלב 1, לבן למעלה
 
 Step 2, the corners in order
-שלב 2, הפינות בסדר הנכון
+שלב 2, הפינות בסדר
 
 Step 3, the middle layer
 שלב 3, השכבה האמצעית
@@ -43,10 +43,10 @@ the whole solution in short
 כל הפתרון בקצרה
 
 step 1, white on top
-שלב 1, הלבן למעלה
+שלב 1, לבן למעלה
 
 step 2, the corners in order
-שלב 2, הפינות בסדר הנכון
+שלב 2, הפינות בסדר
 
 step 3, the middle layer
 שלב 3, השכבה האמצעית
@@ -67,37 +67,37 @@ The plan
 התוכנית
 
 How to solve the 2x2x3 tower cube: step 1, white on top
-איך פותרים קוביית מגדל 2x2x3: שלב 1, הלבן למעלה
+איך פותרים קוביית מגדל 2x2x3: שלב 1, לבן למעלה
 
 How we write the turns, and how to bring the four whites to the top, from any mixed cube: fewer than two on top, two side by side or across from each other, and three.
-איך כותבים את הסיבובים, ואיך מביאים את ארבעת הלבנים למעלה, מכל קובייה מעורבבת: פחות משניים למעלה, שניים זה ליד זה או באלכסון, ושלושה.
+איך כותבים את הסיבובים, ואיך מביאים את ארבע הלבנות למעלה, מכל קובייה מעורבבת: פחות משתיים למעלה, שתיים זו ליד זו או באלכסון, ושלוש.
 
 How we write the turns
 איך כותבים את הסיבובים
 
 Two side by side, below across
-שניים זה ליד זה, למטה באלכסון
+שתיים זו ליד זו, למטה באלכסון
 
 Three whites on top
-שלושה לבנים למעלה
+שלוש לבנות למעלה
 
 Fewer than two whites on top
-פחות משני לבנים למעלה
+פחות משתי לבנות למעלה
 
 Two side by side, and below too
-שניים זה ליד זה, וגם למטה
+שתיים זו ליד זו, וגם למטה
 
 Two across, below side by side
-שניים באלכסון, למטה זה ליד זה
+שתיים באלכסון, למטה זו ליד זו
 
 Two across, and below too
-שניים באלכסון, וגם למטה
+שתיים באלכסון, וגם למטה
 
 Step 1 is done
 שלב 1 גמור
 
 How to solve the 2x2x3 tower cube: step 2, the corners in order
-איך פותרים קוביית מגדל 2x2x3: שלב 2, הפינות בסדר הנכון
+איך פותרים קוביית מגדל 2x2x3: שלב 2, הפינות בסדר
 
 How to see a pair, and one sequence that puts the corners in order: first the white layer, then the yellow one. One pair, or no pair.
 איך מזהים זוג, ורצף אחד שמסדר את הפינות: קודם השכבה הלבנה, ואחריה הצהובה. זוג אחד, או אף זוג.

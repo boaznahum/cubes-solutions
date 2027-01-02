@@ -5,6 +5,7 @@ const app = process.argv[2], { open } = require('./_site.cjs')(app);
 const { key, links, off, dots, name = k => { const r = JSON.parse(localStorage.getItem(k + '-recent')).list; localStorage.setItem(k + '-mine', JSON.stringify({ time: 1, list: [{ ...r[0], name: 'Mine' }] })); } } = {      // two pages with a row of turns, and how many at least
   '2x2': { key: '2x2', links: [['ready=c04&step=2&way=advanced', 3], ['ready=c04&step=3&way=advanced', 3]] },
   '2x2x3': { key: '2x2x3', links: [['ready=c06&step=2&way=advanced', 3], ['ready=c04&step=3&way=advanced', 3]] },
+  'redi-barrel': { key: 'redi-barrel', links: [['ready=c08&step=2.2&way=advanced', 1], ['ready=c04&step=3&way=advanced', 3]] },
   skewb: { key: 'skewb', links: [['ready=c04&step=2&way=advanced', 3], ['ready=c04&step=4&way=advanced', 3]] },
   'bandaged-5x5-step2': { key: 'bandaged-step2', off: 'off', name: k => { const l = JSON.parse(localStorage.getItem(k + '-cubes')); l[0].name = 'Mine'; localStorage.setItem(k + '-cubes', JSON.stringify(l)); }, links: [['ready=c23&step=4.2', 3], ['ready=c21&step=6a&way=advanced', 3]] },
   'bandaged-3x3-tiles': { key: 'bandaged-3x3-tiles', dots: true, links: [['ready=wgo-ubl', 3], ['ready=wgr-ubl&way=advanced', 3]] } }[app] || {};
@@ -15,7 +16,7 @@ const PLACE = dots ? () => { window.placeNow = () => { const n = +decodeURICompo
   const site = await open(process.argv[3]); let bad = 0; const ok = (is, what) => { console.log(`${is ? 'ok' : 'WRONG'}: ${what}`); if (!is) bad++; };
   /** The page's own drawing tells what it shows and plays; nothing is drawn, so it is quick. turn: how long one takes. */
   const watch = (p, turn = 60) => p.evaluate(async turn => {
-    const load = f => import(new URL('src/' + f, location.href.split(/[?#]/)[0]).href), { PACE } = await load('pace.js'), { Drawing: { prototype: D } } = await load('draw.js'), { CELLS } = await load('cube.js'), text = c => CELLS.map(id => c.colours[id]).join(''); window.played = [];
+    const load = f => import(new URL('src/' + f, location.href.split(/[?#]/)[0]).href), { PACE } = await load('pace.js'), { Drawing: { prototype: D } } = await load('draw.js'), barrel = /redi-barrel/.test(location.href), { CELLS } = barrel ? {} : await load('cube.js'), text = c => (barrel ? c.key : CELLS.map(id => c.colours[id]).join('')); window.played = [];
     Object.assign(PACE, { sentence: 60, letter: 0, shortest: 60, beforeMoves: 60, outline: 60, outlineNamed: 60, arrow: 60, firstWords: 20, nextPage: 600000, turn, wholeTurn: turn });
     if (!D.watched) { D.watched = true; const { play } = D; D.show = function (c, ...a) { if (this.canvas?.id !== 'lostCube') window.shown = text(c); this.last = [c, ...a]; }; D.play = function (c, m, ...a) { window.played.push([text(c), m.join()]); return play.call(this, c, m, ...a); }; }
   }, turn);

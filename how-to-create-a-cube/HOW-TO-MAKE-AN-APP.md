@@ -34,6 +34,7 @@ Boaz, 2026-12-25: one common page "with all features", instructions, "issues his
 | polaris app | [`polaris-cube`](../apps/polaris-cube/) | `polaris-cube` | Polaris app | Polaris QA |
 | Bandaged 3x3 app | [`bandaged-3x3-tiles`](../apps/bandaged-3x3-tiles/) | `bandaged-3x3-tiles` | Bandaged 3x3 app | Bandaged 3x3 QA |
 | 2x2x3 app | [`2x2x3`](../apps/2x2x3/) | `2x2x3` | 2x2x3 app | 2x2x3 QA |
+| Redi Barrel app | [`redi-barrel`](../apps/redi-barrel/) | `redi-barrel` | Redi Barrel app | Redi Barrel QA |
 
 The names are those of 2026-12-26. Boaz renames sessions, and a name can have two or three spaces in a row: take the exact title and the id from `list_sessions` each time.
 

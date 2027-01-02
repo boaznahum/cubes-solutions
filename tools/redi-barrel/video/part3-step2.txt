@@ -1,0 +1,168 @@
+# Part 3: step 2, slowly. Edit, then run:  python3 check.py
+# The same solve as the story's (solve.txt, lines over, 2a and 2b): it has each of the four recipes once. Then the one case it doesn't have.
+# All commands: README.md
+
+# Scene: our barrel after step 1; only the first end is in colour. It turns over sideways in two seconds, the front stays in front.
+title Step 2: the long edges
+show solve 1b
+colour 1b
+text Step 2, slowly. The first end is done.
+wait 1
+text Turn the barrel over.|The first end goes to the bottom, and stays done.
+hold flip
+see UFL red up
+see UFR blue up
+wait 1
+
+# Scene: the four corners at the top get their colours. Split, goal, and back to one.
+title Step 2a: the corners of the last end
+colour 2a
+text Goal: the four corners at the top lie flat.|The long edges and the end edges at the top are still grey.
+goal 2a 5
+numbers on
+text We do it as in step 1. Three lie flat already,|and the one at the back left doesn't.
+see UBL green back
+outline UBL
+wait 1
+text Turn the whole barrel, until this corner is number 1.|Then turn it until it lies flat: here one turn.
+hold y y
+see UFR green front
+do 1
+see UFR green up
+hold y y
+same 2a
+text Turn only corners at the top, 1 or 2.|The ones at the bottom are done.
+outline off
+wait 1
+text All eight corners are done now.
+outline off
+wait 1
+
+# Scene: the four long edges get their colours. Split, goal, and back to one.
+title Step 2b: the long edges
+colour 2b
+text Goal: each long edge|between the two corners of its colour.
+goal 2b 5
+text Look for a long edge at the top.|It has no flat side, so it is easy to find. Here are three.
+see UF green long
+see UL blue long
+see UR yellow long
+outline UF UL UR
+wait 2
+
+title Corners at the front left, edge at the top right
+text We begin with the green one. Turn the whole barrel,|until the two green corners are at the front left.
+outline UF
+hold y
+see UFL green up
+see UR green long
+outline UR UFL DFL
+wait 1
+text Now the edge is at the top right.|Do 2i 1i 2 1.
+cyan FL
+do 2i 1i 2 1
+see FL green long
+text Green is home. The recipe moves only three edges.|The first end and the corners are as before.
+outline FL
+wait 1
+
+title Corners at the front right, edge in front
+text Now the yellow one. We turn its corners to the front left,|and the edge is at the top left. No recipe begins there.
+see UB yellow long
+outline UB
+hold y
+see UFL yellow up
+see UL yellow long
+wait 1
+text So turn on, until the yellow corners are at the front right.|Now the edge is at the top in front.
+hold y
+see UFR yellow up
+see UF yellow long
+outline UF UFR DFR
+wait 1
+text Do 2 1 2i 1i.
+cyan FR
+do 2 1 2i 1i
+see FR yellow long
+wait 1
+
+title Corners at the front left, edge in front
+text Here is the blue one, at the top in front.|Its corners are at the front left already.
+see UF blue long
+see UFL blue up
+outline UF UFL DFL
+wait 1
+text Do 1i 2i 1 2.
+cyan FL
+do 1i 2i 1 2
+see FL blue long
+wait 1
+
+title Corners at the front right, edge at the top left
+text The red one is the last. We turn its corners|to the front left, and the edge is at the back.
+see UR red long
+outline UR
+hold y
+see UFL red up
+see UB red long
+wait 1
+text So again, turn on until they are at the front right.|Now the edge is at the top left.
+hold y
+see UFR red up
+see UL red long
+outline UL UFR DFR
+wait 1
+text Do 1 2 1i 2i.
+cyan FR
+do 1 2 1i 2i
+see FR red long
+hold y y y
+same 2b
+text Every long edge is between the corners of its colour.
+outline FL FR
+wait 1
+
+# Scene: the four small pictures of the guide, one for each recipe, beside each other.
+title The four recipes
+picture long
+text These are the four. Front left and front right|are mirrors: 1 and 2 change, and every turn is the other way.
+wait 3
+picture off
+
+title No long edge at the top, but one is wrong
+show case no-long
+colour 2b
+text Another barrel. There is no long edge at the top,|but this one is wrong: yellow between red corners.
+see FL yellow long
+see UFL red up
+see UF yellow front
+outline FL
+wait 1
+text Hold it at the front left. Do 2i 1i 2 1:|it takes the wrong one out.
+do 2i 1i 2 1
+see UF yellow long
+text It is at the top now. You know how to go on.
+outline UF
+wait 1
+text The yellow one first.
+hold y y y
+see UFR yellow up
+see UL yellow long
+do 1 2 1i 2i
+text And then the red one.
+hold y
+see UFL red up
+see UR red long
+outline UR
+do 2i 1i 2 1
+same case
+wait 1
+
+# Scene: our barrel again; only the four end edges at the top are grey.
+title Step 2 is done
+show solve 2b
+colour 2b
+text This is our barrel again.|Only end edges at the top can still be wrong.
+wait 1
+text Next, step 3: the last end.
+wait 5

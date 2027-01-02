@@ -23,6 +23,9 @@ export const SAY = {
   plan: 'We solve it in six steps, layer by layer.',
   start: 'Press Next to start.',
   ready: 'This cube is solved already.',
+  // the reader has played with the cube (#279): by the number of the step that is next
+  played: { 1: 'You changed the cube. We go on with Step 1.', 2: 'You changed the cube. Step 1 is done, we go on with Step 2.', ...Object.fromEntries([3, 4, 5, 6].map(n => [n, `You changed the cube. Steps 1 ${n === 3 ? 'and' : 'to'} ${n - 1} are done, we go on with Step ${n}.`])), solved: 'You changed the cube. Now it is solved!' },
+  alike: 'Does your cube look like this now?',
   // a step begins
   step: { cross: 'Step 1: the white cross.', corners: 'Step 2: the white corners.', middle: `Step 3: the ${SECOND}.`, up: `Now the ${LAST}. Step 4: the yellow cross.`, sides: 'Now the side colours of the yellow cross.', places: 'Step 5: the yellow corners go to their places.', twist: 'Step 6: turn the yellow corners.' },
   goal: { cross: 'The goal: a white cross on top, and each white edge also fits the centre below it.', corners: `The goal: the whole ${FIRST} with one colour in the top row of each face.`, middle: `The goal: the ${TWO}. Four edges are missing, the ones with no yellow.`, up: 'The goal: a yellow cross on top.', sides: 'The goal: each edge of the cross also fits the centre below it.', places: 'The goal: each corner is between the centres of its three colours. It may still be turned.', twist: 'The goal: the cube is solved.' },

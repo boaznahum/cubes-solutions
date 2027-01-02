@@ -1,15 +1,16 @@
-"""Makes a drawn 2x2x3 video, without a voice, from a small script file (commands: README.md).
+"""Makes a drawn 2x2x3 video from a small script file (commands: README.md).
 
     python3 make.py part1-story.txt --check       # checks the moves and guesses the length
-    python3 make.py part1-story.txt OUTDIR        # the drawn film, silent, to judge the story: OUTDIR/part1-story.mp4
+    python3 make.py part1-story.txt OUTDIR        # the drawn film, with the English voice of sound/: OUTDIR/part1-story.mp4
 
 Needs Pillow and ffmpeg. Turns and colours come from guides/2x2x3/model.py, the guide's pictures from its figures.py. How long a
-sentence stays is guessed from its length, in English and in Hebrew, until there is a voice.
+sentence stays: as long as the longer of its two voices (sound/lengths.json, by voice.py).
 The commands and the timing are those of tools/2x2/video/make.py; the cube, its colours and the guide's pictures are its own.
 """
 import collections
 import functools
 import importlib.util
+import json
 import math
 import multiprocessing
 import os
@@ -34,7 +35,7 @@ LOOK = importlib.util.module_from_spec(_spec)        # the background and the sh
 _spec.loader.exec_module(LOOK)
 
 W, H, FPS, SS = 1280, 720, 30, 2          # SS: drawn this much bigger, then shrunk (smooth edges)
-OW, OH = 1280, 720                        # the size of the film: a preview; the final one is 1920 x 1080
+OW, OH = 1920, 1080                       # the size of the film
 INK, MUTED, BODY, HOT, GREY, PINK, CYAN = "#1f1f1c", "#4a4944", "#26262a", "#1f62c8", "#a9a7a0", "#ff1f9c", "#19c8f5"
 PURPLE = "#8f35e6"
 HEX = {"yellow": "#fbe949", "white": "#f0f2f1", "blue": "#4073c3", "green": "#5fc55a", "red": "#d54145", "orange": "#ff8d46"}
@@ -507,9 +508,26 @@ def guessed(sentence):
     return max(0.8 + 0.058 * len(sentence), 0.3 + 0.085 * len(he.replace("2x2x3", "שתיים על שתיים על שלוש")))
 
 
+LENGTHS = os.path.join(HERE, "sound", "lengths.json")
+
+
+class Guess(dict):
+    """The seconds of a sentence that has no voice yet."""
+    __missing__ = staticmethod(guessed)
+
+
+@functools.lru_cache(None)
+def spoken():
+    """{sentence: seconds}, the longer of its two voices. A sentence that is new, or whose Hebrew has changed, is guessed."""
+    if not os.path.exists(LENGTHS):
+        return Guess()
+    return Guess({w: max(en, he) for w, (en, he, words) in json.load(open(LENGTHS, encoding="utf-8")).items() if hebrew().get(w) == words})
+
+
 def play(script, emit=None, lengths=None):
     """Runs the script; emit(picture, frames) gets every picture. Returns (seconds, [(when, kind, words)]).
-    lengths: the seconds of every sentence, when there is a voice; without it they are guessed."""
+    lengths: the seconds of every sentence, if not those of its voices."""
+    lengths = spoken() if lengths is None else lengths
     sc = {"title": "", "text": "", "card": "", "mode": "all", "state": M.SOLVED, "moves": [], "at": 0, "new": (), "cyan": (), "there": (),
           "arrows": (), "ticks": False, "place": ONE, "goal": None, "faces": (), "far": 1.0}
     speed, secs, quiet, log, last, during = 0.6, 0.0, 0.0, [], [None], False
@@ -547,7 +565,7 @@ def play(script, emit=None, lengths=None):
                     stop(f"too wide: {row!r}")
             if arg.count("|") > 1:
                 stop("more than two lines")
-            quiet = secs + (lengths[arg] if lengths else guessed(arg)) + 0.7
+            quiet = secs + lengths[arg] + 0.7
             log.append((secs, cmd, arg))
             sc["text"], sc["moves"] = arg, []
             if not sc["goal"]:
@@ -676,12 +694,16 @@ def main():
                 print(f"{int(when) // 60}:{int(when) % 60:02d}  {kind:5}  {words}")
         return
     out = os.path.join(sys.argv[2], os.path.splitext(os.path.basename(script))[0] + ".mp4")
-    length = play(script, lambda pic, n: FRAMES.append((pic, n)))[0]
+    length, log = play(script, lambda pic, n: FRAMES.append((pic, n)))
+    new = [w for _, kind, w in log if kind == "text" and w not in spoken()]
+    if new:
+        sys.exit("no voice yet, run voice.py:\n" + "\n".join(new))
     total = sum(n for _, n in FRAMES) / FPS
     if abs(total - length) > 0.1:
         sys.exit(f"the pictures last {total:.2f} s, the script counts on {length:.2f} s")
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{OW}x{OH}", "-r", str(FPS),
-                           "-i", "-", "-c:v", "libx264", "-preset", "fast", "-crf", "24", "-pix_fmt", "yuv420p", "-movflags", "+faststart",
+                           "-i", "-", "-i", os.path.join(HERE, "sound", os.path.splitext(os.path.basename(script))[0] + ".m4a"), "-map", "0:v",
+                           "-map", "1:a", "-c:a", "copy", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-movflags", "+faststart",
                            out], stdin=subprocess.PIPE)
     runs = min(12, os.cpu_count())
     with multiprocessing.get_context("fork").Pool(runs) as pool:

@@ -1,0 +1,52 @@
+[
+ {
+  "id": "c01",
+  "name": "Three end edges",
+  "barrel": "eeeeeeeeaeeeieeeqeee"
+ },
+ {
+  "id": "c02",
+  "name": "Three end edges, the other way",
+  "barrel": "eeeeeeeeveeedeeeaeee"
+ },
+ {
+  "id": "c03",
+  "name": "Four end edges",
+  "barrel": "aaaaaaaalaaadkaaqaaa"
+ },
+ {
+  "id": "c04",
+  "name": "One long edge at the top",
+  "barrel": "eeeeeeeeleeeioeeddee"
+ },
+ {
+  "id": "c05",
+  "name": "No long edge at the top",
+  "barrel": "mmmmmmmmrmbmjummgbmm"
+ },
+ {
+  "id": "c06",
+  "name": "The long edges and the last end",
+  "barrel": "mmmmmmmmmhhmpgmmmsum"
+ },
+ {
+  "id": "c07",
+  "name": "One end done",
+  "barrel": "lvaaaaaaeccaevaaoqoa"
+ },
+ {
+  "id": "c08",
+  "name": "A whole barrel",
+  "barrel": "dvqxxkadnicdaiqaaqcv"
+ },
+ {
+  "id": "c09",
+  "name": "A hard barrel",
+  "barrel": "aoqiakoaqeadadqknxkv"
+ },
+ {
+  "id": "c10",
+  "name": "The hardest barrel",
+  "barrel": "lakxakvaclnxxvxecikn"
+ }
+]

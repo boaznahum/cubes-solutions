@@ -1,0 +1,112 @@
+# Part 1: the story. Edit, then run:  python3 check.py
+# title = the step.  text = what we say (| = new line).  wait = seconds.  # Scene = how it looks while the next lines are said.
+# goal 1a 5 = the barrel splits in two; on the right the goal of step 1a fades in, for 5 seconds; it shrinks.
+# play 1a 4 = the whole of step 1a (solve.txt) in 4 seconds, up to the goal; then the two barrels merge.
+# All commands: README.md
+
+# Scene: the title card, the solved barrel beside it, the word "front" under its front, as from now on in every scene. Logo and address in the corner, as in the whole film.
+title Welcome
+card How to solve|the Redi Barrel
+show solved
+text Hello, and welcome! This is the Redi Barrel.|It has four colours, and only its eight corners turn.
+wait 3
+card off
+
+# Scene: the barrel alone, upright, seen from the front and a little from above: blue at the front left, red at the front right.
+# Corner 1 makes one turn and comes back; nothing is written under the barrel, the numbers come in part 2.
+text One corner turns by a third of a turn,|and the three edges round it go with it.
+demo 1
+demo 1i
+
+# Scene: the same place and size; the solved barrel fades into the mixed one, all in colour.
+show solve
+text Mixed up, it has bumps and gaps. That is normal:|a twisted corner or a moved edge doesn't fit the round shape.
+wait 3
+
+# Scene: solved again. Only the pieces that the sentence names are in colour, the rest is grey; the whole barrel turns round once, slowly, so that all are seen.
+title The pieces
+show solved
+text The barrel has eight corners,|four at each end.
+colour corners
+turn round
+text On the side, between two corners of one colour,|there is a long edge. There are four of them.
+colour long
+turn round
+text And at each end, between the corners,|there are four end edges.
+colour ends
+wait 3
+# Scene: pink only round corner 1, which twists and comes back. Then all of blue in colour, the rest grey.
+text Corners never change their place, they only twist.|So they always show you where each colour belongs.
+colour all
+outline UFR
+demo 1
+demo 1i
+outline off
+colour blue
+wait 2
+# Scene: all in colour; pink round the flat sides of the four corners and the four end edges at the top.
+colour all
+text Each corner and each end edge has one flat side.|When the barrel is solved, all of them lie flat.
+outline UFL:U UFR:U UBR:U UBL:U UF:U UR:U UB:U UL:U
+wait 3
+outline off
+
+# Scene: three small barrels side by side, as in the guide's picture "story"; each fades in with its words.
+title The plan
+text First we solve one end. Then the long edges.|And last, the other end.
+picture story
+wait 2
+text There are only a few recipes,|and every one has four turns.
+wait 2
+text First we go quickly over the main steps.|Then we go slowly through each one.
+wait 2
+picture off
+
+# Scene: the mixed barrel of our solve, large, all in colour.
+show solve
+text We start from a mixed barrel.
+wait 2
+
+# Scene: all but the corners at the top turns grey. Split: ours on the left, the goal on the right.
+title Step 1: the first end
+text We choose one end and hold it up. Goal:|its four corners lie flat. Grey doesn't matter yet.
+goal 1a 5
+text Two lie flat already.|Each of the other two needs one turn.
+play 1a 4
+# Scene: the four end edges of this end get their colours, on the goal and on our barrel. Ours shows pink round the edge on its way.
+# Each of the two edges stops for a moment in the launch position (after one turn, and after two), cyan round its place at the top left.
+text Goal: next to each corner, clockwise,|the end edge of its colour.
+goal 1b 5
+text Two are there already. The other two come from below:|first to the launch position, then four turns take them up.
+play 1b 11
+text The first end is done.
+wait 1
+
+# Scene: one barrel; it turns over sideways in two seconds, the front stays in front. Red is at the front left now, blue at the front right.
+title Step 2: the long edges
+text We turn the barrel over.|The first end is at the bottom now, and it stays done.
+play over 2
+wait 1
+# Scene: the corners at the top get their colours.
+text The same goal as before for the corners at the top:|all four lie flat.
+goal 2a 4
+text Three lie flat already,|and one turn is enough for the last one.
+play 2a 3
+# Scene: the four long edges get their colours; only the end edges at the top stay grey. Pink round the long edge on its way.
+text Goal: each long edge|between the two corners of its colour.
+goal 2b 5
+text Each recipe brings one long edge home.|Here we need four, one for each edge.
+play 2b 16
+
+# Scene: the last four get their colours, so all is in colour. Pink round the three that are wrong.
+title Step 3: the last end
+text Goal: the barrel is solved.|Only end edges at the top can still be wrong.
+goal 3 4
+text One is in its place, and three are not.|One recipe takes the three round, and all are home.
+play 3 5
+
+# Scene: the solved barrel, large, turns round once.
+title Solved
+text That is the whole story.|Now we go slowly, step by step.
+turn round
+wait 3

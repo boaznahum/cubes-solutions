@@ -1,0 +1,20 @@
+# A short sample with the realistic cube, from part 6 (step 2.3): the numbers, one loop, the corner is home. Nothing in it is spoken anew.
+voice Umbriel
+show solve_step2.2
+colour step2.2
+title Step 2.3: the yellow-blue-red corner
+text Two corners are home already. The loop doesn't move them.
+during shadows left back bottom
+colour step2.3
+text The number says how many times to do the loop,|until the corner is home.
+times 2.3 = 1
+wait 2.5
+text Ours is top front left, at number 1. So one loop.
+lies yellow-blue-red: top front left
+follow yellow-blue-red: F R U F R' F2 U'
+speed 1
+do F R U F R' F2 U'
+same solve_step2.3
+text It is home.
+outline yellow-blue-red
+wait 1.5

@@ -3,11 +3,12 @@
     python3 make.py part1-story.txt --check       # checks the moves and guesses the length; nothing is spoken
     python3 make.py part1-story.txt               # the drawn cube, quick, to judge the story: part1-story.mp4
     ... --silent                                  # no voice, but each sentence stays as long as it will need: to judge the story
+    python3 make.py part1-story.txt --old-sound --real CUBES_DIR [--half]      # the realistic cube (first realistic.py): part1-story-real.mp4
     python3 make.py part1-story.txt --sound       # only the voice, into sound/
     ... --old-sound                               # the voice as saved in sound/ (a computer without the voice)
 
 Needs Pillow and ffmpeg, and for the voice what ../../beginner-3x3/video/voice.py needs. The puzzle is all in cube.py.
-The commands, the timing and the way to write the film are those of tools/2x2/video/make.py; the realistic cube comes later (V2).
+The commands, the timing and the way to write the film are those of tools/2x2/video/make.py.
 """
 import collections
 import functools
@@ -77,6 +78,32 @@ def spot(base, faces):
     return base[0] + (left - right) / 2 * s, (112 if small else 97) + up * s, s
 
 
+class Real:
+    """Where the realistic pictures are (--real), and whether turns have only 15 pictures a second (--half)."""
+    folder, half = None, "--half" in sys.argv
+
+
+def cube_key(state, colour, move=None, part=0.0, pink=(), faces=(), far=0.0):
+    """All that the picture of a realistic cube depends on (the hidden tiles too: they stand out a little at its edge)."""
+    going = bool(move) and 0 < part < 1
+    if move and part >= 1:
+        state = C.run(move, state)
+    tiles = tuple((t[0] if t[3] in colour else "grey", t[1], t[2], t[3] in pink or t in pink) for t in state)
+    return tiles, move if going else None, round(part, 4) if going else 0, None, (tuple(faces), round(far, 3) if faces else 0)
+
+
+def far_of(faces, far, move, part):
+    """How far out the shadow faces float: in a turn of the whole cube they come nearer, or they would cross the title. In steps, so that
+    the realistic cube needs fewer pictures."""
+    if move and 0 < part < 1 and move[0] in C.WHOLE:
+        far *= 1 - 0.55 * math.sin(math.pi * part)
+    return round(20 * far / C.FAR) * C.FAR / 20 if faces else far
+
+
+def case_keys(part):
+    return [cube_key(C.run(back(q)), C.blocks("step1"), pink=C.blocks("single corner")) for q in C.M.PARTS[part]]
+
+
 def draw_cube(im, d, state, colour, move=None, part=0.0, new=frozenset(), place=ONE, label="", faces=(), far=C.FAR, go=None):
     """go: (blocks, the cube after the moves): a cyan outline round their new places, and an arrow to each. Or (the block at the goal,
     the cube, {block: number}): no arrows, but a number on each of these blocks, as in the guide's pictures times-1 to times-5."""
@@ -84,10 +111,16 @@ def draw_cube(im, d, state, colour, move=None, part=0.0, new=frozenset(), place=
     shadow(im, ox, oy, s, faces, far)
     still = not move or part <= 0
     whole = not still and part < 1 and move[0] in C.WHOLE
-    if whole:                              # the shadow faces come nearer on the way, or they would cross the title; their names wait
-        far *= 1 - 0.55 * math.sin(math.pi * part)
+    named = far == C.FAR and not whole     # the names of the shadow faces wait while these move
+    far = far_of(faces, far, move, part)
     cyan = [t for t in go[1] if t[3] in go[0]] if go else ()
-    C.draw(d, state, colour, move, part, new, cyan, ox, oy, s, faces, far)
+    if Real.folder:
+        import realistic
+        realistic.paste(Real.folder, im, ox, oy, s, cube_key(state, colour, move, part, new, faces, far))
+        if still:
+            C.cyan_outlines(d, cyan, faces, far, ox, oy, s)
+    else:
+        C.draw(d, state, colour, move, part, new, cyan, ox, oy, s, faces, far)
     if go and still and len(go) == 2:
         C.arrows(d, [C.way(b, state, go[1], faces, far, ox, oy, s) for b in sorted(go[0])], s)
     elif go and still:
@@ -100,7 +133,7 @@ def draw_cube(im, d, state, colour, move=None, part=0.0, new=frozenset(), place=
     little = bool(faces) and s / SS < 40   # the goal beside the cube: no room for the names of its faces
     if not little and not whole:
         d.text((ox - 2.15 * s, oy + 2.45 * s), "front", font=small, fill=MUTED, anchor="mm")
-    for name in faces if far == C.FAR and not little and not whole else ():
+    for name in faces if named and not little else ():
         x, y = C.on_screen([(1.5 + far) * k for k in C.HIDDEN[name]], ox, oy, s)
         dx, dy = {"left": (0.95, 2.1), "back": (-0.95, 2.1), "bottom": (-1.95, 1.5)}[name]
         d.text((x + dx * s, y + dy * s), name, font=small, fill=MUTED, anchor="mm")
@@ -128,7 +161,7 @@ def render(sc, move, part):
     else:
         centred(42, sc["title"], font(38, True))
     if sc["cases"]:
-        draw_cases(d, *sc["cases"])
+        draw_cases(im, d, *sc["cases"])
     else:
         draw_cube(im, d, sc["state"], sc["colour"], move, part, sc["new"], sc["place"], faces=sc["faces"], far=sc["far"], go=sc["go"])
     if sc["goal"]:
@@ -174,7 +207,7 @@ def back(moves):
     return " ".join(m if m.endswith("2") else m[:-1] if m.endswith("'") else m + "'" for m in reversed(moves.split()))
 
 
-def draw_cases(d, part, pink):
+def draw_cases(im, d, part, pink):
     """The guide's cubes of a part of step 1 (blue, orange, last), each with its number and its moves; pink: the one that is ours."""
     seqs = C.M.PARTS[part]
     cols = 2 if len(seqs) == 4 else 3
@@ -186,7 +219,11 @@ def draw_cases(d, part, pink):
         y = (350 + (i // cols - (rows - 1) / 2) * high) * SS
         ours = i + 1 == pink
         state = C.run(back(q))
-        C.draw(d, state, C.blocks("step1"), None, 0, C.blocks("single corner"), (), x - 3.2 * s, y, s)
+        if Real.folder:
+            import realistic
+            realistic.paste(Real.folder, im, x - 3.2 * s, y, s, case_keys(part)[i])
+        else:
+            C.draw(d, state, C.blocks("step1"), None, 0, C.blocks("single corner"), (), x - 3.2 * s, y, s)
         d.text((x - 0.3 * s, y - 0.5 * s), str(i + 1), font=font(26, True), fill=HOT if ours else C.INK, anchor="lm")
         d.text((x - 0.3 * s, y + 0.5 * s), q, font=font(19, True), fill=HOT if ours else C.INK, anchor="lm")
 
@@ -424,7 +461,7 @@ def play(script, emit=None, voiced=True, lengths=None):
                     if room and voiced:
                         length = max(length, hebrew_seconds(arg))
                     quiet = secs + length + 0.7
-                log.append((secs, cmd, arg))
+                log.append((secs, cmd if arg else "clear", arg))
                 sc["text"], sc["moves"] = arg, []
                 if not sc["goal"]:
                     sc["new"] = frozenset()
@@ -530,6 +567,7 @@ def play(script, emit=None, voiced=True, lengths=None):
                     after, n = C.run(mv, sc["state"]), each[sc["at"]]
                     secs += n / FPS
                     for i in range(n if emit else 0):
+                        i = min(n - 1, i // 2 * 2 + 1) if Real.half else i
                         emit(frame(sc, mv, soft(min(1, (i + 1) / (n * 0.85)))), 1)      # a short rest after each turn
                     sc["state"] = after
                 sc["at"] += 1
@@ -545,6 +583,8 @@ def play(script, emit=None, voiced=True, lengths=None):
             stop(why)
     during = False
     secs = finish()
+    if room and voiced:                    # the Hebrew of the last sentence may begin late, when the one before it is long
+        secs += hold(emit, frame(sc), 1.5)
     print(f"moves ok, {secs:.1f} s; the cube at the end: {'solved' if sc['state'] in (C.START, C.run('c')) else 'not solved'}", flush=True)
     return secs, said, log
 
@@ -574,7 +614,9 @@ def main():
             if kind != "turns":
                 print(f"{int(when) // 60}:{int(when) % 60:02d}  {kind:5}  {words}")
         return
-    out = os.path.splitext(script)[0] + ".mp4"
+    if "--real" in sys.argv:
+        Real.folder = os.path.abspath(sys.argv[sys.argv.index("--real") + 1])
+    out = os.path.splitext(script)[0] + ("-real.mp4" if Real.folder else ".mp4")
     track, table = saved_sound(script)
     old = json.load(open(table, encoding="utf-8")) if "--old-sound" in sys.argv else None
     length, said, _ = play(script, lambda pic, n: FRAMES.append((pic, n)), lengths=old,
@@ -611,4 +653,5 @@ def main():
 
 
 if __name__ == "__main__":
+    sys.modules["make"] = sys.modules["__main__"]        # realistic.py uses this same module
     main()

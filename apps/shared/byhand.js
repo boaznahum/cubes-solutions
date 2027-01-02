@@ -8,6 +8,11 @@
 //   draw(canvas, colours, side, wrong, turn): the picture of the cube, held for this side; turn: it is turned to here from the side before
 //   T(text): how, why and the names of the colours in the reader's language; keep(state): keep it for a reload, state is plain JSON; done(colours, side): all is there and fits; leave(): back to where the reader came from
 //   words, only where the fields aren't squares: { en: { first, more, ... }, he: { ... } }, what is other than in TEXT (#201)
+//   A field that is more than one colour (the Redi Barrel: an edge place holds one of 12 pieces, a corner lies in one of 3 ways). Its value is any text that the app likes; all five may be left out:
+//     put(id, picked, was) -> the new value, or null for empty: what a tap makes of the field; was: its value now, null when empty. Left out: the picked colour, and the same once more empties it
+//     paint(id, value) -> an SVG as text: how the field looks, also an empty one (value null), here and in the small sides; '': as always, with the colour behind it
+//     colourOf(value, id) -> the colour that it counts for under the colours, or null; named(id, value) -> its name for a screen reader, goes through T; no name: not a value, a kept one is thrown away
+//     turns(id) -> true: a tap needs no picked colour (picked may be null in put), and a field of `given` can be tapped too: it begins with that value, and "empty" gives it back
 // It returns { open(state) }: shows it, with what was kept, or empty.
 import { PINK } from './marks.js';
 const TEXT = {
@@ -20,17 +25,18 @@ const LOOKS = `.byhand h2 { border: 0; margin: .2rem 0 0; padding: 0; display: f
 .byhand canvas { flex: 0 1 200px; min-width: 0; width: 36%; cursor: pointer; } .byhand .colours, .byhand .sides { display: grid; grid-template-columns: repeat(6, minmax(0, 46px)); justify-content: space-between; margin: .5rem auto 0; max-width: 400px; } .byhand .colours { grid-template-columns: repeat(var(--n), minmax(0, 46px)); }
 .byhand .colours span { display: grid; justify-items: center; gap: .4rem; font-size: .85rem; line-height: 1.25; color: var(--muted); } .byhand .colours button { width: 100%; height: 46px; min-height: 0; padding: 0; border: 2px solid var(--line); } .byhand .colours [aria-pressed=true] { outline: 3px solid var(--accent); outline-offset: 2px; } .byhand .colours b { color: #c0261f; } @media (prefers-color-scheme: dark) { .byhand .colours b { color: #ff8b85; } }
 .byhand .sides button { position: relative; width: 100%; aspect-ratio: 1; min-height: 0; padding: 0; direction: ltr; border-radius: 8px; } .byhand .sides button[aria-current] { outline: 3px solid var(--accent); outline-offset: 1px; } .byhand .sides i { position: absolute; border-radius: 12%; background: var(--line); } .byhand .sides i.has { box-shadow: 0 0 0 1px rgba(0,0,0,.3); } .byhand .sides i.wrong { outline: 2px solid ${PINK}; }
+.byhand .face i.own { inset: 0; border: 0; background: none; } .byhand .sides i.own { background: none; box-shadow: none; } .byhand .own svg { display: block; width: 100%; height: 100%; }
 .byhand .say.bad { color: #c0261f; font-weight: 600; } @media (prefers-color-scheme: dark) { .byhand .say.bad { color: #ff8b85; } } .byhand .row { margin: .4rem 0; gap: .4rem; } .byhand .row button { padding: .5rem .2rem; min-width: 0; } .byhand .row button:disabled:not(.go) { opacity: .45; } .byhand .empty { text-align: center; margin: 0; }
 @media (max-height: 600px) { .byhand .face { width: min(50vw, 32svh); } .byhand p { margin: .1rem 0; } }
 @media (max-height: 480px) and (min-width: 560px) { .byhand { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1rem; } .byhand > * { grid-column: 2; } .byhand h2, .byhand .how, .byhand .now { grid-column: 1; } .byhand .now { grid-row: 3 / 7; } .byhand .face { width: min(26vw, 56svh); } .byhand .colours { grid-row: 1 / 3; } }`;
 const make = (name, more = {}, ...inside) => { const e = Object.assign(document.createElement(name), more); e.append(...inside); return e; };
 
-export function byHand({ section, colours, many, sides, given = {}, check, draw, T, keep, done, leave, words = {} }) {
+export function byHand({ section, colours, many, sides, given = {}, check, draw, T, keep, done, leave, words = {}, put: next = (id, picked, was) => (was === picked ? null : picked), paint: look = () => '', colourOf = v => v, named = (id, v) => colours[v]?.[1], turns = () => false }) {
   const root = document.documentElement, t = () => { const l = root.lang === 'he' ? 'he' : 'en'; return { ...TEXT[l], ...words[l] }; }, all = [...new Set(sides.flatMap(s => s.cells.map(c => c[0])))], count = Object.keys(colours).length;
   document.head.append(make('style', { textContent: LOOKS })); section.classList.add('byhand');
   let c = {}, side = 0, past = [], picked = null, turned = true, asked = false;      // past: what each tap changed, {id: what was there}; turned: come here from the side before; asked: a square was tapped before a colour
   const title = make('span'), where = make('small'), how = make('p', { className: 'how' }), face = make('div', { className: 'face' }), picture = make('canvas'), palette = make('div', { className: 'colours' }), say = make('p', { className: 'say' }), small = make('div', { className: 'sides' });
-  const button = (onclick, className = '') => make('button', { type: 'button', onclick, className }), back = button(() => (side ? go(side - 1) : leave())), undo = button(() => { const p = past.pop(); for (const id in p.was) if (p.was[id]) c[id] = p.was[id]; else delete c[id]; side = p.side; turned = false; now(true); }), on = button(() => onward()), empty = button(() => { put(Object.fromEntries(all.filter(id => c[id] && !given[id]).map(id => [id, null]))); side = 0; turned = true; now(true); }, 'link');
+  const button = (onclick, className = '') => make('button', { type: 'button', onclick, className }), back = button(() => (side ? go(side - 1) : leave())), undo = button(() => { const p = past.pop(); for (const id in p.was) if (p.was[id]) c[id] = p.was[id]; else delete c[id]; side = p.side; turned = false; now(true); }), on = button(() => onward()), empty = button(() => { put(Object.fromEntries(all.filter(id => c[id] !== given[id]).map(id => [id, given[id] || null]))); side = 0; turned = true; now(true); }, 'link');
   back.dataset.do = 'back'; undo.dataset.do = 'undo'; on.dataset.do = 'on'; empty.dataset.do = 'empty'; palette.setAttribute('role', 'group'); palette.style.setProperty('--n', count); picture.setAttribute('role', 'img'); say.setAttribute('role', 'status');
   section.replaceChildren(make('h2', {}, title, where), how, make('div', { className: 'now' }, face, picture), palette, say, small, make('div', { className: 'row' }, back, undo, on), make('p', { className: 'empty' }, empty));
   const missing = () => all.filter(id => !c[id]), ready = () => !missing().length && !check(c).why;
@@ -43,19 +49,21 @@ export function byHand({ section, colours, many, sides, given = {}, check, draw,
     const open = sides.findIndex(s => s.cells.some(([id]) => !c[id])); go(open < 0 ? 0 : open);
   }
   function tap(id, together) {
-    if (given[id]) return;
-    if (!picked) { asked = true; return now(); }
-    const ids = together || [id], off = c[id] === picked; put(Object.fromEntries(ids.map(i => [i, off ? null : picked]))); now(true);
+    if (given[id] && !turns(id)) return;
+    if (!picked && !turns(id)) { asked = true; return now(); }
+    const to = next(id, picked, c[id] || null) || given[id] || null; put(Object.fromEntries((together || [id]).map(i => [i, to]))); now(true);
   }
+  /** How a field looks: the app's own picture, or its colour. */
+  const fill = (i, id) => { const own = look(id, c[id] || null); if (own) { i.classList.add('own'); i.innerHTML = own; } else if (c[id]) i.style.background = colours[colourOf(c[id], id)][0]; return i; };
   function now(paint = false, turn = false) {
-    const w = t(), { wrong, why } = check(c), s = sides[side], held = document.activeElement?.closest?.('.byhand [data-key]')?.dataset.key, left = missing().length, full = ready();
+    const w = t(), { wrong, why } = check(c), s = sides[side], held = document.activeElement?.closest?.('.byhand [data-key]')?.dataset.key, left = missing().length, full = ready(), fresh = all.every(id => c[id] === given[id]);
     title.textContent = w.title; where.textContent = w.side(side + 1, sides.length); how.textContent = turned ? T(s.how) : w.as; picture.setAttribute('aria-label', w.picture);
-    face.replaceChildren(...s.cells.map(([id, x, y, wide, high, shape, together], n) => { const b = button(() => tap(id, together), `${c[id] ? 'has' : ''} ${wrong.includes(id) ? 'wrong' : ''}`), i = make('i'); b.dataset.key = id; Object.assign(b.style, { left: x * 100 + '%', top: y * 100 + '%', width: wide * 100 + '%', height: high * 100 + '%', clipPath: shape || '' }); if (c[id]) i.style.background = colours[c[id]][0]; b.append(i); b.setAttribute('aria-label', w.square(n + 1, c[id] ? T(colours[c[id]][1]) : w.empty)); return b; }));
+    face.replaceChildren(...s.cells.map(([id, x, y, wide, high, shape, together], n) => { const b = button(() => tap(id, together), `${c[id] ? 'has' : ''} ${wrong.includes(id) ? 'wrong' : ''}`), i = make('i'); b.dataset.key = id; Object.assign(b.style, { left: x * 100 + '%', top: y * 100 + '%', width: wide * 100 + '%', height: high * 100 + '%', clipPath: shape || '' }); b.append(fill(i, id)); b.setAttribute('aria-label', w.square(n + 1, c[id] ? T(named(id, c[id])) : w.empty)); return b; }));
     palette.setAttribute('aria-label', w.palette);
-    palette.replaceChildren(...Object.entries(colours).map(([k, [paintOf, name]]) => { const n = (many[k] ?? many) - all.filter(id => c[id] === k).length, b = button(() => { picked = k; asked = false; now(); }), e = make(n < 0 ? 'b' : 'span', { textContent: n > 0 ? n : n ? `+${-n}` : '✓' }); b.style.background = paintOf; b.dataset.key = 'colour' + k; b.setAttribute('aria-pressed', picked === k); b.setAttribute('aria-label', `${T(name)}, ${n > 0 ? w.left(n) : n ? w.over(-n) : w.full}`); return make('span', {}, b, e); }));
-    say.textContent = why ? T(why) : asked ? w.pick : full ? w.good : left === all.length - Object.keys(given).length ? w.first : w.more(left); say.classList.toggle('bad', !!why);
-    small.replaceChildren(...sides.map((o, n) => { const b = button(() => go(n)); b.dataset.key = 'side' + n; if (n === side) b.setAttribute('aria-current', 'true'); b.setAttribute('aria-label', w.small(n + 1, o.cells.filter(([id]) => c[id]).length, o.cells.length)); b.append(...o.cells.map(([id, x, y, wide, high, shape]) => { const i = make('i', { className: `${c[id] ? 'has' : ''} ${wrong.includes(id) ? 'wrong' : ''}` }); Object.assign(i.style, { left: 8 + x * 84 + 2 + '%', top: 8 + y * 84 + 2 + '%', width: wide * 84 - 4 + '%', height: high * 84 - 4 + '%', clipPath: shape || '', background: c[id] ? colours[c[id]][0] : '' }); return i; })); return b; }));
-    back.textContent = w.back; undo.textContent = w.undo; undo.disabled = !past.length; on.textContent = full ? w.done : w.next; on.className = full || s.cells.every(([id]) => c[id]) ? 'go' : ''; empty.textContent = w.clear; empty.hidden = left === all.length - Object.keys(given).length;
+    palette.replaceChildren(...Object.entries(colours).map(([k, [paintOf, name]]) => { const n = (many[k] ?? many) - all.filter(id => c[id] && colourOf(c[id], id) === k).length, b = button(() => { picked = k; asked = false; now(); }), e = make(n < 0 ? 'b' : 'span', { textContent: n > 0 ? n : n ? `+${-n}` : '✓' }); b.style.background = paintOf; b.dataset.key = 'colour' + k; b.setAttribute('aria-pressed', picked === k); b.setAttribute('aria-label', `${T(name)}, ${n > 0 ? w.left(n) : n ? w.over(-n) : w.full}`); return make('span', {}, b, e); }));
+    say.textContent = why ? T(why) : asked ? w.pick : full ? w.good : fresh ? w.first : w.more(left); say.classList.toggle('bad', !!why);
+    small.replaceChildren(...sides.map((o, n) => { const b = button(() => go(n)); b.dataset.key = 'side' + n; if (n === side) b.setAttribute('aria-current', 'true'); b.setAttribute('aria-label', w.small(n + 1, o.cells.filter(([id]) => c[id]).length, o.cells.length)); b.append(...o.cells.map(([id, x, y, wide, high, shape]) => { const i = make('i', { className: `${c[id] ? 'has' : ''} ${wrong.includes(id) ? 'wrong' : ''}` }); Object.assign(i.style, { left: 8 + x * 84 + 2 + '%', top: 8 + y * 84 + 2 + '%', width: wide * 84 - 4 + '%', height: high * 84 - 4 + '%', clipPath: shape || '' }); return fill(i, id); })); return b; }));
+    back.textContent = w.back; undo.textContent = w.undo; undo.disabled = !past.length; on.textContent = full ? w.done : w.next; on.className = full || s.cells.every(([id]) => c[id]) ? 'go' : ''; empty.textContent = w.clear; empty.hidden = fresh;
     if (held) section.querySelector(`[data-key="${held}"]`)?.focus({ preventScroll: true });
     if (paint) { keep({ c: { ...c }, side, past, turned }); draw(picture, c, side, wrong, turn); }
   }
@@ -63,7 +71,7 @@ export function byHand({ section, colours, many, sides, given = {}, check, draw,
   const again = () => { if (section.offsetParent && !document.hidden) { now(); draw(picture, c, side, check(c).wrong, false); } };
   new MutationObserver(again).observe(root, { attributes: true, attributeFilter: ['lang'] }); for (const e of ['visibilitychange', 'picturelost']) document.addEventListener(e, again); for (const e of ['pageshow', 'resize']) addEventListener(e, again);
   return { open(kept) {
-    const known = o => Object.fromEntries(Object.entries(o || {}).filter(([id, k]) => all.includes(id) && (k === null || colours[k])));
-    c = { ...Object.fromEntries(Object.entries(known(kept?.c)).filter(([, k]) => k)), ...given }; side = sides[kept?.side] ? kept.side : 0; turned = kept?.turned ?? true; past = Array.isArray(kept?.past) ? kept.past.filter(p => p?.was && sides[p.side]).map(p => ({ side: p.side, was: known(p.was) })) : []; picked = null; asked = false; now(true);
+    const known = o => Object.fromEntries(Object.entries(o || {}).filter(([id, k]) => all.includes(id) && (k === null || named(id, k))));
+    c = { ...Object.fromEntries(Object.entries(known(kept?.c)).filter(([, k]) => k)) }; for (const id in given) if (!c[id] || !turns(id)) c[id] = given[id]; side = sides[kept?.side] ? kept.side : 0; turned = kept?.turned ?? true; past = Array.isArray(kept?.past) ? kept.past.filter(p => p?.was && sides[p.side]).map(p => ({ side: p.side, was: known(p.was) })) : []; picked = null; asked = false; now(true);
   } };
 }
