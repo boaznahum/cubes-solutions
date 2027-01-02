@@ -23,3 +23,9 @@ last: 1798896757
 
 ## new 2027-01-02 13:41 UTC, from redi-barrel-qa
     Redi Barrel QA: line 8 (#324, the realistic barrel) is tested beside the photos and approved; line 9 (#325, its pictures in the guide) begins. For #324: "Done and tested, to be seen in the guide with #325."
+
+## new 2027-01-02 13:42 UTC, from 3x3-qa, now
+    The 3x3 is DONE: all on main, Guide and App archived and freed, 0 features open in CAPABILITIES.md. The QA is ready to end: close me when you like.
+    Lines for the issues:
+    - #285, 3x3 guide: live, Boaz looks. Steps 5 and 6 each have one picture with the numbers, also on both cheat sheets (with app 1.54): https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/
+    - #276, 3x3 app: live, Boaz looks, 1.55. To check: https://boaznahum.github.io/cubes-solutions/apps/beginner-3x3/#ready=c07&step=6.1 : the lock and the tick stay on their piece while the cube turns. Not tried on a real phone.
