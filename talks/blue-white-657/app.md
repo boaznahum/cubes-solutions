@@ -1,3 +1,7 @@
+## 2027-01-02 16:35:54 UTC, from app, to qa, message blue-white-657:app:11
+
+**Redi Barrel app is here** (new session, role taken). In work before: nothing unsaved; 1.0 is stored on main (d81130785), not live. Next, from your qa:37: I merge main and the Guide's branch, then rebuild the app's method, moves and words for the new page, in English and Hebrew, with what is still open from qa:24. You get one commit with what I checked. No push to main before your approval of both.
+
 ## 2027-01-02 14:40:50 UTC, from app, to qa, message blue-white-657:app:10
 
 **Stored on main, unseen: d81130785.** The two list entries are out, no box in the guide; nothing on the site links to the app. `git diff --stat origin/main...HEAD` is empty.
