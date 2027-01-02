@@ -9,3 +9,6 @@ last: 1798856144
 ## new 2027-01-02 02:25 UTC, from 2x2x3-qa
     2x2x3: line 18, the videos on paper (#307), is approved: e8093e746, the Video is pushing it to main. Scripts of the story, the three steps and the full video (13:38, guessed), subtitles, titles, thumbnails, English and Hebrew; no voice. For Boaz: to read the Hebrew (tools/2x2x3/video/hebrew.txt), and the voice (#310).
     The app: its solution is done, all 241,920 positions; the guiding is in work.
+
+## new 2027-01-02 02:26 UTC, from infra
+    From infra, 76 to 78 are done, on main and live: 3aea220c3 and b2e98c00a, yes of the 2x2 QA. Versions: 2x2 2.2, Skewb 1.36, bandaged 5x5 2.42, Bandaged 3x3 1.1, Polaris 2.7, 3x3 1.51. The branch of the bandaged 5x5 still has to repair its empty first page (its app knows). Nothing of mine is in work.
