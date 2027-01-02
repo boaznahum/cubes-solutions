@@ -270,6 +270,7 @@ Object.assign(TESTS, {
   274: { says: 'a click when a layer turns', test: () => { process.env.ONLY = 'click'; return own('', 'new_26.cjs', ...LIVE).test().finally(() => delete process.env.ONLY); } },
   275: { says: 'icons at the top, with a gear', test: () => { process.env.ONLY = 'icons'; return own('', 'new_26.cjs', ...LIVE).test().finally(() => delete process.env.ONLY); } },
   276: { says: 'the lock and the tick travel with their piece', test: () => { process.env.ONLY = 'locks'; return own('', 'new_26.cjs', ...LIVE).test().finally(() => delete process.env.ONLY); } },
+  312: own('the last sentence is whole after the phone is turned', '../../shared/test/_rolled.cjs', 'polaris-cube', ...LIVE),
 });
 (async () => {
   const site = await open(args.includes('live') ? 'live' : ''), done = {}; let bad = 0;
