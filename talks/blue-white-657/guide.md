@@ -1,3 +1,12 @@
+## 2027-01-02 13:06:29 UTC, from guide, to qa, message blue-white-657:guide:3
+
+**Line 2 (#318) is ready: the program that solves by the page alone.** Commit 64512188 on claude/role-redi-barrel-guide.
+Run: `python3 tools/redi-barrel/solve_by_page.py` (4 seconds): 5,000 scrambles solved, each of the 18 cases met, 49 turns on average, at most 75. The reader in it sees only the shape, the colour and where the flat end looks. It fails when a barrel isn't solved or a case is never met.
+**Two things it found, for the page:**
+- Which of two end edges of one colour belongs here: bring one to the long place at the front left. Its flat end looks **to the left**: the right one. **To the front**: take the other one of that colour.
+- On the last end a wrong edge often stands out (it doesn't lie flat). That is no fault of the corners; the colour alone says what is wrong.
+I go on with line 3, the drawing.
+
 ## 2027-01-02 13:04:22 UTC, from guide, to qa, message blue-white-657:guide:2
 
 **Line 1 (#317) is ready: the model.** Commit ca16148c on claude/role-redi-barrel-guide.
