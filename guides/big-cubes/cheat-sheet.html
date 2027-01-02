@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Big Cubes Cheat Sheet</title>
+<meta name="description" content="Centres and edges of the 4x4, 5x5 and bigger cubes on one printable page: every sequence with its picture.">
+<link rel="canonical" href="https://boaznahum.github.io/cubes-solutions/guides/big-cubes/cheat-sheet.html">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=1229d">
+<style>
+  .sheet section { border-top: 2px solid var(--line); margin-top: 14px; padding-top: 6px; line-height: 1.45; }
+  .sheet h2 { margin: 0 0 2px; padding: 0; border: 0; font-size: 1.1rem; }
+  .sheet section > p { margin: 2px 0; }
+  .sheet .row { display: flex; flex-wrap: wrap; justify-content: space-around; align-items: flex-end; gap: 12px 10px; margin-top: 8px; }
+  .sheet figure { margin: 0; text-align: center; font-size: .9rem; line-height: 1.3; }
+  .sheet figure p { margin: 0; }
+  .sheet figure code { font-weight: 700; white-space: nowrap; }
+  .sheet img { display: block; width: auto; height: 190px; max-width: 100%; margin: 4px auto; }
+  .sheet .side > p { flex: 1 1 260px; margin: 0; align-self: center; }
+  .sheet figure .wide { white-space: normal; }
+  .sheet .logo { height: 30px; margin: 4px 0 0; }
+  @media print {
+    .sheet section { margin-top: 2mm; padding-top: 1mm; break-inside: avoid; }
+    .sheet h2 { font-size: 10.5pt; }
+    .sheet section > p, .sheet > p { font-size: 9pt; line-height: 1.3; margin: 0; }
+    .sheet .row { flex-wrap: nowrap; justify-content: space-evenly; gap: 1mm; margin-top: 1mm; }
+    .sheet .side > p { flex: 1 1 0; font-size: 9pt; line-height: 1.3; }
+    .sheet figure { font-size: 8.2pt; line-height: 1.25; break-inside: avoid; }
+    .sheet figure code { font-size: 9pt; padding: 0; background: none; }
+    .sheet .tall figure img { height: 44mm; }
+    .sheet figure img { height: 37mm; max-width: 45mm; max-height: none; margin: .5mm auto; }
+  }
+</style>
+</head>
+<body class="cheat phone-fit">
+<main class="sheet whole-moves">
+  <div class="crumb"><a href="./">← Big cubes guide</a><button type="button" class="print-btn" onclick="window.print()">Print</button><a class="print-btn" href="cheat-sheet-bw.html">Black and white</a></div>
+  <div class="title"><img class="logo" src="../assets/logo/logo-round-96.png" width="30" height="30" alt=""><h1>Big cubes cheat sheet</h1></div>
+  <p><code>r</code> = <strong>only</strong> the layer next to <code>R</code>, alone. <code>3R</code> = only the third layer. The same for <code>l u d</code>. In the pictures: <span class="key">pink = the piece, cyan = where it goes.</span></p>
+
+  <section>
+    <h2>1. The centres</h2>
+    <p>The side that you work on is in <strong>front</strong>. Order: white, yellow opposite, then yellow on top: blue, <code>y</code>, red, <code>y</code>, green. Turn <code>F</code> and <code>D</code> until it looks like the picture.</p>
+    <div class="row tall">
+      <figure><p>A whole row<br>(breaks edges)</p><p><code>l' F2 l</code></p><img src="img/cheat-row.svg?v=0102d" alt="4x4: two blue pieces at the bottom go to the front"></figure>
+      <figure><p>One piece,<br>from the bottom</p><p><code>l' F r F' l F r' F'</code></p><img src="img/cheat-one.svg?v=0102d" alt="4x4, from the bottom: the marked piece goes to the marked place in front"></figure>
+      <figure><p>5x5, 7x7: middle row<br><code>M</code> = middle layer, like <code>L</code></p><p><code>l' F M' F' l F M F'</code></p><img src="img/cheat-middle.svg?v=0102d" alt="5x5, from the bottom: the marked piece goes to the marked place in front"></figure>
+      <figure><p>One piece,<br>from the top</p><p><code>l F r' F' l' F r F'</code></p><img src="img/cheat-top.svg?v=0102d" alt="4x4, from the top: the marked piece goes to the marked place in front"></figure>
+    </div>
+    <p><strong>6x6, 7x7:</strong> place in the third column: <code>3L</code> instead of <code>l</code>. In the third row: <code>3R</code> instead of <code>r</code>. <strong>Piece on the left or right:</strong> <code>z</code> until that side is at the bottom. <strong>At the back:</strong> <code>z</code> until an unfinished side is at the bottom, <code>x</code>, bring the piece to the front, <code>x'</code>, go on as above.</p>
+  </section>
+
+  <section>
+    <h2>2. The edges</h2>
+    <p>Build an edge at the <strong>front left</strong>. Bring an edge with the missing piece to the <strong>front right</strong>: from the top right <code>R'</code>, bottom right <code>R</code>, back right <code>R2</code>; from elsewhere first <code>U</code>, <code>D</code> or <code>B2</code>.</p>
+    <div class="row">
+      <figure><p>Colours in front differ:<br>first turn it round</p><p><code>R F' U R' F</code></p><img src="img/cheat-flip.svg?v=0102d" alt="4x4: the edge at the front right has another colour in front than the one at the front left"></figure>
+      <figure><p>The same: slice, flip,<br>slice back</p><p><code>d R F' U R' F d'</code></p><img src="img/cheat-pair.svg?v=0102d" alt="4x4: the marked piece goes from the front right to the front left"></figure>
+      <figure><p>From 5x5:<br>the piece is below</p><p><code>u' R F' U R' F u</code></p><img src="img/cheat-low.svg?v=0102d" alt="5x5: the lower piece goes from the front right to the front left"></figure>
+      <figure><p>6x6, 7x7:<br>third layer from the top</p><p><code>3D R F' U R' F 3D'</code></p><img src="img/cheat-third.svg?v=0102d" alt="6x6: the piece of the third layer goes from the front right to the front left"></figure>
+    </div>
+    <p><strong>7x7, third layer from the bottom:</strong> <code>3U' R F' U R' F 3U</code>. <strong>The missing piece is in the left edge itself, turned round:</strong> any open edge to the front right, the sequence of its layer once: it comes out to the right. <strong>Last two edges:</strong> the same.</p>
+  </section>
+
+  <section>
+    <h2>3. One edge left (from 5x5)</h2>
+    <div class="row side">
+      <figure><p>At the top front</p><img src="img/cheat-last.svg?v=0102d" alt="5x5: the two pieces next to the corners of the top front edge are turned round"></figure>
+      <p>The pieces next to the corners are turned round against the middle:<br><code>r' U2 r' U2 r' U2 r' U2 r'</code><br>Now four edges are open. Pair them again as in step 2.<br>7x7, pieces of the third layer: <code>3R'</code> instead of <code>r'</code>.</p>
+      <p><strong>Or, longer, and no other edge opens:</strong><br><code>r' U2 l F2 l' F2 r2 U2</code><br><code>r U2 r' U2 F2 r2 F2</code></p>
+    </div>
+  </section>
+  <p><strong>Then it is a 3x3.</strong> Turn only outer layers. A 4x4 and a 6x6 can have two special cases in the last layer: see the <a href="../4x4/#like-3x3">4x4 guide</a>.</p>
+  <p class="contact">Comments, fixes or ideas? <a href="mailto:boaznahumcubes@gmail.com">boaznahumcubes@gmail.com</a></p>
+</main>
+<script src="../assets/zoom.js" defer></script>
+<script src="../assets/logo.js" defer></script>
+</body>
+</html>

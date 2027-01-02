@@ -259,8 +259,10 @@ def commutators():
 
 
 def page():
-    """Every sequence of three turns or more on the page stands in CHECKS, whole or as a part of one that does."""
-    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'index.html'), encoding='utf-8') as f: text = f.read()
+    """Every sequence of three turns or more on the page and on the cheat sheets stands in CHECKS, whole or as a part of one that does."""
+    text = ''
+    for name in ('index.html', 'cheat-sheet.html', 'cheat-sheet-bw.html'):
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), name), encoding='utf-8') as f: text += f.read()
     known = {' '.join(flat(q)) for _, q, _, _ in CHECKS}; seen = set()
     for q in re.findall(r"<(?:code|pre)[^>]*>([^<]*)</", text):
         toks = q.split()
