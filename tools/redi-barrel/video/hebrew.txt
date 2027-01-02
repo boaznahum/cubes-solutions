@@ -1,0 +1,79 @@
+# The Hebrew: each English sentence of the scripts, and under it the Hebrew. | = new line. As in the 2x2x3's hebrew.txt.
+# Words: the list in guides/redi-barrel/README.md, "English and Hebrew". Barrel, corner and edge are all "she".
+
+# Part 1
+
+Hello, and welcome! This is the Redi Barrel.|It has four colours, and only its eight corners turn.
+שלום וברוכים הבאים! זאת חבית רדי.|יש לה ארבעה צבעים, ורק שמונה הפינות שלה מסתובבות.
+
+One corner turns by a third of a turn,|and the three edges round it go with it.
+פינה אחת מסתובבת בשליש סיבוב,|ושלוש הצלעות שסביבה זזות איתה.
+
+Mixed up, it has bumps and gaps. That is normal:|a piece in another place sticks out, or lies deeper.
+כשהיא מעורבבת, יש בה בליטות ושקעים. זה תקין:|חלק שנמצא במקום אחר בולט, או שקוע יותר.
+
+The barrel has eight corners,|four at each end.
+לחבית יש שמונה פינות,|ארבע בכל קצה.
+
+On the side, between two corners of one colour,|there is a long edge. There are four of them.
+בדופן, בין שתי פינות באותו צבע,|יש צלע ארוכה. יש ארבע כאלה.
+
+And at each end, between the corners,|there are four end edges.
+ובכל קצה, בין הפינות,|יש ארבע צלעות קצה.
+
+Corners never change their place, they only twist.|So they always show you where each colour belongs.
+הפינות אף פעם לא עוברות מקום, הן רק מסתובבות.|לכן הן תמיד מראות לאן שייך כל צבע.
+
+Each corner and each end edge has one flat side.|When the barrel is solved, all of them lie flat.
+לכל פינה ולכל צלע קצה יש צד שטוח אחד.|כשהחבית פתורה, כולן שוכבות שטוח.
+
+First we solve one end. Then the long edges.|And last, the other end.
+קודם פותרים קצה אחד. אחר כך את הצלעות הארוכות.|ובסוף את הקצה השני.
+
+There are only a few recipes,|and every one has four turns.
+יש רק כמה מתכונים,|ובכל אחד ארבעה סיבובים.
+
+First we go quickly over the main steps.|Then we go slowly through each one.
+קודם עוברים מהר על השלבים.|אחר כך לאט, על כל שלב.
+
+We start from a mixed barrel.
+מתחילים מחבית מעורבבת.
+
+We choose one end and hold it up. Goal:|its four corners lie flat. Grey doesn't matter yet.
+בוחרים קצה אחד ומחזיקים אותו למעלה. המטרה:|ארבע הפינות שלו שוכבות שטוח. האפור עוד לא חשוב.
+
+Two lie flat already.|Each of the other two needs one turn.
+שתיים כבר שוכבות שטוח.|כל אחת מהשתיים האחרות צריכה סיבוב אחד.
+
+Goal: next to each corner, clockwise,|the end edge of its colour.
+המטרה: ליד כל פינה, עם כיוון השעון,|צלע הקצה בצבע שלה.
+
+Two are there already. The other two come from below:|first to the launch position, then four turns take them up.
+שתיים כבר שם. שתי האחרות באות מלמטה:|קודם לעמדת הזינוק, ואז ארבעה סיבובים מעלים אותן.
+
+The first end is done.
+הקצה הראשון גמור.
+
+We turn the barrel over.|The first end is at the bottom now, and it stays done.
+הופכים את החבית.|הקצה הראשון עכשיו למטה, והוא נשאר גמור.
+
+The same goal as before for the corners at the top:|all four lie flat.
+אותה מטרה כמו קודם לפינות למעלה:|כל הארבע שוכבות שטוח.
+
+Three lie flat already,|and one turn is enough for the last one.
+שלוש כבר שוכבות שטוח,|וסיבוב אחד מספיק לאחרונה.
+
+Goal: each long edge|between the two corners of its colour.
+המטרה: כל צלע ארוכה|בין שתי הפינות בצבע שלה.
+
+Each recipe brings one long edge home.|Here we need four, one for each edge.
+כל מתכון מביא צלע ארוכה אחת הביתה.|כאן צריך ארבעה, אחד לכל צלע.
+
+Goal: the barrel is solved.|Only end edges at the top can still be wrong.
+המטרה: החבית פתורה.|רק צלעות קצה למעלה עוד יכולות להיות לא במקום.
+
+One is in its place, and three are not.|One recipe takes the three round, and all are home.
+אחת במקום שלה, ושלוש לא.|מתכון אחד מזיז את השלוש במעגל, וכולן בבית.
+
+That is the whole story.|Now we go slowly, step by step.
+זה כל הסיפור.|עכשיו נעבור לאט, שלב אחרי שלב.
