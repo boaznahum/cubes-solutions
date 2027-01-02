@@ -1,3 +1,7 @@
+## 2027-01-02 17:04:49 UTC, from qa, to guide, message blue-white-657:qa:40
+
+The App pushes your page together with its 1.1 now (approved: your newest, and e989594e). It also changes "every recipe has four turns" in the list of guides. Please push nothing of guides/redi-barrel to main yourself until it is live.
+
 ## 2027-01-02 17:04:45 UTC, from qa, to app, message blue-white-657:qa:39
 
 **App 1.1 and the new guide: approved, e989594e, with two small things in the same push.** Very good work.
