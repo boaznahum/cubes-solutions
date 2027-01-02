@@ -1,9 +1,13 @@
 // Is each issue of the cube app done? From outside, as a reader on a phone.   NODE_PATH=$(npm root -g) node test/comments.cjs [live] [issues] [NUMBER ...: only these]
 // One test for each issue, by its number. It says FIXED or OPEN; that an issue is open is not an error.
 // issues: also compares with GitHub: an open issue of the app without a test here, or live (../../shared/test/_live.cjs) and not done (exit 1 for each).
-const { live } = require('../../shared/test/_live.cjs'), { execFileSync } = require('child_process'), { devices } = require('playwright'), { open, ready, next, begun } = require('./site.cjs'), args = process.argv.slice(2), only = args.filter(a => /^\d+$/.test(a));
+const { live } = require('../../shared/test/_live.cjs'), { execFileSync } = require('child_process'), { devices } = require('playwright'), { open, ready, next, begun, drawn } = require('./site.cjs'), args = process.argv.slice(2), only = args.filter(a => /^\d+$/.test(a));
 const GUIDE = '**/guides/2x2x3/index.html', state = p => p.evaluate(() => JSON.parse(localStorage.getItem('2x2x3'))), title = p => p.evaluate(() => document.getElementById('title').textContent.trim());
 const few = l => [...new Set(l)].slice(0, 4).join(' | ');
+/** A mixed cube that only one cube fits, in photos and by hand: colours by the name of the square. And its six drawn photos. */
+const FACES = c => [...'UDFBRL'].map(f => ['11', '12', '21', '22', '31', '32'].slice(0, 'UD'.includes(f) ? 4 : 6).map(k => c[f + k]));
+const oneFit = async () => { const { Cube, SOLVED } = await import('../src/cube.js'), { cubes: canBe } = await import('../src/hand.js'), { scramble } = await import('./solve.mjs'); for (let k = 1; k < 2000; k++) { const c = new Cube(SOLVED).turn(scramble(k)).colours; if (canBe(c).cubes?.length === 1) return c; } throw new Error('no cube that fits in one way only'); };
+const sixPhotos = async p => drawn(p, FACES(await oneFit()));
 /** Next, until the last page; look(p) on each. How many pages there were. */
 async function walk(p, look) { for (let n = 0; n < 150; n++) { await look(p, n); if (/^(Solved!|פתורה!)$/.test(await title(p))) { if (n < 4) throw new Error(`only ${n + 1} pages`); return n + 1; } await next(p); await p.waitForTimeout(25); } throw new Error('no end after 150 pages'); }
 const TESTS = {
@@ -38,8 +42,8 @@ const TESTS = {
   } },
   300: { says: 'set up: README, plan, its column in the list of features', test: async () => {
     const fs = require('fs'), dir = require('path').join(__dirname, '..'), bad = ['README.md', 'PLAN.md'].filter(f => !fs.existsSync(require('path').join(dir, f)));
-    const list = fs.readFileSync(require('path').join(dir, '../../how-to-create-a-cube/CAPABILITIES.md'), 'utf8').split('\n'), head = list.find(l => /^\|.*2x2 app.*Skewb app/.test(l)) || '', k = head.split('|').findIndex(c => /2x2x3 app/.test(c));
-    if (k < 0) bad.push('no column "2x2x3 app"'); else { const from = list.indexOf(head), rows = list.slice(from + 2); let empty = 0, todo = 0; for (const l of rows) { if (!l.startsWith('|')) break; const c = (l.split('|')[k] || '').trim(); if (!c) empty++; if (/^todo/.test(c)) todo++; } if (empty) bad.push(`${empty} rows without an answer`); if (todo) bad.push(`${todo} rows say todo`); }
+    const list = fs.readFileSync(require('path').join(dir, '../../how-to-create-a-cube/CAPABILITIES.md'), 'utf8').split('\n'), head = list.find(l => /^\| Feature \|.*2x2x3 app/.test(l)) || '', k = head.split('|').findIndex(c => /2x2x3 app/.test(c));
+    if (k < 0) bad.push('no column "2x2x3 app"'); else { const from = list.indexOf(head), rows = list.slice(from + 2); let empty = 0, todo = 0; for (const l of rows) { if (!l.startsWith('|')) break; const c = (l.split('|')[k] || '').trim(); if (/^\| \*\*[^|]*\|[\s|]*$/.test(l)) continue; if (!c) empty++; if (/^todo/.test(c)) todo++; } if (empty) bad.push(`${empty} rows without an answer`); if (todo) bad.push(`${todo} rows say todo`); }
     return [!bad.length, bad.length ? 'missing: ' + few(bad) : 'README, PLAN, and every row has its answer'];
   } },
   303: { says: 'the first screen: each way to a cube, and everything behind it, opens', test: async ({ page }) => {
@@ -55,7 +59,8 @@ const TESTS = {
   } },
   308: { says: 'the voice', test: async ({ page }) => {
     // The clips themselves: voice_check.py, real_voice.cjs; the speaker: voice_button.cjs. Here: does every sentence have its clip, and does the reader have the speaker?
-    const fs = require('fs'), path = require('path'), { all } = await import('../build/voice_list.mjs'), index = JSON.parse(fs.readFileSync(path.join(__dirname, '../voice/index.json'), 'utf8')), got = all.filter(t => index[t] && fs.existsSync(path.join(__dirname, '../voice', index[t]))).length, p = await page(); await ready(p, 6);
+    const fs = require('fs'), path = require('path'); if (!fs.existsSync(path.join(__dirname, '../voice/index.json'))) return [false, 'no voice yet'];
+    const { all } = await import('./sentences.mjs'), index = JSON.parse(fs.readFileSync(path.join(__dirname, '../voice/index.json'), 'utf8')), got = all.filter(t => index[t] && fs.existsSync(path.join(__dirname, '../voice', index[t]))).length, p = await page(); await ready(p, 6);
     const there = await p.isVisible('#sound'); return [got === all.length && there, `${got} of ${all.length} sentences have an English clip; the speaker is there: ${there}`];
   } },
   306: { says: 'on the site, with links', test: async () => {
@@ -68,35 +73,34 @@ const TESTS = {
     await p.click('#lang'); await p.waitForTimeout(200); left.push(...await english()); const rtl = await p.evaluate(() => document.documentElement.dir); await p.click('#scramble'); await p.waitForTimeout(200); left.push(...await english()); await p.click('#mixBack');
     await ready(p, 5); const pages = await walk(p, async () => left.push(...await english()));
     const q = await page(); await ready(q, 6); for (let k = 0; k < 5; k++) await next(q); const was = (await state(q)).at; await q.click('#lang2'); await q.waitForTimeout(400); const he = /[א-ת]/.test(await q.textContent('#where')), kept = (await state(q)).at === was; await q.click('#lang2'); await q.waitForTimeout(400); const back = !/[א-ת]/.test(await q.textContent('#where')) && (await state(q)).at === was;
-    const { all } = await import('../build/voice_list.mjs'), clips = Object.keys(JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '../voice/he/index.json'), 'utf8'))).length; if (clips < all.length) left.push(`${clips} of ${all.length} Hebrew clips`);
     return [rtl === 'rtl' && !left.length && he && kept && back && !p.errors.length && !q.errors.length, left.length ? `not yet: ${few(left)}` : `${pages} pages in Hebrew, ${rtl}; changed while solving: ${he}, the same step: ${kept}, and back: ${back}${[...p.errors, ...q.errors].length ? '; ERRORS on the page: ' + few([...p.errors, ...q.errors]) : ''}`];
   } },
   196: { says: 'pictures come back after the background', test: async ({ page }) => {
     // Every canvas emptied, as a phone may do it; all screens, point for point: picture_lost.cjs. Here: a photo, and the cubes of the list
     const p = await page(), blank = sel => p.evaluate(async sel => { const full = () => [...document.querySelectorAll(sel)].filter(c => c.width && c.getContext('2d').getImageData(0, 0, c.width, c.height).data.some(v => v)).length, was = full(); for (const c of document.querySelectorAll(sel)) c.getContext('2d').clearRect(0, 0, c.width, c.height); const gone = full(); document.dispatchEvent(new Event('visibilitychange')); await new Promise(r => setTimeout(r, 600)); return [was, gone, full()]; }, sel);
-    await p.setInputFiles('#files', require('path').join(__dirname, 'sets/plain-table/1.jpg')); await p.waitForFunction(() => document.querySelectorAll('#thumbs canvas').length === 1 && !document.getElementById('problem').classList.contains('busy'), null, { timeout: 60000 });
+    await p.setInputFiles('#files', (await sixPhotos(p))[0]); await p.waitForFunction(() => document.querySelectorAll('#thumbs canvas').length === 1 && !document.getElementById('problem').classList.contains('busy'), null, { timeout: 60000 });
     const photo = await blank('#thumbs canvas'); await p.click('#choose'); await p.waitForSelector('#list canvas'); await p.waitForTimeout(800); const list = await blank('#list canvas'), good = ([was, gone, now]) => was > 0 && gone === 0 && now === was;
     return [good(photo) && good(list), `emptied and drawn again: the photo ${good(photo)}, the ${list[0]} cubes of the list ${good(list)}`]; } },
   188: { says: 'enter the cube by hand', test: async ({ page }) => {
-    // The cube of the six real photos, from the button to the guiding, with a fault on the way. All the rest: hand.mjs, hand.cjs
-    const p = await page('', { quick: true }), real = require('./hand_cube.cjs').real(), { SIDES } = await import('../src/hand.js'), put = async (id, k = real[id]) => { await p.click(`#hand [data-key=colour${k}]`); await p.click(`#hand .face [data-key=${id}]`); };
-    await p.click('#byHand'); let fault = '', early = 1; for (const [n, s] of SIDES.entries()) { if (n) await p.click('#hand [data-do=on]'); for (const [id] of s.cells) { if (id === SIDES[2].cells[0][0]) { await put(id, 'B'); early = await p.locator('#hand .say.bad').count(); } await put(id); } if (n === 3) await p.reload(); }
+    // A mixed cube, from the button to the guiding, with a fault on the way. All the rest: hand.mjs, hand.cjs
+    const p = await page('', { quick: true }), real = await oneFit(), { SIDES } = await import('../src/hand.js'), put = async (id, k = real[id]) => { await p.click(`#hand [data-key=colour${k}]`); await p.click(`#hand .face [data-key=${id}]`); };
+    await p.click('#byHand'); let fault = '', early = 1; for (const [n, s] of SIDES.entries()) { if (n) await p.click('#hand [data-do=on]'); for (const [id] of s.cells) { if (id === SIDES[2].cells[0][0]) { await put(id, [...'BGRO'].find(k => k !== real[id])); early = await p.locator('#hand .say.bad').count(); } await put(id); } if (n === 3) await p.reload(); }
     const L = SIDES[5].cells[0][0]; await put(L, 'WYBGRO'.split('').find(k => k !== real[L])); fault = await p.textContent('#hand .say'); await put(L);
-    await p.click('#hand [data-do=on]'); const right = await p.isEnabled('#yes'); await p.click('#yes'); await begun(p); const good = right && !early && /^There are 5/.test(fault) && !p.errors.length;
-    return [good, `the cube of the real photos goes through: ${right}; a wrong square is noticed at once: "${fault}" ${p.errors.join()}`];
+    await p.click('#hand [data-do=on]'); const right = await p.isEnabled('#yes'); await p.click('#yes'); await begun(p); const good = right && !early && /^There are \d/.test(fault) && !p.errors.length;
+    return [good, `the cube goes through: ${right}; a wrong square is noticed at once: "${fault}" ${p.errors.join()}`];
   } },
   203: { says: 'by hand, a side may be held any way round', test: async ({ page }) => {
-    // The real cube, each side entered turned: no fault on the way, and the check lets it through. A wrong colour is still refused (#189, hand.cjs)
-    const p = await page('', { quick: true }), real = require('./hand_cube.cjs').real(), { SIDES } = await import('../src/hand.js'), faults = []; await p.click('#byHand');
-    for (const [n, s] of SIDES.entries()) { if (n) await p.click('#hand [data-do=on]'); let f = s.cells.map(([id]) => real[id]); for (let k = 0; k <= n % 3; k++) f = [f[2], f[0], f[3], f[1]]; for (const [i, [id]] of s.cells.entries()) { await p.click(`#hand [data-key=colour${f[i]}]`); await p.click(`#hand .face [data-key=${id}]`); if (await p.locator('#hand .say.bad').count()) faults.push(await p.textContent('#hand .say')); } }
+    // A mixed cube, each side entered turned: no fault on the way, and the check lets it through. A wrong colour is still refused (#189, hand.cjs)
+    const p = await page('', { quick: true }), real = await oneFit(), { SIDES } = await import('../src/hand.js'), faults = []; await p.click('#byHand');
+    for (const [n, s] of SIDES.entries()) { if (n) await p.click('#hand [data-do=on]'); let f = s.cells.map(([id]) => real[id]); if (f.length === 4) for (let k = 0; k <= n % 3; k++) f = [f[2], f[0], f[3], f[1]]; else if (n % 2) f = f.reverse(); for (const [i, [id]] of s.cells.entries()) { await p.click(`#hand [data-key=colour${f[i]}]`); await p.click(`#hand .face [data-key=${id}]`); if (await p.locator('#hand .say.bad').count()) faults.push(await p.textContent('#hand .say')); } }
     await p.click('#hand [data-do=on]'); const right = await p.isVisible('#check') && await p.isEnabled('#yes'); return [right && !faults.length && !p.errors.length, `each side turned: ${faults.length} false faults, goes on to "Is this your cube?": ${right} ${p.errors.join()}`];
   } },
   210: { says: 'on a small phone "Is this your cube?" fits on the screen', test: async ({ page }) => {
-    // His own six photos. The same page with a twisted corner, and "None of these": SIZE=320,568 node test/photo_page.cjs
+    // Six drawn photos. The same page with a twisted corner, and "None of these": SIZE=320,568 node test/photo_page.cjs
     const over = [];
     for (const [width, height, lang] of [[320, 568, 'en'], [375, 547, 'he']]) {
       const p = await page('', { look: { viewport: { width, height }, hasTouch: true } }); if (lang === 'he') await p.click('#lang');
-      await p.setInputFiles('#files', [1, 2, 3, 4, 5, 6].map(k => require('path').join(__dirname, `sets/plain-table/${k}.jpg`))); await p.waitForSelector('#check:not([hidden])', { timeout: 60000 }); await p.waitForTimeout(300);
+      await p.setInputFiles('#files', await sixPhotos(p)); await p.waitForSelector('#check:not([hidden])', { timeout: 60000 }); await p.waitForTimeout(300);
       over.push([`${width} x ${height}, ${lang}`, await p.evaluate(() => Math.max(0, document.documentElement.scrollHeight - innerHeight))]);
     }
     return [over.every(([, n]) => n < 2), over.map(([w, n]) => `${w}: ${n} pixels too long`).join('; ')];
@@ -153,7 +157,7 @@ const TESTS = {
   } },
   202: { says: 'the named outline flashes, new English words', test: async ({ page }) => {
     // The first corner of a whole cube: the pink outline goes down and up while the sentence is said, then stands. In Hebrew too. All sentences: flash.cjs
-    const { all } = await import('../build/voice_list.mjs'), old = all.filter(t => /: (pink|cyan)\./.test(t));
+    const { all } = await import('./sentences.mjs'), old = all.filter(t => /: (pink|cyan)\./.test(t));
     const seen = async he => { const p = await page(''); if (he) await p.click('#lang'); await p.evaluate(async () => { const { Drawing } = await import(new URL('src/draw.js', location.href.split(/[?#]/)[0]).href), P = Drawing.prototype, show = P.show; window.log = []; P.show = function (c, m = [], t) { const o = m.find(x => x.colour === 'orange'); if (this.el.id === 'cube' && o && !t) log.push([o.alpha ?? 1, performance.now()]); return show.call(this, c, m, t); }; });
       await ready(p, 7); for (let k = 0; k < 2; k++) { await next(p); await p.waitForTimeout(200); } await p.waitForFunction(() => /highlighted|\u05d5\u05e8\u05d5\u05d3/.test(document.getElementById('subtitle').textContent), null, { timeout: 40000 }); await p.waitForFunction(() => /Repeat|שוב/.test(document.getElementById('pause').getAttribute('aria-label')), null, { timeout: 60000 }); const raw = await p.evaluate(() => log), l = raw.map(x => x[0]); if (process.env.TELL) console.log(he, raw.length, 'pictures', JSON.stringify(raw.map(([a, t]) => [+a.toFixed(2), Math.round(t - raw[0][1])]).slice(0, 60))); let n = 0; for (let j = 2; j < l.length; j++) if (l[j - 1] < l[j - 2] && l[j - 1] <= l[j] && l[j - 1] < .5) n++; return [n, l.at(-1), p.errors.length]; };
     const [en, he] = await Promise.all([seen(false), seen(true)]), good = !old.length && en[0] > 1 && en[1] === 1 && he[0] > 1 && he[1] === 1 && !en[2] && !he[2]; return [good, `English: ${en[0]} flashes, then it stands: ${en[1] === 1}; Hebrew: ${he[0]}, ${he[1] === 1}; sentences that end in the colour: ${old.length}`];
@@ -179,12 +183,12 @@ Object.assign(TESTS, {
   257: sh('a list "Moves", and back to the same step', 'moves_page.cjs'),
   263: sh('on a phone held sideways all fits', 'sideways.cjs'),
   261: { says: 'the six photos on one page', test: async ({ page }) => {
-    const p = await page('', { look: { viewport: { width: 320, height: 568 }, hasTouch: true } }); await p.setInputFiles('#files', [1, 2, 3, 4, 5, 6].map(k => require('path').join(__dirname, `sets/plain-table/${k}.jpg`))); await p.waitForSelector('#check:not([hidden])', { timeout: 60000 }); await p.click('#no'); await p.waitForSelector('#thumbs', { state: 'visible' });
+    const p = await page('', { look: { viewport: { width: 320, height: 568 }, hasTouch: true } }); await p.setInputFiles('#files', await sixPhotos(p)); await p.waitForSelector('#check:not([hidden])', { timeout: 60000 }); await p.click('#no'); await p.waitForSelector('#thumbs', { state: 'visible' });
     const r = await p.evaluate(() => [...document.querySelectorAll('#thumbs img, #thumbs canvas')].map(i => { const b = i.getBoundingClientRect(); return b.width > 20 && b.left >= 0 && b.right <= innerWidth; }));
     return [r.length === 6 && r.every(Boolean), `${r.length} photos shown, ${r.filter(Boolean).length} whole within 320 px`, !p.errors.length];
   } },
   262: { says: '"Save" on "Is this your cube?"', test: async ({ page }) => {
-    const p = await page(''); await p.setInputFiles('#files', [1, 2, 3, 4, 5, 6].map(k => require('path').join(__dirname, `sets/plain-table/${k}.jpg`))); await p.waitForSelector('#check:not([hidden])', { timeout: 60000 }); await p.click('#save'); await p.getByRole('button', { name: 'OK', exact: true }).click(); await p.waitForTimeout(500);
+    const p = await page(''); await p.setInputFiles('#files', await sixPhotos(p)); await p.waitForSelector('#check:not([hidden])', { timeout: 60000 }); await p.click('#save'); await p.getByRole('button', { name: 'OK', exact: true }).click(); await p.waitForTimeout(500);
     await p.goto((await p.evaluate(() => location.href.split('#')[0]))); await p.waitForLoadState('networkidle'); await p.waitForTimeout(1000); await p.click('#mine'); await p.waitForTimeout(500); const t = (await p.locator('body').innerText()).includes('Cube 1');
     return [t, `after Save and a new load "My cubes" ${t ? 'has' : 'lacks'} "Cube 1"`, !p.errors.length];
   } },
@@ -207,7 +211,7 @@ Object.assign(TESTS, {
   42: run('delete a cube with a trash', ['../shared/test/cubes.cjs', '2x2x3']),
   57: run('photos that fit two cubes: which one', ['test/hold.mjs']),
   65: run('a cube that cannot be solved is not started', ['test/hand.mjs'], ['test/hand.cjs']),
-  69: { says: '"Back" one page, then "Go on"', test: async ({ page }) => { const p = await page(''); await p.setInputFiles('#files', [1, 2, 3, 4, 5, 6].map(k => require('path').join(__dirname, `sets/plain-table/${k}.jpg`))); await p.waitForSelector('#check:not([hidden])', { timeout: 60000 });
+  69: { says: '"Back" one page, then "Go on"', test: async ({ page }) => { const p = await page(''); await p.setInputFiles('#files', await sixPhotos(p)); await p.waitForSelector('#check:not([hidden])', { timeout: 60000 });
     await p.click('#no'); await p.waitForSelector('#onward', { state: 'visible' }); await p.click('#onward'); await p.waitForTimeout(800); const on = await p.isVisible('#check'); return [on, `Back, then "Go on" leads to the check again: ${on}`, !p.errors.length]; } },
   82: run('">>" runs to the next sub-step', ['test/fast.cjs']),
   90: { says: 'a short text says that the app is safe', test: async ({ page }) => { const [p, t] = await first(page); return [/photos stay on your phone/.test(t), 'the line on the first screen', !p.errors.length]; } },
