@@ -12,7 +12,7 @@ The list makes itself: `bash tools/role.sh clears`. Write no lines here (2027-01
 
 ## Pending
 
-**[Token saver]** Q-d7f5 (2 January, 17:26) Two suggestions to save tokens, yes or no to each (nothing is built). 1: A session with nothing left to do writes its memory and "READY FOR SHUTDOWN" at once; a later shutdown archives it without waking it (saves about a tenth on a day like 2 January; its last status is then older, and a session needed again starts new). 2: A script, not the session, looks for news at the end of a turn (saves at most 3%).
+Nothing.
 
 ## The queue: answers, notifications, questions, tasks
 
@@ -105,8 +105,6 @@ Q-5856. *Question.* **[Redi Barrel]** (2 January, 14:58) Your photos show only t
 Q-011b. *Task.* **[Redi Barrel]** (2 January, 14:58) Photos of your barrel, when you have time: daylight, no flash, original files, in the same Drive folder. 1. One corner half turned. 2. The barrel scrambled: both ends and four sides. 3. The second end, solved, whole in the picture. Only the app's photo reading waits for them.
 
 Q-0586. *Task.* **[2x2x3]** (2 January, 14:59) The 2x2x3 is finished: guide, app 1.2 and films, all with voices. Please listen, the Hebrew above all: nobody has yet. https://boaznahum.github.io/cubes-solutions/apps/2x2x3/ and in Drive, "2x2x3/For YouTube", then upload the films.
-
-Q-0a98. *Task.* **[Redi Barrel]** (2 January, 15:43) The guide of your new cube is live, with both cheat sheets: https://boaznahum.github.io/cubes-solutions/guides/redi-barrel/ . Look at the name, and whether it is the method of your notes "Redi Cube". Realistic pictures follow.
 
 Q-2cce. *Task.* **[3x3]** (2 January, 15:43) The 3x3 is finished. Look at the numbers picture, https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/#corner-places , and in app 1.55 at the lock and the tick that stay on their piece while the cube turns: https://boaznahum.github.io/cubes-solutions/apps/beginner-3x3/#ready=c07&step=6.1
 
