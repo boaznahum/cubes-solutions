@@ -59,6 +59,7 @@ def test(key):
     with tempfile.TemporaryDirectory() as d:
         for f in (APP, "apps/shared", "guides/bandaged-5x5", "guides/beginner-3x3", "guides/assets"):
             shutil.copytree(os.path.join(ROOT, f), os.path.join(d, f), ignore=shutil.ignore_patterns("test", "build", "*.png", "*.jpg"))
+        shutil.copytree(os.path.join(ROOT, "guides/assets/logo"), os.path.join(d, "guides/assets/logo"), dirs_exist_ok=True)      # a missing picture is an error on the page: then every test says OPEN, whatever it sees
         for f, a, b in {**FIX, **ROUGH}[key]:
             p = os.path.join(d, APP, f)
             t = open(p).read()

@@ -83,5 +83,5 @@ async function make() { try {
   const up = lifted => e => { if (e.pointerId !== finger?.id) return; const { far } = finger; finger = null; if (far) { if (!live.busy) show(); save(); } else if (lifted) tap(e); };
   canvas.onpointerup = up(true); canvas.onpointercancel = up(false);
   goOn(); changed(); new ResizeObserver(() => show()).observe(canvas);
-  const anew = () => { if (!document.hidden && canvas.clientWidth) { small(); if (!live.busy) show(); } }; document.addEventListener('picturelost', () => setTimeout(anew, 500)); document.addEventListener('visibilitychange', anew); addEventListener('pageshow', anew);      // the phone took the picture away: draw all of it again (#196)
+  const anew = () => { if (document.hidden) return; small(); if (canvas.clientWidth && !live.busy) show(); }; document.addEventListener('picturelost', () => setTimeout(anew, 500)); document.addEventListener('visibilitychange', anew); addEventListener('pageshow', anew);      // the phone took the picture away: draw all of it again (#196), the two small ones also while this screen isn't open
 } catch (e) { console.warn(e); render = null; $('play').hidden = true; $('problem').textContent = T("This browser can't draw the cube."); $('problem').hidden = false; } }
