@@ -1,7 +1,7 @@
 // Shows the cube in a canvas of the page: the realistic cube (render.js), the hidden faces floating next to it, outlines that fade, flash and
 // turn with their piece. marks: [{at: 'UF', colour: 'orange'}]: the outline of the piece at this place; {ids}: only of these squares.
 import { badge } from '../../shared/signs.js';
-import { face } from './signs.js';
+import { face, hidden, ridden } from './signs.js';
 import { PACE } from './pace.js';
 import { T } from './words.js';
 import { drawn, grown, turnsOver } from './arrows.js';
@@ -58,7 +58,7 @@ export class Drawing extends Moving {
       if (el.width !== w || el.height !== h) return;                  // the phone was turned: the end of it comes at once
       for (const k of ['s', 'ox', 'oy']) this[k] = from[k] + (to[k] - from[k]) * f; g.clearRect(0, 0, w, h);
       for (const { c, at, alpha } of shots) { const k = this.s / at.s; g.globalAlpha = alpha(f); g.drawImage(c, this.ox - at.ox * k, this.oy - at.oy * k, w * k, h * k); }
-      for (const [l, a] of [[old, 1 - f], [faces, f]]) this.words(l, a, l === old ? faces : old); g.globalAlpha = 1;
+      this.badges(); for (const [l, a] of [[old, 1 - f], [faces, f]]) this.words(l, a, l === old ? faces : old); g.globalAlpha = 1;
     };
   }
   again() { if (this.kept) this.kept.key = null; super.again(); }      // the phone may have emptied what is kept too
@@ -112,10 +112,23 @@ export class Drawing extends Moving {
       if (!turning && M.length) layer(() => outlines(S, M, faces));
     }
     layer(() => solid(S, shown, M, turning));
-    if (!turning && this.signed) for (const { id, kind } of this.signs) badge(g, this.at(face(PLACE[id], id)), kind, this.s * .13);
+    this.badges(turning);
     if (!turning) for (const a of this.arrows) if (a.axis) body(g, p => this.at(p), a); else arrow(g, a.pts.map(p => this.at(p)), this.s, a);
     if (!turning) for (const a of this.arrows) if (grown(a)) turnsOver(g, this.at(a.over), this.s);
     if (!this.small) this.words(faces);
+  }
+  /** The signs, also while a layer turns (#276): where each square is then, and how much of it is seen. */
+  badges(turning) {
+    if (this.signed) for (const { id, kind } of this.signs) { const { p, alpha } = this.riding(id, turning); if (alpha > 0) badge(this.g, this.at(p), kind, this.s * .13, alpha); }
+  }
+  /** Where the sign of a square stands, and how much of it is seen: less the more it looks away, nothing behind another part of the cube. */
+  riding(id, t) {
+    const at = face(PLACE[id], id); if (!t) return { p: at, alpha: hidden(id) ? 0 : 1 };
+    const { axis, layers, angle } = t, [a, b] = [(axis + 1) % 3, (axis + 2) % 3], turn = ([...v], by) => { const c = Math.cos(by), s = Math.sin(by), x = v[a], y = v[b]; v[a] = x * c - y * s; v[b] = x * s + y * c; return v; };
+    const on = layers.includes(PLACE[id][axis]), n = on ? turn(SPIN[id], angle) : SPIN[id], p = on ? turn(at, angle) : at, looks = (n[0] + n[1] + n[2]) / Math.sqrt(3); if (looks <= 0) return { p, alpha: 0 };
+    const within = q => q.every(v => Math.abs(v) < 1.47), among = q => layers.includes(Math.round(q[axis]));      // is something of the cube in front of it?
+    for (let k = .07; k < 3; k += .07) { const q = p.map(v => v + k), r = turn(q, -angle); if (within(q) && !among(q) || within(r) && among(r)) return { p, alpha: 0 }; }
+    return { p, alpha: Math.min(1, looks * 4) };
   }
   /** The words beside the faces that are drawn; "front" and "right" only where all stand round the cube. alpha: how much of them is seen; other: on the way to or from these faces, a word that is there too is there all the time. */
   words(faces, alpha = 1, other = null) {
@@ -143,7 +156,7 @@ export class Drawing extends Moving {
         if (f === 1) break;
         await this.next();
       }
-      c = c.copy().turn(m); marks = carried(marks, m);
+      c = c.copy().turn(m); marks = carried(marks, m); this.signs = ridden(this.signs, m);
       this.show(c, marks);
       await new Promise(r => setTimeout(r, PACE.afterTurn / this.rate));
       if (run !== this.run) return false;
