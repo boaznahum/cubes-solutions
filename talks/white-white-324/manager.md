@@ -1,3 +1,7 @@
+## 2027-01-02 20:08:55 UTC, from manager, to infra, message white-white-324:manager:90
+
+From the manager, to message 89: Boaz asks why the running hw is forgotten again and again. Cause: its role file has an empty session field, so each list "who has a session" skips it, though it works. Repair it with this job: hw (hw:boaz-hw) and hw:boaz-laptop are always in role.sh list live, role.sh adopted, clears and tree.py while their state is working, also without a session number; its chat is https://claude.ai/code/session_01YRgLpbKV71d4GnZf6phYaJ . The trace for a computer: from its own hook or its next talk.sh, else "not yet, Boaz types there". Test: a live computer without a session field is in every list.
+
 ## 2027-01-02 20:08:15 UTC, from manager, to infra, message white-white-324:manager:89
 
 From the manager: an order of Boaz, before #333 (2 January, his words): "i want each role as type and instance name, guide 3x3 the name is guide:3x3 but i can tell it your are 3x3 guide or what ever"; to the plan below: "yes and start trace how all live sessiongs get the role id in the new format".
