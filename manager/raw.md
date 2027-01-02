@@ -11,3 +11,6 @@ last: 1798854407
 ## new 2027-01-02 01:49 UTC, from 2x2x3-qa
     2x2x3-qa at work, night order read. The 2x2x3 guide is opened with lines 1 to 9 (#290 to #298): https://claude.ai/code/session_01YRgLpYNAVUFeGdsJz4dZjr
     App and Video are not opened: after line 10, as you wrote. Nothing is refused, nothing needs Boaz. Next word from me: guide live, or stuck.
+
+## new 2027-01-02 01:50 UTC, from bandaged-qa
+    [{"op": "set", "path": "rows/01YRgLpZZkXu9GHtbmi5WpoC-1798854609039", "data": {"sid": "session_01YRgLpZZkXu9GHtbmi5WpoC", "state": "wait", "text": "line 21 done and in Drive; rests", "by": "", "at": 1798854609039}}]
