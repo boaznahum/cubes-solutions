@@ -32,6 +32,7 @@ see UFR green up
 hold y y
 same 2a
 text Turn only corners at the top, 1 or 2.|The ones at the bottom are done.
+outline off
 wait 1
 text All eight corners are done now.
 outline off
