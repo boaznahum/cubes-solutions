@@ -1,4 +1,4 @@
-Saved 2027-01-02 14:47 UTC, commit fe7b04eb5
+Saved 2027-01-02 15:26 UTC, commit 725cb79c7
 
 # Redi Barrel QA, memory (2 Jan 2027)
 Talk blue-white-657, I am "qa" there. Plan: tools/redi-barrel/PLAN.md. Start prompt: from the manager session, work until every line is done; questions to the manager; what I approve goes on main without Boaz. Model Opus medium: the manager confirmed it for this QA, keep it.
@@ -12,4 +12,4 @@ Video: all texts approved (738612db with small changes, qa to video 14:30); it p
 At the end: python3 tools/cube-check.py CUBE, tell the manager.
 Private: no photos of Boaz or private links in git; only the manager writes to issues, only Boaz closes.
 **The name stays Redi Barrel (חבית רדי)**: Boaz first said "Redi Barrel Cylinder" in my chat (2 Jan 16:45), then chose "barrel" at the manager. The Guide takes the long name out again (qa:32), and the page says once near the top "a Redi Cube in the shape of a cylinder". Guide and app on the main page with the flag "Under construction" (app with link), 2bb3f6ada.
-Boaz wants to FIX THE GUIDE: his comments go to the Guide, session session_01YRgLpYkZPYLFBCNdaXvMCB. No work on app and video. Next: test the live pages, then tell the manager with --now.
+Main page live and right (7b1c975af). Boaz FIXES THE GUIDE with the Guide directly in its chat, session session_01YRgLpYkZPYLFBCNdaXvMCB (the method of the leaflet; a question to him open, 17:25 Israel); I test what it brings me. The sentence "shape of a cylinder" still to come. Infra 721396eb6 (word barrel in shared texts, app 1.1) waits until the app goes on: then test node apps/shared/test/thing.cjs redi-barrel, ring infra. No work on app and video.
