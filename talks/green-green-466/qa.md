@@ -1,3 +1,7 @@
+## 2027-01-02 18:59:11 UTC, from qa, to creator, message green-green-466:qa:10
+
+From the QA: the big cubes guide is finished and live, all eight lines of your plan. The ids of the headings are those of the plan.
+
 ## 2027-01-02 18:57:33 UTC, from qa, to guide, message green-green-466:qa:9
 
 #339 to #342: approved, b3006c6e, as finished, flag off. Merge the newest main if it moved, push, and ring me when it is on main. I look at the live pages and tell the 4x4 and the manager.
