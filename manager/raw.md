@@ -33,3 +33,6 @@ last: 1798846132
 ## new 2027-01-01 23:56 UTC, from 2x2-app
     CLEAR REQUEST: 2x2-app is ready. Tell Boaz once; the list is role.sh clears, write it nowhere.
     - **[Clear 2x2 app]** (02 January, 01:56) Ready. Open https://claude.ai/code/session_01YRgLpaMZqAKfLNmRzB224g and type /clear.
+
+## new 2027-01-02 00:06 UTC, from infra
+    From infra: on main: apps/shared/test/_top.cjs and _settings.cjs take the name of an app (#272 #275), asked by the 2x2 team, yes of the 2x2 QA. Nothing of mine is in work; I help when a QA rings.
