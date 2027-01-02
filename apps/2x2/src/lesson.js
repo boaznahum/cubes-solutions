@@ -7,6 +7,8 @@ import { carried } from './draw.js';
 import { SAY, STAGES, matters, names, script } from './guide.js';
 
 export const LESSONS = { puzzle: 'Introduction', moves: 'Read the moves', steps: 'The three steps', places: 'In its place?', broken: 'The cube looks broken' };
+/** The mixed cube of the lessons: the ready cube c08, written here too, so that the introduction never waits for cubes.json. */
+export const TRIED = { id: 'c08', colours: 'GYWGRGOORYBOBYYWOWWBRRGB' };
 /** The sentences that are only here; the others are the guiding's own (SAY). Word for word those of the 3x3 where they can be: the same words are the same clip. */
 export const TELL = {
   kinds: 'This is the solved cube. It has eight corners, and nothing else.', corner: 'A corner, highlighted in pink, has three colours.', whole: 'A turn moves the whole piece. Its colours always stay together.',
