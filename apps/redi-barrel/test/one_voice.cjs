@@ -8,7 +8,7 @@ const { open, ready, next } = require('./site.cjs');
     await p.addInitScript(() => { window.spoken = 0; if (window.speechSynthesis) speechSynthesis.speak = () => { window.spoken++; }; }); await p.reload(); await p.waitForFunction(() => document.getElementById('choose').onclick);
     if (he) { await p.click('#lang:visible, .crumb .lang:visible'); await p.waitForTimeout(200); }
     const look = async () => { const t = await p.evaluate(() => [document.body.innerText, ...[...document.querySelectorAll('[aria-label],[title]')].filter(e => e.getClientRects().length).flatMap(e => [e.getAttribute('aria-label') || '', e.title])].join('\n')); said.push(...t.split('\n').filter(x => /\bvoice\b|(^|[\s"])(ה|ב|ל)?קול(?=[\s".,]|$)/i.test(x))); };
-    await look(); await ready(p, 2); for (let k = 0; k < 9; k++) { await next(p); await look(); }
+    await look(); await p.click('#helpBtn'); await p.waitForSelector('#menu'); await look(); await p.keyboard.press('Escape'); await p.waitForSelector('#menu', { state: 'detached' }); await ready(p, 2); for (let k = 0; k < 9; k++) { await next(p); await look(); }
     const spoken = await p.evaluate(() => window.spoken); ok(!asked.length && !spoken, `${he ? 'Hebrew' : 'English'}: nine pages, ${asked.length} clips asked for, the phone spoke ${spoken} times`); ok(!said.length, `no text about a voice ${[...new Set(said)].slice(0, 4).join(' | ')}`); ok(!p.errors.length, `no errors ${p.errors}`); await p.context().close();
   }
   await site.close(); console.log(bad ? `WRONG: ${bad}` : 'all right'); process.exit(bad ? 1 : 0);
