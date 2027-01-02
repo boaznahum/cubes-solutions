@@ -1,9 +1,11 @@
 // What the reader can turn on and off (#272): the line "Settings", with a gear, in the menu (menu.js). Kept on the phone, for each app on its own. An app with nothing to set has no such line.
 //   const set = settings(KEEP, { signs: true }, name => ...)      the switches of this app, each with what it is at first; the function is called when one was changed
 //   set.now.signs      on or off;      menu({ ..., settings: set })
+//   set.sees(sides)    the hidden faces that this page draws ('LBD', 'B', ...): '' while the reader has the switch "shadows" off (#334). Every place that says which ones are drawn in the guiding asks it
 // A switch can have a list of choices under it, while it is on: { sound: clicks() } of click.js (#274). It gives list: [{ id, en, he }], first: an id, and choose(id or null, tap): at the start, and at each change.
 const TEXT = {
   signs: { en: 'Signs on the pieces', he: 'סימנים על החלקים' },      // the tick, the cross and the lock of signs.js (#266)
+  shadows: { en: 'Hidden faces', he: 'הפאות הנסתרות' },      // the shadow faces, which float beside the puzzle (#334)
   sound: { en: 'Turn sound', he: 'צליל סיבוב' },      // the tick of click.js (#274)
 };
 const GEAR = 'M12 8.6a3.4 3.4 0 1 1 0 6.8 3.4 3.4 0 0 1 0-6.8M10.3 2.8h3.4l.5 2.6 1.9 1.1 2.5-.9 1.7 2.9-2 1.8v2.2l2 1.8-1.7 2.9-2.5-.9-1.9 1.1-.5 2.6h-3.4l-.5-2.6-1.9-1.1-2.5.9-1.7-2.9 2-1.8v-2.2l-2-1.8 1.7-2.9 2.5.9 1.9-1.1z';
@@ -38,5 +40,5 @@ export function settings(key, first, changed = () => {}) {
     const [b, words, knob] = make('m-switch', 'switch', TEXT[name][he ? 'he' : 'en']), list = lists[name] ? choices(name, he) : null; b.dataset.set = name; b.setAttribute('aria-checked', String(now[name])); b.append(words, knob);
     b.onclick = () => { turn(name, !now[name]); b.setAttribute('aria-checked', String(now[name])); if (list) list.hidden = !now[name]; }; return list ? [b, list] : [b];
   });
-  return { now, chosen, rows, name: he => (he ? 'הגדרות' : 'Settings'), gear: GEAR, looks: LOOKS };
+  return { now, chosen, rows, sees: sides => (now.shadows === false ? '' : sides), name: he => (he ? 'הגדרות' : 'Settings'), gear: GEAR, looks: LOOKS };
 }

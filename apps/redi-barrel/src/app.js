@@ -32,7 +32,7 @@ import { address, myCubes, row, store, sum } from '../../shared/cubes.js';
 import * as hand from './hand.js';
 
 const $ = id => document.getElementById(id), KEEP = 'redi-barrel', SCREENS = ['photos', 'library', 'bank', 'mix', 'hand', 'check', 'lost', 'tutorial', 'guide'];
-$('version').textContent = VERSION; const click = clicks(), set = settings(KEEP, { signs: true, sound: click }, name => { if (name !== 'signs') return; drawing.signed = set.now.signs; if (!$('guide').hidden) drawing.again(); });      // the gear in the menu (#272)
+$('version').textContent = VERSION; const click = clicks(), set = settings(KEEP, { signs: true, shadows: true, sound: click }, name => { if (name === 'shadows') return shadows(); if (name !== 'signs') return; drawing.signed = set.now.signs; if (!$('guide').hidden) drawing.again(); });      // the gear in the menu (#272)
 const SPEAKS = false;      // no clips yet: then the loudspeaker is only for the click of a turn, and the help says nothing of a voice
 const thing = { en: 'barrel', he: ['חבית', 'חביות'] };      // what the shared sentences call it (../../shared/thing.js)
 menu({ version: VERSION, notes: NOTES, thing, voice: SPEAKS, ...ABOUT, settings: set, hold: (on, left) => bar.menu(on, left) });
@@ -285,7 +285,7 @@ async function go(i, done = 0, fast = false, seen = true) {               // don
   drawing.matters = matters(s) || null; drawing.arrows = [];
   drawing.signs = standing(steps, i, done);
   let drawn = marksAt(i, done);       // the outlines that are on the cube now
-  const placed = drawing.look(needed(steps)[i], cube, drawn, bar.rush || $('guide').hidden || matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : PACE.zoom, () => leaving || bar.rush).then(ok => { if (!ok || !on()) return false; if (seen && !(fast && acts.some(a => a.move))) drawing.show(cube, drawn); return true; });      // other hidden faces: only where a new piece begins (#258, #271). The words don't wait for it, all else that is drawn does
+  const placed = drawing.look(set.sees(needed(steps)[i]), cube, drawn, bar.rush || $('guide').hidden || matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : PACE.zoom, () => leaving || bar.rush).then(ok => { if (!ok || !on()) return false; if (seen && !(fast && acts.some(a => a.move))) drawing.show(cube, drawn); return true; });      // other hidden faces: only where a new piece begins (#258, #271). The words don't wait for it, all else that is drawn does
   const look = bar.looks(i);
   if (look) { $('subtitle').textContent = ''; if (!(await wait(PACE.autoLook))) return; }
   for (const a of acts) {
@@ -328,9 +328,14 @@ go.run = 0;
 function halt(done = null, open = false) {
   if (!$('guide').hidden && steps.length) keep();                     // the lists too: "My cubes" goes on at the same turn
   go.run++; auto.end(); busy = moving = false; bar.hurry(false); bar.free(); voice.stop(); drawing.stop(); const s = steps[at], part = done !== null && (open || done < s.turn.length); turned = part ? done : s.turn.length; waits = part ? done : null;
-  paint(s); if (part && s.together) title(s, done); drawing.matters = matters(s) || null; drawing.arrows = []; drawing.sides = needed(steps)[at]; stands(); bar.says(part ? 'Go on' : 'Repeat'); bar.show(true);
+  paint(s); if (part && s.together) title(s, done); drawing.matters = matters(s) || null; drawing.arrows = []; drawing.sides = set.sees(needed(steps)[at]); stands(); bar.says(part ? 'Go on' : 'Repeat'); bar.show(true);
 }
 /** The page while nothing moves: its end, or where it waits. */
+/** The switch for the hidden sides was tapped (#334): softly when the page stands still; while it plays at once, so that nothing that runs is stopped. */
+function shadows() {
+  if ($('guide').hidden || !steps.length) return; const sides = set.sees(needed(steps)[at]), [barrel, marks] = drawing.last || [];
+  if (busy || !barrel || matchMedia('(prefers-reduced-motion: reduce)').matches) { drawing.sides = sides; drawing.again(); } else drawing.look(sides, barrel, marks, PACE.zoom);
+}
 function stands() { const s = steps[at]; drawing.signs = standing(steps, at, waits ?? s.turn.length); if (waits === null) drawing.show(s.after, s.marks); else drawing.show(inside(s, waits), marksAt(at, waits)); }
 function next() {
   if (waits !== null) return go(at, waits);
