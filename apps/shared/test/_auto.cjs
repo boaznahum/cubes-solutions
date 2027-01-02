@@ -11,7 +11,7 @@ const APPS = {
   'bandaged-3x3-tiles': { stays: true, keep: 'bandaged-3x3-tiles', cubes: [24, 25], one: m => !/[2xyz]/.test(m), size: { 320: 205, 360: 268, 390: 291, 667: 274, 844: 332, 1200: 425 } },
   // its page() is other, and so are its moves; a computer without a graphics card needs a second for a picture, so nothing is drawn where nobody looks
   'polaris-cube': { leaves: true, keep: 'polaris-guided', cubes: [2, 3], one: m => m.kind === 'turn', page: async (site, look) => { const p = await site.page(look, { at: '', voice: true }); p.setDefaultTimeout(150000); return p; }, blind: true, size: { 320: 288, 360: 328, 390: 358, 667: 281, 844: 362, 1200: 608 }, many: 2 },
-  skewb: { keep: 'skewb', cubes: [5, 6], one: m => !/[2xyz]/.test(m), size: { 320: 233, 360: 299, 390: 317, 667: 274, 844: 332, 1200: 450 } },
+  skewb: { keep: 'skewb', cubes: [5, 6], one: m => !/[2xyz]/.test(m), size: { 320: 288, 360: 328, 390: 358, 667: 281, 844: 362, 1200: 608 } },
 }, A = { ways: ['beginner', 'advanced'], page: (site, look) => site.page('', look), ...APPS[app] }; if (!A.keep) { console.error(`APP is missing: ${Object.keys(APPS).join(', ')}`); process.exit(2); }
 const { open, ready = async (p, n) => { await p.click('#choose'); await p.waitForSelector('#list button'); await p.locator('#list button').nth(n).click(); await p.waitForSelector('#guide:not([hidden])'); } } = require('./_site.cjs')(app);
 (async () => {

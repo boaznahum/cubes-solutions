@@ -13,6 +13,8 @@ SITE, NODE = "https://boaznahum.github.io/cubes-solutions/", "node test/"
 AUTO = "node ../shared/test/_auto.cjs skewb"
 TESTS = {"features": NODE + "features.cjs" + (" live" if LIVE else ""), "an update of an open page": NODE + "update.cjs", "a tap before the app is ready": NODE + "early.cjs",
          "issue by issue": NODE + "comments.cjs issues" + (" live" if LIVE else ""), "four screens": NODE + "live.cjs" + ("" if LIVE else " here"),
+         "the lessons, what they say": NODE + "lesson.mjs", "the lessons in the page": NODE + "tutorial.cjs", "the signs": NODE + "signs.mjs", "larger, nothing cut": NODE + "view.cjs", "the zoom": NODE + "zoom.cjs", "an old place in a row": NODE + "old_row.cjs", "the outlines stay": "AT=4 node ../shared/test/outlines.cjs skewb",
+         "the settings": "node ../shared/test/_settings.cjs skewb", "the click of a turn": "node ../shared/test/_click.cjs", "the icons at the top": "node ../shared/test/_top.cjs skewb",
          "buttons, phone": NODE + "buttons.cjs 390 760", "buttons, small": NODE + "buttons.cjs 320 640", "buttons, on its side": NODE + "buttons.cjs 800 380",
          "Auto, states and room": "ONLY='states|on and off| x ' " + AUTO, "Auto, its buttons": "ONLY='the buttons|what ends|without Auto' " + AUTO, "the speed, Auto's break": "ONLY='the break,|the speed|the voice,' " + AUTO, "Back, one screen": "node ../shared/test/_back.cjs skewb", "what is finished stays, in colour": "node ../shared/test/_kept.mjs skewb 100", "Auto, to the end": "ONLY='to the end' " + AUTO,
          "every turn is seen": NODE + "turns.cjs 1000 2", "... also with quick taps": NODE + "turns.cjs 300 5 fast",

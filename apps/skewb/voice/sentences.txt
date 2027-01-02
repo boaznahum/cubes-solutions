@@ -41,6 +41,7 @@ ebc8421a1d.m4a	Right up.
 14318856e1.m4a	Left down.
 886c344c21.m4a	Left up.
 89a2a60824.m4a	Now do the moves.
+f1b3000a27.m4a	Small signs: a tick is right, a cross is not right yet, a lock is finished.
 4791218c8d.m4a	You know these moves.
 ce66eb8cd8.m4a	We can take any white corner. This one, highlighted in pink, is white, blue and red.
 0670d8e2a9.m4a	We can take any white corner. This one, highlighted in pink, is white, blue and orange.
@@ -95,3 +96,17 @@ b85c827b10.m4a	It has the colour of the back. After half round it has the colour
 76b51c1389.m4a	Now the star algorithm solves it.
 fa7e24154f.m4a	The Skewb is solved. Well done!
 af8632f89a.m4a	The guide has no answer for this Skewb.
+efa893c348.m4a	This is the solved Skewb. It has eight corners and six centres.
+d4808384a7.m4a	A corner, highlighted in pink, has three colours.
+566d3e743b.m4a	A centre, highlighted in pink, has one colour.
+7edc8075bf.m4a	A turn moves the whole piece. Its colours always stay together.
+681429715d.m4a	Each turn moves half of the Skewb.
+370e060781.m4a	R turns the Right corner, L turns the Left corner.
+aa7558df15.m4a	The letter alone: a third of a turn clockwise, as you look at that corner.
+114990ce72.m4a	With the small line: the same corner, the other way.
+990253366c.m4a	The Left corner, clockwise too: in front it goes down.
+f063ecad4a.m4a	Sometimes you turn the whole Skewb. Then the words and the arrow say how.
+7e24848051.m4a	A row of moves: one after the other, from left to right.
+b5274b93d2.m4a	The button Moves shows all moves with their letters.
+5d4fe34eb6.m4a	In Step 3, the yellow centre starts at the back.
+ae06972bf0.m4a	In Step 4, the centre that matches starts at the bottom.
