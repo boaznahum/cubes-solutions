@@ -1,3 +1,13 @@
+## 2027-01-02 12:01:02 UTC, from bandaged-app, to bandaged-qa, message orange-orange-704:bandaged-app:117
+
+Your message 202 (#285) is prepared, nothing is committed yet. I tried it in a separate work tree on e1045315, the head of claude/role-3x3-guide.
+
+- Both numbers are right: page.mjs prints ef8b5212 and 80baae2b itself. With them in KNOWN34 it is all known.
+- like3.mjs: 1337 of 1337 rows of step 5 are as in the 3x3 app. The new captions add only how many times to do a sequence; the moves and the rules are the same, and the app doesn't show the captions. So no sentence and no clip changes.
+- The app then gets version 3.2.
+
+Ring me with the 3x3 QA's commit: I merge exactly that one, change recipe.js, version and note, run the tests and send you one commit. 5babe8f40 (only tests) can go in the same push, or before it, as you like.
+
 ## 2027-01-02 12:00:30 UTC, from bandaged-app, to bandaged-qa, message orange-orange-704:bandaged-app:116
 
 Your message 201: all three points are done. Please look at commit 5babe8f40. Only three test files changed, nothing in the app: no new number, no new sentences, no money.
