@@ -113,9 +113,10 @@ CHECKS = [
 
 
 class Solver:
-    """Follows the page. log: the cases that came; turns: the turns of a layer or a side."""
+    """Follows the page. log: the cases that came; turns: the turns of a layer or a side;
+    story: how many more if the reader looks at all four positions of the middle layer each time, as story_check.py counts."""
 
-    def __init__(self, st): self.st, self.log, self.turns, self.moves = st, [], 0, []
+    def __init__(self, st): self.st, self.log, self.turns, self.moves, self.story = st, [], 0, [], 0
 
     def do(self, seq, case=None):
         self.st = run(seq, self.st)
@@ -184,19 +185,27 @@ class Solver:
             self.do(SWAP, f"{part} {'one pair' if n else 'no pair'}")
         raise AssertionError("step 2 doesn't end")
 
-    def most_fit(self):
-        """Turn the middle layer until as many pieces as possible fit; how many."""
+    def until_fit(self):
+        """Turn the middle layer until a piece fits; how many fit then. The first position where one fits has the most: no
+        other has more. A round without any: none fits."""
         counts = []
         for _ in range(4):
             counts.append(len(self.fitting()))
             self.do("E")
-        self.turn_until(lambda: len(self.fitting()) == max(counts), "E")
-        return max(counts)
+        self.turns -= 4                                     # the whole round was only to look; the reader stops at the first one
+        n = next((c for c in counts if c), 0)
+        assert n == max(counts)
+        if n:
+            self.story += 4
+            self.turn_until(lambda: self.fitting(), "E")
+        else:
+            self.turns += 4
+        return n
 
     def step3(self):
         assert self.turn_until(self.sides_match, "U")
         for _ in range(4):
-            n = self.most_fit()
+            n = self.until_fit()
             if n == 4:
                 return
             assert n != 3
@@ -250,15 +259,16 @@ def positions(mid, first):
 
 
 def part(job):
-    cases, turns, rounds, seen = Counter(), Counter(), Counter(), set()
+    cases, turns, story, rounds, seen = Counter(), Counter(), Counter(), Counter(), set()
     for st in positions(*job):
         seen.add("".join(c[0] for c in st))
         r = Solver(st).solve()
         cases.update(set(r.log))
         turns[r.turns] += 1
+        story[r.turns + r.story] += 1
         for k in ("1", "2a", "2b", "3"):
             rounds[k] = max(rounds[k], sum(c.split()[0] == k and c != "1 over" for c in r.log))
-    return cases, turns, rounds, seen
+    return cases, turns, story, rounds, seen
 
 
 # in how many of the 241,920 positions each case comes: the same numbers as tools/2x2x3/story_check.py
@@ -273,17 +283,21 @@ def check():
         assert got == want, (seq, got, want)
         print(f"ok  {seq or '-':32} {words}")
     jobs = [(m, c) for m in permutations(RING[1:]) for c in CORNERS]
-    cases, turns, rounds, seen = Counter(), Counter(), Counter(), set()
+    cases, turns, story, rounds, seen = Counter(), Counter(), Counter(), Counter(), set()
     with concurrent.futures.ProcessPoolExecutor() as pool:
-        for c, t, r, s in pool.map(part, jobs):
+        for c, t, full, r, s in pool.map(part, jobs):
             cases += c
             turns += t
+            story += full
             rounds |= r
             seen |= s
     n = sum(turns.values())
     assert n == len(seen) == 241920, (n, len(seen))
     assert dict(cases) == HOW_OFTEN, cases
-    print(f"ok  all {n} positions solved; turns: average {sum(k * v for k, v in turns.items()) / n:.1f}, longest {max(turns)}; most rounds in a step: {dict(rounds)}")
+    mean = lambda c: round(sum(k * v for k, v in c.items()) / n, 1)
+    assert (mean(story), max(story)) == (46.9, 89), (mean(story), max(story))
+    print(f"ok  all {n} positions solved; turns: average {mean(turns)}, longest {max(turns)} (46.9 and 89 when all four positions of the "
+          f"middle layer are looked at each time); most rounds in a step: {dict(rounds)}")
 
 
 if __name__ == "__main__":
