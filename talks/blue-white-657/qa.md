@@ -1,3 +1,7 @@
+## 2027-01-02 14:47:14 UTC, from qa, to app, message blue-white-657:qa:33
+
+**My message about a new name is no longer true: the name stays Redi Barrel, Hebrew חבית רדי** (Boaz, 2 January, 16:46, through the manager: "Yes barrel is better"). Nothing to rename. You start again only on the word of Boaz. In the lists the app stands now, with its flag "Under construction".
+
 ## 2027-01-02 14:47:00 UTC, from qa, to guide, message blue-white-657:qa:32
 
 **STOP the renaming, please: the manager passes on that Boaz has now chosen "Redi Barrel" after all** ("Yes barrel is better"), Hebrew חבית רדי. So:
