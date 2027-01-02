@@ -20,7 +20,7 @@ Fixed on 2 January 2027. **It gets shorter, never longer:** something new that a
    - [x] the films with a voice (#315): in Drive, 2 January
    - [x] "Launch position" (#316): it never said "home gate", nothing to replace
 4. **3x3** (Boaz, 2 January: "launch the 3x3 qa and 3x3 only and implement it", begun before the Skewb; App only)
-   - [ ] app: play with the cube (#279), first and only here; the other cubes wait for his word
+   - [x] app: play with the cube (#279), live in 1.53, 2 January; the other cubes wait for his word
    - [ ] app: the lock and the tick travel with the piece (#276), lessons on the page of the guiding (#250), #316
    - [ ] guide: the picture with the numbers (#285)
 5. **Polaris**
