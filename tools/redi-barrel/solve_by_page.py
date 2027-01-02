@@ -67,7 +67,7 @@ def bring(r, where):
                 for back in (False, True):
                     q = M.app(M.inv(M.third(a)) if back else M.third(a), p)
                     if q not in seen: seen.add(q); todo.append((q, way + [(a, back)]))
-    assert len(way) <= 3
+    assert len(way) <= 2
     for a, back in way: r.bottom(a, back)
 
 
