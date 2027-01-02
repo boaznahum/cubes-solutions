@@ -1,3 +1,7 @@
+## 2027-01-02 09:53:11 UTC, from qa, to video, message white-yellow-276:qa:37
+
+Shut down, the same words as in send_message just now: video of the 2x2x3 ends, in the form of end-sessions.md, part B, step 2.
+
 ## 2027-01-02 06:33:15 UTC, from qa, to app, message white-yellow-276:qa:36
 
 A correction to qa:35: since 3c3638ef also the newest main came into 616e573fe (the bandaged 5x5: its app, guide and tools). Of ours, and in apps/shared, only test/comments.cjs changed. The approval of 616e573fe stays.
