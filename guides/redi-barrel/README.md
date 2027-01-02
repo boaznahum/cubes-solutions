@@ -19,6 +19,7 @@ Tools in `tools/redi-barrel/`:
 - `qa_engine.py`, `qa_model.py`, `qa_solve.py`, `qa_page.py`: the QA's own model and its tests.
 - `beside_photos.py`: the drawing beside the six photos (they must be in a folder outside the repository).
 - `real3d.py`: the realistic barrel in Blender, from the same lines as `barrel.py`; `--beside PHOTOS` puts it under the photos.
+- `real3d_guide.py`: **makes the pictures of the guide and the colour sheet** with the realistic barrel. Run it INSTEAD of `figures.py`, which alone puts the flat ones back; it uses `figures.py` for all that lies on the barrel, for the black-and-white pictures and the icon.
 
 ## Words of the page
 
@@ -46,6 +47,10 @@ The app and the videos take their words from here (#322). Edge, corner, recipe a
 | launch position | עמדת זינוק |
 | recipe | מתכון |
 | turn the barrel over | הפכו את החבית |
+| done (an end, a step) | מוכן |
+| home, in its place | במקום שלה; "brings it home": מביא אותה למקום שלה |
+| bumps and gaps | בליטות ושקעים |
+| on the side | בצד החבית |
 | clockwise, anticlockwise | עם כיוון השעון, נגד כיוון השעון |
 | `1` | "אחת": פינה אחת, עם כיוון השעון |
 | `1i` | "אחת הפוך": אותה פינה, נגד כיוון השעון |

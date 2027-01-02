@@ -1,0 +1,7 @@
+start 3i 2 4 1 y 2i 1i 2i 4i y 4 3 1 4 y 3i 4i 2 4i y
+1a 1 y y 1 y y
+1b 4i 4i 2i 4 2 y y 4i 4i 4i 2i 4 2 y y
+over flip
+2a y y 1 y y
+2b y 2i 1i 2 1 y y 2 1 2i 1i 1i 2i 1 2 y y 1 2 1i 2i y y y
+3 1i 2 1 2i
