@@ -8,6 +8,8 @@ How to do the daily run: the skill usage with 1d, then tools/cube-infra/day_cost
 
 Waits for Boaz: suggestion 2, a Stop hook that looks for news at the end of a turn (at most 3%); not built.
 
+The daily scheduled task of the watcher is not set yet: it asks Boaz in its own chat (Q-2d88).
+
 Older, open:
 - The limit 350,000 costs more per step than 240,000; Boaz chose it and was told.
 - The manager runs on Opus, its rule says Sonnet; Boaz was told on 1 January, no answer.
