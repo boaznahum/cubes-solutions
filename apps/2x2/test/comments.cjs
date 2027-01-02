@@ -215,7 +215,7 @@ Object.assign(TESTS, {
   } },
 });
 // The tests of the app and the shared ones, by the issue they are for; and what a few lines can see on the first screen and in a ready cube.
-const APP = require('path').join(__dirname, '..'), LIVE_TOO = ['view.cjs', 'zoom.cjs', 'tutorial.cjs', '_settings.cjs', '_top.cjs', 'cubes.cjs'];
+const APP = require('path').join(__dirname, '..'), LIVE_TOO = ['_rolled.cjs', 'view.cjs', 'zoom.cjs', 'tutorial.cjs', '_settings.cjs', '_top.cjs', 'cubes.cjs'];
 // One such script at a time, each once: beside each other they are too slow for their time limits.
 let turn = Promise.resolve(); const done_ = new Map(), once = (key, f) => { if (!done_.has(key)) done_.set(key, turn = turn.then(f, f)); return done_.get(key); };
 const run = (says, ...cmds) => ({ says, test: () => once(JSON.stringify(cmds), async () => { for (const [file, ...more] of cmds) { const live = args.includes('live') && LIVE_TOO.includes(require('path').basename(file)) ? ['live'] : [];
@@ -254,6 +254,7 @@ Object.assign(TESTS, {
   274: run('a click when a layer turns', ['test/click.cjs']),
   275: run('icons at the top', ['../shared/test/_top.cjs', '2x2']),
   276: run('the signs travel with their corner', ['test/signs.mjs']),
+  312: run('the last sentence is whole after the phone is turned', ['../shared/test/_rolled.cjs', '2x2']),
   286: run('Step 3 says how many corners are done', ['test/script.mjs', '100']),
 });
 TESTS[50] = { says: 'save a cube before it is started', test: a => TESTS[262].test(a) };

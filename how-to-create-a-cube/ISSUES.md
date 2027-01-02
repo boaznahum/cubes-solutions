@@ -6,6 +6,10 @@ Every issue of every app is named here or on [the common page for all apps](HOW-
 
 | Issue | What it was | What to do from the start |
 | --- | --- | --- |
+| #311 | 2x2x3 app: photos in uneven light and with strong shine ask again too often | (1) A reflection is a spot: the change of brightness inside one square says on which squares white light lies. (2) Hold each photo's light near the others in its colour, not in its strength. (3) A rival that is nearly as likely: ask. (4) Keep some made-up cubes aside that nobody looks at while repairing (`apps/2x2x3/PLAN.md`, "The photos") |
+| #300 to #306 | The 2x2x3 app: set up, the solution, the guiding, the first screen, the photos, the tests, live | It was made from the 2x2's app. A tower has faces of two shapes, so the shape of a face in the photo already says much about which face it is (`apps/2x2x3/PLAN.md`, "The photos") |
+| #304 | The photos of a 2x2x3 with strong shine came out as another cube, and the page didn't notice | Far from every light **and** only fitting when the light is bent a lot: ask for new photos (`HARD`, `UNSURE` in `apps/2x2x3/src/assemble.js`) |
+| #308, #309 | The 2x2x3 app: the voice; the realistic pictures | They wait for Boaz, as for every cube: his yes, and photos of his puzzle |
 | #312 | Voice off, the phone turned: the last sentences of the rolling text were cut, or gone below the box (all apps) | `apps/shared/rolled.js`: one line in the app. What is placed by a number of pixels must be placed again when the box gets another size |
 | #288, #75 | The cyan outline on a place went out while the cube was set up (bandaged 5x5, Step 4) | An outline stays to the last turn of its job: every outline goes to the turn, not only the pink one. `apps/shared/test/outlines.cjs` looks at it |
 | #284, #93 | The app said that a step is like a 2x2, and nothing flashed (Polaris, Step 1) | The pieces of the cube it is like flash in cyan while that sentence is said; with "reduce motion" they are cyan without flashing |
