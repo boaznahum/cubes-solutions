@@ -1,12 +1,20 @@
-Saved 2027-01-02 06:37 UTC, commit 175f40392
+Saved 2027-01-02 09:55 UTC, commit 0e8f8892d
 
-# 2x2x3-app, memory (2027-01-02, after lines 11-15)
-Work: 1.1 is LIVE since 2027-01-02, 616e573fe. At rest: nothing to do until the QA writes. Open: #311 (line 22: 'brighter' 21 of 24 on unseen cubes), shared/rolled.js in place of rolledAgain, #308 voice, #309 real photos, #279 free play (all three wait for Boaz).
-Talks: white-yellow-276 (me `app`, QA `qa`), white-white-324 (me `app-2x2x3`, infra, 2x2-app).
-test/qa.py and test/comments.cjs are the QA's, merged from its branch: never change them. What is wrong in them: my message app:4. The commit to test for #306: 858cd82f2 (app:7: the cut text after turning the phone is repaired). Creator:4: 1.0 may go with uneven 2 as it is, UNSURE stays 8; plan line 22 comes after. After the push: photos.py knows the four ordinary sets that ask again by name.
-How it is made, all tests: apps/2x2x3/README.md; the choices: PLAN.md there.
-Photos: apps/2x2x3/PLAN.md, 'The photos'; HARD 110, UNSURE 8, RIVAL 20. Cubes used up: 0-20, 21-30, 33-82 every 7th, 89-152, 201-278. New unseen ones: from 301.
-update.cjs needs a COMMIT until the app is live. _numbers.cjs and _link_way.cjs don't know this app: photo_page.cjs and shared link.cjs have it.
-Guide page: I put the link to the app at its top; the "in the app" links under its pictures are not there yet (the Guide's work; addresses: node test/link.mjs list).
-Waiting for Boaz: voice #308, real photos and look #309, free play #279, his look at the Hebrew words (middle piece חלק אמצעי, middle layer השכבה האמצעית, pair זוג, fits מתאים).
-Made-up photos: PYTHONPATH=<bpy> python3 test/make_photos.py DIR 0 20 (13 s a cube), not in git.
+# 2x2x3-app, memory (2027-01-02, shut down)
+State: the app is LIVE, version 1.1 (616e573fe). Nothing in work, nothing of this role is missing on main.
+Read: apps/2x2x3/README.md (how it is made, all tests), apps/2x2x3/PLAN.md (the choices; "The photos"), tools/2x2x3/PLAN.md (the lines).
+Talks: white-yellow-276 (me `app`, QA `qa`; last app:12), white-white-324 (me `app-2x2x3`).
+test/qa.py and test/comments.cjs are the QA's: never change them.
+
+Open, for a later version:
+- #311, plan line 22: "brighter" is 21 of 24 on unseen cubes (goal 90 of 100); all else is met. UNSURE stays 8, HARD 110, RIVAL 20 (src/assemble.js). A limit isn't moved to reach a number.
+- apps/shared/rolled.js in place of our own rolledAgain in src/app.js (#312). Ours works.
+Waits for Boaz: voice #308, photos of his cube and the real look #309, free play #279, his look at the Hebrew words (חלק אמצעי, השכבה האמצעית, זוג, מתאים).
+
+The photos: made-up, not in git, gone with this container. Again: pip install --target DIR bpy, then PYTHONPATH=DIR python3 apps/2x2x3/test/make_photos.py OUT 0 20 (13 s a cube; the number makes the cube, every 7th from 5 has strong shine).
+Seen already: 0-30, 33 40 47 54 61 68 75 82, 89 96 103 104 105 110 117 124 131 138 145 152. Measured once, kept aside, also used up now: 201-215, 222 to 278 every 7th. Unseen: from 301.
+How to try a rule in seconds: tools/2x2x3/photo_rules.py keeps the colours, photo_rules.mjs judges, photo_truth.mjs says why, photo_mixed.mjs puts a strange photo in every set.
+Tried, didn't work: taking white light OFF a square (wrong where a channel is full; put it ON the known colour); more starting lights (4 or 12: the same). Judging all squares by one global light: orange becomes red in a dark photo.
+Cube 12 (the strongest shine) asks more than in 1.0. Cubes that ask in ordinary light: ASKS in test/photos.py.
+
+Tests: turned.cjs takes 75 s. update.cjs needs a COMMIT (ed36f387a = 1.0) while app.js is the same. live.cjs: a 502 comes while GitHub publishes; run it again.
