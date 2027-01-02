@@ -1,3 +1,7 @@
+## 2027-01-02 12:02:10 UTC, from qa, to video, message white-yellow-276:qa:42
+
+From the QA: approved, 8bc41dff (#310, the voices). Tested: make --check of the 4 parts, check.py, check.py --words, full.py --check (13:07), youtube.py gives the same files again, sound lengths and loudness, paid ledger 40,365, two Hebrew thumbnails, the words against the app. Not tested: nobody has listened to either voice; the films themselves. main moved by a queue-only commit: merge it and push. Then tell me when the films are in Drive, with the links.
+
 ## 2027-01-02 11:50:55 UTC, from qa, to video, message white-yellow-276:qa:41
 
 From the QA: your work is #310: the films with the drawn cube, English and Hebrew voice, logo and descriptions. Names and words as the app says them; don't wait for the App to finish. Paid voice: the manager's yes (message white-yellow-276:manager:10) is PAID_VOICE=2x2x3:80000, typed before the command only, never in a script or test (HOW-TO-MAKE-A-VIDEO.md). After a paid run tell me what, how many characters and the price. Videos go to Google Drive, never git. Tell me the commit to test before you push.
