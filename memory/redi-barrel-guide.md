@@ -1,4 +1,4 @@
-Saved 2027-01-02 16:32 UTC, commit e7bc90e8
+Saved 2027-01-02 16:35 UTC, commit 70e01539
 
 redi-barrel-guide. IN WORK (2 Jan, evening): Boaz asked to rewrite model and guide with "the new" method (the leaflet: first, middle, last layer): "When done give me review and ask qa to restart app to follow the new guide give me link to cheat pages". WRITTEN on this branch: model.py (9 recipes, letters R L D), figures.py, index.html, cheat-sheet.html, bw_sheet.py, README (words), tools/redi-barrel/solve_by_page.py (all solved), LEAFLET.md (all reasons: read it first). ?v=0102g.
 DONE: all checks, commit ddee4dd1 on the role branch; preview on main, https://boaznahum.github.io/cubes-solutions/preview/redi-barrel/ (855d8401); the QA told in guide:19 (test the page; restart the app session); review and links given to Boaz.
