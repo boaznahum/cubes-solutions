@@ -3,6 +3,7 @@
 #
 #     bash tools/role.sh list [live] [CUBE]           # all roles: id, type, cube or computer, name, state. live: only those that a session has
 #     bash tools/role.sh adopted                      # which live sessions know the new ids, and since when
+#     bash tools/role.sh session hw:NAME NUMBER       # the number of the chat on a computer at home: there the manager rings it
 #     bash tools/role.sh take qa:3x3                  # this session is the 3x3-qa from now on: branch, memory, talks, whom it reports to
 #     bash tools/role.sh who                          # who am I? Runs by itself at every start, also after a clear (.claude/settings.json)
 #     bash tools/role.sh news                         # what is new in all my talks, one look: at the start, when I am rung, before I end a turn
@@ -77,9 +78,10 @@ beat() {    # ID: when this session last did a step, to runs/ID.md, at most each
 }
 write() {   # ID STATE SESSION
   local id=$1 state=$2 who=$3
-  text() { printf 'title: %s\nbranch: %s\nsession: %s\nstate: %s\n' "$title" "claude/role-$id" "$who" "$state"; printf 'talk: %s\n' $talks; [ -z "$effort" ] || printf 'effort: %s\n' "$effort"; [ -z "$used" ] || printf 'model: %s\n' "$used"; }
+  text() { printf 'title: %s\nbranch: %s\nsession: %s\nstate: %s\n' "$title" "claude/role-$id" "$who" "$state"; printf 'talk: %s\n' $talks; [ -z "$effort" ] || printf 'effort: %s\n' "$effort"; [ -z "$used" ] || printf 'model: %s\n' "$used"; [ -z "$chat" ] || printf 'chat: %s\n' "$chat"; }
   # model and effort level of the session, for the page "Cube sessions": each one can read only its own (Boaz, 2026-12-27)
   local effort= used=; [ "$who" = "$session" ] && { effort=$CLAUDE_EFFORT; used=$(model); }
+  local chat; chat=$(field chat)      # a computer at home: the number of its chat, by which it is rung (role.sh session)
   title=$(field title) talks=$(field talk); put "roles/$id.md" "Role $id: $state" text > /dev/null
 }
 live() { [ -n "$(field session)" ] || { computer "$1" && [[ $(field state) == working* ]]; }; }      # ID, loaded: somebody has it now
@@ -88,22 +90,14 @@ list() {     # [live] [CUBE]
   printf '%-22s %-17s %-17s %-44s %s\n' "role id" type "cube or computer" name state
   for i in $(ids); do
     of_cube "$i" "$1" && load "$i" && { [ -z "$only" ] || live "$i"; } || continue; n=$(shown "$i")
-    printf '%-22s %-17s %-17s %-44s %s%s\n' "$n" "${n%%:*}" "$([[ $n == *:* ]] && echo "${n#*:}" || echo -)" "$(field title)" "$(field state)" "$(field session | sed 's/^./, session_&/')"
+    printf '%-22s %-17s %-17s %-44s %s%s\n' "$n" "${n%%:*}" "$([[ $n == *:* ]] && echo "${n#*:}" || echo -)" "$(field title)" "$(field state)" "$(echo "$(field session)$(field chat)" | sed 's/^./, session_&/')"
   done; return 0
 }
 # Which sessions know the new ids already (Boaz, 2027-01-02: "start trace how all live sessiongs get the role id in the new format")? adopted/ID.md: the session, and since when
-adopt() {    # ID [quiet]: this session runs the new version: noted once, told once
-  local now=${session:-$CLAUDE_CODE_SESSION_ID} who=$1 was; [ -n "$now" ] && [ -z "$stale" ] || return 0      # (the computer at home has no number of a cloud session)
-  was=$(git show "$ref:adopted/$1.md" 2>/dev/null | sed -n 's/^session: //p')
-  if [ "$was" != "$now" ]; then
-    line() { printf 'session: %s\nat: %s\n' "$now" "$(date +%s)"; }; put "adopted/$who.md" "$who: knows the id $(shown "$who")" line > /dev/null 2>&1 < /dev/null &
-    [ -n "$2" ] || [ "$(cat "$gitdir/adopted" 2>/dev/null)" = "$now" ] || [ "$(shown "$1")" = "$1" ] || echo "Your role id is now $(shown "$1"); the old name still works. Say it in your next answer."
-  fi; echo "$now" > "$gitdir/adopted"
-}
 adopted() {  # every live role: its id, and since when its session knows it
   local i a at n=0 all=0; for i in $(ids); do load "$i" && live "$i" || continue; all=$((all + 1))
     a=$(git show "$ref:adopted/$i.md" 2>/dev/null); at=$(sed -n 's/^at: //p' <<< "$a")
-    if [ -n "$at" ] && { [ -z "$(field session)" ] || [ "$(sed -n 's/^session: //p' <<< "$a")" = "$(field session)" ]; }; then n=$((n + 1)); at="since $(TZ=Asia/Jerusalem date -d "@$at" '+%d %B, %H:%M')"; else at="not yet"; fi
+    if [ -n "$at" ] && { [ -z "$(field session)" ] || [ "$(sed -n 's/^session: //p' <<< "$a")" = "$(field session)" ]; }; then n=$((n + 1)); at="since $(TZ=Asia/Jerusalem date -d "@$at" '+%d %B, %H:%M')"; else at="not yet"; ! computer "$i" || at="not yet, Boaz types there"; fi
     printf '%-22s %s\n' "$(shown "$i")" "$at"
   done; echo "$n of $all live roles run the new version"
 }
@@ -127,7 +121,7 @@ awake() {        # ID, after clear_open: a step in the last 6 hours, or the requ
 }
 clears() {       # the list for Boaz, made from the marks: nobody writes it by hand (2027-01-01)
   local i where some=; for i in $(ids); do load "$i" && clear_open "$i" && awake "$i" || continue; some=1
-    where="Open https://claude.ai/code/session_$(field session) and type /clear."; { [ "$i" = hw ] || ! computer "$i"; } || where="In the Claude window of that computer, type /clear."; [ "$i" != hw ] || { where=$(field session); where="Open https://claude.ai/code/session_${where:-01YRgLpbKV71d4GnZf6phYaJ} , on your Windows computer, in its Claude window, and type /clear."; }      # each entry has its link (Boaz, 2027-01-02); hw writes no session into its role
+    where="Open https://claude.ai/code/session_$(field session)$(field chat) and type /clear."; ! computer "$i" || { [ -n "$(field chat)" ] && where="Open https://claude.ai/code/session_$(field chat) , on that computer, in its Claude window, and type /clear." || where="In the Claude window of that computer, type /clear."; }      # each entry has its link (Boaz, 2027-01-02)
     echo "- **[Clear $(field title)]** ($(TZ=Asia/Jerusalem date -d "@$open_at" '+%d %B, %H:%M')) Ready. $where"
   done; [ -n "$some" ] || echo "no clear request is open"
 }
@@ -255,6 +249,9 @@ case $1 in
 clears) clears; exit 0 ;;
 list) list "${@:2}" ;;
 adopted) adopted; exit 0 ;;
+session)    # a computer at home doesn't know the number of its own chat: the manager or Boaz says it, and talk.sh rings that one
+  id=$(meant "$2") || { echo "$id"; exit 1; }; load "$id"; n=${3##*session_}; computer "$id" && [[ $n =~ ^[A-Za-z0-9]{10,40}$ ]] || { echo "bash tools/role.sh session hw:NAME NUMBER (only for a computer at home)"; exit 2; }
+  changed() { grep -v '^chat: ' <<< "$old"; echo "chat: $n"; }; put "roles/$id.md" "Role $id: its chat" changed > /dev/null && get && load "$id" && echo "$(shown "$id") is rung at session_$(field chat)"; exit ;;
 norm|shown) for i in "${@:2}"; do "$1" "$i"; done; exit 0 ;;
 names) for i in $(ids); do echo "$i $(shown "$i")"; done; exit 0 ;;
 silent)      # an idle session does no step, and that is right; one with an unread message was not rung
@@ -327,8 +324,10 @@ take|be)
   bring_main "$b"
   git push -q -u origin "$b" || exit 1
   write "$id" "working since $(date -u '+%Y-%m-%d %H:%M UTC')" "$session"; echo "$id" > "$gitdir/role"; get
+  chat_=$(field chat | sed 's/^/session_/')
   git fetch -q origin main; show "$id"; due "$id"; adopt "$id" quiet
   [ "$id" = hw ] || ! computer "$id" || echo "- Keep the session name you were started with; don't use the title as a name."
+  ! computer "$id" || echo "- The manager rings you at ${chat_:-no number yet}. Ask Boaz for the link of this chat; is it another one: bash tools/role.sh session $(shown "$id") NUMBER."
   echo "- With this role Boaz allows you to work and push on $b, in place of the branch you began with. $brought"
   { [ "$id" != hw ] && computer "$id"; } || echo "- Give this session its name: \"$(load "$id"; field title)\" (set_session_title)."
   case ${id##*-} in      # only who gives out the work needs the issues at the start (Boaz, 2027-01-02)
@@ -423,5 +422,5 @@ drop)
     c=$(git commit-tree "$(git write-tree)" -p "$ref" -m "The role $id is gone"); rm -f "$GIT_INDEX_FILE"; unset GIT_INDEX_FILE
     git push -q origin "$c:refs/heads/$branch" 2>/dev/null && { echo "gone: $(shown "$id")"; exit 0; }; sleep 2
   done; exit 1 ;;
-*) sed -n '2,24p' "$0"; exit 2 ;;
+*) sed -n '2,25p' "$0"; exit 2 ;;
 esac
