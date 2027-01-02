@@ -2,7 +2,7 @@
 
 The videos of the guide `guides/redi-barrel/`; the rules for a video: [`HOW-TO-MAKE-A-VIDEO.md`](../../../how-to-create-a-cube/HOW-TO-MAKE-A-VIDEO.md). The plan: [`PLAN.md`](../PLAN.md), line 15 (#331).
 
-**Status (2027-01-02): the texts of the story are approved by the QA; those of the three steps, English and Hebrew, wait for the QA.** No voice and no film yet.
+**Status (2027-01-02): all texts, English and Hebrew, are approved by the QA.** No voice and no film yet.
 
 | File | What it is |
 | --- | --- |

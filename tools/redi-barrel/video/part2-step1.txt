@@ -32,7 +32,7 @@ show solve
 colour 1a
 text Step 1, slowly.|This is the barrel of our story.
 wait 1
-text Goal: the four corners at the top lie flat.|All the edges don't matter yet, so they are grey.
+text Goal: the four corners at the top lie flat.|The edges don't matter yet, so they are grey.
 goal 1a 5
 
 # Scene: pink round the corner that is meant, numbers on.
