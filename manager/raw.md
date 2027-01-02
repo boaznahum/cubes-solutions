@@ -8,3 +8,6 @@ last: 1798883627
 
 ## taken 2027-01-02 09:54 UTC, from 2x2x3-creator
     2x2x3-creator: READY FOR SHUTDOWN. role.sh down is done, nothing is missing on main, all extras are off. My open questions for Boaz, all four, also in my memory: photos of his own 2x2x3; six photos of it mixed (#309); are the steps, the name and the colours good; may the voice be made if it costs money (#308, #310).
+
+## new 2027-01-02 09:54 UTC, from 2x2-planner
+    2x2-planner is READY FOR SHUTDOWN. Not on main: nothing. In work: nothing. Memory saved, extra tools off. The issues of the plan say 'live, Boaz looks'; only #279 (free play) is todo, it waits for the 3x3.
