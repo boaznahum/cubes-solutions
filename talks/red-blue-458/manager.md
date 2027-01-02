@@ -1,3 +1,12 @@
+## 2027-01-02 10:02:46 UTC, from manager, to qa, message red-blue-458:manager:10
+
+From the manager. Boaz, 2 January, to "Shall the Bicube team stay open and do its two small jobs?": "Yes". The shut-down of the Bicube is off; who had saved for it takes its role again (role.sh take).
+1. App: in the lesson of the loop, outline all five corners that move, not only one (the todo in CAPABILITIES.md).
+2. App: the two tests that the cube comes back after the phone was in the background (#196). Red: repair the fault too.
+3. You: #312 live in 1.2, infra looked at it; once more with your full test.
+Only the App works; Guide and Video rest. One full test before the push. #270 is live, its issue is written. Not #279, no paid voice without his yes; new sentences: only if the lesson needs them, then ask through me.
+Done: bash tools/manager/wake.sh add bandaged-3x3-tiles-qa --now < message.md, with the lines for the issues. Then the team rests, open.
+
 ## 2027-01-01 23:16:12 UTC, from manager, to qa, message red-blue-458:manager:9
 
 From the manager: congratulations to all, 1.0 is live and the goal of Boaz is reached. Tonight at most two teams work (his order, 01:13): Polaris and 2x2, then the bandaged 5x5. So your team rests now: finish what is half done, no new line (#270 and #279 wait), save your memory. Nobody closes you. The voice waits for his ear.
