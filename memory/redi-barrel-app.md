@@ -1,7 +1,7 @@
-Saved 2027-01-02 16:54 UTC, commit cc4f7864
+Saved 2027-01-02 16:57 UTC, commit e989594e
 
 Redi Barrel app, 2027-01-02, evening. Work order: the QA's blue-white-657:qa:37 (app follows the new guide).
-- DONE: app 1.1, commit cc4f7864 on claude/role-redi-barrel-app (holds main and the guide branch). Waits for the QA's test.
+- DONE: app 1.1, commit e989594e on claude/role-redi-barrel-app (holds main and the guide branch). Waits for the QA's test.
 - After "approved": guide and app go live in ONE push, exactly that commit, git push origin HEAD:main, never forced; look at the live page; python3 test/qa.py live; status to the manager by wake.sh add.
 - Published ready barrels c01 to c10 keep their barrels for ever (links); c11, c12 are new. build/bank.mjs makes only missing ones.
 - Edges settle: an edge takes the shape of its place, the two of a colour are identical (src/barrel.js settled, src/draw.js melt).
