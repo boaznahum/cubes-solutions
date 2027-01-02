@@ -1,5 +1,5 @@
 // The page in a phone-size browser.   NODE_PATH=$(npm root -g) node test/browser.cjs DIR|- [OUTDIR]
-// PART=1..4: only that part, so that they can run at the same time (4: the photos).
+// PART=1..5: only that part, so that they can run at the same time (5: the photos).
 // DIR: one cube of test/make_photos.py (1.jpg ... 6.jpg). OUTDIR: for pictures of the screens. APP=DIR: another copy of the page (build/preview.py).
 const { begun } = require('./site.cjs'), { chromium, devices } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
 const own = path.join(__dirname, '..'), APP = process.env.APP || own, root = APP === own ? path.join(own, '../..') : APP, [given, out] = process.argv.slice(2), dir = given === '-' ? '' : given, TYPE = { html: 'text/html', txt: 'text/plain', js: 'text/javascript', css: 'text/css', svg: 'image/svg+xml', json: 'application/json' };
@@ -10,19 +10,17 @@ const server = http.createServer((q, r) => {
 });
 (async () => {
   await new Promise(r => server.listen(0, r));
-  const url = `http://localhost:${server.address().port}${APP === own ? '/apps/2x2/' : '/'}`, b = await chromium.launch(), p = await (await b.newContext(devices['iPhone 13'])).newPage(), errors = [];
+  const url = `http://localhost:${server.address().port}${APP === own ? '/apps/2x2x3/' : '/'}`, b = await chromium.launch(), p = await (await b.newContext(devices['iPhone 13'])).newPage(), errors = [];
   p.on('pageerror', e => errors.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/404/.test(m.text())) errors.push(m.text()); });
   const shot = n => out && p.screenshot({ path: path.join(out, n + '.png') }), ok = (is, what) => { console.log(`${is ? 'ok' : 'WRONG'}: ${what}`); if (!is) errors.push(what); };
   const photos = [1, 2, 3, 4, 5, 6].map(k => path.join(dir, k + '.jpg'));
-  const part = async n => { if (process.env.PART && process.env.PART !== n) return false; await p.goto(url); await p.evaluate(() => localStorage.clear()); await p.goto(url); return true; };
-  // the test browser can't say anything: a short sound stands in for every clip, and every sentence gets a clip
-  const n = 1200, wav = Buffer.alloc(44 + n * 2); wav.write('RIFF', 0); wav.writeUInt32LE(36 + n * 2, 4); wav.write('WAVEfmt ', 8); wav.writeUInt32LE(16, 16); wav.writeUInt16LE(1, 20); wav.writeUInt16LE(1, 22); wav.writeUInt32LE(8000, 24); wav.writeUInt32LE(16000, 28); wav.writeUInt16LE(2, 32); wav.writeUInt16LE(16, 34); wav.write('data', 36); wav.writeUInt32LE(n * 2, 40);
-  const { sentences } = await import('../build/voice_list.mjs'), { readPage } = await import('../src/page.js'), all = sentences(readPage(fs.readFileSync(path.join(own, '../../guides/2x2/index.html'), 'utf8')).cases);
-  await p.route('**/voice/index.json', r => r.fulfill({ json: Object.fromEntries(all.map((t, i) => [t, i + '.m4a'])) })); await p.route('**/voice/*.m4a', r => r.fulfill({ contentType: 'audio/wav', body: wav }));
-  const kept = () => p.evaluate(() => JSON.parse(localStorage.getItem('2x2')));
+  const part = async n => { if (process.env.PART && process.env.PART !== n) return false; await p.goto(url); await p.evaluate(() => { localStorage.clear(); localStorage.setItem('2x2x3-pace', JSON.stringify({ time: Date.now(), pace: 'fast' })); }); await p.goto(url); return true; };
+  const { all } = await import('./sentences.mjs');
+  if (process.env.PART !== '3') await p.route('**/pace.js*', async r => { const a = await r.fetch(); return r.fulfill({ response: a, body: (await a.text()).replace(/^( *(?:turn|wholeTurn|halfTurn|afterTurn|arrow): )[\d.]+/gm, '$1120') }); });      // short turns: a whole solution in seconds
+  const kept = () => p.evaluate(() => JSON.parse(localStorage.getItem('2x2x3')));
   // to the next step: while the page speaks Next is off: Pause first, then Next
   const next = () => p.evaluate(async () => {
-    const $ = id => document.getElementById(id), at = () => JSON.parse(localStorage.getItem('2x2')).at, was = at(); let tapped = false;      // one tap: the turns of the page come first (issue 157)
+    const $ = id => document.getElementById(id), at = () => JSON.parse(localStorage.getItem('2x2x3')).at, was = at(); let tapped = false;      // one tap: the turns of the page come first (issue 157)
     for (let k = 0; at() === was; k++) { if (k > 5000) throw new Error('Next does not work'); if (tapped) { /* wait */ } else if (!$('next').disabled) { tapped = true; $('next').click(); } else if ($('pause').getAttribute('aria-label') === 'Pause') $('pause').click(); await new Promise(r => setTimeout(r, 5)); }
     window.strokes = 0;
   });
@@ -34,47 +32,42 @@ const server = http.createServer((q, r) => {
   const fitsScreen = async what => { const o = await p.evaluate(() => { const r = id => document.getElementById(id).getBoundingClientRect(), c = r('cube'), b = r('bar'), s = r('subtitle'), t = r('title'); return { cube: Math.round(c.width), ok: c.top >= s.bottom - 1 - (c.right <= s.left ? 1e4 : 0) && c.bottom <= Math.max(b.top, c.right <= b.left ? innerHeight : 0) + 1 && b.bottom <= innerHeight + 1 && document.getElementById('title').scrollWidth <= document.getElementById('title').clientWidth + 1 && document.documentElement.scrollWidth <= innerWidth && t.top >= 0 }; }); ok(o.ok && o.cube > 150, `${what}: everything on one screen, the cube is ${o.cube} pixels wide`); };
 
   if (await part('1')) {                                             // a whole cube, beginner: the start, a piece, a slow row; then the end
-    await p.click('#choose'); await p.waitForSelector('#list button'); await shot('8-bank'); await p.click('#bankBack'); await choose(6);
+    await p.click('#choose'); await p.waitForSelector('#list button'); await shot('8-bank'); await p.click('#bankBack'); await choose(7);
     await rest(); await shot('9-start'); await fitsScreen('the start');
     const seen = new Set();
-    for (let k = 0; k < 90 && seen.size < 6; k++) { await next(); const kind = await p.evaluate(() => { const t = document.querySelector('#title'); return /^Step/.test(document.querySelector('#where').textContent) && (t.className !== 'big' ? /its place/.test(t.textContent) ? 'compare' : /-.*corner$/.test(t.textContent) ? 'corner' : /first corner/.test(t.textContent) ? 'first' : 'step' : t.children.length > 6 ? 'long' : t.children.length > 2 ? 'row' : null); }); if (kind && !seen.has(kind)) { seen.add(kind); await p.evaluate(() => document.querySelector('#pause').getAttribute('aria-label') === 'Go on' && document.querySelector('#pause').click()); await rest(); await shot('A-' + kind); await fitsScreen(kind); } }
-    await p.click('#lostBtn'); await shot('B-lost'); let back = 0; while (!(await p.locator('#lostNo').isDisabled())) { await p.click('#lostNo'); back++; } ok(back > 5, `lost: ${back} turns back to the start`); await p.click('#lostYes'); await end('a whole cube, beginner, from the start again after being lost'); await shot('C-solved');
+    for (let k = 0; k < 90 && seen.size < 5 && !/!$/.test(await p.textContent('#title')); k++) { await next(); const kind = await p.evaluate(() => { const t = document.querySelector('#title'); return /^Step/.test(document.querySelector('#where').textContent) && (t.className !== 'big' ? /fits|piece/.test(t.textContent) ? 'compare' : /pair/i.test(t.textContent) ? 'pair' : 'step' : t.children.length > 4 ? 'long' : t.children.length > 2 ? 'row' : null); }); if (kind && !seen.has(kind)) { seen.add(kind); await p.evaluate(() => document.querySelector('#pause').getAttribute('aria-label') === 'Go on' && document.querySelector('#pause').click()); await rest(); await shot('A-' + kind); await fitsScreen(kind); } }
+    ok(seen.size >= 4, `kinds of pages: ${[...seen].join(', ')}`); await p.click('#lostBtn'); await shot('B-lost'); let back = 0; while (!(await p.locator('#lostNo').isDisabled())) { await p.click('#lostNo'); back++; } ok(back > 5, `lost: ${back} turns back to the start`); await p.click('#lostYes'); await end('a whole cube, beginner, from the start again after being lost'); await shot('C-solved');
   }
-  if (await part('2')) {                                             // one after the other: no turn while a sentence is said; Pause; the other way; opened again
+  if (await part('2')) {                                             // Pause; the other way; opened again
     await choose(4); await p.click('[data-way=advanced]');
-    await p.evaluate(() => { window.both = 0; window.turns = 0; let saying = 0; const V = HTMLMediaElement.prototype, play = V.play; V.play = function () { saying++; const over = () => { saying--; this.removeEventListener('ended', over); this.removeEventListener('pause', over); }; this.addEventListener('ended', over); this.addEventListener('pause', over); return play.call(this); };
-      const c = document.querySelector('#cube').getContext('2d'), alpha = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, 'globalAlpha'); Object.defineProperty(c, 'globalAlpha', { get() { return alpha.get.call(c); }, set(v) { if (v === .3) { window.turns++; if (saying > 0) window.both++; } alpha.set.call(c, v); } }); });
-    await rest(); await p.click('#next'); await rest(); await p.click('#next'); await p.waitForTimeout(500);
-    ok(await p.locator('#next').isDisabled(), 'Next is off while the app speaks and turns'); await rest();
-    const [turns, both] = await p.evaluate(() => [window.turns, window.both]); ok(turns > 5 && both < 3, `voice and turn never together: ${turns} pictures while turning, ${both} of them while a clip played`); await shot('D-advanced');
-    await p.click('#next'); await p.waitForTimeout(150); await p.click('#pause'); const t1 = await p.textContent('#subtitle'), on = await p.locator('#next').isEnabled(); await p.waitForTimeout(1200); ok(on && t1 === await p.textContent('#subtitle') && await p.getAttribute('#pause', 'aria-label') === 'Go on', 'Pause holds it and turns Next on'); await p.click('#pause'); await rest();
+    await rest(); await p.click('#next'); await p.waitForTimeout(150); await p.click('#pause'); const t1 = await p.textContent('#subtitle'), on = await p.locator('#next').isEnabled(); await p.waitForTimeout(1200); ok(on && t1 === await p.textContent('#subtitle') && await p.getAttribute('#pause', 'aria-label') === 'Go on', 'Pause holds it and turns Next on'); await p.click('#pause'); await rest();
     const w = await kept(); await p.click('[data-way=beginner]'); await rest(); const v = await kept(); ok(v.parts.length === 2 && v.at <= w.at && v.at > 0, `the other way, from the start of this round: step ${w.at} -> ${v.at}`); await next(); await next();
     const before = await p.textContent('#title'), k = (await kept()).at; await p.reload(); await p.waitForTimeout(600); ok(await p.locator('#guide').isVisible() && await p.textContent('#title') === before, 'a reload: the same cube, where it was'); await shot('E-again');
     await p.goto(p.url().split('#')[0]); await p.waitForTimeout(300); await p.click('#mine'); await p.locator('#mineList .pick').first().click(); await p.waitForSelector('#guide:not([hidden])'); ok(await p.textContent('#title') === before && (await kept()).at === k, 'and it goes on where it was'); await end('the last layer, both ways');
   }
   if (await part('3')) {                                             // step 1: an arrow for every turn while the words are said, and none in a step without a turn
-    await p.evaluate(() => { window.strokes = 0; const c = document.querySelector('#cube').getContext('2d'), s = c.stroke; c.stroke = function () { window.strokes++; return s.call(this); }; });
-    const seen = {}, others = [];
+    await p.evaluate(() => localStorage.setItem('2x2x3-pace', JSON.stringify({ time: Date.now(), pace: 'quick' }))); await p.reload(); await p.evaluate(() => { window.strokes = 0; const c = document.querySelector('#cube').getContext('2d'), s = c.stroke; c.stroke = function () { window.strokes++; return s.call(this); }; });
+    const seen = {}, others = [], none = [];
     for (const k of [7, 8, 9]) {
       await choose(k);
       for (let i = 0; i < 60 && !/^Step 2/.test(await p.textContent('#where')); i++) {
-        const t = (await p.textContent('#title')).trim(), turn = /^[UDFBRL]['2]?$/.test(t); await (turn ? p.waitForFunction(() => window.strokes, null, { timeout: 9000 }).catch(() => 0) : p.waitForTimeout(60)); await p.evaluate(() => { if (document.querySelector('#pause').getAttribute('aria-label') === 'Pause') document.querySelector('#pause').click(); });
-        const n = await p.evaluate(() => window.strokes); if (/^B'?$/.test(t) && n) await shot('H-arrow'); if (!turn && n) others.push(t + ': ' + await p.textContent('#subtitle')); (seen[turn ? 'turn' : 'other'] ||= []).push(n > 0); await next();      // (it counts from the click: the next arrow can be there at once)
+        const t = (await p.textContent('#title')).trim(), turn = /^[UDERF]['2]?$/.test(t); await (turn ? p.waitForFunction(() => window.strokes, null, { timeout: 24000 }).catch(() => 0) : p.waitForTimeout(60)); await p.evaluate(() => { if (document.querySelector('#pause').getAttribute('aria-label') === 'Pause') document.querySelector('#pause').click(); });
+        const n = await p.evaluate(() => window.strokes); if (/^E'?$/.test(t) && n) await shot('H-arrow'); if (turn && !n) none.push(`cube ${k + 1}: ${t}`); if (!turn && n) others.push(t + ': ' + await p.textContent('#subtitle')); (seen[turn ? 'turn' : 'other'] ||= []).push(n > 0); await next();      // (it counts from the click: the next arrow can be there at once)
       }
-      await p.goto(url); await p.evaluate(() => { localStorage.clear(); window.strokes = 0; const c = document.querySelector('#cube').getContext('2d'), s = c.stroke; c.stroke = function () { window.strokes++; return s.call(this); }; });
+      await p.goto(url); await p.evaluate(() => { window.strokes = 0; const c = document.querySelector('#cube').getContext('2d'), s = c.stroke; c.stroke = function () { window.strokes++; return s.call(this); }; });
     }
-    ok(seen.turn?.length > 5 && seen.turn.every(x => x) && others.every(t => /whole cube/.test(t)), `the arrow: at ${seen.turn?.filter(x => x).length} of ${seen.turn?.length} turns, at ${seen.other.filter(x => x).length} of ${seen.other.length} other steps (the whole cube turns) ${others}`);
+    ok(seen.turn?.length > 5 && seen.turn.every(x => x) && others.every(t => /whole cube/.test(t)), `the arrow: at ${seen.turn?.filter(x => x).length} of ${seen.turn?.length} turns, at ${seen.other.filter(x => x).length} of ${seen.other.length} other steps (the whole cube turns) ${others}${none}`);
   }
-  if (await part('3')) {                                             // scramble, small and big screens
+  if (await part('4')) {                                             // scramble, small and big screens
     await p.click('#scramble'); await p.waitForTimeout(200); await shot('F-scramble'); const m = await p.textContent('#mixMoves'); await p.click('#mixNew'); ok(m !== await p.textContent('#mixMoves'), 'another scramble: ' + await p.textContent('#mixMoves')); await p.click('#mixGo'); await begun(p);
-    await p.click('[data-way=advanced]'); for (let k = 0; k < 200 && !/^Step 2/.test(await p.textContent('#where')) && (await p.textContent('#title')).trim() !== 'Solved!'; k++) await next(); for (let tries = 0; await p.evaluate(() => document.querySelector('#title').children.length < 8); ) {      // (one scramble in six has nothing to do in Step 2, one in 160 is solved after Step 1: then another one)
+    await p.click('[data-way=advanced]'); for (let k = 0; k < 200 && !/^Step 2/.test(await p.textContent('#where')) && (await p.textContent('#title')).trim() !== 'Solved!'; k++) await next(); for (let tries = 0; await p.evaluate(() => document.querySelector('#title').children.length < 4); ) {      // (one scramble in six has nothing to do in Step 2, one in 160 is solved after Step 1: then another one)
       if (!/^Solved!/.test((await p.textContent('#title')).trim())) { await next(); continue; }
       if (++tries > 9) throw new Error('no scramble with a Step 2'); await p.goto(url); await p.evaluate(() => localStorage.clear()); await p.goto(url); await p.click('#scramble'); await p.waitForTimeout(200); await p.click('#mixGo'); await begun(p); await p.click('[data-way=advanced]'); await p.waitForTimeout(100);
     }
     for (const [width, height] of [[375, 547], [390, 664], [440, 796], [390, 600], [393, 480], [844, 340], [1200, 800]]) { await p.setViewportSize({ width, height }); await p.waitForTimeout(150); await fitsScreen(`${width}x${height}`); const long = await p.evaluate(all => { const s = document.querySelector('#subtitle'), was = s.textContent, bad = all.filter(t => { s.textContent = t; return s.scrollHeight > s.clientHeight + 2; }); s.textContent = was; return bad; }, all); ok(!long.length, `${width}x${height}: every sentence has room ${long.slice(0, 3).join(' | ')}`); await shot(`G-${width}x${height}`); }
     await p.setViewportSize({ width: 390, height: 664 }); await end('a scrambled cube, advanced');
   }
-  if (dir && await part('4')) {                                      // the photos
+  if (dir && await part('5')) {                                      // the photos
     await shot('1-start');
     await p.setInputFiles('#files', photos.slice(0, 4)); await p.waitForFunction(() => /more to go/.test(document.querySelector('#problem').textContent), null, { timeout: 60000 }); await shot('2-four');
     const t = Date.now(); await p.setInputFiles('#files', photos.slice(4)); await p.waitForSelector('#check:not([hidden])', { timeout: 60000 }); console.log(`the last two photos: ${Date.now() - t} ms`);

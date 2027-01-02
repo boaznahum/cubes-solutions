@@ -100,7 +100,7 @@ export function together(d, small, cap = CAP) {
 }
 
 // ---- all of it
-/** Two photos of one face: nearer than this at the best way round, for one square on average. One light may be stronger than the other, and warmer by LAMPS: red never becomes orange by it. */
+/** Two photos of one face: nearer than this at the best way round, for one square on average. One light may be stronger than the other, and warmer by LAMPS: red never becomes orange by it. The two small faces often look alike on a good cube, so two sides that are as near go before them. */
 const TWICE = 6, BENT = 12, LAMPS = .3, mid = l => { const s = l.slice().sort((x, y) => x - y).slice(1, -1); return s.reduce((a, b) => a + b, 0) / s.length; };
 /** With shine much can be explained, so it must need little bending. */
 const LAMP = 6;
@@ -126,9 +126,9 @@ export function assemble(faces) {
   const all = readings(faces, 12), look = (l, cap) => l.map(r => { const t = together(r.d, small, cap); return t && { ...t, d: r.d, worth: r.cost + 3 * t.bend + (t.solvable ? 0 : 25) }; }).filter(Boolean).sort((a, b) => a.worth - b.worth);
   let found = look(all.slice(0, 4)), shine = false; if (!found.length) { shine = true; found = look([true, false].flatMap(each => all.map(r => shining(faces, r, each))), LAMP).filter(f => f.solvable); }
   // a cube may truly have two faces that look alike: only when the colours must be bent for it, or no cube fits, is it one face twice
-  if (!found.length || shine || found[0].bend > BENT) { const two = faces.flatMap((_, i) => faces.slice(0, i).map((__, j) => [nearness(faces[j], faces[i]), j, i])).sort((a, b) => a[0] - b[0]); if (two[0][0] < TWICE) return { error: 'twice', photos: two[0].slice(1), cost: all[0].cost }; }
+  if (!found.length || shine || found[0].bend > BENT) { const two = faces.flatMap((_, i) => faces.slice(0, i).map((__, j) => [nearness(faces[j], faces[i]) + (small[i] ? TWICE / 2 : 0), j, i])).sort((a, b) => a[0] - b[0]); if (two[0][0] < TWICE) return { error: 'twice', photos: two[0].slice(1), cost: all[0].cost }; }
   if (!found.length) { const { d, cost } = all[0], bad = sliced(d.map(r => Math.min(...r)), small).map(l => Math.max(...l)), most = Math.max(...bad); return most < 14 ? { error: 'moved', photos: [], cost } : { error: 'fit', photos: bad.map((v, i) => (v > most * .7 ? i : -1)).filter(i => i >= 0), cost }; }
-  const f = found[0], hard = f.d.map((r, i) => { const mine = r[f.read[i]]; return mine > 24 || r.some((v, c) => c !== f.read[i] && v < mine + 6); });
+  const f = found[0], hard = f.d.map((r, i) => { const mine = r[f.read[i]]; return mine > 24 || r.some((v, c) => c !== f.read[i] && v < mine + 6 + f.bend); });      // the further the photos had to be bent, the more squares are in doubt
   const front = f.cubes.length > 1 ? holding(f.read, small) : { photo: small.indexOf(false), clear: 'yes' };
   f.cubes.forEach((c, i) => { const m = held(c, f.read, small, front.photo); c.turn(m); f.where[i].turn(m); });
   const unsures = f.where.map(w => CELLS.filter(id => hard[w.colours[id]]));

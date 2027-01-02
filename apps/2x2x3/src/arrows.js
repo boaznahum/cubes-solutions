@@ -36,7 +36,7 @@ const KIND = {
     if (a.length === 3) return [{ pts: bow(a, b, 'U', 0, a[1] === b[1] || a[2] === b[2] ? -.14 : .03), both: true }];
     const face = [...a].find(f => b.includes(f)); return [{ pts: face ? bow(a, b, face, 0, -.1) : round(Math.PI * .7, -Math.PI * .2, 0), both: true }];
   },
-  round: (...l) => l.map((a, i) => [a, l[(i + 1) % l.length]]).map(([a, b]) => { const face = [...a].find(f => b.includes(f)); return { pts: face ? bow(a, b, face, 0, -.06) : round(Math.PI * .7, -Math.PI * .2, -.42) }; }),
+  round: (...l) => l.map((a, i) => [a, l[(i + 1) % l.length]]).map(([a, b]) => { const face = [...a].find(f => b.includes(f)); return { pts: face ? bow(a, b, face, 0, -.06) : a === 'FL' ? round(Math.PI * .7, -Math.PI * .2, -.42) : round(-Math.PI * .2, Math.PI * .7, -.42) }; }),
   layer: (move, from, times) => ('yz'.includes(move[0]) ? ring(move) : [{ pts: layer(move, from, times) }]),
   half: move => [{ pts: half(move) }],
 };

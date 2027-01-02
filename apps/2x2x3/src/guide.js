@@ -40,7 +40,7 @@ export const SAY = {
   onLeft: 'These two must be on the left.', any: 'Hold the cube any way.',
   lowRight: 'Turn D until they are on the right.', lowBelow: 'Turn D until each white is right below a white.',
   yellowOne: 'The yellow one on top, highlighted in pink, must be at the front, on the right.',
-  lowLeft: 'The white at the bottom, highlighted in pink, must come to the place highlighted in cyan, at the front, on the left. Turn D.',
+  lowLeft: 'The white at the bottom, highlighted in pink, must come to the place highlighted in cyan. Turn D.',
   up: { 'side/side': 'The right side turns by half: all four whites come to the top.', 'side/across': 'The right side turns by half. Then three whites are on top.', 'across/side': 'The right side turns by half. Then three whites are on top.', 'across/across': 'The right side turns by half. Then two whites are side by side, on top and at the bottom.', three: 'These moves bring the last white to the top.' },
   // step 2
   pair: 'A pair: two top stickers beside each other on one side, in one colour.', here: 'Here is one, highlighted in pink.', notHere: 'These two, highlighted in pink, are not a pair.', all: 'Look at all four sides and count the pairs: there are four, one or none.',
@@ -120,7 +120,7 @@ export function script(start, rules, way, { from = 'photos', open = null } = {})
     const title = STAGES[name][1], mid = open && open.stage === name && !open.intro, now = { kind: null, last: null };
     if (!mid) {
       const over = name === 'last' && see('UFR', 'U') === 'W' ? ['z2'] : [], c = cube.copy().turn(over.join(' ')), done = next(name, rules, (a, f) => c.see(a, f), way).do === 'done';
-      step({ title, acts: [SAY.step[name], ...whole(over, () => SAY.yellowUp), ...(done ? [SAY.already[name]] : [...why(SAY.goal[name]), ...(name === 'white' ? once(SAY.grey) : name === 'last' ? once(SAY.lock) : name === 'middle' ? why(SAY.ready3) : [])])], intro: true, wait: !done && slow });
+      step({ title, acts: [SAY.step[name], ...whole(over, () => SAY.yellowUp), ...(done ? [SAY.already[name]] : [...why(SAY.goal[name]), ...(name === 'white' ? once(SAY.grey) : name === 'middle' ? why(SAY.ready3) : []), ...(name === 'last' ? [{ say: SAY.lock, signs: true }] : name === 'middle' ? [{ say: SAY.signs, signs: true }] : [])])], intro: true, already: done, wait: !done && slow });
       if (done) continue;
     }
     for (let n = 0; ; n++) {
@@ -174,10 +174,10 @@ export function script(start, rules, way, { from = 'photos', open = null } = {})
   function middle(hit, now) {
     const name = 'Which pieces fit?';
     if (hit.match) { round++; return step({ title: hit.moves[0], name: 'The layers match', big: true, sequence: hit.moves, together: true, acts: [...showing([SAY.match], turns(hit.moves), [['layer', hit.moves[0], 'UFR']]), ...why(SAY.right8)], wait: true }); }
-    const marks = pieces(hit.fits.map(k => MID[k])), n = hit.fits.length, is = anew(now, hit.find ? 'find' : n), sign = is ? once(SAY.signs) : [];
+    const marks = pieces(hit.fits.map(k => MID[k])), n = hit.fits.length, is = anew(now, hit.find ? 'find' : n);
     if (is && slow && !known.has(SAY.fit)) {                              // the first time: how one sees it, at the front right
       known.add(SAY.fit); const its = [{ at: 'FR', colour: 'orange' }], both = [...its, { ids: ['UFR', 'DFR'].flatMap(at => [square(at, 'F'), square(at, 'R')]), colour: 'cyan' }], [a, b] = ['F', 'R'].map(f => see('FR', f)), [c, d] = ['F', 'R'].map(f => see('DFR', f)), same = [a, b].filter(x => [c, d].includes(x)).length;
-      step({ title: 'Does it fit?', acts: [SAY.fit, { say: SAY.piece(...names(a + b)), marks: its }, { say: SAY.corners(...names(c + d)), marks: both, rest: true }, fits(cube, 'FR') ? SAY.both : same === 2 ? SAY.flipped : same ? SAY.half : SAY.neither, SAY.others, ...sign], marks: both }); round++;
+      step({ title: 'Does it fit?', acts: [SAY.fit, { say: SAY.piece(...names(a + b)), marks: its }, { say: SAY.corners(...names(c + d)), marks: both, rest: true }, fits(cube, 'FR') ? SAY.both : same === 2 ? SAY.flipped : same ? SAY.half : SAY.neither, SAY.others], marks: both }); round++;
     }
     if (hit.find) return set(name, [SAY.find], hit.moves, [], 'FR');
     const swap = [['swap', 'FR', 'BR']];
@@ -185,7 +185,7 @@ export function script(start, rules, way, { from = 'photos', open = null } = {})
     const seen = is ? [{ say: n === 1 ? SAY.fitsOne : hit.across ? SAY.fitsAcross : SAY.fitsSide, marks, rest: true }] : [];
     if (hit.do === 'hold') return held(name, [...seen, n === 1 ? SAY.oneHold : hit.across ? SAY.acrossHold : SAY.midLeft], hit.moves, marks);
     const say = (t, more = []) => [...seen, { say: t, marks }, ...more, ...once(SAY.broken)];
-    if (n === 1 && way === 'advanced') { const again = now.circle; now.circle = true; return play(name, hit.moves, say(again ? SAY.circleAgain : SAY.circle), marks, [['round', 'BR', 'FR', 'FL']]); }
+    if (n === 1 && way === 'advanced') { const again = now.circle; now.circle = true; return play(name, hit.moves, say(again ? SAY.circleAgain : SAY.circle), marks, [['round', 'FL', 'FR', 'BR']]); }
     if (n === 1) return play(name, hit.moves, say(SAY.swapMid, why(SAY.thenTwo)), marks, swap);
     play(name, hit.moves, say(hit.across ? SAY.swapAcross : SAY.swapMid), marks, hit.across ? [['swap', 'FL', 'BR']] : swap);
   }

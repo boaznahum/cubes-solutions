@@ -4,6 +4,7 @@
 const app = process.argv[2], { open } = require('./_site.cjs')(app);
 const { key, links, off, dots, name = k => { const r = JSON.parse(localStorage.getItem(k + '-recent')).list; localStorage.setItem(k + '-mine', JSON.stringify({ time: 1, list: [{ ...r[0], name: 'Mine' }] })); } } = {      // two pages with a row of turns, and how many at least
   '2x2': { key: '2x2', links: [['ready=c04&step=2&way=advanced', 3], ['ready=c04&step=3&way=advanced', 3]] },
+  '2x2x3': { key: '2x2x3', links: [['ready=c06&step=2&way=advanced', 3], ['ready=c04&step=3&way=advanced', 3]] },
   skewb: { key: 'skewb', links: [['ready=c04&step=2&way=advanced', 3], ['ready=c04&step=4&way=advanced', 3]] },
   'bandaged-5x5-step2': { key: 'bandaged-step2', off: 'off', name: k => { const l = JSON.parse(localStorage.getItem(k + '-cubes')); l[0].name = 'Mine'; localStorage.setItem(k + '-cubes', JSON.stringify(l)); }, links: [['ready=c23&step=4.2', 3], ['ready=c21&step=6a&way=advanced', 3]] },
   'bandaged-3x3-tiles': { key: 'bandaged-3x3-tiles', dots: true, links: [['ready=wgo-ubl', 3], ['ready=wgr-ubl&way=advanced', 3]] } }[app] || {};

@@ -38,8 +38,8 @@ const UI = {
   'There are more than six photos. Remove the extra ones with the trash icon.': 'יש יותר משש תמונות. הסירו את המיותרות עם סמל הפח.',
   'Which one is your cube?': 'איזו מהן הקובייה שלכם?', 
   'The same face?': 'אותה פאה?',
-  'Hold the cube with this face in front, just as in your photo. Which one is yours?': 'החזיקו את הקובייה כך שהפאה הזאת מקדימה, בדיוק כמו בתמונה שלכם. איזו מהן שלכם?', 'Hold it as before, with this face in front. Which one is yours?': 'החזיקו אותה כמו קודם, הפאה הזאת מקדימה. איזו מהן שלכם?', 'the face of your photo in front, just as in the photo': 'הפאה שבתמונה שלכם מקדימה, בדיוק כמו בתמונה', 'The face in your photo': 'הפאה שבתמונה שלכם',
-  'This face looks the same when you turn it. If none fits, turn the cube half round.': 'הפאה הזאת נראית אותו דבר גם כשמסובבים אותה. אם אף אחת לא מתאימה, סובבו את הקובייה חצי סיבוב.', 'You can hold this face in more than one way. If none fits, turn the cube until it looks like the photo again.': 'אפשר להחזיק את הפאה הזאת ביותר מדרך אחת. אם אף אחת לא מתאימה, סובבו את הקובייה עד שהיא שוב נראית כמו בתמונה.',
+  'Hold the cube with this face in front, just as in this picture. Which one is yours?': 'החזיקו את הקובייה כך שהפאה הזאת מקדימה, בדיוק כמו בתמונה הזאת. איזו מהן שלכם?', 'Hold it as before, with this face in front. Which one is yours?': 'החזיקו אותה כמו קודם, הפאה הזאת מקדימה. איזו מהן שלכם?', 'the face of your photo in front, just as in the picture': 'הפאה שבתמונה שלכם מקדימה, בדיוק כמו בתמונה', 'The face in your photo': 'הפאה שבתמונה שלכם',
+  'This face looks the same when you turn it. If none fits, turn the cube half round.': 'הפאה הזאת נראית אותו דבר גם כשמסובבים אותה. אם אף אחת לא מתאימה, סובבו את הקובייה חצי סיבוב.', 'You can hold this face in more than one way. If none fits, turn the cube until it looks like the picture again.': 'אפשר להחזיק את הפאה הזאת ביותר מדרך אחת. אם אף אחת לא מתאימה, סובבו את הקובייה עד שהיא שוב נראית כמו בתמונה.',
   'Is this your cube?': 'זאת הקובייה שלכם?', 'Hold your cube like this one, and compare. Is a square wrong? Tap it.': 'החזיקו את הקובייה שלכם כמו זאת, והשוו. יש משבצת לא נכונה? לחצו עליה.', 'Turn the whole cube until you see it from the same side.': 'סובבו את כל הקובייה עד שתראו אותה מאותו צד.', 'Yes, start': 'כן, להתחיל',
   'The squares with a pink frame were hard to read. Compare them well.': 'היה קשה לקרוא את המשבצות עם המסגרת הוורודה. השוו אותן היטב.',
   "Some stickers seem to be in wrong places. Then this cube can't be solved until they are put right. Or was a layer turned between the photos, or was the light very different? Then take all six again, in the same light.": 'כנראה יש מדבקות שלא במקום שלהן. ככה אי אפשר לפתור את הקובייה עד שמחזירים אותן למקום. או שאולי סובבתם שכבה בין התמונות, או שהאור היה שונה מאוד? אז צלמו שוב את כל השש, באותו אור.',
@@ -68,7 +68,7 @@ const and = l => l.split(' and ').map(c => 'ה' + F[c]).join(' וה').replace(/�
 const numbered = l => (/and/.test(l) ? `תמונות ${l.replace(' and ', ' ו-')}` : `תמונה ${l}`);
 const PIECE = '([A-Za-z]+(?:-[a-z]+){1,2}) (?:corner|(middle piece))';
 const LIKE = [
-  [/^Step (\d) of 3: ([^·]+)(?: · (\d) of 4 done)?$/, (_, n, name, done) => `שלב ${n} מתוך 3: ${T(name)}${done ? ` · ${done} מתוך 4` : ''}`],
+  [/^Step (\d) of 3: ([^·]+)(?: · (\d) of 4)?$/, (_, n, name, done) => `שלב ${n} מתוך 3: ${T(name)}${done ? ` · ${done} מתוך 4` : ''}`],
   [/^Step (\d) in the guide$/, (_, n) => `שלב ${n} במדריך`], [/^Step (\d)$/, (_, n) => `שלב ${n}`], [/^Skip to step (\d)$/, (_, n) => `לדלג לשלב ${n}`],
   [/^Page (\d+) of (\d+)$/, (_, a, b) => `עמוד ${a} מתוך ${b}`],
   [/^(\d) of (\d)$/, (_, a, b) => `חלק ${a} מתוך ${b}`],
@@ -82,6 +82,7 @@ const LIKE = [
   [/^Photos ([\d, and]+) seem to show the same face\. .*$/, (_, l) => `נראה ש${numbered(l)} מראות את אותה פאה. אם כן, הסירו אחת מהן והוסיפו את הפאה שחסרה. אם לא, צלמו את שתיהן שוב.`],
   [/^Cube (\d+)$/, (_, n) => `קובייה ${n}`],
   [/^(.*): this browser can't open the photo\. Use a JPG or PNG\.$/, (_, name) => `${ltr(name)}: הדפדפן לא יכול לפתוח את התמונה. השתמשו ב-JPG או PNG.`],
+  [/^Your photos show (\d) small faces? and (\d) sides?\..*$/, (_, a, b) => `בתמונות שלכם יש ${+a === 1 ? 'פאה קטנה אחת' : `${a} פאות קטנות`} ו${+b === 1 ? 'צד אחד' : `-${b} צדדים`}. בקובייה יש 2 פאות קטנות ו-4 צדדים. הסתכלו על הקווים הירוקים: יש תמונה עם מספר לא נכון של משבצות? לחצו עליה ושימו את הנקודות על הפינות של כל הפאה.`],
   [/^The six photos don't fit together\.(?: Photos? ([\d, and]+) fits? least.*?again\.)? Look.*$/, (_, l) => `שש התמונות לא מתאימות זו לזו.${l ? ` ${numbered(l)} ${/and/.test(l) ? 'מתאימות הכי פחות: הסירו אותן וצלמו אותן שוב' : 'מתאימה הכי פחות: הסירו אותה וצלמו אותה שוב'}.` : ''} בדקו שמנורה או חלון לא משתקפים בפאה, ושלא סובבתם שום שכבה בין התמונות.`],
   [/^There are (\d+) (\w+) squares and only (\d+) (\w+) ones\. White and yellow must be there 4 times, each other colour 6 times\.(.*)$/, (_, a, x, b, y, more) => `יש ${a} משבצות ${MANY[x]} ורק ${b} ${MANY[y]}. לבן וצהוב צריכים להופיע 4 פעמים, וכל צבע אחר 6 פעמים.${compare(more)}`],
   [/^White and yellow are only on the two small faces, never on a side\.(.*)$/, (_, more) => `לבן וצהוב נמצאים רק על שתי הפאות הקטנות, אף פעם לא בצד.${compare(more)}`],

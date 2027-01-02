@@ -15,7 +15,7 @@ export const TELL = {
   small: 'White and yellow are only on the two small faces.', half: 'The sides turn only by half. Only the layers turn by a quarter.', plan: 'First four whites on top. Then the corners in order. Then the middle layer.',
   letter: 'Each letter is one side or one layer of the cube.', UD: 'U is the top layer, D is the bottom layer.', E: 'E is the middle layer.', RF: 'R is the right side, F is the front.',
   alone: 'The letter alone: a quarter turn clockwise, as you look at that side.', line: 'With the small line: the same layer, the other way.', two: 'With a 2: the same turn twice.',
-  down: 'D, clockwise as you look from below: the front goes to the right.', likeD: 'E turns the same way as D.', side: 'The sides have always a 2: half a turn.',
+  down: 'D, clockwise as you look from below: the front goes to the right.', likeD: 'E turns the same way as D.', side: 'The sides always have a 2: half a turn.',
   letters: 'A small letter turns the whole cube.', row: 'A row of moves: one after the other, from left to right.', button: 'The button Moves shows all moves with their letters.',
   noPair: 'Here the two stickers have two colours: no pair.', middleNo: "The middle layer doesn't count here.",
 last2: 'Two middle pieces, highlighted in pink, must change places. All else is right.', begin: 'These six moves swap them.', keep: 'Now the corners are in the wrong places too. That is expected: go on.', back: 'The corners are back, and the two middle pieces have changed places.',

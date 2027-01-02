@@ -53,7 +53,7 @@ export const HE = {
   'Turn D until they are on the right.': 'סובבו D עד שהן מימין.',
   'Turn D until each white is right below a white.': 'סובבו D עד שכל לבנה נמצאת בדיוק מתחת ללבנה.',
   'The yellow one on top, highlighted in pink, must be at the front, on the right.': 'המדבקה הצהובה למעלה, שמסומנת בוורוד, צריכה להיות מקדימה, מימין.',
-  'The white at the bottom, highlighted in pink, must come to the place highlighted in cyan, at the front, on the left. Turn D.': 'הלבנה שלמטה, שמסומנת בוורוד, צריכה להגיע למקום שמסומן בתכלת, מקדימה, משמאל. סובבו D.',
+  'The white at the bottom, highlighted in pink, must come to the place highlighted in cyan. Turn D.': 'הלבנה שלמטה, שמסומנת בוורוד, צריכה להגיע למקום שמסומן בתכלת. סובבו D.',
   'The right side turns by half: all four whites come to the top.': 'הצד הימני מסתובב חצי סיבוב: כל ארבע הלבנות מגיעות למעלה.',
   'The right side turns by half. Then three whites are on top.': 'הצד הימני מסתובב חצי סיבוב. אז שלוש לבנות למעלה.',
   'The right side turns by half. Then two whites are side by side, on top and at the bottom.': 'הצד הימני מסתובב חצי סיבוב. אז שתי לבנות זו ליד זו, גם למעלה וגם למטה.',
@@ -112,7 +112,7 @@ export const HE = {
   'With a 2: the same turn twice.': 'עם המספר שתיים: אותו סיבוב פעמיים.',
   'D, clockwise as you look from below: the front goes to the right.': 'D, עם כיוון השעון כשמסתכלים מלמטה: החלק הקדמי עובר ימינה.',
   'E turns the same way as D.': 'E מסתובבת באותו כיוון כמו D.',
-  'The sides have always a 2: half a turn.': 'לצדדים יש תמיד 2: חצי סיבוב.',
+  'The sides always have a 2: half a turn.': 'לצדדים יש תמיד 2: חצי סיבוב.',
   'A small letter turns the whole cube.': 'אות קטנה מסובבת את כל הקובייה.',
   'A row of moves: one after the other, from left to right.': 'שורה של סיבובים: אחד אחרי השני, משמאל לימין.',
   'The button Moves shows all moves with their letters.': 'הכפתור סיבובים מראה את כל הסיבובים עם האותיות שלהם.',
@@ -123,7 +123,7 @@ export const HE = {
   'Now the corners are in the wrong places too. That is expected: go on.': 'עכשיו גם הפינות לא במקום שלהן. זה צפוי: המשיכו.',
   'The corners are back, and the two middle pieces have changed places.': 'הפינות חזרו, ושני החלקים האמצעיים התחלפו.',
 };
-for (const l of ['U', 'D', 'E', 'R', 'F', 'L', 'B']) for (const t of ['', "'", '2']) HE[`${l + t}.`] = `${l + t}.`;
+for (const l of ['U', 'D', 'E', 'R', 'F']) for (const t of ['', "'", '2']) HE[`${l + t}.`] = `${l + t}.`;
 
 // the sentences with colours in them
 const COL = '(white|yellow|blue|red|green|orange)';
