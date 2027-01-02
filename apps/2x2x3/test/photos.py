@@ -86,7 +86,7 @@ def mixed(a):
 
 
 # The made-up cubes of make_photos.py that ask for new photos in the light of LIGHTS, in version 1.2: {cube: lights}. All have strong shine, but 21: a plain cube, one face isn't found. Another one is a step back (#304, #311).
-ASKS = {(cube, light) for cube, lights in {"12": "warmer brighter flat", "21": "flat", "103": "colder", "250": "colder darker", "271": "brighter", "390": "brighter", "341": "brighter", "411": "brighter", "404": "colder", "572": "brighter", "600": "colder", "607": "colder"}.items() for light in lights.split()}
+ASKS = {(cube, light) for cube, lights in {"12": "warmer brighter flat", "21": "flat", "103": "colder", "250": "colder darker", "271": "brighter", "390": "brighter", "341": "brighter", "411": "brighter", "404": "colder", "572": "brighter", "600": "colder", "607": "colder", "747": "darker", "761": "colder", "789": "brighter", "796": "brighter", "803": "warmer colder darker", "817": "colder darker brighter"}.items() for light in lights.split()}
 
 
 if __name__ == "__main__":
