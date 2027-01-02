@@ -123,7 +123,7 @@ export const HE = {
   'Now the corners are in the wrong places too. That is expected: go on.': 'עכשיו גם הפינות לא במקום שלהן. זה צפוי: המשיכו.',
   'The corners are back, and the two middle pieces have changed places.': 'הפינות חזרו, ושני החלקים האמצעיים התחלפו.',
 };
-for (const l of ['U', 'D', 'E', 'R', 'F', 'L', 'B']) for (const t of ['', "'", '2']) HE[`${l + t}.`] = `${l + t}.`;
+for (const l of ['U', 'D', 'E', 'R', 'F']) for (const t of ['', "'", '2']) HE[`${l + t}.`] = `${l + t}.`;
 
 // the sentences with colours in them
 const COL = '(white|yellow|blue|red|green|orange)';

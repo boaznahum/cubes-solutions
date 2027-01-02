@@ -11,7 +11,7 @@ export const hidden = id => SPIN[id].some(v => v < 0);
 const seat = at => squares(at).find(id => !hidden(id) && id[0] !== 'U') || square(at, 'L');
 /** [{id: the square it stands on, kind}] for the cube of this page while nothing of its case is turned, or when all of it is. */
 function signs(s, cube) {
-  if (s.done || s.lesson) return [];
+  if (s.done || s.lesson || s.already) return [];      // already: a step with nothing to do, whose signs nobody explains
   if (s.stage === 'last') return cube.see('UFR', 'U') === 'Y' ? RINGS.map(at => ({ id: seat('D' + at), kind: 'safe' })) : [];
   return s.stage === 'middle' && matched(cube) ? MIDDLES.map(at => ({ id: seat(at), kind: fits(cube, at) ? 'yes' : 'no' })) : [];
 }

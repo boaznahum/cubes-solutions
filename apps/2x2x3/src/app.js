@@ -1,5 +1,5 @@
 // The page: photos, a scrambled or a ready cube -> check -> guiding. Everything runs in the browser.
-import { onto, findFace, readFace } from './photos.js';
+import { KINDS, findFace, onto, readFace } from './photos.js';
 import { assemble } from './assemble.js';
 import { MANY, NAMES, legal } from './legal.js';
 import { Drawing, carried } from './draw.js';
@@ -65,7 +65,7 @@ async function add(file) {
   g.drawImage(im, 0, 0, c.width, c.height);
   const p = { small: c, img: { data: g.getImageData(0, 0, c.width, c.height).data, w: c.width, h: c.height } };
   await pause(20);
-  photos = added(photos, Object.assign(p, findFace(p.img, undefined, photos)));
+  photos = added(photos, Object.assign(p, findFace(p.img)));
 }
 function thumbs() { tiles($('thumbs'), photos, coming, { T, net, open: corners, away, state: p => (!p.sure ? ['Tap: show the corners'] : p.again ? [p.again] : ['Found', true]) }); }
 /** Takes a photo away. While others are still being read the page only shows it; it looks at them all when they are there. */
@@ -80,7 +80,8 @@ function net(c, p, dots) {
   const g = c.getContext('2d'), k = c.width / p.img.w;
   g.drawImage(p.small, 0, 0, c.width, c.height);
   g.strokeStyle = p.sure || dots ? '#00e08a' : '#ff4d4d'; g.lineWidth = Math.max(2, c.width / 160);
-  for (let i = 0; i < 3; i++) for (const [a, b] of [[[i / 2, 0], [i / 2, 1]], [[0, i / 2], [1, i / 2]]]) { g.beginPath(); g.moveTo(...onto(p.q, ...a).map(v => v * k)); g.lineTo(...onto(p.q, ...b).map(v => v * k)); g.stroke(); }
+  const [w, h] = KINDS[p.kind], lines = [...Array.from({ length: w + 1 }, (_, i) => [[i / w, 0], [i / w, 1]]), ...Array.from({ length: h + 1 }, (_, i) => [[0, i / h], [1, i / h]])];
+  for (const [a, b] of lines) { g.beginPath(); g.moveTo(...onto(p.q, ...a).map(v => v * k)); g.lineTo(...onto(p.q, ...b).map(v => v * k)); g.stroke(); }
   if (dots) for (const [x, y] of p.q) { g.beginPath(); g.arc(x * k, y * k, c.width / 28, 0, 7); g.fillStyle = 'rgba(0,224,138,.45)'; g.fill(); g.stroke(); }
 }
 /** A phone may empty every canvas while the page is in the background, and the camera sends it there at each photo (#196): the photos are put back from their points in the memory, and all that shows one is drawn again. */
@@ -105,9 +106,10 @@ async function look() {
   if (photos.length < 6) return tell(photos.length ? `${6 - photos.length} more to go.` : '');
   if (photos.length > 6) return tell('There are more than six photos. Remove the extra ones with the trash icon.');
   busyWith('Analyzing your cube…', 1, true); const since = performance.now(); await new Promise(r => requestAnimationFrame(() => setTimeout(r)));      // on the screen before the work begins, and long enough to read
-  const r = assemble(photos.map(p => readFace(p.img, p.q))); await pause(Math.max(0, 600 - (performance.now() - since)));
+  const r = assemble(photos.map(p => readFace(p.img, p))); await pause(Math.max(0, 600 - (performance.now() - since)));
   if (run !== look.run) return; busyWith(''); if ($('photos').hidden) return;
   if (r.error === 'twice') { r.photos.forEach(i => { photos[i].again = 'The same face?'; }); thumbs(); return tell(`${called(photos.filter(p => p.again), true)} seem to show the same face. Is it so? Then remove one and add the face that is missing. If not, take both again.`); }
+  if (r.error === 'kinds') return tell(`Your photos show ${r.small} small face${r.small === 1 ? '' : 's'} and ${6 - r.small} side${r.small === 5 ? '' : 's'}. Your cube has 2 small faces and 4 sides. Look at the green lines: does a photo have the wrong number of squares? Tap it and put the dots on the corners of the whole face.`);
   if (r.error === 'moved') return tell("Some stickers seem to be in wrong places. Then this cube can't be solved until they are put right. Or was a layer turned between the photos, or was the light very different? Then take all six again, in the same light.");
   if (r.error) {
     photos.forEach((p, i) => { p.again = r.photos.includes(i) && 'Take it again'; }); thumbs(); const least = photos.filter(p => p.again);
@@ -116,20 +118,21 @@ async function look() {
   tell('');
   const only = {}; forth(r.cubes.length === 1 ? () => check(r.cubes[0], r.unsure, r.moved, null, only) : which(r.cubes, r.unsures, r.front)); onward();
 }
-/** The photos fit more than one cube: the reader chooses, the app never does (Boaz, issue 58). No face has a name on a 2x2, so one of the reader's own photos says how to hold it: every cube here has that face in front, as it was taken.
+/** The photos fit more than one cube: the reader chooses, the app never does (Boaz, issue 58). No face has a name here, so one of the reader's own photos says how to hold it: every cube here has that face in front, as it was taken.
  *  Up to four cubes: all of them, whole. More: first what the top can be, then the right side too, held the same all the time, until so few are left. */
-const LOOKS = ['UF', 'UFR'];
+const LOOKS = ['UF', 'UFR'];      // what is seen of a cube in the first and the second question
 let byHandNow = false;
-const fitting = none({ screen: name => screen(name), hold: () => T(byHandNow ? 'the side beside the question in front, just as you entered it' : 'the face of your photo in front, just as in the photo'), fresh: () => (byHandNow ? enter() : newPhotos()), words: { get en() { return byHandNow ? HAND_WORDS.en : {}; }, get he() { return byHandNow ? HAND_WORDS.he : {}; } } });
+const fitting = none({ screen: name => screen(name), hold: () => T(byHandNow ? 'the side beside the question in front, just as you entered it' : 'the face of your photo in front, just as in the picture'), fresh: () => (byHandNow ? enter() : newPhotos()), words: { get en() { return byHandNow ? HAND_WORDS.en : {}; }, get he() { return byHandNow ? HAND_WORDS.he : {}; } } });
 /** The face in a photo, cut out as it was taken. */
 let cut = null;                                                    // the photo it is from
 function cutOut(p, c = $('whichPhoto')) {
-  cut = p; const g = c.getContext('2d'); if (p.side) {      // a side that was entered by hand: its four squares, as they were entered
-    c.width = c.height = 240; g.fillStyle = '#15171a'; g.beginPath(); g.roundRect(0, 0, 240, 240, 26); g.fill();
-    p.side.forEach((k, i) => { g.fillStyle = COLOURS[k][0]; g.beginPath(); g.roundRect(12 + i % 2 * 111, 12 + (i >> 1) * 111, 105, 105, 14); g.fill(); }); return;
+  cut = p; const g = c.getContext('2d'), small = p.side ? p.side.length === 4 : p.kind === 'small', wide = 200, high = small ? 200 : 300; c.width = wide; c.height = high; c.style.aspectRatio = `${wide} / ${high}`; if (p.side) {      // a side that was entered by hand: its squares, as they were entered
+    g.fillStyle = '#15171a'; g.beginPath(); g.roundRect(0, 0, wide, high, 22); g.fill();
+    p.side.forEach((k, i) => { g.fillStyle = COLOURS[k][0]; g.beginPath(); g.roundRect(8 + i % 2 * 95, 8 + (i >> 1) * 96, 88, 90, 12); g.fill(); }); return;
   }
-  const [x, y] = [0, 1].map(k => p.q.map(q => q[k])), mid = l => (Math.min(...l) + Math.max(...l)) / 2, wide = Math.max(Math.max(...x) - Math.min(...x), Math.max(...y) - Math.min(...y)) * 1.25;
-  c.width = c.height = 240; g.drawImage(p.small, mid(x) - wide / 2, mid(y) - wide / 2, wide, wide, 0, 0, 240, 240);
+  // a side that lies in the photo is turned upright here, as the cubes beside it stand
+  const turned = p.kind === 'lies', q = p.q, mid = [0, 1].map(k => q.reduce((s, x) => s + x[k], 0) / 4), box = [0, 1].map(k => Math.max(...q.map(x => Math.abs(x[k] - mid[k])))), [w, h] = turned ? [box[1], box[0]] : box, k = Math.min(wide / w, high / h) / 2 / 1.08;
+  g.fillStyle = '#15171a'; g.fillRect(0, 0, wide, high); g.translate(wide / 2, high / 2); if (turned) g.rotate(Math.PI / 2); g.scale(k, k); g.drawImage(p.small, -mid[0], -mid[1]);
 }
 // "None of these" speaks of the photo: so it is there too
 $('whichNone').addEventListener('click', () => { const c = document.createElement('canvas'); c.className = 'facePhoto'; cutOut(cut, c); c.setAttribute('role', 'img'); c.setAttribute('aria-label', T(byHandNow ? 'The side as you entered it' : 'The face in your photo')); $('none').querySelector('h2').after(c); });
@@ -142,7 +145,7 @@ function which(cubes, hard, front, sides = null) {
     const few = left.length < 5 || n >= LOOKS.length, seen = few ? 'UFRLBD' : LOOKS[n], looks = new Map();
     for (const o of left) { const k = CELLS.filter(id => seen.includes(id[0])).map(id => o.c.colours[id]).join(''); looks.has(k) ? looks.get(k).of.push(o) : looks.set(k, { c: o.c, of: [o] }); }
     if (looks.size === 1) return ask(left, n + 1, back);
-    screen('which'); cutOut(sides ? { side: sides[front.photo] } : photos[front.photo]); $('whichPhoto').setAttribute('aria-label', T(sides ? 'The side as you entered it' : 'The face in your photo')); $('whichHold').textContent = T(n ? 'Hold it as before, with this face in front. Which one is yours?' : sides ? 'Hold the cube with this side in front, just as you entered it. Which one is yours?' : 'Hold the cube with this face in front, just as in your photo. Which one is yours?') + (front.clear === 'yes' ? '' : ' ' + T(front.clear === 'half' ? 'This face looks the same when you turn it. If none fits, turn the cube half round.' : sides ? 'You can hold this side in more than one way. If none fits, turn the cube until it looks like this again.' : 'You can hold this face in more than one way. If none fits, turn the cube until it looks like the photo again.'));
+    screen('which'); cutOut(sides ? { side: sides[front.photo] } : photos[front.photo]); $('whichPhoto').setAttribute('aria-label', T(sides ? 'The side as you entered it' : 'The face in your photo')); $('whichHold').textContent = T(n ? 'Hold it as before, with this face in front. Which one is yours?' : sides ? 'Hold the cube with this side in front, just as you entered it. Which one is yours?' : 'Hold the cube with this face in front, just as in this picture. Which one is yours?') + (front.clear === 'yes' ? '' : ' ' + T(front.clear === 'half' ? 'This face looks the same when you turn it. If none fits, turn the cube half round.' : sides ? 'You can hold this side in more than one way. If none fits, turn the cube until it looks like this again.' : 'You can hold this face in more than one way. If none fits, turn the cube until it looks like the picture again.'));
     const box = $('cubes'), across = looks.size < 5 ? 2 : looks.size > 9 ? 4 : 3; box.style.setProperty('--n', across); box.style.setProperty('--rows', Math.ceil(looks.size / across)); box.style.setProperty('--high', few ? 1.13 : 1.34);
     box.replaceChildren(...[...looks.values()].map(({ of }, i) => { const b = document.createElement('button'), e = document.createElement('canvas'); e.className = few ? 'cube' : ''; b.setAttribute('aria-label', T(`Cube ${i + 1}`)); b.append(e); b.onclick = () => ask(of, n + 1, () => ask(left, n, back)); return b; })); $('whichBack').onclick = back;
     const draw = () => [...looks.values()].forEach(({ c }, i) => { const d = new Drawing(box.children[i].firstChild, !few); if (!few) d.matters = (_, __, id) => seen.includes(id[0]); d.show(c); }); draw(); if (fitting()) draw();
@@ -158,15 +161,15 @@ $('files').onchange = $('shot').onchange = async e => {
   if (bad.length) $('problem').textContent = bad.join(' ');
 };
 function corners(p) {
-  open = p; p.was = { q: p.q.map(q => [...q]), moved: p.moved }; screen('corners'); $('corners').querySelector('h2').textContent = T(`Photo ${p.n}: Put the four dots on the corners of the face`);
+  open = p; p.was = { q: p.q.map(q => [...q]), kind: p.kind, moved: p.moved }; screen('corners'); $('corners').querySelector('h2').textContent = T(`Photo ${p.n}: Put the four dots on the corners of the face`);
   const c = $('big'); c.width = p.img.w; c.height = p.img.h; net(c, p, true);
   let held = -1;
   const at = e => { const r = c.getBoundingClientRect(); return [(e.clientX - r.left) * c.width / r.width, (e.clientY - r.top) * c.height / r.height]; };
   c.onpointerdown = e => { const [x, y] = at(e), d = p.q.map(q => Math.hypot(q[0] - x, q[1] - y)); held = d.indexOf(Math.min(...d)); c.setPointerCapture(e.pointerId); };
   c.onpointermove = e => { if (held < 0) return; p.q[held] = at(e); p.moved = true; net(c, p, true); };
-  c.onpointerup = c.onpointercancel = () => { held = -1; };
+  c.onpointerup = c.onpointercancel = () => { if (held >= 0) { p.kind = findFace(p.img, p.q).kind; net(c, p, true); } held = -1; };      // two by two, or two by three: the lines show what the app takes it for
 }
-$('cornersOk').onclick = () => { if (open.moved) { const f = findFace(open.img, open.q, photos.filter(p => p !== open)); if (f.sure) { open.q = f.q; open.plain = f.plain; } } const same = open.sure && !open.moved; open.sure = true; open.moved = false; screen('photos'); same && onward ? onward() : look(); };
+$('cornersOk').onclick = () => { if (open.moved) { const f = findFace(open.img, open.q); open.kind = f.kind; if (f.sure) open.q = f.q; } const same = open.sure && !open.moved; open.sure = true; open.moved = false; screen('photos'); same && onward ? onward() : look(); };
 $('cornersBack').onclick = () => { Object.assign(open, open.was); screen('photos'); thumbs(); };      // the dots as they were (#231)
 $('remove').onclick = () => { screen('photos'); away(open); };
 $('no').onclick = () => { if (note) note.was = { cube, unsure, moved, fresh, saved }; again ? again() : screen('photos'); };

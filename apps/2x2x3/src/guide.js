@@ -120,7 +120,7 @@ export function script(start, rules, way, { from = 'photos', open = null } = {})
     const title = STAGES[name][1], mid = open && open.stage === name && !open.intro, now = { kind: null, last: null };
     if (!mid) {
       const over = name === 'last' && see('UFR', 'U') === 'W' ? ['z2'] : [], c = cube.copy().turn(over.join(' ')), done = next(name, rules, (a, f) => c.see(a, f), way).do === 'done';
-      step({ title, acts: [SAY.step[name], ...whole(over, () => SAY.yellowUp), ...(done ? [SAY.already[name]] : [...why(SAY.goal[name]), ...(name === 'white' ? once(SAY.grey) : name === 'middle' ? why(SAY.ready3) : []), ...(name === 'last' ? [{ say: SAY.lock, signs: true }] : name === 'middle' ? [{ say: SAY.signs, signs: true }] : [])])], intro: true, wait: !done && slow });
+      step({ title, acts: [SAY.step[name], ...whole(over, () => SAY.yellowUp), ...(done ? [SAY.already[name]] : [...why(SAY.goal[name]), ...(name === 'white' ? once(SAY.grey) : name === 'middle' ? why(SAY.ready3) : []), ...(name === 'last' ? [{ say: SAY.lock, signs: true }] : name === 'middle' ? [{ say: SAY.signs, signs: true }] : [])])], intro: true, already: done, wait: !done && slow });
       if (done) continue;
     }
     for (let n = 0; ; n++) {

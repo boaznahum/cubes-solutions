@@ -3,7 +3,7 @@
 const { open, ready, next } = require('./site.cjs');
 (async () => {
   const site = await open(process.argv[2]); let bad = 0; const ok = (is, what) => { console.log(`${is ? 'ok   ' : 'WRONG'} ${what}`); if (!is) bad++; };
-  const see = p => p.evaluate(() => { const l = [...document.querySelectorAll('#title span')]; return { at: JSON.parse(localStorage.getItem('2x2')).at, moves: l.length, now: l.findIndex(e => e.className === 'now') }; });
+  const see = p => p.evaluate(() => { const l = [...document.querySelectorAll('#title span')]; return { at: JSON.parse(localStorage.getItem('2x2x3')).at, moves: l.length, now: l.findIndex(e => e.className === 'now') }; });
   const tap = (p, ms) => p.evaluate(ms => { document.getElementById('next').click(); return new Promise(r => setTimeout(r, ms)); }, ms), until = (p, f, a) => p.waitForFunction(f, a, { timeout: 3000, polling: 20 }).then(() => true, () => false);
   for (const way of ['beginner', 'advanced']) {                                                                       // one after the other: the times count
     const p = await site.page(); await ready(p, 7); await p.click('#sound'); if (way === 'advanced') await p.click('[data-way=advanced]');
@@ -16,7 +16,7 @@ const { open, ready, next } = require('./site.cjs');
       await p.waitForTimeout(150);
       // the time is taken in the page: from the tap to the end of the first picture that has the new move (asked from outside, it counts the page's other work too)
       const ms = await p.evaluate(([at, now]) => new Promise(done => {
-        const t0 = performance.now(), on = () => { const a = JSON.parse(localStorage.getItem('2x2')).at, n = [...document.querySelectorAll('#title span')].findIndex(e => e.className === 'now'); return a === at && n === now + 1 || a === at + 1; };
+        const t0 = performance.now(), on = () => { const a = JSON.parse(localStorage.getItem('2x2x3')).at, n = [...document.querySelectorAll('#title span')].findIndex(e => e.className === 'now'); return a === at && n === now + 1 || a === at + 1; };
         document.getElementById('next').click();
         (function each() { if (on()) requestAnimationFrame(() => setTimeout(() => done(performance.now() - t0))); else if (performance.now() - t0 > 3000) done(null); else requestAnimationFrame(each); })();
       }), [was.at, was.now]), there = ms !== null, is = await see(p);
@@ -27,7 +27,7 @@ const { open, ready, next } = require('./site.cjs');
     // one tap only: all moves of the page are seen, one after the other
     const q = await site.page(); await ready(q, 0); await q.click('#sound'); if (way === 'advanced') await q.click('[data-way=advanced]'); for (let k = 0; k < 90 && (await see(q)).moves < 3; k++) await next(q);
     const a = await see(q); await q.evaluate(() => { window.moves = []; (function each() { const k = [...document.querySelectorAll('#title span')].findIndex(e => e.className === 'now'); if (moves[moves.length - 1] !== k) moves.push(k); requestAnimationFrame(each); })(); });
-    await tap(q, 0); await q.waitForFunction(at => JSON.parse(localStorage.getItem('2x2')).at === at + 1, a.at, { timeout: 40000 }).catch(() => {}); const seen = (await q.evaluate(() => moves)).filter(k => k >= 0);
+    await tap(q, 0); await q.waitForFunction(at => JSON.parse(localStorage.getItem('2x2x3')).at === at + 1, a.at, { timeout: 40000 }).catch(() => {}); const seen = (await q.evaluate(() => moves)).filter(k => k >= 0);
     ok(seen.length && seen.every((k, i) => !i || k === seen[i - 1] + 1 || !k), `${way}: one tap alone leaves no move out: ${seen.map(k => k + 1)}`); await q.close();
     // tapped as fast as one can, to the end
     for (let k = 0; k < 400 && !/!$/.test(await p.textContent('#title')); k++) await tap(p, 40);

@@ -10,19 +10,19 @@ const server = http.createServer((q, r) => {
 });
 (async () => {
   await new Promise(r => server.listen(0, r));
-  const url = `http://localhost:${server.address().port}${APP === own ? '/apps/2x2/' : '/'}`, b = await chromium.launch(), p = await (await b.newContext(devices['iPhone 13'])).newPage(), errors = [];
+  const url = `http://localhost:${server.address().port}${APP === own ? '/apps/2x2x3/' : '/'}`, b = await chromium.launch(), p = await (await b.newContext(devices['iPhone 13'])).newPage(), errors = [];
   p.on('pageerror', e => errors.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/404/.test(m.text())) errors.push(m.text()); });
   const shot = n => out && p.screenshot({ path: path.join(out, n + '.png') }), ok = (is, what) => { console.log(`${is ? 'ok' : 'WRONG'}: ${what}`); if (!is) errors.push(what); };
   const photos = [1, 2, 3, 4, 5, 6].map(k => path.join(dir, k + '.jpg'));
   const part = async n => { if (process.env.PART && process.env.PART !== n) return false; await p.goto(url); await p.evaluate(() => localStorage.clear()); await p.goto(url); return true; };
   // the test browser can't say anything: a short sound stands in for every clip, and every sentence gets a clip
   const n = 1200, wav = Buffer.alloc(44 + n * 2); wav.write('RIFF', 0); wav.writeUInt32LE(36 + n * 2, 4); wav.write('WAVEfmt ', 8); wav.writeUInt32LE(16, 16); wav.writeUInt16LE(1, 20); wav.writeUInt16LE(1, 22); wav.writeUInt32LE(8000, 24); wav.writeUInt32LE(16000, 28); wav.writeUInt16LE(2, 32); wav.writeUInt16LE(16, 34); wav.write('data', 36); wav.writeUInt32LE(n * 2, 40);
-  const { sentences } = await import('../build/voice_list.mjs'), { readPage } = await import('../src/page.js'), all = sentences(readPage(fs.readFileSync(path.join(own, '../../guides/2x2/index.html'), 'utf8')).cases);
+  const { sentences } = await import('../build/voice_list.mjs'), { readPage } = await import('../src/page.js'), all = sentences(readPage(fs.readFileSync(path.join(own, '../../guides/2x2x3/index.html'), 'utf8')).cases);
   await p.route('**/voice/index.json', r => r.fulfill({ json: Object.fromEntries(all.map((t, i) => [t, i + '.m4a'])) })); await p.route('**/voice/*.m4a', r => r.fulfill({ contentType: 'audio/wav', body: wav }));
-  const kept = () => p.evaluate(() => JSON.parse(localStorage.getItem('2x2')));
+  const kept = () => p.evaluate(() => JSON.parse(localStorage.getItem('2x2x3')));
   // to the next step: while the page speaks Next is off: Pause first, then Next
   const next = () => p.evaluate(async () => {
-    const $ = id => document.getElementById(id), at = () => JSON.parse(localStorage.getItem('2x2')).at, was = at(); let tapped = false;      // one tap: the turns of the page come first (issue 157)
+    const $ = id => document.getElementById(id), at = () => JSON.parse(localStorage.getItem('2x2x3')).at, was = at(); let tapped = false;      // one tap: the turns of the page come first (issue 157)
     for (let k = 0; at() === was; k++) { if (k > 5000) throw new Error('Next does not work'); if (tapped) { /* wait */ } else if (!$('next').disabled) { tapped = true; $('next').click(); } else if ($('pause').getAttribute('aria-label') === 'Pause') $('pause').click(); await new Promise(r => setTimeout(r, 5)); }
     window.strokes = 0;
   });

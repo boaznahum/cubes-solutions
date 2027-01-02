@@ -9,7 +9,7 @@ const { open, ready, next } = require('./site.cjs');
     const c = await p.context().newCDPSession(p); await c.send('Profiler.enable'); await c.send('Profiler.setSamplingInterval', { interval: 500 }); await c.send('Profiler.start');
     const l = await p.evaluate(async () => {
       const sleep = ms => new Promise(r => setTimeout(r, ms)), press = () => document.getElementById('next').click(), busy = [], out = []; new PerformanceObserver(o => busy.push(...o.getEntries().map(e => [e.startTime, e.duration]))).observe({ entryTypes: ['longtask'] });
-      const at = () => JSON.parse(localStorage.getItem('2x2')).at; press(); await sleep(400);
+      const at = () => JSON.parse(localStorage.getItem('2x2x3')).at; press(); await sleep(400);
       for (let k = 0; k < 3; k++) {
         const t0 = performance.now(), was = at(); press(); const click = performance.now() - t0, painted = await new Promise(r => requestAnimationFrame(() => { const m = new MessageChannel(); m.port1.onmessage = () => r(performance.now() - t0); m.port2.postMessage(0); }));
         await sleep(500); const b = busy.filter(([t]) => t >= t0 - 5 && t < t0 + 500); out.push({ to: at() === was ? 'the next move' : 'the next page', click, painted, longest: Math.max(0, ...b.map(x => x[1])), blocks: b.map(([t, d]) => `${Math.round(t - t0)}+${Math.round(d)}`).join(' ') });

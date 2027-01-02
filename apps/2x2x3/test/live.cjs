@@ -7,7 +7,7 @@ const SCREENS = { 'iPhone 13': devices['iPhone 13'], 'small, dark': { ...devices
   await Promise.all(Object.entries(SCREENS).map(async ([name, look], n) => {
     const ok = (is, what) => { console.log(`${is ? 'ok' : 'WRONG'}: ${name}: ${what}`); if (!is) bad++; };
     try {
-      const p = await site.page('', look), wide = () => p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), shot = k => out && p.screenshot({ path: path.join(out, `${name.replace(/\W+/g, '-')}-${k}.png`) }), state = () => p.evaluate(() => { const k = JSON.parse(localStorage.getItem('2x2')); return `${k.at} ${document.getElementById('title').textContent.trim()} ${location.hash}`; });
+      const p = await site.page('', look), wide = () => p.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), shot = k => out && p.screenshot({ path: path.join(out, `${name.replace(/\W+/g, '-')}-${k}.png`) }), state = () => p.evaluate(() => { const k = JSON.parse(localStorage.getItem('2x2x3')); return `${k.at} ${document.getElementById('title').textContent.trim()} ${location.hash}`; });
       ok(await p.locator('#photos').isVisible() && !(await wide()), 'the first screen, not wider than the screen'); await shot(1);
       await ready(p, 5 + n); for (let k = 0; k < 3; k++) await next(p);
       const fit = await p.evaluate(() => { const c = document.getElementById('cube').getBoundingClientRect(), b = document.getElementById('bar').getBoundingClientRect(), s = document.getElementById('subtitle'); return { cube: Math.round(c.width), seen: b.bottom <= innerHeight + 1, cut: s.scrollHeight > s.clientHeight + 2 }; });
