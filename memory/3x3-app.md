@@ -17,4 +17,4 @@ Look at the live issues #276, #279, #285; the click and the play page on a real 
 - voice_clips.py wants three columns with tabs (file, sentence, spoken), only the missing ones.
 - role.sh runs only from the root of the repository. main moves often: fetch, merge, push, never forced.
 - test/signs.mjs: each sign on its piece at every turn; test/look_signs.cjs: pictures in the middle of a turn; tools/beginner-3x3/app_test/signs_live.cjs OUT live: on the site. frame_time.cjs with SLOW=6.
-- qa.py takes about 90 minutes here, on a copy (git worktree); it ends with exit 1 when the checkout isn't what is on the site: that alone is no fault.
+- qa.py took 26 minutes here, on a copy (git worktree); it ends with exit 1 when the checkout isn't what is on the site: that alone is no fault.
