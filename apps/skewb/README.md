@@ -46,7 +46,7 @@ A web page: a scrambled or a ready Skewb, then it guides to the solved one with 
 | `node test/update.cjs`, `node test/early.cjs` | an update while the page is open; a tap before the app is ready, on a slow connection |
 | `node test/live.cjs [here]` | four screens, 240 quick taps, a reload |
 | `python3 ../../tools/skewb/marks.py --check`, `node test/page.mjs`, `node test/links.mjs` | the marks, the guide's words, the links into the guide |
-| `node test/lesson.mjs`, `node test/lesson.cjs [OUTDIR]` | what the lessons say; in a browser: the introduction, the Tutorial, and from a turn in each step to its lesson and back, by every way |
+| `node test/lesson.mjs`, `node test/tutorial.cjs [OUTDIR]` | what the lessons say; in a browser: the introduction, the Tutorial, and from a turn in each step to its lesson and back, by every way |
 | `node test/signs.mjs` | the signs are true on all ready Skewbs, and stay on their squares |
 | `node test/view.cjs [OUTDIR]`, `node test/zoom.cjs` | larger than in 1.36 on every phone, nothing cut in any turn, every outlined square seen; no jump between two views |
 | `node test/old_row.cjs` | a place in the middle of a row, kept by 1.36, is found again |

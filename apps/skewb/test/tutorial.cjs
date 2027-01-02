@@ -1,4 +1,4 @@
-// The Tutorial and the lessons in the page, on a phone (#230, #267):   NODE_PATH=$(npm root -g) node test/lesson.cjs [OUTDIR: pictures]
+// The Tutorial and the lessons in the page, on a phone (#230, #267):   NODE_PATH=$(npm root -g) node test/tutorial.cjs [OUTDIR: pictures]
 // A new Skewb begins with the introduction, and one tap jumps over it, also when cubes.json comes 3 s late; a turn in each of the four steps -> its lesson -> back by each way: the same page, the same turn, also after a reload in the lesson;
 // the page Tutorial: each lesson opens, Back leads to it, "Try it" opens the ready Skewb; both languages; no button cut.
 const { chromium } = require('playwright'), path = require('path'), { serve } = require('../../shared/test/cubes.cjs'), out = process.argv[2], wrong = [], ok = (is, t) => { console.log((is ? 'ok: ' : 'WRONG: ') + t); if (!is) wrong.push(t); };
