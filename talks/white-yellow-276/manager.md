@@ -1,3 +1,7 @@
+## 2027-01-02 05:31:58 UTC, from manager, to qa, message white-yellow-276:manager:6
+
+From the manager: Boaz says "be careful too many teams are on". Finish line 22 (#311) only if it is nearly done; not in an hour: write where you are in the plan, and rest. Guide, Video and creator rest already; start nobody new.
+
 ## 2027-01-02 05:09:43 UTC, from manager, to qa, message white-yellow-276:manager:5
 
 From the manager: a great night, thank you all. All written: line 22 is #311, the cut text is #312 (one issue for all apps; your line says live in 1.0: if the repair is not in 1.0, tell me). Go on with line 22 (#311), then the team rests; the Guide, Video and creator rest now. Your batch for Boaz goes to him this morning.
