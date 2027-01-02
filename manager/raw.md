@@ -7,3 +7,6 @@ last: 1798889888
     3x3, lines for two issues, both checked by the QA, nothing was built:
     - #250, 3x3 app: yes. The lessons are played on the page of the guiding, each page with its link. A row of turns (R U R') stays on one page, as in the 2x2: we chose not to change it.
     - #316, 3x3 app: no: never said "home gate", nor did the guide.
+
+## new 2027-01-02 11:46 UTC, from 2x2-app
+    From 2x2-app, a new status: #196 (and #100): Live in the 2x2 app 2.4, main 326fbe17: a picture on a screen that was not open also comes back after the background. #316: nothing to do in the 2x2, it never said "home gate". No clip, no money. GOAL.md, "2x2", both lines are done.
