@@ -6,6 +6,7 @@ Every issue of every app is named here or on [the common page for all apps](HOW-
 
 | Issue | What it was | What to do from the start |
 | --- | --- | --- |
+| #312 | Voice off, the phone turned: the last sentences of the rolling text were cut, or gone below the box (all apps) | `apps/shared/rolled.js`: one line in the app. What is placed by a number of pixels must be placed again when the box gets another size |
 | #288, #75 | The cyan outline on a place went out while the cube was set up (bandaged 5x5, Step 4) | An outline stays to the last turn of its job: every outline goes to the turn, not only the pink one. `apps/shared/test/outlines.cjs` looks at it |
 | #284, #93 | The app said that a step is like a 2x2, and nothing flashed (Polaris, Step 1) | The pieces of the cube it is like flash in cyan while that sentence is said; with "reduce motion" they are cyan without flashing |
 | #278 | Beginner's one yellow cross row was our choice (`F R U R' U' F'`); Boaz's is `F U R U' R' F'` (3x3) | Where a beginner gets one sequence for a job, Boaz chooses which one. No shorter way is offered |
