@@ -1,4 +1,4 @@
-Saved 2027-01-02 10:11 UTC, commit 96e405f9a
+Saved 2027-01-02 10:33 UTC, commit d57baef9a
 
 # Bandaged 3x3 app: memory, 2 January 2027, 00:00 Israel time
 QA: talk red-blue-458 (I am `app`); its session is in `role.sh list`; ring it: `inbox: message red-blue-458:app:N`.
@@ -12,4 +12,4 @@ QA: talk red-blue-458 (I am `app`); its session is in `role.sh list`; ring it: `
 **Told infra, no answer:** apps/shared/test/moves_page.cjs waits 1 second after Pause. apps/shared/test/help.cjs doesn't fit this app's site.cjs. view.js, look(), film() are copies of the 3x3's and could be shared; so could riding() (#276).
 **Publish with** tools/bandaged-3x3-tiles/publish_app.sh (works, used for 0.21).
 **Not tested:** a real phone (how it sounds, too); Boaz's own cube under a lamp (#248).
-**1.3 = 96e405f9a** waits for the QA (qa:108: five outlines in the loop lesson; test/picture_lost.cjs #196, and its repair in draw.js). 1.2 is live. Not #279; no new clips without Boaz.
+**1.3 is live** (main acd896af3). **1.4 = d57baef9a** on the branch (#316 launch position, with the guide's f9124886d; build/sentences.mjs OLD ties the new words to the old clips): my qa.py runs (scratchpad/qa14.txt), then send it to the QA. To publish it: with guides/bandaged-3x3-tiles and its tools, one push. 12 clips a language say the old name, about 2,050 letters, under 0.10 dollar: Boaz decides.
