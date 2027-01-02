@@ -40,7 +40,7 @@ Pictures of every kind of page: `node tools/redi-barrel/app_look.cjs DIR [he] [3
 
 ## The voice
 
-143 sentences in each language, one clip each, in `voice/` and `voice/he/`. A new or changed sentence:
+146 sentences in each language, one clip each, in `voice/` and `voice/he/`. A new or changed sentence:
 
 1. `node build/voice_list.mjs en > LIST`, then from `tools/bandaged-5x5/video/`: `PAID_VOICE=redi-barrel:CHARACTERS python3 voice_clips.py LIST ../../../apps/redi-barrel/voice`. They come out too quiet: `python3 ../2x2/build/voice_level.py $PWD/voice/FILE.m4a ...`, only the new ones, and once.
 2. `node build/voice_list.mjs he > LIST`, then `PAID_VOICE=redi-barrel:CHARACTERS python3 ../skewb/build/voice_he_clips.py LIST voice/he`. Words that can be read in two ways: `ONLY` in `src/he.js`.
