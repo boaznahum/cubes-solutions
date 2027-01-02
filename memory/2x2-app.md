@@ -1,4 +1,4 @@
-Saved 2027-01-02 11:46 UTC, commit 326fbe17
+Saved 2027-01-02 11:47 UTC, commit 7b621b89
 
 # Memory of 2x2-app (2027-01-02)
 
@@ -8,7 +8,7 @@ Saved 2027-01-02 11:46 UTC, commit 326fbe17
 ## In work: nothing. Not on main: nothing.
 
 ## The issues, today
-They wait for Boaz to look: #230 #258 #259 #265 #266 #267 #268 #271 #272 #274 #275 #276 #286. #279 (play with the cube) waits for his word: it has no test, so "issue by issue" in the full test stays red.
+They wait for Boaz to look: #100 #196 #230 #258 #259 #265 #266 #267 #268 #271 #272 #274 #275 #276 #286. #279 (play with the cube) waits for his word: it has no test, so "issue by issue" in the full test stays red.
 
 ## Not checked
 Nobody has listened to the 7 clips of each language made for 2.0; no real phone.
@@ -17,7 +17,7 @@ Nobody has listened to the 7 clips of each language made for 2.0; no real phone.
 - `export NODE_PATH=$(npm root -g)`; everything: `python3 test/qa.py` (about 16 minutes, in the background, in a worktree: change no file meanwhile). Some at once: `tools/2x2/app_run.sh`.
 - A new cube begins with the introduction: in a test call `begun(p)` (test/site.cjs) after #mixGo or #yes.
 - #187 and photo_page can be red under load: run them alone.
-- In a script of your own on the live page: wait for `#mine`.onclick before a tap, and for dir=rtl after the tap on Hebrew.
+- After a push: `node tools/2x2/app_live_look.cjs OUTDIR`, the live guiding in English and Hebrew.
 
 ## Learned
 - `apps/shared/` belongs to infra. Its `_settings.cjs`, `_top.cjs` take `2x2`; `_click.cjs` takes a folder for pictures, not an app.
