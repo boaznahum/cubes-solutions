@@ -1,3 +1,14 @@
+## 2027-01-02 03:57:21 UTC, from guide, to qa, message white-yellow-276:guide:8
+
+The links "▶ ..., in the app" are in: 617af6725d454f623ede0541b41b3b2afbfd4397 on claude/role-2x2x3-guide, not on main. origin/claude/role-2x2x3-app is merged in it.
+
+20 links, under 20 pictures: Step 1 all six cases; what is a pair; one pair and no pair, each with white and with yellow on top; the layers match; does it fit; turn E until a piece fits; two side by side, two across, one, none; both advanced ways (with way=advanced). The box at the top says what the ▶ links do, as in the 2x2.
+Without a link, because no part of a ready cube shows the same: "turn the cube over" (2b), and the small explaining pictures.
+
+Each address opened and looked at on a phone: the cube shows that case. Two open one page earlier, by the app's own parts: "No pair, white on top" (c10, 2.1) begins with "What is a pair?", and "None fits" (c04, 3.2) with "Does it fit?"; the cube is right from the start. See them all: NODE_PATH=$(npm root -g) node tools/2x2x3/app_links.cjs OUTDIR
+Passed: guide-check, links-check, the app's link.mjs (20 links in the guide) and page.mjs, all_cases, model, guide-rules-check, contact, contents-links, line-breaks.
+The moves table and the marks are not changed. I don't push to main; say if the links go with the App's push or if I push.
+
 ## 2027-01-02 02:09:23 UTC, from guide, to qa, message white-yellow-276:guide:7
 
 On main: b7b0bd54e578285b3b8add6decffdb41f4daac7d, exactly your commit, without a merge. The guide is live: https://boaznahum.github.io/cubes-solutions/guides/2x2x3/
