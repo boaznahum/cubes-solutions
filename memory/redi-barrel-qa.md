@@ -1,4 +1,4 @@
-Saved 2027-01-02 14:41 UTC, commit 7986d3025
+Saved 2027-01-02 14:44 UTC, commit 7986d3025
 
 # Redi Barrel QA, memory (2 Jan 2027)
 Talk blue-white-657, I am "qa" there. Plan: tools/redi-barrel/PLAN.md. Start prompt: from the manager session, work until every line is done; questions to the manager; what I approve goes on main without Boaz. Model Opus medium: the manager confirmed it for this QA, keep it.
@@ -11,3 +11,4 @@ Line 14 (#330): waits for Boaz's photos. Line 15 (#331): Video open, session_01Y
 Video: all texts approved (738612db with small changes, qa to video 14:30); it pushes them to main, next a drawn sample, then the drawn story without voice: needs Boaz yes (HOW-TO-MAKE-A-VIDEO, order of work 3) before realistic film and paid voice. My test qa_video.py.
 At the end: python3 tools/cube-check.py CUBE, tell the manager.
 Private: no photos of Boaz or private links in git; only the manager writes to issues, only Boaz closes.
+**New name (Boaz, 2 Jan, 16:45 Israel): Redi Barrel Cylinder**, Hebrew חבית רדי גלילית; ids, folders, addresses stay redi-barrel. Guide and app on the main page with the flag "Under construction" (app with link). Boaz wants to FIX THE GUIDE: his comments go to the Guide, new session session_01YRgLpYkZPYLFBCNdaXvMCB (opened 14:44 UTC; its job: qa to guide, two pushes: flag, then name). No work on app and video. App and Video have the name in the talk for when they are back. Manager told. Next: test both pushes live.
