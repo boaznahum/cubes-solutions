@@ -160,6 +160,15 @@ out=$(cd "$tmp/short" && CLAUDE_CODE_REMOTE_SESSION_ID=session_Sapp CLAUDE_PROJE
 has "take: it says that main is in it" "The newest main is in it" "$out"
 [ "$(cat "$tmp/short/new.txt" 2>/dev/null)$(cat "$tmp/short/app.txt" 2>/dev/null)" = 4app ] && ok "take: both are there" || bad "take: main or the work is missing: $out"
 
+# the issues of a role: one line each, and the look is remembered only when GitHub answered
+mkdir -p "$tmp/gh" "$tmp/qa/tools" "$tmp/app/tools"; cp "$here/issues.py" "$tmp/qa/tools/"; cp "$here/issues.py" "$tmp/app/tools/"
+printf '#!/bin/sh\ncase "$2" in *state=open*) echo '"'"'[{"number":7,"title":"seven","state":"open","body":"","updated_at":"2099-01-01T00:00:00Z","labels":[{"name":"x-app"},{"name":"todo"}]},{"number":8,"title":"eight","state":"open","body":"","updated_at":"2020-01-01T00:00:00Z","labels":[{"name":"x-guide"},{"name":"todo"}]}]'"'"' ;; *) echo "[]" ;; esac\n' > "$tmp/gh/gh"; chmod +x "$tmp/gh/gh"
+look() { as "$1" env PATH="$tmp/gh:$PATH" bash "$here/role.sh" issues; }
+first=$(look qa); has "issues: the QA sees all jobs" "#8 guide: eight" "$first"; has "issues: the first look" "the first look" "$first"
+second=$(look qa); has "issues: changed since the look" "* #7" "$second"; hasnt "issues: the old one isn't marked" "* #8" "$second"
+hasnt "issues: the app sees only its own" "eight" "$(look app)"
+before=$(inbox looks/x-qa.md); printf '#!/bin/sh\nexit 1\n' > "$tmp/gh/gh"; has "issues: no answer is said" "nothing is noted as seen" "$(look qa 2>/dev/null)"; [ "$before" = "$(inbox looks/x-qa.md)" ] && ok "issues: and not noted as seen" || bad "issues: noted as seen without an answer"
+
 # a session that looks for the first time gets the newest first, at most 2,000 characters, not the whole history
 look() { rm -rf "$tmp/new"; git clone -q "$tmp/origin.git" "$tmp/new"; again; }
 again() { (cd "$tmp/new" && CLAUDE_CODE_REMOTE_SESSION_ID=session_Sguide CLAUDE_PROJECT_DIR="$tmp/new" bash "$here/role.sh" news); }
