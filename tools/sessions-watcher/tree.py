@@ -55,7 +55,7 @@ def shown(name):
 
 
 def open_(role):
-    return bool(role.get("session", "").strip())
+    return bool(role.get("session", "").strip()) or role.get("state", "").startswith("working")      # a computer at home has no number there
 
 
 def got_since(name, start):
