@@ -1,6 +1,6 @@
 # 2x2x3 Tower Cube: Beginner's Method
 
-Page (when it is published): https://boaznahum.github.io/cubes-solutions/guides/2x2x3/
+Page: https://boaznahum.github.io/cubes-solutions/guides/2x2x3/
 
 A 2x2 tower, three layers high: 8 corners, 4 middle pieces, no centres. The layers (`U`, `E`, `D`) turn by quarter turns, the sides (`R2`, `L2`, `F2`, `B2`) only by half turns. 241,920 positions.
 

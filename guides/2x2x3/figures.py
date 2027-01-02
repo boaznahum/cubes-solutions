@@ -386,7 +386,7 @@ def fig_step1():
     chain("two-4", "Two whites on top, across from each other, and two at the bottom, across too, but not below the whites on top. D brings each below a white. After R2 two "
           "are side by side, on top and at the bottom", "across, and below too", "then two are side by side", find(need(across, {FL, BR}, across), WHITE_TOP, ANY), ["D", "R2"],
           [dict(cyan=top("FR", "BL"), pink=low("FL", "BR"), note=["Top: across", "Below: across, but not", "below the whites"]),
-           dict(cyan=top("FR", "BL"), pink=low("FR", "BL"), note=["Each white is", "below a white"]), dict(note=["Side by side,", "on top and below"])], s=36, wide=34, cheat=1, **kw)
+           dict(cyan=top("FR", "BL"), pink=low("FR", "BL"), note=["Each white is", "below a white"]), dict(pink=top("BR"), cyan=low("BR"), note=["Side by side,", "on top and below"])], s=36, wide=34, cheat=1, **kw)
     st = find(lambda s: ups(s) == {FL, BL, BR} and downs(M.Solver(M.run("D", s.st))) == {FL}, WHITE_TOP, ANY)
     chain("three", "Three whites on top, yellow at the front right. D brings the white at the bottom to the front left. After R2 D R2 all four are on top", "three whites on top",
           "then white is done", st, ["D", M.WHITE_LAST],

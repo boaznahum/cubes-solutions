@@ -107,6 +107,10 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <polygon points="465.5,161.1 462.8,165.7 462.8,191.2 465.5,192.7 487.5,179.9 490.2,175.3 490.2,149.8 487.5,148.3" fill="#c9c7c0" class="ln" stroke-width="1"/>
 <polygon points="494.9,178.1 492.3,182.7 492.3,208.2 494.9,209.7 517.0,196.9 519.6,192.3 519.6,166.8 517.0,165.3" fill="#c9c7c0" class="ln" stroke-width="1"/>
 <polygon points="465.5,195.1 462.8,199.7 462.8,225.2 465.5,226.7 487.5,213.9 490.2,209.3 490.2,183.8 487.5,182.3" fill="#c9c7c0" class="ln" stroke-width="1"/>
+<polygon points="493.9,280.5 488.6,280.5 468.6,268.9 468.6,265.9 488.6,254.3 493.9,254.3 513.9,265.9 513.9,268.9" fill="none" stroke="#1f1f1c" stroke-width="5.6" stroke-linejoin="round"/>
+<polygon points="493.9,280.5 488.6,280.5 468.6,268.9 468.6,265.9 488.6,254.3 493.9,254.3 513.9,265.9 513.9,268.9" fill="none" stroke="#19c8f5" stroke-width="3.1" stroke-linejoin="round"/>
+<polygon points="493.9,107.1 488.6,107.1 468.6,95.5 468.6,92.5 488.6,80.9 493.9,80.9 513.9,92.5 513.9,95.5" fill="none" stroke="#1f1f1c" stroke-width="5.6" stroke-linejoin="round"/>
+<polygon points="493.9,107.1 488.6,107.1 468.6,95.5 468.6,92.5 488.6,80.9 493.9,80.9 513.9,92.5 513.9,95.5" fill="none" stroke="#ff2bd1" stroke-width="3.1" stroke-linejoin="round"/>
 <text x="411" y="225" font-size="13" class="muted" text-anchor="middle">front</text>
 <text x="462" y="327" font-size="14.5" font-weight="600" class="ink" text-anchor="middle">Side by side,</text>
 <text x="462" y="347" font-size="14.5" class="ink" text-anchor="middle">on top and below</text></svg>

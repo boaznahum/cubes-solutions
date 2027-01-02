@@ -861,6 +861,32 @@ def step3_seqs():
 
 STEP3 = [(name, wide(seq)) for name, seq in step3_seqs()]
 
+
+def times_twist():
+    """{face: how many times to do the twist (step 5) until the white that the top front right corner has on that face is
+    on top}. The cube is held turned over, white on top (#285)."""
+    seq, slot, out = dict(STEP3)["twist a white corner"], (2, 2, 2), {}
+    for n in range(3):
+        st = run(" ".join([invert(seq)] * n), run("z2"))         # n times back from the finished corner
+        face = next(f for f in "URF" if FACE_OF[STICKERS[st[SIDX[(slot, NORMAL[f])]]][1]] == "D")
+        for done in range(n):                                    # and not before
+            assert facelet_at(run(" ".join([seq] * done), st), slot, "U") != "D"
+        assert facelet_at(run(" ".join([seq] * n), st), slot, "U") == "D"
+        out[face] = n
+    return out
+
+
+def facelet_at(st, slot, face):
+    """The colour (its home face) that the piece at this place shows on this side."""
+    return FACE_OF[STICKERS[st[SIDX[(slot, NORMAL[face])]]][1]]
+
+
+def check_times():
+    """The numbers in the picture times-twist (#285)."""
+    assert sorted(times_twist().items()) == [("F", 2), ("R", 1), ("U", 0)], times_twist()
+    print("ok  step 5: how often to twist a white corner: white on top 0, on the right 1, in front 2")
+
+
 # Step 4. A long tile left of the centre of its face (seen straight on, yellow on top) is
 # always left of centre, on whatever face it is; the same for right. Each sequence swaps two
 # tiles on one side of centre and keeps the 3x3 solved; small pieces may move.
@@ -2559,6 +2585,7 @@ if __name__ == "__main__":
     check_step2_blocked()
     check_step2_more()
     check_step3()
+    check_times()
     check_step4()
     check_step4_first()
     check_step5a()
