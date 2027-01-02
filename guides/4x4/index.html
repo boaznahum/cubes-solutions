@@ -22,18 +22,27 @@
   <ol class="toc">
     <li><a href="#pieces">The pieces</a></li>
     <li><a href="#notation">Notation</a></li>
-    <li><a href="#story">The story</a>
+    <li><a href="#story">The story</a></li>
+    <li><a href="#centres">Step 1: centres</a></li>
+    <li><a href="#pairs">Step 2: edge pairs</a></li>
+    <li><a href="#like-3x3">Step 3: like a 3x3</a></li>
+    <li><a href="#flipped-pair">Special case A: one pair is flipped</a>
       <ol>
-        <li><a href="#story-steps">The steps</a></li>
-        <li><a href="#story-flipped">Special case A: one pair is flipped</a></li>
-        <li><a href="#story-swap">Special case B: two corners to swap</a></li>
-        <li><a href="#story-why">Why this way</a></li>
+        <li><a href="#flipped-see">How to see it</a></li>
+        <li><a href="#flipped-do">What to do</a></li>
+        <li><a href="#flipped-advanced">Advanced: keep everything</a></li>
+      </ol></li>
+    <li><a href="#corner-swap">Special case B: two corners to swap</a>
+      <ol>
+        <li><a href="#swap-see">How to see it</a></li>
+        <li><a href="#swap-do">What to do</a></li>
       </ol></li>
     <li><a href="#sources">Sources</a></li>
   </ol>
   </nav>
 
   <h2 id="pieces">The pieces</h2>
+  <!-- picture pieces: one cube three times, the centre pieces, the edge pairs, the corners in colour, the rest grey -->
   <ul>
     <li><strong>24 centre pieces,</strong> four of each colour. None of them is fixed, so the cube doesn't tell you which colour belongs on which side.</li>
     <li><strong>24 edge pieces.</strong> Two with the same two colours are a <strong>pair</strong>. Joined, they work as one edge of a 3x3.</li>
@@ -46,59 +55,126 @@
   <table>
     <tr><th>Move</th><th>What you do</th></tr>
     <tr><td><code>r</code></td><td>Turn only the layer next to the right one, alone, the same way as <code>R</code>. The same for <code>l</code>, <code>u</code>, <code>d</code>, <code>f</code> and <code>b</code></td></tr>
-    <tr><td><code>Uw</code></td><td>Turn two layers together: the top one and the one next to it</td></tr>
+    <tr><td><code>Uw</code></td><td>Turn two layers together: the top one and the one next to it. <code>Rw</code> is the same on the right</td></tr>
     <tr><td><code>'</code> and <code>2</code></td><td>As always: <code>r'</code> is the other way, <code>r2</code> is a half turn</td></tr>
   </table>
-  <p>Many other pages write <code>r</code> for two layers together. Here it is always one.</p>
+  <!-- picture notation: R, r and Rw side by side, then Uw: the turning layers in colour, an arrow -->
+  <p><strong>A small letter is one layer, a letter with <code>w</code> is two.</strong> Many other pages write <code>r</code> for two layers together. Here it is always one.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="story">The story</h2>
-  <h3 id="story-steps">The steps</h3>
+  <!-- picture story: mixed, centres, pairs, solved -->
   <ol>
-    <li><strong>Centres.</strong> You start from any mixed cube. Goal: the four centre pieces of each side have one colour, and the six colours are in the right order. At first you move whole rows, because nothing can break yet. For the last ones, one sequence moves three centre pieces and nothing else. <a href="../big-cubes/#centres">How to do the centres</a>
-      <br><strong>Check the order before you go on:</strong> yellow is opposite white, blue opposite green, red opposite orange. With yellow up and blue in front, red is on the right. A mistake here shows at the white corners: some of them fit nowhere.</li>
-    <li><strong>Edge pairs.</strong> The centres are done. Goal: all 12 pairs are joined. One sequence does it: slice, flip, slice back. The centres are whole again after it. <a href="../big-cubes/#edges">How to join a pair</a>, and <a href="../big-cubes/#last-edges">the last two</a></li>
-    <li><strong>Like a 3x3.</strong> A pair is now one edge, and four centre pieces are one centre. Goal: the whole cube is solved. Turn only the outer layers, and follow the <a href="../beginner-3x3/#cross">3x3 guide</a> from its first step to its last.
-      <br><strong>Two special cases can come up on the way:</strong> one of them, both, or none. You made no mistake: a 4x4 can do this, a 3x3 can't.
-      <ul>
-        <li><strong><a href="#story-flipped">Special case A</a>:</strong> one pair is flipped. You see it at the <a href="../beginner-3x3/#yellow-cross-4a-yellow-up-on">yellow cross</a> of the 3x3 guide.</li>
-        <li><strong><a href="#story-swap">Special case B</a>:</strong> two corners to swap. You see it when the <a href="../beginner-3x3/#corner-places">yellow corners go to their places</a>.</li>
-      </ul></li>
+    <li><strong><a href="#centres">Centres.</a></strong> From any mixed cube to six whole centres. The edges are still mixed, so there is little to protect.</li>
+    <li><strong><a href="#pairs">Edge pairs.</a></strong> From whole centres to 12 joined pairs. The sequence leaves the centres whole.</li>
+    <li><strong><a href="#like-3x3">Like a 3x3.</a></strong> From here only the outer layers turn. They can't break a centre or a pair, so all that you know from the 3x3 works, up to the solved cube.</li>
   </ol>
+  <p><strong>Two special cases can come up in step 3:</strong> <a href="#flipped-pair">one pair is flipped</a>, or there are <a href="#corner-swap">two corners to swap</a>. You can meet one of them, both, or none. Each has one short sequence. After it you do a part of the cube again, but there is little to remember.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
-  <h3 id="story-flipped">Special case A: one pair is flipped</h3>
-  <p><strong>Where to look:</strong> in the 3x3 guide, step 4a, "Yellow up on the edges". Count the yellow pairs that face up at the top.</p>
+  <h2 id="centres">Step 1: centres</h2>
+  <p><strong>Goal: the four centre pieces of each side have one colour, and the six colours are in the right order.</strong> Starts from any mixed cube.</p>
+  <p><strong>Matters:</strong> the centre pieces.<br><strong>Doesn't matter:</strong> all edges and corners.</p>
+  <!-- picture centres-goal: all six centres in colour, the rest grey, the hidden faces beside the cube -->
+  <p><strong>The order of the colours:</strong> white is opposite yellow, blue opposite green, red opposite orange. With yellow on top and blue in front, red is on the right. So do white first, then yellow on the opposite side. Then hold yellow on top and go round: blue, red, green. Orange is then done too.</p>
+  <p>Hold the side that you work on in front. The pieces come from the bottom.</p>
+  <ul>
+    <li><strong>At first, a whole row:</strong> <code>l' F2 l</code>. The row at the bottom in the layer <code>l</code> and the upright row in front in the layer <code>r</code> change places. It breaks edges, so use it only in this step.</li>
+    <li><strong>Later, one piece:</strong> <code>l' F r F' l F r' F'</code>. The piece at the front left of the bottom centre goes to the upper left of the front centre. Three centre pieces move, and nothing else.</li>
+  </ul>
+  <!-- picture centres-one: before and after, the three pieces with arrows, the bottom as a hidden face -->
+  <p>Every case, one turn at a time: <a href="../big-cubes/#centres"><strong>the centres, in the guide to big cubes</strong></a>.</p>
+  <p><strong>Check the order before you go on.</strong> A mistake here shows at the white corners: some of them fit nowhere.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h2 id="pairs">Step 2: edge pairs</h2>
+  <p><strong>Goal: all 12 pairs are joined.</strong> Starts from: the centres are done.</p>
+  <p><strong>Matters:</strong> the centres, and the pairs that are joined.<br><strong>Doesn't matter:</strong> the corners, and where a pair is.</p>
+  <!-- picture pairs-goal: centres and pairs in colour, corners grey -->
+  <ol>
+    <li>Hold an edge that isn't joined at the front left. Its upper piece says the two colours.</li>
+    <li>Find the other piece with these two colours. Bring it to the front right with outer turns. The front left stays.</li>
+    <li>Look at the front. Is the colour of that piece there the same as on the upper piece at the left? If not, do <code>R F' U R' F</code> first.</li>
+    <li>Slice, flip, slice back: <code>d R F' U R' F d'</code>. The pair at the front left is joined.</li>
+  </ol>
+  <!-- picture pairs-join: before and after, the two pieces that change places outlined -->
+  <p>The last two pairs need nothing new: one at the front left, one at the front right, and the same sequence joins both.</p>
+  <p>Every case, one turn at a time: <a href="../big-cubes/#edges"><strong>the edges</strong></a> and <a href="../big-cubes/#last-edges"><strong>the last edges</strong></a>, in the guide to big cubes.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h2 id="like-3x3">Step 3: like a 3x3</h2>
+  <p><strong>Goal: the whole cube is solved.</strong> Starts from: centres and pairs are done.</p>
+  <p><strong>Matters:</strong> turn only the outer layers, so that centres and pairs stay whole.<br><strong>Doesn't matter:</strong> that there are four layers. A pair is now one edge, and four centre pieces are one centre.</p>
+  <!-- picture like-3x3: a 4x4 beside a 3x3 in the same state -->
+  <p>Follow the 3x3 guide from its first step to its last. At two of its steps, count first:</p>
+  <table>
+    <tr><th>In the 3x3 guide</th><th>On the 4x4</th></tr>
+    <tr><td><a href="../beginner-3x3/#cross">White cross</a>, <a href="../beginner-3x3/#corners">white corners</a>, <a href="../beginner-3x3/#middle">second layer</a></td><td>the same</td></tr>
+    <tr><td><a href="../beginner-3x3/#yellow-cross-4a-yellow-up-on">4a. Yellow up on the edges</a></td><td>count the yellow pairs that face up. One or three: <a href="#flipped-pair">special case A</a></td></tr>
+    <tr><td><a href="../beginner-3x3/#yellow-cross-4b-the-cross-s">4b. The cross's side colours</a></td><td>the same</td></tr>
+    <tr><td><a href="../beginner-3x3/#corner-places">5. Yellow corners to their places</a></td><td>count the corners in their places. Just two: <a href="#corner-swap">special case B</a></td></tr>
+    <tr><td><a href="../beginner-3x3/#twist">6. Orient the yellow corners</a></td><td>the same</td></tr>
+  </table>
+  <p><strong>If A or B comes up, you made no mistake.</strong> A 4x4 can do this, a 3x3 can't.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h2 id="flipped-pair">Special case A: one pair is flipped</h2>
+  <p><strong>Goal: the number of yellow pairs that face up is right again, as on a 3x3.</strong> Starts from: the first and the second layer are done, and you are at step 4a of the 3x3 guide.</p>
+  <p><strong>Matters:</strong> the centres.<br><strong>Doesn't matter:</strong> that four pairs come apart. You join them again.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h3 id="flipped-see">How to see it</h3>
+  <p>Look at the top. Count the yellow pairs that face up. The corners don't count.</p>
   <ul>
     <li><strong>None, two or four:</strong> as on a 3x3. Go on with the 3x3 guide.</li>
     <li><strong>One or three:</strong> this is special case A. Other pages call it "OLL parity".</li>
   </ul>
-  <p><strong>What to do:</strong> turn <code>U</code> until a pair that doesn't face up is at the top front. Then:</p>
-  <p><code>(r' U2) ×4 r'</code></p>
-  <p>It means <code>r' U2 r' U2 r' U2 r' U2 r'</code>. The centres and the corners stay. Four pairs come apart: top front, top back, bottom front and bottom back. Join them again as in step 2, and then do the 3x3 part once more from its start.</p>
-  <p><strong>Advanced: one long sequence that keeps everything.</strong> Hold the cube the same way, and do <code>r' U2 l F2 l' F2 r2 U2 r U2 r' U2 F2 r2 F2</code>. Only the top front pair turns over. Then go on with the 3x3 guide where you were.</p>
+  <!-- picture flipped-see: from above, corners grey, only the yellow of the pairs: one up, three up; beside them a 3x3: none, an L, a line, four -->
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
-  <h3 id="story-swap">Special case B: two corners to swap</h3>
-  <p><strong>Where to look:</strong> in the 3x3 guide, step 5, "yellow corners to their places". Count the yellow corners that are in their places.</p>
+  <h3 id="flipped-do">What to do</h3>
+  <ol>
+    <li>Turn <code>U</code> until a pair that doesn't face up is at the top front.</li>
+    <li>Do <code>r'</code> and <code>U2</code> four times, and <code>r'</code> once more: <code>r' U2 r' U2 r' U2 r' U2 r'</code></li>
+    <li>Four pairs are apart now: top front, top back, bottom front and bottom back. The centres and the corners have stayed. Join the four as in <a href="#pairs">step 2</a>.</li>
+    <li>Do <a href="#like-3x3">step 3</a> once more from its start.</li>
+  </ol>
+  <!-- picture flipped-do: before, the pair at the top front outlined; one picture after each r' U2; after, the four open pairs outlined; back and bottom as hidden faces -->
+  <p>After A the 3x3 part starts again, and B can still come. A doesn't come a second time.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h3 id="flipped-advanced">Advanced: keep everything</h3>
+  <p>This one is longer and has no pattern, but only the top front pair turns over. Everything else stays. Hold the cube in the same way, and do:</p>
+  <pre>r' U2 l F2 l' F2 r2 U2
+r U2 r' U2 F2 r2 F2</pre>
+  <!-- picture flipped-advanced: before and after, only that pair has turned over -->
+  <p>Then go on with step 4a of the 3x3 guide.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h2 id="corner-swap">Special case B: two corners to swap</h2>
+  <p><strong>Goal: the yellow corners can go to their places, as on a 3x3.</strong> Starts from: the yellow cross is done with its side colours, and you are at step 5 of the 3x3 guide.</p>
+  <p><strong>Matters:</strong> everything below the last layer, the yellow one, stays done.<br><strong>Doesn't matter:</strong> the side colours of the cross. You do them once more.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h3 id="swap-see">How to see it</h3>
+  <p>Count the yellow corners that are in their places. A corner may be turned the wrong way, it still counts.</p>
   <ul>
     <li><strong>One or all four:</strong> as on a 3x3. Go on with the 3x3 guide.</li>
-    <li><strong>None:</strong> do that step's sequence, <code>U R U' L' U R' U' L</code>, once or twice, until one or two are in their places.</li>
+    <li><strong>None:</strong> do <code>U R U' L' U R' U' L</code> once or twice, until one or two are in their places. Hold the cube the same way both times.</li>
     <li><strong>Just two:</strong> this is special case B. Other pages call it "PLL parity".</li>
   </ul>
-  <p><strong>What to do:</strong> keep yellow on top. Any side can be in front. Then:</p>
-  <p><code>r2 U2 r2 Uw2 r2 Uw2 U2</code></p>
-  <p>Only half turns, so there is no direction to remember. It swaps the top front pair with the top back pair, and nothing else. Now go back to step 4b of the 3x3 guide, <a href="../beginner-3x3/#yellow-cross-4b-the-cross-s">the cross's side colours</a>, and go on from there. This time the corners come right. Everything below the last layer, the yellow one, stays done.</p>
-  <p>If you solve the last layer in another way, you may see two opposite pairs swapped and the corners right. The same sequence solves that at once.</p>
+  <!-- picture swap-see: from above with the sides folded out, the cross quiet in colour, two corners in place, side by side and diagonal, arrows on the two others; beside them a 3x3 with one in its place -->
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
-  <h3 id="story-why">Why this way</h3>
-  <ul>
-    <li><strong>Centres first:</strong> while the edges are still mixed, there is little to protect, so the centres are easy.</li>
-    <li><strong>Then the pairs:</strong> their sequence leaves the centres whole.</li>
-    <li><strong>Then only outer layers:</strong> they can't break a centre or a pair. So all that you know from the 3x3 works.</li>
-    <li><strong>Short sequences for A and B:</strong> you do a part of the cube again, but each is easy to remember.</li>
-  </ul>
+  <h3 id="swap-do">What to do</h3>
+  <ol>
+    <li>Keep yellow on top. Any side can be in front.</li>
+    <li>Do <code>r2 U2 r2 Uw2 r2 Uw2 U2</code>. Only half turns, so there is no direction to remember. The top front pair and the top back pair change places, and nothing else.</li>
+    <li>Go back to step 4b of the 3x3 guide, <a href="../beginner-3x3/#yellow-cross-4b-the-cross-s">the cross's side colours</a>, and go on from there. This time the corners come right.</li>
+  </ol>
+  <!-- picture swap-do: before and after, the two pairs with arrows, the back as a hidden face; one picture after each turn; then the cross to do again, all below it done -->
+  <p>If you solve the last layer in another way, you may see two opposite pairs swapped and the corners right. The same sequence solves that at once.</p>
+  <!-- picture swap-pairs, small: two opposite pairs swapped, the corners right -->
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h2 id="sources">Sources</h2>

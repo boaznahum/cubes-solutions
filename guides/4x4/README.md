@@ -46,24 +46,26 @@ A never came a second time on the same cube, and B neither.
 
 ## The pictures, before they are drawn
 
+Read by the QA on 2 January 2027. The place of each one is marked in `index.html`: `<!-- picture NAME: ... -->`.
+
 Realistic, with the cube of `big-cubes`, from the front and right, "Figure N" under each. Grey: doesn't matter. On a phone one below the other.
 
 | Where | Picture |
 | --- | --- |
 | Top of the page | photo of Boaz's solved cube (5029: red, blue, yellow), background removed |
 | The pieces | one cube, three times: the centre pieces, the edge pairs, the corners in colour, the rest grey |
-| Notation | `r` beside `R`, and `Uw`: the turning layers in colour, with an arrow |
+| Notation | `R`, `r` and `Rw` side by side: the outer layer, the one next to it alone, both. Then `Uw`. The turning layers in colour, with an arrow |
 | The story | the goals in a row: mixed, centres, pairs, solved |
 | Step 1, centres | goal: all six centres, the rest grey, with the hidden faces beside the cube so that the order of all six colours is seen |
-| | a row: before → after `l' F2 l` |
-| | the commutator: the three pieces with arrows, before → after |
+| | one row: the three pieces of the commutator with arrows, before → after. The turns in between are on the page of `big-cubes` |
 | Step 2, pairs | goal: centres and pairs, corners grey |
-| | slice, flip, slice back: the two pieces at front left and front right, one picture after each part (`d`, `R F' U R' F`, `d'`) |
+| | one row: slice, flip, slice back, before → after. The turns in between are on the page of `big-cubes` |
 | Step 3 | a 4x4 beside a 3x3 in the same state: a pair is one edge, four centre pieces are one centre |
-| Case A, how to see it | the top from above: one yellow pair up, and three. Beside them what a 3x3 shows: none, two in an L, two in a line, four |
+| Case A, how to see it | the top from above, corners grey, only the yellow of the pairs: one up, and three. Beside them what a 3x3 shows: none, two in an L, two in a line, four |
 | Case A, short | before: the pair at the top front, outlined → after: the four open pairs outlined, with the hidden faces at the back and the bottom. Between them one picture after each `r' U2` |
 | Case A, long | before → after: only that pair has turned over |
-| Case B, how to see it | the top from above with the sides folded out: two corners in their places, side by side and diagonal, arrows on the two to swap. Beside them a 3x3: one in its place |
+| Case B, how to see it | the top from above with the sides folded out: the cross in colour and quiet; two corners in their places, side by side and diagonal, arrows only on the two to swap. Beside them a 3x3: one in its place |
 | Case B | before → after: the top front and the top back pair, arrows both ways, the back as a hidden face. One picture after each of the 7 turns |
 | | then: the cross with its side colours to do again, and below it everything done |
+| | small, beside its sentence: two opposite pairs swapped, the corners right |
 | Cheat sheets | one each for: a row, the commutator, the pair sequence, A, B, and the six steps of the 3x3 |

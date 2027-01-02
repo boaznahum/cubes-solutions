@@ -130,7 +130,7 @@ def case_b():
 def page_sequences():
     """Every sequence of two moves or more that stands on the page, written out."""
     html = open(os.path.join(HERE, 'index.html'), encoding='utf-8').read()
-    for code in re.findall(r'<code>(.*?)</code>', html):
+    for _, code in re.findall(r'<(code|pre)>(.*?)</\1>', html, re.S):
         moves = flat(re.sub(r'\) ?×(\d+)', r')x\1', code.replace('&#39;', "'").replace('’', "'")))
         if len(moves) > 1: yield code, moves
 
