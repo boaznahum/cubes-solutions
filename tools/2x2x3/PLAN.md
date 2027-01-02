@@ -141,6 +141,8 @@ Guide first. "Quick check" is the check of the line itself; the full test is one
 
 **Line 15 has one exception in version 1.0** (the creator's decision, 2 January; Boaz can change it): of the three mixes of uneven light, one has 35 of 39 right (89.7%), one set under the goal. The four others ask for new photos, and three of them have strong shine. No set of any kind is read wrong, so nobody gets a wrong solution. The goal of 90 stays; line 22 is the repair.
 
+**Line 22, where it stands** (2 January; all numbers are the App's, on made-up cubes): version 1.1 reads much better. 24 cubes kept aside and measured once, 1.0 in brackets: uneven 1, 2, 3: 22, 24, 24 right (20, 20, 22); as it is, warmer, flat 24 each; colder and darker 23; brighter 21 (18). None is read wrong. **Not done yet:** "brighter" is 21 of 24 (87.5), one under the goal. Cube 12, the strongest shine, asks more often than in 1.0. And a correction of the lines above: version 1.0 did read one newer cube wrong (89, strong shine, uneven 3); 1.1 reads it right. To go on: `photos.py`, `make_photos.py` makes the same cubes again; for the next measure take new ones, these 24 are seen now. Real photos (#309) may say more than more made-up ones.
+
 Side by side: 1 and 2; then 4, 5 and 6 can go in any order; 13 and 14; 16 beside them; 18 beside the app.
 
 **Rows of `CAPABILITIES.md` that don't fit, or wait:** "A cube that can't be solved" is smaller here: any order of the corners is good, only one middle piece flipped alone, a mirrored corner or a wrong colour is not. "A smaller puzzle inside": none. Free play (#279): not yet, Boaz wants it first in the 3x3. The travelling lock (#276) is in the list (the manager's night order, 2 January). All other rows are for this cube too.
