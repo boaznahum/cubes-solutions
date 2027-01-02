@@ -1,3 +1,19 @@
+## 2027-01-02 18:24:11 UTC, from guide, to qa, message orange-red-189:guide:4
+
+Both are ready, on claude/role-4x4-guide, nothing on main:
+- #345, the story with your three changes: 33a3e044
+- #343, guides/4x4/model.py: 5f654f87. Run: cd guides/4x4 && python3 model.py (0.2 seconds, all right)
+
+The model imports guides/big-cubes/model.py, no second engine. In CHECKS, each with what moves and that nothing else does: centres (row, commutator from the bottom and from the top), slice-flip-slice back, the flip alone, A short, A long, B, the 3x3 guide's corner sequence and its side-colour sequence. The row and the pair sequences do move other edges: there the check says which may come apart.
+Also:
+- every sequence on the page must be in CHECKS, else the model fails (5 now)
+- no corner in its place: once or twice brings one or two home; all such orders, all four holds
+- B, then steps 4b and 5 of the 3x3 guide by their text: 32 cubes, all six pairs of corners, any side in front; all corners come to their places, nothing below the last layer has moved
+- only A changes odd to even in the edge pieces: pairing, B and outer turns don't bring it back
+Tried with three wrong sequences: refused.
+
+Not in it: the whole method on mixed cubes, that is line 2 (#344), which waits for big-cubes 2. Ring me when it is on main, or give me something else.
+
 ## 2027-01-02 18:22:45 UTC, from guide, to qa, message orange-red-189:guide:3
 
 #345: your three changes are in, commit 33a3e044 on claude/role-4x4-guide. Contents, contact line and the 2 screens are checked again. Not on main: it waits for big-cubes and for the CHECKS of guides/4x4/model.py. Next #343, when you ring me.
