@@ -98,8 +98,6 @@ Q-f913. *Task.* **[3x3 app]** (2 January, 13:38) Play with the cube is live, 1.5
 
 Q-0b55. *Task.* **[Bicube video]** (2 January, 13:49) The Bicube is finished. Nine films with the realistic cube, English and Hebrew voice, are in Drive: https://drive.google.com/drive/folders/1h9wWCPcJHPRVMtOGlu5rplIfNhP6dQ7V . Watch and listen; nobody has yet. Your yes, and they go to "For YouTube" for your upload.
 
-Q-dc04. *Question.* **[2x2x3 video]** (2 January, 14:33) The films with both voices are in Drive, "2x2x3/For YouTube". In two of them ("2 Step 1, white on top", "0 The full video") the first English word of step 1 has a tiny click; repaired ones are ready on your computer. May they replace the old two? The old ones go to the Drive trash. My advice: yes.
-
 Q-5856. *Question.* **[Redi Barrel]** (2 January, 14:58) Your photos show only the solved puzzle, no algorithm. The plan uses your own notes, the document "Redi Cube" in your Drive, beside the folder "Cylinder". Is that the algorithm you meant? The team goes on with it meanwhile.
 
 Q-011b. *Task.* **[Redi Barrel]** (2 January, 14:58) Photos of your barrel, when you have time: daylight, no flash, original files, in the same Drive folder. 1. One corner half turned. 2. The barrel scrambled: both ends and four sides. 3. The second end, solved, whole in the picture. Only the app's photo reading waits for them.
@@ -109,6 +107,12 @@ Q-0586. *Task.* **[2x2x3]** (2 January, 14:59) The 2x2x3 is finished: guide, app
 Q-2cce. *Task.* **[3x3]** (2 January, 15:43) The 3x3 is finished. Look at the numbers picture, https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/#corner-places , and in app 1.55 at the lock and the tick that stay on their piece while the cube turns: https://boaznahum.github.io/cubes-solutions/apps/beginner-3x3/#ready=c07&step=6.1
 
 Q-018d. *Task.* **[Polaris app]** (2 January, 16:49) The Polaris is finished. Try 2.9 on your phone: open "Turn it", leave it, go to another app, come back: are all pictures there? https://boaznahum.github.io/cubes-solutions/apps/polaris-cube/
+
+Q-2a7f. *Task.* **[4x4]** (2 January, 20:33) Later, for the app: six photos of your mixed 4x4, one of each side, in the Drive folder 4x4. Nice to have: one with a layer half turned. Not urgent, the app starts after the guide.
+
+Q-028a. *Money.* **[Redi Barrel]** (2 January, 21:33) The app's voice, English and Hebrew: 16,919 characters. January so far about 227,700 of 1,000,000 free: nothing to pay.
+
+Q-7bc0. *Notification.* **[Big cubes]** (2 January, 21:33) The guide is live. The inside of a turning layer, and the shape of the 5x5 and bigger, are guesses: your photos show only a solved 4x4. https://boaznahum.github.io/cubes-solutions/guides/big-cubes/
 
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 

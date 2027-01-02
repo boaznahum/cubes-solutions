@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4x4 Cheat Sheet (black and white)</title>
+<!-- Made by tools/4x4/bw_sheet.py: change cheat-sheet.html, not this page. -->
+<meta name="description" content="The 4x4 on one page, for a black-and-white printer (letters for colours): centres, edge pairs, like a 3x3, and the two special cases, every sequence with its picture.">
+<link rel="canonical" href="https://boaznahum.github.io/cubes-solutions/guides/4x4/cheat-sheet-bw.html">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css?v=1229d">
+<style>
+  .sheet section { border-top: 2px solid var(--line); margin-top: 14px; padding-top: 6px; line-height: 1.45; }
+  .sheet h2 { margin: 0 0 2px; padding: 0; border: 0; font-size: 1.1rem; }
+  .sheet section > p { margin: 2px 0; }
+  .sheet .row { display: flex; flex-wrap: wrap; justify-content: space-around; align-items: flex-end; gap: 12px 10px; margin-top: 8px; }
+  .sheet figure { margin: 0; text-align: center; font-size: .9rem; line-height: 1.3; }
+  .sheet figure p { margin: 0; }
+  .sheet figure code { font-weight: 700; white-space: nowrap; }
+  .sheet img { display: block; width: auto; height: 190px; max-width: 100%; margin: 4px auto; }
+  .sheet .side > p { flex: 1 1 260px; margin: 0; align-self: center; }
+  @media (min-width: 700px), print { .sheet .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; } }
+  .sheet .like { margin: 4px 0 0; padding-left: 1.2em; }
+  .sheet .adv { border-left: 3px solid var(--line); padding-left: 8px; }
+  .sheet .logo { height: 30px; margin: 4px 0 0; }
+  @media print {
+    .sheet section { margin-top: 2mm; padding-top: 1mm; break-inside: avoid; }
+    .sheet h2 { font-size: 10.5pt; }
+    .sheet section > p, .sheet > p { font-size: 9pt; line-height: 1.3; margin: 0; }
+    .sheet .row { flex-wrap: nowrap; justify-content: space-evenly; gap: 1mm; margin-top: 1mm; }
+    .sheet .side > p { flex: 1 1 0; font-size: 9pt; line-height: 1.3; }
+    .sheet .side > .adv { flex: 0 0 auto; }
+    .sheet figure { font-size: 8.2pt; line-height: 1.25; break-inside: avoid; }
+    .sheet figure code { font-size: 9pt; padding: 0; background: none; }
+    .sheet figure img { height: 32mm; max-width: 45mm; max-height: none; margin: .5mm auto; }
+    .sheet .two { gap: 0 6mm; }
+    .sheet .two figure img { height: 34mm; }
+    .sheet figure.see img { height: 30mm; max-width: 60mm; }
+    .sheet .like li { font-size: 9pt; line-height: 1.35; }
+  }
+  .sheet h1 small { font-size: .6em; font-weight: 600; }
+  .sheet img { background: #fff; }
+  .sheet .logo { background: none; }
+  @media print { .sheet, .sheet code { color: #000; } }
+</style>
+</head>
+<body class="cheat phone-fit">
+<main class="sheet whole-moves">
+  <div class="crumb"><a href="./">← 4x4 guide</a><button type="button" class="print-btn" onclick="window.print()">Print</button><a class="print-btn" href="cheat-sheet.html">In colour</a></div>
+  <div class="title"><img class="logo" src="../assets/logo/logo-round-gray-96.png" width="30" height="30" alt=""><h1>4x4 <small>Letters are colours. Grey doesn't matter.</small></h1></div>
+  <p><code>r</code> = <strong>only</strong> the layer next to <code>R</code>, alone. The same for <code>l</code> and <code>d</code>. <code>Uw</code> = the two layers at the top. <code>y</code>, <code>z</code> = the whole cube like <code>U</code>, <code>F</code>. In the pictures: <span class="key">thick outline = the piece, dashed = where it goes.</span></p>
+
+  <div class="two">
+  <section>
+    <h2>1. Centres</h2>
+    <div class="row">
+      <figure><p>A whole row (breaks edges, and<br>a finished side at the bottom)</p><p><code>l' F2 l</code></p><img src="img/bw/cheat-row.svg?v=0102c" alt="A blue row at the bottom goes to the front"></figure>
+      <figure><p>One piece,<br>always right</p><p><code>l' F r F' l F r' F'</code></p><img src="img/bw/cheat-one.svg?v=0102c" alt="The marked piece at the bottom goes to the marked place in front"></figure>
+    </div>
+    <p>The side that you work on is in <strong>front</strong>. Turn <code>F</code> and <code>D</code> until it looks like the picture.<br><strong>Order:</strong> white, yellow opposite, then yellow on top: blue, <code>y</code>, red, <code>y</code>, green.<br><strong>No piece at the bottom?</strong> <code>z</code> until a side with one is there.<br><strong>Check:</strong> yellow on top, blue in front: red is on the right.</p>
+  </section>
+
+  <section>
+    <h2>2. Edge pairs</h2>
+    <div class="row">
+      <figure><p>Colours in front differ:<br>first turn it round</p><p><code>R F' U R' F</code></p><img src="img/bw/cheat-flip.svg?v=0102c" alt="The edge at the front right has another colour in front than the upper piece at the front left"></figure>
+      <figure><p>The same: slice, flip,<br>slice back</p><p><code>d R F' U R' F d'</code></p><img src="img/bw/cheat-pair.svg?v=0102c" alt="The marked piece goes from the front right to the front left"></figure>
+    </div>
+    <p>An open edge at the <strong>front left</strong>: its upper piece says the two colours. Bring the other piece with these colours to the <strong>front right</strong>, with outer turns.<br><strong>Last two edges:</strong> the same, both pairs are joined at once.</p>
+  </section>
+  </div>
+
+  <section>
+    <h2>3. Like a 3x3: turn only outer layers</h2>
+    <p>White cross, white corners, second layer: as on a 3x3. Then yellow on top:</p>
+    <ul class="like">
+      <li><strong>Yellow edges up:</strong> count the pairs that face up. <strong>One or three: special case A.</strong> Else <code>F U R U' R' F'</code> until the cross. Hold a line from left to right, an L on the left and the back.</li>
+      <li><strong>Side colours of the cross:</strong> swap = <code>R U R' U R U2 R' U</code>. <code>U</code> until the right pair fits. Back's pair on the left: <code>U'</code>, swap, <code>U</code>. In front: swap, <code>U'</code>, swap, <code>U</code>. Front and left swapped: swap.</li>
+      <li><strong>Corners to their places:</strong> count those that are there, turned or not. <strong>Two: special case B.</strong> Else one of them at the front right, <code>U R U' L' U R' U' L</code> once or twice. None there: the same, from any side, then count again.</li>
+      <li><strong>Turn the corners:</strong> <code>R' D' R D</code> twice or four times, until the yellow of the corner at the top front right is up. Then <code>U'</code> until the next wrong one is there. At the end <code>U</code> until all fits.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>A. One or three yellow pairs face up</h2>
+    <div class="row side">
+      <figure class="see"><p>From above. Only the pairs count</p><img src="img/bw/cheat-flipped-see.svg?v=0102c" alt="The top from above: one yellow pair faces up, or three"></figure>
+      <figure><p>Wrong pair in front</p><img src="img/bw/cheat-flipped-do.svg?v=0102c" alt="The marked pair at the top front does not face up"></figure>
+      <p><code>r' U2 r' U2 r' U2 r' U2 r'</code><br>Four pairs are apart now. Join them as in step 2, then step 3 from its start.</p>
+      <p class="adv"><strong>Advanced:</strong> longer, all stays.<br><code>r' U2 l F2 l' F2 r2 U2<br>r U2 r' U2 F2 r2 F2</code></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>B. Just two corners in their places</h2>
+    <div class="row side">
+      <figure class="see"><p>From above. They may be turned</p><img src="img/bw/cheat-swap-see.svg?v=0102c" alt="The top from above: two corners must change places, side by side or diagonal"></figure>
+      <figure><p>These two pairs swap</p><img src="img/bw/cheat-swap-do.svg?v=0102c" alt="The marked pairs at the top front and the top back change places"></figure>
+      <p>Yellow on top, any side in front:<br><code>r2 U2 r2 Uw2 r2 Uw2 U2</code><br>Then the side colours of the cross once more, and the corners.</p>
+    </div>
+  </section>
+  <p class="contact">Comments, fixes or ideas? <a href="mailto:boaznahumcubes@gmail.com">boaznahumcubes@gmail.com</a></p>
+</main>
+<script src="../assets/zoom.js" defer></script>
+<script src="../assets/logo.js" defer></script>
+</body>
+</html>

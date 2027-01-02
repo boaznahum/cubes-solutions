@@ -37,6 +37,15 @@ Fixed on 2 January 2027. **It gets shorter, never longer:** something new that a
    - [ ] guide: Boaz's own fixes; the new one, by the leaflet's method, is live (2 January, 19:30)
    - [ ] app: 1.1 live, follows the new guide (Boaz, 2 January, 18:16: "ask qa to restart app to follow the new guide"); voice, photos (#330) and free play are missing
    - [ ] videos: **suspended** (Boaz, 2 January, 16:30); not started again before his word
+9. **Big cubes: commutators and edge pairing** (Boaz, 2 January, 19:37: "create a team for communicators and edge pairing for bug cube this will be used as reference in the 4x4 and all other big cubes"; the source is his `cubesolve`, no new algorithm)
+   - [x] the plan, `tools/big-cubes/PLAN.md`, issues #335 to #342, its QA (2 January)
+   - [x] the guide, live 2 January, 20:58; its team is closed
+10. **4x4, reduction method** (the same message: "Ask the cube creator to design abd write documents for nex cube 4x4")
+   - [x] design and documents, `tools/4x4/PLAN.md` (2 January)
+   - [x] his "Short one, start 4x4" (2 January, 20:14), its issues, its QA and Guide
+   - [x] the guide, live 2 January, 21:17; its Guide is closed
+   - [ ] the app (after the guide)
+   - [ ] the videos (after the app)
 
 **Only Boaz can do these; no team waits for them, and they don't keep a cube from being finished:** upload to YouTube, try a real phone, listen, photograph a puzzle (#309), close issues. They stand in his queue, once. "Play with the cube" (#279) in the other cubes is not part of this goal before his word.
 

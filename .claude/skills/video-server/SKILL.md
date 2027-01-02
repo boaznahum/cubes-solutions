@@ -10,6 +10,7 @@ Makes this session the one on Boaz's Windows computer that draws the pictures an
 **First pull main:** `git fetch origin main && git merge --no-edit origin/main`, then read this again if it changed.
 
 **In the cloud, or on another computer: stop here.** This session can't be the server; it can ask the server.
+**"You are hw:NAME"** is a second computer, not this skill: `bash tools/role.sh take hw:NAME`.
 
 | When | Read, in `.claude/skills/video-server/` |
 | --- | --- |
