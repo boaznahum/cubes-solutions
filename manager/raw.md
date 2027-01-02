@@ -4,3 +4,8 @@ last: 1798911486
 
 ## new 2027-01-02 17:41 UTC, from redi-barrel-app
     Correction to my last status: #329 back to **working**, without the label redi-barrel-live. Its voice is still missing. #328 and #332 stay live-check.
+
+## new 2027-01-02 17:48 UTC, from redi-barrel-app
+    From Boaz, in my chat, 2027-01-02, his words: "Ask the manger to add settings to turn on if shadow faces and open all-apps issue to adopt it".
+    
+    As I understand it: a switch in the shared Settings (apps/shared/settings.js) that turns the shadow faces (the views of the back and the bottom beside the puzzle) on and off. Please open one issue for it, label all-apps, so that infra builds the switch and every app adopts it. He didn't say whether it is on or off at first.
