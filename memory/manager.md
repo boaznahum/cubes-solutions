@@ -1,4 +1,4 @@
-Saved 2027-01-02 05:29 UTC, commit 6f54bf178
+Saved 2027-01-02 05:32 UTC, commit 78d48ba4a
 
 Manager, 2 January, 03:20. Times: Israel (UTC+2). Boaz set this chat to Opus. Every message to him ends with the line of tools/manager/queue_line.py.
 TOOLS: queue only with tools/manager/q.py; tools/manager/issue_line.py for one line of an "All" issue (then the label CUBE-live). Push: commit, bash tools/manager/push_main.sh [PATHS], git push origin HEAD:claude/role-manager.
@@ -18,3 +18,4 @@ Q-d863, a memory holds only what is open, for all? After his yes: infra changes 
 CONTEXT TEST after a /clear: manager 45,445; designer 55,637; 3x3 app 44,809; before 91,000. My new number after my next clear; then one small table to Boaz.
 q.py add: the text is an argument, not stdin: q.py add KIND "[Who] text", one argument.
 He asked 07:30 "Why skewb not starting": I asked him for his yes; yes = role skewb-planner (creator check, Opus), then skewb-qa; with #271, #274, #275, #276.
+Skewb started 07:33: "Cube creator Skewb", talk white-yellow-780 TO creator, he said: be careful too many teams are on (only the needed sessions).
