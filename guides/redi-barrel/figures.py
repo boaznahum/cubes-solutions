@@ -27,6 +27,8 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 SHADES = {"red": ("#d03a4a", "#bb2638", "#7d1422"), "blue": ("#5599c9", "#3a80b2", "#235476"), "yellow": ("#fdf04a", "#f2e01a", "#a99c0a"),
           "green": ("#74c33d", "#5bab2a", "#39701a"), "grey": ("#d3d1ca", "#bfbdb5", "#8a887f")}
 LINE, PURPLE, PINK, CYAN = "#1f1f1c", "#8f35e6", "#ff2bd1", "#19c8f5"
+INK = False                                                             # True while a picture of the black-and-white sheet is drawn: letters, no colours
+INKS = {True: ("#dadada", "#cfcfcf", "#9a9a9a"), False: ("#fff", "#fff", "#9a9a9a")}       # a grey piece, a piece that matters
 VIEW = B.View(0, 32)
 R = 100                                                                 # points for one radius
 
@@ -58,6 +60,7 @@ class Fig:
     def arrow(s, pts, colour=PURPLE, width=5):
         """A line with a head at its end, on a white border."""
         (x0, y0), (x1, y1) = pts[-3], pts[-1]
+        if INK: colour = LINE
         n = math.hypot(x1 - x0, y1 - y0); u, v = (x1 - x0) / n, (y1 - y0) / n; q = width * 2.6
         head = [(x1 + u * q * .6, y1 + v * q * .6), (x1 - u * q * .7 - v * q * .8, y1 - v * q * .7 + u * q * .8), (x1 - u * q * .7 + v * q * .8, y1 - v * q * .7 - u * q * .8)]
         d = "M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in head) + "Z"
@@ -70,8 +73,9 @@ class Fig:
         xy = lambda pts: [(cx + r * (x * c + y * sn), cy - r * (y * c - x * sn)) for x, y in pts]
         for l in scene.labels:
             p = M.PIECES[l // 4] if l != B.BLACK else None
-            fill = "#17171a" if p is None else SHADES[(colour and colour(p)) or M.COLOUR[p]][l % 4]
+            fill = ("#111111" if INK else "#17171a") if p is None else SHADES[(colour and colour(p)) or M.COLOUR[p]][l % 4]
             if far and p is not None: fill = SHADES[(colour and colour(p)) or M.COLOUR[p]][B.END if l % 4 != B.WALL else B.WALL]      # flat and plain
+            if INK and p is not None: fill = INKS[bool(colour and colour(p))][l % 4]
             d = "".join("M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in xy(ring)) + "Z" for ring in scene.rings(l))
             s.p.append(f'<path d="{d}" fill="{fill}" fill-rule="evenodd"/>')
         who = lambda l: None if l in (-1, B.BLACK) else l // 4
@@ -80,8 +84,27 @@ class Fig:
             s.line(xy(pts), LINE, .6 if same else 1.7 * r / R, ' opacity=".55"' if same else "")
         for p, col in rings.items():
             for one, two, pts in scene.arcs:
-                if (who(one) == B.ID[p]) != (who(two) == B.ID[p]): s.line(xy(pts), col, 4.5 * r / R)
+                if (who(one) == B.ID[p]) != (who(two) == B.ID[p]): s.line(xy(pts), LINE if INK else col, 4.5 * r / R, ' stroke-dasharray="2 9"' if INK and col == CYAN else "")
+        return [(M.PIECES[l // 4], l % 4, [xy(g) for g in scene.rings(l)]) for l in scene.labels if l != B.BLACK and l % 4 != B.WALL]
 
+    def letters(s, seen, colour, flat=(), free=()):
+        """A letter on each piece that matters, where there is most room; the flat side of the pieces `flat` gets stripes."""
+        best = {}
+        for p, side, rings_ in seen:
+            if colour and colour(p) or p in free: continue
+            if p in flat and side == B.END:
+                d = "".join("M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in g) + "Z" for g in rings_)
+                s.p.append(f'<defs><pattern id="st" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1.6" height="6" fill="{LINE}"/></pattern></defs><path d="{d}" fill="url(#st)" fill-rule="evenodd"/>')
+            a = np.vstack([np.array(q) for q in rings_]); b = np.vstack([np.roll(np.array(q), -1, 0) for q in rings_]); d = b - a; long2 = np.maximum((d ** 2).sum(1), 1e-9)
+            for x in np.linspace(a[:, 0].min(), a[:, 0].max(), 25)[1:-1]:
+                for y in np.linspace(a[:, 1].min(), a[:, 1].max(), 25)[1:-1]:
+                    over = (a[:, 1] > y) != (b[:, 1] > y)
+                    if (x < d[over, 0] * (y - a[over, 1]) / d[over, 1] + a[over, 0]).sum() % 2:            # inside
+                        t = np.clip(((x - a[:, 0]) * d[:, 0] + (y - a[:, 1]) * d[:, 1]) / long2, 0, 1)
+                        room = np.hypot(a[:, 0] + t * d[:, 0] - x, a[:, 1] + t * d[:, 1] - y).min()
+                        if room > best.get(p, (0,))[0]: best[p] = (room, x, y)
+        for p, (room, x, y) in best.items():
+            if room > 6: s.p.append(f'<text x="{x:.1f}" y="{y + 5.5:.1f}" font-size="16" font-weight="700" fill="{LINE}" stroke="#fff" stroke-width="3" paint-order="stroke" text-anchor="middle">{M.COLOUR[p][0].upper()}</text>')
     def at(s, cx, cy, p, r=R, view=VIEW):
         x, y = view.flat(p); return cx + r * x, cy - r * y
 
@@ -104,7 +127,8 @@ class Fig:
 
     def goes(s, cx, cy, a, b, r=R, both=False):
         """The purple arrow from place a to place b, a little bent."""
-        (x0, y0), (x1, y1) = s.at(cx, cy, middle(a), r), s.at(cx, cy, middle(b), r)
+        spot = lambda w: (w[0] * .55, 1, w[2] * .55) if INK and a[0] == b[0] == "U" and len(a) == len(b) else w      # with letters: nearer to the middle
+        (x0, y0), (x1, y1) = s.at(cx, cy, spot(middle(a)), r), s.at(cx, cy, spot(middle(b)), r)
         mx, my = (x0 + x1) / 2 - (y1 - y0) * .16, (y0 + y1) / 2 + (x1 - x0) * .16
         pts = [((1 - t) ** 2 * x0 + 2 * t * (1 - t) * mx + t * t * x1, (1 - t) ** 2 * y0 + 2 * t * (1 - t) * my + t * t * y1) for t in [k / 16 for k in range(17)]]
         if both: s.arrow(pts[::-1], width=4)
@@ -118,16 +142,16 @@ class Fig:
 
 
 # ---- pictures with more than one barrel: below each other for a phone, beside each other for a computer and for paper ----
-def cell(st, title="", lines=(), only=None, pink=(), cyan=(), goes=(), turn=None, numbers="", bottom=False, view=VIEW, both=False, tick=None):
+def cell(st, title="", lines=(), only=None, pink=(), cyan=(), goes=(), turn=None, numbers="", bottom=False, view=VIEW, both=False, tick=None, flat=()):
     """only: the homes of the pieces in colour, None = all. pink, cyan: places. goes: (from, to) places."""
-    return dict(st=st, title=title, lines=lines, only=only, pink=pink, cyan=cyan, goes=goes, turn=turn, numbers=numbers, bottom=bottom, view=view, both=both, tick=tick)
+    return dict(st=st, title=title, lines=lines, only=only, pink=pink, cyan=cyan, goes=goes, turn=turn, numbers=numbers, bottom=bottom, view=view, both=both, tick=tick, flat=flat)
 
 
 def draw(f, c, cx, cy, r):
     st, only = c["st"], c["only"]
     grey = None if only is None else lambda p: None if p in only else "grey"
     rings = {M.at(st, M.place(w)): CYAN for w in c["cyan"]} | {M.at(st, M.place(w)): PINK for w in c["pink"]}
-    f.barrel(cx, cy, st, grey, r, rings, view=c["view"]); f.front(cx, cy, r, c["view"])
+    seen = f.barrel(cx, cy, st, grey, r, rings, view=c["view"]); f.front(cx, cy, r, c["view"])
     if c["bottom"]:
         y = cy + 1.58 * r; f.barrel(cx, y, st, grey, r, rings, True, "bottom"); f.text(cx, y + 1.38 * r + 14, "bottom, seen through", 13)
     if c["turn"]: f.turn(cx, cy, c["turn"], r)
@@ -135,12 +159,26 @@ def draw(f, c, cx, cy, r):
     for a, b in c["goes"]: f.goes(cx, cy, a, b, r, c["both"])
     if c["tick"]:
         x, y = f.at(cx, cy, middle(c["tick"]), r); f.line([(x - 8, y), (x - 2, y + 6), (x + 9, y - 7)], "#fff", 8); f.line([(x - 8, y), (x - 2, y + 6), (x + 9, y - 7)], "#1f1f1c", 4)
+    if INK: f.letters(seen, grey, {M.at(st, M.place(w)) for w in c["flat"]},
+                      {M.at(st, M.place(w)) for w in [{"1": "UFR", "2": "UFL", "3": "DFR", "4": "DFL"}[n] for n in c["numbers"]] + [c["tick"]] * bool(c["tick"])})
+
+
+SHEET = {"bring-1": "bring", "lift": "lift", "twist": "twist", "out": "out", **{f"long-{k}": f"long-{k}" for k in "1234"}, "last-1": "last-1", "last-2": "last-2"}
+
+
+def sheet(name, c):
+    """One barrel of the cheat sheets, in colour and with letters."""
+    global INK
+    for INK in (False, True):
+        f = Fig(200, 232, c["title"] or name); draw(f, c, 100, 108, 74); f.save(("bw/" if INK else "cheat-") + name)
+    INK = False
 
 
 def chain(name, label, cells, steps=None, per_row=3):
     """steps: the words on the arrow from each barrel to the next; None: no arrows."""
     for c in cells:
         assert len(c["title"]) < 27 and all(len(t) < 27 for t in c["lines"]), ("too wide for a phone", c["title"], c["lines"])
+    if name in SHEET: sheet(SHEET[name], cells[1 if name == "out" else 0])
     r = 74; tall = lambda c: 2.78 * r + 24 + (1.58 * r + 12 if c["bottom"] else 0)
     gap = 54 if steps else 18
     f = Fig(400, round(sum(map(tall, cells)) + gap * (len(cells) - 1) + 12), label); y = 6
@@ -224,7 +262,7 @@ def solved():
 def numbers():
     f = Fig(260, 320, "The front: corner 1 top right, 2 top left, 3 bottom right, 4 bottom left"); f.barrel(130, 150, M.start())
     for n in "1234": f.number(130, 150, n)
-    f.front(130, 150); f.save("numbers")
+    f.front(130, 150); f.save("numbers"); sheet("numbers", cell(M.start(), "The numbers of the corners", numbers="1234"))
 
 
 def pieces():
@@ -287,7 +325,7 @@ def place_():
 
 def lift():
     st = ready(); cells, steps = [], []
-    words = ["It waits at the front left", "after 4i", "after 2i", "after 4", "It is in its place"]
+    words = ["In the launch position", "after 4i", "after 2i", "after 4", "It is in its place"]
     for k in range(5):
         now = M.run(" ".join(LIFT.split()[:k]), st); w = where(now, BLUE)
         cells.append(cell(now, words[k], ("Pink: the blue edge.", "Cyan: its place.") if k == 0 else ("The rest of this end is", "as it was.") if k == 4 else (), SEEN1,
@@ -302,7 +340,9 @@ def looks():
     _, st = to(left, BLUE, "DFL", "DL"); assert where(st, other) == "UL"   # the blue edge aside, and the other one out of the top
     _, st = to(M.run(LIFT, st), other, "DFL", "FL"); assert where(st, BLUE) != "UL"
     assert M.flat_end(left, BLUE) == (-1, 0, 0) and M.flat_end(st, other) == (0, 0, 1)
-    chain("looks", "The two blue end edges in the long place at the front left, seen from a little to the left", [
+    for name, s_, p in (("right", left, BLUE), ("wrong", st, other)):
+        sheet("looks-" + name, cell(s_, "Flat side " + ("to the left" if p == BLUE else "to the front"), (), TOPC | THREE | {p}, ["FL"], view=eye, flat=["FL"]))
+    chain("looks", "The two blue end edges in the launch position, seen from a little to the left", [
         cell(left, "Light side to the left", ("The right edge.",), TOPC | THREE | {BLUE}, ["FL"], view=eye),
         cell(st, "Light side to the front", ("The wrong one. Take the", "other blue end edge."), TOPC | THREE | {other}, ["FL"], view=eye)])
 
@@ -310,19 +350,19 @@ def looks():
 def bring():
     st = ready()
     _, near = to(st, BLUE, "DFL", "DF"); i, _ = to(near, BLUE, "DFL", "FL")
-    chain("bring-1", "The blue edge is at the bottom in front; corner 4 brings it to the long place", [
+    chain("bring-1", "The blue edge is at the bottom in front; corner 4 brings it to the launch position", [
         cell(near, "It touches corner 4", ("Turn corner 4.",), SEEN1, ["DF"], ["FL"], [("DF", "FL")], numbers="4"),
-        cell(st, "In the long place", ("Now the four turns.",), SEEN1, ["FL"], numbers="4")], ["4" + i])
+        cell(st, "In the launch position", ("Now the four turns.",), SEEN1, ["FL"], numbers="4")], ["4" + i])
     _, far = to(near, BLUE, "DFR", "DR"); j, _ = to(far, BLUE, "DFR", "DF")
     chain("bring-2", "The blue edge is at the bottom on the right; corner 3, then corner 4", [
         cell(far, "Bottom, on the right", ("It touches corner 3,", "not corner 4."), SEEN1, ["DR"], numbers="3", bottom=True),
         cell(near, "It touches corner 4", ("Now corner 4.",), SEEN1, ["DF"], ["FL"], [("DF", "FL")], numbers="4"),
-        cell(st, "In the long place", ("Now the four turns.",), SEEN1, ["FL"], numbers="4")], ["3" + j, "4" + i])
+        cell(st, "In the launch position", ("Now the four turns.",), SEEN1, ["FL"], numbers="4")], ["3" + j, "4" + i])
     _, low = to(st, BLUE, "DFL", "DL"); i, _ = to(low, BLUE, "DFL", "FL"); _, back = to(low, BLUE, "DBL", "DB")
     chain("bring-3", "The blue edge is at the bottom at the back; the back left corner, then corner 4", [
         cell(back, "Bottom, at the back", ("Turn the corner at the", "bottom, back left."), SEEN1, ["DB"], bottom=True),
         cell(low, "It touches corner 4", ("It is on the left of the", "bottom. Now corner 4."), SEEN1, ["DL"], numbers="4", bottom=True),
-        cell(st, "In the long place", ("Now the four turns.",), SEEN1, ["FL"], numbers="4")], ["back left", "4" + i])
+        cell(st, "In the launch position", ("Now the four turns.",), SEEN1, ["FL"], numbers="4")], ["back left", "4" + i])
 
 
 def out():

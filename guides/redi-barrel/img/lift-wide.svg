@@ -2,7 +2,7 @@
 .ink{fill:#1f1f1c}.muted{fill:#6b6a64}
 text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 @media screen and (prefers-color-scheme: dark){.ink{fill:#ecebe6}.muted{fill:#a6a49b}}
-</style><text x="105" y="20" font-size="16" font-weight="600" class="ink" text-anchor="middle">It waits at the front left</text>
+</style><text x="105" y="20" font-size="16" font-weight="600" class="ink" text-anchor="middle">In the launch position</text>
 <path d="M104.8 195.2L104.0 196.2L97.6 200.8L94.0 203.0L92.8 203.1L92.8 203.1L72.8 215.8L60.1 222.6L37.6 219.5L31.3 218.2L28.3 218.2L28.3 218.2L28.2 220.8L26.1 236.3L26.1 236.3L26.2 237.5L27.3 239.1L31.7 243.9L36.8 248.1L46.1 253.8L52.8 256.9L62.5 260.5L73.0 263.2L76.5 263.7L76.5 263.7L67.3 229.2L68.0 228.2L79.0 219.4L80.5 219.1L80.5 219.1L81.7 217.2L86.7 213.3L86.7 213.3L98.7 202.8L102.9 198.6L105.2 197.0L105.2 197.0L105.7 196.1L105.7 196.1L105.2 195.2L105.2 195.2L104.8 195.2Z" fill="#bfbdb5" fill-rule="evenodd"/>
 <path d="M103.0 193.9L102.6 194.7L102.6 194.7L102.2 195.7L100.9 197.1L92.8 203.1L92.8 203.1L94.0 203.0L97.6 200.8L104.0 196.2L104.8 195.2L104.8 195.2L103.0 193.9ZM79.6 223.5L79.3 222.7L80.5 219.1L80.5 219.1L79.0 219.4L68.0 228.2L67.3 229.2L76.5 263.7L76.5 263.7L77.6 263.5L78.2 261.9L83.2 240.3L84.9 234.5L84.9 234.5L83.8 232.9L78.8 231.3L77.1 230.0L77.1 228.9L79.6 223.5Z" fill="#8a887f" fill-rule="evenodd"/>
 <path d="M105.2 78.5L75.8 62.9L73.1 61.1L73.0 59.5L77.4 37.8L77.4 37.8L73.0 38.3L62.5 41.0L52.8 44.6L46.1 47.7L42.2 49.9L34.8 54.9L29.5 59.8L27.1 62.7L26.1 64.8L26.1 64.8L32.7 64.8L34.5 64.3L55.7 63.4L65.0 62.6L70.7 62.6L92.7 74.2L93.3 74.9L93.3 74.9L102.1 79.4L102.1 79.4L105.2 79.4L105.2 79.4L105.2 78.5Z" fill="#fdf04a" fill-rule="evenodd"/>

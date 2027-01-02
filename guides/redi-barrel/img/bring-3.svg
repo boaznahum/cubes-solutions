@@ -508,5 +508,5 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <path d="M28.2 992.4L32.0 992.8L34.4 993.5" fill="none" stroke="#ff2bd1" stroke-width="3.33" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="102" y="1056" font-size="13" class="muted" text-anchor="middle">front</text>
 <circle cx="49.7" cy="1008.3" r="11.3" fill="#fff" stroke="#1f1f1c" stroke-width="1.5"/><text x="49.7" y="1013.8" font-size="16" font-weight="700" fill="#1f1f1c" text-anchor="middle">4</text>
-<text x="214" y="929" font-size="15" font-weight="600" class="ink" text-anchor="start">In the long place</text>
+<text x="214" y="929" font-size="15" font-weight="600" class="ink" text-anchor="start">In the launch position</text>
 <text x="214" y="950" font-size="15" class="muted" text-anchor="start">Now the four turns.</text></svg>
