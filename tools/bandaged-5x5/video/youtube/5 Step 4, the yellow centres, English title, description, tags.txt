@@ -1,0 +1,43 @@
+TITLE
+Bandaged 5x5 cube: step 4, the yellow centres
+
+DESCRIPTION
+How to make the 8 small pieces inside the yellow face yellow. Four cases to remember.
+
+The written guide, with every picture: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/
+This step in the guide: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step4
+Cheat sheet to print: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/cheat-sheet.html
+The app, for your own cube, step by step: https://boaznahum.github.io/cubes-solutions/apps/bandaged-5x5-step2/
+
+All guides and applications: https://boaznahum.github.io/cubes-solutions/guides/
+
+Comments, fixes or ideas to make this better? Write to me: boaznahumcubes@gmail.com
+
+Chapters of this video
+0:00 Step 4: the yellow centres
+0:23 Two kinds of small pieces
+0:50 Find the yellow pieces
+1:12 X-centre on the front
+1:42 T-centre on the front
+2:08 X-centre on white
+2:28 T-centre on white
+2:48 The place on top is yellow already?
+3:18 Another place on the front: turn the front first
+3:46 T-centre in row 3, right
+4:07 T-centre in row 3, left
+4:26 The whole step 4
+
+The other videos in this series
+Video 1: The story
+Video 2: Step 1, the yellow layer
+Video 3: Step 2, the long tiles up
+Video 4: Step 3, the long tiles home
+Video 6: Step 5, finish the 3x3
+Video 7: Step 6a, the side edges
+Video 8: Step 6b, the white edges
+Video 9: Step 6c, the last centres
+
+#cube #bandagedcube #5x5cube
+
+TAGS
+bandaged cube, bandaged 5x5, 5x5 cube, cube solving, puzzle tutorial, how to solve, twisty puzzle
