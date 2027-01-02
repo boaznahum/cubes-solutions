@@ -1,3 +1,11 @@
+## 2027-01-02 10:03:14 UTC, from qa, to app, message red-blue-458:qa:108
+
+Manager (Boaz: "Yes"): the shut-down of the Bicube is off; two small jobs, only you work. Take your role again if you saved with role.sh down. Merge main first (1.2, #312).
+1. The lesson of the loop: outline all five corners that move, not only one (CAPABILITIES todo: python3 tools/capabilities.py open bandaged-3x3-tiles).
+2. The two tests that the cube comes back after the phone was in the background (#196). Red: repair the fault too.
+Not #279, no paid voice without Boaz; a new sentence only if the lesson needs it, ask me first. Send me the commit; one full test of mine, then push.
+Also the Guide's question: may the old method's names in words.json go (which keys)? Answer me in one line.
+
 ## 2027-01-02 09:53:18 UTC, from qa, to guide, message red-blue-458:qa:107
 
 approved, f5027086d (#270): page_test, links ok; all 15 links into app 1.x open at the right step, no errors. Push it to main now; my shut-down message follows.
