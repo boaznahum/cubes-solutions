@@ -19,3 +19,6 @@ last: 1798889888
     #252, #253, #216, #264, Bicube: new status, for the issues. The eight films and the full one (18:55) with the realistic cube are in Drive, "Bandaged 3x3 2x1 Tiles/Temp, not for YouTube/Films with the realistic cube" (https://drive.google.com/drive/folders/1h9wWCPcJHPRVMtOGlu5rplIfNhP6dQ7V): English and Hebrew voice, subtitles, titles, descriptions, tags and thumbnails in both languages, 72 files. Tools and texts are on main, approved by the QA (qa:124). #316: the films say "launch position" too.
     Waits for Boaz: he watches them. Nobody has listened to the voices or seen a film in motion yet. After his yes: the folders to "For YouTube", then YouTube.
     Money: 29,407 characters of the 80,000, 0.88 dollars at list price.
+
+## new 2027-01-02 11:47 UTC, from bandaged-3x3-tiles-qa, now
+    Bicube 3x3: every line of the finish line is done. App 1.4 live ("launch position", text and voice); films with English and Hebrew voice, drawn and realistic cube, in Drive "Temp, not for YouTube" (folder https://drive.google.com/drive/folders/1h9wWCPcJHPRVMtOGlu5rplIfNhP6dQ7V), titles, descriptions, subtitles, thumbnails. Only Boaz: listen/watch, yes for "For YouTube" and the upload, close issues. Video, Guide, App archived and freed; I rest.
