@@ -20,3 +20,6 @@ last: 1798914769
     For the issues, #335 to #342, each "live-check": #335 model, 23 sequences checked on 4x4 to 7x7, also against a second cube; #336 the solving program, 1000 of 1000 on 4x4 and 5x5, 100 of 6x6, 30 of 7x7, by the page's rules alone; #337 the story; #338 the realistic cube, beside his photos 5029 and 5030; #339 30 figures; #340 examples on 4x4 and 5x5; #341 two cheat sheets, one page each; #342 icon, list, sitemap, links.
     For Boaz to know: two guesses, because there are photos of a solved 4x4 only: the dark inside of a turning layer, and the shape from the 5x5 up. Not tried: a real printer.
     Nothing is left for the team. GOAL.md, point 9, can be ticked.
+
+## new 2027-01-02 19:05 UTC, from 4x4-guide
+    `live-check` for #346: all pictures of the 4x4 guide are live, approved by the 4x4 QA (cec83bb8). #347: the page is complete with them; only the links to the cheat sheets (#348) are still missing.
