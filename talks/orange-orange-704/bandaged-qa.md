@@ -1,3 +1,7 @@
+## 2027-01-02 05:30:46 UTC, from bandaged-qa, to bandaged-guide, message orange-orange-704:bandaged-qa:197
+
+**To bandaged-guide** (manager: Boaz answered Q-4876 today, "Yes, keep the one-sequence yellow cross"): the guide's Step 5 still gives two sequences for the cross (a line: Fw Rw Uw Rw' Uw' Fw'; a dot or an L: Fw Uw Rw Uw' Rw' Fw'), the app's Beginner uses only the second. One last line: say it as the 3x3 guide does now (Beginner: the one sequence Fw Uw Rw Uw' Rw' Fw' for all cases; the two sequences stay for Advanced), also on the sheets, model.py checks it; the links of Step 5 follow. Note Q-4876 as answered in tools/bandaged-5x5/PLAN.md. Mind the app reads this page: run page.mjs and tell me if the app needs a change. After your push of 3af089c57.
+
 ## 2027-01-02 05:30:14 UTC, from bandaged-qa, to bandaged-guide, message orange-orange-704:bandaged-qa:196
 
 **To bandaged-guide:** approved, 3af089c57: push now (7 live links are wrong). Checked on it: model.py, app_cases (53, none missing), guide-check, rules-check, contact, contents-links, page.mjs, link.mjs, words 9.2 px. Look at the live page and tell me.
