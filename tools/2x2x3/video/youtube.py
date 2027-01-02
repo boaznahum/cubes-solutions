@@ -2,8 +2,8 @@
 
     python3 youtube.py youtube      # writes the folder youtube/
 
-For every part and the full video, with the names they get in Drive. The Hebrew comes from hebrew.txt and description-he.txt. As long as
-there is no voice the times are guessed (make.py): run it again when the voice is there. After tools/2x2/video/youtube.py.
+For every part and the full video, with the names they get in Drive. The Hebrew comes from hebrew.txt and description-he.txt. The times
+are those of the voices (sound/, by voice.py): run it again after a change. After tools/2x2/video/youtube.py.
 """
 import os
 import sys

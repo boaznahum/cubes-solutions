@@ -8,28 +8,32 @@ Fixed on 2 January 2027. **It gets shorter, never longer:** something new that a
 
 **At most 6 workers on Opus at the same time** (App, Guide, Video, creator; a QA on Sonnet and infra don't count), in as many teams as that gives. In this order:
 
-1. **Bicube 3x3**
+1. **Bicube 3x3: finished, 2 January**
    - [x] app 1.3: the loop lesson, the picture after the background (live, 2 January)
    - [x] "Launch position", "עמדת זינוק" (#316) in the text and the voice (1.4, 2 January)
    - [x] the drawn films with a voice (#252)
-   - [ ] the films with the realistic cube (#253), logo and descriptions (#216, #264)
-2. **2x2x3**
-   - [ ] app: the voice (#308); photos in uneven light (#311); the picture after the background
-   - [ ] the films with a voice, with the drawn cube (#310)
+   - [x] the films with the realistic cube (#253), logo and descriptions (#216, #264): in Drive, 2 January
+2. **2x2x3: finished, 2 January**
+   - [x] app 1.2: the voice (#308); photos in uneven light better (#311 stays open: the worst light asks for new photos a little too often); the picture after the background
+   - [x] the films with a voice, with the drawn cube (#310): in Drive, 2 January
 3. **Skewb: finished, 2 January**
    - [x] the films with a voice (#315): in Drive, 2 January
    - [x] "Launch position" (#316): it never said "home gate", nothing to replace
 4. **3x3** (Boaz, 2 January: "launch the 3x3 qa and 3x3 only and implement it", begun before the Skewb; App only)
-   - [ ] app: play with the cube (#279), first and only here; the other cubes wait for his word
-   - [ ] app: the lock and the tick travel with the piece (#276), lessons on the page of the guiding (#250), #316
+   - [x] app: play with the cube (#279), live in 1.53, 2 January; the other cubes wait for his word
+   - [x] app: lessons on the page of the guiding (#250), #316: nothing to change
+   - [ ] app: the lock and the tick travel with the piece (#276)
    - [ ] guide: the picture with the numbers (#285)
 5. **Polaris**
    - [x] guide: no step repeats one sequence, so no picture with numbers (#285)
    - [ ] app: the picture after the background, #316
-6. **2x2**
-   - [ ] app: the picture after the background, #316
+6. **2x2: finished, 2 January**
+   - [x] app: the picture after the background (2.4); #316: nothing to replace
 7. **Bandaged 5x5**
    - [ ] app: the outlines to the last turn, checked (#280), #316
+8. **Redi Barrel, the new cube** (Boaz, 2 January, 14:47: "Start the cube creator to crate design a new cube [...] Stop only in critical questions [...] if capacity allows start the team"; working name "New cube", role `new-cube-creator`)
+   - [x] the plan, `tools/redi-barrel/PLAN.md`, issues, its QA (2 January)
+   - [ ] guide, app and videos, by the plan; its team starts when places are free
 
 **Only Boaz can do these; no team waits for them, and they don't keep a cube from being finished:** upload to YouTube, try a real phone, listen, photograph a puzzle (#309), close issues. They stand in his queue, once. "Play with the cube" (#279) in the other cubes is not part of this goal before his word.
 

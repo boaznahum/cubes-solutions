@@ -122,7 +122,8 @@ def track(G, said, seconds, out, lang):
         with wave.open(wav, "wb") as f:
             f.setparams((1, 2, G.RATE, 0, "NONE", ""))
             f.writeframes(a.tobytes())
-        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", wav, "-af", "loudnorm=I=-16:TP=-1.5", "-ar", "48000", "-c:a", "aac", "-b:a", "96k",
+        # 160k: at 96k the encoder once put a click of +2 dB on a first word
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", wav, "-af", "loudnorm=I=-16:TP=-1.5", "-ar", "48000", "-c:a", "aac", "-b:a", "160k",
                         "-metadata:s:a:0", "language=" + {"en": "eng", "he": "heb"}[lang], "-movflags", "+faststart", out], check=True)
 
 

@@ -1,11 +1,11 @@
 # The Hebrew subtitles: each English sentence of the scripts, and under it the Hebrew. | = new line. As in the 2x2's hebrew.txt.
-# A draft (#307): nobody has gone over it yet, and no voice is made of it. make.py reckons from it how long each sentence will take.
+# Gone over for the voice (#310), with the words of the app (apps/2x2x3/src/he.js): a white sticker is she, a middle piece is he.
 # Words: sequence = רצף, middle piece = חלק אמצעי, middle layer = השכבה האמצעית, pair = זוג, fits = מתאים, whole cube = כל הקובייה.
 
 # Part 1
 
 Hello, and welcome! This is the 2x2x3, a tower:|two by two, and three layers high.
-שלום וברוכים הבאים! זאת קובייה 2x2x3, מגדל:|שתיים על שתיים, בגובה שלוש שכבות.
+שלום וברוכים הבאים! זאת קוביית 2x2x3, מגדל:|שתיים על שתיים, בגובה שלוש שכבות.
 
 Mixed up, it looks like this.|We solve it in three steps.
 כשהיא מעורבבת, היא נראית כך.|נפתור אותה בשלושה שלבים.
@@ -26,7 +26,7 @@ So white and yellow are always on top or at the bottom,|never on a side.
 לכן הלבן והצהוב תמיד למעלה או למטה,|אף פעם לא בצד.
 
 First white on top. Then the corners in order.|And last, the middle layer.
-קודם הלבן למעלה. אחר כך הפינות בסדר הנכון.|ובסוף השכבה האמצעית.
+קודם לבן למעלה. אחר כך הפינות בסדר.|ובסוף השכבה האמצעית.
 
 There are only two sequences to learn.
 יש רק שני רצפים ללמוד.
@@ -38,7 +38,7 @@ We start from a mixed cube.
 מתחילים מקובייה מעורבבת.
 
 Goal: four whites on top.|Grey doesn't matter yet.
-המטרה: ארבעה לבנים למעלה.|האפור עוד לא חשוב.
+המטרה: ארבע מדבקות לבנות למעלה.|האפור עוד לא חשוב.
 
 We begin with the first layer, the white one. Goal:|on each side, the two top stickers in one colour.
 מתחילים בשכבה הראשונה, הלבנה. המטרה:|בכל צד, שתי המדבקות העליונות בצבע אחד.
@@ -53,7 +53,7 @@ The same goal for the last layer, the yellow one,|and the same sequence. Here we
 אותה מטרה לשכבה האחרונה, הצהובה,|ואותו רצף. כאן צריך אותו פעמיים.
 
 Goal: the whole cube solved.|All corners are in order, only the four middle pieces are left.
-המטרה: כל הקובייה פתורה.|כל הפינות בסדר הנכון, נשארו רק ארבעת החלקים האמצעיים.
+המטרה: כל הקובייה פתורה.|כל הפינות בסדר, נשארו רק ארבעת החלקים האמצעיים.
 
 The second sequence moves only middle pieces.|On the way the cube looks broken. That is expected.
 הרצף השני מזיז רק חלקים אמצעיים.|בדרך הקובייה נראית מקולקלת. זה צפוי.
@@ -66,8 +66,8 @@ That is the whole story.|Now we go slowly, step by step.
 First, how we write the turns.|The side towards you is the front.
 קודם, איך כותבים את הסיבובים.|הצד שפונה אליכם הוא הקדמי.
 
-U is the layer on top, a quarter turn clockwise,|seen from above. U with a mark is the other way.
-U היא השכבה העליונה, רבע סיבוב עם כיוון השעון,|במבט מלמעלה. U עם סימן היא בכיוון ההפוך.
+U is the layer on top, a quarter turn clockwise,|seen from above. U with the small line is the other way.
+U היא השכבה העליונה, רבע סיבוב עם כיוון השעון,|במבט מלמעלה. U עם הגרש הקטן היא בכיוון ההפוך.
 
 D is the layer at the bottom,|clockwise, seen from below.
 D היא השכבה התחתונה,|עם כיוון השעון, במבט מלמטה.
@@ -88,79 +88,79 @@ Step 1, slowly.|This is the cube of our story.
 שלב 1, לאט.|זאת הקובייה מהסיפור שלנו.
 
 Goal: four whites on top. The colours of the sides|and the middle layer don't matter yet, so they are grey.
-המטרה: ארבעה לבנים למעלה. הצבעים של הצדדים|והשכבה האמצעית עוד לא חשובים, ולכן הם אפורים.
+המטרה: ארבע מדבקות לבנות למעלה. הצבעים של הצדדים|והשכבה האמצעית עוד לא חשובים, ולכן הם אפורים.
 
 The bottom, which we can't see,|floats below the cube.
 הפאה התחתונה, שלא רואים,|מרחפת מתחת לקובייה.
 
 Count the whites on top.|There are two, side by side.
-סופרים את הלבנים למעלה.|יש שניים, זה ליד זה.
+סופרים את המדבקות הלבנות למעלה.|יש שתיים, זו ליד זו.
 
 Turn the whole cube until they are on the left.|Here they are there already.
-מסובבים את כל הקובייה עד שהם משמאל.|כאן הם כבר שם.
+מסובבים את כל הקובייה עד שהן משמאל.|כאן הן כבר שם.
 
 Now look at the two whites at the bottom.|They are across from each other.
-עכשיו מסתכלים על שני הלבנים למטה.|הם באלכסון, זה מול זה.
+עכשיו מסתכלים על שתי הלבנות למטה.|הן זו מול זו, באלכסון.
 
 One of them is on the right, whichever way the bottom is turned.|R2 brings it to the top.
-אחד מהם מימין, לא משנה איך השכבה התחתונה מסובבת.|R2 מעלה אותו למעלה.
+אחת מהן מימין, לא משנה איך השכבה התחתונה מסובבת.|R2 מביא אותה למעלה.
 
 Count again: three whites on top.
-סופרים שוב: שלושה לבנים למעלה.
+סופרים שוב: שלוש לבנות למעלה.
 
 Hold the cube so that the yellow one on top|is at the front right.
-מחזיקים את הקובייה כך שהצהוב שלמעלה|נמצא מקדימה מימין.
+מחזיקים את הקובייה כך שהמדבקה הצהובה שלמעלה|נמצאת מקדימה מימין.
 
 Turn the bottom until its white|is at the front left.
-מסובבים את השכבה התחתונה עד שהלבן שלה|נמצא מקדימה משמאל.
+מסובבים את השכבה התחתונה עד שהמדבקה הלבנה שלה|נמצאת מקדימה משמאל.
 
 Now R2 D R2.|The white from the bottom goes up, to the back right.
-עכשיו R2 D R2.|הלבן שלמטה עולה, ועובר לאחור מימין.
+עכשיו R2 D R2.|הלבנה שלמטה עולה, ועוברת אחורה, מימין.
 
 Four whites on top: step 1 is done.
-ארבעה לבנים למעלה: שלב 1 גמור.
+ארבע לבנות למעלה: שלב 1 גמור.
 
 Your cube can begin in another way.|Here are the other cases.
 הקובייה שלכם יכולה להתחיל אחרת.|אלה המקרים האחרים.
 
 Another cube. Only one white is on top,|so the other three are at the bottom.
-קובייה אחרת. רק לבן אחד למעלה,|ולכן שלושת האחרים למטה.
+קובייה אחרת. רק מדבקה לבנה אחת למעלה,|ולכן שלוש האחרות למטה.
 
 Turn the whole cube over.
 הופכים את כל הקובייה.
 
 Now there are three on top, and you know that case.
-עכשיו יש שלושה למעלה, ואת המקרה הזה אתם מכירים.
+עכשיו יש שלוש למעלה, ואת המקרה הזה אתם מכירים.
 
 Another cube. Two whites on top, on the left.|The two at the bottom are side by side too.
-קובייה אחרת. שני לבנים למעלה, משמאל.|גם השניים שלמטה זה ליד זה.
+קובייה אחרת. שתי לבנות למעלה, משמאל.|גם השתיים שלמטה זו ליד זו.
 
 Turn the bottom until they are on the right.
-מסובבים את השכבה התחתונה עד שהם מימין.
+מסובבים את השכבה התחתונה עד שהן מימין.
 
 R2 takes both up.
-R2 מעלה את שניהם.
+R2 מעלה את שתיהן.
 
 Four whites on top. Done in one go.
-ארבעה לבנים למעלה. גמור בבת אחת.
+ארבע לבנות למעלה. גמרנו בבת אחת.
 
 Another cube. The two on top are across from each other.|You can hold it any way.
-קובייה אחרת. השניים שלמעלה באלכסון, זה מול זה.|אפשר להחזיק אותה איך שרוצים.
+קובייה אחרת. השתיים שלמעלה זו מול זו, באלכסון.|אפשר להחזיק אותה איך שרוצים.
 
 At the bottom they are side by side.|Turn the bottom until they are on the right.
-למטה הם זה ליד זה.|מסובבים את השכבה התחתונה עד שהם מימין.
+למטה הן זו ליד זו.|מסובבים את השכבה התחתונה עד שהן מימין.
 
 Then R2.|Two whites go up, and one goes down.
-ואז R2.|שני לבנים עולים, ואחד יורד.
+ואז R2.|שתי לבנות עולות, ואחת יורדת.
 
 Three on top. You know that case.
-שלושה למעלה. את המקרה הזה אתם מכירים.
+שלוש למעלה. את המקרה הזה אתם מכירים.
 
 Another cube. Two across from each other on top,|and two across at the bottom.
-קובייה אחרת. שניים באלכסון למעלה,|ושניים באלכסון למטה.
+קובייה אחרת. למעלה שתיים באלכסון,|וגם למטה שתיים באלכסון.
 
 Turn the bottom until each white|is right below a white. Don't leave this out.
-מסובבים את השכבה התחתונה עד שכל לבן|נמצא בדיוק מתחת ללבן. לא לוותר על זה.
+מסובבים את השכבה התחתונה עד שכל לבנה|נמצאת בדיוק מתחת ללבנה. אל תוותרו על זה.
 
 Without it, R2 can give the same case again.
 בלי זה, R2 יכול לתת שוב את אותו מקרה.
@@ -169,13 +169,13 @@ Now R2.
 עכשיו R2.
 
 Two side by side, on top and at the bottom.|You know that case too.
-שניים זה ליד זה, למעלה וגם למטה.|גם את המקרה הזה אתם מכירים.
+שתיים זו ליד זו, למעלה וגם למטה.|גם את המקרה הזה אתם מכירים.
 
 This is our cube again.|White is on top, and yellow is at the bottom by itself.
 זאת שוב הקובייה שלנו.|הלבן למעלה, והצהוב כבר למטה מעצמו.
 
 Next, step 2: the corners in order.
-הבא בתור, שלב 2: הפינות בסדר הנכון.
+הבא בתור, שלב 2: הפינות בסדר.
 
 # Part 3
 
@@ -251,7 +251,7 @@ Next, step 3: the middle layer.
 # Part 4
 
 Step 3, slowly.|All corners are in order.
-שלב 3, לאט.|כל הפינות בסדר הנכון.
+שלב 3, לאט.|כל הפינות בסדר.
 
 Goal: the whole cube solved.|Now the four middle pieces matter too.
 המטרה: כל הקובייה פתורה.|עכשיו גם ארבעת החלקים האמצעיים חשובים.
