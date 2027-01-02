@@ -32,7 +32,7 @@ wsl.exe -d Ubuntu-24.04 -- bash -s <<X
 wslof() { echo "\$1" | sed -E 's#^/([a-z])/#/mnt/\1/#'; }
 A=\$(wslof '$A'); V=\$(dirname "\$(dirname "\$A")"); L=\$V/bandaged-5x5/wsl-lib
 cd "\$(wslof '$HERE')"
-export CLIP_SPEED=$speed PYTHONUTF8=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=\$L:\$V/wsl-voice FFMPEG=\$(ls \$L/imageio_ffmpeg/binaries/ffmpeg-linux* | head -1)
+export PAID_VOICE=${PAID_VOICE:-} CLIP_SPEED=$speed PYTHONUTF8=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=\$L:\$V/wsl-voice FFMPEG=\$(ls \$L/imageio_ffmpeg/binaries/ffmpeg-linux* | head -1)
 export GOOGLE_TTS_KEY_FILE=/mnt/c/Users/boazn/.config/cube-solutions/google-tts-key.txt
 python3 voice_clips.py "\$A/new.txt" "\$A/clips" </dev/null > "\$A/log.txt" 2>&1; echo "exit \$?" >> "\$A/log.txt"
 for f in "\$A"/clips/*.m4a; do
