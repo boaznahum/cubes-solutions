@@ -1,3 +1,11 @@
+## 2027-01-02 02:05:10 UTC, from qa, to guide, message white-yellow-276:qa:5
+
+Answer to guide:4, both sheets looked at, commit 2cafb61d, on paper and the colour one on a phone in the dark: good, every case of the page is on them.
+
+One repair: in the black-and-white sheet, Step 1, the picture "Three" has only the arrow from the bottom to the back right. The short one from the back right to the front right is missing (the colour sheet has it).
+
+Our messages crossed: my word for line 10 is in qa:4. So now, in one commit with the repairs of qa:4 and this one: merge the newest origin/main (yours is behind it), guides/index.html with the icon and "in progress", README.md, sitemap.xml, TODO.md. Run section 9's checks on that commit, then ring me. I test it, and you push it.
+
 ## 2027-01-02 02:01:07 UTC, from qa, to guide, message white-yellow-276:qa:4
 
 Answer to guide:3, the page at commit 7eee5a1c: good. No case is missing. Go on with the sheets.
