@@ -540,7 +540,7 @@ const TESTS = {
 };
 // The issues of all apps, and #288 (PLAN.md of 2 January 2027, line 15). One script at a time: beside each other they are too slow for their time limits.
 const few = l => [...new Set(l)].slice(0, 4).join(' | ');
-let turn = Promise.resolve(); const doneOnce = new Map(), APPDIR = require('path').join(__dirname, '..'), LOCAL = ['help.cjs', '_kept.mjs', 'outlines.cjs', 'script.mjs', 'signs.mjs'];
+let turn = Promise.resolve(); const doneOnce = new Map(), APPDIR = require('path').join(__dirname, '..'), LOCAL = ['help.cjs', '_kept.mjs', 'outlines.cjs', '_click.cjs', 'script.mjs', 'signs.mjs'];
 const script = (says, ...cmds) => ({ says, test: () => { const key = JSON.stringify(cmds); if (!doneOnce.has(key)) { const go = async () => { for (const [file, ...more] of cmds) { const live = args.includes('live') && !LOCAL.includes(require('path').basename(file)) ? ['live'] : [];
   const r = await new Promise(ok => require('child_process').execFile(process.execPath, [file, ...more, ...live], { cwd: APPDIR, timeout: 600000, maxBuffer: 1 << 26 }, (e, out, err) => ok(e ? (out + err).split('\n').filter(l => /WRONG|Error|Cannot/.test(l)).slice(0, 3).join(' | ') || `${file} failed` : '')));
   if (r) return [false, r.slice(0, 400)]; } return [true, cmds.map(c => require('path').basename(c[0])).join(', ') + ': all ok']; }; doneOnce.set(key, turn = turn.then(go, go)); } return doneOnce.get(key); } });
@@ -569,6 +569,7 @@ Object.assign(TESTS, {
     await p.goto(await p.evaluate(() => location.href.split('#')[0])); await p.waitForTimeout(1500); await p.click('#mine'); await p.waitForTimeout(500); const t = (await p.locator('body').innerText()).includes('Cube 1');
     return [t && !p.errors.length, `after Save and a new load "My cubes" ${t ? 'has' : 'lacks'} "Cube 1"`]; } },
   263: shared('on a phone held sideways all fits', 'sideways.cjs'),
+  312: shared('after the phone is turned the rolling text stays whole', '_rolled.cjs'),
   265: script('an arrow from the piece to its place', ['test/script.mjs']),
   266: script('small signs on the pieces', ['test/signs.mjs']),
   267: script('lessons during a step, and back', ['test/tutorial.cjs'], ['test/help.cjs']),

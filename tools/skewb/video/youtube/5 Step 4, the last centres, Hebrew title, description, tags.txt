@@ -1,0 +1,33 @@
+TITLE
+איך פותרים סקיוב: שלב 4, המרכזים האחרונים
+
+DESCRIPTION
+אותם מהלכים, כשהסקיוב שוכב על הצד, פותרים את המרכזים האחרונים: כשאחד מתאים, עם חצי סיבוב או בלעדיו, וכשאף אחד לא מתאים.
+
+המדריך הכתוב (באנגלית), עם כל התמונות: https://boaznahum.github.io/cubes-solutions/guides/skewb/
+דף מהלכים להדפסה: https://boaznahum.github.io/cubes-solutions/guides/skewb/cheat-sheet.html
+האפליקציה, לסקיוב שלכם, שלב אחרי שלב: https://boaznahum.github.io/cubes-solutions/apps/skewb/
+השלב הזה במדריך: https://boaznahum.github.io/cubes-solutions/guides/skewb/#step4
+
+כל המדריכים והאפליקציות: https://boaznahum.github.io/cubes-solutions/guides/
+
+הערות, תיקונים או רעיונות לשיפור? כתבו לי: boaznahumcubes@gmail.com
+
+פרקים
+0:00 שלב 4: המרכזים האחרונים
+0:14 אילו מרכזים מתאימים?
+0:37 אף אחד לא מתאים
+1:21 אחד מתאים
+2:21 אחד מתאים, עם חצי סיבוב
+3:05 פתור
+
+הסרטונים האחרים בסדרה
+סרטון 1: כל הפתרון בקצרה
+סרטון 2: שלב 1, הפאה הלבנה
+סרטון 3: שלב 2, הפינות הצהובות
+סרטון 4: שלב 3, המרכז הצהוב
+
+#skewb #cube #twistypuzzle #beginner
+
+TAGS
+סקיוב, איך פותרים סקיוב, פתרון סקיוב, קוביית סקיוב, הפטיש, סקיוב למתחילים

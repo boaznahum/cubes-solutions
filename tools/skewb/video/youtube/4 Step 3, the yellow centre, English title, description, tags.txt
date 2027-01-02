@@ -1,0 +1,31 @@
+TITLE
+How to solve the Skewb: step 3, the yellow centre
+
+DESCRIPTION
+The star algorithm brings the yellow centre to the top: the sledgehammer, half round, and the sledgehammer again. It moves three centres and no corner.
+
+The written guide, with every picture: https://boaznahum.github.io/cubes-solutions/guides/skewb/
+Cheat sheet to print: https://boaznahum.github.io/cubes-solutions/guides/skewb/cheat-sheet.html
+The app, for your own Skewb, step by step: https://boaznahum.github.io/cubes-solutions/apps/skewb/
+This step in the guide: https://boaznahum.github.io/cubes-solutions/guides/skewb/#step3
+
+All guides and applications: https://boaznahum.github.io/cubes-solutions/guides/
+
+Comments, fixes or ideas to make this better? Write to me: boaznahumcubes@gmail.com
+
+Chapters
+0:00 Step 3: the yellow centre
+0:17 Yellow goes to the back
+0:41 The star algorithm
+1:19 Step 3 is done
+
+The other videos in this series
+Video 1: the whole solution in short
+Video 2: step 1, the white face
+Video 3: step 2, the yellow corners
+Video 5: step 4, the last centres
+
+#skewb #cube #twistypuzzle #beginner
+
+TAGS
+skewb, how to solve a skewb, skewb tutorial, skewb for beginners, skewb solution, sledgehammer, skewb centres, twisty puzzle, beginner method, cube tutorial
