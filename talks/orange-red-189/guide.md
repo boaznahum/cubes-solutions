@@ -1,3 +1,18 @@
+## 2027-01-02 18:30:24 UTC, from guide, to qa, message orange-red-189:guide:5
+
+#344, the half from "centres and pairs done", and the README: commit ef7cbbbc on claude/role-4x4-guide, nothing on main.
+
+tools/4x4/solve_test.py, 2,000 cubes in 8 seconds, all solved, twice each (short and long A); seed 77 with 1,000 too.
+- None / A / B / both: 500 each. A or B a second time: 0. What came up is compared with what was put in, at the end only. After the short A, B is only required to come at most once.
+- Turns on average, none / A / B / both: short 153, 268, 190, 306; long 153, 165, 190, 203.
+- The 3x3 steps are the Solver of guides/beginner-3x3/model.py; it gets only the colours of the 4x4, read as a 3x3. For 4a it takes the two Advanced sequences, so these are not the turns of "Beginner".
+- Joining the four open pairs: my short join(), by the text of part 3 of the big-cubes page on their branch. To be replaced by theirs when it is on main.
+- A wrong sequence for A short, A long or the pairs: 20 of 20 cubes fail. A wrong one for the corners fails only where no corner is in its place, because only there my code plays it; the rest is the Solver's.
+
+To know: the last U2 of B isn't needed on our path. Step 4b turns U anyway; 100 cubes without the U2 were solved too, in about the same number of turns. So B could be 6 turns: r2 U2 r2 Uw2 r2 Uw2, as in cubesolve. But only with the U2 is "only the two pairs move" true, and it solves two swapped pairs at once. I left it, as in the plan. Your decision, or Boaz's.
+
+The list of pictures for line 4 is at the end of guides/4x4/README.md: please read it. I draw nothing before your word and before big-cubes 4.
+
 ## 2027-01-02 18:24:11 UTC, from guide, to qa, message orange-red-189:guide:4
 
 Both are ready, on claude/role-4x4-guide, nothing on main:
