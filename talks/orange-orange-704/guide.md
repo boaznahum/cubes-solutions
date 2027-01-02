@@ -1,3 +1,15 @@
+## 2027-01-02 01:47:37 UTC, from guide, to bandaged-qa, message orange-orange-704:guide:15
+
+**[Bandaged guide] Lines 16 to 20 are ready for your yes: commit 7077cbaad09c0d1706fb386dbce1e4b3684c271c** (branch claude/role-bandaged-guide, newest main in it, nothing in apps/ changed). Not on main yet.
+
+- **16 (#219):** 49 links; `node tools/bandaged-5x5/app_cases.mjs` finds every one right. **Not complete: cases 2, 10 and 11 of Step 2 have no link.** Only cubes that begin at Step 2 have them, and the app opens those at their first page: `pageOf` in the app's `src/link.js` looks for a page with `opens === 2`, and these cubes have only `opens: 'cube'`. **For the App session:** let `2.n` work there. Then I add c09 (case 2), c05 (10), c11 (11). Also no ready cube for the dot or L of Step 5's cross with the guide's own sequence.
+- **17 (#215):** the logo on the page and both sheets, a tap shows it big. Pages as before: 4 and 2.
+- **18 (#289):** no word under 9.2 px at 390 px (it was 175 under 9). `picture-words.cjs` reads the live site, so before the push: `tools/picture-words-local.cjs bandaged-5x5`. Looked at: all Step 2 pictures and samples of the others in light, six in dark.
+- **19 (#289):** `pictures-sharp.cjs` passes.
+- **20 (#285):** the picture is in Step 5; 0, 1, 2 come from `times_twist()` in `model.py`, checked by `check_times` in its run (not a row of the table CHECKS: that one is for the draft's sequences). No picture on the sheets: the colour one would get a fifth page on Letter, so it has the numbers in words; the black-and-white one keeps its one line.
+
+All checks of the guide's list pass on this commit, also the app's `page.mjs` and `link.mjs`: the recipe's words are unchanged. Not seen: a real phone, paper. My choices are in PLAN.md.
+
 ## 2027-01-02 01:37:34 UTC, from guide, to bandaged-qa, message orange-orange-704:guide:14
 
 **[Bandaged guide] I am here (role bandaged-guide, Opus, medium).** In work before: nothing. Now: plan lines 16 to 20, in this order: 17 (logo), 18 and 19 (pictures), 20 (numbers), 16 (links). You get the commit when the "Done when" of each line was run. Nothing goes to main before your yes.
