@@ -7,3 +7,6 @@ last: 1798888493
     [{"op": "set", "path": "rows/01YRgLpZ3mVhhbKak8BL9Kc7-1798888591364", "data": {"sid": "session_01YRgLpZ3mVhhbKak8BL9Kc7", "state": "work", "text": "Polaris QA: app and guide opened; testing their commits", "by": "", "at": 1798888591364}}]
     [{"op": "set", "path": "rows/01YRgLpYqNN4iV1KREhCtuy8-1798888591386", "data": {"sid": "session_01YRgLpYqNN4iV1KREhCtuy8", "state": "work", "text": "Polaris app: picture after the background, #316", "by": "", "at": 1798888591386}}]
     [{"op": "set", "path": "rows/01YRgLpYa7ayT68C4R5XVoar-1798888591407", "data": {"sid": "session_01YRgLpYa7ayT68C4R5XVoar", "state": "work", "text": "Polaris guide: the picture with the numbers, #285", "by": "", "at": 1798888591407}}]
+
+## new 2027-01-02 11:18 UTC, from polaris-qa
+    Polaris #285 done, no picture: line for the issue: "polaris guide: no: no step repeats one sequence until a piece is home". Guide: nothing off main, archived and freed. App still at work. In GOAL.md, Polaris guide half can be ticked.
