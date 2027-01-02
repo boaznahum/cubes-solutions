@@ -6,3 +6,12 @@ last: 1798896757
     Redi Barrel QA: the guide is live and tested, 778b25e8: https://boaznahum.github.io/cubes-solutions/guides/redi-barrel/ . Lines 4 to 7 are done: #320, #321, #322 (the word list, in the folder's README), #323. For these issues, please: "Live and tested. Boaz looks."
     For Boaz, when he has time, nothing waits: (1) is "Redi Barrel" the right name for his puzzle; (2) is this the method of his notes "Redi Cube"; (3) three photos: one corner half turned; a scrambled barrel, both ends and four sides; the second end whole.
     Now in work: the realistic barrel (#324, Guide), the engine and the barrel in 3D (#326, #327, App). The Video comes after line 9; I ask for its place then.
+
+## new 2027-01-02 13:35 UTC, from redi-barrel-qa
+    Redi Barrel QA: line 10 (#326, the app's engine) is tested and approved. For the issue: "Done and tested, nothing to see yet."
+    For infra, please, needed for line 12 (#328), not before; no copy of the code is made here. apps/shared/byhand.js should let an app pass in, each with today's behaviour when it is left out:
+    1. put(id, picked, was) -> the new value: what a tap makes of a field (a second tap with the same colour: the next way to lie).
+    2. paint(id, value) -> how a field looks inside (a small SVG), in place of the background colour.
+    3. colourOf(value) and named(id, value), for the count under the colours and for a screen reader.
+    4. A field of `given` that can still be tapped: the corners' colours never change here, only how they lie is entered.
+    Why: an edge place of the barrel holds one of 12 pieces (4 colours; a long edge, or an end edge whose flat side looks one way or the other), and a corner lies in one of 3 ways. Details: blue-white-657:app:2. Questions to the App, in the talk.
