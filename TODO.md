@@ -18,6 +18,7 @@
 | [Star Square-1](guides/star-square-1/) | [#118](https://github.com/boaznahum/cubes-solutions/issues/118) | `star-square-1-guide` |
 | [Void Cube](guides/void-cube/) | [#119](https://github.com/boaznahum/cubes-solutions/issues/119) | `void-cube-guide` |
 | [Polaris Cube](guides/polaris-cube/) | [#120](https://github.com/boaznahum/cubes-solutions/issues/120) | `polaris-guide` |
+| [Redi Barrel](guides/redi-barrel/) | [#320](https://github.com/boaznahum/cubes-solutions/issues/320) | `redi-barrel-guide` |
 
 `python3 tools/guide-rules-check.py` says what a script can see; `tools/contact-sheet.js` draws a guide's pictures on one sheet. Work on one guide at a time.
 

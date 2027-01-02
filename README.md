@@ -19,6 +19,7 @@ Everything for the website lives in `guides/`, so other things can sit next to i
 | Bicube (Meffert's Bandaged Cube) | [`guides/bandaged-3x3-tiles/`](guides/bandaged-3x3-tiles/) | [page](https://boaznahum.github.io/cubes-solutions/guides/bandaged-3x3-tiles/) |
 | Meffert's Pocket Cube | [`guides/mefferts-pocket-cube/`](guides/mefferts-pocket-cube/) | [page](https://boaznahum.github.io/cubes-solutions/guides/mefferts-pocket-cube/) |
 | Polaris Cube | [`guides/polaris-cube/`](guides/polaris-cube/) | [page](https://boaznahum.github.io/cubes-solutions/guides/polaris-cube/) (in progress) |
+| Redi Barrel: Beginner's Method | [`guides/redi-barrel/`](guides/redi-barrel/) | [page](https://boaznahum.github.io/cubes-solutions/guides/redi-barrel/) |
 | ShengShou Five Axis 3x3 (3-Layer Pentahedron) | [`guides/shengshou-3-layer-pentahedron/`](guides/shengshou-3-layer-pentahedron/) | [page](https://boaznahum.github.io/cubes-solutions/guides/shengshou-3-layer-pentahedron/) |
 | ShengShou Five Axis 5x5 (5-Layer Pentahedron) | [`guides/shengshou-five-axis-5x5/`](guides/shengshou-five-axis-5x5/) | [page](https://boaznahum.github.io/cubes-solutions/guides/shengshou-five-axis-5x5/) (in progress) |
 | Skewb | [`guides/skewb/`](guides/skewb/) | [page](https://boaznahum.github.io/cubes-solutions/guides/skewb/) |

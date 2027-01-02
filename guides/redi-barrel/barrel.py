@@ -16,9 +16,10 @@ import numpy as np
 
 import model as M
 
-ARM = 0.02                     # half of the thin arm of a corner between two end edges, on the flat ends
-FORK = 0.405                   # where the arm opens, on the flat end
-RIM = math.radians(20.3)       # half of an end edge at the rim
+ARM = 0.034                    # half of the thin arm of a corner between two end edges, on the flat ends
+FORK = 0.43                    # where the arm opens, on the flat end
+RIM = math.radians(19.5)       # half of an end edge at the rim
+TIP = 0.08                     # on the side an end edge ends this far from the middle of the hole
 KINK = (0.47, math.radians(27.4))     # the kink of an end edge on the side: height, half width
 DROP = 0.34                    # half of the widest place of a long edge
 DEEP = 0.62                    # a wall is the piece's colour down to here, black below
@@ -46,12 +47,13 @@ def piece_at(x, y, z):
     with np.errstate(divide="ignore", invalid="ignore"):
         a, c = along / np.abs(y), across / np.abs(y)                     # on the flat end
         rim_x, rim_z = math.sin(RIM), math.cos(RIM)
-        wide = np.where(a < FORK, a - ARM * math.sqrt(2), FORK + (a - FORK) * (rim_x - FORK) / (rim_z - FORK) - ARM)
+        kink = FORK - ARM * math.sqrt(2)                               # the line has no step: not here, not where it goes over the rim
+        wide = np.where(a < FORK, a - ARM * math.sqrt(2), kink + (a - FORK) * (rim_x - kink) / (rim_z - FORK))
         on_end = top & (c < wide)
         angle = np.arctan2(across, along)                                # on the side
         h = np.abs(y) / rho
         ky, ka = 1 - KINK[0], KINK[1]
-        wide = np.where(h < ky, (h / ky) * ka - ARM, ka - (h - ky) * (ka - RIM) / (1 - ky) - ARM * .5)
+        wide = np.where(h < ky, (h - TIP) / (ky - TIP) * ka, ka - (h - ky) * (ka - RIM) / (1 - ky))
         on_side = ~top & (angle < wide)
         t = np.abs(np.arctan2(np.abs(x), np.abs(z)) / (math.pi / 4) - 1)
         long_ = ~top & (h < DROP * (1 - t ** 2.2))
@@ -190,7 +192,7 @@ def outlines(label):
             a, b = b, c; line.append(b); used.add((a, b)); used.add((b, a))
         p = np.array(line, float); closed = line[0] == line[-1]
         p = np.column_stack([(p[:, 1] - 1) / SCALE - HALF, HALF - (p[:, 0] - 1) / SCALE])
-        arcs.append((one, two, simplify(smooth(p, closed), .35 / SCALE)))
+        arcs.append((one, two, simplify(smooth(p, closed), .6 / SCALE)))
     joints = [v for v, e in nxt.items() if len(e) != 2]
     for v in joints + list(nxt):
         for b, one, two in nxt[v]:

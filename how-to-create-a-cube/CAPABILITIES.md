@@ -146,7 +146,7 @@
 | On a phone held sideways all fits: the first screen, the photos, "Is this your cube?" (#263) | yes | yes | yes | yes | yes | yes | yes |
 | An arrow from the piece to its place, before the moves (#265) | yes | yes | yes | yes | yes | yes | yes |
 | Small signs on pieces: done, wrong, safe (#266) | yes | yes | yes | yes | yes | yes | yes |
-| The lock and the tick on a piece travel with it while the cube turns (Boaz, 2027-01-01, #276; not to be started before his word) | todo | yes | yes | yes | yes | yes | yes |
+| The lock and the tick on a piece travel with it while the cube turns (Boaz, 2027-01-01, #276; not to be started before his word) | yes | yes | yes | yes | yes | yes | yes |
 | Help lessons beside the cube during a step, which return to it (#267) | yes | yes | yes | yes | yes | yes | yes |
 | A settings icon, with a switch for the signs on pieces, on by default (#272) | yes | yes | yes | yes | yes | yes | yes |
 | A click when a layer turns: in the settings a switch for on and off, and while it is on, a choice of nine soft sounds (Boaz, 2027-01-01, #274) ([design](designs/click-sound/DESIGN.md), [how to build it](designs/click-sound/IMPLEMENTATION.md)) | yes | yes | yes | yes | yes | yes | yes |
