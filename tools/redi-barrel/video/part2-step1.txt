@@ -74,6 +74,7 @@ outline UFL
 wait 1
 # Scene: cyan round the long place at the front left.
 text The long place directly below it, at the front left,|is the launch position. From there four turns take an edge up.
+outline off
 cyan FL
 wait 2
 
@@ -192,10 +193,10 @@ same case
 wait 1
 
 title The edge is at the back
-# Scene: the left side and the back float beside the barrel too.
+# Scene: the back floats beside the barrel too, seen through it.
 show case from-back
 colour 1b blue
-shadows left back bottom
+shadows back bottom
 text Another barrel. This time the blue edge|is at the back, on the left.
 see BL blue left
 outline BL

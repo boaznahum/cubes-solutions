@@ -23,20 +23,21 @@ show solve
 text Mixed up, it has bumps and gaps. That is normal:|a twisted corner or a moved edge doesn't fit the round shape.
 wait 3
 
-# Scene: solved again. Pink round the pieces that the sentence names; the whole barrel turns round once, slowly, so that all are seen.
+# Scene: solved again. Only the pieces that the sentence names are in colour, the rest is grey; the whole barrel turns round once, slowly, so that all are seen.
 title The pieces
 show solved
 text The barrel has eight corners,|four at each end.
-outline UFL UFR UBR UBL DFL DFR DBR DBL
+colour corners
 turn round
 text On the side, between two corners of one colour,|there is a long edge. There are four of them.
-outline FL FR BR BL
+colour long
 turn round
 text And at each end, between the corners,|there are four end edges.
-outline UF UR UB UL DF DR DB DL
+colour ends
 wait 3
 # Scene: pink only round corner 1, which twists and comes back. Then all of blue in colour, the rest grey.
 text Corners never change their place, they only twist.|So they always show you where each colour belongs.
+colour all
 outline UFR
 demo 1
 demo 1i
