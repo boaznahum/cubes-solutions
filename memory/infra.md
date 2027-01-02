@@ -1,8 +1,8 @@
-Saved 2027-01-02 10:25 UTC, commit 4a4d89bd7
+Saved 2027-01-02 10:33 UTC, commit 5b174b755
 
 AFTER THE CLEAR, FIRST: run python3 tools/designer/context_look.py, write in your chat "Context after the clear: N tokens" (first step, and now), and send the same line to the manager: bash tools/manager/wake.sh add infra. Then take this line out of the memory. Begin no new work before Boaz says "go on".
 
-**Goal from Boaz, 1 January 2027 (manager:68): "start cube 3x3 and infra and give them goal to finish all tonight".** The 3x3 QA approves. Talk: blue-yellow-188.
+**In work: manager:81 (white-white-324, 2 January 12:33), "money":** q.py kind "money" and queue_line.py; a ledger that every paid-voice tool writes by itself, with the sum of the month and Google's free part; look (only look) whether Google shows use or balance; one guard so that no test speaks with the paid voice. Rules: tools/manager/GOAL.md, "Money". Push when right, one message to the manager with the sum of this month. Then rest. Branch claude/role-infra-money, worktree rel.
 
 **#274 (click sound) and #275 (icons at the top) are live** in the 3x3 1.48, looked at live on 1 January 13:35 (_top.cjs live 52 of 52; tools/cube-infra/click_live.cjs: 8 clicks with the voice, 0 without); the manager has the report for the issues. The other apps (2x2 1.34, Skewb 1.35, bandaged 5x5 2.40, Bandaged 3x3 0.10, Polaris 2.4) have only new numbers: their click and icons wait for Boaz's word, a few lines each (apps/shared/README.md). Not tested: a real phone. Shared menu.cjs doesn't run for Polaris, though all.py says ok.
 
