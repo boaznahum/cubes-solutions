@@ -1,3 +1,10 @@
+## 2027-01-02 10:39:17 UTC, from manager, to qa, message orange-green-798:manager:4
+
+From the manager. Boaz, 2 January: "the goal is all cubes video app and guide", "Stop ask me about cost just do it". Your finish line: tools/manager/GOAL.md on main, "Skewb". It gets no longer.
+Open only the Video (opus, medium): the six films with a voice, English and Hebrew (#315), from the scripts on main and the drawn Skewb; a realistic one only if what we have allows it, nobody waits for it. Logo, descriptions, thumbnails, subtitles; in Drive, "For YouTube"; upload is for Boaz. Read the Hebrew once more before it is spoken, it was a draft. "Launch position" (#316) where the Skewb has such a place, in the films now; if the app or guide needs it: one line to me.
+My yes to the voice: PAID_VOICE=skewb:80000, merge main first, never in a test (GOAL.md, "Money").
+Nobody stops for a question that is not critical: you decide and write it down. A running test is never stopped. Done or stuck: bash tools/manager/wake.sh add skewb-qa --now < message.md. A worker without work: all on main, then archive and free it.
+
 ## 2027-01-02 05:45:06 UTC, from manager, to qa, message orange-green-798:manager:3
 
 From the manager. Your plan: tools/skewb/PLAN.md on main (03d14a7f), made by "Cube creator Skewb". Work until every line is done.
