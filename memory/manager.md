@@ -1,6 +1,6 @@
-Saved 2027-01-02 18:06 UTC, commit c59df6948
+Saved 2027-01-02 18:09 UTC, commit 0c1f29aa6
 
-Manager, 2 January, 20:15. Infra: ❗ also at an open clear request. Times: Israel (UTC+2). Boaz set this chat to Opus. Every message to him ends with the line of tools/manager/queue_line.py.
+Manager, 2 January, 20:15. Infra: clear list by size only (350,000), his word. Times: Israel (UTC+2). Boaz set this chat to Opus. Every message to him ends with the line of tools/manager/queue_line.py.
 
 THE GOAL (Boaz, 2 January 12:30): every cube finished, app, guide, videos. tools/manager/GOAL.md on main: the finish line (never longer), the hourly round, money. Hourly scheduled task, PERMANENT, minute 32: trig_01F2JaYepS42MvkJWMtiAfw9 ("Hourly housekeeping of the cube teams"). It keeps running with extras off; never delete it without his word.
 His rules: at most 6 workers on Opus at the same time over all teams (QAs on Sonnet and infra don't count); nobody stops for uncritical questions; done or blocked teams are archived (also unarchived later), everything on main before, also unfinished work; running tests are never stopped; no question about cost to him, I approve the QA's request, then q.py add money; not each time a new list of open items.
