@@ -242,6 +242,13 @@ send qa app one-more > /dev/null; has "a message for it: it is woken" "(a messag
 has "goodbye: not before the message is read" "one-more" "$(echo mem | as app bash "$here/role.sh" done)"
 echo mem | as app bash "$here/role.sh" done > /dev/null; has "read, and goodbye again" "CLOSE WITHOUT WAKING  x-app" "$(c)"
 as app bash "$here/role.sh" step < /dev/null > /dev/null; has "it was woken: the goodbye is old" "WAKE  x-app" "$(c)"
+# one more computer beside hw (2 January 2027): hw:NAME is the role hw-NAME
+pc=$(cd "$tmp/qa" && git fetch -q origin && git switch -q -C work origin/main && CLAUDE_PROJECT_DIR="$tmp/qa" bash "$here/role.sh" new hw-pc "Second computer" c-1:pc 2>&1)
+has "computer: the role is made" "hw-pc" "$pc"
+pc=$(cd "$tmp/qa" && CLAUDE_PROJECT_DIR="$tmp/qa" bash "$here/role.sh" take hw:pc 2>&1)
+has "computer: taken by hw:NAME, on a computer without a session number" "You are the role hw-pc" "$pc"
+has "computer: told that it is not hw" "not hw itself" "$pc"
+hasnt "computer: keeps its session name" "Give this session its name" "$pc"
 echo mem | as app bash "$here/role.sh" done > /dev/null; echo mem | as app bash "$here/role.sh" save > /dev/null; has "it saved again: the goodbye is old" "WAKE  x-app" "$(c)"
 echo mem | as app bash "$here/role.sh" done > /dev/null; as app git commit -q --allow-empty -m more; as app git push -q origin HEAD:claude/role-x-app; has "its branch changed: it is woken" "(its branch is not" "$(c)"
 # the inbox takes nothing: said loudly

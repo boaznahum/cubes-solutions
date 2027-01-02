@@ -32,7 +32,7 @@
 | Redi Barrel: QA, App, Guide, Video, and its creator `new-cube-creator` (all Opus until the cube is finished) | `blue-white-657` as `qa`, `app`, `guide`, `video`, `creator` | App `app-redi-barrel`, Video `video-redi-barrel` |
 | Big cubes (commutators, edge pairing): QA, Guide; and the creator of the 4x4, `4x4-creator` | `green-green-466` as `qa`, `guide`, `creator` | |
 | 4x4: QA, Guide (App, Video later) | `orange-red-189` as `qa`, `guide`, `app`, `video` | |
-| Hardware | | `hw` |
+| Hardware | | `hw`; `hw-boaz-laptop` (typed hw:boaz-laptop), a second computer |
 | Cloud hardware (reserve) | | `cloud` |
 | Designer | | `designer`, only with the manager |
 | Manager | | `manager`, only for "who goes first?" |
