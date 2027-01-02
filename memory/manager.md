@@ -1,4 +1,4 @@
-Saved 2027-01-02 20:39 UTC, commit ea65b5787
+Saved 2027-01-02 20:40 UTC, commit f32397ac0
 
 Manager, 2 January, 22:45. Times: Israel (UTC+2). Boaz set this chat to Opus. Every message to him ends with the line of tools/manager/queue_line.py.
 
@@ -12,7 +12,7 @@ Infra session_01YRgLpYcaB3Vj7JjuNynimj (white-white-324 TO infra): rests.
 - BIG CUBES: guide finished, live, team closed 21:35. 4x4: guide finished, live, Guide closed; QA session_01YRgLpZLLeULwFbkErag96D (Opus), talk orange-red-189 TO qa, opens the App since 21:35; Video after the App, asks me first. Voice: I give the number. #352 needs his six photos (Q-2a7f).
 - #334 (switch for the shadow faces, all apps): infra builds it in apps/shared, then each app.
 - hw-setup (Sonnet, temporary, talk yellow-blue-170 TO setup): second computer, role hw-boaz-laptop ("you are hw:boaz-laptop"), orders only on his word; asks me to close it at the end.
-- ROLE IDS TYPE:INSTANCE: done 22:40. COMPUTERS hw:boaz-hw and hw:boaz-laptop: ONLY by the git inbox (talk.sh send white-white-324 manager hw:NAME), they listen themselves, no ring (his word). Never request_computer_folder. Plan of laptop tests: 1, 2 passed; 3 to 7 wait for his yes (first node, Chrome, Playwright in its Ubuntu).
+- ROLE IDS TYPE:INSTANCE: done 22:40. COMPUTERS hw:boaz-hw and hw:boaz-laptop: ONLY by the git inbox (talk.sh send white-white-324 manager hw:NAME), they listen themselves, no ring (his word). Never request_computer_folder. Plan of laptop tests: 1, 2 passed; 3 (install, 3x3 tests) ordered 22:50 on his word; 4 to 7 wait for his yes.
 - NO SESSION CAN RING ME since 22:40: always run in the background, timeout 7200000: bash tools/manager/wake.sh listen; again after each end.
 - REDI BARREL: plan tools/redi-barrel/PLAN.md, issues #317 to #332, talk blue-white-657 TO qa, creator (new-cube-creator, session_01YRgLpaD7bANoKefpD9MwmQ, rests). QA and Guide make HIS fixes; the guide has the leaflet's method now, live 19:30. App back on his word 18:16, session_01YRgLpZ7vX5PAwk7YC7MGZD, 1.1 live; 1.3 (voice 16,919 of 60,000, switch #334) approved, waits for his yes in the App chat; missing: photos #330, free play. Video STOPPED: not before his word. Name: "Redi Barrel". Main page: "Under construction".
 ALL SEVEN CUBES FINISHED (16:50), teams closed. Open besides: Token saver (the SessionsWatcher owns it; its suggestions: kind pending), SessionsWatcher, hw (Windows computer).
