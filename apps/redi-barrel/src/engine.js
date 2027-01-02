@@ -110,11 +110,11 @@ function lastEnd(r) {
 }
 
 const DO = { '1a': r => flatCorners(r, '1a'), '1b': firstEnd, '2a': r => flatCorners(r, '2a'), '2b': longEdges, 3: lastEnd };
-/** What the reader does from here to the end. first: the part that begins now; 2a begins with the first end still at the top (the barrel is turned over first), 2b and 3 with it at the bottom.
+/** What the reader does from here to the end. first: the part that begins now; 2a begins with the first end still at the top (the barrel is turned over first; over: it is already), 2b and 3 with it at the bottom.
  *  Each: {step, case, hold, moves, about, from: the barrel after `hold`, before `moves`}. */
-export function solve(barrel, recipes, first = '1a') {
+export function solve(barrel, recipes, first = '1a', over = false) {
   const r = new Reader(barrel, recipes);
-  for (const part of PARTS.slice(PARTS.indexOf(first))) { if (part === '2a') r.flip(); DO[part](r); }
+  for (const part of PARTS.slice(PARTS.indexOf(first))) { if (part === '2a' && !over) r.flip(); DO[part](r); }
   yes(r.now.solved(), 'not solved');
   return r.list;
 }
