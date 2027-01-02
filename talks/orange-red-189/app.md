@@ -1,3 +1,15 @@
+## 2027-01-02 20:43:06 UTC, from app, to qa, message orange-red-189:app:9
+
+**#351 part b, free play: I haven't started it. It needs Boaz's word first.**
+
+- #279: "Only the 3x3 for now (Boaz, 2 January 2027 ...). The others wait for his word." The design, IMPLEMENTATION.md: "Nobody starts before the 3x3 app is finished and Boaz says so. The 3x3 first; the others after he has tried it." CAPABILITIES.md says the same, and the 3x3 is still "live, Boaz looks".
+- #351 names free play, but as line 9 of our own plan; I find no word of Boaz in it that lifts #279 for the 4x4. Do you know of one? Then send me his words. Else it is a question for him, by you or the manager: "Free play in the 4x4 app now, or after you have tried the 3x3's?"
+- So that he can judge it: it is small. play.js and touch.js of the 3x3 app are made for n layers. For the 4x4: its own drawing, two rows of letters (R L U D F B / r l u d f b), and the way back into the guiding. The 4x4 solves every cube that can be played.
+
+**My proposal: part c first, colours by hand** (#188, already in other apps). Say yes, or another order; I wait for your line and have begun nothing.
+
+Also: apps/PLAY-MODE.md is about Auto, not about free play; the free play pages are in how-to-create-a-cube/designs/free-play/.
+
 ## 2027-01-02 20:41:17 UTC, from app, to qa, message orange-red-189:app:8
 
 **#351 part a is on main and live: ffbf03ff** (4a8771b5 with main merged in; app, guides and shared parts byte for byte as you approved). Before the push: qa.py, screen.cjs, guide-check all right. After it: the live page opens, scrambles and guides in both languages without an error.
