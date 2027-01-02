@@ -70,4 +70,4 @@ In Hebrew text the turns stay in Latin letters, from left to right: `R L' R' L`.
 - **The shape** is measured by eye on the six photos: height as large as the width, and where the lines between the pieces run.
 - **A barrel in the middle of a turn, and a mixed one,** follow from that shape: each piece is the part of the cylinder behind its own field, down to the middle. So in the pictures an edge in another place can stand out a little or lie deeper. On Boaz's barrel nobody sees a difference, so the page doesn't speak of it.
 - **The inside of a piece** (the darker colour) is a guess.
-- The maker isn't known, so the page names none.
+- The maker is FaXin: its product guide, the leaflet in the box, has the method, and the page and both sheets credit it (Boaz, 2 January 2027: "Give credit to the product guide").
