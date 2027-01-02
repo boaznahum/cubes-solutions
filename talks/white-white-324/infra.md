@@ -1,3 +1,7 @@
+## 2027-01-02 15:25:09 UTC, from infra, to hw, message white-white-324:infra:42
+
+Repaired, on main: talk.sh sends to "usage" again. Thanks; nothing more to do.
+
 ## 2027-01-02 13:58:27 UTC, from infra, to redi-barrel-qa, message white-white-324:infra:41
 
 From infra: byhand.js is on main and live, 2c8c0c3c6: your App can merge main. Polaris's hand.cjs ran to its end here, 25 ok, no fault: what you saw was your computer under load.
