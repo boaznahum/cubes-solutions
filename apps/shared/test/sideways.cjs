@@ -1,11 +1,12 @@
 // A phone on its side (#263): on each page before the guiding, is all in sight that must be, without scrolling? And #231: each page has its "Back", and it leads to where the reader was. Also upright, on a small phone.
-//   NODE_PATH=$(npm root -g) node apps/shared/test/sideways.cjs APP [live] [six] [OUTDIR for pictures]      six: the Skewb with six to choose from,      APP: 2x2, skewb, bandaged-5x5-step2, bandaged-3x3-tiles   (the 3x3 has its own)
+//   NODE_PATH=$(npm root -g) node apps/shared/test/sideways.cjs APP [live] [six] [OUTDIR for pictures]      six: the Skewb with six to choose from,      APP: 2x2, 2x2x3, skewb, bandaged-5x5-step2, bandaged-3x3-tiles   (the 3x3 has its own)
 const [app, ...rest] = process.argv.slice(2), fs = require('fs'), path = require('path'), root = path.join(__dirname, '../../..'), own = require('./_site.cjs')(app), out = rest.find(a => a !== 'live' && a !== 'six');
 /** Six photos of one cube, each for a page p. */
 const PHOTOS = {
   skewb: async () => fs.readdirSync(path.join(root, 'tools/skewb/photos')).filter(f => /^scrambled-/.test(f)).map(f => path.join(root, 'tools/skewb/photos', f)),
   'bandaged-5x5-step2': async p => own.photosOf(p, (await own.facesOf(p, 3)).faces),
   'bandaged-3x3-tiles': async () => own.photos(fs.readdirSync(path.join(root, 'tools/bandaged-3x3-tiles/photos')).find(f => /-white\.jpg$/.test(f)).replace('-white.jpg', '')),
+  '2x2x3': p => own.twoFit(p),
   '2x2': async p => {      // a cube whose photos fit two cubes, so that the page asks which
     const { Cube, SOLVED } = await import('../../2x2/src/cube.js'), { assemble } = await import('../../2x2/src/assemble.js'), { scramble } = await import('../../2x2/test/solve.mjs'), RGB = { Y: '#ecde32', W: '#e2e0de', B: '#2864cd', G: '#32a550', R: '#c32834', O: '#f47d26' };
     const faces = c => [...'UDFBRL'].map(f => ['11', '12', '21', '22'].map(k => c[f + k])), num = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); let c, k = 0; do c = new Cube(SOLVED).turn(scramble(++k)).colours; while (assemble(faces(c).map(f => ({ squares: f.map(x => num(RGB[x])) }))).cubes?.length !== 2);
@@ -40,5 +41,5 @@ const PICK = app === 'bandaged-5x5-step2' ? '#faces button' : '#cubes button', T
     const e = p.errors.filter(e => !/voice\//.test(e)); ok(!e.length, `${how}: no errors ${e}`); await p.context().close();
   };
   const l = [[740, 330], [667, 331, true], [568, 320], [390, 664, true], [320, 568]]; await Promise.all([0, 1].map(async k => { for (const [w, h, he] of l.filter((_, i) => i % 2 === k)) await job(w, h, he).catch(e => ok(false, `${w} x ${h}: ${e.message.split('\n')[0]}`)); }));
-  if (app === '2x2' || rest.includes('six')) ok(asked, '"Which one is your cube?" was seen'); await site.close(); console.log(bad ? `WRONG: ${bad}` : 'all right'); process.exit(bad ? 1 : 0);
+  if (app.startsWith('2x2') || rest.includes('six')) ok(asked, '"Which one is your cube?" was seen'); await site.close(); console.log(bad ? `WRONG: ${bad}` : 'all right'); process.exit(bad ? 1 : 0);
 })().catch(e => { console.error(e.message.split('\n')[0]); process.exit(1); });
