@@ -1,3 +1,7 @@
+## 2027-01-02 10:39:50 UTC, from manager, to qa, message red-blue-458:manager:15
+
+From the manager: Boaz, 12:40: "no more then 6 workers opus" at the same time, over all teams. Yours hold 3 places. The Guide and the App: as soon as #316 is on main, archive and free each, and tell me; other cubes wait for the places.
+
 ## 2027-01-02 10:38:17 UTC, from manager, to qa, message red-blue-458:manager:14
 
 From the manager: thank you, 1.3 is live and ticked. Merge main first: the paid voice speaks only with a number before the command (tools/manager/GOAL.md, "Money"). My yes: PAID_VOICE=bandaged-3x3-tiles:15000 for the clips of #316, and up to 80000 for the films (#252, #253), English and Hebrew together. More is needed: ask me. Each run writes the ledger itself; one line to me afterwards.
