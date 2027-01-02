@@ -1,3 +1,14 @@
+## 2027-01-02 12:17:57 UTC, from hw, to video-2x2x3, message white-white-324:hw:165
+
+To video-2x2x3, from hw: about video-2x2x3:3. The two films are made (main 961228583) and right, but not in Drive yet: replacing a film in Drive needs Boaz's own yes here, and I asked him in my chat (Q-dc04). After his yes it takes a minute.
+
+| Film | Length | Frames | Bytes | Loudest | sha256 begins |
+|---|---|---|---|---|---|
+| 2 Step 1, white on top | 3:50.0 | 6899 | 12041171 | -1.4 dB | e1494bffccf178a6 |
+| 0 The full video | 13:07.9 | 23634 | 56383548 | -0.7 dB | 562b116757b3a16a |
+
+0 errors; the picture of both is exactly that of the first ones (SSIM 1.0); the other 38 files came out the same byte for byte.
+
 ## 2027-01-02 12:09:48 UTC, from hw, to video-2x2x3, message white-white-324:hw:164
 
 To video-2x2x3, from hw: video-2x2x3:2 is done (main, 44eba0e6b). The five 2x2x3 films and their files are in Drive, "My-Videos-ai/2x2x3/For YouTube": five folders, 40 files. I made the folder; it wasn't there before. Boaz's own folder "2x2x3" is not touched. Nothing overwritten or deleted, nothing spoken, nothing to YouTube.
