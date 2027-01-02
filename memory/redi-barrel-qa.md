@@ -1,6 +1,6 @@
-Saved 2027-01-02 19:08 UTC, commit 0198451cb
+Saved 2027-01-02 20:34 UTC, commit a45d64931
 
-# Redi Barrel QA, memory (2 Jan 2027, 18:45 Israel)
+# qa:redi-barrel (my role id since 2 Jan 22:30), memory, 2 Jan 2027
 Talk blue-white-657, I am "qa" there. Plan: tools/redi-barrel/PLAN.md. Work until every line is done; questions to the manager; what I approve goes on main without Boaz. Opus medium is right for this QA (manager).
 Sessions: Guide session_01YRgLpYkZPYLFBCNdaXvMCB (open, Boaz talks with it directly), manager session_01YRgLpbsPz4AqibcXk5y3jh (ring only with the exact line that wake.sh prints), infra session_01YRgLpYcaB3Vj7JjuNynimj. App session_01YRgLpZ7vX5PAwk7YC7MGZD (opened 18:35). Video: archived and freed, its work is on main. Open one: create_session, opus, medium, source_url the repo, prompt only "You are the Redi Barrel app".
 Name: Redi Barrel (חבית רדי), final. On the main page guide and app have the flag "Under construction".
