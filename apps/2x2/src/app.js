@@ -7,7 +7,7 @@ import { CELLS, Cube, SOLVED } from './cube.js';
 import { readPage } from './page.js';
 import { changed } from './recipe.js';
 import { SAY, STAGES, history, matters as greyOf } from './guide.js';
-import { LESSONS, alone, course, pageAt } from './lesson.js';
+import { LESSONS, TRIED, alone, course, pageAt } from './lesson.js';
 import { asked as linkOf } from '../../shared/link.js';
 import { pageOf } from './link.js';
 import { needed } from './view.js';
@@ -310,7 +310,7 @@ async function begin(cube, source, last = null, still = false, id = null) {
   if (still) addEventListener('click', () => wake(), { once: true, capture: true }); else wake();
   await page;
   if (!rules) return;
-  const anew = !last && source !== 'bank' && lastWay() === 'beginner' && !cube.solved() && await loaded();      // a new cube begins with the introduction (#230); Advanced, a ready cube and a kept one don't
+  const anew = !last && source !== 'bank' && lastWay() === 'beginner' && !cube.solved();      // a new cube begins with the introduction (#230); Advanced, a ready cube and a kept one don't
   from = source; parts = last ? last.parts : [first(cube.colours, lastWay())]; mine = last?.id || id || own.idFor({ parts }); build();      // the same cube again is not a second row
   at = last ? stepOf(steps, last) : 0;
   if (!still) opener.opened(); screen('guide'); if (anew) { halt(0, true); introduced = true; return lessons.help('puzzle'); }
@@ -330,15 +330,15 @@ async function linked(hash = location.hash) {
 }
 addEventListener('hashchange', () => linked());
 // The Tutorial (#230): lesson.js says what is in it, ../../shared/tutorial.js is its page and the way out of a step and back (#267).
-const LINES = { puzzle: 'The pieces and the colours', moves: "What R, U and R' mean", places: 'How you see it in Step 2', broken: 'Why that is normal in Step 3' }, TRIED = 'c08'; let pages = null, introduced = false;      // introduced: the lesson over the step is the introduction of a new cube
+const LINES = { puzzle: 'The pieces and the colours', moves: "What R, U and R' mean", places: 'How you see it in Step 2', broken: 'Why that is normal in Step 3' }, taught = async () => { await page; return !!rules; }; let pages = null, introduced = false;      // introduced: the lesson over the step is the introduction of a new cube
 /** A lesson, or one page of it. help: only this lesson, over the step that is there. */
 async function learn(id, help = false) {
-  if (!help && !$('guide').hidden) halt(); if (!await loaded()) return; pages ||= course(ready(bank.find(c => c.id === TRIED)).colours, rules); if (pageAt(pages, id) < 0) return screen('tutorial');
+  if (!help && !$('guide').hidden) halt(); if (!await taught()) return; pages ||= course(ready(TRIED).colours, rules); if (pageAt(pages, id) < 0) return screen('tutorial');
   if (!help) { introduced = false; lessons.drop(); opener.opened(); say(''); wake(); }
   parts = [{ way: lastWay(), cut: 0 }]; mine = null; steps = help ? alone(pages, id) : pages; at = pageAt(steps, id); bar.jumped = linkedAt = -1; screen('guide'); go(at);
 }
-const lessons = tutorial({ T, screen, home: () => screen('photos'), ready: () => loaded(), play: learn, follow: link => { wake(); linked(link); }, keep: () => { if (!$('guide').hidden) keep(); },
-  rows: Object.entries(LESSONS).flatMap(([id, name]) => (id === 'steps' ? ['next', 'places', 'twist'].map(k => STAGES[k]).map(([n, title]) => ({ id: 'steps.' + n, name: `Step ${n}`, line: title, tries: `#ready=${TRIED}&step=${n}` })) : [{ id, name, line: LINES[id] }])),
+const lessons = tutorial({ T, screen, home: () => screen('photos'), ready: taught, play: learn, follow: link => { wake(); linked(link); }, keep: () => { if (!$('guide').hidden) keep(); },
+  rows: Object.entries(LESSONS).flatMap(([id, name]) => (id === 'steps' ? ['next', 'places', 'twist'].map(k => STAGES[k]).map(([n, title]) => ({ id: 'steps.' + n, name: `Step ${n}`, line: title, tries: `#ready=${TRIED.id}&step=${n}` })) : [{ id, name, line: LINES[id] }])),
   hold: () => { const was = { parts, from, mine, steps, at, linkedAt, jumped: bar.jumped }, done = busy || waits !== null ? turned : null; halt(done); return () => { const begins = introduced; introduced = false; halt(); ({ parts, from, mine, steps, at, linkedAt } = was); bar.jumped = was.jumped; screen('guide'); if (begins) go(at); else resume(done, done !== null); }; } });
 $('learn').onclick = () => screen('tutorial');
 /** The button beside the cube: one at a time, with two the cube gets too small on a small phone. */
