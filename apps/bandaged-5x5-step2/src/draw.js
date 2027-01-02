@@ -1,6 +1,6 @@
 // Draws the cube as the guide does: from the front and right, the hidden faces floating next to it, and the guide's outlines.
 import { PACE } from './pace.js';
-import { arrows } from './arrows.js';
+import { arrows, grown, turnsOver } from './arrows.js';
 import { CELLS, PLACE, SPIN, beside, moved, pieceOf, spec } from './cube.js';
 import { isPale } from './guide5.js';
 import { pale6 } from './guide6.js';
@@ -69,6 +69,7 @@ export class Drawing extends Moving {
       start(); solid(S, tiles, cube.tiles, M, turning); put(b); g.drawImage(S.el, 0, 0, w, h, 0, 0, w, h);
     } else { start(); floating(S, tiles, M); solid(S, tiles, cube.tiles, M); put(S.el); }
     if (!turning) for (const a of this.arrows) if (a.axis) body(g, p => this.at(p), a); else arrow(g, a.pts.map(p => this.at(p)), 1.6 * this.s, a);
+    if (!turning) for (const a of this.arrows) if (grown(a)) turnsOver(g, this.at(a.over), 1.6 * this.s);
     if (this.small) return;
     this.names([['left', [-7.1, 3.1, -.6]], ['back', [-.6, 3.1, -7.1]], ['front', [-3.7, -4.2, 2.5]], ['right', [2.5, -4.2, -3.7]], ['bottom', [3.2, -7.1, 3.2]]].map(([t, p]) => [show(t), p]), .62 * this.s);
   }

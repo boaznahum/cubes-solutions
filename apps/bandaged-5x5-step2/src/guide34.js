@@ -61,7 +61,7 @@ export function part(n, { cube, step, next, slow, later, known }) {
   const S = SAY34, solve = n === 3 ? step3 : step4, name = S.part[n].slice(0, -1), out = (colour, places) => places.map(place => ({ place, colour }));
   const place = more => ({ part: n, ...more });
   const turn = m => ({ move: m, say: `${m}.` }), once = t => { if (known.has(t)) return []; known.add(t); return [t]; }, middle = moves => (n === 4 && moves.some(m => m[0] === 'M') ? once(S.middle4) : []);      // what a sentence explains, it explains once
-  /** The moves of a case that is another one after a turn of the front. Step by step: the setup, the case as always, the undo, and nothing is merged; the first time a move at a time (the case only if it is new).
+  /** The moves of a case that is another one after a turn of the front. Step by step: the setup, the case as always, the undo, and nothing is merged, all on one page, each part with its words (#259).
    *  Advanced: the guide's short row, and what its last turn is made of. from: [the piece, where it goes]; one: what these steps have in common; short: where the piece is, move by move, in the short row. */
   function elsewhere({ setup, core, undo, base, other, wide }, from, one, short) {
     const { id } = one.place, fresh = !known.has(id), goes = [['turn', setup, from[0]]], takes = [['to', moved(from[0], setup), from[1]]], orange = p => out('orange', [p]);
@@ -71,9 +71,7 @@ export function part(n, { cube, step, next, slow, later, known }) {
       const all = [setup, ...core, undo], end = all.length - 1, way = all.reduce((l, m) => [...l, moved(l[l.length - 1], m)], [from[0]]), caseId = other ? `${id} f` : base.id;
       const row = { ...one, sequence: all, gaps: [1, end] }, line = a => [a ? a === end ? { text: 'Undo' } : { ok: true, text: base.title } : { text: 'Setup' }];
       const words = { 0: [{ say: S.setup4, arrows: goes }], 1: [S.case4, { say: base.title.replace(/\.?$/, '.'), arrows: takes }, ...(other ? [S.other4] : []), ...middle(core)], [end]: [S.undo4] };
-      const play = (a, b) => step({ ...row, lines: line(b > end && !a ? 1 : a), title: all.slice(a, b).join(' '), acts: all.slice(a, b).flatMap((m, i) => [...(words[a + i] || []), turn(m)]), ...(b - a > 1 ? { together: true, start: a } : { at: a }), tiles: [way[a]], marks: orange(way[b]) });
-      if (!fresh) play(0, end + 1);
-      else { play(0, 1); if (known.has(caseId)) play(1, end); else core.forEach((_, i) => play(i + 1, i + 2)); play(end, end + 1); }
+      step({ ...row, lines: line(1), title: all.join(' '), acts: all.flatMap((m, i) => [...(words[i] || []), turn(m)]), together: true, tiles: [way[0]], marks: orange(way[end + 1]) });
       known.add(caseId);
     }
     known.add(id);
@@ -97,7 +95,7 @@ export function part(n, { cube, step, next, slow, later, known }) {
     const y = why => turns.flatMap(m => [why, { move: m, say: { y: SAY_Y.y, y2: SAY_Y.y2, "y'": SAY_Y["y'"] }[m], along: n === 3 ? marks(now) : out('orange', now.map(p => p[0])) }]);
     const acts = n === 3
       ? [{ say: now.length > 1 ? S.two : S.tile(NAMES[c0[now[0][0].split(' ')[0]]]), marks: marks(now) }, ...y(S.bring)]
-      : [{ say: S.piece, marks: out('orange', now.map(p => p[0])) }, ...y(S.front), { say: S.spot, marks: marks(hit.pairs) }, ...uw.flatMap(m => [S.yellow, { move: m, say: S.turnUw[m], along: orange }, { marks: marks(hit.pairs) }])];
+      : [{ say: S.piece, marks: out('orange', now.map(p => p[0])) }, ...y(S.front), { say: S.spot, marks: marks(hit.pairs) }, ...uw.flatMap(m => [S.yellow, { move: m, say: S.turnUw[m], along: [...orange, ...out('cyan', hit.pairs.map(p => p[1])).map(x => ({ ...x, still: true }))] }, { marks: marks(hit.pairs) }])];
     const title = c.title.replace(/\.?$/, '.'), split = n === 4 && apart(c, later[4]), lines = [legend, split ? { text: c.title } : { ok: true, text: c.title }];
     step({ title: [...turns, ...uw].length ? `Turn ${[...turns, ...uw].join(' ')}` : 'Hold it as it is', place: place({ name: c.title }), acts: [...acts, title], marks: marks(hit.pairs), lines, part: n });
     const at = moves.reduce((l, m) => [...l, l[l.length - 1].map(p => moved(p, m))], [hit.pairs.map(p => p[0])]);
@@ -105,8 +103,7 @@ export function part(n, { cube, step, next, slow, later, known }) {
     const from = hit.pairs[0];
     if (split) { elsewhere(split, from, one, at.map(l => l[0])); continue; }
     const m4 = middle(moves), go = { say: 'Now do the moves.', ...(n === 4 ? { arrows: [['to', ...from]] } : {}) };
-    if (slow() && !known.has(c.id)) moves.forEach((m, i) => step({ ...one, title: m, acts: [...(i ? [] : [...m4, go]), turn(m)], at: i, tiles: at[i], marks: out('orange', at[i + 1]) }));
-    else step({ ...one, title: moves.join(' '), acts: [...m4, go, ...moves.map(turn)], together: true, tiles: at[0], marks: out('orange', at[moves.length]) });
+    step({ ...one, title: moves.join(' '), acts: [...m4, go, ...(slow() && !known.has(c.id) ? [{ rest: true }] : []), ...moves.map(turn)], together: true, tiles: at[0], marks: out('orange', at[moves.length]) });
     known.add(c.id);
   }
 }

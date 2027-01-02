@@ -17,6 +17,7 @@ for (const [n, c] of bank.entries()) for (const way of ['learn', 'quick']) {
     const t = l[0].title, moves = l.flatMap(s => s.turn).length;
     if (l[0].sequence && l[0].at > 0) no(`a sub-step begins in the middle of a row: ${t}`, c);
     const step = l.findIndex(s => /^Step \d( is done)?$/.test(s.title)); if (step >= 0 && (step || l.some(s => !s.opens && !s.ends))) no(`"${l[step].title}" is not a sub-step of its own: ${l.map(s => s.title).join(' / ').slice(0, 160)}`, c);
+    for (const [i, s] of l.entries()) if (s.sequence && (s.at !== undefined || s.turn.join(' ') !== s.sequence.join(' '))) no(`a row on more than one page (#259): ${s.title} of ${s.sequence.join(' ')}, page ${i + 1} of its sub-step`, c);
     if (moves > 60) no(`${moves} moves in one: ${t}`, c);
   }
 }
