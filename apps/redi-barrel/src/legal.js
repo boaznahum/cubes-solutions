@@ -20,11 +20,17 @@ export const ways = (place, shape) => (shape === 'long edge' ? [null] : (shape =
 
 export const WHY = {
   pair: 'The two corners of a column, one above the other, always have the same colour.', twice: 'Each colour has only one column of corners.', order: 'The colours of the corners don\'t follow each other as on a real barrel.',
-  way: 'No piece can lie like this here.', edge: 'This edge is there twice.', long: 'Each colour has only one long edge.', end: 'Each colour has only two end edges.', swap: 'Two edges are exchanged. No turns can do that: look at each edge again.',
+  way: 'No piece can lie like this here.', edge: c => `The two ${c} end edges can't both lie like this. Look at their flat sides again.`, long: 'Each colour has only one long edge.', end: 'Each colour has only two end edges.', swap: 'Two edges are exchanged. No turns can do that: look at each edge again.',
 };
-/** entered: {place: what lies there}, places can be missing. -> {barrel: null while something is missing or wrong, wrong: [places], why: '' or one of WHY}. */
+/** The same in Hebrew; the page's own list of sentences (he.js) takes them from here. */
+const HE_F = { blue: 'הכחולות', yellow: 'הצהובות', green: 'הירוקות', red: 'האדומות' };
+export const WHY_HE = {
+  pair: 'שתי הפינות של עמודה, זו מעל זו, הן תמיד באותו צבע.', twice: 'לכל צבע יש רק עמודה אחת של פינות.', order: 'סדר הצבעים של הפינות אינו כמו בחבית אמיתית.',
+  way: 'אף חלק לא יכול לשכב כך במקום הזה.', edge: c => `שתי צלעות הקצה ${HE_F[c]} לא יכולות לשכב כך שתיהן. בדקו שוב את הצד השטוח שלהן.`, long: 'לכל צבע יש רק צלע ארוכה אחת.', end: 'לכל צבע יש רק שתי צלעות קצה.', swap: 'שתי צלעות מוחלפות ביניהן. אי אפשר להגיע לזה בסיבובים: בדקו שוב כל צלע.',
+};
+/** entered: {place: what lies there}, places can be missing. -> {barrel: null while something is missing or wrong, wrong: [places], why: '' or a sentence of WHY, he: the same of WHY_HE}. */
 export function check(entered) {
-  const no = (why, wrong) => ({ barrel: null, wrong, why: WHY[why] }), has = p => entered[p];
+  const text = (l, why, c) => (typeof l[why] === 'function' ? l[why](c) : l[why]), no = (why, wrong, c) => ({ barrel: null, wrong, why: text(WHY, why, c), he: text(WHY_HE, why, c) }), has = p => entered[p];
   // the corners first: they never change their places, so they say how the barrel is held
   const colours = COLUMNS.map(c => { const l = ['U' + c, 'D' + c].filter(has); return l.length ? entered[l[0]].colour : null; });
   for (const c of COLUMNS) { const l = ['U' + c, 'D' + c]; if (l.every(has) && entered[l[0]].colour !== entered[l[1]].colour) return no('pair', l); }
@@ -40,7 +46,7 @@ export function check(entered) {
     const all = tableOf(key), found = PLACES.filter(has).map(p => [p, all[p].find(([, , l]) => same(l, entered[p]))]), bad = found.filter(([, f]) => !f).map(([p]) => p);
     if (bad.length) { fault ||= no('way', bad); continue; }
     const at = {}; for (const [p, [piece]] of found) (at[piece] ||= []).push(p);
-    const double = Object.values(at).find(l => l.length > 1); if (double) { fault ||= no('edge', double); continue; }
+    const double = Object.values(at).find(l => l.length > 1); if (double) { fault ||= no('edge', double, entered[double[0]].colour); continue; }
     if (found.length < PLACES.length) return { barrel: null, wrong: [], why: '' };
     const how = {}; for (const [, [piece, rotation]] of found) how[piece] = rotation;
     const barrel = new Barrel(PLACES.map(p => how[p])), held = HELD[key];
