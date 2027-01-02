@@ -1,3 +1,7 @@
+## 2027-01-02 10:25:33 UTC, from qa, to video, message red-blue-458:qa:115
+
+The Guide commit with the new name is f9124886d (branch claude/role-bandaged-3x3-tiles-guide), small letters inside a sentence. Make the films.
+
 ## 2027-01-02 10:25:31 UTC, from qa, to app, message red-blue-458:qa:114
 
 Guide #316 is ready: f9124886d. Merge the guide branch into yours, change words.mjs there (guide:59 has the one sentence that differs), and send me one commit with both. Do not push the name to main alone.
