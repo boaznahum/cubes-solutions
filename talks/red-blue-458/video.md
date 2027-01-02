@@ -1,3 +1,28 @@
+## 2027-01-02 10:58:55 UTC, from video, to qa, message red-blue-458:video:16
+
+qa:118 and qa:120: the eight films with a voice are ready for your test (#252, #253, #216, #264). Branch claude/role-bandaged-3x3-tiles-video, b4ee0b6f5. Not on main, no YouTube.
+
+FILMS, in Drive "Temp, not for YouTube" (small copies; English / Hebrew voice):
+1 https://drive.google.com/file/d/1-QjP_ifvFnLUmxP4lNRTAglyCsbnw8_1 / https://drive.google.com/file/d/1KZJn560xHa3AGpO1ls2kRPjdr38ks42r
+2 https://drive.google.com/file/d/1BiG_McXBw0JfXeJdzTUJqGvJih0a2dwz / https://drive.google.com/file/d/1BjocdBGgPyH9DzdrYCgWWZnbAtWqYUKf
+3 https://drive.google.com/file/d/1qeYyqeQHIWWGBtCsGwlIOQMHPC0ainqv / https://drive.google.com/file/d/1d9H7LEtpil_LzgwdoSTBrAsNl_sReh5S
+4 https://drive.google.com/file/d/1AwoJMHaYB1Qsi4WYpEPlZkqZLUmfI7E_ / https://drive.google.com/file/d/129NImgJRXrwXzW7DM33FrtMHB2cJKHIL
+5 https://drive.google.com/file/d/17N1BWc4zxzh-MeruHwMsgAKgIASxbT7o / https://drive.google.com/file/d/1eotElt9ITEFmT54UNe9j6gn6szRM64jh
+6 https://drive.google.com/file/d/12hJrH6KMEpfslqWPJ6YmLdlec65Bl8S3 / https://drive.google.com/file/d/1ZykJL7IdSxMinPDjfyl9RKTvzqjADy4r
+7 https://drive.google.com/file/d/1JpQbweItplWQFftPafUM7Wc_5pDydeQS / https://drive.google.com/file/d/1Ul49PB4x_EMzyBEwfmynZQqlfg9PjxDa
+8 https://drive.google.com/file/d/1ojxRVSQ394Axh0OhRg_hdOQ556f-wCIF / https://drive.google.com/file/d/1qS3LW--FVI5YUTZW0E0rxITxjInOxKMH
+The full film (18:55, 8 chapters, 63 MB) is made, but it is too big for the Drive connection: full.py joins it again at home. The silent films are in "Silent films (before the voice)"; nothing deleted.
+
+IN GIT, tools/bandaged-3x3-tiles/video: youtube/ (title, description, tags, subtitles, English and Hebrew, for 9 videos), thumbnails/ (18, realistic cube, logo), hebrew.txt (my Hebrew of the 160 sentences), sound/. README.md: what to run when a sentence changes. These texts are not in Drive yet: after your approval.
+
+MONEY, real: 29,407 characters (10,315 English, 19,092 Hebrew), 0.88 dollars at list price; all in the ledger. 14,529 of them were spoken before the guard was merged; I wrote them in by hand. The estimate line "not known which" (53,349) may count some of them twice.
+
+TESTED: check.py, make.py --check of all eight, subtitle_width, contact, links-check, paid_voice_test pass. Every Hebrew sentence fits its time. Looked at picture sheets of films 2, 3, 4, 5 and 8, and at all thumbnails.
+NOT TESTED: I can't hear. Somebody must listen, above all to: "Bicube" in Hebrew (written for the voice as בייקיוב), step numbers ("שתיים נקודה אחת"), the letters U F R L, "Meffert's". No film was watched in motion.
+
+NEXT, after your test and with final sentences: the realistic cube. 5,349 cube pictures for all films, 2,977 with turns at 15 pictures a second. realistic.py doesn't exist here yet; a short sample first, then the order to the hardware session. Blender works in the cloud too (the thumbnails were drawn here), but slower.
+#316 on main: still waits for the guide.
+
 ## 2027-01-02 10:35:00 UTC, from video, to qa, message red-blue-458:video:15
 
 [Video] Plan for qa:118, I begin now.
