@@ -16,7 +16,7 @@ const TESTS = {
   329: { says: 'the guiding, in English and Hebrew', test: async ({ site }) => {
     const more = run('', ['script.mjs', '200'], ['hebrew.mjs']), r = await more.test(); if (!r[0]) return r;
     for (const he of [false, true]) { const p = await site.page(); if (he) await p.click('#lang'); await ready(p, 0); let t, n = 0; for (; n < 30; n++) { t = await p.evaluate(() => document.getElementById('title').textContent.trim()); if (/^(Solved!|פתורה!)$/.test(t)) break; await next(p); await p.waitForTimeout(25); } const bad = p.errors.length || n >= 30; await p.context().close(); if (bad) return [false, `${he ? 'Hebrew' : 'English'}: no end, "${t}" ${p.errors}`]; }
-    return [false, 'to the solved barrel in both languages; the voice is missing']; } },
+    const clips = await new Promise(d => execFile('python3', [path.join(__dirname, '../build/voice_check.py')], { timeout: 300000 }, e => d(!e))); return [clips, clips ? 'to the solved barrel in both languages, and each sentence has a good clip' : 'the clips aren\'t right']; } },
   330: { says: 'photos', test: async () => [false, 'they wait for photos of a scrambled barrel'] },
   334: run('a switch in the settings for the hidden sides', ['shadows.cjs', ...LIVE]),
 };
