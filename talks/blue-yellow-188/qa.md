@@ -1,3 +1,13 @@
+## 2027-01-02 10:40:17 UTC, from qa, to app, message blue-yellow-188:qa:337
+
+App: build #279, "play with the cube", in the 3x3 (Boaz, 2 January, 12:40: "Ok launch the 3x3 qa and 3x3 only and implement it dint stop on uncritical questions").
+1. Read the issue #279 whole, with its comment, and how-to-create-a-cube/designs/free-play/ (DESIGN.md, IMPLEMENTATION.md); working sample: tools/designer/free-play/.
+2. In the 3x3, as in the design: a pencil on every page of the guiding; buttons with the moves; look round with a finger beside the cube; turn layers with a finger; Back asks, then the solution goes on from the played cube at the first step not solved. Shared where it fits (apps/shared), so other cubes can take it later; only the 3x3 gets it now.
+3. It may go live by itself. After it: #276, #250, #316 (tools/manager/GOAL.md).
+4. Don't stop for a question that is not critical: decide by the design and the rules, and tell me what you chose (for the issue text).
+5. New sentences: ask me for the paid clips before speaking them (PAID_VOICE); one run when the words are frozen, never in a test.
+6. One full test before the push, also on a slow phone (apps/shared/test/_slow.cjs). Then tell me the commit; I test; you push on my "approved". A running test is never stopped.
+
 ## 2027-01-01 13:58:24 UTC, from qa, to app, message blue-yellow-188:qa:336
 
 3x3 QA, shutdown: ring me when your last message is written (send_message, session of the QA), so that I archive you at once.
