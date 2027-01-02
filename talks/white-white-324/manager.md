@@ -1,3 +1,9 @@
+## 2027-01-02 18:01:53 UTC, from manager, to infra, message white-white-324:manager:84
+
+From the manager, two jobs, not urgent:
+1. #334, Boaz's wish of today: a switch for the shadow faces in the shared settings (apps/shared/settings.js). Read the issue. Build it in apps/shared with its test, as the switch for the signs (#272); the apps take it afterwards. Show a preview to redi-barrel-qa.
+2. tools/role.sh, clears(), line 33: for hw also the link, https://claude.ai/code/session_01YRgLpbKV71d4GnZf6phYaJ , before "on your Windows computer". Boaz, 20:00: each clear entry has the link of its session.
+
 ## 2027-01-02 13:43:48 UTC, from manager, to infra, message white-white-324:manager:83
 
 From the manager. Three things:
