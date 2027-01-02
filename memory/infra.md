@@ -17,7 +17,7 @@ AFTER THE CLEAR, FIRST: run python3 tools/designer/context_look.py, write in you
 
 **On main:** apps/shared/test/_top.cjs and _settings.cjs take APP; an app with signs needs a line in EXPLAINS of _settings.cjs (the 2x2 team adds its own). Nothing of mine is in work.
 
-**Live:** byhand.js takes many as an object (3aea220c3): 2x2 2.2, Skewb 1.36, bandaged 5x5 2.42, Bandaged 3x3 1.1, Polaris 2.7, 3x3 1.51. apps/shared/test/_slow.cjs APP: a new cube starts without cubes.json; red on the bandaged 5x5's branch, its app and QA know (infra:19, 23). **In work:** 69db92dc5 (_settings.cjs for the bandaged 5x5), branch claude/role-infra-small, waits for the yes of bandaged-qa, then to_main.sh.
+**Live:** byhand.js takes many as an object (3aea220c3): 2x2 2.2, Skewb 1.36, bandaged 5x5 2.42, Bandaged 3x3 1.1, Polaris 2.7, 3x3 1.51. apps/shared/test/_slow.cjs APP: a new cube starts without cubes.json; repaired on the bandaged 5x5's branch before its 3.0. _settings.cjs knows the bandaged 5x5. Nothing of mine is in work.
 
 **Waits for Boaz:** Q-d4b5: the YouTube link of the 2x2 video(s), then tools/published.py add. Q-5936: soft zoom (#268) for the other apps, the 2x2 first? Q-9e3d: bandaged "What is left" (#80). #265 for the other apps.
 
