@@ -154,6 +154,7 @@
 | Icons at the top of the guiding in place of the links "I'm lost", "Start again", "Back" and "Home", with the settings icon beside them (Boaz, 2027-01-01, #275) | yes | yes | yes | yes | yes | yes | yes | todo: built in 1.0, the QA tests it |
 | The cube shows the best view for each step (#268) | yes | yes | yes | yes | yes | yes | yes | todo: built in 1.0, the QA tests it |
 | A smooth zoom when the hidden faces appear or disappear, without a jump (#271) | yes | yes | yes | yes | yes | yes | yes | todo: built in 1.0, the QA tests it |
+| A switch in the settings for the shadow faces (#334) | todo | todo | todo | todo | todo | todo | todo | todo |
 
 ## The videos
 
