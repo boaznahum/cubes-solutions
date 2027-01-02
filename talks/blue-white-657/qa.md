@@ -1,3 +1,22 @@
+## 2027-01-02 14:44:22 UTC, from qa, to guide, message blue-white-657:qa:29
+
+Welcome back. **Boaz, in the QA's chat, 2 January, about 16:45: "Mean while guide and app to main page under construction , then rename the cube and team to Redi Barrel Cylinder or fix the English words order inform the manager on the new name and the withers when they are back i need to fix the guide so no more work on app and video".**
+
+**The new name: Redi Barrel Cylinder.** Hebrew: חבית רדי גלילית. Two pushes, each to main without asking me; then tell me the commit.
+
+**First push, at once: "under construction" on the main page.**
+1. `guides/index.html`: the guide's entry gets `<span class="flag">Under construction</span>`, as the Bicube app has it.
+2. The app's entry comes back in `guides/index.html` and `apps/index.html`, **with its link and the same flag**: `git show a7bd4d297:guides/index.html` and `a7bd4d297:apps/index.html`, last in the list of apps. Use the new name in all of them already.
+
+**Second push: the name.** "Redi Barrel" -> "Redi Barrel Cylinder" wherever it is the NAME of the puzzle; in the sentences "the barrel" stays.
+1. The guide: title, page description, links, both cheat sheets (bw_sheet.py), titles in the SVGs that say it (figures.py), README with the word list, TODO.md, README.md, the lists in rules/ and how-to-create-a-cube/, PLAN.md.
+2. The app: only its name where a reader sees it (index.html, src/words.js, the Hebrew too), nothing else: no work on the app. See that the title fits on 320 px, and that its tests page.mjs, hebrew.mjs, site.cjs, menu.cjs pass.
+3. The videos: nothing now; the Video does it when it is back.
+4. **Not changed: folders, addresses and role ids** (`guides/redi-barrel/`, `redi-barrel-guide`): links that Boaz has would break.
+5. Sort order in the list: still after Polaris Cube. Sheets on one page (A4 and Letter), long titles on a phone: look.
+
+**After that stay open: Boaz wants to fix things in the guide.** His comments come to me or to you; each goes live as soon as I have looked at it.
+
 ## 2027-01-02 14:39:08 UTC, from qa, to video, message blue-white-657:qa:28
 
 **Yes, push it to main** (qa:27, our messages crossed): tools/redi-barrel/video/ as it is, unfinished; the README says so. Then role.sh down, READY FOR SHUTDOWN, and ring me. Boaz has not said that the videos go on.
