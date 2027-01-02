@@ -142,6 +142,11 @@ def now(c, home):
     return next(p for (p, _), j in zip(c.places, c.state) if c.places[j][0] == home)
 
 
+def goes(c, a, b):
+    """Stops when a pair that is marked at a and drawn with an arrow to b does not go there."""
+    at = {now(c, p) for p in pair(a)}; assert at == set(pair(b)), (a, b, at)
+
+
 def kind(home): return sum(abs(x) == 3 for x in home[0])                  # 1 centre piece, 2 edge piece, 3 corner
 def only_centres(c, home, here): return kind(home) != 1
 def no_top_corners(c, home, here): return kind(home) == 3 and home[0][1] == 3
@@ -256,15 +261,18 @@ def pieces():
 
 
 def notation():
-    def turn(layers, axis):
+    def turn(name, layers, axis):
+        low, high = ((lambda k: (k, -3, 3)), (lambda k: (k, 3, 3))) if axis == 0 else ((lambda k: (3, k, 3)), (lambda k: (-3, k, 3)))      # the arrow's ends are in the front: one more quarter turn would leave it
+        c = played(name); stays = [k for k in (-3, -1, 1, 3) if now(c, low(k)) == low(k)]
+        assert set(stays) == {-3, -1, 1, 3} - set(layers) and all(now(c, low(k)) == high(k) for k in layers), name
         def view(f, x, y, s):
             whole(f, played(), x, y, s, lambda c, home, here: here[axis] not in layers); m = sum(layers) / len(layers) / 2
             ends = [(m, -1.6, 2), (m, 1.6, 2)] if axis == 0 else [(1.6, m, 2), (-1.6, m, 2)]
             way_arrow(f, *(proj(q, x, y, s) for q in ends), 6)
         return view
     row_of('notation', 'Four turns, the turning layers in colour: R, the outer layer on the right; r, only the layer next to it; Rw, both together; Uw, the top layer and the one next to it',
-           [(turn((3,), 0), [('R', 1), ('the outer layer', 0)]), (turn((1,), 0), [('r', 1), ('the next one, alone', 0)]), (turn((3, 1), 0), [('Rw', 1), ('both together', 0)]),
-            (turn((3, 1), 1), [('Uw', 1), ('the two at the top', 0)])], (2, 20.5, 172, 238, 86, 88), (4, 22, 188, 250, 94, 94))
+           [(turn('R', (3,), 0), [('R', 1), ('the outer layer', 0)]), (turn('r', (1,), 0), [('r', 1), ('the next one, alone', 0)]), (turn('Rw', (3, 1), 0), [('Rw', 1), ('both together', 0)]),
+            (turn('Uw', (3, 1), 1), [('Uw', 1), ('the two at the top', 0)])], (2, 20.5, 172, 238, 86, 88), (4, 22, 188, 250, 94, 94))
 
 
 def story():
@@ -343,6 +351,7 @@ def flipped_steps():
 
 def flipped_advanced():
     view = lambda c: lambda f, x, y, s: whole(f, c, x, y, s, no_top_corners, (), ['UF']); after = played(f'{FLIPPED_LONG} {FLIPPED_LONG}'); assert not after.moved().get('wing')
+    goes(played(FLIPPED_LONG), 'UF', 'UF'); assert set(played(FLIPPED_LONG).moved()['wing']) and all(now(played(FLIPPED_LONG), p) == p for e in EDGES if e != 'UF' for p in pair(e))
     lines = "r' U2 l F2 l' F2 r2 U2", "r U2 r' U2 F2 r2 F2"; assert flat(' '.join(lines)) == flat(FLIPPED_LONG)
     label = 'Before: the top front pair does not face up. After: it does, and everything else is as it was'
     f = Fig(360, 480, label); view(played(FLIPPED_LONG))(f, 180, 104, 25); view(after)(f, 180, 362, 25); f.arrow(70, 214, 70, 254); [f.text(218, 229 + 20 * k, t, 14, mono=True) for k, t in enumerate(lines)]; f.save('flipped-advanced.svg')
@@ -363,6 +372,7 @@ def swap_see():
 
 
 def swap_do():
+    goes(played(SWAP), 'UF', 'UB'); goes(played(SWAP), 'UB', 'UF'); assert not played(SWAP).broken()
     def view(c, arrow, pink, cyan):
         def go(f, x, y, s):
             whole(f, c, x, y, s, no_top_corners, ('back',), [pink], [cyan])
@@ -377,6 +387,7 @@ def swap_steps():
 
 
 def swap_pairs():
+    goes(played(SWAP), 'UF', 'UB'); goes(played(SWAP), 'UB', 'UF')
     f = Fig(360, 210, 'The top from above: the corners are right, the front and the back pair must change places'); above(f, above_colours(played(SWAP)), 117, 18, 126)
     way_arrow(f, (180, 18 + 15), (180, 18 + 111), 5, 0, True); f.text(180, 170, 'front', 12, 'muted'); f.text(180, 190, 'two opposite pairs swapped', 14); f.save('swap-pairs.svg')
 
