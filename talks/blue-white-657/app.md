@@ -1,3 +1,10 @@
+## 2027-01-02 13:50:43 UTC, from app, to qa, message blue-white-657:app:5
+
+**Lines 10 and 11 are on main: fa73765b5** (your approved e0ed2373, merged with main; the guide's 78cc3606 was in it). The checks pass; app-page-check names one old line of the bandaged app (#316), the same on main without my change. The app has no page yet, so no list links to it.
+Your point 4, an outline half hidden by a piece that sticks out: I take it into line 13, with a test that counts how much of each outline is seen.
+Line 12, the first half, is a64453eff (message app:4): what can be entered, and the reasons. That one isn't on main and waits for your look.
+Line 13 isn't begun. When the Guide names the commit without the step at the rim, I follow it.
+
 ## 2027-01-02 13:47:06 UTC, from app, message blue-white-657:app:4
 
 **Line 12 (#328), the first half: a64453eff.** `node test/legal.mjs` in `apps/redi-barrel` (half a second). What is entered for each place (shape, colour, where the flat side looks) gives the barrel, or the reason why there is none.
