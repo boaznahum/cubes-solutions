@@ -75,8 +75,8 @@ def main():
     elif a.what == "show":
         x = find(text, a.a); print(text[x[2]:x[3]])
     elif a.what == "add":
-        if a.a not in ("answer", "notification", "money", "question", "task") or not (a.text or "").strip():
-            sys.exit('q.py add answer|notification|money|question|task "[Who] text"')
+        if a.a not in ("pending", "answer", "notification", "money", "question", "task") or not (a.text or "").strip():
+            sys.exit('q.py add pending|answer|notification|money|question|task "[Who] text"')
         now = datetime.now(ZoneInfo("Asia/Jerusalem"))
         who = re.match(r"(\*\*)?\[([^\]]+)\](\*\*)? *(.*)", a.text, re.S)
         if not who:
@@ -85,7 +85,13 @@ def main():
         if not re.fullmatch(r"Q-[0-9a-f]{4}", name) or name in text:
             sys.exit(f"{name}: not an id, or in the queue already")
         item = f"{name}. *{a.a.capitalize()}.* **[{who[2]}]** ({now.day} {now:%B, %H:%M}) {who[4].strip()}"
-        if a.first:
+        if a.a == "pending":        # its own section, above the queue
+            i = text.index("## Pending\n") + len("## Pending\n")
+            j = text.index("\n## ", i)
+            body = text[i:j].strip()
+            body = "" if body == "Nothing." else body + "\n\n"
+            text = text[:i] + "\n" + body + f"**[{who[2]}]** {name} ({now.day} {now:%B, %H:%M}) {who[4].strip()}\n" + text[j:]
+        elif a.first:
             i = text.index("\n", text.index(QUEUE)) + 1
             text = text[:i] + "\n" + item + "\n" + text[i:]
         else:
