@@ -98,7 +98,7 @@ awake() {        # ID, after clear_open: a step in the last 6 hours, or the requ
 }
 clears() {       # the list for Boaz, made from the marks: nobody writes it by hand (2027-01-01)
   local i where some=; for i in $(ids); do load "$i" && clear_open "$i" && awake "$i" || continue; some=1
-    where="Open https://claude.ai/code/session_$(field session) and type /clear."; [ "$i" != hw ] || where="On your Windows computer, in its Claude window, type /clear."
+    where="Open https://claude.ai/code/session_$(field session) and type /clear."; [ "$i" != hw ] || { where=$(field session); where="Open https://claude.ai/code/session_${where:-01YRgLpbKV71d4GnZf6phYaJ} , on your Windows computer, in its Claude window, and type /clear."; }      # each entry has its link (Boaz, 2027-01-02); hw writes no session into its role
     echo "- **[Clear $(field title)]** ($(TZ=Asia/Jerusalem date -d "@$open_at" '+%d %B, %H:%M')) Ready. $where"
   done; [ -n "$some" ] || echo "no clear request is open"
 }
