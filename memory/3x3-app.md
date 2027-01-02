@@ -9,6 +9,8 @@ Commit 04663082 (branch pushed). Pictures looked at: good. The full test runs si
 ## Ready: #285, pushed by the bandaged App in one push with the guide, not by me
 Branch claude/role-3x3-app-numbers, commit 00133192: recipe.js, 1.54. (claude/role-3x3-app-285 is out of date, it holds #276 too.) After that push: merge main into claude/role-3x3-app, #276 becomes 1.55 (version.js, notes.js). #250 and #316: the QA agreed, nothing to build.
 
+The QA (345) approved 4d470575 (branch claude/role-3x3-app-285, #276 and #285, 1.54) IF the full test of 04663082 is all green; I don't push, I send it the result. I told it: one of the two commits, never both; which one it took, its next message says.
+
 ## Waits for Boaz
 Look at the live issues; the click and the play page on a real iPhone. To judge: in Step 6 after a U' the top edges keep the lock though their sides don't match. #209, the voice at Slow and Fast, the iPhone's screen in Auto.
 
