@@ -481,16 +481,17 @@ def show_picture(emit, sc, words):
 
 
 def show_shadows(emit, sc, faces):
-    """The named hidden faces (left, back, bottom) float out from behind the cube; none: back in."""
+    """The named hidden faces (left, back, bottom) come beside the Skewb; none: away. They are only there while
+    it stands in its final place: at another size they would lie over the title or the subtitle (check.py --words)."""
     base, t0 = LEFT if sc["goal"] else ONE, 0
     if sc["faces"] and faces != sc["faces"]:
         place = sc["place"]
-        t0 = film(emit, 1, lambda t: frame({**sc, "arrows": (), "place": between(place, base, t), "far": 1 - soft(t)}))
+        t0 = film(emit, 1, lambda t: frame({**sc, "arrows": (), "place": between(place, base, max(0, t - .4) / .6), "far": 1 - soft(min(1, t / .4))}))
         sc["faces"], sc["place"] = (), base
     if faces and faces != sc["faces"]:
         sc["faces"], sc["far"] = faces, 1.0
         place, sc["place"] = sc["place"], spot(base, faces)
-        t0 += film(emit, 1.2, lambda t: frame({**sc, "place": between(place, sc["place"], t), "far": 1.0 if t == 1 else soft(t)}))
+        t0 += film(emit, 1.2, lambda t: frame({**sc, "place": between(place, sc["place"], min(1, t / .6)), "far": soft(max(0, t - .6) / .4)}))
     return t0
 
 

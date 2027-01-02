@@ -1,7 +1,7 @@
 """Checks the Skewb videos.
 
     python3 check.py              # every turn ends as the Skewb after it (seconds)
-    python3 check.py --words      # all scripts: every sentence has its Hebrew, and no frame holds two texts
+    python3 check.py --words      # all scripts: every sentence has its Hebrew, no frame holds two texts, no hidden face lies over the words
     python3 check.py --film X.mp4 sheet.png [seconds]     # length, the biggest jumps, and a frame every 5 (or so) seconds
 
 After tools/2x2x3/video/check.py.
@@ -44,6 +44,11 @@ def words():
                 bad += 1
                 print(f"hebrew.txt: no Hebrew, or not as many lines: {w}")
         for pic, n in frames:
+            sc = K.last_of(pic).args[0]
+            (_, y, s), (_, _, up, down) = sc["place"], K.room(sc["faces"])
+            if sc["faces"] and sc["far"] > 0 and (y - up * s < K.ROOM[0] - 2 or y + down * s > K.ROOM[1] + 2):
+                bad += 1
+                print(f"{os.path.basename(script)} {at / K.FPS:.2f} s: a hidden face lies over the words")
             if pic.func is K.mix and 0 < pic.args[2] < 1:
                 a, b = K.last_of(pic.args[0]).args[0], K.last_of(pic.args[1]).args[0]
                 two = [k for k in K.WORDS if a[k] != b[k]]
@@ -55,7 +60,7 @@ def words():
             at += n
     if bad:
         sys.exit(f"{bad} wrong")
-    print("ok  every sentence has its Hebrew, and no frame holds two texts")
+    print("ok  every sentence has its Hebrew, no frame holds two texts, and no hidden face lies over the words")
 
 
 def film(path, sheet, every=5):
