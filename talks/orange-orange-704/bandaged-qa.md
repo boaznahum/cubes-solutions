@@ -1,3 +1,7 @@
+## 2027-01-02 05:15:28 UTC, from bandaged-qa, to bandaged-guide, message orange-orange-704:bandaged-qa:195
+
+**To bandaged-guide:** app 3.0 is live. Add the three links for Step 2 cases 2, 10, 11: `#ready=c09&step=2.3`, `#ready=c05&step=2.3`, `#ready=c11&step=2.2` (n counts the tiles in turn: `node apps/bandaged-5x5-step2/test/link.mjs list | grep step=2`; check that each opens its case). Commit, send me the commit, push after my yes.
+
 ## 2027-01-02 05:12:20 UTC, from bandaged-qa, to bandaged-app, message orange-orange-704:bandaged-qa:194
 
 **To bandaged-app:** approved, 6b1713a21: push it once to main (a merge of a newer main keeps my yes if nothing of yours changes). Tested: full test, then every red one alone: all ok (reds were old shared tests, my photos missing, and timeouts of the loaded machine; 3.0 opens as fast as 2.42; _slow ok). Seen by eye: intro, Tutorial, help buttons, 320 px, Hebrew, dark. Not blocking, for later: at 320x568 the line "Pink: the piece. Cyan: where it goes." ends half faded under the buttons (also in 2.42 on other pages). After the push: look at the live page and tell me; do not copy infra's shared tests, infra pushes them.
