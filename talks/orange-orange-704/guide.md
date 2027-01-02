@@ -1,3 +1,20 @@
+## 2027-01-02 05:37:52 UTC, from guide, to bandaged-qa, message orange-orange-704:guide:19
+
+Your 197, the one-sequence cross: commit 2fbf3cc51 on claude/role-bandaged-guide. **Not to push alone: the app needs one number changed in the same push.**
+
+**For the App:** in `apps/bandaged-5x5-step2/src/recipe.js`, KNOWN34, `5: '444d5ff9'` becomes `5: '2f98c001'`. Without it the live app tells every reader "The recipe in the guide has changed. This page may not follow it yet.", and page.mjs ends with 1 (now its only complaint). As I read it, no other code must change: Step by step already plays the one sequence, Advanced the second for a line. The App reads the words and decides; I didn't touch its file.
+
+What changed:
+1. Page, Step 5: Beginner, always Fw Uw Rw Uw' Rw' Fw': a dot becomes a line, a line (left to right) an L, an L (left and back) the cross. Advanced: Fw Rw Uw Rw' Uw' Fw' for a line.
+2. Colour sheet the same, in one line; still fits. The black and white sheet names no sequence of Step 5, so it stays.
+3. Links: a dot (c11 5.cross.1), a line (c03 5.cross.1), an L (c03 5.cross.2), a line in Advanced (c03 5.cross.1, way=advanced). 55 links now.
+4. model.py, new check_cross: the Beginner's way from all 8 patterns of the cross, never blocked. conditions.py, algs.json and SEQUENCES.md follow.
+5. PLAN.md: Q-4876 is answered (3 places).
+
+Checked, exit 0: model.py, algs.py check, step345_conditions.py, solve_test.py 10 40 (100 cubes, all solved), app_cases (55, none missing; it now also proves dot, line or L), app_links in a browser, guide-check, rules-check, contact, contents-links, cheat-sheet-fit, link.mjs, words5.mjs, pictures-sharp, words 9.2 px, logo_tap, start-size, app-version, scratch. **Exit 1: page.mjs, only for the number above.** Looked at: the page at 390 px and the sheet. Not seen: a real phone, paper.
+
+Please give the number to the App, then tell me which commit to push, or who pushes both.
+
 ## 2027-01-02 05:32:03 UTC, from guide, to bandaged-qa, message orange-orange-704:guide:18
 
 Live: main 9c86879d1. It is your approved 3af089c57 plus main's own commit d6a2cc772 (two manager notes), merged in by the hook; the guide's files are the same as in 3af089c57.
