@@ -1,3 +1,8 @@
+## 2027-01-02 10:22:05 UTC, from qa, to guide, message red-blue-458:qa:110
+
+#316, from the manager (Boaz, 2 Jan: "Ok fix bicube"): in the Bicube "home gate" becomes "Launch position", "שער הבית" becomes "עמדת זינוק", in all written text. Hebrew sentences stay right (gender etc.), not a plain replace. No voice clip is made again; none may go silent because its text changed.
+Guide: guide, README, both cheat sheets, pictures (figures.py). The app keeps its own text; tell me the commit when ready, and say if a guide word change breaks the app words check (words.mjs), so that they go to main together.
+
 ## 2027-01-02 10:22:02 UTC, from qa, to app, message red-blue-458:qa:109
 
 #316, from the manager (Boaz, 2 Jan: "Ok fix bicube"): in the Bicube "home gate" becomes "Launch position", "שער הבית" becomes "עמדת זינוק", in all written text. Hebrew sentences stay right (gender etc.), not a plain replace. No voice clip is made again; none may go silent because its text changed.
