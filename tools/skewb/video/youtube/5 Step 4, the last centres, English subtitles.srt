@@ -1,0 +1,129 @@
+1
+00:00:00,000 --> 00:00:04,617
+Step 4, slowly.
+Only the four side centres are left.
+
+2
+00:00:04,667 --> 00:00:15,817
+Goal: every centre has the colour of its face.
+Then the Skewb is solved.
+
+3
+00:00:15,867 --> 00:00:21,050
+A centre matches when it has the colour
+of the corners round it.
+
+4
+00:00:21,100 --> 00:00:26,983
+Here the front centre is orange, and its corners are blue.
+It doesn't match.
+
+5
+00:00:27,033 --> 00:00:33,117
+Look at all four sides.
+None, one or all four match.
+
+6
+00:00:33,167 --> 00:00:37,883
+All four? Then it is solved.
+Here none matches.
+
+7
+00:00:37,933 --> 00:00:45,750
+Lay it on its side: the top goes to the right,
+the bottom to the left.
+
+8
+00:00:45,800 --> 00:00:50,450
+White and yellow are at the sides now.
+There they stay.
+
+9
+00:00:50,500 --> 00:01:02,450
+Do the star algorithm: the sledgehammer,
+half round, and the sledgehammer.
+
+10
+00:01:09,133 --> 00:01:16,350
+Stand it up, white at the bottom:
+again the top goes to the right.
+
+11
+00:01:16,400 --> 00:01:21,017
+Now one matches, with a tick.
+Here it is at the back.
+
+12
+00:01:21,067 --> 00:01:28,350
+Turn the whole Skewb
+until the centre that matches is on the right.
+
+13
+00:01:28,400 --> 00:01:38,650
+Lay it on its side. The centre that matches
+goes to the bottom, and stays there.
+
+14
+00:01:38,700 --> 00:01:43,050
+There it is.
+
+15
+00:01:43,100 --> 00:01:50,450
+Look at the top centre, and at the corners of the front.
+Here both are orange.
+
+16
+00:01:50,500 --> 00:01:56,883
+The guide's picture: the top centre
+has the colour of the front.
+
+17
+00:01:56,933 --> 00:02:08,883
+So the star algorithm solves it.
+The top centre goes to the front.
+
+18
+00:02:15,367 --> 00:02:21,483
+Every centre matches.
+The Skewb is solved!
+
+19
+00:02:21,533 --> 00:02:29,650
+Another Skewb, on its side already.
+The centre that matches is at the bottom.
+
+20
+00:02:29,700 --> 00:02:36,117
+The top centre is green, and the front corners are blue.
+The back corners are green.
+
+21
+00:02:36,167 --> 00:02:41,683
+So first turn half round.
+
+22
+00:02:41,733 --> 00:02:46,283
+Now the top centre has the colour of the front.
+
+23
+00:02:46,333 --> 00:02:58,283
+And the star algorithm solves it.
+
+24
+00:03:02,600 --> 00:03:05,483
+Solved.
+
+25
+00:03:05,533 --> 00:03:12,617
+This is our Skewb again, and it is solved:
+four steps, and mostly the same four moves.
+
+26
+00:03:12,667 --> 00:03:19,317
+The written guide has every picture,
+and the app helps you with your own Skewb.
+
+27
+00:03:19,367 --> 00:03:24,317
+Thank you for watching, and have fun!
+

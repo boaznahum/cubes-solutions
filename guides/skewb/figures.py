@@ -41,6 +41,8 @@ class Fig:
         self.w, self.h, self.label, self.p = w, h, label, []
 
     def text(self, x, y, s, size=16, bold=False, cls="ink", anchor="middle"):
+        if not BW and TAG == 15:                           # a picture of the page (the cheat sheets have big words already)
+            size = max(size, -(-17 * self.w // 560))       # on a phone no word is smaller than "front" in hold.svg (#313)
         b = ' font-weight="600"' if bold else ""
         self.p.append(f'<text x="{x:.0f}" y="{y:.0f}" font-size="{size}"{b} class="{cls}" '
                       f'text-anchor="{anchor}">{s}</text>')
@@ -180,7 +182,7 @@ def cube(f, st, ox, oy, s=40, view="front", hot=(), track=(), grey=(), tag=False
         if name == "bottom":
             f.text(x + 0.95 * s, y + 0.75 * s, name, TAG, cls="muted", anchor="start")
             if TAG == 15:                                  # no room for it in a cheat sheet
-                f.text(x - 0.6 * s, y + 0.86 * s + 18, "front edge", 14, cls="muted")
+                f.text(x - 0.6 * s, y + 0.86 * s + max(18, f.w / 27), "front edge", 14, cls="muted")
         else:
             f.text(x, y - 1.1 * s - 4, name, TAG, cls="muted")
 
@@ -438,16 +440,16 @@ def fig_goal1():
              "anything")
 
 
-def rows_fig(name, rows, label, bottom=False, s=40):
+def rows_fig(name, rows, label, bottom=False, s=50):
     """Rows: title, before, the move on the arrow, after. rows: (title, moves, before, tracked colours, keep colours).
     bottom = the bottom face floats below the puzzle: there the white sticker of a twist ends."""
-    s, h = (42, 285) if bottom else (s, 215)
-    f = Fig(680, h * len(rows) + 10, label + (". The bottom face floats below the puzzle, seen through it" if bottom else ""))
+    w, h = (480, 335) if bottom else (530, 245)            # narrow, so that a phone shows the Skewbs and the words large (#313)
+    f = Fig(w, h * len(rows) + 10, label + (". The bottom face floats below the puzzle, seen through it" if bottom else ""))
     for r, (title, moves, st, trk, keep) in enumerate(rows):
         after = m.run(moves, st)
-        cy = h * r + (100 if bottom else 60 + 1.6 * s)
-        f.text(20, h * r + (26 if bottom else 30), title, 21, True, anchor="start")
-        for x, state in ((130, st), (540, after)):
+        cy = h * r + (108 if bottom else 118)
+        f.text(12, h * r + 28, title, 21, True, anchor="start")
+        for x, state in ((84, st), (w - (106 if bottom else 84), after)):
             tp = m.piece_at(state, trk)
             moved = {p for p in changed(st, after) if p in m.CORNERS and m.colours_of(after, p) in keep} - {tp}
             cube(f, state, x, cy, s, track={tp}, hot=moved if state is after else (), grey=grey_but(state, keep),
@@ -457,7 +459,7 @@ def rows_fig(name, rows, label, bottom=False, s=40):
                 f.text(fx, fy + 5, "front", 14, True, cls="on")
             else:
                 front_label(f, x, cy, s)
-        move_arrow(f, 335, cy, say(moves), length=110)
+        move_arrow(f, w / 2 - (4 if bottom else 0), cy, say(moves), length=90 if bottom else 120)
     f.save(name)
 
 

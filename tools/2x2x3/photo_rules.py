@@ -9,6 +9,7 @@ jobs=[(n,x) for n in nums for k in kinds for x in sets[k]]
 def go(a):
     n,x=a; d=f'{base}/{n}'; t=json.load(open(d+'/truth.json'))
     r=P.read([f'{d}/{k}.jpg' for k in range(1,7)], {**P.LIGHTS,**P.UNEVEN}.get(x,P.LIGHTS['as it is']), P.SHAPES.get(x,lambda im:im))
-    return {'id':f'{n} {x}','light':t['light'],'truth':t['squares'],'faces':r.get('faces'),'kind':r.get('kind'),'sure':r.get('sure'),'error':r.get('error')}
+    if '\n' in (r.get('error') or ''): print(r['error']); os._exit(1)      # the reader itself is broken
+    return {'id':f'{n} {x}','light':t['light'],'truth':t['squares'],'faces':r.get('faces'),'glare':r.get('glare'),'kind':r.get('kind'),'sure':r.get('sure'),'error':r.get('error')}
 with ThreadPoolExecutor(4) as p, open(out,'a') as f:
     for r in p.map(go,[j for j in jobs if f'{j[0]} {j[1]}' not in done]): f.write(json.dumps(r)+'\n'); f.flush()

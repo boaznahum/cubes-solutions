@@ -1,0 +1,5 @@
+start y side R' L' side y R L' R y side L R y side'
+1 L R L' R' y y2 R y2 R R L R' L' y R' R L R' L' y R
+2 y R' L R L' y R' L R L'
+3 y' R' L R L' y2 R' L R L'
+4 side R' L R L' y2 R' L R L' side y side R' L R L' y2 R' L R L'

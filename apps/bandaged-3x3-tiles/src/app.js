@@ -14,6 +14,7 @@ import { T, page as words, turnPage } from './words.js';
 import { VERSION } from './version.js';
 import { ABOUT, NOTES } from './notes.js';
 import { menu } from '../../shared/menu.js';
+import { stays } from '../../shared/rolled.js';
 import { list } from '../../shared/moves.js';
 import { MOVES, small } from './moves.js';
 import { settings } from '../../shared/settings.js';
@@ -267,7 +268,7 @@ function roll() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { box.scrollTop = to; return; }
   const move = () => { if (run !== roll.run) return; const f = over(); box.scrollTop = from + (to - from) * f * (2 - f); if (f < 1) requestAnimationFrame(move); }; move();
 }
-roll.run = 0;
+roll.run = 0; stays($('told'));      // also after the phone is turned (#312)
 const hand = on => { clearTimeout(letGo); inHand = true; roll.run++; if (!on) letGo = setTimeout(() => { inHand = false; if (busy && !bar.paused) roll(); }, PACE.letGo); };
 for (const [event, on] of [['touchstart', true], ['touchend', false], ['touchcancel', false], ['wheel', false]]) $('told').addEventListener(event, () => hand(on), { passive: true });
 /** All sentences of the page at once, for a page that stands still */
