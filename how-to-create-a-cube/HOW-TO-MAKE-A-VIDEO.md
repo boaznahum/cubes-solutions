@@ -69,6 +69,7 @@ Tools, scripts and texts: `tools/<guide>/video/`, on `main`. The commands: the R
 - For each video, two text files in Google Drive, English and Hebrew, each with the title, the description **and the tags** that fit that cube. Their names, and what is in every description: below, "The files that come with each video".
 - The tags go in YouTube's Tags box: words with commas between them, no `#`, at most 500 characters together.
 - Beside it: the subtitles in English (`.srt`) and Hebrew (`.ytt`), and the thumbnail.
+- **Every paid voice, app or video, here or on his computer:** the manager says yes to a number of characters, and the command begins with it: `PAID_VOICE=2x2x3:20000 python3 ...`. Without it nothing is spoken, so never write it in a script or a test. The run writes its line in the ledger by itself; the sum: `python3 tools/paid_voice.py month` (2027-01-02).
 - **Hebrew: always all five: voice (`.m4a`, `voice_he.py`), subtitles, title, description and tags.** The description is the whole one (links, chapters, moves), not only the opening line. `tools/youtube_description_he.py` makes it from the English file and a word list (`description-he.txt`).
 - **Hebrew subtitles go to YouTube as `.ytt`** (YouTube's own format), never `.srt`: an `.srt` comes out aligned to the left. `tools/srt_to_ytt.py` makes the `.ytt`, aligned to the right. Check on the normal YouTube page, not in the Studio preview. English stays `.srt`.
 - YouTube has one Tags box for all languages: the Hebrew tags go in after the English ones, together at most 500 characters.

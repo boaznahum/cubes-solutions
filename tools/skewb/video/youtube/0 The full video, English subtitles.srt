@@ -1,581 +1,581 @@
 1
-00:00:00,000 --> 00:00:03,683
+00:00:00,000 --> 00:00:03,650
 Hello, and welcome!
 This is the Skewb.
 
 2
-00:00:03,733 --> 00:00:09,050
+00:00:03,700 --> 00:00:08,283
 Scrambled, it looks like this.
 We solve it in four steps.
 
 3
-00:00:09,100 --> 00:00:13,983
+00:00:08,333 --> 00:00:12,683
 The Skewb has eight corners,
 with three colours each.
 
 4
-00:00:14,033 --> 00:00:18,317
+00:00:12,733 --> 00:00:16,983
 And it has six centres,
 with one colour each.
 
 5
-00:00:18,367 --> 00:00:24,583
+00:00:17,033 --> 00:00:23,617
 Each turn goes round one corner,
 and moves half of the Skewb.
 
 6
-00:00:24,633 --> 00:00:31,283
+00:00:23,667 --> 00:00:30,417
 Only two corners turn: the two top corners of the front,
 the Left one and the Right one.
 
 7
-00:00:31,333 --> 00:00:34,883
+00:00:30,467 --> 00:00:33,650
 First the corners, then the centres.
 
 8
-00:00:34,933 --> 00:00:41,017
+00:00:33,700 --> 00:00:39,950
 Steps 2, 3 and 4 use the same four moves.
 So there is not much to learn.
 
 9
-00:00:41,067 --> 00:00:46,950
+00:00:40,000 --> 00:00:45,283
 First we go quickly over the main steps.
 Then we go slowly through each one.
 
 10
-00:00:47,000 --> 00:00:52,350
+00:00:45,333 --> 00:00:49,650
 We start from a scrambled Skewb.
 The white centre is at the bottom.
 
 11
-00:00:52,400 --> 00:01:02,350
+00:00:49,700 --> 00:00:59,650
 Goal: four white corners round the white centre,
 and on each side the two bottom corners in one colour.
 
 12
-00:01:02,400 --> 00:01:14,350
+00:00:59,700 --> 00:01:11,650
 Grey doesn't matter yet.
 We bring in the corners, one after the other.
 
 13
-00:01:17,400 --> 00:01:22,583
+00:01:14,700 --> 00:01:19,550
 The white face is done.
 It stays at the bottom.
 
 14
-00:01:22,633 --> 00:01:31,583
+00:01:19,600 --> 00:01:28,550
 Goal: all four top corners show yellow on top.
 They are in their places already, only twisted.
 
 15
-00:01:31,633 --> 00:01:40,983
+00:01:28,600 --> 00:01:37,950
 Four short moves do it.
 Here we need them twice.
 
 16
-00:01:41,033 --> 00:01:48,983
+00:01:38,000 --> 00:01:45,950
 Goal: the yellow centre on top.
 
 17
-00:01:49,033 --> 00:01:58,683
+00:01:46,000 --> 00:01:55,650
 The same four moves, half round, and the four again.
 Three centres move, and no corner.
 
 18
-00:01:58,733 --> 00:02:06,683
+00:01:55,700 --> 00:02:03,650
 Goal: every centre has the colour of its face.
 
 19
-00:02:06,733 --> 00:02:18,683
+00:02:03,700 --> 00:02:15,650
 We lay the Skewb on its side,
 and do the moves of step 3. Here we need them twice.
 
 20
-00:02:24,200 --> 00:02:28,283
+00:02:21,167 --> 00:02:24,217
 The Skewb is solved.
 That is the whole story.
 
 21
-00:02:28,333 --> 00:02:32,283
+00:02:24,267 --> 00:02:28,217
 Now we go slowly, step by step.
 
 22
-00:02:32,333 --> 00:02:39,350
+00:02:28,267 --> 00:02:35,283
 First, how to hold it. A face towards you is the front.
 The top is up.
 
 23
-00:02:39,400 --> 00:02:46,050
+00:02:35,333 --> 00:02:42,083
 Only two corners turn: the two top corners of the front,
 the Left one and the Right one.
 
 24
-00:02:46,100 --> 00:02:51,417
+00:02:42,133 --> 00:02:47,083
 Right down:
 the top comes down to the front.
 
 25
-00:02:51,467 --> 00:02:58,483
+00:02:47,133 --> 00:02:54,150
 Right up: the front goes up to the top.
 It undoes Right down.
 
 26
-00:02:58,533 --> 00:03:03,783
+00:02:54,200 --> 00:02:59,183
 Left down:
 the top comes down to the front.
 
 27
-00:03:03,833 --> 00:03:10,850
+00:02:59,233 --> 00:03:06,117
 Left up: the front goes up to the top.
 It undoes Left down.
 
 28
-00:03:10,900 --> 00:03:18,917
+00:03:06,167 --> 00:03:14,317
 Sometimes you turn the whole Skewb.
 Turn left: the right face comes to the front.
 
 29
-00:03:18,967 --> 00:03:24,583
+00:03:14,367 --> 00:03:19,617
 Turn right: the left face comes to the front.
 
 30
-00:03:24,633 --> 00:03:33,050
+00:03:19,667 --> 00:03:27,683
 Turn half round: the back comes to the front.
 
 31
-00:03:33,100 --> 00:03:37,283
+00:03:27,733 --> 00:03:32,217
 Step 1, slowly.
 This is the Skewb of our story.
 
 32
-00:03:37,333 --> 00:03:49,283
+00:03:32,267 --> 00:03:44,217
 Goal: four white corners round the white centre,
 and on each side the two bottom corners in one colour.
 
 33
-00:03:49,533 --> 00:03:57,117
+00:03:44,467 --> 00:03:52,050
 The bottom, which we can't see, floats below the Skewb.
 The white centre stays there for all of step 1.
 
 34
-00:03:57,167 --> 00:04:05,317
+00:03:52,100 --> 00:03:58,817
 Take any white corner at the bottom. Turn the whole Skewb
 until it is at the front right. Here it is there already.
 
 35
-00:04:05,367 --> 00:04:11,017
+00:03:58,867 --> 00:04:03,817
 White must face down.
 Here it faces the front.
 
 36
-00:04:11,067 --> 00:04:18,883
+00:04:03,867 --> 00:04:11,350
 The guide's picture: white faces the front.
 These four moves twist the corner.
 
 37
-00:04:18,933 --> 00:04:29,417
+00:04:11,400 --> 00:04:21,883
 Left down, Right up,
 Left up, Right down.
 
 38
-00:04:29,467 --> 00:04:33,250
+00:04:21,933 --> 00:04:25,250
 White faces down:
 this corner is done.
 
 39
-00:04:33,300 --> 00:04:40,817
+00:04:25,300 --> 00:04:32,150
 No white corner at the bottom? Take one on top,
 at the front left. Soon you see how it comes down.
 
 40
-00:04:40,867 --> 00:04:48,117
+00:04:32,200 --> 00:04:39,117
 Turn left. The corner that is done goes
 to the bottom front left.
 
 41
-00:04:48,167 --> 00:04:52,717
+00:04:39,167 --> 00:04:43,183
 The next empty place comes
 to the bottom front right.
 
 42
-00:04:52,767 --> 00:05:02,517
+00:04:43,233 --> 00:04:53,083
 Which corner goes there? It has white, and the front colour
 of the corner beside it. Here that is orange.
 
 43
-00:05:02,567 --> 00:05:08,917
+00:04:53,133 --> 00:04:58,650
 It is the white, orange and blue corner.
 Here it is at the bottom, at the back left.
 
 44
-00:05:08,967 --> 00:05:14,950
+00:04:58,700 --> 00:05:03,383
 Only the second corner can be there.
 First it must go to the top.
 
 45
-00:05:15,000 --> 00:05:26,950
+00:05:03,433 --> 00:05:15,383
 Half round, Right up,
 and half round again.
 
 46
-00:05:27,100 --> 00:05:35,050
+00:05:15,833 --> 00:05:22,783
 Now it is on top, at the back right.
 Right up brings it to its place.
 
 47
-00:05:35,100 --> 00:05:39,050
+00:05:22,833 --> 00:05:26,183
 White faces the right.
 
 48
-00:05:39,100 --> 00:05:45,150
+00:05:26,233 --> 00:05:31,617
 The guide's picture: for this case
 there are four other moves.
 
 49
-00:05:45,200 --> 00:05:55,683
+00:05:31,667 --> 00:05:42,317
 Right up, Left down,
 Right down, Left up.
 
 50
-00:05:55,733 --> 00:05:59,517
+00:05:42,367 --> 00:05:45,950
 White faces down. Two corners are done.
 
 51
-00:05:59,567 --> 00:06:03,883
+00:05:46,000 --> 00:05:50,183
 Turn left again.
 
 52
-00:06:03,933 --> 00:06:10,583
+00:05:50,233 --> 00:05:56,650
 The corner that is done has blue in front.
 So now we want the white, blue and red corner.
 
 53
-00:06:10,633 --> 00:06:18,083
+00:05:56,700 --> 00:06:03,650
 It is on top, at the front left:
 Right down brings it to its place.
 
 54
-00:06:18,133 --> 00:06:28,883
+00:06:03,700 --> 00:06:13,883
 White faces the right.
 You know these moves.
 
 55
-00:06:28,933 --> 00:06:31,750
+00:06:13,933 --> 00:06:16,517
 Three corners are done.
 
 56
-00:06:31,800 --> 00:06:36,750
+00:06:16,567 --> 00:06:21,083
 Turn left once more.
 
 57
-00:06:36,800 --> 00:06:44,850
+00:06:21,133 --> 00:06:30,017
 The last one is white, red and green.
 It is on top, at the back right: Right up.
 
 58
-00:06:44,900 --> 00:06:49,383
+00:06:30,067 --> 00:06:33,983
 White faces down already.
 There is nothing to twist.
 
 59
-00:06:49,433 --> 00:06:56,517
+00:06:34,033 --> 00:06:40,483
 Four white corners round the white centre,
 and on each side the two bottom corners in one colour.
 
 60
-00:06:56,567 --> 00:07:00,517
+00:06:40,533 --> 00:06:44,483
 Next, step 2: the yellow corners.
 
 61
-00:07:00,567 --> 00:07:05,917
+00:06:44,533 --> 00:06:50,050
 Step 2, slowly.
 The white face is done, and it stays at the bottom.
 
 62
-00:07:05,967 --> 00:07:15,917
+00:06:50,100 --> 00:07:00,050
 Goal: all four top corners show yellow on top.
 
 63
-00:07:15,967 --> 00:07:20,850
+00:07:00,100 --> 00:07:04,517
 They are in their places already.
 They can only be twisted.
 
 64
-00:07:20,900 --> 00:07:28,483
+00:07:04,567 --> 00:07:12,183
 Look at the four top corners.
 None, two or all four show yellow on top.
 
 65
-00:07:28,533 --> 00:07:31,117
+00:07:12,233 --> 00:07:14,050
 Here there are two.
 
 66
-00:07:31,167 --> 00:07:40,283
+00:07:14,100 --> 00:07:22,950
 Turn the whole Skewb until one of the other two
 is at the top front right.
 
 67
-00:07:40,333 --> 00:07:46,283
+00:07:23,000 --> 00:07:28,750
 The guide's picture: this corner's yellow
 faces the front.
 
 68
-00:07:46,333 --> 00:07:50,750
+00:07:28,800 --> 00:07:32,283
 Does it face the right?
 Then take the other corner.
 
 69
-00:07:50,800 --> 00:07:57,283
+00:07:32,333 --> 00:07:38,517
 Now four moves: Right down, Left down,
 Right up, Left up.
 
 70
-00:07:57,333 --> 00:08:05,917
+00:07:38,567 --> 00:07:46,350
 They are called the sledgehammer.
 
 71
-00:08:05,967 --> 00:08:12,217
+00:07:46,400 --> 00:07:52,183
 Now none shows yellow on top.
 That is the next case.
 
 72
-00:08:12,267 --> 00:08:17,850
+00:07:52,233 --> 00:07:57,017
 The left side and the back, which we can't see,
 float beside the Skewb.
 
 73
-00:08:17,900 --> 00:08:24,117
+00:07:57,067 --> 00:08:02,150
 Two corners beside each other show yellow on the same side.
 Here that is the back.
 
 74
-00:08:24,167 --> 00:08:32,850
+00:08:02,200 --> 00:08:10,017
 Turn the whole Skewb
 until that side is on the right.
 
 75
-00:08:32,900 --> 00:08:38,483
+00:08:10,067 --> 00:08:14,750
 The guide's picture:
 the two yellows are on the right.
 
 76
-00:08:38,533 --> 00:08:46,750
+00:08:14,800 --> 00:08:22,083
 The sledgehammer once more.
 
 77
-00:08:46,800 --> 00:08:51,250
+00:08:22,133 --> 00:08:26,183
 All four show yellow on top.
 
 78
-00:08:51,300 --> 00:08:56,250
+00:08:26,233 --> 00:08:30,550
 Every corner is done,
 and the white face is as it was.
 
 79
-00:08:56,300 --> 00:09:00,617
+00:08:30,600 --> 00:08:34,650
 The moves have mixed the centres.
 They come last.
 
 80
-00:09:00,667 --> 00:09:04,617
+00:08:34,700 --> 00:08:38,717
 Next, step 3: the yellow centre.
 
 81
-00:09:04,667 --> 00:09:08,283
+00:08:38,767 --> 00:08:42,483
 Step 3, slowly.
 Every corner is done.
 
 82
-00:09:08,333 --> 00:09:18,283
+00:08:42,533 --> 00:08:52,483
 Goal: the yellow centre on top.
 The other side centres don't matter yet.
 
 83
-00:09:18,333 --> 00:09:22,283
+00:08:52,533 --> 00:08:55,617
 Is it on top already?
 Then skip this step.
 
 84
-00:09:22,333 --> 00:09:26,050
+00:08:55,667 --> 00:08:58,083
 Here the yellow centre is on the right.
 
 85
-00:09:26,100 --> 00:09:34,117
+00:08:58,133 --> 00:09:05,283
 It must be at the back.
 Turn the whole Skewb until it is there.
 
 86
-00:09:34,167 --> 00:09:40,150
+00:09:05,333 --> 00:09:10,817
 The back, which we can't see,
 floats behind the Skewb.
 
 87
-00:09:40,200 --> 00:09:45,783
+00:09:10,867 --> 00:09:15,717
 The guide's picture:
 the yellow centre is at the back.
 
 88
-00:09:45,833 --> 00:09:52,217
+00:09:15,767 --> 00:09:22,183
 The sledgehammer, half round,
 and the sledgehammer again. This is the star algorithm.
 
 89
-00:09:52,267 --> 00:09:59,983
+00:09:22,233 --> 00:09:28,617
 It moves three centres: from the back to the top,
 from the top to the front, and from the front to the back.
 
 90
-00:10:00,033 --> 00:10:05,517
+00:09:28,667 --> 00:09:33,817
 Every corner comes back to its place.
 The other three centres stay.
 
 91
-00:10:05,567 --> 00:10:17,517
+00:09:33,867 --> 00:09:45,817
 Watch the yellow centre.
 
 92
-00:10:21,300 --> 00:10:24,383
+00:09:49,567 --> 00:09:51,750
 The yellow centre is on top.
 
 93
-00:10:24,433 --> 00:10:29,250
+00:09:51,800 --> 00:09:55,517
 The Skewb has also turned half round.
 That doesn't matter.
 
 94
-00:10:29,300 --> 00:10:32,917
+00:09:55,567 --> 00:09:58,883
 Only the four side centres are left.
 
 95
-00:10:32,967 --> 00:10:36,917
+00:09:58,933 --> 00:10:02,983
 Next, step 4: the last centres.
 
 96
-00:10:36,967 --> 00:10:41,583
+00:10:03,033 --> 00:10:08,250
 Step 4, slowly.
 Only the four side centres are left.
 
 97
-00:10:41,633 --> 00:10:52,783
+00:10:08,300 --> 00:10:19,450
 Goal: every centre has the colour of its face.
 Then the Skewb is solved.
 
 98
-00:10:52,833 --> 00:10:58,017
+00:10:19,500 --> 00:10:23,317
 A centre matches when it has the colour
 of the corners round it.
 
 99
-00:10:58,067 --> 00:11:03,950
+00:10:23,367 --> 00:10:28,317
 Here the front centre is orange, and its corners are blue.
 It doesn't match.
 
 100
-00:11:04,000 --> 00:11:10,083
+00:10:28,367 --> 00:10:35,150
 Look at all four sides.
 None, one or all four match.
 
 101
-00:11:10,133 --> 00:11:14,850
+00:10:35,200 --> 00:10:39,583
 All four? Then it is solved.
 Here none matches.
 
 102
-00:11:14,900 --> 00:11:22,717
+00:10:39,633 --> 00:10:47,917
 Lay it on its side: the top goes to the right,
 the bottom to the left.
 
 103
-00:11:22,767 --> 00:11:27,417
+00:10:47,967 --> 00:10:52,450
 White and yellow are at the sides now.
 There they stay.
 
 104
-00:11:27,467 --> 00:11:39,417
+00:10:52,500 --> 00:11:04,450
 Do the star algorithm: the sledgehammer,
 half round, and the sledgehammer.
 
 105
-00:11:46,100 --> 00:11:53,317
+00:11:11,133 --> 00:11:18,017
 Stand it up, white at the bottom:
 again the top goes to the right.
 
 106
-00:11:53,367 --> 00:11:57,983
+00:11:18,067 --> 00:11:22,150
 Now one matches, with a tick.
 Here it is at the back.
 
 107
-00:11:58,033 --> 00:12:05,317
+00:11:22,200 --> 00:11:28,017
 Turn the whole Skewb
 until the centre that matches is on the right.
 
 108
-00:12:05,367 --> 00:12:15,617
+00:11:28,067 --> 00:11:37,450
 Lay it on its side. The centre that matches
 goes to the bottom, and stays there.
 
 109
-00:12:15,667 --> 00:12:20,017
+00:11:37,500 --> 00:11:41,250
 There it is.
 
 110
-00:12:20,067 --> 00:12:27,417
+00:11:41,300 --> 00:11:48,183
 Look at the top centre, and at the corners of the front.
 Here both are orange.
 
 111
-00:12:27,467 --> 00:12:33,850
+00:11:48,233 --> 00:11:54,817
 The guide's picture: the top centre
 has the colour of the front.
 
 112
-00:12:33,900 --> 00:12:45,850
+00:11:54,867 --> 00:12:06,817
 So the star algorithm solves it.
 The top centre goes to the front.
 
 113
-00:12:52,333 --> 00:12:58,450
+00:12:12,533 --> 00:12:18,317
 Every centre matches.
 The Skewb is solved!
 
 114
-00:12:58,500 --> 00:13:06,617
+00:12:18,367 --> 00:12:25,717
 Another Skewb, on its side already.
 The centre that matches is at the bottom.
 
 115
-00:13:06,667 --> 00:13:13,083
+00:12:25,767 --> 00:12:32,450
 The top centre is green, and the front corners are blue.
 The back corners are green.
 
 116
-00:13:13,133 --> 00:13:18,650
+00:12:32,500 --> 00:12:37,783
 So first turn half round.
 
 117
-00:13:18,700 --> 00:13:23,250
+00:12:37,833 --> 00:12:41,783
 Now the top centre has the colour of the front.
 
 118
-00:13:23,300 --> 00:13:35,250
+00:12:41,833 --> 00:12:53,783
 And the star algorithm solves it.
 
 119
-00:13:39,567 --> 00:13:42,450
+00:12:57,567 --> 00:13:00,017
 Solved.
 
 120
-00:13:42,500 --> 00:13:49,583
+00:13:00,067 --> 00:13:06,683
 This is our Skewb again, and it is solved:
 four steps, and mostly the same four moves.
 
 121
-00:13:49,633 --> 00:13:56,283
+00:13:06,733 --> 00:13:12,583
 The written guide has every picture,
 and the app helps you with your own Skewb.
 
 122
-00:13:56,333 --> 00:14:01,283
+00:13:12,633 --> 00:13:17,583
 Thank you for watching, and have fun!
 
