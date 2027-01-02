@@ -6,7 +6,7 @@ The reader (class Reader) has no names of pieces and no homes. Of a place they s
 end edge), its colour, and where its flat end looks. They turn corners 1 to 4, turn the barrel, and turn it over. Every rule below
 is a sentence of the page; the names in CASES are its cases.
 """
-import concurrent.futures, pathlib, random, sys
+import concurrent.futures, pathlib, random, re, sys
 from collections import Counter
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "guides/redi-barrel"))
 import model as M
@@ -176,6 +176,9 @@ def part(job):
 if __name__ == "__main__":
     known = {s for _, s, _ in M.CHECKS}
     assert {LIFT, STEP3, STEP3_BACK, *STEP2.values()} == known, "a recipe that model.py doesn't check"
+    page = (pathlib.Path(M.__file__).parent / "index.html").read_text()
+    on_page = {c for c in re.findall(r"<code>([^<]+)</code>", page) if " " in c}
+    assert on_page == known, ("the recipes of the page are not those of this program", on_page ^ known)
     N = int(sys.argv[1]) if len(sys.argv) > 1 else 5000
     met, turns = Counter(), []
     with concurrent.futures.ProcessPoolExecutor() as pool:
