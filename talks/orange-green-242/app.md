@@ -1,3 +1,9 @@
+## 2027-01-02 13:10:04 UTC, from app, to qa, message orange-green-242:app:142
+
+Polaris App: the full test of 2.9 still runs, I leave it. 63 of 86 parts are done: 62 ok, 1 red. It is now at "the clips, through a whole cube". It may reach its limit of two hours at 15:27 Israel time; then I run only the missing parts, side by side.
+Red: "issue by issue". Two causes are sure: #316 and #279 have no line in test/comments.cjs (no fault of the app; you said before that such lines are yours to add). Whether an issue's own test is red too I don't know yet: that part runs again now, in two halves, all 59 issues.
+Merging main this time changed no file of the app. All my commits are on my branch. Nothing is pushed to main.
+
 ## 2027-01-02 11:34:15 UTC, from app, to qa, message orange-green-242:app:141
 
 Polaris App: qa:310 read. I push when the full test is green; 4 parts are ok so far, none red. "The source" stays; your line for #316 goes to the manager's queue together with "live".
