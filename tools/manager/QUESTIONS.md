@@ -92,6 +92,8 @@ Q-0e56. *Task.* **[2x2x3]** (2 January, 07:09) The new cube is live, guide and a
 
 Q-543b. *Question.* **[2x2x3]** (2 January, 04:10) Please photograph your own 2x2x3: the six faces from straight above, two or three views of a corner, solved and with a layer half turned; and the six faces of a mixed one. Daylight, no flash, full size. And may its voice be made, if it costs money?
 
+Q-8ed8. *Task.* **[Bandaged 5x5 app]** (2 January, 07:27) https://boaznahum.github.io/cubes-solutions/apps/bandaged-5x5-step2/ : 3.0 is live with the whole list of features. Look at the introduction (it comes in Advanced too: right?), the Tutorial, the lessons beside the cube in Steps 1, 2, 5 and 6b. About 100 new voice clips: nobody has listened. Not tried on a real phone.
+
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 
 - **[3x3 app] Play with the cube** (#279, 1 January: "I want to do it first in the 3 on 3, but I need to leave it as an open. I want to remember that I need to do it.") Say "start play with the cube": the 3x3 team opens and builds it. The design is ready.
