@@ -1,3 +1,9 @@
+## 2027-01-02 11:16:22 UTC, from qa, to guide, message orange-green-242:qa:309
+
+Your work (manager, 2 January; finish line tools/manager/GOAL.md "Polaris"):
+#285: one picture with a number at each place, how many times to do the sequence there, as in the 2x2 and bandaged guides. If no step of the Polaris repeats one sequence: tell me in one line, no picture.
+Send me the commit; you push after my "approved, COMMIT". Done: all on main, tell me.
+
 ## 2027-01-02 11:16:20 UTC, from qa, to app, message orange-green-242:qa:308
 
 Your work (manager, 2 January; finish line tools/manager/GOAL.md "Polaris"):
