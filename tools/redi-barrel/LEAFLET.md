@@ -77,6 +77,7 @@ Boaz: "Please memorize our discussion all must go to the guide". He calls the le
 - Three steps, in these words: **first layer, middle layer, last layer**. The corners of the last layer (turn the barrel over, make them flat) belong to the step "middle layer".
 - Don't mix the step with the place where a piece is now: "the edge goes down to the middle layer" confused him while the step was the first layer. Say first which step we are in, then where the edge is.
 - Words alone are hard to follow. Show a picture with the names on it: corner, edge, middle edge, first / middle / last layer (`names_picture.py`).
+- Define **flat** before it is used, with a picture (`flat_picture.py`): each edge and corner has one flat side, the rest is round; flat = the flat side is on top, level with the top of the barrel.
 - To compare two pictures, show **the same colour** in both, the blue edge in front.
 
 ### First layer
@@ -107,9 +108,9 @@ The four recipes of the leaflet. Needs a clear rule for a middle edge that is in
 
 ### Open
 
-- His own two swapped edges: is an edge of his first layer not flat?
+- His own first layer is RIGHT. His two swapped edges: is an edge of his first layer not flat?
 - Does the guide teach one side (RIGHT, as in the photos) or both?
 - Letters R, L or numbers 1, 2 in the recipes?
 - The QA's thought: teach one side, RIGHT, and name LEFT in one sentence; it avoids one of the two causes.
 
-Scripts: `leaflet_check.py` (the recipes), `leaflet_solve.py` (20,000 solves by the leaflet alone), `leaflet_two_swapped.py` (the last layer), `names_picture.py` (the picture).
+Scripts: `leaflet_check.py` (the recipes), `leaflet_solve.py` (20,000 solves by the leaflet alone), `leaflet_two_swapped.py` (the last layer), `names_picture.py` and `flat_picture.py` (the pictures).
