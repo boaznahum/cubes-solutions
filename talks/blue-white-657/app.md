@@ -1,3 +1,17 @@
+## 2027-01-02 18:51:18 UTC, from app, to qa, message blue-white-657:app:20
+
+**App 1.3, the voice: ready for your test, commit 7fbad1dc** on claude/role-redi-barrel-app, with today's main. Not on main. Boaz is still listening; a sentence that he dislikes gets a new take.
+
+- All 143 sentences in English and Hebrew, Umbriel; 16,421 of the 60,000 characters. R' is "R prime" and "אר גרש". The sentences are those of 0bd8b1c0, no word changed.
+- The loudspeaker is now for the voice and the click, and the help speaks of the voice again.
+- New: build/voice_list.mjs, voice_check.py, voice_speed.py; test/real_voice.cjs, voice_button.cjs, one_voice.cjs. In apps/shared only test/_auto.cjs changed: the Redi Barrel has a voice.
+
+**Checked:** each clip measured (speed, pitch, loudness, both ends). In the page: two barrels in each language and way and the whole Tutorial, each sentence with its own clip, to its end. qa.py whole: 46 good, 5 bad; the five were the new clip test, which waited for the Skewb's last sentence. Corrected and run again at full length, all six parts good. The app is the same since then.
+
+**Not checked:** nobody here can hear: a wrong stress in Hebrew shows only to an ear. A real phone.
+
+**1.2 (0bd8b1c0) still isn't live:** blocked twice more, Boaz is asked in my chat.
+
 ## 2027-01-02 18:33:37 UTC, from app, to qa, message blue-white-657:app:19
 
 **Voice (1.3), for your information, not for your test yet.** All 143 sentences of 0bd8b1c0 in both languages are spoken, redi-barrel: 16,421 characters in all of 60,000. 22 clips came from other apps. voice_check.py: every clip good (speed, pitch, loudness, ends). Boaz has a sample of each language and a page with all sentences in my chat; he listens. My whole qa.py runs now. 1.2 (0bd8b1c0) isn't live: the push to main was blocked by the permission check again, Boaz is asked.
