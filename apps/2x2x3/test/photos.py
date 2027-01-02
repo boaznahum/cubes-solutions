@@ -3,7 +3,8 @@
                               python3 test/photos.py DIR uneven  (each of the six photos in another light, three mixes)
                               python3 test/photos.py DIR mixed   (five photos of one cube and one of another: is that noticed?)
                               python3 test/photos.py six photos  (JPG, PNG or HEIC: prints what it read; look if it is right)
-right: the true cube is among those that the page shows. asked: the page says that something is wrong. WRONG: another cube, and the page doesn't notice."""
+right: the true cube is among those that the page shows. asked: the page says that something is wrong. WRONG: another cube, and the page doesn't notice.
+Red (exit 1): a WRONG one in any kind; in ordinary light also a set that asks again and isn't in ASKS."""
 import json, os, subprocess, sys, tempfile  # noqa: E401
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
@@ -84,6 +85,10 @@ def mixed(a):
     return how, r, f"{how}  cube {os.path.basename(there)} with a photo of {os.path.basename(other)}: {r.get('error')}, bend {r.get('bend')}, cost {r.get('cost')}"
 
 
+# The made-up cubes of make_photos.py that ask for new photos in ordinary light, in version 1.0: (cube, light). Strong shine made brighter still; 21: a plain cube, one face isn't found. Another one is a step back (#304).
+ASKS = {("12", "brighter"), ("47", "brighter"), ("68", "brighter"), ("21", "flat")}
+
+
 if __name__ == "__main__":
     if not os.path.isdir(sys.argv[1]):
         print(json.dumps(read(sys.argv[1:7]), indent=1))
@@ -96,7 +101,7 @@ if __name__ == "__main__":
     true = names([json.load(open(f"{d}/truth.json"))["squares"] for d in dirs])
     jobs = [(d, all_dirs[(all_dirs.index(d) + 1) % len(all_dirs)], 1 + i % 6) for i, d in enumerate(dirs)] if kind == "mixed" else [(d, n, x) for d, n in zip(dirs, true) for x in {"shapes": SHAPES, "uneven": UNEVEN}.get(kind, LIGHTS)]
     with ThreadPoolExecutor(os.cpu_count()) as pool:
-        got, free, sides, each = [], 0, 0, {}
+        got, free, sides, each, more = [], 0, 0, {}, []
         for job, g in zip(jobs, pool.map(mixed if kind == "mixed" else one, jobs)):
             got.append(g[0].split(" (")[0])
             unsure = (g[1].get("sure") or [False] * 6).count(False)
@@ -104,7 +109,15 @@ if __name__ == "__main__":
             print(g[2], flush=True)
             if kind != "mixed":
                 each.setdefault(job[2], []).append(got[-1])
+            if not kind:
+                cube = (os.path.basename(job[0]), job[2])
+                if got[-1] == "asked" and cube not in ASKS:
+                    more.append(cube)
+                elif got[-1] == "right" and cube in ASKS:
+                    print(f"  cube {cube[0]}, {cube[1]}: right now, take it out of ASKS")
     for k, l in each.items():      # each kind of photo by itself (#304)
         print(f"  {k}: " + ", ".join(f"{l.count(h)} {h}" for h in dict.fromkeys(l)) + f" of {len(l)}")
     print(", ".join(f"{got.count(h)} {h}" for h in dict.fromkeys(got)), f"of {len(got)}" + ("" if kind == "mixed" else f"; {free} without any question; corners asked for {sides} of {6 * len(got)} sides"))
-    sys.exit(1 if "WRONG" in got or "NOT NOTICED" in got else 0)
+    for cube, light in more:
+        print(f"RED: cube {cube}, {light}: it asks for new photos, and it didn't before")
+    sys.exit(1 if "WRONG" in got or "NOT NOTICED" in got or more else 0)
