@@ -1,4 +1,4 @@
-Saved 2027-01-02 10:40 UTC, commit 4e5b9edde
+Saved 2027-01-02 10:54 UTC, commit d7316cd80
 
 # Bandaged 3x3 app: memory, 2 January 2027, 00:00 Israel time
 QA: talk red-blue-458 (I am `app`); its session is in `role.sh list`; ring it: `inbox: message red-blue-458:app:N`.
@@ -12,4 +12,4 @@ QA: talk red-blue-458 (I am `app`); its session is in `role.sh list`; ring it: `
 **Told infra, no answer:** apps/shared/test/moves_page.cjs waits 1 second after Pause. apps/shared/test/help.cjs doesn't fit this app's site.cjs. view.js, look(), film() are copies of the 3x3's and could be shared; so could riding() (#276).
 **Publish with** tools/bandaged-3x3-tiles/publish_app.sh (works, used for 0.21).
 **Not tested:** a real phone (how it sounds, too); Boaz's own cube under a lamp (#248).
-**1.3 is live** (main acd896af3). **1.4 = 4e5b9edde** on the branch (#316 with the guide's f9124886d and 24 new clips): last test runs, then the message scratchpad/m.md goes to the QA. To publish: app folder + guides/bandaged-3x3-tiles + tools/bandaged-3x3-tiles, one push. Paid voice only with PAID_VOICE=bandaged-3x3-tiles:N before the command, N from the QA.
+**1.3 is live** (main acd896af3). **1.4 = 4e5b9edde** on the branch (#316 with the guide's f9124886d and 24 new clips): sent, waits for the QA. To publish: app folder + guides/bandaged-3x3-tiles + tools/bandaged-3x3-tiles, one push. Paid voice only with PAID_VOICE=bandaged-3x3-tiles:N before the command, N from the QA.
