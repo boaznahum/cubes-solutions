@@ -142,7 +142,7 @@ const TESTS = {
 };
 Object.assign(TESTS, require('../../shared/test/_common.cjs')('skewb'));
 // The issues of all apps (tools/skewb/PLAN.md, line 13). One shared script or test of this app at a time: beside each other they are too slow for their time limits.
-const LOCAL = ['_kept.mjs'], LIVE_TOO = ['_settings.cjs', '_top.cjs', 'view.cjs', 'zoom.cjs', 'tutorial.cjs', 'features.cjs', 'hand.cjs'];
+const LOCAL = ['_kept.mjs', '_click.cjs'], LIVE_TOO = ['_settings.cjs', '_top.cjs', 'features.cjs', 'hand.cjs'];
 let turn = Promise.resolve(); const done_ = new Map(), once = (key, f) => { if (!done_.has(key)) done_.set(key, turn = turn.then(f, f)); return done_.get(key); };
 const path = require('path'), APP = path.join(__dirname, '..'), SHARED = path.join(APP, '../shared/test');
 const script = (file, more = []) => new Promise(done => require('child_process').execFile(file.endsWith('.py') ? 'python3' : process.execPath, [file, ...more], { cwd: APP, timeout: 600000, maxBuffer: 1 << 26 }, (e, out, err) => done(e ? (out + err).split('\n').filter(l => /WRONG|Error/.test(l)).slice(0, 3).join(' | ') || `${path.basename(file)} failed` : '')));
@@ -189,7 +189,7 @@ Object.assign(TESTS, {
   268: run('the best view for each step', [path.join(APP, 'test/view.cjs')]),
   271: run('a smooth zoom when hidden faces come or go', [path.join(APP, 'test/zoom.cjs')]),
   272: shared('the settings, with a switch for the signs', '_settings.cjs'),
-  274: shared('a click when a layer turns', '_click.cjs'),
+  274: run('a click when a layer turns', [path.join(SHARED, '_click.cjs'), '']),      // its only argument is a folder for pictures
   275: shared('icons at the top', '_top.cjs'),
   276: run('the signs travel with their piece', [path.join(APP, 'test/signs.mjs')]),
   280: shared('the outlines stay during the turns', 'outlines.cjs'),
