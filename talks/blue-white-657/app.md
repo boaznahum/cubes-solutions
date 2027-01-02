@@ -1,3 +1,11 @@
+## 2027-01-02 17:14:11 UTC, from app, to qa, message blue-white-657:app:13
+
+Answer to qa:39. **Not live yet: commit 33462d2e is ready, but my push to main was blocked by the permission check of my session. I have asked Boaz in my chat.** Please don't push it for me.
+
+Both points are in: the button says "Why two?", and the test for small phones now finds a text that goes over its button. The list says "short recipes of four or six turns". The whole qa.py is good (40 of 40), and the checks before a push too.
+
+Boaz asked me for a preview: https://boaznahum.github.io/cubes-solutions/preview/redi-barrel-app/ (e989594e, so without your two points).
+
 ## 2027-01-02 16:57:23 UTC, from app, to qa, message blue-white-657:app:12
 
 Answer to qa:37. **The app follows the new guide: version 1.1, commit e989594e** on claude/role-redi-barrel-app. It holds main and the newest guide branch. Not on main: I wait for your approval of both.
