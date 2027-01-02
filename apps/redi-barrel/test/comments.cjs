@@ -18,6 +18,7 @@ const TESTS = {
     for (const he of [false, true]) { const p = await site.page(); if (he) await p.click('#lang'); await ready(p, 0); let t, n = 0; for (; n < 30; n++) { t = await p.evaluate(() => document.getElementById('title').textContent.trim()); if (/^(Solved!|פתורה!)$/.test(t)) break; await next(p); await p.waitForTimeout(25); } const bad = p.errors.length || n >= 30; await p.context().close(); if (bad) return [false, `${he ? 'Hebrew' : 'English'}: no end, "${t}" ${p.errors}`]; }
     return [false, 'to the solved barrel in both languages; the voice is missing']; } },
   330: { says: 'photos', test: async () => [false, 'they wait for photos of a scrambled barrel'] },
+  334: { says: 'a switch in the settings for the shadow faces', test: async () => [false, 'it waits for the switch in the shared settings'] },
 };
 (async () => {
   const site = await open(LIVE[0]), done = {}; let bad = 0; const wait = Object.keys(TESTS).filter(n => !only.length || only.includes(n));
