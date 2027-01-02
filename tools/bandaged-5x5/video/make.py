@@ -800,7 +800,7 @@ def play(emit):
                 secs = finish()
             if cmd == "text" and speaker and not VOICE_OFF:
                 secs = finish()
-                if OLD_SOUND:
+                if OLD_SOUND or CHECK and f"{speaker}|{arg}" in voice_lengths():     # a check speaks (and pays for) only new sentences
                     length = voice_lengths()[f"{speaker}|{arg}"]
                 else:
                     import voice

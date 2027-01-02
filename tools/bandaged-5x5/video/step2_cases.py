@@ -83,11 +83,16 @@ def cube(name):
 
 
 def after_step1(i):
-    """The scramble full:1:i with step 1 done, held as the whole step 2 starts; or the cube adv1-1 of ../step2_advanced_cubes.txt."""
-    if i.startswith("adv"):
-        ln = next(ln for ln in open(os.path.join(HERE, "..", "step2_advanced_cubes.txt"), encoding="utf-8") if ln.startswith(i + " "))
-        _, seed, n = ln.split()[2].split(":")
-        return V.start(int(n), int(seed) if seed.isdigit() else seed)[0]
+    """The scramble full:1:i with step 1 done, held as the whole step 2 starts; or the cube adv1-1 of ../step2_advanced_cubes.txt.
+
+    The cubes of the finished films have their step 1 moves in step2_film_cubes.txt and step2_advanced_cubes.txt: the 3x3 solver
+    finds other moves when the 3x3 guide changes, and then the films' scripts don't fit their cubes."""
+    name, where = ("step2_advanced_cubes.txt", 3) if i.startswith("adv") else ("video/step2_film_cubes.txt", 2)
+    for ln in open(os.path.join(HERE, "..", name), encoding="utf-8"):
+        if ln.startswith(i + " "):
+            words = ln.split(" ; ")[0].split()
+            _, seed, n = words[where - 1].split(":")
+            return M.run(" ".join(words[where:]), V.T.make("full", int(seed) if seed.isdigit() else seed, int(n)))
     return V.start(int(i))[0]
 
 

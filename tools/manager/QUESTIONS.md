@@ -82,7 +82,11 @@ Q-8adf. *Task.* **[Bicube 3x3 app]** (2 January, 01:16)
 
 Q-f575. *Notification.* **[2x2 guide]** (2 January, 02:16)
 
-Q-618a. *Task.* **[2x2 app]** (2 January, 03:38) 
+Q-618a. *Task.* **[2x2 app]** (2 January, 03:38)
+
+Q-a119. *Notification.* **[Polaris app]** (2 January, 03:51)
+
+Q-d4bf. *Notification.* **[Bandaged 5x5 video]** (2 January, 03:51) 
 
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 
