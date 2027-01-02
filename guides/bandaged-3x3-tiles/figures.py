@@ -528,7 +528,7 @@ def now(step):
 
 
 def times(step):
-    """{place: how many times to do the loop (or the top loop) until a corner from there is at the home gate, or home}."""
+    """{place: how many times to do the loop (or the top loop) until a corner from there is at the launch position, or home}."""
     _, nm, goal, _ = GO_HOME[step]
     goes, out, x = dict(way_of(nm)), {goal: 0}, goal
     back = {y: x for x, y in goes.items()}
@@ -539,17 +539,17 @@ def times(step):
 
 def fig_now():
     k = dict(show=FRAME + [YGR], pink=[YGR], shadows=LEFT_BACK, hold="orange")
-    strip("sub-goals-1", f"Step 2.1: the {YGR} corner is at its home gate, {AT[WGO]}; then it is home, {AT[YGR]}",
-          [P(lying({YGR: WGO}), "The home gate", AT[WGO], **k), P(M.SOLVED, "Home", AT[YGR], **k)], 2)
+    strip("sub-goals-1", f"Step 2.1: the {YGR} corner is at its launch position, {AT[WGO]}; then it is home, {AT[YGR]}",
+          [P(lying({YGR: WGO}), "The launch position", AT[WGO], **k), P(M.SOLVED, "Home", AT[YGR], **k)], 2)
     strip("straight", f"Orange on top, before {M.LAYER['straight'].replace(chr(39), '&#39;')}: the {YGR} corner goes from {AT[WBR]} to {AT[YGR]}",
           [P(lying({YGR: WBR}), cyan=[YGR], ways=[(WBR, YGR)], **k)], 1)
     k = dict(show=FRAME + [WBR, YGR], pink=[WBR], shadows=LEFT_BACK, hold="orange")
-    strip("sub-goals-2", f"Step 2.2: the {WBR} corner is at its home gate, {AT[WGR]}; then it is home, {AT[WBR]}",
-          [P(lying({YGR: YGR, WBR: WGR}), "The home gate", AT[WGR], **k), P(M.SOLVED, "Home", AT[WBR], **k)], 2)
+    strip("sub-goals-2", f"Step 2.2: the {WBR} corner is at its launch position, {AT[WGR]}; then it is home, {AT[WBR]}",
+          [P(lying({YGR: YGR, WBR: WGR}), "The launch position", AT[WGR], **k), P(M.SOLVED, "Home", AT[WBR], **k)], 2)
     home = [YGR, WBR, YBR]
     k = dict(show=FRAME + [WGR, *home], pink=[WGR], shadows=LEFT_BACK, hold="orange")
-    strip("sub-goals-4", f"Step 2.4: the {WGR} corner is at its home gate, {AT[YGO]}; then it is home, {AT[WGR]}",
-          [P(lying({**{b: b for b in home}, WGR: YGO}), "The home gate", AT[YGO], **k), P(M.SOLVED, "Home", AT[WGR], **k)], 2)
+    strip("sub-goals-4", f"Step 2.4: the {WGR} corner is at its launch position, {AT[YGO]}; then it is home, {AT[WGR]}",
+          [P(lying({**{b: b for b in home}, WGR: YGO}), "The launch position", AT[YGO], **k), P(M.SOLVED, "Home", AT[WGR], **k)], 2)
     for step, (pair, nm, goal, last) in GO_HOME.items():
         home = [GO_HOME[k][0] for k in range(1, step)]
         n = times(step)                                 # one picture for all places (Boaz, 1 January: "highlight the all places in the loop and put number distance from home gate this is the number of times to play the loop")
@@ -602,7 +602,7 @@ def fig_bw():
         n = times(step)
         strip(f"bw-times-{step}", f"Step {'2.' + str(step) if step < 5 else '3'}, how many times to do the {'loop' if nm == 'loop' else 'top loop'}: " + ", ".join(f"{AT[x]} {k}" for x, k in n.items()),
               [P(M.SOLVED, show=FRAME + [GO_HOME[k][0] for k in range(1, step)], pink=[x for x in n if x != goal], cyan=[goal], numbers={x: str(k) for x, k in n.items()}, shadows=LEFT_BACK, hold="orange")], 1)
-    for step in (k for k, g in GO_HOME.items() if g[3]):      # the last move, from the home gate home
+    for step in (k for k, g in GO_HOME.items() if g[3]):      # the last move, from the launch position home
         pair = GO_HOME[step][0]
         _, x, nm, y = now(step)[-2]
         strip(f"bw-home-{step}", f"Orange on top, before {M.LAYER[nm].replace(chr(39), '&#39;')}: the {pair} corner goes from {AT[x]} to {AT[y]}",
