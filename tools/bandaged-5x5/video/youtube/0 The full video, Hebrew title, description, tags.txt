@@ -1,0 +1,38 @@
+TITLE
+קוביית 5x5 חסומה: הפתרון המלא, שלב אחרי שלב
+
+DESCRIPTION
+הפתרון המלא של קוביית 5x5 חסומה (Bandaged): קודם הסיפור ב-3 דקות, ואחר כך כל שלב לאט.
+
+המדריך הכתוב (באנגלית), עם כל התמונות: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/
+דף מהלכים להדפסה: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/cheat-sheet.html
+האפליקציה, לקובייה שלכם, שלב אחרי שלב: https://boaznahum.github.io/cubes-solutions/apps/bandaged-5x5-step2/
+שלב 1, השכבה הצהובה: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step1
+שלב 2, האריחים הארוכים למעלה: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2
+שלב 3, האריחים הארוכים למקומם: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step3
+שלב 4, המרכזים הצהובים: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step4
+שלב 5, מסיימים את ה-3x3: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step5
+שלב 6a, הקצוות הצדדיים: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step6a
+שלב 6b, הקצוות הלבנים: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step6b
+שלב 6c, המרכזים האחרונים: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step6c
+המדריך ל-3x3 למתחילים (שלבים 3 עד 6 שלו): https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/
+
+כל המדריכים והאפליקציות: https://boaznahum.github.io/cubes-solutions/guides/
+
+הערות, תיקונים או רעיונות לשיפור? כתבו לי: boaznahumcubes@gmail.com
+
+פרקים
+0:00 הסיפור
+3:18 שלב 1, השכבה הצהובה
+7:02 שלב 2, האריחים הארוכים למעלה
+27:22 שלב 3, האריחים הארוכים למקומם
+31:58 שלב 4, המרכזים הצהובים
+38:21 שלב 5, מסיימים את ה-3x3
+44:18 שלב 6a, הקצוות הצדדיים
+47:45 שלב 6b, הקצוות הלבנים
+55:24 שלב 6c, המרכזים האחרונים
+
+#cube #bandagedcube #5x5cube
+
+TAGS
+קובייה חסומה, קוביית 5x5, קוביית 5x5 חסומה, קובייה הונגרית, קוביית רוביק, פתרון קובייה הונגרית, איך פותרים קובייה הונגרית, מדריך קובייה הונגרית
