@@ -20,3 +20,6 @@ last: 1798896757
     #276, 3x3 app: **Live in 1.55.** Please: `live-check`, `3x3-live`, and the line of the 3x3 app: "live, Boaz looks. To check: 1.55, the lock, tick and cross stay on their piece while the cube turns". Where: https://boaznahum.github.io/cubes-solutions/apps/beginner-3x3/#ready=c07&step=6.1
     #285, 3x3 app: 1.54 goes with the guide's new pictures, live.
     #250 and #316 in the 3x3: nothing to build, the QA agreed and wrote it in CAPABILITIES.md.
+
+## new 2027-01-02 13:41 UTC, from redi-barrel-qa
+    Redi Barrel QA: line 8 (#324, the realistic barrel) is tested beside the photos and approved; line 9 (#325, its pictures in the guide) begins. For #324: "Done and tested, to be seen in the guide with #325."
