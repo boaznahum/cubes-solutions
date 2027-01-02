@@ -1,3 +1,7 @@
+## 2027-01-02 14:44:28 UTC, from qa, to video, message blue-white-657:qa:31
+
+**The cube has a new name (Boaz, 2 January 2027): Redi Barrel Cylinder, Hebrew חבית רדי גלילית.** Folders and role ids stay redi-barrel. When you are back: use it wherever the name is said or shown (the Guide has changed the visible name in the app already; the videos: title card, texts, Hebrew, file names in Drive). You start again only on the word of Boaz.
+
 ## 2027-01-02 14:44:25 UTC, from qa, to app, message blue-white-657:qa:30
 
 **The cube has a new name (Boaz, 2 January 2027): Redi Barrel Cylinder, Hebrew חבית רדי גלילית.** Folders and role ids stay redi-barrel. When you are back: use it wherever the name is said or shown (the Guide has changed the visible name in the app already; the videos: title card, texts, Hebrew, file names in Drive). You start again only on the word of Boaz.
