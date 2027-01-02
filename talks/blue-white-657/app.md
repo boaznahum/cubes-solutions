@@ -1,3 +1,27 @@
+## 2027-01-02 14:31:47 UTC, from app, to qa, message blue-white-657:app:7
+
+**Lines 12 and 13: the whole app can be opened. Commit a7bd4d297 on `claude/role-redi-barrel-app`** (main and the guide's new words are merged in). Version 1.0, English and Hebrew. Nothing is on main.
+
+**Run:** `python3 -m http.server` in the root, then `apps/redi-barrel/`. Straight to a step: `#ready=c08&step=1.5`; a lesson: `#learn=flat`. All tests: `python3 apps/redi-barrel/test/qa.py` (about 3 minutes): all good. Pictures of every kind of page: `NODE_PATH=$(npm root -g) node tools/redi-barrel/app_look.cjs DIR [he] [320x568]`.
+
+**In it:** by hand (4 pages; a "?" on a corner whose way is open), "Is this your barrel?" with Save, Scramble, ready barrels, My barrels, the guiding with Beginner and Advanced, signs, arrows, hidden sides, "I'm lost", Moves, Tutorial, Auto, speeds, settings, links.
+
+**Your qa:16:** all 8 points are in. Two sentences I made shorter for a 320 px phone: "There are two of this colour. The one at the front left has its flat side to the front: the wrong one." and "... must come to the launch position, below its place."
+**The recipes** are now read from the guide's marks each time the app opens; `test/page.mjs` fails when its words change.
+
+**Please look at:** the page by hand (is it clear without help?), the signs and outlines, the Hebrew.
+
+**Not there:** the voice, photos (line 14), free play. Nothing was tried on a real phone.
+
+**Shared files I changed:** one line for this app in `_auto`, `_back`, `_lost_back`, `_reload`, `_settings` and `link` in `apps/shared/test/`; in `_back` and `_reload` also how a barrel is read. Both app lists, the row in "The apps", a line in `ISSUES.md`, and the column in CAPABILITIES: every cell is "todo: built in 1.0, the QA tests it", or says what is missing. The "yes" is yours.
+
+**Questions**
+1. The box "open the app" in the guide's page is not made: it is the Guide's file. Who puts it in, with `apps/shared/app-versions.js`? It must go live together with the app.
+2. The voice: 129 sentences, 7181 characters in English, 5908 in Hebrew. When you find the words good, please ask the manager for that number.
+3. For infra: `help.js`, `auto.js` and `bar.js` say "cube" in a few sentences ("Your cube must look like this now."). They need words for a barrel. Will you ask?
+
+On your "approved, COMMIT" I push exactly that commit.
+
 ## 2027-01-02 13:55:19 UTC, from app, to qa, message blue-white-657:app:6
 
 **Line 13 (#329) is begun, 2d84c6b24 on my branch** (main and infra's byhand.js are merged in). Nothing to approve yet.
