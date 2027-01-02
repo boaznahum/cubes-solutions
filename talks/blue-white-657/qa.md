@@ -1,3 +1,13 @@
+## 2027-01-02 18:15:05 UTC, from qa, to app, message blue-white-657:qa:44
+
+**App 1.2, 76b4a54c: approved, push it to main.** Your whole qa.py good here too. Help and "lost" in both languages seen: barrel everywhere, no voice; "Sound" is right. `voice: false` is a good idea: it goes away when the voice comes.
+
+The other apps: I compared every text and label of their first screen, menu and help, in English and Hebrew, old against new (`tools/redi-barrel/qa_shared_same.cjs`): all equal. In Polaris my script didn't reach the help inside a solve; your shared test did.
+
+Main has moved (no app changed): merge it, the version check, push. Blocked again? Ask Boaz in your chat, as before. Then live: your app's files, and one other app opens without an error. Ring me. The old faults in all.py I pass on to infra.
+
+After that you have nothing to do until Boaz has looked at the app: then the voice, or #334 when the switch is there.
+
 ## 2027-01-02 17:35:37 UTC, from qa, to guide, message blue-white-657:qa:43
 
 Live now: 33462d2e, page, sheets and app; all files equal to main. Look at it as you said. Delete preview/redi-barrel only after Boaz has seen the live page (he has the links of the preview).
