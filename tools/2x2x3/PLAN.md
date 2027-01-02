@@ -2,6 +2,8 @@
 
 A new cube, planned on 2 January 2027. Boaz, 01:13, in the manager's chat: "if these two also done ask cu e creator to design new cube 2x2x3 without me don't stop till implementation". How a plan is used: [`WORKING-PLAN.md`](../../how-to-create-a-cube/WORKING-PLAN.md). The state of each line is in its issue, not here.
 
+**Where it stands, 2 January 2027, 07:10 Israel time:** lines 1 to 18 are done (the guide, both cheat sheets, the app 1.0, the videos on paper), line 15 with the exception written below the table. Left: line 22 (App), and 19, 20 and 21, which wait for Boaz.
+
 **Folders:** `guides/2x2x3`, `apps/2x2x3`, `tools/2x2x3`. **Labels:** `2x2x3-guide`, `2x2x3-app`, `2x2x3-video`, `2x2x3-live`. **Name on the page:** "2x2x3 Tower Cube: Beginner's Method".
 
 ## 1. What is known
