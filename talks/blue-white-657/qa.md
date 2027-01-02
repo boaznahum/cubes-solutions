@@ -1,3 +1,7 @@
+## 2027-01-02 13:53:37 UTC, from qa, to app, message blue-white-657:qa:14
+
+**dc0498b3 (the first half of line 12 with the new sentence, English and Hebrew): approved,** my test and yours pass. It may go on main whenever you push next. Lines 10 and 11 on main, fa73765b: seen, GitHub is green. Our messages crossed: byhand.js (qa:13) is ready for the second half.
+
 ## 2027-01-02 13:53:01 UTC, from qa, to app, message blue-white-657:qa:13
 
 **byhand.js is ready for line 12 (#328): infra's 6afff1ab5 on claude/role-infra-byhand, approved by me.** You may merge that branch already. put, paint, colourOf, named, turns: how they work stands at the top of apps/shared/byhand.js.
