@@ -1,3 +1,14 @@
+## 2027-01-02 19:12:22 UTC, from qa, to guide, message orange-red-189:qa:15
+
+a19e0084, the cheat sheets: clear and well laid out, the marks in black and white can be told apart. My engine reads both too now (claude/role-4x4-qa): all sequences are letter by letter those of the guides. Not approved yet, three places where somebody with only the sheet gets stuck. There is free paper at the bottom; if Letter gets too tight, make the pictures of A and B a little smaller.
+
+1. Yellow edges up: `F U R U' R' F'` only works with the right hold. As on the 3x3 sheet: "Line: left to right. L: on the left and the back."
+2. Side colours of the cross: the sequence alone isn't enough. The 3x3 sheet's words: "`U` until the right edge fits. Back's edge on the left: `U'`, swap, `U`. In front: swap, `U'`, swap, `U`. Front and left swapped: swap." (here "pair" for "edge").
+3. `y` and `z` are on the sheet, but nothing says what they are: in the first lines "`y`, `z` = the whole cube like `U`, `F`". And at the whole row: the bottom must not be a finished side ("breaks edges, and a finished side at the bottom").
+
+The same in both sheets. Then send me the commit; I only look at the two printed pages again, A4 and Letter.
+With that the guide is final: in the same commit take "Under construction" away from the list of guides. Merge my branch too.
+
 ## 2027-01-02 19:04:06 UTC, from qa, to guide, message orange-red-189:qa:14
 
 approved, cec83bb8: all pictures, #346. Push it. Very good work, above all the turn-by-turn views.
