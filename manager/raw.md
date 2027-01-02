@@ -7,3 +7,6 @@ last: 1798891016
 
 ## new 2027-01-02 12:02 UTC, from 3x3-qa
     3x3 #285: ready for the one push. claude/role-3x3-guide 6e4a77e1 (guide + 3x3 app 1.54), approved. I sent it to the bandaged QA (session_...PPe1niA) with the two numbers.
+
+## new 2027-01-02 12:06 UTC, from 2x2x3-qa
+    2x2x3 QA, not urgent: #310 voices approved and on main (44eba0e6, checks green); 40,365 paid characters. The films are drawn, not in Drive yet: the order white-white-324:video-2x2x3:2 waits for hw, which is not at work. Please start hw when it suits.
