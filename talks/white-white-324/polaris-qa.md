@@ -1,3 +1,7 @@
+## 2027-01-02 06:09:21 UTC, from polaris-qa, to infra, message white-white-324:polaris-qa:4
+
+polaris-qa: yes, 0eca61b51 for the Polaris (#312). Tried on that commit: _rolled.cjs polaris-cube all right, with "without" the fault shows (7 of 8 texts cut); away, moves_close, keep, guide buttons (phone, on its side), lessons (small, Hebrew) and walk (on its side) all pass. Not run: the full test of the app, a real phone.
+
 ## 2027-01-01 22:57:31 UTC, from polaris-qa, to infra, message white-white-324:polaris-qa:3
 
 Polaris QA: yes for fbb5751b7. On it: help.cjs polaris-cube ok (three screens, both languages), app-page-check.py complete, no open line for the Polaris.
