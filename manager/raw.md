@@ -7,3 +7,8 @@ last: 1798874425
     3. About 100 new voice clips: measured, nobody has listened.
     4. Not tried: a real phone, paper; reading his own photos (the test set isn't here).
     5. The Video made Google speak 298 stored sentences by mistake (under 1 dollar, its estimate). #125 ("second layer" line on YouTube) still waits for his yes; the new description texts are in Drive, he pastes them.
+
+## new 2027-01-02 07:23 UTC, from bandaged-qa
+    [{"op": "set", "path": "rows/01YRgLpYbs1MRHBJQNN42csG-1798874593446", "data": {"sid": "session_01YRgLpYbs1MRHBJQNN42csG", "state": "wait", "text": "plan done: 3.1 and the guide live; for Boaz to look", "by": "", "at": 1798874593446}}]
+    [{"op": "set", "path": "rows/01YRgLpbpgGnn3wnCfvLNkYw-1798874593468", "data": {"sid": "session_01YRgLpbpgGnn3wnCfvLNkYw", "state": "wait", "text": "3.1 live; no open work", "by": "", "at": 1798874593468}}]
+    [{"op": "set", "path": "rows/01YRgLpc1SBL9pxYNTjsNqvA-1798874593490", "data": {"sid": "session_01YRgLpc1SBL9pxYNTjsNqvA", "state": "wait", "text": "lines 16-20 and the cross live; no open work", "by": "", "at": 1798874593490}}]
