@@ -133,6 +133,18 @@ hasnt "clear: no message for it" "CLEARED" "$(inbox manager/raw.md)"; hasnt "cle
 has "clear: checked after done" "YES: x-qa was cleared" "$(as qa bash "$here/role.sh" clear-check x-qa)"
 echo "memory of qa" | as qa bash "$here/role.sh" clear-ready >/dev/null
 has "clear: not cleared yet is said" "NO: x-qa is not cleared" "$(as qa bash "$here/role.sh" clear-check x-qa)"
+add() { git -C "$tmp/seed" fetch -q origin claude/step2-video-inbox && git -C "$tmp/seed" checkout -q -f --detach FETCH_HEAD && (cd "$tmp/seed" && "$@" && git add -A && git commit -q -m x && git push -q origin HEAD:claude/step2-video-inbox); }
+# the list of Boaz holds only sessions that are awake and still full (Boaz, 2 January 2027: "you have a clear requests on died sessions")
+marks() { mkdir -p roles clear runs; printf 'title: z %s\nbranch: b\nsession: z%s\nstate: %s\n' "$1" "$1" "$2" > "roles/z-$1.md"; printf 'state: ready\nat: %s\n' "$(($(date +%s) - ${5:-100}))" > "clear/z-$1.md"; printf 'last: %s\ncontext: %s\n' "$(($(date +%s) - $3))" "$4" > "runs/z-$1.md"; }
+grow() { sed -i "s/^context: .*/context: $2/" "runs/z-$1.md"; }; now="working since 2026-01-01 00:00 UTC"
+zs() { marks awake "$now" 21000 360000; marks asleep "$now" 22000 360000 22500; marks ended "ready to end, 2026-01-01 00:00 UTC" 60 360000; marks freed "ready for a new session, since 2026-01-01 00:00 UTC" 60 360000; marks small "$now" 60 360000; marks grown "$now" 60 200000
+  printf 'title: home\nbranch: b\nsession: \nstate: working\n' > roles/hw.md; cp clear/z-asleep.md clear/hw.md; printf 'effort: medium\n' > runs/hw.md; }; add zs
+add grow small 120000; add grow small 180000; add grow grown 340000; list=$(as qa bash "$here/role.sh" clears)
+has "list: a session awake in the last 6 hours" "[Clear z awake]" "$list"; hasnt "list: not one that sleeps longer" "[Clear z asleep]" "$list"; hasnt "list: not one that is ready to end" "z ended" "$list"; hasnt "list: not one whose role is free" "z freed" "$list"
+hasnt "list: not one that shrank by itself, also when it grows again" "z small" "$list"; has "list: one that only grew stays" "[Clear z grown]" "$list"; hasnt "list: the computer at home, silent for 6 hours" "Clear home" "$list"
+step_of() { sed -i "s/^last: .*/last: $(date +%s)/" "runs/z-$1.md"; }; add step_of asleep; says() { mkdir -p talks/c-1; echo "## hello" > talks/c-1/hw.md; }; add says; list=$(as qa bash "$here/role.sh" clears)
+has "list: the next step brings a sleeping one back" "[Clear z asleep]" "$list"; has "list: a new message brings the computer at home back" "Clear home" "$list"
+has "list: clear-check works for one that isn't in it" "NO: z-small is not cleared" "$(as qa bash "$here/role.sh" clear-check z-small)"
 due=$(cd "$here/sessions-watcher" && python3 -c '
 import due
 s = "working since 2026-01-01 00:00 UTC"; t = 1767225600      # that moment in seconds
@@ -186,7 +198,6 @@ has "a later look: whole, never cut" "$(printf 'z%.0s' {1..5000})" "$(again)"
 third=$(look); has "the first look: a long message is cut" "cut here" "$third"; [ ${#third} -le 2400 ] && ok "the first look: and then it is short too" || bad "the first look, cut: ${#third} characters"
 
 # names: a role id works as well as the name in the talk; the talk of all roles reaches a role without a line for it; an unknown name is refused (1 January 2027)
-add() { git -C "$tmp/seed" fetch -q origin claude/step2-video-inbox && git -C "$tmp/seed" checkout -q -f --detach FETCH_HEAD && (cd "$tmp/seed" && "$@" && git add -A && git commit -q -m x && git push -q origin HEAD:claude/step2-video-inbox); }
 common() { mkdir -p talks/c-1; : > talks/c-1/qa-x.md; sed -i 's/^talk: t-1:qa$/&\ntalk: c-1:qa-x/' roles/x-qa.md; }; add common
 csend() { echo "$3" | as "$1" bash "$here/talk.sh" send c-1 "x-$1" $2 2>&1; }
 for r in qa app guide; do listen $r > /dev/null; done
