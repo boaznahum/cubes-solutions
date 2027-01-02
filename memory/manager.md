@@ -1,4 +1,4 @@
-Saved 2027-01-02 09:58 UTC, commit f3e832271
+Saved 2027-01-02 10:02 UTC, commit f3e832271
 
 Manager, 2 January, 03:20. Times: Israel (UTC+2). Boaz set this chat to Opus. Every message to him ends with the line of tools/manager/queue_line.py.
 TOOLS: queue only with tools/manager/q.py; tools/manager/issue_line.py for one line of an "All" issue (then the label CUBE-live). Push: commit, bash tools/manager/push_main.sh [PATHS], git push origin HEAD:claude/role-manager.
@@ -15,6 +15,6 @@ Q-d863, a memory holds only what is open, for all? After his yes: infra changes 
 CONTEXT TEST after a /clear: manager 45,445; designer 55,637; 3x3 app 44,809; before 91,000. My new number after my next clear; then one small table to Boaz.
 q.py add: the text is an argument, not stdin: q.py add KIND "[Who] text", one argument.
 SKEWB (his yes 07:31, "be careful too many teams are on"): plan on main (21 lines), planner done (session_01YRgLpbAnyXQM8n9isaQez9); "Skewb QA" open since 07:45 (session_01YRgLpaAWKz9YrzuXSrfxGJ, Sonnet, talk orange-green-798 TO qa), opens App and Guide; Video only when both rest. #313 to #315 new.
-SHUT-DOWN (his "Yes, shut down all six", 2 January 11:50): Skewb, 2x2, Polaris, bandaged 5x5, 2x2x3 and the five creators are CLOSED, all on main. BICUBE ON HOLD since 11:57 ("So bicube is not finished? Why you shutdown it"), its QA (session_01YRgLpbfoV5gGTFby875JYj) closes nobody until I write; asked him: stay open for its two small jobs (loop lesson: outline all five corners; test: cube comes back after the background, #196)? #270 live. For him: voice #251, 8 silent films #252, Hebrew names Q-3575.
+SHUT-DOWN (his "Yes, shut down all six", 2 January 11:50): Skewb, 2x2, Polaris, bandaged 5x5, 2x2x3 and the five creators are CLOSED, all on main. BICUBE stays open, his "Yes" (12:00): its QA (session_01YRgLpbfoV5gGTFby875JYj) does two small jobs with the App (loop lesson: all five corners outlined; tests #196), then rests. Then ask him: shut it down? #270 live. For him: voice #251, 8 silent films #252, Hebrew names Q-3575.
 Bandaged 5x5 3.1 and 2x2x3 1.1 LIVE 08:38, both teams rest (#311 open: 21 of 24, goal 22). SKEWB app 2.0 and guide LIVE 09:20, issue lines written; App and Guide rest; Video too (session_01YRgLpbgeKsiiGqUt5yoCSN): TEAM DONE 09:44, line 21 (#315, voice) waits for Boaz. NO cube team works now.
 Bandaged 5x5 team done, rests (slow test green on live 3.1; of 21 red-in-the-full-run tests, two were no timeouts: #75, #262, green alone). For infra, with its next job: apps/shared/test/_slow.cjs ignores "live", tests only the local copy.
