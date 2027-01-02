@@ -1,6 +1,8 @@
 title: Skewb video
 branch: claude/role-skewb-video
-session: 
-state: ready for a new session, since 2026-12-28 19:44 UTC
+session: 01YRgLpbgeKsiiGqUt5yoCSN
+state: working since 2027-01-02 07:20 UTC
 talk: orange-green-798:video
 talk: white-white-324:video-skewb
+effort: medium
+model: claude-opus-5-6
