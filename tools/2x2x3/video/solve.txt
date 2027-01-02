@@ -1,0 +1,6 @@
+start U' B2 D' R2 E F2 D F2 U L2 E U'
+1 R2 D R2 D R2
+2a R2 U R2 U' R2 F2 U' F2 U F2
+over z2
+2b R2 U R2 U' R2 F2 U' F2 U F2 y R2 U R2 U' R2 F2 U' F2 U F2
+3 U' E y' R2 U2 R2 U2 R2 U2 F2 R2 U2 R2 U2 R2 U2 F2

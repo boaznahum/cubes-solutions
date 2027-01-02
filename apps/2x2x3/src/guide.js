@@ -185,7 +185,7 @@ export function script(start, rules, way, { from = 'photos', open = null } = {})
     const seen = is ? [{ say: n === 1 ? SAY.fitsOne : hit.across ? SAY.fitsAcross : SAY.fitsSide, marks, rest: true }] : [];
     if (hit.do === 'hold') return held(name, [...seen, n === 1 ? SAY.oneHold : hit.across ? SAY.acrossHold : SAY.midLeft], hit.moves, marks);
     const say = (t, more = []) => [...seen, { say: t, marks }, ...more, ...once(SAY.broken)];
-    if (n === 1 && way === 'advanced') { const again = now.circle; now.circle = true; return play(name, hit.moves, say(again ? SAY.circleAgain : SAY.circle), marks, [['round', 'BR', 'FR', 'FL']]); }
+    if (n === 1 && way === 'advanced') { const again = now.circle; now.circle = true; return play(name, hit.moves, say(again ? SAY.circleAgain : SAY.circle), marks, [['round', 'FL', 'FR', 'BR']]); }
     if (n === 1) return play(name, hit.moves, say(SAY.swapMid, why(SAY.thenTwo)), marks, swap);
     play(name, hit.moves, say(hit.across ? SAY.swapAcross : SAY.swapMid), marks, hit.across ? [['swap', 'FL', 'BR']] : swap);
   }
