@@ -253,7 +253,7 @@ const TESTS = {
       if (right !== 1) wrong.push(`the photo turned ${n * 90} degrees: the right cube is there ${right} times among ${many}`); if (seen.size !== 4 || many !== 4) wrong.push(`${many} pictures, ${seen.size} different cubes, and four fit`); if (p.errors.length) wrong.push(p.errors.join(' ')); return many; }));
     return [!wrong.length, wrong.length ? [...new Set(wrong)].join('; ') : `four ways round, always the right cube; where all four fit, the page asks, and the right one is one of ${asks[0]}`];
   } },
-  49: { says: '"Advanced" in the middle of step 5 or 6 shows another cube', test: ({ page }) => ways(page, (cube, had) => had.includes(cube), 'a cube that the reader never had', [[19, 2], [19, 3], [19, 5], [20, 3], [20, 2]], /corner places/) },
+  49: { says: '"Advanced" in the middle of step 5 or 6 shows another cube', test: ({ page }) => ways(page, (cube, had) => had.includes(cube), 'a cube that the reader never had', [[19, 2], [19, 3], [19, 5], [19, 4], [19, 7]], /corner places/) },
   56: { says: '"Advanced" or "Step by step" in the middle of a case goes back to an older cube', test: ({ page }) => ways(page, (cube, had) => cube === had.at(-1), 'not the cube in the hand') },
   61: { says: 'after choosing photos the page looks stuck', test: async ({ page }) => {      // in every moment until the next page: does something inside the screen say that it reads? And a problem at the end: is it inside the screen?
     const bad = [], wait = p => p.waitForFunction(() => document.getElementById('photos').hidden || document.querySelectorAll('#thumbs > div').length === 6 && !/^Reading/.test(document.getElementById('problem').textContent) && document.getElementById('problem').textContent, null, { timeout: 90000 }).then(() => p.waitForTimeout(700)),
@@ -578,7 +578,7 @@ Object.assign(TESTS, {
   // _click.cjs and _top.cjs put the shared part into a page of their own: they pass without the app. So each is also seen in the app itself
   274: { says: 'a click when a layer turns', test: async a => { const [ok, what] = await script('', ['../shared/test/_click.cjs']).test(), p = await a.page();
     await p.evaluate(() => { window.clicksMade = 0; const C = BaseAudioContext.prototype, make = C.createBufferSource; C.createBufferSource = function () { window.clicksMade++; return make.call(this); }; });
-    await ready(p, 5); for (let k = 0; k < 6; k++) { await next(p); await p.waitForTimeout(300); } const n = await p.evaluate(() => window.clicksMade); return [ok && n > 0 && !p.errors.length, `in the app: ${n} sounds in six pages; ${what}`]; } },
+    await ready(p, 5); for (let k = 0; k < 6; k++) { await next(p); await p.waitForTimeout(300); } await p.waitForFunction(() => window.clicksMade, null, { timeout: 20000 }).catch(() => {}); /* the last page plays its turn to the end */ const n = await p.evaluate(() => window.clicksMade); return [ok && n > 0 && !p.errors.length, `in the app: ${n} sounds; ${what}`]; } },
   275: { says: 'icons at the top', test: async a => { const [ok, what] = await shared('', '_top.cjs').test(), p = await a.page(); await ready(p, 5);
     const there = await p.isVisible('#gearBtn') && await p.locator('#restart.t-icon').count() === 1; return [ok && there && !p.errors.length, `in the app: the gear and the icons ${there ? 'are there' : 'are not there'}; ${what}`]; } },
   276: script('the signs travel with their piece', ['test/signs.mjs']),

@@ -114,10 +114,10 @@ export function readFive(html, three) {
   for (const c of cases) if (c.case !== 'twist' && c.parts.some(p => p.length > 1 && !rows.includes(p.join(' '))) || c.case === 'twist' && !rows.includes(c.parts.slice(0, 2).flat().join(' '))) throw new Error(`step 5: ${c.case} is not the same on both pages`);
   return { cases, words };
 }
-/** Step by step has one sequence for one job (Boaz, 2026-12-24 and 25): for the cross only the one of the line. It makes an L of a dot, a line of an L, the cross of a line.
+/** Step by step has one sequence for one job (Boaz, 2026-12-24 and 25): for the cross only the one of the L, F U R U' R' F' (his issue 278). It makes a line of a dot, an L of a line, the cross of an L.
  *  A corner on top that is wrong is always taken down at the front right. And nothing is turned on the back (#102): an edge there with yellow on the side comes to the front with y first (the guide's "cross-turn", which only this way uses). */
 export function simple(cases) {
-  const line = cases.find(c => c.case === 'cross-up' && c.top === 'UL UR');
+  const L = cases.find(c => c.case === 'cross-up' && c.top === 'UB UL');
   const turned = c => c.case === 'cross-in' && cases.find(t => t.case === 'cross-turn' && t.at === c.at && t.shows === c.shows);
-  return cases.filter(c => c.case !== 'cross-turn' && (c.case !== 'corner-out' || c.at === 'UFR')).map(c => (turned(c) ? { ...turned(c), case: c.case } : c)).map(c => (c.case === 'cross-up' && c.moves.length > 1 ? { ...c, moves: line.moves, parts: line.parts } : c));
+  return cases.filter(c => c.case !== 'cross-turn' && (c.case !== 'corner-out' || c.at === 'UFR')).map(c => (turned(c) ? { ...turned(c), case: c.case } : c)).map(c => (c.case === 'cross-up' && c.moves.length > 1 ? { ...c, moves: L.moves, parts: L.parts } : c));
 }
