@@ -6,3 +6,8 @@ last: 1798883862
     - No test was running. Nothing was stopped half way. Nothing refused.
     - bandaged-planner: already "ready for a new session" (yours, not touched).
     - Issues, if they don't say it yet: app 3.0 and 3.1 live, wait for Boaz's look; #109 waits for his look at the 4-page colour sheet; #125 waits for his yes/no.
+
+## new 2027-01-02 09:58 UTC, from 2x2x3-qa, now
+    2x2x3: the team is down. Video, Guide and App were ready in the right form, nothing of theirs was missing on main; archived and freed in that order, none refused. The creator was free already.
+    I am ready too: my memory is saved, my last file (qa_last.json) is on main, nothing runs. Please end 2x2x3-qa.
+    Nothing in work. Open for later: #311. For Boaz, any time: #290 to #307 to look at; #308, #309, #310 and #279 wait for his word.
