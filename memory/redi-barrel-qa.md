@@ -1,4 +1,4 @@
-Saved 2027-01-02 14:14 UTC, commit 422340cf
+Saved 2027-01-02 14:21 UTC, commit 22000b02
 
 # Redi Barrel QA, memory (2 Jan 2027)
 Talk blue-white-657, I am "qa" there. Plan: tools/redi-barrel/PLAN.md. Start prompt: from the manager session, work until every line is done; questions to the manager; what I approve goes on main without Boaz. Model Opus medium: the manager confirmed it for this QA, keep it.
@@ -9,6 +9,6 @@ Line 9 (#325): live and tested, 9f89ac83 (compare ALL files of the folder with t
 Line 12 (#328): first half approved (a64453ef, dc0498b3); second half comes with the app's page.
 Line 13 (#329): begun, 2d84c6b2; eight wording changes sent (qa:16), wait for the App. When the page opens: my page tests (phone, wide, dark, reload, back), version 1.0 live, CAPABILITIES rows "yes" only when seen.
 Line 14 (#330): waits for Boaz's photos. Line 15 (#331): Video open, session_01YRgLpazycZoztv9UgSyEvN, work in qa message to video; begins with the texts of the story. PAID_VOICE=redi-barrel:60000 for films, the same for app clips, only after I approved final texts; tell the manager the characters after each run. Line 16 (#332): open the Guide again.
-Video: story texts d0dd2212 approved with changes (qa to video, 14:20); next: texts of the steps. My test: qa_video.py.
+Video: all texts approved (738612db with small changes, qa to video 14:30); it pushes them to main, next a drawn sample, then the drawn story without voice: needs Boaz yes (HOW-TO-MAKE-A-VIDEO, order of work 3) before realistic film and paid voice. My test qa_video.py.
 At the end: python3 tools/cube-check.py CUBE, tell the manager.
 Private: no photos of Boaz or private links in git; only the manager writes to issues, only Boaz closes.
