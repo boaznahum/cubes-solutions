@@ -17,6 +17,7 @@ Tools in `tools/redi-barrel/`:
 
 - `solve_by_page.py`: solves 5,000 scrambles by the rules of the page alone, with only what a reader sees; fails when a case is never met, or when the recipes on the page are not those of the program.
 - `qa_engine.py`, `qa_model.py`, `qa_solve.py`, `qa_page.py`: the QA's own model and its tests.
+- `look.cjs`: the guide as on a phone and both sheets as printed, or some pictures side by side, to look at before a push.
 - `beside_photos.py`: the drawing beside the six photos (they must be in a folder outside the repository).
 - `real3d.py`: the realistic barrel in Blender, from the same lines as `barrel.py`; `--beside PHOTOS` puts it under the photos.
 - `real3d_guide.py`: **makes the pictures of the guide and the colour sheet** with the realistic barrel. Run it INSTEAD of `figures.py`, which alone puts the flat ones back; it uses `figures.py` for all that lies on the barrel, for the black-and-white pictures and the icon.
@@ -69,4 +70,4 @@ In Hebrew text the turns stay in Latin letters, from left to right: `R L' R' L`.
 - **The shape** is measured by eye on the six photos: height as large as the width, and where the lines between the pieces run.
 - **A barrel in the middle of a turn, and a mixed one,** follow from that shape: each piece is the part of the cylinder behind its own field, down to the middle. So in the pictures an edge in another place can stand out a little or lie deeper. On Boaz's barrel nobody sees a difference, so the page doesn't speak of it.
 - **The inside of a piece** (the darker colour) is a guess.
-- The maker isn't known, so the page names none.
+- The maker is FaXin: its product guide, the leaflet in the box, has the method, and the page and both sheets credit it (Boaz, 2 January 2027: "Give credit to the product guide").
