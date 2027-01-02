@@ -30,13 +30,15 @@ function turned(p, ax, k) {
   for (let n = 0; n < k; n++) [p[i], p[j]] = [-p[j], p[i]];
   return p;
 }
-/** A move's axis, layers and quarter turns: U D F B R L, E, x y z; with ' or 2. */
+/** A move's axis, layers and quarter turns: U D F B R L, M E S (as L, D and F), x y z; with ' or 2. The method itself has no M, E or S: they are for playing (play.js, #279). */
 export function spec(move) {
-  const m = /^([UDFBRLExyz])(['2]?)$/.exec(move);
+  const m = /^([UDFBRLMESxyz])(['2]?)$/.exec(move);
   if (!m) throw new Error('unknown move ' + move);
   const times = { '': 1, "'": 3, 2: 2 }[m[2]], n = m[1];
   if ('xyz'.includes(n)) return ['xyz'.indexOf(n), [-1, 0, 1], (3 * times) % 4];
   if (n === 'E') return [1, [0], times];
+  if (n === 'M') return [0, [0], times];
+  if (n === 'S') return [2, [0], (3 * times) % 4];
   const [ax, side] = FIX[n];
   return [ax, [side], ((side > 0 ? 3 : 1) * times) % 4];
 }
