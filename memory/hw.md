@@ -1,4 +1,4 @@
-Saved 2027-01-02 11:44 UTC, commit 7e2f57672
+Saved 2027-01-02 12:10 UTC, commit 44eba0e6b
 
 AFTER THE CLEAR, FIRST: run `PYTHONUTF8=1 python3 tools/designer/context_look.py`, write in your chat "Context after the clear: N tokens" (first step, and now), and send the same line to the manager: `bash tools/manager/wake.sh add hw < file`. Then take this line out of the memory (`role.sh save`).
 
@@ -7,7 +7,8 @@ AFTER THE CLEAR, FIRST: run `PYTHONUTF8=1 python3 tools/designer/context_look.py
 **FIRST after a start or /clear, unless it runs:** in the background `LISTEN_SECONDS=604800 bash tools/talk.sh wait white-white-324 hw`. hw reads its inbox by itself, nobody rings it (Boaz, 31 December); this is its exception to "nothing waits in the background". Woken: first start it again, then read the output of the old one, then work.
 
 **In work, 2 January 2027, 12:00 Israel time: nothing, no open question.**
-**Last done** (hw-queue.md, 56 to 67):
+**Last done** (hw-queue.md, 56 to 68):
+- video-2x2x3:2, hw:164: five 2x2x3 films in Drive 2x2x3/For YouTube.
 - video-bandaged-3x3-tiles:2, hw:163: nine Bicube films, realistic cube, in Drive Temp. KEEP `NW/video-output/bicube-real/cubes`. Card idle while drawing: look for `c.denoising_use_gpu = True` after graphics_card().
 - video-skewb:2, hw:161: six Skewb films, 48 files, in Drive Skewb/For YouTube. Ubuntu has no ffprobe: stand-in `NW/video-output/skewb/bin`.
 - video-polaris:52, hw:158: the five finished Polaris films and their files (40) are in Drive Polaris Cube/For YouTube, no longer in Temp. Nobody uploads before Boaz says so.
