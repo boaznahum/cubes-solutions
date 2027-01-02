@@ -1,6 +1,6 @@
 # Bandaged 3x3 with 2x1 tiles: the videos
 
-**Status (2 January 2027):** V1 (#252) and the voice: the eight drawn films and the full one have an English voice, a Hebrew one, subtitles, titles and thumbnails in both languages (#253, #216, #264), in Drive, `My-Videos-ai/Bandaged 3x3 2x1 Tiles/Temp, not for YouTube`. Not on YouTube before Boaz says so. Still to do: the realistic cube in the films (`realistic.py` and `make.py --real` don't exist here yet). The rules for a video: `how-to-create-a-cube/HOW-TO-MAKE-A-VIDEO.md` and `HOW-TO-MAKE-A-GUIDE.md`, sections 6 to 8. The plan: [`PLAN.md`](../PLAN.md).
+**Status (2 January 2027):** finished, and waits for Boaz's look: the eight films and the full one (18:55) with the realistic cube, an English and a Hebrew voice, subtitles, titles, descriptions and thumbnails in both languages (#252, #253, #216, #264). In Drive, `My-Videos-ai/Bandaged 3x3 2x1 Tiles/Temp, not for YouTube/Films with the realistic cube`, a folder for each video, made from 2e1709ad6. Not on YouTube before Boaz says so. The drawn films are beside that folder. The rules for a video: `how-to-create-a-cube/HOW-TO-MAKE-A-VIDEO.md` and `HOW-TO-MAKE-A-GUIDE.md`, sections 6 to 8. The plan: [`PLAN.md`](../PLAN.md).
 
 **The words are those of the page on the site** (`guides/bandaged-3x3-tiles/index.html`), not of `words.json`.
 
@@ -21,6 +21,11 @@
 | `voice_he.py`, `voice_he_full.py` | the Hebrew voice of a film, and of the full one |
 | `youtube.py`, `description-he.txt`, `youtube/` | titles, descriptions, tags and subtitles, both languages |
 | `thumb.py`, `thumbnails/` | the thumbnails, with the guide's realistic cube; the Hebrew ones: `tools/thumb_he.py bandaged-3x3-tiles` |
+| `realistic.py` | the realistic cube for `make.py --real`, one picture for each cube and each step of a turn: about 2,500 for all films with `--half`. `--count` draws nothing |
+| `real_films.sh`, `make_real_pc.py` | films with the realistic cube: on Linux, and on the home computer with its card |
+| `files_for_drive.py` | a folder for each video with its eight files, for Drive |
+| `compare.py` | the realistic cube beside the drawn one, at chosen seconds of a film |
+| `sample-loop.txt` | 21 seconds to judge the realistic cube |
 | `full.py` | joins the eight films, each a chapter |
 | `subtitles.py`, `subtitles_he.py` | parts of the two before: `hebrew.txt` as a table, the Hebrew subtitles |
 
@@ -72,4 +77,4 @@ Two takes of each Hebrew sentence are spoken, four where it is longer than recko
 
 1 the story; 2 step 1; 3 the new hold and the loop; 4 to 7 steps 2.1 to 2.4; 8 step 3. Joined later into the full film.
 
-Next: the realistic cube (`realistic.py`, the order to the home computer), and this cube in `tools/drive_videos.py` when films leave Temp.
+Next: Boaz's comments. After his yes the nine folders go to `For YouTube` (by the home computer, which also keeps the drawn cubes), and this cube into `tools/drive_videos.py`.

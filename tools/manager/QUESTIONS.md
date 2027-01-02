@@ -50,8 +50,6 @@ Nothing.
 
 3m. *Notification.* **[Cube infra]** (1 January, 09:29) #209 is live in all six apps. Everything of tonight's goal that doesn't wait for you is done.
 
-3c. *Task.* **[Bicube 3x3 video]** (2 January, 00:09) The 8 silent films tell the new story now: are story, steps and speed right? In Drive, "Temp, not for YouTube" (#252); the links are in its QA's chat.
-
 2t. *Notification.* **[3x3 app]** (31 December, 22:31) 1.39 is live: links that open a ready cube at a step (#219) and the speed "Quick" (#225). The 3x3 guide has no such links yet (its Guide is closed). https://boaznahum.github.io/cubes-solutions/apps/beginner-3x3/
 
 2q. *Notification.* **[All apps]** (31 December, 17:53) #226 is live in all five apps: a green "?" with help in English and Hebrew. https://boaznahum.github.io/cubes-solutions/apps/beginner-3x3/
@@ -100,9 +98,9 @@ Q-d62a. *Task.* **[Skewb video]** (2 January, 13:11) The Skewb is finished. Six 
 
 Q-3f0b. *Money.* **[Skewb, Bicube]** (2 January, 13:11) The voices of their films, and the Bicube's new name in the app: about 69,000 characters, 2.07 dollars at list price, nothing to pay. January so far 170,419 of the 1,000,000 free characters.
 
-Q-bc6b. *Task.* **[Bicube video]** (2 January, 13:33) On your Windows computer, in the Claude window of the video server: type /clear, then: go on, read the news. An order waits there for the Bicube's realistic films (they are drawn until about 16:30 today); the big files go to Drive only from your computer, and I can't ring that session from here.
-
 Q-f913. *Task.* **[3x3 app]** (2 January, 13:38) Play with the cube is live, 1.53: try it on your phone. The pencil beside the title, buttons, a finger on a layer, a finger beside the cube, then Back. Shall the other cubes get it too? https://boaznahum.github.io/cubes-solutions/apps/beginner-3x3/
+
+Q-0b55. *Task.* **[Bicube video]** (2 January, 13:49) The Bicube is finished. Nine films with the realistic cube, English and Hebrew voice, are in Drive: https://drive.google.com/drive/folders/1h9wWCPcJHPRVMtOGlu5rplIfNhP6dQ7V . Watch and listen; nobody has yet. Your yes, and they go to "For YouTube" for your upload.
 
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 

@@ -32,6 +32,9 @@ CUBES = {                    # folder in Drive: (folder in tools/, {folder of a 
     "Skewb": ("skewb", {
         "0 The full video": None, "1 The story": None, "2 Step 1, the white face": None, "3 Step 2, the yellow corners": None,
         "4 Step 3, the yellow centre": None, "5 Step 4, the last centres": None}, None),
+    "2x2x3": ("2x2x3", {
+        "0 The full video": None, "1 The story": None, "2 Step 1, white on top": None, "3 Step 2, the corners in order": None,
+        "4 Step 3, the middle layer": None}, None),
 }
 
 

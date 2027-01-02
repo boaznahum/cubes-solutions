@@ -188,7 +188,12 @@ def draw(d, state, colour, move, part, pink, cyan, ox, oy, s, faces=(), far=0.0)
             slab(cs, turning, floating, lambda m, outside: outside and float_out(m, faces, far) > 0)
     for cs, turning in slabs:              # far to near
         slab(cs, turning, lambda q, n, a: [on_screen(spin(c, ax, a), ox, oy, s) for c in q], lambda m, outside: sum(m) > 1e-6)
-    for t in () if going else cyan:
+    if not going:
+        cyan_outlines(d, cyan, faces, far, ox, oy, s)
+
+
+def cyan_outlines(d, cyan, faces, far, ox, oy, s):
+    for t in cyan:
         if seen(t[1], faces):
             g = float_out(t[1], faces, far)
             outline(d, [on_screen([x + g * k for x, k in zip(c, t[1])], ox, oy, s) for c in shape(t, 0.19)], s, CYAN)      # inside a pink one
