@@ -100,6 +100,7 @@ He can change each of these in the morning.
 | Name | "2x2x3 Tower Cube", folder `2x2x3` | the name in the shops and at Ruwix and Jaap; he said "2x2x3" |
 | Colours and hold | those of the 2x2 and 3x3 guide: white on top first, then yellow; with yellow on top, blue in front and red on the right | one look on the site |
 | White first, not "any colour" | white | as in the 2x2 and 3x3. Only the white and the yellow face are squares of four here |
+| How far to turn the middle layer in Step 3 (the Guide, 2 January) | until the first position where a piece fits, not "as many as possible" | the same cases: in all positions the first one where any fits has the most. 37.6 turns on average, 77 at most, in place of 46.9 and 89 |
 | Step 1 has rules, not "play until it works" | six cases | the page must be enough by itself |
 | Jaap's 3-circle and his way for "none fits" | only in "Advanced", or left out | one sequence does the whole step |
 | Pictures | drawn from the model, no realistic ones | no photos of his puzzle. Another cube's look is never taken |
