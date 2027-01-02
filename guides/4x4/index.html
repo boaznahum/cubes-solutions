@@ -8,6 +8,10 @@
 <link rel="canonical" href="https://boaznahum.github.io/cubes-solutions/guides/4x4/">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/style.css?v=1229d">
+<style>
+.numbered .one img, picture img { max-width: 430px; margin: 0 auto; }
+@media (min-width: 700px), print { picture img { max-width: 100%; } }
+</style>
 </head>
 <body class="numbered">
 <main class="whole-moves">
@@ -16,6 +20,11 @@
   <p class="credit"><strong>Credit.</strong> The method and its sequences are the ones in the solver <a href="https://github.com/boaznahum/cubesolve">cubesolve</a>. Also used: Ruwix, <a href="https://ruwix.com/twisty-puzzles/4x4x4-rubiks-cube-rubiks-revenge/">4x4 cube</a> and <a href="https://ruwix.com/twisty-puzzles/big-cubes-nxnxn-solution/">big cubes</a>.</p>
   <p class="lead">If you can solve a 3x3, you can solve a 4x4. You make the centres, then you join the edges in pairs, and then it turns like a 3x3. Two cases can come up that a 3x3 never shows. Each has one short sequence.</p>
   <p class="ask">Comments, fixes or ideas to make this better? Write to me: <a href="mailto:boaznahumcubes@gmail.com">boaznahumcubes@gmail.com</a></p>
+
+  <figure class="one">
+    <img src="img/photo.webp?v=0102a" width="900" height="870" alt="A real 4x4, solved, standing on a corner: red, blue and yellow sides of sixteen pieces each" style="max-width:250px">
+    <figcaption>A solved 4x4. Background removed.</figcaption>
+  </figure>
 
   <nav class="toc-box" id="contents" aria-labelledby="contents-title">
   <h2 id="contents-title">Contents</h2>
@@ -76,7 +85,10 @@
   <h2 id="centres">Step 1: centres</h2>
   <p><strong>Goal: the four centre pieces of each side have one colour, and the six colours are in the right order.</strong> Starts from any mixed cube.</p>
   <p><strong>Matters:</strong> the centre pieces.<br><strong>Doesn't matter:</strong> all edges and corners.</p>
-  <!-- picture centres-goal: all six centres in colour, the rest grey, the hidden faces beside the cube -->
+  <figure class="one">
+    <img src="img/centres-goal.svg?v=0102a" alt="The goal: all six centres have one colour, edges and corners are grey. Yellow on top, blue in front, red on the right; the hidden faces show orange on the left, green at the back and white at the bottom">
+    <figcaption>The goal. Grey doesn't matter yet. The three hidden faces float beside the cube, as if you looked through it.</figcaption>
+  </figure>
   <p><strong>The order of the colours:</strong> white is opposite yellow, blue opposite green, red opposite orange. With yellow on top and blue in front, red is on the right. So do white first, then yellow on the opposite side, then blue, red and green. Orange is then done too. Hold yellow on top only to see which side is next.</p>
   <p>Hold the side that you work on in front. The pieces come from the bottom: turn the whole cube like the front (<code>z</code>) until a side with pieces of your colour is at the bottom. For a whole row it must not be a finished side.</p>
   <p>Are the pieces at the back? <a href="../big-cubes/#centre-side">Bring them to the bottom first</a>.</p>
@@ -131,7 +143,10 @@
     <li><strong>None, two or four:</strong> as on a 3x3. Go on with the 3x3 guide.</li>
     <li><strong>One or three:</strong> this is special case A. Other pages call it "OLL parity".</li>
   </ul>
-  <!-- picture flipped-see: from above, corners grey, only the yellow of the pairs: one up, three up; beside them a 3x3: none, an L, a line, four -->
+  <figure>
+    <picture><source media="(min-width: 700px), print" srcset="img/flipped-see-wide.svg?v=0102a"><img src="img/flipped-see.svg?v=0102a" alt="From above, only the yellow of the pairs. On a 4x4 one pair faces up, or three: special case A. On a 3x3 none, two in a line, two in an L, or four"></picture>
+    <figcaption>The top from above. Only the yellow of the pairs is in colour. Yellow on the narrow strips: that pair doesn't face up.</figcaption>
+  </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
   <h3 id="flipped-do">What to do</h3>
@@ -141,7 +156,10 @@
     <li>Four pairs are apart now: top front, top back, bottom front and bottom back. The centres and the corners have stayed. Join the four as in <a href="#pairs">step 2</a>.</li>
     <li>Do <a href="#like-3x3">step 3</a> once more from its start.</li>
   </ol>
-  <!-- picture flipped-do: before, the pair at the top front outlined; one picture after each r' U2; after, the four open pairs outlined; back and bottom as hidden faces -->
+  <figure>
+    <picture><source media="(min-width: 700px), print" srcset="img/flipped-do-wide.svg?v=0102a"><img src="img/flipped-do.svg?v=0102a" alt="Before: the top front pair, outlined, doesn't face up. After the nine turns four pairs are apart, outlined: top front, top back, bottom front and bottom back"></picture>
+    <figcaption>Pink before: the pair that doesn't face up. Pink after: the four pairs that are apart. The yellow corners are grey, they don't matter.</figcaption>
+  </figure>
   <p>After A the 3x3 part starts again, and B can still come. A doesn't come a second time.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
