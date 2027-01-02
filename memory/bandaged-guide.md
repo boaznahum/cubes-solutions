@@ -1,10 +1,10 @@
-Saved 2027-01-02 05:37 UTC, commit 2fbf3cc51
+Saved 2027-01-02 05:38 UTC, commit 2fbf3cc51
 
 **Bandaged 5x5 guide: state on 2 January 2027.** You make and change `guides/bandaged-5x5/` (page, pictures, both cheat sheets) and the guide's tools in `tools/bandaged-5x5/`. Work comes from `bandaged-qa` (the talk orange-orange-704); you report there.
 
 **Live:** plan lines 16 to 20 (`tools/bandaged-5x5/PLAN.md`), with 53 links into app 3.0, all 11 cases of Step 2: main 9c86879d1, checked on the site, reported to the QA (#219, #215, #289, #285: Boaz looks).
 
-**In work, waits for the App and the QA's yes:** 2fbf3cc51 on claude/role-bandaged-guide, Step 5's cross with one sequence for Beginner (Q-4876, Boaz: yes). The app's `src/recipe.js` needs `5: '2f98c001'` in the SAME push, else the live app warns every reader. After the yes: push, `guide_same.py`, look at the live links, report.
+**In work, waits for app 3.1:** 2fbf3cc51 on claude/role-bandaged-guide, Step 5's cross with one sequence for Beginner (Q-4876, Boaz: yes). The app's `src/recipe.js` needs `5: '2f98c001'` in the SAME push, else the live app warns every reader. **Don't push it** (QA, message 199): the App takes it into app 3.1 with the number and pushes both. When it is live: `guide_same.py`, `app_cases.mjs` (3.1 may move links), look at the live links, report.
 
 **Still open in #109:** the pink outline when a 5x5 video is made again; Boaz's review of the 4-page colour sheet; what isn't tried on the real cube. Also Boaz: step 4's red-face case, the B&W sheet printed from the iPhone, 6b parity and 6c on the real cube. #125: the video stays as it is.
 
