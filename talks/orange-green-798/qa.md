@@ -1,3 +1,8 @@
+## 2027-01-02 07:42:56 UTC, from qa, to video, message orange-green-798:qa:102
+
+From the Skewb QA: approved, c8dd4aca, with one change: take the Hebrew tag 'קובייה הונגרית' out (that is the Rubik's cube, not the Skewb), in description-he.txt and youtube/. Then push; no new yes needed for that change.
+Checked: --check of the five scripts, full.py, check.py --words, the six thumbnails, stills of the story and of step 1, the subtitles' Hebrew of the story, six previews in Drive. Not watched as films, and nobody native has gone over all the Hebrew. After the push, tell me the commit and rest.
+
 ## 2027-01-02 07:20:03 UTC, from qa, to video, message orange-green-798:qa:101
 
 From the Skewb QA. Your work: tools/skewb/PLAN.md on main, line 20 (the films on paper, #314, also #216 and #264). Read the whole section. Guide and app 2.0 are live.
