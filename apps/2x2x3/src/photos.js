@@ -2,6 +2,7 @@
 // So the shared reader (apps/shared/net.js) is asked three times, each time with another net of black lines, and the net that fits best wins. Two by two also fits on a part of a side: a long net that fits goes before it.
 import { reader } from '../../shared/net.js';
 import { maker, onto } from '../../shared/shape.js';
+import { linear } from '../../shared/light.js';
 export { onto };
 /** The three nets: so many squares across and down. */
 export const KINDS = { small: [2, 2], stands: [2, 3], lies: [3, 2] };
@@ -44,13 +45,13 @@ export function findFace(img, near) {
   }
 }
 const middle = l => l.sort((x, y) => x - y)[l.length >> 1], GLARE = 45;
-/** The squares in these corners, row by row: {cols, squares}, as assemble.js wants them. A lamp that shines on a part of a sticker adds white to it: then its colour is taken beside the glare, where the weakest of red, green and blue is the weakest. */
+/** The squares in these corners, row by row: {cols, squares}, as assemble.js wants them. A lamp that shines on a part of a sticker adds white to it: then its colour is taken beside the glare, where the weakest of red, green and blue is the weakest. glare: how much white light the square has more at its brightest than where its colour was taken (0 to 1, linear): a little of it may lie there too. */
 export function readFace({ data, w, h }, { q, kind }) {
-  const [W, H] = KINDS[kind], to = maker(q), squares = [];
+  const [W, H] = KINDS[kind], to = maker(q), squares = [], glare = [];
   for (let r = 0; r < H; r++) for (let c = 0; c < W; c++) {
     let l = []; for (let i = -5; i <= 5; i++) for (let j = -5; j <= 5; j++) { const [x, y] = to((c + .5 + i * .06) / W, (r + .5 + j * .06) / H).map(Math.round); if (x >= 0 && y >= 0 && x < w && y < h) { const a = (y * w + x) * 4; l.push([data[a], data[a + 1], data[a + 2]]); } }
-    if (!l.length) { squares.push([0, 0, 0]); continue; }
-    const low = p => Math.min(...p); l.sort((a, b) => low(a) - low(b)); if (low(l[Math.floor(l.length * .9)]) - low(l[Math.floor(l.length * .1)]) > GLARE) l = l.slice(Math.floor(l.length * .04), Math.ceil(l.length * .3)); squares.push([0, 1, 2].map(k => middle(l.map(p => p[k]))));
+    if (!l.length) { squares.push([0, 0, 0]); glare.push(0); continue; }
+    const low = p => Math.min(...p); l.sort((a, b) => low(a) - low(b)); const top = low(l[Math.floor(l.length * .95)]); if (low(l[Math.floor(l.length * .9)]) - low(l[Math.floor(l.length * .1)]) > GLARE) l = l.slice(Math.floor(l.length * .04), Math.ceil(l.length * .3)); const own = [0, 1, 2].map(k => middle(l.map(p => p[k]))); squares.push(own); glare.push(Math.max(0, linear([top, top, top])[0] - linear([low(own), 0, 0])[0]));
   }
-  return { cols: W, squares };
+  return { cols: W, squares, glare };
 }
