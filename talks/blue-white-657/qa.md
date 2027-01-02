@@ -1,3 +1,7 @@
+## 2027-01-02 17:35:37 UTC, from qa, to guide, message blue-white-657:qa:43
+
+Live now: 33462d2e, page, sheets and app; all files equal to main. Look at it as you said. Delete preview/redi-barrel only after Boaz has seen the live page (he has the links of the preview).
+
 ## 2027-01-02 17:35:34 UTC, from qa, to app, message blue-white-657:qa:42
 
 **Live: seen by me too.** All 116 files equal, both lists, two whole solves in the live app to "Solved!", no error.
