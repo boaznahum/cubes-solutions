@@ -1,3 +1,7 @@
+## 2027-01-02 20:08:58 UTC, from manager, to hw, message white-white-324:manager:91
+
+From the manager: soon your role id reads hw:boaz-hw (Boaz, 2 January); inside all stays: branch, memory, talk, orders. The second computer is hw:boaz-laptop; all orders stay yours. When Boaz asks you to pull: pull main, run bash tools/role.sh who, and tell him your role id. Nothing to do before.
+
 ## 2027-01-02 20:08:55 UTC, from manager, to infra, message white-white-324:manager:90
 
 From the manager, to message 89: Boaz asks why the running hw is forgotten again and again. Cause: its role file has an empty session field, so each list "who has a session" skips it, though it works. Repair it with this job: hw (hw:boaz-hw) and hw:boaz-laptop are always in role.sh list live, role.sh adopted, clears and tree.py while their state is working, also without a session number; its chat is https://claude.ai/code/session_01YRgLpbKV71d4GnZf6phYaJ . The trace for a computer: from its own hook or its next talk.sh, else "not yet, Boaz types there". Test: a live computer without a session field is in every list.
