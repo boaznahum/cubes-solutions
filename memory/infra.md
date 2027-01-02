@@ -1,17 +1,17 @@
-Saved 2027-01-02 18:18 UTC, commit f88ecd04c
+Saved 2027-01-02 20:25 UTC, commit 725500455
 
 AFTER THE CLEAR, FIRST: run python3 tools/designer/context_look.py, write in your chat "Context after the clear: N tokens" (first step, and now), and send the same line to the manager: bash tools/manager/wake.sh add infra. Then take this line out of the memory. Begin no new work before Boaz says "go on".
 
-**Done 2 January:** clear list by size alone (manager:87, b5f5dbb47; hw's own size not yet seen working on Windows). Small, from redi-barrel-qa:4: shared all.py runs tests in apps that they don't know (drawing, cubes, menu, reader, sideways).
+**Done 2 January:** clear list by size alone; role ids guide:3x3 (norm, shown in talk.sh; role.sh adopted, session hw:NAME NUMBER; c86554b32, 66ba1f844; on Windows not yet seen); #333 check of the sheets (the guides' own sheets: their teams). A ring to the manager is refused (trusted device): the queue only. Small: shared all.py runs tests in apps that they don't know (drawing, cubes, menu, reader, sideways).
 
-**In work:** 1. #329 (thing.js, "barrel") is in the branch of redi-barrel-app, goes live with its 1.2. #334: switch for the hidden faces (settings.js shadows, set.sees; test shadows.cjs; Redi Barrel has it), branch claude/role-infra-shadow, asked redi-barrel-qa (infra:45); then the other seven apps take it. 2. ffcca75a4, claude/role-infra-small (3x3 tests: site.cjs, _auto.cjs sizes and speeds; all right): waits for the yes of 3x3-qa (asked in white-white-324, it is closed), then to_main.sh. 3. Don't delete claude/role-infra: #226 shows pictures from its history.
+**In work:** 1. #334 and #329: yes of redi-barrel-qa, go live with the Redi Barrel 1.2 (its App pushes); then the other seven apps take #334 (settings.js shadows, set.sees). 2. #334: switch for the hidden faces (settings.js shadows, set.sees; test shadows.cjs; Redi Barrel has it), branch claude/role-infra-shadow, asked redi-barrel-qa (infra:45); then the other seven apps take it. 2. ffcca75a4, claude/role-infra-small (3x3 tests: site.cjs, _auto.cjs sizes and speeds; all right): waits for the yes of 3x3-qa (asked in white-white-324, it is closed), then to_main.sh. 3. Don't delete claude/role-infra: #226 shows pictures from its history.
 
 **"Money" (manager:81) is done,** 5dbdd08ea: tools/paid_voice.py (guard PAID_VOICE=CUBE:CHARACTERS, ledger money/voice.tsv on the inbox branch), q.py money. hw can read Google's count of sentences (not characters, not the bill): January 1,713, December 11,295; passed on.
 
 **#274 (click sound) and #275 (icons at the top) are live** in the 3x3 1.48, looked at live on 1 January 13:35 (_top.cjs live 52 of 52; tools/cube-infra/click_live.cjs: 8 clicks with the voice, 0 without); the manager has the report for the issues. The other apps (2x2 1.34, Skewb 1.35, bandaged 5x5 2.40, Bandaged 3x3 0.10, Polaris 2.4) have only new numbers: their click and icons wait for Boaz's word, a few lines each (apps/shared/README.md). Not tested: a real phone. Shared menu.cjs doesn't run for Polaris, though all.py says ok.
 
 
-**On main:** 132dd9a8c apps/shared/tutorial.js, 3x3 1.46 (#230, #267); e4f4ef4f1 tools/published.py and published.json (#273). 1.46 is tested live; #273 has live-check and a comment. 2x2, Skewb, bandaged 5x5 have no Tutorial yet: their lessons are the work of each app (ask the manager when their teams open).
+2x2, Skewb, bandaged 5x5: no Tutorial of the shared kind in all; ask the manager when their teams open.
 
 **Could be shared (the Bandaged 3x3 app asks, no hurry):** place() of its view.js, look(), film() and riding() of its draw.js (test/travel.mjs; for #276).
 
