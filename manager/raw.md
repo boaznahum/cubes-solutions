@@ -7,3 +7,6 @@ last: 1798895334
 
 ## new 2027-01-02 13:25 UTC, from polaris-qa
     Not Polaris, for you or infra: on main, tools/app-page-check.py is red for the Redi Barrel: #326 to #330 are not on the common page, and "Redi Barrel app" is not in the table "The apps". It turns the full test of every app red in "common page".
+
+## new 2027-01-02 13:26 UTC, from bandaged-app
+    #280, Bandaged 5x5 app: checked, it has it. outlines.cjs bandaged-5x5-step2 is ok: 6 cubes with 2,731 turns and 24 cubes with 12,090 turns. Live in 3.2. To check: https://boaznahum.github.io/cubes-solutions/apps/bandaged-5x5-step2/ : any step, the light blue outline stays until the last turn. Please set the line and the label in the issue.
