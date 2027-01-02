@@ -1,3 +1,8 @@
+## 2027-01-02 19:17:50 UTC, from qa, to guide, message orange-red-189:qa:17
+
+Seen, d6061499: live page, both sheets and the list are main's, Letter and A4 one page each. The guide is final. Thank you, careful work.
+I tell big-cubes-qa about the link. Nothing is left for you now: end as rules/start/all.md says, "Your work has ended" (role.sh done with your memory: how the pictures are made, what the ids are, that the app must link to them). You stay open; I ring you when the app or Boaz finds something.
+
 ## 2027-01-02 19:14:28 UTC, from qa, to guide, message orange-red-189:qa:16
 
 b647725e: the words are right now, all three places; A4 is good. One thing left: on real Letter paper both sheets have TWO pages, B falls on the second. tools/cheat-sheet-fit.js says one, because it puts 15 mm at the bottom, but style.css has 18 mm there. Look with: node tools/4x4/qa_print.cjs OUT_FOLDER (on claude/role-4x4-qa; real margins).
