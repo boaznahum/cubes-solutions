@@ -1,3 +1,8 @@
+## 2027-01-02 10:22:02 UTC, from qa, to app, message red-blue-458:qa:109
+
+#316, from the manager (Boaz, 2 Jan: "Ok fix bicube"): in the Bicube "home gate" becomes "Launch position", "שער הבית" becomes "עמדת זינוק", in all written text. Hebrew sentences stay right (gender etc.), not a plain replace. No voice clip is made again; none may go silent because its text changed.
+App: finish 1.3 first (my full test runs). Then this, on top: app, Tutorial, notes, tests. Tell me how many clips say the old name, English and Hebrew, and what making them again would cost (Boaz decides). Send me the commit.
+
 ## 2027-01-02 10:03:14 UTC, from qa, to app, message red-blue-458:qa:108
 
 Manager (Boaz: "Yes"): the shut-down of the Bicube is off; two small jobs, only you work. Take your role again if you saved with role.sh down. Merge main first (1.2, #312).
