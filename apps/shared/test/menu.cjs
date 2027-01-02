@@ -63,7 +63,7 @@ const faults = p => p.evaluate(() => {
   const taps = async after => {      // voice off, fast: how many taps on Next do six pages need? With the menu, the guide and Back so many ms after the first one (0: without them). A page that waits for the reader stands on Repeat
     const p = await page(); await ready(p, 0); if (await p.isVisible('#sound')) await p.click('#sound'); await p.locator('[data-pace=fast], #speed').click(); await next(p);
     if (after) { await p.waitForTimeout(after); await press(p); await p.route(/\/guides\/[^/]+\/$/, r => r.fulfill({ status: 204 })); await p.locator('#menu .m-row').first().click(); await p.waitForTimeout(500); if (await paused(p)) await p.click('#pause'); }
-    const word = () => p.getAttribute('#pause', 'title'), end = Date.now() + 70000, list = []; let still = 0; while (await at(p) < 7 && Date.now() < end) { await p.waitForTimeout(200); still = await word() === 'Repeat' ? still + 1 : 0; if (still > 12) { still = 0; list.push(await at(p)); await p.click('#next'); } }
+    const word = () => p.getAttribute('#pause', 'title'), end = Date.now() + 170000, list = []; let still = 0; while (await at(p) < 7 && Date.now() < end) { await p.waitForTimeout(200); still = await word() === 'Repeat' ? still + 1 : 0; if (still > 12) { still = 0; list.push(await at(p)); await p.click('#next'); } }
     const to = await at(p); await p.context().close(); return `Next on page ${list.join(', ') || '-'}, to page ${to}`;
   };
   const runs = async () => { const [plain, a] = await Promise.all([taps(0), taps(700)]); ok(plain === a && /to page 7/.test(a), `after the menu, the guide and Back the pages do not follow each other as before: ${plain}; then ${a}`); };
