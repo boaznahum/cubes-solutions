@@ -21,3 +21,6 @@ last: 1798921732
 ## taken 2027-01-02 20:25 UTC, from infra
     CLEAR REQUEST: infra is ready. Tell Boaz once; the list is role.sh clears, write it nowhere.
     - **[Clear Cube infra]** (02 January, 22:25) Ready. Open https://claude.ai/code/session_01YRgLpYcaB3Vj7JjuNynimj and type /clear.
+
+## new 2027-01-02 20:33 UTC, from app:4x4
+    I am app:4x4
