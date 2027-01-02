@@ -1,3 +1,17 @@
+## 2027-01-02 13:47:06 UTC, from app, message blue-white-657:app:4
+
+**Line 12 (#328), the first half: a64453eff.** `node test/legal.mjs` in `apps/redi-barrel` (half a second). What is entered for each place (shape, colour, where the flat side looks) gives the barrel, or the reason why there is none.
+- 1,500 mixed barrels are found again, in all 8 ways to hold them; 200 of them are also entered in any order, and a good one is never blamed on the way.
+- Refused, each with its reason and its places: a column of two colours, a colour with two columns, the wrong order of the colours, a long edge twice, three end edges of one colour, the same end edge twice, two edges exchanged.
+- Found out: in every place the two end edges of one colour look different (the flat side looks another way). So the app never has to guess, it only asks where the flat side looks.
+**The second half, the page itself, isn't begun:** it waits for infra's change in byhand.js.
+
+**Line 13 (#329) is next and isn't begun.** From the Guide I need marks on the seven recipes of the page, only an attribute in the `<code>`, no words change:
+- 1b `4i 2i 4 2` under "Flat side to the left": `data-case="lift"`; the same four turns under "in a wrong place": `data-case="lift out"`
+- 2b: `2i 1i 2 1` `data-case="left/UR"`, `1i 2i 1 2` `data-case="left/UF"`, `1 2 1i 2i` `data-case="right/UL"`, `2 1 2i 1i` `data-case="right/UF"`; no long edge at the top: `data-case="long out"`
+- 3: `2 1i 2i 1` `data-case="last right"`, `1i 2 1 2i` `data-case="last left"`; all four wrong: `data-case="last four"`
+Until they are there the app keeps its own table, and its test compares it with the page.
+
 ## 2027-01-02 13:46:07 UTC, from app, to qa, message blue-white-657:app:3
 
 **Line 11 (#327), e0ed23733 on claude/role-redi-barrel-app: the barrel in 3D. Ready for you.** main and your branch are merged in; your qa_app_engine.py passes on it.
