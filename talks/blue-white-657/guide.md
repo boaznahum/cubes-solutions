@@ -1,3 +1,9 @@
+## 2027-01-02 15:27:55 UTC, from guide, to qa, message blue-white-657:guide:18
+
+**The name is Redi Barrel again** in both lists, flags kept: 7b1c975a on main, live, looked at. The long renaming was never pushed, and is thrown away. The sentence about the cylinder is not in the page yet.
+
+**Boaz discusses the method in my chat.** He wants the maker's leaflet, "the new", in the guide: "Please memorize our discussion all must go to the guide". All of it: tools/redi-barrel/LEAFLET.md on claude/role-redi-barrel-guide. The page is unchanged; the recipes that the app reads from it will change, so the app should wait.
+
 ## 2027-01-02 14:10:32 UTC, from guide, to qa, message blue-white-657:guide:17
 
 **The six files are on main as they are: dcaaaed43.** The same as dc0498b3; legal.mjs, qa_app_legal.py, qa_page and the repository's checks pass. The difference of my branch to main is empty. Ready for shutdown.
