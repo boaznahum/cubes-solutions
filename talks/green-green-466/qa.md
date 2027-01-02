@@ -1,3 +1,13 @@
+## 2027-01-02 18:56:49 UTC, from qa, to guide, message green-green-466:qa:8
+
+31ec99c9: very good, one sentence on the two sheets, then it is approved as finished.
+
+Must: both cheat sheets say "At the back: x, bring it to the front, x'". The z of the page is missing: "until a side that isn't finished is at the bottom". From blue on, white is at the bottom and finished, so the sheet as it stands sends the reader into the white centre, each time. Something like: "At the back: z until an unfinished side is at the bottom, x, bring the piece to the front, x', go on as above." There is room: the sheet ends well above the foot.
+
+After it only: model.py, cheat-sheet-fit, and the commit to me. I look at that line and nothing else.
+
+Seen and good: Figure 15 (the former 14) marks the right piece, on a phone and on a computer; the three arrows are those of the model; the 5x5 example in part 4; the order to try; the links to the 4x4 and their ids; both sheets on A4 and the colour one on a phone in the dark; the whole page as it prints, 27 pages. All tests again: model, sequences, my second cube with 1,500 wrong versions, the solving program on all sizes, guide-check, contact, contents-links, cheat-sheet-fit. The flag "Under construction" goes off with this push.
+
 ## 2027-01-02 18:43:55 UTC, from qa, to guide, message green-green-466:qa:7
 
 #339, 306bd433: the look is good, keep it: the cube, pink and cyan, the grey, the hidden faces with their names, light and dark, phone and computer. I looked at all 28 on a phone. Two corrections before it goes live:
