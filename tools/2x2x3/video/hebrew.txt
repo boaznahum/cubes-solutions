@@ -1,0 +1,62 @@
+# The Hebrew subtitles: each English sentence of the scripts, and under it the Hebrew. | = new line. As in the 2x2's hebrew.txt.
+# A draft (#307): nobody has gone over it yet, and no voice is made of it. make.py reckons from it how long each sentence will take.
+# Words: sequence = רצף, middle piece = חלק אמצעי, middle layer = השכבה האמצעית, pair = זוג, fits = מתאים, whole cube = כל הקובייה.
+
+# Part 1
+
+Hello, and welcome! This is the 2x2x3, a tower:|two by two, and three layers high.
+שלום וברוכים הבאים! זאת קובייה 2x2x3, מגדל:|שתיים על שתיים, בגובה שלוש שכבות.
+
+Mixed up, it looks like this.|We solve it in three steps.
+כשהיא מעורבבת, היא נראית כך.|נפתור אותה בשלושה שלבים.
+
+The tower has eight corners,|four on top and four at the bottom.
+למגדל יש שמונה פינות,|ארבע למעלה וארבע למטה.
+
+Between them are four middle pieces, with two colours each.|There are no centres.
+ביניהן ארבעה חלקים אמצעיים, עם שני צבעים בכל אחד.|אין מרכזים.
+
+The three layers turn by quarter turns.
+שלוש השכבות מסתובבות ברבעי סיבוב.
+
+But the four sides turn only by half turns.
+אבל ארבעת הצדדים מסתובבים רק בחצאי סיבוב.
+
+So white and yellow are always on top or at the bottom,|never on a side.
+לכן הלבן והצהוב תמיד למעלה או למטה,|אף פעם לא בצד.
+
+First white on top. Then the corners in order.|And last, the middle layer.
+קודם הלבן למעלה. אחר כך הפינות בסדר הנכון.|ובסוף השכבה האמצעית.
+
+There are only two sequences to learn.
+יש רק שני רצפים ללמוד.
+
+First we go quickly over the main steps.|Then we go slowly through each one.
+קודם עוברים מהר על השלבים.|אחר כך לאט, על כל שלב.
+
+We start from a mixed cube.
+מתחילים מקובייה מעורבבת.
+
+Goal: four whites on top.|Grey doesn't matter yet.
+המטרה: ארבעה לבנים למעלה.|האפור עוד לא חשוב.
+
+We begin with the first layer, the white one. Goal:|on each side, the two top stickers in one colour.
+מתחילים בשכבה הראשונה, הלבנה. המטרה:|בכל צד, שתי המדבקות העליונות בצבע אחד.
+
+One sequence does it.
+רצף אחד עושה את זה.
+
+We turn the whole cube over.|Yellow is on top now, and the first layer is at the bottom.
+הופכים את כל הקובייה.|עכשיו הצהוב למעלה, והשכבה הראשונה למטה.
+
+The same goal for the last layer, the yellow one,|and the same sequence. Here we need it twice.
+אותה מטרה לשכבה האחרונה, הצהובה,|ואותו רצף. כאן צריך אותו פעמיים.
+
+Goal: the whole cube solved.|All corners are in order, only the four middle pieces are left.
+המטרה: כל הקובייה פתורה.|כל הפינות בסדר הנכון, נשארו רק ארבעת החלקים האמצעיים.
+
+The second sequence moves only middle pieces.|On the way the cube looks broken. That is expected.
+הרצף השני מזיז רק חלקים אמצעיים.|בדרך הקובייה נראית מקולקלת. זה צפוי.
+
+That is the whole story.|Now we go slowly, step by step.
+זה כל הסיפור.|עכשיו נעבור לאט, שלב אחרי שלב.
