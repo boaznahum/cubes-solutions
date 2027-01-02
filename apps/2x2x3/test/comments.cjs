@@ -22,7 +22,8 @@ const TESTS = {
     return [n > 0 && !bad.length && !other.test(guide), bad.length ? 'another name: ' + few(bad) : `"middle" in ${n} sentences of the app, no other name there; in the guide another name: ${other.test(guide)}`]; } },
   101: { says: 'no moves on the back in the cross', test: async () => {      // this cube has no cross; no move on the back or the left anywhere, in both ways
     const { steps } = await import('./sentences.mjs'), back = steps.flatMap(s => s.turn).filter(m => /^[BL]/.test(m)); return [steps.length > 100 && !back.length, `no cross here; ${steps.length} steps, moves on the back or the left: ${back.length}`]; } },
-  311: { says: 'photos in uneven light with strong shine', test: async () => [false, 'much better in 1.1, not done: on 24 cubes kept aside 21 right when the photos are made brighter (22 wanted), 22 or more in each uneven mix, none wrong; measured by photos.py'] },
+  311: { says: 'photos in uneven light with strong shine', test: async () => [false, 'better in 1.2, not done: on 48 unseen cubes 43 right with the first uneven light (90 of 100 wanted), the other kinds of light over 90, none wrong; measured by the App with photos.py'] },
+  316: { says: 'no "Home gate": the name is "Launch position"', test: async () => { const fs = require('fs'), src = require('path').join(__dirname, '../src'), with_ = fs.readdirSync(src).filter(f => /\.(js|json|html|css)$/.test(f) && /home.?gate|שער הבית/i.test(fs.readFileSync(require('path').join(src, f), 'utf8'))); return [!with_.length, with_.length ? `still said in ${with_.join(', ')}` : 'this app never says "home gate"']; } },
   312: { says: 'the last line of the text stays whole after the phone is turned', test: () => run('', ['test/turned.cjs']).test() },
   301: { says: 'the solution comes from the guide', test: async ({ page }) => {
     // The page's own solution, on 60 random cubes, both ways; then what the reader hears when the guide was changed or can't be read
