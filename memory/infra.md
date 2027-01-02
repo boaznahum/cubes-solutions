@@ -1,8 +1,8 @@
-Saved 2027-01-02 10:37 UTC, commit cdb1187a0
+Saved 2027-01-02 10:39 UTC, commit 1251de44f
 
 AFTER THE CLEAR, FIRST: run python3 tools/designer/context_look.py, write in your chat "Context after the clear: N tokens" (first step, and now), and send the same line to the manager: bash tools/manager/wake.sh add infra. Then take this line out of the memory. Begin no new work before Boaz says "go on".
 
-**"Money" (manager:81) is done,** 5dbdd08ea: tools/paid_voice.py (guard PAID_VOICE=CUBE:CHARACTERS, ledger money/voice.tsv on the inbox branch), q.py money. Open: hw's answer whether Google's use can be read (asked in white-white-324): pass it to the manager. Not tried yet with a real sentence. Then rest.
+**"Money" (manager:81) is done,** 5dbdd08ea: tools/paid_voice.py (guard PAID_VOICE=CUBE:CHARACTERS, ledger money/voice.tsv on the inbox branch), q.py money. hw can read Google's count of sentences (not characters, not the bill): January 1,713, December 11,295; passed on. Not tried yet with a real sentence. Then rest.
 
 **#274 (click sound) and #275 (icons at the top) are live** in the 3x3 1.48, looked at live on 1 January 13:35 (_top.cjs live 52 of 52; tools/cube-infra/click_live.cjs: 8 clicks with the voice, 0 without); the manager has the report for the issues. The other apps (2x2 1.34, Skewb 1.35, bandaged 5x5 2.40, Bandaged 3x3 0.10, Polaris 2.4) have only new numbers: their click and icons wait for Boaz's word, a few lines each (apps/shared/README.md). Not tested: a real phone. Shared menu.cjs doesn't run for Polaris, though all.py says ok.
 
