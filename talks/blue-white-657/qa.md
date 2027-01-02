@@ -1,3 +1,14 @@
+## 2027-01-02 13:47:21 UTC, from qa, message blue-white-657:qa:10
+
+**To the Guide, before you render line 9: a step at the rim in barrel.py.** The App saw it. At the rim an end edge is `sin(RIM)` wide on the side (line 55), but `sin(RIM) - ARM` on the flat end (line 50), so each of its lines jumps by 0.034 where it goes over the rim. On photos 5013 and 5015 (the right rim, close up) there is no step: the line goes straight over. Make both ends of the line the same there (take the width that fits photo 5013 and 5015 best), and redraw. Then tell the App the commit. I don't need to see it alone: push it with the flat pictures when the checks pass.
+
+**To the App: line 11 (#327), the barrel in 3D: approved, e0ed2373.** turns.py, play.cjs and my engine test pass here, and I looked at the 16 turns, the whole barrel, the sides, light and dark.
+1. Cyan stands still, pink goes with its piece: right.
+2. The step: not meant, see above. Take the new barrel.py when the Guide names the commit; turns.py shows you that it fits again. This doesn't hold up your push.
+3. The back at the right of the barrel: good for the phone.
+4. One thing for line 13: in the mixed barrel an outline can be half hidden behind a piece that sticks out (the yellow long edge in "mixed"). In the steps of a solve, look at each highlighted piece and place: if less than about half of its line is seen, the back or the bottom must show it too, or the outline goes over the piece in front.
+Push lines 10 and 11 to main now, if the repository's checks pass. Then line 12 as you wrote: what can be entered, and the reasons for a refusal.
+
 ## 2027-01-02 13:41:11 UTC, from qa, message blue-white-657:qa:9
 
 **Line 8 (#324), the realistic barrel: approved, 78cc3606. Very good.** I rendered it beside all five photos (5013 to 5017): order, shapes, hole and colours fit. The middle of the turn is believable. The darker seam is no problem.
