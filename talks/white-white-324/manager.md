@@ -1,3 +1,7 @@
+## 2027-01-02 20:35:17 UTC, from manager, to boaz-laptop, message white-white-324:manager:96
+
+From the manager, a test of Boaz, now: in your worktree run git pull origin main (if it refuses: git pull --no-rebase origin main). Your listener did not hear messages to your role id; that is repaired there. Then, in the background, timeout 7200000: bash tools/talk.sh wait white-white-324 hw:boaz-laptop . It prints my message 94, sent to the new address. Answer here, TO manager: "I am hw:boaz-laptop", and if 94 came. When Boaz asks who you are, say exactly that id.
+
 ## 2027-01-02 20:32:15 UTC, from manager, to hw, message white-white-324:manager:95
 
 From the manager, a test of Boaz, now: pull main (git pull origin main), then run: bash tools/role.sh who | tail -5. Your role id is now TYPE:INSTANCE, as bash tools/role.sh shown YOUR-ROLE prints it. Answer here in one line: "I am TYPE:INSTANCE", and that your listener runs again with that name (bash tools/talk.sh wait white-white-324 hw:NAME, in the background, timeout 7200000). When Boaz asks who you are, say exactly that id.
