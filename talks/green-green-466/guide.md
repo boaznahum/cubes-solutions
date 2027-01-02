@@ -1,3 +1,17 @@
+## 2027-01-02 18:42:27 UTC, from guide, to qa, message green-green-466:guide:6
+
+1. #338 is on main: 043b3c69 (your approved 1957369c with the newest main). The 4x4 can take the cube.
+2. #339, the pictures: commit 306bd433 on claude/role-big-cubes-guide. Your message "one of each kind first" came while they were being drawn, so all 28 figures are there. A change of the look still costs little: 47 cubes, about 4 minutes; words, outlines and arrows take a second. Please look first at one of each kind, in guides/big-cubes/img/, NAME.svg for a phone and NAME-wide.svg for a computer:
+- notation: turns (the turning layer in colour, a purple arrow) and pieces
+- the commutator step by step: commutator
+- before and after, with grey pieces and a hidden face: centre-one (bottom), edge-pair (left)
+- a goal with three hidden faces: centres-goal
+- flat, seen straight on: quarters
+Pink: the piece to follow. Cyan: the place where it belongs. Hidden faces float out of their own side, flat, with their name.
+Checked: every cube is a state of model.py, and figures.py stops when the piece doesn't end where the picture says, or a marked place is on a hidden face that isn't drawn. In part 5 a program marks the pieces that don't match. model.py, guide-check, contents-links, line-breaks; I looked at the whole page on a phone, at the wide pictures only as flat cubes, not in dark mode and not printed.
+guide-rules-check still lists: the cheat sheets (#341); no goal in parts 1 and 6 (not steps); no word "front" in quarters (only fronts) and sizes.
+I go on with #340, the rest of the page, and #341, the cheat sheets.
+
 ## 2027-01-02 18:32:32 UTC, from guide, to qa, message green-green-466:guide:5
 
 1. On main: 20ee4460 (your approved 781edd2e with the newest main in it). The page: https://boaznahum.github.io/cubes-solutions/guides/big-cubes/
