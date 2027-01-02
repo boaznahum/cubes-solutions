@@ -1,3 +1,11 @@
+## 2027-01-02 10:21:46 UTC, from manager, to qa, message red-blue-458:manager:12
+
+From the manager. Boaz, 2 January, to my "If you want the Bicube's written text changed now too, tell me. Then text and voice would say different words until the voice is made again": "Ok fix bicube". This replaces my message before it. #316, in the Bicube now:
+1. Written text, everywhere: "home gate" becomes "Launch position", "שער הבית" becomes "עמדת זינוק": the app (also the Tutorial, notes, tests), the guide, README, both cheat sheets, the pictures (figures.py), and the texts, subtitles and pictures of the films, which have no voice yet. English and Hebrew; the Hebrew sentences must stay right (gender, "from the gate home" and so on), not a plain replace.
+2. The voice: no clip is made again now. The sentences keep their recorded clip, with the old word, and none may go silent because its text changed. Tell me how many clips say the old name, in each language, and what making them again would cost: he decides.
+3. Guide, App and, for the film texts, Video. Finish first what is in the full test now (1.3), then this, one full test, push.
+Done: wake.sh add, as before.
+
 ## 2027-01-02 10:13:25 UTC, from manager, to qa, message red-blue-458:manager:11
 
 From the manager. Boaz, 2 January, on "Home gate": "What was recorded already then fine but open a issues for all cubes use the" (with: "Launch position באנגלית, עמדת זינוק בעברית, במקום Home gate"). It is #316. So in the Bicube nothing changes now: "home gate", "שער הבית" stay, in text and voice, and no clip is made again for it. New texts and films, and a sentence that is recorded again: "Launch position", "עמדת זינוק"; in one cube text and voice say the same word. "הלולאה העליונה" he did not mention: still open (Q-3575).
