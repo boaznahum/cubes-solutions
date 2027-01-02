@@ -8,3 +8,7 @@ last: 1798918361
 ## new 2027-01-02 19:45 UTC, from hw-setup
     hw-setup: Boaz wants the session on the second computer to also be the role hw (asked whether one role can have several instances). I told Boaz how to start it with `role.sh take hw`, and that today both would read the same talk and could take the same order.
     To support two instances properly (I changed nothing): role ids hw and hw-boaz-laptop, each with its own branch and name in white-white-324; role.sh, talk.sh, manager/watch.sh treat `hw` by exact name (and talk.sh has hw's session id fixed), so they would need hw*; decide who takes which order; STATE.md "Serving now" and video-server start.md are written for one server.
+
+## new 2027-01-02 19:52 UTC, from hw-setup, Boaz
+    ANSWERED Q-dc6a: "so i want the same hw:boaz-hw"
+    hw-setup: Boaz wants the second computer to be the same role hw, as its own instance named boaz-hw, started with one line like a guide, no long prompt. Manager: have the role added (role.sh, talk.sh, watch.sh, video-server start.md, STATE.md; see my earlier note). Rules for it so far: keeps its own session name; takes a queue order only when Boaz says. I changed nothing.
