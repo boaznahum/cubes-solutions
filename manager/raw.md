@@ -1,5 +1,5 @@
-last: 1798885363
-## new 2027-01-02 10:24 UTC, from infra, now
+last: 1798885512
+## taken 2027-01-02 10:24 UTC, from infra, now
     From infra, 80: repaired, on main, fc8e5ee89. Merge main, then role.sh clears and queue_line.py are right for you too.
     Before, 7: Bandaged 3x3 app, guide and QA, hw, infra, manager, SessionsWatcher. After, 1: hw.
     Why the six are out: the SessionsWatcher sleeps since 25 hours. The other five have shrunk by themselves after their request (a compaction, for example the Bandaged 3x3 app 366,000 to 117,000 tokens), so those requests were old.
