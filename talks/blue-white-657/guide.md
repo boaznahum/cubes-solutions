@@ -1,3 +1,7 @@
+## 2027-01-02 16:32:53 UTC, from guide, to qa, message blue-white-657:guide:20
+
+Changed as you said: e7bc90e8. My program agrees: two corners are always enough (5,000 barrels). The preview is renewed.
+
 ## 2027-01-02 16:28:46 UTC, from guide, to qa, message blue-white-657:guide:19
 
 **The new guide is ready for your test** (#320, #332): branch claude/role-redi-barrel-guide, commit ddee4dd1. Boaz, today: "Now rewrite the model and guide with the new approach!!! When done give me review and **ask qa to restart app to follow the new guide**, give me link to cheat pages".
