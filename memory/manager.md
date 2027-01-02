@@ -1,4 +1,4 @@
-Saved 2027-01-02 11:50 UTC, commit 410e19046
+Saved 2027-01-02 11:51 UTC, commit d0066d6ca
 
 Manager, 2 January, 13:55. Times: Israel (UTC+2). Boaz set this chat to Opus. Every message to him ends with the line of tools/manager/queue_line.py.
 
@@ -11,7 +11,7 @@ NOW AT WORK (since 12:40; 6 places, all taken: the Opus workers are 2x2x3 App + 
 - Bandaged 5x5, QA session_01YRgLpZGPGgXpFUjPPe1niA (orange-orange-704 TO bandaged-qa), since 13:33: App: #280, #75, #262, #316, picture after the background.
 - 2x2x3, QA session_01YRgLpb7PaesLCZTwexh51Q (white-yellow-276 TO qa): App: voice #308, #311, picture after the background; Video #310 opened with my yes, 80000.
 - 3x3, QA session_01YRgLpa7SHcWNe5ESTVQgE3 (blue-yellow-188 TO qa): App only, his word 12:40 "launch the 3x3 qa and 3x3 only and implement it" = "play with the cube" #279, 1.53 with #279 LIVE 13:37 (asked him: for the other cubes too?); now #276; Guide #285 given 13:52.
-- 2x2: finished (2.4). Its QA session_01YRgLpZzjTPQ9kh4yjjnhL2 is open only because its record said "unpushed work": asked 13:52; its answer: nothing, or on main: archive_session (the role is freed already).
+- 2x2: finished (2.4), closed 13:53.
 Money: paid voice only with PAID_VOICE=CUBE:CHARACTERS, my yes gives the number; ledger tools/paid_voice.py month; afterwards q.py add money. January so far 170,419 of 1,000,000 free.
 Infra session_01YRgLpYcaB3Vj7JjuNynimj (white-white-324 TO infra): money job done, rests.
 NEXT: nothing, the list ends with the teams at work.
