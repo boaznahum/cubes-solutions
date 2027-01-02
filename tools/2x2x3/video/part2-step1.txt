@@ -8,7 +8,7 @@ title How we write the turns
 show solved
 text First, how we write the turns.|The side towards you is the front.
 wait 1
-text U is the layer on top, a quarter turn clockwise,|seen from above. U with a mark is the other way.
+text U is the layer on top, a quarter turn clockwise,|seen from above. U with the small line is the other way.
 demo U U'
 text D is the layer at the bottom,|clockwise, seen from below.
 demo D D'
