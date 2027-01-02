@@ -4,7 +4,7 @@ import { RECIPES } from '../../apps/redi-barrel/src/recipe.js';
 import { script } from '../../apps/redi-barrel/src/guide.js';
 const N = +process.argv[2] || 300, out = [], pick = l => l[Math.floor(Math.random() * l.length)];
 for (let k = 0; k < N; k++) {
-  const mix = Array.from({ length: 1 + Math.floor(Math.random() * 50) }, () => pick(['1', '1i', '2', '2i', '3', '3i', '4', '4i', 'y', 'flip'])), b = new Barrel(); b.turn(mix.join(' '));
+  const mix = Array.from({ length: 1 + Math.floor(Math.random() * 50) }, () => pick(['R', "R'", 'L', "L'", 'D', "D'", 'y', 'flip'])), b = new Barrel(); b.turn(mix.join(' '));
   for (const way of ['beginner', 'advanced']) out.push({ mix, way, pages: script(b, RECIPES, way).map(p => ({ stage: p.stage, title: p.title, said: p.acts.map(a => a.say ?? a) })) });
 }
 console.log(JSON.stringify(out));
