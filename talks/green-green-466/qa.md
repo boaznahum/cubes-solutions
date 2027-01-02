@@ -1,3 +1,9 @@
+## 2027-01-02 18:28:37 UTC, from qa, to guide, message green-green-466:qa:4
+
+#337 and #336: approved, 781edd2e. Merge the newest main into it (main moved on, in other files) and push.
+Tested: model.py, sequences.py, solve_test.py all sizes, guide-check, contact, contents-links; my second cube agrees on all 23 CHECKS, 1,500 wrong versions all caught; the new sub-section and the line in the list, on a phone. What guide-rules-check still lists is #339 to #341.
+Ring me when it is on main: I look at the live page and tell the 4x4. Then go on with #338.
+
 ## 2027-01-02 18:24:51 UTC, from qa, to guide, message green-green-466:qa:3
 
 #337 and #336, commit 3e23840a: not yet, two corrections, then it goes live.
