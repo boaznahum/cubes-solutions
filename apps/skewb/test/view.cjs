@@ -17,7 +17,7 @@ const SIZES = [[390, 664], [320, 568], [844, 390], [820, 1100]].filter(([w, h]) 
       for (const f of new Set(N)) {
         const i = N.indexOf(f); app.to(i); d.arrows = []; d.show(steps[i].cube, steps[i].before); edge(`view "${f}"`); views[f] = +(d.seat.s / old).toFixed(2); if (d.seat.s <= old) bad.push(`view "${f}": not larger (${d.seat.s.toFixed(0)}, before ${old.toFixed(0)})`);
         const free = d.free(); for (const [l, t, R, B] of free) { const q = d.g.getImageData(Math.max(0, l * r), Math.max(0, t * r), Math.max(1, (R - l) * r), Math.max(1, (B - t) * r)).data; let n = 0; for (let k = 3; k < q.length; k += 4) if (q[k] > 60) n++; if (n > 20) bad.push(`view "${f}": a button lies on the Skewb`); }
-        for (const m of ['R', "L'", 'y', 'side']) for (const t of [.3, .5, .7]) { const c = steps[i].cube; d.show(c, [], { move: spec(m), f: t, part: t, next: c.copy().turn(m), then: [], more: () => false }); edge(`view "${f}", ${m} at ${t}`); }
+        for (const m of ['R', "L'", 'y', 'side']) for (const t of [.3, .5, .7]) { const c = steps[i].cube; d.show(c, [], { move: spec(m), name: m, f: t, part: t, next: c.copy().turn(m), then: [], more: () => false }); edge(`view "${f}", ${m} at ${t}`); }
         for (const m of ['y', "y'", 'y2', 'side']) { d.arrows = arrows([['hands', m]]); d.show(steps[i].cube, []); edge(`view "${f}", the arrow of ${m}`); } d.arrows = [];
       }
       return { bad, views, list: N.join(' ') };
