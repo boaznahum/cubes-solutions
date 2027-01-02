@@ -1,4 +1,4 @@
-Saved 2027-01-02 20:25 UTC, commit 725500455
+Saved 2027-01-02 20:25 UTC, commit 4e50a95d4
 
 AFTER THE CLEAR, FIRST: run python3 tools/designer/context_look.py, write in your chat "Context after the clear: N tokens" (first step, and now), and send the same line to the manager: bash tools/manager/wake.sh add infra. Then take this line out of the memory. Begin no new work before Boaz says "go on".
 
