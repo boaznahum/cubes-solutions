@@ -96,6 +96,8 @@ Q-fcbf. *Notification.* **[Skewb]** (2 January, 09:21) App 2.0 and the guide are
 
 Q-9cdd. *Question.* **[Bandaged 5x5]** (2 January, 09:23) The introduction with "Skip intro" also comes in Advanced: right, or only in Beginner? https://boaznahum.github.io/cubes-solutions/apps/bandaged-5x5-step2/
 
+Q-1d6b. *Task.* **[Skewb video]** (2 January, 09:45) Watch the six previews without a voice; the Hebrew is a draft. Then: shall the films get a voice, also if it costs a little (#315)? https://drive.google.com/drive/folders/1CluU44Q77s_9RKZDIZ0fh4c9AAdC3m_h
+
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 
 - **[3x3 app] Play with the cube** (#279, 1 January: "I want to do it first in the 3 on 3, but I need to leave it as an open. I want to remember that I need to do it.") Say "start play with the cube": the 3x3 team opens and builds it. The design is ready.
