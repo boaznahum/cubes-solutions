@@ -257,6 +257,10 @@ Object.assign(TESTS, {
   312: run('the last sentence is whole after the phone is turned', ['../shared/test/_rolled.cjs', '2x2']),
   286: run('Step 3 says how many corners are done', ['test/script.mjs', '100']),
 });
+TESTS[316] = { says: 'the old name of the launch position is nowhere: the 2x2 has no such place', test: async () => {
+  const fs = require('fs'), path = require('path'), under = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => (e.isDirectory() ? under(path.join(d, e.name)) : /\.(js|json|html|svg)$/.test(e.name) ? [path.join(d, e.name)] : []));
+  const files = ['../src', '../voice', '../../../guides/2x2'].flatMap(d => under(path.join(__dirname, d))), old = files.filter(f => /home[ -]gate|שער הבית/i.test(fs.readFileSync(f, 'utf8')));
+  return [files.length > 30 && !old.length, `${files.length} files read, the old name in ${old.map(f => path.basename(f)).join(', ') || 'none'}`]; } };
 TESTS[50] = { says: 'save a cube before it is started', test: a => TESTS[262].test(a) };
 const { execFile } = require('child_process');
 TESTS[166] = { says: 'the whole app', test: async ({ done }) => { const l = Object.keys(TESTS).filter(n => +n > 166), open = l.filter(n => !done[n]); return [!open.length, open.length ? `still open: ${open.map(n => '#' + n).join(', ')}` : 'all its stages are done']; } };
