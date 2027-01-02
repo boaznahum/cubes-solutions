@@ -50,7 +50,7 @@ Boaz tried our own steps 2 to 4 on his cube ("four very long algorithms to do a 
 
 `tools/bandaged-3x3-tiles/other_holds.py` finds the hold of another page's sequences, `layer_method.py` plays the method.
 
-**The story of steps 1 to 3** (Boaz, 1 January 2027, his own words in the page). Step 1: each part is named after the piece that it brings ("it tooks me hours to understand why in 2.3 the corner is not in place if I just see the better name it wouldn't happen"): the white, the blue, the orange centre, the single corner. Steps 2 and 3: every step first says why the corner must be where it is, then the same two parts everywhere, **bring it to the home gate** and **bring it home**. The **home gate** is the place from which one move goes home: top front left (2.1), bottom front left (2.2), top back left (2.4); 2.3 and 3 need none, their home is in the loop.
+**The story of steps 1 to 3** (Boaz, 1 January 2027, his own words in the page). Step 1: each part is named after the piece that it brings ("it tooks me hours to understand why in 2.3 the corner is not in place if I just see the better name it wouldn't happen"): the white, the blue, the orange centre, the single corner. Steps 2 and 3: every step first says why the corner must be where it is, then the same two parts everywhere, **bring it to the launch position** and **bring it home**. The **launch position** (Hebrew עמדת זינוק; until 2 January 2027 "home gate", changed by Boaz for all cubes, #316) is the place from which one move goes home: top front left (2.1), bottom front left (2.2), top back left (2.4); 2.3 and 3 need none, their home is in the loop.
 
 **Names:** the **long corners** (seven) and the **single corner**; the **loop** and the **top loop** (before: top circle).
 

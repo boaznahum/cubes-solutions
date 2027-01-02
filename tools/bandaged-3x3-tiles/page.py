@@ -14,7 +14,7 @@ import contact  # noqa: E402
 import figures as F  # noqa: E402
 import model as M  # noqa: E402
 
-V = "0101h"
+V = "0102a"
 N, L = F.NUMBER, M.LAYER
 STEP = ["Step 1: the shape", "Step 2: the bottom layer", "Step 3: the top layer"]
 WEB = "http://www.multiwingspan.co.uk/puzzle.php?solution=bandaged"
@@ -24,7 +24,7 @@ code = lambda s: f"<code>{s}</code>"
 at_ = F.AT.get                                         # where a corner lies: "top front left"
 corner = lambda p: f"the {p} corner"
 big = lambda s: s[0].upper() + s[1:]
-NAMED = {"loop": "the loop", "straight": "straight home (step 2.1.1)", "back": "from the gate home (step 2.1.3)", "front": "from the gate home (step 2.2.2)", "top": "the top loop", "swap": "from the gate home (step 2.4.2)"}
+NAMED = {"loop": "the loop", "straight": "straight home (step 2.1.1)", "back": "from the launch position home (step 2.1.3)", "front": "from the launch position home (step 2.2.2)", "top": "the top loop", "swap": "from the launch position home (step 2.4.2)"}
 link = lambda n: f'<a href="#t-{n}">turn by turn</a>'
 do = lambda n: f"{code(L[n])} ({link(n)})"
 
@@ -83,19 +83,19 @@ def times(step):
     """The corner is at one of these places; the number there says how many times to do the loop. No list, no picture for each place (Boaz, 1 January: "Why you complvated it so much")."""
     _, nm, goal, last = F.GO_HOME[step]
     part, n = f"2.{step}" if step < 5 else "3", len(F.times(step))
-    there = "at the home gate" if last else "home"
+    there = "at the launch position" if last else "home"
     return (f"<p>The corner is at one of these {'five' if n == 5 else 'three'} places. <strong>The number says how many times to do {NAMED[nm]}</strong> until the corner is {there}:</p>\n  "
             f"<p>{do(nm)}</p>\n  " + fig(f"times-{step}", f"How many times to do {NAMED[nm]}. 0: the corner is {there} already, {at_(goal)}.", f' data-times="{part}"') + "\n  " + BACK)
 
 
 def now(step):
-    """The end of a step: from the home gate home, and the goal."""
+    """The end of a step: from the launch position home, and the goal."""
     pair, nm, goal, last = F.GO_HOME[step]
     part, out = f"2.{step}" if step < 5 else "3", []
     for n, x, s, y in F.now(step)[-2 if last else -1:]:
         head = f"Now it is {at_(x)}."
         if s:
-            out.append(f'<p id="{n}"><strong>{head}</strong> This is the home gate. Bring it home: {do(s)}</p>\n  '
+            out.append(f'<p id="{n}"><strong>{head}</strong> This is the launch position. Bring it home: {do(s)}</p>\n  '
                        + fig(n, f"Where the sequence takes it: to {at_(y)}.", f' data-now="{part}"') + "\n  " + BACK)
         else:
             then = f"Step {part} is finished.</strong> Go on with <a href=\"#{'part-' + str(step + 1) if step < 4 else 'top'}\">step {'2.' + str(step + 1) if step < 4 else '3'}</a>." if step < 5 else "The cube is solved.</strong>"
@@ -104,7 +104,7 @@ def now(step):
     return "\n  ".join(out)
 
 
-GATE = "Bring it to the home gate"                      # the same two names in 2.1, 2.2 and 2.4 (Boaz, 1 January)
+GATE = "Bring it to the launch position"                      # the same two names in 2.1, 2.2 and 2.4 (Boaz, 1 January)
 HOME = "Bring it home"
 
 
@@ -393,9 +393,9 @@ def page():
   {matters(a, [])}
   {fig("p1-goal", f"The goal of step 2.1: {corner(a)} is home, {at_(a)}.")}
   {BACK}
-  <p><strong>The story:</strong> the way home goes through the <strong>home gate</strong>, top front left. The loop brings the corner to the gate, and from there one move takes it home.</p>
+  <p><strong>The story:</strong> the way home goes through the <strong>launch position</strong>, top front left. The loop brings the corner there, and from there one move takes it home.</p>
   <p>Two places are not in the loop. One is the home of this corner. The other one is <strong>bottom front right</strong>. Is the corner there? Then another move takes it straight home.</p>
-  {fig("sub-goals-1", "The home gate of step 2.1, and home.")}
+  {fig("sub-goals-1", "The launch position of step 2.1, and home.")}
   {BACK}
 
   <h4 id="stuck">Step 2.1.1: is it bottom front right?</h4>
@@ -417,8 +417,8 @@ def page():
   {fig("p2-goal", f"The goal of step 2.2: {corner(b)} is home, {at_(b)}.")}
   {BACK}
   <p><strong>The story:</strong> the home of this corner is not in the loop. It is the last one like that: the other one was the home of {corner(a)}, and that corner is home now. So if this corner is not home, <strong>it must be in the loop</strong>.</p>
-  <p>Its <strong>home gate</strong> is bottom front left. The loop brings it there, and from there one move takes it home.</p>
-  {fig("sub-goals-2", "The home gate of step 2.2, and home.")}
+  <p>Its <strong>launch position</strong> is bottom front left. The loop brings it there, and from there one move takes it home.</p>
+  {fig("sub-goals-2", "The launch position of step 2.2, and home.")}
   {BACK}
   <h4 id="loop-2">Step 2.2.1: {GATE[0].lower() + GATE[1:]}</h4>
   {times(2)}
@@ -432,7 +432,7 @@ def page():
   {fig("p3-goal", f"The goal of step 2.3: {corner(c)} is home, {at_(c)}.")}
   {BACK}
   <p><strong>The story:</strong> the two places that are not in the loop are full: their corners are home. So if this corner is not home, <strong>it must be in the loop</strong>.</p>
-  <p><strong>Its home is in the loop too</strong>, the first one like that. So it needs no home gate: the loop itself brings it home.</p>
+  <p><strong>Its home is in the loop too</strong>, the first one like that. So it needs no launch position: the loop itself brings it home.</p>
   {times(3)}
   {now(3)}
   <p><strong>From now on, don't use the loop any more.</strong> It would take this corner away from its home.</p>
@@ -446,8 +446,8 @@ def page():
   <p>Its home is in the loop, but we can't use the loop any more: it would move {corner(c)}. So we use another loop, <strong>the top loop</strong>. It moves only the three long corners on top.</p>
   {fig("top", "What one top loop does: the three long corners on top go along their arrows, to the next place.")}
   {BACK}
-  <p>Its <strong>home gate</strong> is top back left, and that is in the top loop. The top loop brings the corner there, and from there one move takes it home.</p>
-  {fig("sub-goals-4", "The home gate of step 2.4, and home.")}
+  <p>Its <strong>launch position</strong> is top back left, and that is in the top loop. The top loop brings the corner there, and from there one move takes it home.</p>
+  {fig("sub-goals-4", "The launch position of step 2.4, and home.")}
   {BACK}
   <h4 id="top-circle-4">Step 2.4.1: {GATE[0].lower() + GATE[1:]}</h4>
   {times(4)}
@@ -459,7 +459,7 @@ def page():
   <p><strong>Matters:</strong> the three corners on top, and that the bottom layer stays as it is.<br><strong>Doesn't matter:</strong> nothing any more.</p>
   {fig("goal-3", f"The goal of step 3: {corner(M.WGO)} is home, {at_(M.WGO)}, and the cube is solved.")}
   {BACK}
-  <p><strong>The story:</strong> the bottom layer is ready, so this corner <strong>must be on top</strong>. Its home is in the top loop. So, as in step 2.3, it needs no home gate: the top loop itself brings it home.</p>
+  <p><strong>The story:</strong> the bottom layer is ready, so this corner <strong>must be on top</strong>. Its home is in the top loop. So, as in step 2.3, it needs no launch position: the top loop itself brings it home.</p>
   <p>The other two long corners on top come home with it. So you look at one corner only.</p>
   {times(5)}
   {now(5)}
