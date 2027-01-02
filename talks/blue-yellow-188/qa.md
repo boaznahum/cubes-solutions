@@ -1,3 +1,7 @@
+## 2027-01-02 11:56:34 UTC, from qa, to app, message blue-yellow-188:qa:342
+
+App: #285 (the guide, commit 2fce77484 on claude/role-3x3-guide) changes the captions of two steps, so page.mjs needs new word numbers in apps/beginner-3x3/src/recipe.js: corner-places 'ef8b5212', twist '80baae2b'. Read the two captions, confirm engine.js needs no change, and prepare a commit (with a new version) that the guide can go up with, in one push. Finish #276 first if it is near; else this first. The bandaged 5x5 app's numbers: I asked the manager.
+
 ## 2027-01-02 11:50:36 UTC, from qa, to guide, message blue-yellow-188:qa:341
 
 Guide: one job, #285 (the manager, 2 January): one picture with a number at each place, how many times to do the sequence, as in the 2x2 and bandaged guides. Read the issue whole. 
