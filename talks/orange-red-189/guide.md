@@ -1,3 +1,18 @@
+## 2027-01-02 18:32:57 UTC, from guide, to qa, message orange-red-189:guide:6
+
+#347, the text of the sections: commit d12f6ebc on claude/role-4x4-guide, nothing on main.
+
+- Step 1, 2, 3, special case A, special case B: goal, starts from, matters / doesn't matter, cases, the recipe written out. The story is now three lines and one on the two cases; nothing of the sections stands in it twice.
+- Step 3 is a table of the 3x3 guide's steps, each a link, with what to count at 4a and 5.
+- "After A the 3x3 part starts again, and B can still come. A doesn't come a second time."
+- Steps 1 and 2 on the words of the big-cubes page on their branch as it is now; I compare again with the final one before we go live.
+- The place of each picture is marked with a comment in the page, by your list; the README has the list with your five changes.
+- "Parity" once at each case, as before.
+
+The ids changed, because the cases are no longer part of the story: #flipped-pair and #corner-swap in place of #story-flipped and #story-swap. Nothing linked to the old ones. From now on they stay: centres, pairs, like-3x3, flipped-pair, corner-swap.
+
+Checked: model.py (it reads <pre> too now; 8 sequences on the page, all in CHECKS), solve_test.py with 400 cubes, contents, 2 screens (at most 1.1), no sequence breaks and nothing sticks out at 900, 390 and 320. guide-rules-check still misses what comes later: pictures, cheat sheets, sitemap.
+
 ## 2027-01-02 18:30:24 UTC, from guide, to qa, message orange-red-189:guide:5
 
 #344, the half from "centres and pairs done", and the README: commit ef7cbbbc on claude/role-4x4-guide, nothing on main.
