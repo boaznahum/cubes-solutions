@@ -4,7 +4,7 @@
 // An issue of all apps that is not here yet: its row in CAPABILITIES.md says so, and the QA writes its test when it looks at that row.
 const { execFile, execFileSync } = require('child_process'), path = require('path'), { live } = require('../../shared/test/_live.cjs'), { open, ready, next } = require('./site.cjs'), args = process.argv.slice(2), only = args.filter(a => /^\d+$/.test(a)), LIVE = args.includes('live') ? ['live'] : [];
 /** Test files of this folder or the shared one, one after the other. */
-const run = (says, ...files) => ({ says, test: async () => { for (const [f, ...more] of files) { const shared = f.startsWith('_') || ['menu.cjs', 'help.cjs', 'logo.cjs', 'link.cjs', 'moves_page.cjs', 'outlines.cjs'].includes(f), r = await new Promise(d => execFile('node', [path.join(__dirname, shared ? '../../shared/test' : '.', f), ...(shared ? ['redi-barrel'] : []), ...more], { timeout: 300000, maxBuffer: 1e8 }, (e, out, err) => d([!e, (out + err).trim().split('\n')]))); if (!r[0]) return [false, `${f}: ${(r[1].filter(l => /WRONG|rror/.test(l)).slice(0, 3).join('; ') || r[1].at(-1)).slice(0, 400)}`]; } return [true, files.map(f => f[0]).join(', ')]; } });
+const run = (says, ...files) => ({ says, test: async () => { for (const [f, ...more] of files) { const shared = f.startsWith('_') || ['menu.cjs', 'shadows.cjs', 'help.cjs', 'logo.cjs', 'link.cjs', 'moves_page.cjs', 'outlines.cjs'].includes(f), r = await new Promise(d => execFile('node', [path.join(__dirname, shared ? '../../shared/test' : '.', f), ...(shared ? ['redi-barrel'] : []), ...more], { timeout: 300000, maxBuffer: 1e8 }, (e, out, err) => d([!e, (out + err).trim().split('\n')]))); if (!r[0]) return [false, `${f}: ${(r[1].filter(l => /WRONG|rror/.test(l)).slice(0, 3).join('; ') || r[1].at(-1)).slice(0, 400)}`]; } return [true, files.map(f => f[0]).join(', ')]; } });
 const TESTS = {
   ...require('../../shared/test/_common.cjs')('redi-barrel'),
   135: run('the menu at the top left', ['menu.cjs']), 219: run('links to a step', ['link.mjs'], ['link.cjs', ...LIVE]), 223: run('a reload in the middle of a page', ['_reload.cjs', ...LIVE]), 226: run('"How to use the app"', ['help.cjs']), 230: run('the Tutorial, an introduction that can be skipped', ['lesson.mjs'], ['_slow.cjs', ...LIVE]),
@@ -18,7 +18,7 @@ const TESTS = {
     for (const he of [false, true]) { const p = await site.page(); if (he) await p.click('#lang'); await ready(p, 0); let t, n = 0; for (; n < 30; n++) { t = await p.evaluate(() => document.getElementById('title').textContent.trim()); if (/^(Solved!|פתורה!)$/.test(t)) break; await next(p); await p.waitForTimeout(25); } const bad = p.errors.length || n >= 30; await p.context().close(); if (bad) return [false, `${he ? 'Hebrew' : 'English'}: no end, "${t}" ${p.errors}`]; }
     return [false, 'to the solved barrel in both languages; the voice is missing']; } },
   330: { says: 'photos', test: async () => [false, 'they wait for photos of a scrambled barrel'] },
-  334: { says: 'a switch in the settings for the shadow faces', test: async () => [false, 'it waits for the switch in the shared settings'] },
+  334: run('a switch in the settings for the hidden sides', ['shadows.cjs', ...LIVE]),
 };
 (async () => {
   const site = await open(LIVE[0]), done = {}; let bad = 0; const wait = Object.keys(TESTS).filter(n => !only.length || only.includes(n));
