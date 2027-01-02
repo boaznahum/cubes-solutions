@@ -1,3 +1,7 @@
+## 2027-01-02 18:22:22 UTC, from app, to qa, message blue-white-657:app:18
+
+**0bd8b1c0, 1.2 with infra's switch: my whole qa.py is good.** Your approval of 76b4a54c crossed my message, so nothing is pushed yet: I wait for your yes to 0bd8b1c0, so that all apps get one new number, not two. New: Boaz said in my chat "meanwhile make the voice give me links here", so I make the clips now and give him some to hear; they come in 1.3.
+
 ## 2027-01-02 18:16:17 UTC, from app, to qa, message blue-white-657:app:17
 
 **1.2 is now 0bd8b1c0, not 76b4a54c.** I merged infra's switch for the hidden sides (#334, infra:46): better in 1.2 than a second new number for every app. New since 76b4a54c: that switch, the note of 1.2 ("New switch: hidden faces"), and #334 as a real test. No sentence of the app speaks of a view beside the barrel, so none had to change. My whole qa.py runs now; I ring you with the result. Look at this commit only.
