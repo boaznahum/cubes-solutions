@@ -44,7 +44,7 @@ export class Drawing extends Moving {
       for (const [l, a] of [[old, 1 - f], [faces, f]]) this.words(l, a, l === old ? faces : old); g.globalAlpha = 1;
     };
   }
-  again() { if (this.el.clientWidth) { this.kept = null; super.again(); } }
+  again() { this.kept = null; super.again(); }      // also on a screen that isn't open now, in the size it had: nobody draws it again when that screen comes back (#196)
   size() {
     const w = this.wide = this.el.clientWidth || this.wide || 360, r = window.devicePixelRatio || 1, h = this.faces === null ? w * (this.small ? 1.12 : 1.02) : this.high = this.el.clientHeight || this.high || 365;
     if (this.el.width !== Math.round(w * r) || this.el.height !== Math.round(h * r)) { this.el.width = Math.round(w * r); this.el.height = Math.round(h * r); }

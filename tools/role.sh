@@ -5,6 +5,7 @@
 #     bash tools/role.sh take 3x3-qa                  # this session is the 3x3-qa from now on: branch, memory, talks, whom it reports to
 #     bash tools/role.sh who                          # who am I? Runs by itself at every start, also after a clear (.claude/settings.json)
 #     bash tools/role.sh news                         # what is new in all my talks, one look: at the start, when I am rung, before I end a turn
+#     bash tools/role.sh issues                       # the open issues of my cube, one line each, * changed since my last look: the QA at the start
 #     bash tools/role.sh save < memory.md             # commits are pushed to the branch of the role, and the memory is kept; I go on working
 #     bash tools/role.sh silent                       # working sessions with a message that they haven't read: ring them
 #     bash tools/role.sh clear-ask ID ...             # ask sessions to get ready for Boaz's /clear (the SessionsWatcher)
@@ -82,10 +83,19 @@ clear_open() {   # ID, loaded: it asked for a /clear and Boaz hasn't typed it ye
   local c at since; c=$(git show "$ref:clear/$1.md" 2>/dev/null); grep -q '^state: ready' <<< "$c" || return 1
   [[ $(field state) == working* ]] || return 1
   at=$(sed -n 's/^at: //p' <<< "$c"); since=$(field state | sed -n 's/^working since //p'); since=$(date -u -d "${since:-1970-01-01}" +%s 2>/dev/null || echo 0)
-  [ "${at:-0}" -ge "$since" ] && open_at=$at
+  [ "${at:-0}" -ge "$since" ] && open_at=$at && ! shrunk "$1" "$at"
+}
+shrunk() {       # ID SECONDS: since then its context fell to less than half by itself (a compaction): that request is done, no /clear needed. Full again: it asks again
+  { git log -1 --until="@$2" -p --format= "$ref" -- "runs/$1.md"; git log --reverse --since="@$2" -p --format= "$ref" -- "runs/$1.md"; } 2>/dev/null |
+    awk '/^\+context: / { if ($2 > most) most = $2; if ($2 * 2 < most) gone = 1 } END { exit !gone }'
+}
+awake() {        # ID, after clear_open: a step in the last 6 hours, or the request itself. Only such a session is in Boaz's list (2027-01-02: "you have a clear requests on died sessions"); the next step brings it back
+  local last; last=$(git show "$ref:runs/$1.md" 2>/dev/null | sed -n 's/^last: //p')
+  [ "$1" != hw ] || last=$(git log -1 --format=%ct "$ref" -- 'talks/*/hw.md')      # the computer at home notes no steps: its newest message counts
+  local from=$(($(date +%s) - 21600)); [ "${last:-0}" -ge "$from" ] || [ "${open_at:-0}" -ge "$from" ]
 }
 clears() {       # the list for Boaz, made from the marks: nobody writes it by hand (2027-01-01)
-  local i where some=; for i in $(ids); do load "$i" && clear_open "$i" || continue; some=1
+  local i where some=; for i in $(ids); do load "$i" && clear_open "$i" && awake "$i" || continue; some=1
     where="Open https://claude.ai/code/session_$(field session) and type /clear."; [ "$i" != hw ] || where="On your Windows computer, in its Claude window, type /clear."
     echo "- **[Clear $(field title)]** ($(TZ=Asia/Jerusalem date -d "@$open_at" '+%d %B, %H:%M')) Ready. $where"
   done; [ -n "$some" ] || echo "no clear request is open"
@@ -130,7 +140,7 @@ show() {    # ID: all that a session of this role must know
   fi
   [ "$job" != qa ] || ! git cat-file -e "$ref:roles/$cube-creator.md" 2>/dev/null || echo "- Your model is Opus, not Sonnet: a new cube is made on Opus, its QA too (Boaz, 2027-01-01)."
   [[ ! $job =~ ^(creator|planner)$ ]] || echo "- Your cube: $cube. Your model and effort are what Boaz chose for this start: change nothing. Boaz answers in your chat."
-  [[ ! $job =~ ^(guide|app|video|auditor)$ ]] || echo "- Your QA: role $cube-qa, in the talk. You don't write to Boaz or the manager."
+  [[ ! $job =~ ^(guide|app|video|auditor)$ ]] || echo "- Your QA: role $cube-qa, in the talk. You don't write to Boaz; to the manager only a new status of your issue, in its queue (wake.sh add, no ring)."
   for t in $(field talk); do echo "- Your talk ${t%%:*}, in it you are ${t##*:}: bash tools/talk.sh send ${t/:/ } TO < message.md. What is new in it: role.sh news."; done
   field talk | grep -q "^$common:" || echo "- In $common, the talk of all roles, you are $id; role.sh news shows what is written to you there."
 }
@@ -243,8 +253,19 @@ take|be)
   git fetch -q origin main; show "$id"; due "$id"
   echo "- With this role Boaz allows you to work and push on $b, in place of the branch you began with. $brought"
   echo "- Give this session its name: \"$(load "$id"; field title)\" (set_session_title)."
-  echo "- Then look at the README of your cube's folder, its open issues (how-to-create-a-cube/HOW-TO-MAKE-A-GUIDE.md, section 1) and git log -10, and report within two minutes: who you are, what was in work, what you do next. Report first: no tests before it, your memory says what is tested."
+  case ${id##*-} in      # only who gives out the work needs the issues at the start (Boaz, 2027-01-02)
+    qa) look="your open issues, one line each (bash tools/role.sh issues; read whole only those with * and the one that you give out)," ;;
+    guide|app|video) look="your news (role.sh news), not the issues: your QA gives you the number, then read that one whole," ;;
+    *) look="your news (role.sh news)," ;;
+  esac
+  echo "- Then look at $look the README of your cube's folder and git log -10, and report within two minutes: who you are, what was in work, what you do next. Report first: no tests before it, your memory says what is tested."
   ;;
+issues)     # Boaz, 2027-01-02: in place of reading every issue at the start. looks/ID.md holds when I looked
+  id=$(mine) && [ -n "$id" ] && [[ $id == *-* ]] || { echo "this session has no role of a cube: python3 tools/issues.py CUBE"; exit 1; }
+  job=${id##*-}; [[ $job =~ ^(app|guide|video)$ ]] || job=
+  was=$(git show "$ref:looks/$id.md" 2>/dev/null | sed -n 's/^at: //p'); now=$(date -u +%FT%TZ)
+  python3 tools/issues.py "${id%-*}" $job ${was:+--since "$was"} || { echo "GitHub gave no list: nothing is noted as seen"; exit 1; }
+  line() { echo "at: $now"; }; put "looks/$id.md" "$id: looked at its issues" line > /dev/null || echo "(the look could not be noted: the next list marks the same ones again)"; exit 0 ;;
 news|listen)       # one look. "listen" was the listener on a timer: gone (Boaz, 2026-12-31: "zero usage on idle")
   id=$(mine) && [ -n "$id" ] && load "$id" || { echo "this session has no role"; exit 1; }
   some=; for t in $(field talk); do out=$(news "${t%%:*}" "${t##*:}" "$id") && { printf '%s\n' "$out"; some=1; }; done
@@ -297,5 +318,5 @@ drop)
     c=$(git commit-tree "$(git write-tree)" -p "$ref" -m "The role $id is gone"); rm -f "$GIT_INDEX_FILE"; unset GIT_INDEX_FILE
     git push -q origin "$c:refs/heads/$branch" 2>/dev/null && { echo "gone: $id"; exit 0; }; sleep 2
   done; exit 1 ;;
-*) sed -n '2,19p' "$0"; exit 2 ;;
+*) sed -n '2,20p' "$0"; exit 2 ;;
 esac

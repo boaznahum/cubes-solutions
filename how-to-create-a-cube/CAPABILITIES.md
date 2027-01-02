@@ -66,7 +66,7 @@
 | A trash icon in the row of every cube in "My cubes", with a name or without: it deletes this one, after one question in the row (#42, #43, #44) | yes | yes | yes | yes | yes | yes | yes |
 | Another cube, also one from a link, never deletes one: "My cubes" keeps the last five without a name too; the same cube again is no second row. The newest one from photos stays also after five others (#46, #48) | yes | yes | yes | yes | yes | yes | yes |
 | Right in the first minutes after an update too: new looks (CSS) with a new page, always. In the 3x3 app they are inside the page; or the address of `app.css` changes with its content, and each drawn symbol has its size and `currentColor` in the page itself (#45, #47) | yes | yes | yes | yes | yes | yes | yes |
-| A link back to the guide, and a link to the app at the top of the guide, before the contents (#31) | yes | yes | yes | yes | yes | #270 | yes |
+| A link back to the guide, and a link to the app at the top of the guide, before the contents (#31) | yes | yes | yes | yes | yes | yes | yes |
 | Hebrew, from right to left; the button עברית / English on the first screen, and עב / EN beside the speaker while solving, on the screen without scrolling. Not behind a secret address: hidden is `blocked`, not live (#4, #17) | yes | yes | yes | yes | yes | yes | yes |
 | **The photos** | | | | | | | |
 | Six photos, any order, any way round; a face that isn't found: four dots on its corners (Polaris: #236) | yes | yes | yes | yes | yes | yes | yes |
@@ -126,6 +126,8 @@
 | A phone that takes the WebGL picture away in the background gets the cube again (#100) | yes | yes | yes | yes | yes | todo: a test in its QA (#196); it works, looked at on 1 January with `tools/designer/check/picture_lost.cjs` | yes |
 | The phone may empty **every** canvas in the background, and the camera sends the page there at each photo (#196). When the page is back all is drawn again: the floating faces that were kept, the small cubes of the lists, the six photos, the big one with its corners, the photo in "Which one is your cube?". Keep a photo as its points in the memory, not only as a canvas. Test: empty them all and compare point for point (`apps/2x2/test/picture_lost.cjs`) | yes | yes | yes | yes | yes | todo: a test in its QA (#196); it works, as the line above | yes |
 | A phone without WebGL still gets a cube, drawn flat | no: Boaz, 2026-12-26, #121 | yes | no: as in the 3x3 app, #121 | no: as in the 3x3 app, #121 | no: as in the 3x3 app, #121 | no: as in the 3x3 app, #121 | no: as in the 3x3 app, #121 |
+| The cyan outlines and arrows of a move stay from its first turn to its last, in every step (#280) | yes | #280 | yes | yes | yes | yes | yes |
+| The place from which the last moves take a piece home is called "Launch position", "עמדת זינוק", not "Home gate" (#316) | #316 | #316 | #316 | #316 | #316 | no: recorded with "home gate", stays (Boaz, 2027-01-02) | #316 |
 | **The voice** | | | | | | | |
 | A recorded voice for every sentence, never the phone's own; a sentence without a clip is only a subtitle | yes | yes | yes | yes | yes | yes | todo: no voice yet, #308 |
 | The speaker at the top right: off at once, the step goes on with the text; the choice holds for every cube and the next visit (#8, #13) | yes | yes | yes | yes | yes | yes | todo: no voice yet, #308; it mutes the click |
@@ -148,7 +150,7 @@
 | Help lessons beside the cube during a step, which return to it (#267) | yes | yes | yes | yes | yes | yes | yes |
 | A settings icon, with a switch for the signs on pieces, on by default (#272) | yes | yes | yes | yes | yes | yes | yes |
 | A click when a layer turns: in the settings a switch for on and off, and while it is on, a choice of nine soft sounds (Boaz, 2027-01-01, #274) ([design](designs/click-sound/DESIGN.md), [how to build it](designs/click-sound/IMPLEMENTATION.md)) | yes | yes | yes | yes | yes | yes | yes |
-| Free play: a pencil on every page of the guiding opens the cube to turn it, with buttons and with the fingers; Back goes on with the solution from there, at the first step that isn't solved (Boaz, 2027-01-01, #279). **Nobody begins before he says so** ([design](designs/free-play/DESIGN.md), [how to build it](designs/free-play/IMPLEMENTATION.md)) | todo | todo | todo | todo | todo | todo | todo |
+| Free play: a pencil on every page of the guiding opens the cube to turn it, with buttons and with the fingers; Back goes on with the solution from there, at the first step that isn't solved (Boaz, 2027-01-01, #279). **The 3x3 first, begun 2 January 2027 on his word; the others wait for his word** ([design](designs/free-play/DESIGN.md), [how to build it](designs/free-play/IMPLEMENTATION.md)) | todo | todo | todo | todo | todo | todo | todo |
 | Icons at the top of the guiding in place of the links "I'm lost", "Start again", "Back" and "Home", with the settings icon beside them (Boaz, 2027-01-01, #275) | yes | yes | yes | yes | yes | yes | yes |
 | The cube shows the best view for each step (#268) | yes | yes | yes | yes | yes | yes | yes |
 | A smooth zoom when the hidden faces appear or disappear, without a jump (#271) | yes | yes | yes | yes | yes | yes | yes |

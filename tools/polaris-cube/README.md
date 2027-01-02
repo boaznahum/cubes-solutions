@@ -35,6 +35,7 @@ State of the work: `guides/polaris-cube/README.md`, "Since 30 December 2026".
 | `photo_unsettled.py` | For it: a sheet of the narrow leaf sides that it could not read, to choose a pixel for `SPOTS` |
 | `gap_look.py`, `close_look.py` | Look for light through the gaps, and at single spots close by |
 | `check_all.sh`, `look.cjs` | All checks before a push at the same time; pictures of the page and PDFs of both sheets to look at |
+| `check_shots.cjs` | Pictures of the live app, guide and cheat sheet on a phone, to look at during a check of the cube |
 | `figures_look.cjs` | Every figure by its number, one picture each: phone 320 (light, dark) and desktop; sizes, and what is missing or sticks out |
 | `figures_sheet.py`, `part_look.cjs` | Many of those pictures on one sheet; one part of the page at one width, and what sticks out there |
 | `photos_look.py` | The cut-out photos on one sheet, or (`--lines`) each photo with its traced outline |

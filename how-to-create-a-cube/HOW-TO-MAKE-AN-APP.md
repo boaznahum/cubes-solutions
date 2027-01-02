@@ -330,6 +330,8 @@ Every line here was a comment of his. Start with them instead of learning them a
 
 **All voices can be made here** (Boaz, 2026-12-26): make them yourself. The environment "cubes-solutions" has the Google key as a network secret (`get_environment` shows the host `texttospeech.googleapis.com`); it is added to the request on its way out, and nobody sees it. English: `python3 tools/bandaged-5x5/video/voice_clips.py LIST.txt OUTDIR`; Hebrew: `build/voice_he_clips.py`. Then `voice_list.mjs index` and `voice_speed.py`; a take that is too fast or too high: again with `CLIP_SPEED=0.9`. Don't wait for his computer (2026-12-26: three clips waited for it for nothing).
 
+**Every paid voice, app or video, here or on his computer:** the manager says yes to a number of characters, and the command begins with it: `PAID_VOICE=2x2x3:20000 python3 ...`. Without it nothing is spoken, so never write it in a script or a test. The run writes its line in the ledger by itself; the sum: `python3 tools/paid_voice.py month` (2027-01-02).
+
 Only if the environment has no key, on Boaz's computer:
 
 The Claude session **`video-creation-hw-server`** runs on his Windows computer and does the heavy work: videos and Blender pictures. It can make voice clips too: it has the Google key; the key is never in git, in Drive or in a chat.
