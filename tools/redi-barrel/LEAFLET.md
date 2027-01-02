@@ -97,6 +97,9 @@ Boaz, when he saw it: "for the human it is the same !!!! Identical like 3x3 cube
 - Nobody can tell them apart in the hand. What tells them apart is how they lie: in the middle layer, beside the place to fill, the one that belongs has its flat side to you.
 - The wrong one can be put in, and its colour is correct, but it isn't flat. Not noticed, it comes back at the end as two swapped edges in the last layer.
 
+- The model as a human sees it (`leaflet_human.py`, 5,000 scrambles; the earlier solver knew which edge was the correct one): who looks at flat is always solved. Who looks only at colours ends with two swapped edges in about half of the scrambles, with all colours correct but edges that aren't flat in most others, and is solved in only about one of 15.
+- So the first layer has two more cases than the leaflet shows: beside the place the flat side doesn't look at you (take the other edge), and an edge in its place with the correct colour that isn't flat (take it out with R L' R' L, bring the other one).
+
 ### LEFT or RIGHT: choose one side
 
 - RIGHT: the blue corner is on the right of the blue edge (the photos of his solved barrel). LEFT: on its left (the leaflet's pictures). Both can be solved on his barrel.
@@ -121,4 +124,4 @@ The four recipes of the leaflet. Needs a clear rule for a middle edge that is in
 - Letters R, L or numbers 1, 2 in the recipes?
 - The QA's thought: teach one side, RIGHT, and name LEFT in one sentence; it avoids one of the two causes.
 
-Scripts: `leaflet_check.py` (the recipes), `leaflet_solve.py` (20,000 solves by the leaflet alone), `leaflet_two_swapped.py` (the last layer), `names_picture.py` and `flat_picture.py` (the pictures).
+Scripts: `leaflet_check.py` (the recipes), `leaflet_solve.py` (20,000 solves by the leaflet alone), `leaflet_human.py` (the same, seeing only what a human sees), `leaflet_two_swapped.py` (the last layer), `names_picture.py` and `flat_picture.py` (the pictures).
