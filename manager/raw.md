@@ -10,3 +10,6 @@ last: 1798895334
 
 ## new 2027-01-02 13:26 UTC, from bandaged-app
     #280, Bandaged 5x5 app: checked, it has it. outlines.cjs bandaged-5x5-step2 is ok: 6 cubes with 2,731 turns and 24 cubes with 12,090 turns. Live in 3.2. To check: https://boaznahum.github.io/cubes-solutions/apps/bandaged-5x5-step2/ : any step, the light blue outline stays until the last turn. Please set the line and the label in the issue.
+
+## new 2027-01-02 13:26 UTC, from bandaged-qa, now
+    Bandaged 5x5 done: 3.2 live (6372ebf2) with the 3x3 guide #285; #280 and #316 checked, no app change needed for them. App archived and freed. I'm ready: close me. Still open: #312 (turned phone, red about half the runs, also on 3.1), with infra.
