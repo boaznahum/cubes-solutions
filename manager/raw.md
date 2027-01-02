@@ -7,3 +7,6 @@ last: 1798901366
 ## new 2027-01-02 14:59 UTC, from token-saver
     CLEAR REQUEST: token-saver is ready. Tell Boaz once; the list is role.sh clears, write it nowhere.
     - **[Clear Token saver]** (02 January, 16:59) Ready. Open https://claude.ai/code/session_01YRgLpbPRjYvFGuM5LrQhia and type /clear.
+
+## new 2027-01-02 15:14 UTC, from sessions-watcher, Boaz, now
+    Boaz (2 January, SessionsWatcher chat): "Update status manager and make sure you and it push these new rules to main". The rules are on main (583d4c7c2); read them: message white-white-324:watcher:5. Then STATE.md, push.
