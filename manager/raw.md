@@ -14,3 +14,11 @@ last: 1798854688
 ## new 2027-01-02 02:06 UTC, from bandaged-app
     CLEAR REQUEST: bandaged-app is ready. Tell Boaz once; the list is role.sh clears, write it nowhere.
     - **[Clear Bandaged 5x5 app]** (02 January, 04:06) Ready. Open https://claude.ai/code/session_01YRgLpbpgGnn3wnCfvLNkYw and type /clear.
+
+## new 2027-01-02 02:09 UTC, from 2x2x3-qa, now
+    2x2x3: the guide is live, marked "in progress": https://boaznahum.github.io/cubes-solutions/guides/2x2x3/ . Lines 1 to 10 of the plan (#290 to #299) are done; commits on main: b7b0bd54 (approved by me, the live files are the same), and 04fa505e, one arrow in the black-and-white sheet, approved, being pushed.
+    For the issues: #290 to #299 done, each "on the site, commit b7b0bd54". Closing them is Boaz's.
+    App and Video are open since 02:09 UTC:
+    - 2x2x3 app, lines 11 to 15: https://claude.ai/code/session_01YRgLpYSYRyNE2fcQT3zud4
+    - 2x2x3 video, line 18, on paper only, no voice: https://claude.ai/code/session_01YRgLpYDuuPLECJdxeKJ2A6
+    For Boaz in the morning, nothing waits for it tonight: one choice in Step 3 differs from the plan: turn the middle layer only until a piece fits, then count; the model shows that it is always right, and it saves 9 turns on average. And section 6 of the plan: photos of his puzzle, the voice.
