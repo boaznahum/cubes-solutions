@@ -89,7 +89,7 @@ function photosBack() {
   if (document.hidden) return;
   for (const p of new Set([...photos, open, cut])) if (p) p.small.getContext('2d').putImageData(new ImageData(p.img.data, p.img.w, p.img.h), 0, 0);
   [...$('thumbs').querySelectorAll('canvas')].forEach((c, i) => net(c, photos[i]));
-  if (open && !$('corners').hidden) net($('big'), open, true);
+  if (open) net($('big'), open, true);
   if (cut) for (const c of [$('whichPhoto'), ...document.querySelectorAll('.facePhoto')]) cutOut(cut, c);
 }
 document.addEventListener('visibilitychange', photosBack); addEventListener('pageshow', photosBack);
