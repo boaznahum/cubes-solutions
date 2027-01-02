@@ -4,7 +4,8 @@ Run:  python3 figures.py
 The view and the look are those of the 3x3 and 2x2 guides: from the front, right and above. Each SVG carries its own light/dark
 colours. Grey doesn't matter for that step. Pink outline: the piece that is followed; cyan: its place, or the pair, or what the words
 say; a tick: it fits; purple arrows: where pieces go. Hidden faces float beside the cube. A picture with more than one cube has two
-files: NAME.svg for a phone, one cube below the other, and NAME-wide.svg for a computer and for paper, beside each other.
+files: NAME.svg for a phone, one cube below the other, and NAME-wide.svg for a computer and for paper, beside each other. The cheat
+sheets have cheat-NAME.svg, one cube before the moves, and bw/NAME.svg, the same with letters and without colours.
 """
 import math
 import os
@@ -31,6 +32,7 @@ FAR = {"left": 2.2, "back": 2.2, "bottom": 2.1}     # how far out a shadow face 
 SIDES = ("left", "back")
 C30 = math.cos(math.radians(30))
 p_ = M.place
+INK = False                                                     # True while a picture of the black-and-white sheet is drawn: letters, no colours
 pretty = lambda seq: seq.replace(M.MIDDLE, "(R2 U2) ×3")
 
 
@@ -110,7 +112,7 @@ def line(f, points, two, u):
         q[0], h = head(points[1], points[0])
         heads.append(h)
     path = "M" + " L".join(f"{a:.1f},{b:.1f}" for a, b in q)
-    for c, more in ((EDGE, 5 * u), (PURPLE, 0)):
+    for c, more in ((EDGE, 5 * u), ("#1f1f1c" if INK else PURPLE, 0)):
         f.p.append(f'<path d="{path}" fill="none" stroke="{c}" stroke-width="{7.5 * u + more:.1f}" stroke-linecap="round" stroke-linejoin="round"/>'
                    + "".join(f'<path d="{h}" fill="{c}" stroke="{c}" stroke-width="{1 + more:.1f}" stroke-linejoin="round"/>' for h in heads))
 
@@ -118,17 +120,23 @@ def line(f, points, two, u):
 def cube(f, st, ox, oy, s, show=None, shadows=(), pink=(), cyan=(), ticks=(), arrows=(), arc=None, small=13, note=None, word=True):
     """show(st, place, side) -> in colour, or grey. arrows: (sticker, sticker, two heads). arc: a side that makes a half turn."""
     u = s / 52
+    ticked = lambda p, n: any(t in ((p, n), p) for t in ticks)                                # no letter under a tick
+    ends = {q for a in arrows for q in a[:2] if q[1] == UP == a[0][1] == a[1][1]}             # nor where an arrow lies flat on the top: one colour
+    crossed = lambda p, n: n == UP and p != p_("UFR") and any(a[0][1] == LEFT for a in arrows)  # the long arrow goes over these
     for n, d, k in [(HIDDEN[k], FAR[k], k) for k in shadows] + [(n, 0, None) for n in VIEW]:
         f.p.append(f'<polygon points="{pts(side(n, d), ox, oy, s)}" class="body"/>')
         for p in M.PLACES:
             if (p, n) in M.IDX:
                 c = M.col(st, p, n) if show is None or show(st, p, n) else "grey"
-                f.p.append(f'<polygon points="{pts(tile(p, n, d), ox, oy, s)}" fill="{HEX[c]}" class="ln" stroke-width="1"/>')
+                f.p.append(f'<polygon points="{pts(tile(p, n, d), ox, oy, s)}" fill="{HEX[c] if not INK else "#dedede" if c == "grey" else "#fff"}" class="ln" stroke-width="1"/>')
+                if INK and c != "grey" and not ticked(p, n) and not crossed(p, n) and (p, n) not in ends:
+                    x, y = proj(centre(p, n, d), ox, oy, s)
+                    f.text(x, y + .17 * s, c[0].upper(), .48 * s, True)
         if k:
             x, y = proj(tuple((h + d) * q for h, q in zip((1, 1.5, 1), n)), ox, oy, s)
             dx, dy = {"left": (-.05, 2.02), "back": (.05, 2.02), "bottom": (-1.15, .78)}[k]
             f.text(x + dx * s - (small if k == "bottom" else 0), y + dy * s + .8 * small, k, small, cls="muted")
-    for marks, c in ((cyan, CYAN), (pink, PINK)):
+    for marks, c in ((cyan, "#fff" if INK else CYAN), (pink, "#1f1f1c" if INK else PINK)):
         seen = list(stickers(marks, shadows))
         for col, w in (("#1f1f1c", 8), (c, 4.5)):
             for p, n, d in seen:
@@ -139,7 +147,15 @@ def cube(f, st, ox, oy, s, show=None, shadows=(), pink=(), cyan=(), ticks=(), ar
         for c, w in (("#fff", 10), ("#1f1f1c", 5)):
             f.p.append(f'<path d="{path}" fill="none" stroke="{c}" stroke-width="{w * u:.1f}" stroke-linecap="round" stroke-linejoin="round"/>')
     for a, b, two in arrows:
-        line(f, [proj(centre(*q, far(q[1], shadows)), ox, oy, s) for q in (a, b)], two, u)
+        q, r = (proj(centre(*t, far(t[1], shadows)), ox, oy, s) for t in (a, b))
+        if INK and not {a, b} <= ends:                      # the letters stay free: a long arrow is shorter, a short one runs below them
+            long = math.dist(q, r)
+            if long > 1.5 * s:
+                cut = .33 * s / long
+                q, r = (tuple(g + cut * (h - g) for g, h in zip(*t)) for t in ((q, r), (r, q)))
+            else:
+                q, r = ((x, y + .42 * s) for x, y in (q, r))
+        line(f, [q, r], two, u)
     if arc:
         at = {FRONT: lambda a, b: (a, b, 1), RIGHT: lambda a, b: (1, b, -a), UP: lambda a, b: (a, 1.5, -b)}[arc]
         turn = [math.radians(200 - 220 * k / 24) for k in range(25)]
@@ -177,9 +193,24 @@ def one(name, label, st, title=None, sub=None, foot=None, s=52, **kw):
     f.save(name)
 
 
-def chain(name, label, title, sub, st, seqs, cubes, s=46, wide=40, **kw):
+def sheet(name, label, st, **kw):
+    """The cube before the moves, alone: in colour and in black and white."""
+    global INK
+    s, small, shadows = 34, 16, kw.get("shadows", ())
+    a = room(shadows, s, small)
+    left = max(a[0], 1.2 * s + 48)
+    for INK in (False, True):
+        if INK:                                             # a short arrow between two colours on the top would hide their letters
+            kw["arrows"] = [q for q in kw.get("arrows", ()) if not (q[0][1] == q[1][1] == UP and M.col(st, *q[0]) != M.col(st, *q[1]))]
+        f = Fig(left + a[1] + 4, a[2] + a[3] + (16 if "bottom" in shadows else 8), label)
+        cube(f, st, left + 1, a[2] + 3, s, small=small, **kw)
+        f.save(f"bw/{name}" if INK else f"cheat-{name}")
+    INK = False
+
+
+def chain(name, label, title, sub, st, seqs, cubes, s=46, wide=40, cheat=None, **kw):
     """The cube st, then how it looks after each of seqs. cubes: for each cube its marks and arrows, and its note: one or two
-    short lines (the phone has them beside the cube when there is room, else under it; the wide picture under it)."""
+    short lines; cheat: which of the cubes the cheat sheets have (the phone has them beside the cube when there is room, else under it; the wide picture under it)."""
     states = [st]
     for q in seqs:
         states.append(M.run(q, states[-1]))
@@ -187,6 +218,8 @@ def chain(name, label, title, sub, st, seqs, cubes, s=46, wide=40, **kw):
     cubes = [dict(c) for c in cubes]
     assert len(cubes) == len(states), name
     notes = [c.pop("note", None) or [] for c in cubes]
+    if cheat is not None:
+        sheet(name, label, states[cheat], **cubes[cheat], **kw)
     # the phone: one below the other
     a = room(shadows, s, 13)
     beside = a[0] + a[1] < 200                                   # room for words at the right
@@ -342,23 +375,23 @@ def fig_step1():
     chain("two-1", "Two whites on top, side by side on the left; two at the bottom, side by side in front. D brings them to the right. After R2 all four are on top",
           "side by side, and below too", "then white is done", find(need(left, {FL, FR}, right), WHITE_TOP, ANY), ["D", "R2"],
           [dict(note=["Top: on the left", "Below: not yet", "on the right"]), dict(pink=low("FR", "BR"), cyan=top("FR", "BR"), arrows=[go("FR", "BR"), go("BR", "FR")],
-           note=["Below: on the right", "They go up"]), dict(pink=top("FR", "BR"), note=["Four: done"])], s=36, wide=34, **kw)
+           note=["Below: on the right", "They go up"]), dict(pink=top("FR", "BR"), note=["Four: done"])], s=36, wide=34, cheat=1, **kw)
     chain("two-2", "Two whites on top, side by side on the left; two at the bottom, across from each other. After R2 three are on top", "side by side, below across",
           "then three are on top", find(need(left, {FL, BR}, None), WHITE_TOP, ANY), ["R2"],
-          [dict(pink=low("BR"), cyan=top("FR"), arrows=[go("BR", "FR")], note=["Top: on the left", "Below: across"]), dict(pink=top("FR"), note=["Three"])], **kw)
+          [dict(pink=low("BR"), cyan=top("FR"), arrows=[go("BR", "FR")], note=["Top: on the left", "Below: across"]), dict(pink=top("FR"), note=["Three"])], cheat=0, **kw)
     chain("two-3", "Two whites on top, across from each other; two at the bottom, side by side in front. D brings them to the right. After R2 three are on top",
           "across, below side by side", "then three are on top", find(need(across, {FL, FR}, right), WHITE_TOP, ANY), ["D", "R2"],
           [dict(note=["Top: across", "Below: not yet", "on the right"]), dict(pink=low("FR", "BR"), cyan=top("FR", "BR"), arrows=[go("FR", "BR"), go("BR", "FR")],
-           note=["Below: on the right", "They go up"]), dict(pink=top("FR", "BR"), note=["Three"])], s=36, wide=34, **kw)
+           note=["Below: on the right", "They go up"]), dict(pink=top("FR", "BR"), note=["Three"])], s=36, wide=34, cheat=1, **kw)
     chain("two-4", "Two whites on top, across from each other, and two at the bottom, across too, but not below the whites on top. D brings each below a white. After R2 two "
           "are side by side, on top and at the bottom", "across, and below too", "then two are side by side", find(need(across, {FL, BR}, across), WHITE_TOP, ANY), ["D", "R2"],
           [dict(cyan=top("FR", "BL"), pink=low("FL", "BR"), note=["Top: across", "Below: across, but not", "below the whites"]),
-           dict(cyan=top("FR", "BL"), pink=low("FR", "BL"), note=["Each white is", "below a white"]), dict(note=["Side by side,", "on top and below"])], s=36, wide=34, **kw)
+           dict(cyan=top("FR", "BL"), pink=low("FR", "BL"), note=["Each white is", "below a white"]), dict(note=["Side by side,", "on top and below"])], s=36, wide=34, cheat=1, **kw)
     st = find(lambda s: ups(s) == {FL, BL, BR} and downs(M.Solver(M.run("D", s.st))) == {FL}, WHITE_TOP, ANY)
     chain("three", "Three whites on top, yellow at the front right. D brings the white at the bottom to the front left. After R2 D R2 all four are on top", "three whites on top",
           "then white is done", st, ["D", M.WHITE_LAST],
           [dict(pink=low(*(k for k in ("FL", "BL", "BR", "FR") if p_("D" + k)[::2] in downs(M.Solver(st)))), note=["Yellow: front right", "White below: not yet", "at the front left"]),
-           dict(pink=low("FL"), cyan=top("BR"), arrows=[go("FL", "BR"), (top("BR")[0], top("FR")[0], False)], note=["White below: front left", "It goes up. The white", "there goes to the front"]), dict(pink=top("BR"), note=["Four: done"])], s=36, wide=34, **kw)
+           dict(pink=low("FL"), cyan=top("BR"), arrows=[go("FL", "BR"), (top("BR")[0], top("FR")[0], False)], note=["White below: front left", "It goes up. The white", "there goes to the front"]), dict(pink=top("BR"), note=["Four: done"])], s=36, wide=34, cheat=1, **kw)
 
 
 # ---- Step 2 --------------------------------------------------------------------------------------
@@ -370,7 +403,7 @@ def fig_step2():
         assert M.Solver(pair).pairs() == ["L"] and len(M.Solver(M.run(M.SWAP, pair)).pairs()) == 4
         chain(f"pair-{k}", f"One pair, outlined, on the left. An arrow with two heads goes between the two corners on the right. After {M.SWAP} each side of {layer}, has one colour; "
               "the pair is now at the back", "one pair", "hold it on the left", pair, [M.SWAP],
-              [dict(cyan=pair_at("L"), arrows=[tuple(two)], note=["The pair is on the left"]), dict(cyan=pair_at("B"), note=["Four pairs. The layer is a quarter", "turn further: the pair is at the back"])], **kw)
+              [dict(cyan=pair_at("L"), arrows=[tuple(two)], note=["The pair is on the left"]), dict(cyan=pair_at("B"), note=["Four pairs. The layer is a quarter", "turn further: the pair is at the back"])], cheat=0 if k == "b" else None, **kw)
         none = find(lambda s: not s.pairs() and all(M.col(s.st, p, UP) == M.col(base, p_("UFL"), UP) for p in M.PLACES if p[1] == 1)
                     and (k == "a" or M.Solver(M.run("z2", s.st)).pairs() == list("LFRB")), base, (M.SWAP, "U", "y"))
         now = M.Solver(M.run(M.SWAP, none)).pairs()[0]
@@ -423,33 +456,33 @@ def fig_step3():
     at = lambda q, n: next(t for t in ring[q] if t[1] == n)
     st = M.run(M.inverse(M.MIDDLE))
     chain("side", "The middle pieces at the front left and back left have ticks: they fit. An arrow with two heads goes between the two on the right. After (R2 U2) x3 the cube is solved",
-          "two fit, side by side", "hold them on the left", st, [M.MIDDLE], [dict(arrows=[(at(BR, RIGHT), at(FR, RIGHT), True)], note=["Two fit"], **fit_marks(st)), dict(note=["Solved"])], **kw)
+          "two fit, side by side", "hold them on the left", st, [M.MIDDLE], [dict(arrows=[(at(BR, RIGHT), at(FR, RIGHT), True)], note=["Two fit"], **fit_marks(st)), dict(note=["Solved"])], cheat=0, **kw)
     st = M.run(M.inverse(M.MIDDLE_ACROSS))
     chain("across", "The middle pieces at the back left and front right have ticks: they fit. An arrow with two heads goes between the other two. After F2 (R2 U2) x3 F2 the cube is solved",
           "two fit, across from each other", "hold them at the back left and the front right", st, [M.MIDDLE_ACROSS],
-          [dict(arrows=[(at(FL, LEFT), at(BR, BACK), True)], note=["Two fit"], **fit_marks(st)), dict(note=["Solved"])], **kw)
+          [dict(arrows=[(at(FL, LEFT), at(BR, BACK), True)], note=["Two fit"], **fit_marks(st)), dict(note=["Solved"])], cheat=0, **kw)
     swap = lambda: dict(arrows=[(at(BR, RIGHT), at(FR, RIGHT), True)])
     st = next(q for q in around() if M.Solver(q).fitting() == [BL] and best_of(q) == 1)
     after = M.run(M.MIDDLE, st)
     assert count(after) == best_of(after) == 2
     chain("one", "Only the middle piece at the back left fits: it has a tick. After (R2 U2) x3 two fit", "one fits", "hold it at the back left", st, [M.MIDDLE],
-          [dict(note=["One fits"], **swap(), **fit_marks(st)), dict(note=["Now two fit"], **fit_marks(after))], **kw)
+          [dict(note=["One fits"], **swap(), **fit_marks(st)), dict(note=["Now two fit"], **fit_marks(after))], cheat=0, **kw)
     st, turn = next((q, e) for q in around() if best_of(q) == 0 for e in ("E",) if count(M.run(M.MIDDLE, q)) < best_of(M.run(M.MIDDLE, q)) == count(M.run(e, M.run(M.MIDDLE, q))))
     a = M.run(M.MIDDLE, st)
     b = M.run(turn, a)
     chain("nothing", f"No middle piece fits, in none of the four positions of the middle layer. After (R2 U2) x3, turn the middle layer until a piece fits: after {turn} {count(b)} fit",
           "none fits", "any side", st, [M.MIDDLE, turn], [dict(note=["None fits"], **swap()), dict(note=["Turn E until a piece fits"], **fit_marks(a)), dict(note=["Now " + words[count(b)].lower()], **fit_marks(b))],
-          s=38, wide=30, **kw)
+          s=38, wide=30, cheat=0, **kw)
     one("broken", "In the middle of the sequence, after R2 U2 R2, the corners and the middle pieces look mixed up", M.run("R2 U2 R2", M.run(M.inverse(M.MIDDLE))), title="in the middle of it", sub="after R2 U2 R2: keep going")
     # advanced
     st = M.run(M.inverse(M.SWAP_ACROSS))
     st = find(lambda s: not s.pairs(), M.run("y", st), (M.SWAP, "U"))
     assert len(M.Solver(M.run(M.SWAP_ACROSS, st)).pairs()) == 4
     chain("adv-across", f"No side of the top layer has a pair. After {M.SWAP_ACROSS} each side has one", "no pair: in one go", "from any side", st, [M.SWAP_ACROSS],
-          [dict(note=["No pair"], arrows=[((p_("UFL"), UP), (p_("UBR"), UP), True)]), dict(note=["Four pairs"])], show=corners, **kw)
+          [dict(note=["No pair"], arrows=[((p_("UFL"), UP), (p_("UBR"), UP), True)]), dict(note=["Four pairs"])], show=corners, cheat=0, **kw)
     st = M.run(M.inverse(M.CIRCLE))
     chain("adv-circle", f"Only the middle piece at the back left fits. Arrows show the other three going round. After {M.CIRCLE} the cube is solved", "one fits: in one go", "hold it at the back left",
-          st, [M.CIRCLE], [dict(note=["One fits"], arrows=[(at(a, n), at(b, m), False) for a, n, b, m in ((BR, RIGHT, FR, RIGHT), (FR, FRONT, FL, FRONT), (FL, LEFT, BR, BACK))], **fit_marks(st)), dict(note=["Solved"])], **kw)
+          st, [M.CIRCLE], [dict(note=["One fits"], arrows=[(at(a, n), at(b, m), False) for a, n, b, m in ((BR, RIGHT, FR, RIGHT), (FR, FRONT, FL, FRONT), (FL, LEFT, BR, BACK))], **fit_marks(st)), dict(note=["Solved"])], cheat=0, **kw)
     # why a piece can look flipped
     for k, m, note in ((1, "E", ["Back right", "Blue: on the right", "Red: at the back"]), (2, "R2", ["Back right", "Red: on the right", "Blue: at the back"])):
         piece = lambda s, p, n: M.colours(s, p) == {"blue", "red"}
@@ -487,7 +520,7 @@ def fig_icon():
 
 
 if __name__ == "__main__":
-    os.makedirs(OUT, exist_ok=True)
+    os.makedirs(os.path.join(OUT, "bw"), exist_ok=True)
     fig_notation()
     fig_goals()
     fig_step1()
