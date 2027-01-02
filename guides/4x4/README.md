@@ -50,7 +50,7 @@ What `solve_test.py` prints for the 2,000 fully mixed cubes: A came up in 50 % o
 
 ## Still missing
 
-Nothing of the plan. The list of guides says "Under construction" until the QA says that the guide is final.
+Nothing of the plan. The QA calls the guide final (2 January 2027).
 
 **The ids `centres`, `pairs`, `like-3x3`, `flipped-pair` and `corner-swap` never change.**
 

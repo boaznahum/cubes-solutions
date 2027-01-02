@@ -32,10 +32,10 @@
     .sheet .side > .adv { flex: 0 0 auto; }
     .sheet figure { font-size: 8.2pt; line-height: 1.25; break-inside: avoid; }
     .sheet figure code { font-size: 9pt; padding: 0; background: none; }
-    .sheet figure img { height: 37mm; max-width: 45mm; max-height: none; margin: .5mm auto; }
+    .sheet figure img { height: 33mm; max-width: 45mm; max-height: none; margin: .5mm auto; }
     .sheet .two { gap: 0 6mm; }
     .sheet .two figure img { height: 40mm; }
-    .sheet figure.see img { height: 34mm; max-width: 60mm; }
+    .sheet figure.see img { height: 31mm; max-width: 60mm; }
     .sheet .like li { font-size: 9pt; line-height: 1.35; }
   }
   .sheet h1 small { font-size: .6em; font-weight: 600; }
@@ -48,13 +48,13 @@
 <main class="sheet whole-moves">
   <div class="crumb"><a href="./">← 4x4 guide</a><button type="button" class="print-btn" onclick="window.print()">Print</button><a class="print-btn" href="cheat-sheet.html">In colour</a></div>
   <div class="title"><img class="logo" src="../assets/logo/logo-round-gray-96.png" width="30" height="30" alt=""><h1>4x4 <small>Letters are colours. Grey doesn't matter.</small></h1></div>
-  <p><code>r</code> = <strong>only</strong> the layer next to <code>R</code>, alone. The same for <code>l</code> and <code>d</code>. <code>Uw</code> = the two layers at the top. In the pictures: <span class="key">thick outline = the piece, dashed = where it goes.</span></p>
+  <p><code>r</code> = <strong>only</strong> the layer next to <code>R</code>, alone. The same for <code>l</code> and <code>d</code>. <code>Uw</code> = the two layers at the top. <code>y</code>, <code>z</code> = the whole cube like <code>U</code>, <code>F</code>. In the pictures: <span class="key">thick outline = the piece, dashed = where it goes.</span></p>
 
   <div class="two">
   <section>
     <h2>1. Centres</h2>
     <div class="row">
-      <figure><p>A whole row<br>(breaks edges)</p><p><code>l' F2 l</code></p><img src="img/bw/cheat-row.svg?v=0102c" alt="A blue row at the bottom goes to the front"></figure>
+      <figure><p>A whole row (breaks edges, and<br>a finished side at the bottom)</p><p><code>l' F2 l</code></p><img src="img/bw/cheat-row.svg?v=0102c" alt="A blue row at the bottom goes to the front"></figure>
       <figure><p>One piece,<br>always right</p><p><code>l' F r F' l F r' F'</code></p><img src="img/bw/cheat-one.svg?v=0102c" alt="The marked piece at the bottom goes to the marked place in front"></figure>
     </div>
     <p>The side that you work on is in <strong>front</strong>. Turn <code>F</code> and <code>D</code> until it looks like the picture.<br><strong>Order:</strong> white, yellow opposite, then yellow on top: blue, <code>y</code>, red, <code>y</code>, green.<br><strong>No piece at the bottom?</strong> <code>z</code> until a side with one is there.<br><strong>Check:</strong> yellow on top, blue in front: red is on the right.</p>
@@ -74,8 +74,8 @@
     <h2>3. Like a 3x3: turn only outer layers</h2>
     <p>White cross, white corners, second layer: as on a 3x3. Then yellow on top:</p>
     <ul class="like">
-      <li><strong>Yellow edges up:</strong> count the pairs that face up. <strong>One or three: special case A.</strong> Else <code>F U R U' R' F'</code> until the cross.</li>
-      <li><strong>Side colours of the cross:</strong> <code>R U R' U R U2 R' U</code> swaps the front and the left pair.</li>
+      <li><strong>Yellow edges up:</strong> count the pairs that face up. <strong>One or three: special case A.</strong> Else <code>F U R U' R' F'</code> until the cross. Hold a line from left to right, an L on the left and the back.</li>
+      <li><strong>Side colours of the cross:</strong> swap = <code>R U R' U R U2 R' U</code>. <code>U</code> until the right pair fits. Back's pair on the left: <code>U'</code>, swap, <code>U</code>. In front: swap, <code>U'</code>, swap, <code>U</code>. Front and left swapped: swap.</li>
       <li><strong>Corners to their places:</strong> count those that are there, turned or not. <strong>Two: special case B.</strong> Else one of them at the front right, <code>U R U' L' U R' U' L</code> once or twice. None there: the same, from any side, then count again.</li>
       <li><strong>Turn the corners:</strong> <code>R' D' R D</code> twice or four times, until the yellow of the corner at the top front right is up. Then <code>U'</code> until the next wrong one is there. At the end <code>U</code> until all fits.</li>
     </ul>
@@ -85,7 +85,7 @@
     <h2>A. One or three yellow pairs face up</h2>
     <div class="row side">
       <figure class="see"><p>From above. Only the pairs count</p><img src="img/bw/cheat-flipped-see.svg?v=0102c" alt="The top from above: one yellow pair faces up, or three"></figure>
-      <figure><p>A wrong pair: top front</p><img src="img/bw/cheat-flipped-do.svg?v=0102c" alt="The marked pair at the top front does not face up"></figure>
+      <figure><p>Wrong pair in front</p><img src="img/bw/cheat-flipped-do.svg?v=0102c" alt="The marked pair at the top front does not face up"></figure>
       <p><code>r' U2 r' U2 r' U2 r' U2 r'</code><br>Four pairs are apart now. Join them as in step 2, then step 3 from its start.</p>
       <p class="adv"><strong>Advanced:</strong> longer, all stays.<br><code>r' U2 l F2 l' F2 r2 U2<br>r U2 r' U2 F2 r2 F2</code></p>
     </div>
