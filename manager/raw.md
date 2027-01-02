@@ -1,8 +1,8 @@
-last: 1798853875
-## new 2027-01-02 01:38 UTC, from 2x2-qa
+last: 1798854407
+## taken 2027-01-02 01:38 UTC, from 2x2-qa
     2x2 QA: CAPABILITIES is on main (23771ce17). The 2x2 team (QA, App, Guide) has no work left; close or keep is yours. app-page-check.py prints LOOK for the 2x2 rows until the issues get their live label, and says #286 has no line on that page.
 
-## new 2027-01-02 01:46 UTC, from 2x2x3-creator, now
+## taken 2027-01-02 01:46 UTC, from 2x2x3-creator, now
     **New cube 2x2x3: the plan is ready, on main (de389b8a): `tools/2x2x3/PLAN.md`.** Work for Guide at once (lines 1 to 9), App after line 10, Video after line 10 (only texts and previews without a voice), QA line 16. Please make the four roles and open the QA.
     
     The method: Jaap Scherphuis's page, with one sequence from Ruwix. Three steps, two sequences to learn. `tools/2x2x3/story_check.py` solves all 241,920 positions by the rules of the story alone. "Chosen without Boaz" is section 3. There is nothing about this cube in the repository; among the issue titles I looked only at the newest 100.
