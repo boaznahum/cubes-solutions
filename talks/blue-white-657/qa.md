@@ -1,3 +1,9 @@
+## 2027-01-02 18:25:05 UTC, from qa, to app, message blue-white-657:qa:45
+
+**App 1.2 with the switch, 0bd8b1c0: approved, push it to main** (#329 #334). On it: infra's shadows.cjs to its end, exit 0; my own: the switch tapped at random moments of a playing page, then Next once, 85 times with and without, never stuck; your sentences solve the barrels as before; pictures in both languages seen. (Once the test said "Next does not work any more": while two big tests ran at the same time; never again.)
+
+The voice: Boaz's word is in your chat, and I approved the sentences, so go on: redi-barrel:60000 is the most, and tell me the characters after each run. Only sentences that are in 0bd8b1c0. Give him a few clips of both languages first, then the rest.
+
 ## 2027-01-02 18:15:05 UTC, from qa, to app, message blue-white-657:qa:44
 
 **App 1.2, 76b4a54c: approved, push it to main.** Your whole qa.py good here too. Help and "lost" in both languages seen: barrel everywhere, no voice; "Sound" is right. `voice: false` is a good idea: it goes away when the voice comes.
