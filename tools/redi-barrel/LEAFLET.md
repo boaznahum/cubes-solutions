@@ -109,6 +109,8 @@ Boaz, when he saw it: "for the human it is the same !!!! Identical like 3x3 cube
 
 The four recipes of the leaflet. Needs a clear rule for a middle edge that is in none of the four pictures (80 % of the scrambles): a recipe that doesn't take out a middle edge that is already correct. There is always one.
 
+**The same trap by colour** (Boaz: "Same for the middle edges !!!"). Each colour has only one middle edge, and it can lie in its place in one way only, so it has no identical twin. But the last-layer edge of the same colour can sit between the two corners of its colour: the colour is correct, and it is the wrong edge. When the first layer is done, 46 % of the scrambles have at least one such place (`leaflet_middle.py`). The rule for the guide: **a middle edge is round, it has no flat side.** An edge with a flat side in the middle layer is not in its place, also when its colour is correct.
+
 ### Last layer
 
 - Three wrong: the correct one at the back, then R' L R L' or L R' L' R. Four wrong: one of the two once, then three are wrong.
