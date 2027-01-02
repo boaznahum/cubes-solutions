@@ -1,0 +1,178 @@
+[
+ {
+  "id": "d01",
+  "name": "One pair is flipped, one faces up",
+  "meets": {
+   "A": 1,
+   "B": [
+    false,
+    true
+   ]
+  },
+  "turns": [
+   142,
+   78
+  ],
+  "colours": "RYYYRRRRRRRRRRRRWWWWWWWWWWWWWWWWYYYBOOOOOOOOOOOOGOORGGGGGGGGGGGGYYYYBBBBBBBBBBBBOBBGYYYGYYYGBRRO"
+ },
+ {
+  "id": "d02",
+  "name": "One pair is flipped, three face up",
+  "meets": {
+   "A": 3,
+   "B": [
+    false,
+    true
+   ]
+  },
+  "turns": [
+   154,
+   63
+  ],
+  "colours": "BOOBRRRRRRRRRRRRWWWWWWWWWWWWWWWWOBBROOOOOOOOOOOORYYGGGGGGGGGGGGGGGGOBBBBBBBBBBBBYYYYRYYYRYYYYYYY"
+ },
+ {
+  "id": "d03",
+  "name": "Two corners to swap, side by side",
+  "meets": {
+   "A": 0,
+   "B": [
+    true,
+    true
+   ]
+  },
+  "turns": [
+   53,
+   53
+  ],
+  "colours": "BYYYGGGGGGGGGGGGWWWWWWWWWWWWWWWWOBBGBBBBBBBBBBBBRRRYOOOOOOOOOOOOOYYYRRRRRRRRRRRRGGGRYYYOYYYOBYYY"
+ },
+ {
+  "id": "d04",
+  "name": "Two corners to swap, diagonal",
+  "meets": {
+   "A": 0,
+   "B": [
+    true,
+    true
+   ]
+  },
+  "turns": [
+   84,
+   84
+  ],
+  "colours": "BYYBRRRRRRRRRRRRWWWWWWWWWWWWWWWWRGGOOOOOOOOOOOOORYYYGGGGGGGGGGGGYOOOBBBBBBBBBBBBYRRYBYYYBYYYGYYG"
+ },
+ {
+  "id": "d05",
+  "name": "One pair is flipped, another cube",
+  "meets": {
+   "A": 3,
+   "B": [
+    true,
+    false
+   ]
+  },
+  "turns": [
+   173,
+   31
+  ],
+  "colours": "GGGROOOOOOOOOOOOWWWWWWWWWWWWWWWWRYYBRRRRRRRRRRRRYBBYBBBBBBBBBBBBYRRYGGGGGGGGGGGGBYYOYYYYYYYYGOOO"
+ },
+ {
+  "id": "d06",
+  "name": "The last layer, no special case",
+  "meets": {
+   "A": 0,
+   "B": [
+    false,
+    false
+   ]
+  },
+  "turns": [
+   105,
+   100
+  ],
+  "colours": "OYYGGGGGGGGGGGGGWWWWWWWWWWWWWWWWYYYYBBBBBBBBBBBBYYYOOOOOOOOOOOOOBYYYRRRRRRRRRRRRRRRBGYYOGYYOGBBR"
+ },
+ {
+  "id": "d07",
+  "name": "Like a 3x3",
+  "meets": {
+   "A": 0,
+   "B": [
+    false,
+    false
+   ]
+  },
+  "turns": [
+   116,
+   130
+  ],
+  "colours": "GRRBYBBWYBBWRRRGOWWGOOOWOOOWWWWBRGGRGGGRGGGRWBBYYOOYGWWOGWWOOYYBBYYWYYYBYYYBOOOYOBBRBRRGBRRGGRRW"
+ },
+ {
+  "id": "d08",
+  "name": "The last two pairs",
+  "meets": {
+   "A": 0,
+   "B": [
+    true,
+    true
+   ]
+  },
+  "turns": [
+   181,
+   150
+  ],
+  "colours": "WGGRYWWRYWWRGWWWYGGBOOOBOOOBOOOYGWWBOYYROYYWOYYRGGRWYGGYYGGYGBBBRWWOGBBBRBBBWRROYOOBRRRBWRRBRGGY"
+ },
+ {
+  "id": "d09",
+  "name": "Three centres are done",
+  "meets": {
+   "A": 1,
+   "B": [
+    false,
+    true
+   ]
+  },
+  "turns": [
+   381,
+   330
+  ],
+  "colours": "GBRRBGGOBGROBYBYOGRBBRGROORGOOGWROWYBBBWYBBWYOGYWBYWYYYYYYYRBGRGROOOGWWWGWWRRGYOGWYWWOOWRORBBWRG"
+ },
+ {
+  "id": "d10",
+  "name": "A whole cube",
+  "meets": {
+   "A": 0,
+   "B": [
+    false,
+    false
+   ]
+  },
+  "turns": [
+   360,
+   354
+  ],
+  "colours": "GBYYWRGGRWWRWORBBBWOOGYBYRGYOGWROWGBGOGGYBYYWWGGRORYYWOWYWBBWGYRRGBOOOYRRRBBYROGGBOWWYOOWRBRBBOY"
+ },
+ {
+  "id": "d11",
+  "name": "A hard cube",
+  "meets": {
+   "A": 1,
+   "B": [
+    true,
+    false
+   ]
+  },
+  "turns": [
+   569,
+   409
+  ],
+  "colours": "RRWGWYWOGGWRGBRWYYGYORYWWROOBYWOOYWROBYORWBROBWRYOYGWGGYBOBGOOGBWOGWBWRGGBOYBRBWRBBBGGRYBYOYYRRG"
+ }
+]
