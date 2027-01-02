@@ -16,6 +16,7 @@ Everything for the website lives in `guides/`, so other things can sit next to i
 | 3x3 Cube: Beginner's Method (Layer by Layer) | [`guides/beginner-3x3/`](guides/beginner-3x3/) | [page](https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/) |
 | 3x3 Octahedron | [`guides/3x3-octahedron/`](guides/3x3-octahedron/) | [page](https://boaznahum.github.io/cubes-solutions/guides/3x3-octahedron/) |
 | Bandaged 5x5 | [`guides/bandaged-5x5/`](guides/bandaged-5x5/) | [page](https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/) |
+| Big cubes: commutators and edge pairing | [`guides/big-cubes/`](guides/big-cubes/) | [page](https://boaznahum.github.io/cubes-solutions/guides/big-cubes/) |
 | Bicube (Meffert's Bandaged Cube) | [`guides/bandaged-3x3-tiles/`](guides/bandaged-3x3-tiles/) | [page](https://boaznahum.github.io/cubes-solutions/guides/bandaged-3x3-tiles/) |
 | Meffert's Pocket Cube | [`guides/mefferts-pocket-cube/`](guides/mefferts-pocket-cube/) | [page](https://boaznahum.github.io/cubes-solutions/guides/mefferts-pocket-cube/) |
 | Polaris Cube | [`guides/polaris-cube/`](guides/polaris-cube/) | [page](https://boaznahum.github.io/cubes-solutions/guides/polaris-cube/) (in progress) |
