@@ -130,4 +130,4 @@ The four recipes of the leaflet. Needs a clear rule for a middle edge that is in
 - Letters R, L or numbers 1, 2 in the recipes?
 - The QA's thought: teach one side, RIGHT, and name LEFT in one sentence; it avoids one of the two causes.
 
-Scripts: `leaflet_check.py` (the recipes), `leaflet_solve.py` (20,000 solves by the leaflet alone), `leaflet_human.py` (the same, seeing only what a human sees), `leaflet_two_swapped.py` (the last layer), `leaflet_colours.py` (by colours alone), `leaflet_middle.py` (the middle edges), `names_picture.py` and `flat_picture.py` (the pictures).
+Scripts: `leaflet_check.py` (the recipes), `leaflet_solve.py` (20,000 solves by the leaflet alone), `leaflet_human.py` (the same, seeing only what a human sees), `leaflet_two_swapped.py` (the last layer), `leaflet_colours.py` (by colours alone), `leaflet_middle.py` (the middle edges), `names_picture.py`, `flat_picture.py` and `flat_real_picture.py` (the pictures; the last one is the realistic barrel: it fits, it doesn't fit).
