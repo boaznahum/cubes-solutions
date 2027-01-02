@@ -1,5 +1,7 @@
 title: Skewb QA
 branch: claude/role-skewb-qa
-session: 
-state: ready for a new session, since 2026-12-28 19:45 UTC
+session: 01YRgLpaAWKz9YrzuXSrfxGJ
+state: working since 2027-01-02 05:45 UTC
 talk: orange-green-798:qa
+effort: medium
+model: claude-sonnet-5-6
