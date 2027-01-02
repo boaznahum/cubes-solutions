@@ -11,7 +11,7 @@ The plan, with the source of every sequence and what it was compared with: [`too
 
 Tools in `tools/4x4/`:
 
-- `solve_test.py [COUNT] [SEED]`: 2,000 cubes with centres and pairs done, solved by the text of the page and of the 3x3 guide, with colours only (8 seconds).
+- `solve_test.py [COUNT] [SEED]`: 2,000 fully mixed cubes, and 400 with the special cases put in, solved by the text of the page, of `big-cubes` and of the 3x3 guide, with colours only (20 seconds). Centres and pairs: `tools/big-cubes/solve_test.py`; the 3x3 steps: `guides/beginner-3x3/model.py`.
 - `qa_model.py` (the QA's own engine, on the QA's branch until the page is live).
 
 ## Sources
@@ -30,14 +30,12 @@ Tools in `tools/4x4/`:
   - two diagonal corners: `Rw2 f2 U2 Fw2 U' Rw2 U2 Fw2 U Fw2 R2 U2 F2 Rw2 U` (lines 286 to 330)
   - two corners side by side: `z r2 U2 R' U2 R' U2 R x U2 Rw2 U2 B2 L U2 L' U2 Rw2 U2 z' y'` (lines 334 to 393)
 
-What `solve_test.py` prints, turns on average from "centres and pairs done" to solved, 500 cubes each (the yellow cross with the two sequences of "Advanced"; turns of the whole cube not counted):
+What `solve_test.py` prints for the 2,000 fully mixed cubes: A came up in 50 % of them, B in 50 %, neither ever twice on the same cube. Turns on average, from mixed to solved (the yellow cross with the two sequences of "Advanced"; turns of the whole cube not counted; centres and pairs are 229 of them):
 
-| | no case | only A | only B | A and B |
-| --- | --- | --- | --- | --- |
-| short sequence for A | 153 | 268 | 190 | 306 |
-| long sequence for A | 153 | 165 | 190 | 203 |
-
-A never came a second time on the same cube, and B neither.
+| | no case | only A | only B | A and B | all |
+| --- | --- | --- | --- | --- | --- |
+| short sequence for A | 362 | 461 | 390 | 491 | 426 |
+| long sequence for A | 362 | 372 | 390 | 407 | 383 |
 
 ## Assumptions
 

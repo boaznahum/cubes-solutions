@@ -1,14 +1,14 @@
-"""4x4: mixed cubes, from "centres and pairs done" to solved, by the text of guides/4x4/ and of guides/beginner-3x3/ alone.
+"""4x4: mixed cubes solved by the text of guides/4x4/, guides/big-cubes/ and guides/beginner-3x3/ alone.
 
-  python3 tools/4x4/solve_test.py [COUNT] [SEED]     2000 cubes (some seconds); prints how often the special cases A and B came up, and the turns
-                                                     with the short and with the long sequence for A
+  python3 tools/4x4/solve_test.py [COUNT] [SEED]     2000 fully mixed cubes, and 400 more with the special cases put in; prints how often A and B
+                                                     came up, and the turns with the short and with the long sequence for A
 
-Every cube is mixed with outer turns; in half of them one pair is flipped, in half two pairs are swapped, so a quarter each has none, A, B, both.
-What was put in is never used for a decision: `Hands` shows only colours. It is compared at the end, with what came up.
+Fully mixed: every layer turned, 60 turns; steps 1 to 3 of the page. The 400 more: centres and pairs stay done, in half of them one pair is flipped,
+in half two pairs are swapped; what was put in is compared at the end with what came up, and never used for a decision: `Hands` shows only colours.
 
-The steps of the 3x3 are those of guides/beginner-3x3/model.py (`Solver`, for 4a the two sequences of "Advanced"): the colours of the 4x4 are
-read as a 3x3, its solver says the turns, and they are played on the 4x4. Joining pairs: `join`, by the text of guides/big-cubes/, part 3;
-to be replaced by tools/big-cubes/solve_test.py when that is on main, which also does the centres (#344)."""
+Nothing is written here a second time. Centres and pairs: tools/big-cubes/solve_test.py. The steps of the 3x3: `Solver` in
+guides/beginner-3x3/model.py (for 4a the two sequences of "Advanced"): the colours of the 4x4 are read as a 3x3, its solver says the turns, and
+they are played on the 4x4. Here: only what stands on the 4x4 page, when to look for A and B and what to do."""
 import importlib.util, itertools, multiprocessing, os, random, sys
 from collections import Counter
 from functools import lru_cache
@@ -21,6 +21,7 @@ def load(name, path):
 
 
 four, three = load('model_4x4', 'guides/4x4/model.py'), load('model_3x3', 'guides/beginner-3x3/model.py')
+pairing = load('solve_big_cubes', 'tools/big-cubes/solve_test.py')
 for f in ('quarter', 'mul', 'app', 'transpose'): setattr(three, f, lru_cache(None)(getattr(three, f)))    # the same few turns again and again
 
 PLACES, NUMBER = four.big.stickers(4)
@@ -42,16 +43,26 @@ for home in three.PIECES:
     for o in ROTATIONS:
         p = three.app(o, home); PIECE[p, tuple(three.COLOUR[three.FACE_OF[three.app(three.transpose(o), n)]] for n in three.normals(p))] = home, o
 EDGE = {name: three.pos(name) for name in 'UF UB UL UR DF DB DL DR FL FR BL BR'.split()}
-WHOLE = [f'{a} {b}'.split() for a in ('', 'x', 'x2', "x'", 'z', "z'") for b in ('', 'y', 'y2', "y'")]
-# guides/big-cubes/, part 3: the outer turns that bring an edge to the front right, front left stays
-TO_FRONT_RIGHT = {'FR': '', 'UR': "R'", 'DR': 'R', 'BR': 'R2', 'UF': "U' R'", 'UB': "U R'", 'UL': "U2 R'", 'DF': 'D R', 'DB': "D' R", 'DL': 'D2 R', 'BL': 'B2 R2'}
+
+
+class Same(pairing.Hands):
+    """The same cube in the hands of the program of the big cubes; its turns are counted here"""
+    def __init__(s, hands): super().__init__(4, ''); s.c, s.do = hands.cube, hands.do
 
 
 class Hands:
     """A 4x4 in the hands: sees colours, turns, counts the turns (not those of the whole cube)."""
-    def __init__(s, cube): s.cube, s.turns, s.came = cube, 0, Counter()
+    def __init__(s, cube): s.cube, s.done, s.came = cube, [], Counter()
     def do(s, moves):
-        s.cube.play(moves); s.turns += sum(m[0] not in 'xyz' for m in four.flat(moves))
+        """Two turns of one layer after each other are one turn, or none: a program turns a layer to look, and turns it back."""
+        s.cube.play(moves)
+        for m in four.flat(moves):
+            layer, n = m.rstrip("2'") if m[-1] in "2'" else m, {"'": 3, '2': 2}.get(m[-1], 1)
+            if layer in 'udlrfb': layer = '2' + layer.upper()
+            if s.done and s.done[-1][0] == layer: n = (n + s.done.pop()[1]) % 4
+            if n: s.done.append((layer, n))
+    @property
+    def turns(s): return sum(layer[0] not in 'xyz' for layer, _ in s.done)
     def see(s, i): return COLOUR[s.cube.state[i]]
     def pieces(s, name):
         """The two pieces of an edge, the lower (or left, or back) one first: each with its two colours"""
@@ -74,21 +85,9 @@ class Hands:
         for name in names: getattr(solver, name)()
         s.do(' '.join(solver.moves))
 
-    # ---- step 2 of the page, by the text of guides/big-cubes/
-    def join(s):
-        for _ in range(12):
-            if not s.open(): return
-            for hold in WHOLE:                                           # turn the whole cube until an open edge is at the front left
-                s.do(' '.join(hold))
-                if 'FL' in s.open(): break
-                s.do(four.inverse(' '.join(hold)))
-            lower, upper = s.pieces('FL')                                # the upper one says the two colours
-            at = next(e for e in s.open() if e != 'FL' and any(set(q) == set(upper) for q in s.pieces(e)))
-            s.do(TO_FRONT_RIGHT[at])
-            right = next(q for q in s.pieces('FR') if set(q) == set(upper))
-            if right[0] != upper[0]: s.do(four.FLIP)                     # the colours in front are different
-            s.do(four.PAIR); assert len(set(s.pieces('FL'))) == 1
-        assert not s.open(), 'the pairs are not joined'
+    # ---- steps 1 and 2 of the page, by the text of guides/big-cubes/
+    def centres(s): pairing.centres(Same(s))
+    def join(s): pairing.edges(Same(s)); assert not s.open(), 'the pairs are not joined'
 
     # ---- steps 3 to 5 of the page
     def up(s, name): return s.pieces(name)[0][0] == 'yellow'
@@ -116,30 +115,35 @@ class Hands:
 
 
 def one(job):
-    """One cube, solved twice: with the short and with the long sequence for A"""
-    seed, i = job; rnd = random.Random(f'{seed}-{i}'); a, b = i % 2, i // 2 % 2
-    mix = lambda: ' '.join(rnd.choice('UDLRFB') + rnd.choice(["", "'", "2"]) for _ in range(20))
-    moves = ' '.join([mix(), four.FLIPPED_LONG if a else '', mix(), four.SWAP if b else '', mix()]); out = []
+    """One cube, solved twice: with the short and with the long sequence for A. Each time: A, B, all turns, those of centres and pairs."""
+    seed, i, full = job; rnd = random.Random(f'{seed}-{i}-{full}'); a, b = i % 2, i // 2 % 2; out = []
+    turns = lambda letters, n: ' '.join(rnd.choice(letters) + rnd.choice(["", "'", "2"]) for _ in range(n))
+    mix = turns('UDLRFBudlrfb', 60) if full else ' '.join(
+        [turns('UDLRFB', 20), four.FLIPPED_LONG if a else '', turns('UDLRFB', 20), four.SWAP if b else '', turns('UDLRFB', 20)])
     for long in (False, True):
-        h = Hands(four.cube(moves)); h.solve(long)
-        assert h.came['A'] == a, ('A came up', h.came['A'], 'times, put in', a)     # also: never a second time
-        assert h.came['B'] <= 1 and (h.came['B'] == b or (a and not long)), ('B', h.came['B'], b)
-        out.append((h.came['A'], h.came['B'], h.turns))
+        h = Hands(four.cube(mix)); before = 0
+        if full: h.centres(); h.join(); before = h.turns
+        h.solve(long); out.append((h.came['A'], h.came['B'], h.turns, before))
+        assert h.came['A'] <= 1 and h.came['B'] <= 1, ('a special case twice', h.came, mix)
+        if not full: assert h.came['A'] == a and (h.came['B'] == b or (a and not long)), ('not what was put in', h.came, a, b, mix)
+    assert out[0][0] == out[1][0]
     return out
 
 
-def main(count=2000, seed=1):
+def main(count=2000, seed=1, known=400):
     page = [m for _, m in four.page_sequences()]
-    for q in (four.FLIPPED, four.FLIPPED_LONG, four.SWAP, four.CORNERS): assert four.flat(q) in page, f'not on the page: {q}'
-    with multiprocessing.Pool() as pool: done = pool.map(one, [(seed, i) for i in range(count)], chunksize=25)
-    print(f'{count} cubes, centres and pairs done, mixed: all solved, with the short and with the long sequence for A')
-    for k, name in enumerate(('short', 'long')):
-        rows = [d[k] for d in done]; kinds = Counter((a, b) for a, b, _ in rows)
-        print(f'A {name:5}: ' + ', '.join(f"{t} {kinds[key]}" for t, key in (('no case', (0, 0)), ('only A', (1, 0)), ('only B', (0, 1)), ('A and B', (1, 1))))
-              + f"; A a second time: {sum(a > 1 for a, _, _ in rows)}")
-        mean = lambda v: f'{sum(v) / len(v):.0f}' if v else '-'
-        print('         turns on average: ' + ', '.join(f"{t} {mean([n for a, b, n in rows if (a, b) == key])}" for t, key in
-              (('no case', (0, 0)), ('only A', (1, 0)), ('only B', (0, 1)), ('A and B', (1, 1)))) + f", all {mean([n for *_, n in rows])}")
+    for q in (four.FLIPPED, four.FLIPPED_LONG, four.SWAP, four.CORNERS, four.PAIR, four.FLIP): assert four.flat(q) in page, f'not on the page: {q}'
+    jobs = [(seed, i, True) for i in range(count)] + [(seed, i, False) for i in range(known)]
+    with multiprocessing.Pool() as pool: done = pool.map(one, jobs, chunksize=20)
+    kinds = (('no case', (0, 0)), ('only A', (1, 0)), ('only B', (0, 1)), ('A and B', (1, 1))); mean = lambda v: f'{sum(v) / len(v):.0f}' if v else '-'
+    for text, part in ((f'{count} fully mixed cubes', done[:count]), (f'{known} cubes with centres and pairs done, A and B put in', done[count:])):
+        print(f'{text}: all solved, with the short and with the long sequence for A')
+        for k, name in enumerate(('short', 'long')):
+            rows = [d[k] for d in part]; n = len(rows) or 1
+            print(f'  A {name:5}: ' + ', '.join(f"{t} {sum(x[:2] == key for x in rows)}" for t, key in kinds)
+                  + f"; A in {100 * sum(x[0] for x in rows) / n:.0f} %, B in {100 * sum(x[1] for x in rows) / n:.0f} %, never twice")
+            print('           turns on average: ' + ', '.join(f"{t} {mean([x[2] for x in rows if x[:2] == key])}" for t, key in kinds)
+                  + f", all {mean([x[2] for x in rows])} (centres and pairs at the start: {mean([x[3] for x in rows])})")
     print('all right')
 
 
