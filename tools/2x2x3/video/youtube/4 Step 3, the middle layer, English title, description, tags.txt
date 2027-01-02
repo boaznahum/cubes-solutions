@@ -15,14 +15,14 @@ Comments, fixes or ideas to make this better? Write to me: boaznahumcubes@gmail.
 
 Chapters
 0:00 Step 3: the middle layer
-0:13 The last layer above the first one
-0:36 Does a piece fit?
-1:21 One fits
-1:59 Two fit, across from each other
-2:36 Two fit, side by side
-2:58 None fits
-3:47 A piece that looks flipped
-3:59 Solved
+0:14 The last layer above the first one
+0:34 Does a piece fit?
+1:17 One fits
+1:55 Two fit, across from each other
+2:31 Two fit, side by side
+2:50 None fits
+3:36 A piece that looks flipped
+3:47 Solved
 
 The other videos in this series
 Video 1: the whole solution in short

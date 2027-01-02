@@ -15,12 +15,12 @@ Comments, fixes or ideas to make this better? Write to me: boaznahumcubes@gmail.
 
 Chapters
 0:00 Step 2: the corners in order
-0:15 What is a pair?
+0:16 What is a pair?
 0:42 One pair
-1:28 Turn the cube over
-1:46 No pair
-2:12 One pair again
-2:42 Step 2 is done
+1:24 Turn the cube over
+1:42 No pair
+2:07 One pair again
+2:35 Step 2 is done
 
 The other videos in this series
 Video 1: the whole solution in short
