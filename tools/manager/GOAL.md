@@ -8,11 +8,11 @@ Fixed on 2 January 2027. **It gets shorter, never longer:** something new that a
 
 **At most 6 workers on Opus at the same time** (App, Guide, Video, creator; a QA on Sonnet and infra don't count), in as many teams as that gives. In this order:
 
-1. **Bicube 3x3**
+1. **Bicube 3x3: finished, 2 January**
    - [x] app 1.3: the loop lesson, the picture after the background (live, 2 January)
    - [x] "Launch position", "עמדת זינוק" (#316) in the text and the voice (1.4, 2 January)
    - [x] the drawn films with a voice (#252)
-   - [ ] the films with the realistic cube (#253), logo and descriptions (#216, #264)
+   - [x] the films with the realistic cube (#253), logo and descriptions (#216, #264): in Drive, 2 January
 2. **2x2x3**
    - [ ] app: the voice (#308); photos in uneven light (#311); the picture after the background
    - [ ] the films with a voice, with the drawn cube (#310)
@@ -21,13 +21,14 @@ Fixed on 2 January 2027. **It gets shorter, never longer:** something new that a
    - [x] "Launch position" (#316): it never said "home gate", nothing to replace
 4. **3x3** (Boaz, 2 January: "launch the 3x3 qa and 3x3 only and implement it", begun before the Skewb; App only)
    - [x] app: play with the cube (#279), live in 1.53, 2 January; the other cubes wait for his word
-   - [ ] app: the lock and the tick travel with the piece (#276), lessons on the page of the guiding (#250), #316
+   - [x] app: lessons on the page of the guiding (#250), #316: nothing to change
+   - [ ] app: the lock and the tick travel with the piece (#276)
    - [ ] guide: the picture with the numbers (#285)
 5. **Polaris**
    - [x] guide: no step repeats one sequence, so no picture with numbers (#285)
    - [ ] app: the picture after the background, #316
-6. **2x2**
-   - [ ] app: the picture after the background, #316
+6. **2x2: finished, 2 January**
+   - [x] app: the picture after the background (2.4); #316: nothing to replace
 7. **Bandaged 5x5**
    - [ ] app: the outlines to the last turn, checked (#280), #316
 
