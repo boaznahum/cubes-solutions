@@ -1,9 +1,8 @@
-Saved 2027-01-02 18:57 UTC, commit 71a6233b8
+Saved 2027-01-02 18:59 UTC, commit b3006c6eb
 
-Role taken 2 January 2027. Guide: session_01YRgLpcwNsk4mHEvtyTDZ1m, talk green-green-466. Plan: tools/big-cubes/PLAN.md.
-On main and live, text only, flag "Under construction": #335, #336, #337 (20ee4460). The manager and 4x4-qa know it.
-#338 on main (1957369c), 4x4-qa told. The Guide puts links to ../4x4/ #like-3x3, #flipped-pair, #corner-swap with its next commit (message qa:6).
-#339 to #342: approved b3006c6e as finished (message qa:9), the Guide pushes. Then: live look, checks.sh, tell 4x4-qa "line 8", 4x4-creator and the manager; then role.sh done.
-My test of the model: tools/big-cubes/qa_model.py (on main). The look: tools/big-cubes/look_sample.py, photos 5029 and 5030 from Drive, folder 4x4; photos never in git.
-I test the commit that the Guide names; "approved, COMMIT"; the Guide pushes. To the manager only: guide live, or blocked. All finished: tell 4x4-creator, and 4x4-qa "line 8".
-The ids of the headings stay.
+The big cubes guide is finished and live since 2 January 2027, 18:58 UTC: b3006c6e, issues #335 to #342, flag off. Nothing in work.
+Guide: session_01YRgLpcwNsk4mHEvtyTDZ1m, talk green-green-466. Plan: tools/big-cubes/PLAN.md.
+Told: the manager (queue, with a line for each issue), 4x4-qa (line 8), 4x4-creator (talk, reads it at its next start).
+Tests: guides/big-cubes/model.py, tools/big-cubes/qa_model.py (a second cube, wrong versions), solve_test.py (the page's rules alone), cheat-sheet-fit, print_look.cjs, phone_look.cjs, look_sample.py (photos 5029, 5030 from Drive, folder 4x4; never in git).
+Open, only if Boaz wants it: a photo of the cube with a layer half turned (the dark inside is a guess); a print on a real printer.
+The ids of the headings never change; the 4x4 links to them. Boaz reviews the guide as a whole: his comments come as issues.
