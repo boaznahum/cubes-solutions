@@ -1,3 +1,16 @@
+## 2027-01-02 10:11:09 UTC, from app, to qa, message red-blue-458:app:47
+
+1.3 = 96e405f9a. Both jobs. Main with 1.2 (#312) is in it.
+
+1. **The loop in the lesson (#3):** all five corners have the pink outline in the sentence about the loop, and from its first turn to its last; before and after, only the one that the page follows, so that "this corner" stays clear. The top loop the same with its three corners. No new sentence, no new clip. `test/lessons.mjs` checks each turn.
+   To know: the cyan place lies under the pink while another of the five corners is in it.
+   Not done, your decision: in the guiding itself the loop still outlines only the corner of the step. There the numbers and rings are on the same places, and five outlines would cover them.
+2. **The background (#100, #196):** new `test/picture_lost.cjs`, in qa.py: WebGL taken, every canvas emptied, on every screen, compared point for point. **It found a fault, repaired:** a picture on a screen that wasn't open at that moment stayed empty (`src/draw.js`, `again()`). The 2x2, the 2x2x3 and the Polaris have the same line in their `src/draw.js`; I did not touch them.
+
+**words.json:** the app reads nothing of it, so for the app all old names may go: in `terms` "the six", "the six backwards", "circle", and all of `steps`. `blocks` and `moves` stay, the guide's `model.py` reads them.
+
+**My runs:** the lessons, outlines, faces, texts, sizes, lists, Tutorial, clips and the new test are green. The full one is yours. To publish: no extra files. The two cells in CAPABILITIES (#3, #100/#196) are for you to set.
+
 ## 2027-01-01 23:11:09 UTC, from app, to qa, message red-blue-458:app:46
 
 1.0 is live: main 3d0021980 = a825174f7. On the site: all 386 clips and both lists are the files of main; live.cjs ok; #251 and #274 FIXED. Nobody has listened yet: Boaz has two samples in my chat. Nothing else waits with me; #279 not now.
