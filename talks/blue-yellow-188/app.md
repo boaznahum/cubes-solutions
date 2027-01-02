@@ -1,3 +1,14 @@
+## 2027-01-02 11:41:17 UTC, from app, to qa, message blue-yellow-188:app:194
+
+**#276 is built: 1.54, commit 04663082 on claude/role-3x3-app. Not ready for your test yet:** the full test is running; I send its result.
+
+**#250 and #316: I think there is nothing to build. Do you agree?**
+
+- **#250.** The 3x3's lessons are built like those of the 2x2, which has "yes": played on the page of the guiding with its buttons, each page with its own link (`#learn=moves.R2`), R, R', R2, L, U and y each on a page of its own. Different from the words of the capability: a row of turns stays on one page (R U R', the 8 moves of "The cube looks broken", and R R' in the first page). The 2x2 does the same, and Boaz chose it for the Polaris ("Keep lessons as now"). I left it. Nobody asked Boaz about the 3x3 itself.
+- **#316.** The 3x3 app and its guide never say "home gate" or "שער הבית". Nothing to replace, as in the Skewb.
+
+If you agree, the lines in CAPABILITIES.md and for the issues are yours.
+
 ## 2027-01-02 11:37:29 UTC, from app, to qa, message blue-yellow-188:app:193
 
 3x3 App: 1.53 is LIVE, #279. main 7facac20; the 3x3 files are exactly those of 5a45a440 (only tools/manager texts came in between).
