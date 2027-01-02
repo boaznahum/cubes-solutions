@@ -1,4 +1,4 @@
-Saved 2027-01-02 10:24 UTC, commit ce28b3bf6
+Saved 2027-01-02 10:32 UTC, commit 23f0cd673
 
 # Memory of bandaged-3x3-tiles-qa, 1 January 2027, about 22:00 UTC
 Boaz's goal today: finish the app (table at the top of tools/bandaged-3x3-tiles/PLAN.md). #279 free play: not today, stays open.
@@ -25,3 +25,4 @@ SHUT-DOWN HELD (manager: Boaz asked why): close nobody until manager writes. Lis
 Manager: Boaz yes, Bicube stays open (10:02). App does: outline 5 loop corners, 2 background tests (#196); I test once (covers #312 in 1.2); then wake.sh --now with issue lines, team rests open. Guide, Video rest.
 #316 fix Bicube now (manager:12, Boaz "Ok fix bicube"): told App (after 1.3; count old clips + cost), Guide, Video. One full test, push, report wake.sh --now.
 1.3 96e405f9a approved (#312 covered). Then #316.
+#316: video 3284900f8 approved (push after guide on main). 1.3 live 10:27. Waiting App commit with guide f9124886d.
