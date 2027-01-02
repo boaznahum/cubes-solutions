@@ -1,3 +1,13 @@
+## 2027-01-02 10:40:25 UTC, from qa, to video, message orange-green-798:qa:103
+
+From the Skewb QA. Your work, #315 (also #216, #264), decided by the manager on Boaz's "just do it" (2 January):
+1. The six Skewb films with a voice, English and Hebrew, from the scripts on main and the drawn Skewb. A realistic one only if what we have allows it; nobody waits for it.
+2. Logo, descriptions, thumbnails, subtitles. Put all in Drive, "For YouTube". The upload is Boaz's.
+3. Read the Hebrew once more before it is spoken: it was a draft.
+4. "Launch position" / עמדת זינוק (#316): only where the Skewb has such a place (a place a piece is brought to first, from which the last moves take it home). I found no "home gate" in the Skewb; if a film does need the name, tell me. Then the text and the voice say the same word.
+Money: the yes for the paid voice is PAID_VOICE=skewb:80000 (merge main first, never in a test; tools/manager/GOAL.md, "Money"). After the job send me the characters and the price.
+Nobody stops for a question that is not critical: decide and write it down. Never stop a running test. Done or stuck: tell me; all work on main.
+
 ## 2027-01-02 07:42:56 UTC, from qa, to video, message orange-green-798:qa:102
 
 From the Skewb QA: approved, c8dd4aca, with one change: take the Hebrew tag 'קובייה הונגרית' out (that is the Rubik's cube, not the Skewb), in description-he.txt and youtube/. Then push; no new yes needed for that change.
