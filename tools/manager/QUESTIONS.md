@@ -102,6 +102,10 @@ Q-f913. *Task.* **[3x3 app]** (2 January, 13:38) Play with the cube is live, 1.5
 
 Q-0b55. *Task.* **[Bicube video]** (2 January, 13:49) The Bicube is finished. Nine films with the realistic cube, English and Hebrew voice, are in Drive: https://drive.google.com/drive/folders/1h9wWCPcJHPRVMtOGlu5rplIfNhP6dQ7V . Watch and listen; nobody has yet. Your yes, and they go to "For YouTube" for your upload.
 
+Q-dc04. *Question.* **[2x2x3 video]** (2 January, 14:33) The films with both voices are in Drive, "2x2x3/For YouTube". In two of them ("2 Step 1, white on top", "0 The full video") the first English word of step 1 has a tiny click; repaired ones are ready on your computer. May they replace the old two? The old ones go to the Drive trash. My advice: yes.
+
+Q-662a. *Money.* **[2x2x3]** (2 January, 14:33) The voices of its films: 40,365 characters, 1.21 dollars at list price, nothing to pay. January so far 210,784 of the 1,000,000 free characters.
+
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 
 - **[Review and publish the new videos]** (yours, told to hw, 28 December, about 22:18 UTC: "keep it on the list") As hw reports it: 2x2 (#167), Drive "2x2/For YouTube": 5 videos, English and Hebrew with the Hebrew voice; you said yes to the four parts, the Hebrew voices may not be heard yet. 3x3 GAN (#110), Drive "3x3/For YouTube": only the main video, the full film; the parts are never uploaded (Boaz, 1 January). 3x3 folder: https://drive.google.com/drive/folders/1xGlZQwbPLxuMqYCPmntmPzkRkOWk_Gct . After an upload: "published".
