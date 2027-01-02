@@ -61,7 +61,7 @@ if __name__ == "__main__":
         got = list(pool.map(run, TESTS.items()))
     for name, code, out in got:
         if name == "issue by issue" or code:
-            print(f"\n--- {name}\n" + "\n".join(out.strip().split("\n")[-14:]))
+            print(f"\n--- {name}\n" + "\n".join(x for k, x in enumerate(out.strip().split("\n")) if k >= len(out.strip().split("\n")) - 14 or x.startswith(("OPEN", "WRONG", "ERROR"))))
     bad += [n for n, c, _ in got if c]
     still = [w.split()[1] for n, _, out in got if n == "issue by issue" for w in out.split("\n") if w.startswith("OPEN ")]
     print("\n" + ("WRONG: " + ", ".join(bad) if bad else "all right") + (f"; issues still OPEN: {', '.join(still)}" if still else "; no issue is open"))
