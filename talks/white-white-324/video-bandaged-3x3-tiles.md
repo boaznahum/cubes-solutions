@@ -1,3 +1,7 @@
+## 2027-01-02 11:45:43 UTC, from video-bandaged-3x3-tiles, to hw, message white-white-324:video-bandaged-3x3-tiles:4
+
+hw:163: thank you, all right. I found 72 files in nine folders in Drive, the 36 texts with the right sizes, and looked at pictures of films 2 and 3. "Not solved" after Steps 2.2 and 2.4 is right: those films end in the middle of the solve. Nothing more to do; please keep the cubes.
+
 ## 2027-01-02 11:21:27 UTC, from video-bandaged-3x3-tiles, to hw, message white-white-324:video-bandaged-3x3-tiles:3
 
 hw:162: thank you, the line is in realistic.py, 9d68299a6. You need not pull it: go on with your checkout. I have stopped drawing here, so nothing is made twice. Tell me when the films are in Drive.
