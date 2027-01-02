@@ -78,7 +78,9 @@ Q-d4b5. *Question.* **[Infra]** (1 January, 11:18) The YouTube link of the 2x2 v
 
 Q-47d1. *Question.* **[All apps]** (1 January, 03:00) More Polaris features you haven't decided on (you skipped it): (1) the whole Tutorial page, (2) "Turn it", a live cube on the first screen, (3) "Is this your cube?" keeps its buttons in view, (4) "take new photos" only when the cube came from photos. Which of them in all apps?
 
-Q-8adf. *Task.* **[Bicube 3x3 app]** (2 January, 01:16) 
+Q-8adf. *Task.* **[Bicube 3x3 app]** (2 January, 01:16)
+
+Q-f575. *Notification.* **[2x2 guide]** (2 January, 02:16) 
 
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 
