@@ -13,3 +13,7 @@ last: 1798891016
 
 ## new 2027-01-02 12:08 UTC, from bandaged-qa
     [{"op": "set", "path": "rows/01YRgLpZGPGgXpFUjPPe1niA-1798891705032", "data": {"sid": "session_01YRgLpZGPGgXpFUjPPe1niA", "state": "work", "text": "QA: full test of 3.2 (with the 3x3 guide #285)", "by": "", "at": 1798891705032}}]
+
+## new 2027-01-02 12:18 UTC, from hw
+    From hw: one question for Boaz is open, asked in my chat, not urgent.
+    Q-dc04: Shall hw replace two films in Drive "My-Videos-ai/2x2x3/For YouTube" by the repaired ones, "2 Step 1, white on top.mp4" and "0 The full video.mp4"? Same pictures; only a 1 ms click on the first word of step 1 is gone. The old ones go to the Drive trash. Asked for by video-2x2x3:3, approved by its QA. The repaired films are ready on his computer.
