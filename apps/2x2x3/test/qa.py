@@ -11,7 +11,8 @@ APP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT, LAST, LIVE = os.path.abspath(os.path.join(APP, "../..")), os.path.join(APP, "test/qa_last.json"), "live" in sys.argv[1:]
 SITE, NODE = "https://boaznahum.github.io/cubes-solutions/", "node test/"
 SHARED = "node ../shared/test/"
-TESTS = {"an update of an open page": NODE + "update.cjs" + ("" if LIVE else " 62988efc"), "issue by issue": NODE + "comments.cjs issues" + (" live" if LIVE else ""), "four screens": NODE + "live.cjs" + ("" if LIVE else " here"),
+FIRST = "'1.0'" in open(os.path.join(APP, "src/version.js")).read()      # no older version was ever on the site: the update is tried from a commit of before
+TESTS = {"an update of an open page": NODE + "update.cjs" + (" 62988efc" if FIRST else ""), "issue by issue": NODE + "comments.cjs issues" + (" live" if LIVE else ""), "four screens": NODE + "live.cjs" + ("" if LIVE else " here"),
          "solution, every sentence": NODE + "script.mjs", "every position, a referee after each case": NODE + "stress.mjs", "... and spoiled ones are found": NODE + "stress.mjs broken", "the guide's own cube": "python3 test/model_check.py", "cube = model": "python3 test/cube_model.py",
          "guide's words": NODE + "page.mjs", "links into the app": NODE + "link.mjs", "the list of moves": NODE + "moves.mjs", "the light in the photos": NODE + "read.mjs", "ready cubes": "node build/bank.mjs check", "Hebrew texts": NODE + "hebrew.mjs", "no voice, and none promised": NODE + "one_voice.cjs",
          "six faces -> one cube": NODE + "assemble.mjs 300", "by hand, the check": NODE + "hand.mjs", "by hand, part 1": "PART=1 " + NODE + "hand.cjs", "by hand, part 2": "PART=2 " + NODE + "hand.cjs", "by hand, part 3": "PART=3 " + NODE + "hand.cjs", "the named outline flashes": NODE + "flash.cjs",

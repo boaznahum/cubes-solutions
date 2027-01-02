@@ -17,6 +17,8 @@ const TESTS = {
     const left = fs.readdirSync(__dirname).filter(f => /\.(py|c?m?js)$/.test(f) && !helpers.includes(f) && !text.includes(f)); return [!left.length, left.length ? 'nobody runs: ' + few(left) : 'each test file is run by qa.py'];
   } },
   309: { says: 'realistic pictures in the guide and the app', test: async () => { const there = require('fs').existsSync(require('path').join(__dirname, '../../../tools/2x2x3/real3d_guide.py')); return [there, there ? 'made by real3d_guide.py' : 'not yet: they wait for photos of the real puzzle']; } },
+  311: { says: 'photos in uneven light with strong shine', test: async () => [false, 'not yet: 35 of 39 made-up sets in one mix of light, 36 wanted; measured by photos.py, with sets made by make_photos.py'] },
+  312: { says: 'the last line of the text stays whole after the phone is turned', test: () => run('', ['test/turned.cjs']).test() },
   301: { says: 'the solution comes from the guide', test: async ({ page }) => {
     // The page's own solution, on 60 random cubes, both ways; then what the reader hears when the guide was changed or can't be read
     const p = await page(), r = await p.evaluate(async () => {

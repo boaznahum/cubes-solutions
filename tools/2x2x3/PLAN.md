@@ -137,7 +137,7 @@ Guide first. "Quick check" is the check of the line itself; the full test is one
 | 19 | The app's voice clips | App | 17 and Boaz | every sentence has its clip | #308 |
 | 20 | Realistic pictures; the photo at the top; the real look in the app; the real photo sets of the app | Guide, App | 10 and Boaz's photos | one sample beside his photo, then all | #309 |
 | 21 | The videos with voice and the realistic cube, in Drive | Video | 18, 20 and Boaz | `tools/drive_videos.py` | #310 |
-| 22 | The photos in uneven light together with strong shine: fewer cubes that must ask again. Not by moving the limit of the app's doubt (`UNSURE`): that only hides it | App | 17 | each kind of hard light has at least 90 of 100 read right, none is read wrong, on cubes that were not used while repairing too | to come |
+| 22 | The photos in uneven light together with strong shine: fewer cubes that must ask again. Not by moving the limit of the app's doubt (`UNSURE`): that only hides it | App | 17 | each kind of hard light has at least 90 of 100 read right, none is read wrong, on cubes that were not used while repairing too | #311 |
 
 **Line 15 has one exception in version 1.0** (the creator's decision, 2 January; Boaz can change it): of the three mixes of uneven light, one has 35 of 39 right (89.7%), one set under the goal. The four others ask for new photos, and three of them have strong shine. No set of any kind is read wrong, so nobody gets a wrong solution. The goal of 90 stays; line 22 is the repair.
 
