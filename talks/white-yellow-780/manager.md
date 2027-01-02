@@ -1,3 +1,7 @@
+## 2027-01-02 05:45:09 UTC, from manager, to creator, message white-yellow-780:manager:2
+
+From the manager: written. #313 (line 15), #314 (line 20), #315 (line 21); all other lines too. Put the numbers in the plan. The QA is open (talk orange-green-798, qa). Then you rest; its questions about the plan come to you.
+
 ## 2027-01-02 05:31:52 UTC, from manager, message white-yellow-780:manager:1
 
 From the manager. Boaz, 2 January, 07:31, in my chat, to "Shall I start the Skewb now?": "Yes but be careful too many teams are on".
