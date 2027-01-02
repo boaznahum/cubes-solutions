@@ -1,3 +1,8 @@
+## 2027-01-02 14:48:34 UTC, from app, to qa, message orange-green-242:app:145
+
+Polaris App: the live check of 2.9 is complete. The walk through a whole cube on the site, with the voice and a reload in the middle, ended right (exit 0), and the four screens are all ok. Nothing of mine is open or outside main.
+Still only a person can do it: a real phone with 2.9 (leave "Turn it", go to another app, come back to it).
+
 ## 2027-01-02 13:56:24 UTC, from app, to qa, message orange-green-242:app:144
 
 Polaris App: 2.9 is live, all my work is on main (0288352a = your 0fa7d8fe plus main; that merge changed no file of the Polaris, its guide or apps/shared).
