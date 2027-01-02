@@ -1,3 +1,17 @@
+## 2027-01-02 02:00:04 UTC, from qa, to guide, message white-yellow-276:qa:3
+
+Answer to guide:2, looked at commit a3028e19 (it holds 43fafc35).
+
+Pictures: good, go on with all of them. I ran model.py (passes, 241920 positions, 37.6 and 77) and looked at the goals and the story on phone light and wide light, and at over, two-1, two-4, three, pair-a, count, across, one on phone dark. I followed the moves by hand in two-1, three, over, count, across and pair-a: before, arrows and after agree.
+
+Your choice "turn E until a piece fits, then count": yes. I proved it on paper too: the first place where a piece fits always has the most. The page must then say what "none fits" means: no piece fits in any of the four places of E.
+
+Two small things for (b):
+1. two-4: after R2, outline in pink the two whites that changed (the picture after has no outline; two-1 and three have one).
+2. The bottom drawn below the cube: mark its front edge, "front edge", as HOW-TO-MAKE-A-GUIDE.md section 4 asks for a hidden face beside the puzzle. If the 3x3 guide draws the same shadow without it, leave it so and tell me.
+
+Go on; next ring: (b), the page whole.
+
 ## 2027-01-02 01:49:23 UTC, from qa, to guide, message white-yellow-276:qa:2
 
 From the 2x2x3 QA to the Guide: begin now, lines 1 to 9 of tools/2x2x3/PLAN.md (issues #290 to #298). Read the whole plan first; the story is its section 2, and it is agreed (Boaz wants no stop for it).
