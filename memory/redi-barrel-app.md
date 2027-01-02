@@ -1,4 +1,4 @@
-Saved 2027-01-02 17:58 UTC, commit 2be8858ee
+Saved 2027-01-02 18:05 UTC, commit 76b4a54c2
 
 Redi Barrel app, 2027-01-02, evening. Work order: the QA's blue-white-657:qa:37 (app follows the new guide).
 - DONE: app 1.1, commit e989594e on claude/role-redi-barrel-app (holds main and the guide branch). Waits for the QA's test.
@@ -17,3 +17,4 @@ Redi Barrel app, 2027-01-02, evening. Work order: the QA's blue-white-657:qa:37 
 - 1.2 is now 2be8858e on origin/claude/role-redi-barrel-app (help without a voice: menu({voice: SPEAKS})). My checkout is one behind until the shared tests end: then git merge --ff-only origin/claude/role-redi-barrel-app, python3 test/qa.py, report to the QA. Five shared tests fail on main too, not ours (drawing.cjs 2x2x3, tiles, redi-barrel; cubes.cjs and menu.cjs tiles): tell the QA, for infra. 2x2x3 has no voice either: voice: false would fit it.
 - Boaz: "No need to ask me, it is part of app implementation": decide such things myself. He thought that the back shadow is rotated: it is right, seen through the barrel; I asked him: keep, or as turned round? No answer yet. His wish of a settings switch for shadow faces (all-apps issue) is in the manager's queue.
 - Boaz 2027-01-02: 'keep it seen through the barrel': the back view stays.
+- 1.2 reported to the QA: 76b4a54c. Wait for its approval, then push to main (it touches all apps; auto mode may ask for Boaz's yes). #334 (switch for shadow faces) waits for infra.
