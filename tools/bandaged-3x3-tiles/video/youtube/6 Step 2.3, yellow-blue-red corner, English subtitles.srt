@@ -55,7 +55,7 @@ The second loop.
 It is home. Step 2.3 is finished. Four loops are the most that you need.
 
 14
-00:01:28,033 --> 00:01:34,183
+00:01:28,033 --> 00:01:35,683
 From now on, don't use the loop any more.
 It would take this corner away from its home.
 

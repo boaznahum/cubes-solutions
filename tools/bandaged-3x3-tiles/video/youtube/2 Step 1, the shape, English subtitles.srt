@@ -192,6 +192,6 @@ The single corner is in its place, and the cube is ready.
 Step 1 is finished.
 
 45
-00:04:26,967 --> 00:04:30,583
+00:04:26,967 --> 00:04:32,083
 Next: the new hold, and the loop.
 

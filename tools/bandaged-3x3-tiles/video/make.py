@@ -545,6 +545,8 @@ def play(script, emit=None, voiced=True, lengths=None):
             stop(why)
     during = False
     secs = finish()
+    if room and voiced:                    # the Hebrew of the last sentence may begin late, when the one before it is long
+        secs += hold(emit, frame(sc), 1.5)
     print(f"moves ok, {secs:.1f} s; the cube at the end: {'solved' if sc['state'] in (C.START, C.run('c')) else 'not solved'}", flush=True)
     return secs, said, log
 

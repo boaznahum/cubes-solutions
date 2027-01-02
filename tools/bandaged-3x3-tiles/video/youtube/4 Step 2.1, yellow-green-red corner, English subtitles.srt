@@ -65,6 +65,6 @@ so it doesn't go through the launch position.
 This move takes it straight home.
 
 16
-00:02:00,700 --> 00:02:06,083
+00:02:00,700 --> 00:02:07,583
 It is home. Step 2.1 is finished: go on with step 2.2.
 

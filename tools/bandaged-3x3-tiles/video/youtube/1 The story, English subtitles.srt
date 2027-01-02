@@ -116,6 +116,6 @@ The cube is solved.
 That is the story: the shape, the bottom layer, the top layer.
 
 27
-00:02:58,133 --> 00:03:01,317
+00:02:58,133 --> 00:03:02,817
 Now we go slowly through each step.
 

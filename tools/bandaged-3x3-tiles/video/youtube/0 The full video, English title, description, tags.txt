@@ -14,13 +14,13 @@ Comments, fixes or ideas to make this better? Write to me: boaznahumcubes@gmail.
 
 Chapters
 0:00 The whole solution in short
-3:01 Step 1: the shape
-7:32 The new hold, and the loop
-10:02 Step 2.1: the yellow-green-red corner
-12:09 Step 2.2: the white-blue-red corner
-13:40 Step 2.3: the yellow-blue-red corner
-15:14 Step 2.4: the white-green-red corner
-17:00 Step 3: the top layer
+3:02 Step 1: the shape
+7:35 The new hold, and the loop
+10:07 Step 2.1: the yellow-green-red corner
+12:15 Step 2.2: the white-blue-red corner
+13:48 Step 2.3: the yellow-blue-red corner
+15:23 Step 2.4: the white-green-red corner
+17:11 Step 3: the top layer
 
 #cube #bandagedcube #bicube
 

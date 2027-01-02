@@ -53,6 +53,6 @@ Bring it home: ten turns.
 It is home, and the bottom layer is ready.
 
 13
-00:01:41,833 --> 00:01:45,683
+00:01:41,833 --> 00:01:47,183
 Step 2 is finished. Only three corners are left.
 

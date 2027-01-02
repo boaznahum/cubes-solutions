@@ -86,6 +86,6 @@ After five loops everything is back.
 So the loop brings a corner to any of these five places.
 
 21
-00:02:27,233 --> 00:02:30,917
+00:02:27,233 --> 00:02:32,417
 Next: step 2. The corners go home.
 

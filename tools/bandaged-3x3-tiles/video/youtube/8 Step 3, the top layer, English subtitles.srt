@@ -51,7 +51,7 @@ The second time.
 Solved.
 
 13
-00:01:34,167 --> 00:01:42,450
+00:01:34,167 --> 00:01:43,950
 That is the whole way: the shape, the bottom layer, the top layer.
 The written guide and the cheat sheet are in the description.
 

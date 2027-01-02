@@ -48,6 +48,6 @@ F becomes U, U becomes R, and R becomes F.
 Like this.
 
 12
-00:01:28,100 --> 00:01:31,483
+00:01:28,100 --> 00:01:32,983
 It is home. Step 2.2 is finished.
 
