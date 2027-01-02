@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redi Barrel Cheat Sheet (black and white)</title>
+<meta name="robots" content="noindex">
+<!-- Made by tools/redi-barrel/bw_sheet.py: change cheat-sheet.html, not this page. -->
+<meta name="description" content="The whole Redi Barrel on one page, for a black-and-white printer (letters for colours): every case of the three steps with its picture and its moves.">
+<link rel="canonical" href="https://boaznahum.github.io/cubes-solutions/guides/redi-barrel/cheat-sheet-bw.html">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css?v=1229d">
+<style>
+  .sheet section { border-top: 2px solid var(--line); margin-top: 14px; padding-top: 6px; line-height: 1.45; }
+  .sheet h2 { margin: 0 0 2px; padding: 0; border: 0; font-size: 1.1rem; }
+  .sheet section > p { margin: 2px 0; }
+  .sheet .row { display: flex; flex-wrap: wrap; justify-content: space-around; align-items: flex-end; gap: 12px 10px; margin-top: 8px; }
+  .sheet figure { margin: 0; text-align: center; font-size: .9rem; line-height: 1.3; }
+  .sheet figure p { margin: 0; }
+  .sheet figure code { font-weight: 700; white-space: nowrap; }
+  .sheet img { display: block; width: auto; height: 190px; max-width: 100%; margin: 4px auto; }
+  .sheet .side > p { flex: 1 1 260px; margin: 0; align-self: center; }
+  .sheet .logo { height: 30px; margin: 4px 0 0; }
+  @media print {
+    .sheet section { margin-top: 2mm; padding-top: 1mm; break-inside: avoid; }
+    .sheet h2 { font-size: 10.5pt; }
+    .sheet section > p, .sheet > p { font-size: 9pt; line-height: 1.3; margin: 0; }
+    .sheet .row { flex-wrap: nowrap; justify-content: space-evenly; gap: 1mm; margin-top: 1mm; }
+    .sheet .side > p { flex: 1 1 0; font-size: 9pt; line-height: 1.3; }
+    .sheet figure { font-size: 8.2pt; line-height: 1.25; break-inside: avoid; }
+    .sheet figure code { font-size: 9pt; padding: 0; background: none; }
+    .sheet figure img { height: 32mm; max-height: none; margin: .5mm auto; }
+  }
+  .sheet h1 small { font-size: .6em; font-weight: 600; }
+  .sheet img { background: #fff; }
+  .sheet .logo { background: none; }
+  @media print { .sheet, .sheet code { color: #000; } }
+</style>
+</head>
+<body class="cheat phone-fit">
+<main class="sheet whole-moves">
+  <div class="crumb"><a href="./">← Redi Barrel guide</a><button type="button" class="print-btn" onclick="window.print()">Print</button><a class="print-btn" href="cheat-sheet.html">In colour</a></div>
+  <div class="title"><img class="logo" src="assets/logo/logo-round-gray-96.png" width="30" height="30" alt=""><h1>Redi Barrel <small>Letters are colours. Grey doesn't matter.</small></h1></div>
+  <p>A small hole of the side looks at you. <code>R</code>: corner R, a third of a turn clockwise, as you look at that corner. <code>R'</code>: the other way. Arrows: from the edge to its place. <strong>An edge has the colour of the corner on its right,</strong> in the first and in the last layer.</p>
+
+  <section>
+    <h2>Step 1: first layer, held up</h2>
+    <p>First turn its four corners until their flat side is on top. Then one edge after the other: hold its place at the <strong>top front</strong>. The two edges of a colour are identical: take the easier one. Lower down: bring it to the middle layer, front right or front left, with corners of the bottom only.</p>
+    <div class="row six">
+      <figure><p>The letters</p><img src="img/bw/letters.svg?v=0102g" alt="Corner R top right, L top left, D bottom right"><p>R, L, D</p></figure>
+      <figure><p>Twisted: once<br>or twice</p><img src="img/bw/twist.svg?v=0102g" alt="Corner R is twisted; the arrow turns it clockwise"><p><code>R</code></p></figure>
+      <figure><p>Front right,<br>up</p><img src="img/bw/up-right.svg?v=0102g" alt="The blue edge goes from the front right to the top front"><p><code>R L' R' L</code></p></figure>
+      <figure><p>Front left,<br>up</p><img src="img/bw/up-left.svg?v=0102g" alt="The blue edge goes from the front left to the top front"><p><code>L' R L R'</code></p></figure>
+      <figure><p>Lower down:<br>for example</p><img src="img/bw/bring-1.svg?v=0102g" alt="The blue edge goes from the bottom front to the front right"><p><code>D</code></p></figure>
+      <figure><p>Wrong place on top:<br>out, from the top front</p><img src="img/bw/out.svg?v=0102g" alt="A wrong edge, held at the top front"><p><code>R L' R' L</code></p></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Step 2: middle layer</h2>
+    <p>Turn the barrel over. Turn the four corners at the top until their flat side is on top. Then the four middle edges (they look like an eye), first those at the top. <strong>Top left to the front right, or top right to the front left:</strong> the recipe from the top front, twice. <strong>None at the top, and its place is opposite:</strong> hold it at the front right, <code>L R L' R'</code>.</p>
+    <div class="row">
+      <figure><p>Top front,<br>to the front right</p><img src="img/bw/mid-1.svg?v=0102g" alt="The blue middle edge goes from the top front to the front right"><p><code>L R L' R'</code></p></figure>
+      <figure><p>Top front,<br>to the front left</p><img src="img/bw/mid-2.svg?v=0102g" alt="The red middle edge goes from the top front to the front left"><p><code>R' L' R L</code></p></figure>
+      <figure><p>Front left,<br>to the front right</p><img src="img/bw/mid-3.svg?v=0102g" alt="The blue middle edge goes from the front left to the front right"><p><code>R L' R' L</code></p></figure>
+      <figure><p>Front right,<br>to the front left</p><img src="img/bw/mid-4.svg?v=0102g" alt="The red middle edge goes from the front right to the front left"><p><code>L' R L R'</code></p></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Step 3: last layer</h2>
+    <p>Only the colours count. <strong>Three wrong:</strong> hold the correct one at the back. <strong>Four wrong:</strong> <code>L R' L' R</code> from any side and count again; still four: once more.</p>
+    <div class="row">
+      <figure><p>Three wrong:<br>front goes right</p><img src="img/bw/last-1.svg?v=0102g" alt="Three edges go round: front to right, right to left, left to front"><p><code>L R' L' R</code></p></figure>
+      <figure><p>Three wrong:<br>front goes left</p><img src="img/bw/last-2.svg?v=0102g" alt="Three edges go round: front to left, left to right, right to front"><p><code>R' L R L'</code></p></figure>
+      <figure><p>Two swapped: hold<br>them front and left</p><img src="img/bw/swap-1.svg?v=0102g" alt="The front edge and the left one are swapped"><p><code>D' R L R' L' D</code></p></figure>
+      <figure><p>Opposite: left and right.<br>Then the one before</p><img src="img/bw/swap-2.svg?v=0102g" alt="The left edge and the right one are swapped"><p><code>R' L R L'</code></p></figure>
+    </div>
+  </section>
+  <p>Credit: the method is from the product guide by FaXin, the maker of the barrel.</p>
+  <p class="contact">Comments, fixes or ideas? <a href="mailto:boaznahumcubes@gmail.com">boaznahumcubes@gmail.com</a></p>
+</main>
+<script src="assets/zoom.js" defer></script>
+<script src="assets/logo.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redi Barrel: Beginner's Method</title>
+<meta name="claude:search" content="Preview of a puzzle guide: how to solve it step by step, with drawn pictures of the cube and moves. A page to read on a phone before it goes on the site.">
+<meta name="robots" content="noindex">
+<meta name="description" content="Solve a Redi Barrel, the barrel-shaped Redi Cube, in three steps, with pictures for every case. Short recipes, and also the case where only two edges are swapped.">
+<link rel="canonical" href="https://boaznahum.github.io/cubes-solutions/guides/redi-barrel/">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css?v=1229d">
+<style>
+.chain img, .one img { max-width: 430px; margin: 0 auto; }
+@media (min-width: 700px), print { .numbered .chain img { max-width: 100%; } }
+</style>
+</head>
+<body class="numbered">
+<main class="whole-moves">
+  <p style="background:#ffe27a;color:#1a1a1a;padding:12px 14px;border-radius:10px"><strong>Preview: not finished yet, and no page links to it.</strong> The new method: first layer, middle layer, last layer. The live page is still the old one. <a href="#story"><strong>Go there</strong></a></p>
+  <div class="crumb"><img class="logo" src="assets/logo/logo-round-96.png" width="28" height="28" alt=""><a href="https://boaznahum.github.io/cubes-solutions/guides/">← All puzzles</a><a class="print-btn" href="cheat-sheet-bw.html">B&amp;W cheat</a><a class="print-btn" href="cheat-sheet.html">Cheat sheet</a></div>
+  <h1>Redi Barrel: Beginner's Method</h1>
+  <p class="credit"><strong>Credit.</strong> This method is from the <strong>product guide by FaXin</strong>, the maker of the barrel: the leaflet "Column Magic Cube" (圆柱魔方) in the box. The steps and nearly all recipes are theirs. Also used: <a href="https://ruwix.com/twisty-puzzles/redi-cube/">Ruwix: Redi Cube</a>. <a href="#sources">More</a></p>
+  <p class="lead">The Redi Barrel is a Redi Cube in the shape of a cylinder. It has four colours, and only its eight corners turn. You solve it in three steps: first layer, middle layer, last layer. Everything you need is on this page.</p>
+  <p class="ask">Comments, fixes or ideas to make this better? Write to me: <a href="mailto:boaznahumcubes@gmail.com">boaznahumcubes@gmail.com</a></p>
+  <p class="ask"></p>
+
+  <figure class="one">
+    <img src="img/photo.webp" alt="A solved Redi Barrel lying on its side: blue above, yellow below, the small hole in the middle" style="max-width:300px">
+    <figcaption>A solved Redi Barrel, lying on its side. Background removed.</figcaption>
+  </figure>
+  <nav class="toc-box" id="contents" aria-labelledby="contents-title">
+  <h2 id="contents-title">Contents</h2>
+  <ol class="toc">
+    <li><a href="#cheat-sheet">Cheat sheet: the whole solve on one page, to print</a></li>
+    <li><a href="#pieces">The pieces</a>
+      <ol>
+        <li><a href="#side">Where an edge belongs</a></li>
+      </ol></li>
+    <li><a href="#notation">Notation</a>
+      <ol>
+        <li><a href="#letters">The letters of the corners</a></li>
+        <li><a href="#turns">The turns</a></li>
+      </ol></li>
+    <li><a href="#story">The story</a></li>
+    <li><a href="#first-layer">Step 1: first layer</a>
+      <ol>
+        <li><a href="#first-corners">1a. The corners</a></li>
+        <li><a href="#first-edges">1b. The edges</a></li>
+        <li><a href="#up">It is in the middle layer, in front</a></li>
+        <li><a href="#lower">It is lower down, or farther away</a></li>
+        <li><a href="#wrong-place">It is in a wrong place of the first layer</a></li>
+      </ol></li>
+    <li><a href="#middle-layer">Step 2: middle layer</a>
+      <ol>
+        <li><a href="#last-corners">2a. The corners of the last layer</a></li>
+        <li><a href="#middle-edges">2b. The middle edges</a></li>
+        <li><a href="#from-front">It is at the top front</a></li>
+        <li><a href="#from-side">It is at the top, on the left or on the right</a></li>
+        <li><a href="#none-on-top">No middle edge is at the top</a></li>
+      </ol></li>
+    <li><a href="#last-layer">Step 3: last layer</a>
+      <ol>
+        <li><a href="#three-wrong">Three are wrong</a></li>
+        <li><a href="#two-swapped">Two are swapped</a></li>
+        <li><a href="#four-wrong">All four are wrong</a></li>
+      </ol></li>
+    <li><a href="#sources">Sources</a></li>
+  </ol>
+  </nav>
+
+  <h2 id="cheat-sheet">Cheat sheet</h2>
+  <p>The whole solve on one printable page, with pictures: <a href="cheat-sheet.html"><strong>open the cheat sheet</strong></a>, then print it from your browser.</p>
+  <p>For a black-and-white printer, one page too: <a href="cheat-sheet-bw.html"><strong>black-and-white cheat sheet</strong></a>. Letters stand for the colours, and grey pieces don't matter.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h2 id="pieces">The pieces</h2>
+  <p>The barrel has 20 pieces, of three kinds.</p>
+  <figure class="chain">
+    <picture><source media="(min-width: 700px), print" srcset="img/pieces-wide.svg?v=0102g"><img src="img/pieces.svg?v=0102g" alt="Three barrels: the 8 corners in colour; the 8 edges, four at each end; the 4 middle edges on the side"></picture>
+    <figcaption>Grey: the other pieces. You see only the front; there are more of each kind at the back.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <p><strong>Corners never change their place.</strong> They only twist. So the corners always show you where each colour belongs.</p>
+  <p><strong>Two edges of each colour are identical.</strong> In a solved barrel one is in the first layer and one in the last layer.</p>
+  <figure class="one">
+    <img src="img/one-colour.svg?v=0102g" alt="A solved barrel with only the blue pieces in colour: two corners at the front right, the middle edge between them, one edge at the top front and one at the bottom on the right">
+    <figcaption>The five blue pieces of a solved barrel.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h3 id="side">Where an edge belongs</h3>
+  <p>Look at the top front. <strong>The edge there has the colour of the corner on its right.</strong> It is the same all round, in the first layer and in the last layer.</p>
+  <figure class="one">
+    <img src="img/side.svg?v=0102g" alt="The blue edge at the top front, outlined in pink; the blue corner on its right, outlined in cyan">
+    <figcaption>The blue edge, and the blue corner on its right.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <p>Some barrels can also be solved with the corner on the left. This page always uses the right. Do the same in both layers.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h2 id="notation">Notation</h2>
+
+  <h3 id="letters">The letters of the corners</h3>
+  <p>Hold the barrel upright. On its side there are four small holes, each between two columns of corners. <strong>Hold one hole towards you, in the middle.</strong> That side is the front.</p>
+  <figure class="one">
+    <img src="img/letters.svg?v=0102g" alt="The front of the barrel: R at the top right, L at the top left, D at the bottom right">
+    <figcaption>R top right, L top left, D bottom right.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h3 id="turns">The turns</h3>
+  <p>Only corners turn, each by a third of a turn. The three edges round it go with it.</p>
+  <ul>
+    <li><code>R</code> Turn corner R <strong>clockwise</strong>, as you look straight at that corner.</li>
+    <li><code>R'</code> Turn it the other way, <strong>anticlockwise</strong>.</li>
+    <li>The letters belong to the places, not to the pieces. When you turn the whole barrel, other corners get them.</li>
+  </ul>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <figure class="chain">
+    <picture><source media="(min-width: 700px), print" srcset="img/moves-wide.svg?v=0102g"><img src="img/moves.svg?v=0102g" alt="Six turns, each before and after: R, R', L, L', D, D'"></picture>
+    <figcaption>Each turn, before and after. It starts from a solved barrel; the corner that turns and its three edges are in colour.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h2 id="story">The story</h2>
+  <figure class="chain">
+    <picture><source media="(min-width: 700px), print" srcset="img/story-wide.svg?v=0102g"><img src="img/story.svg?v=0102g" alt="Three barrels: 1 the first layer is done, at the top; 2 turned over, all corners and the middle edges are done, four edges are grey; 3 solved"></picture>
+    <figcaption>The three goals. Grey doesn't matter yet.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <ol>
+    <li><strong>First layer.</strong> It starts from any scramble. First its four corners, then its four edges.</li>
+    <li><strong>Middle layer.</strong> You turn the barrel over, so the first layer is down and stays done. First the four corners of the last layer, then the four middle edges.</li>
+    <li><strong>Last layer.</strong> Only its four edges can still be wrong. Sometimes only two are swapped: that has <a href="#two-swapped">its own recipe</a>.</li>
+  </ol>
+  <p><strong>Why this way:</strong> a corner is done early and stays done. After that every recipe moves only three edges and leaves all the rest as it was.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h2 id="first-layer">Step 1: first layer</h2>
+  <p><strong>Goal: the four corners and the four edges at the top are done.</strong></p>
+  <p><strong>Matters:</strong> the layer at the top.<br><strong>Doesn't matter:</strong> everything below it.</p>
+  <figure class="one">
+    <img src="img/goal-1b.svg?v=0102g" alt="The goal: the whole layer at the top is in colour, the rest is grey">
+    <figcaption>The goal. Every edge at the top has its corner on the right.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <p>Choose an end and hold it up. In the pictures yellow and blue are in front; yours may have other colours there.</p>
+
+  <h3 id="first-corners">1a. The corners</h3>
+  <p><strong>Goal: the four corners at the top are done.</strong></p>
+  <p><strong>Matters:</strong> the four corners at the top.<br><strong>Doesn't matter:</strong> all the edges.</p>
+  <figure class="one">
+    <img src="img/goal-1a.svg?v=0102g" alt="The goal: the four corners at the top are done. All edges are grey">
+    <figcaption>The goal: each corner has its flat side on top.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <p>Each corner has one flat side. In the pictures it is a little lighter. Is it on top? Good. If not, turn this corner until it is, once or twice: <code>R</code>, and if needed <code>R</code> again.</p>
+  <figure class="chain">
+    <picture><source media="(min-width: 700px), print" srcset="img/twist-wide.svg?v=0102g"><img src="img/twist.svg?v=0102g" alt="Corner R is twisted. After R it is not done yet. After another R it is done"></picture>
+    <figcaption>Here it takes two turns. One turn the other way, R', does the same.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h3 id="first-edges">1b. The edges</h3>
+  <p><strong>Goal: the four edges at the top are in their places.</strong></p>
+  <p><strong>Matters:</strong> the layer at the top. The corners stay done.<br><strong>Doesn't matter:</strong> everything below it.</p>
+  <p>Fill one place after the other. <strong>Hold the place to fill at the top front.</strong> It gets the colour of corner R, the one on its right.</p>
+  <figure class="one">
+    <img src="img/place.svg?v=0102g" alt="The place at the top front is outlined in cyan; an arrow comes from corner R, the blue one">
+    <figcaption>Corner R is blue, so a blue edge belongs at the top front.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <p>Is an edge of this colour there already? Then turn the whole barrel a quarter turn and go on with the next place.</p>
+  <p>If not, find an edge of this colour. There are two, and they are identical: <strong>take the one that is easier.</strong> Go to the first case that fits.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h3 id="up">It is in the middle layer, in front</h3>
+  <p><strong>Front right:</strong> do <code data-case="up right">R L' R' L</code></p>
+  <figure class="chain">
+    <picture><source media="(min-width: 700px), print" srcset="img/up-right-wide.svg?v=0102g"><img src="img/up-right.svg?v=0102g" alt="The blue edge is at the front right. After R it is at the top front, after L' at the top left, after R' still there, and after L at the top front, in its place"></picture>
+    <figcaption>The blue edge goes up to the top front.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <p><strong>Front left:</strong> do <code data-case="up left">L' R L R'</code></p>
+  <figure class="chain">
+    <picture><source media="(min-width: 700px), print" srcset="img/up-left-wide.svg?v=0102g"><img src="img/up-left.svg?v=0102g" alt="The blue edge is at the front left. After L' R L R' it is at the top front, in its place"></picture>
+    <figcaption>The mirror of the one before it: R and L change, and every turn goes the other way.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h3 id="lower">It is lower down, or farther away</h3>
+  <p>Bring it to the middle layer, to the front right or the front left. <strong>Turn only corners at the bottom:</strong> they never move the layer at the top.</p>
+  <p>Turn a corner at the bottom that the edge touches. One turn is often enough.</p>
+  <figure class="chain">
+    <picture><source media="(min-width: 700px), print" srcset="img/bring-1-wide.svg?v=0102g"><img src="img/bring-1.svg?v=0102g" alt="The blue edge is at the bottom front. After D it is at the front right"></picture>
+    <figcaption>From the bottom front: corner D. Two turns one way are the same as one turn the other way.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <p>From the back it takes two corners, one after the other.</p>
+  <figure class="chain">
+    <picture><source media="(min-width: 700px), print" srcset="img/bring-2-wide.svg?v=0102g"><img src="img/bring-2.svg?v=0102g" alt="The blue edge is at the bottom at the back. The bottom corner at the back right brings it to the right side, corner D to the front right"></picture>
+    <figcaption>From the back: the bottom corner at the back right, then corner D. The bottom, which you can't see, floats below the barrel.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h3 id="wrong-place">It is in a wrong place of the first layer</h3>
+  <p>Both edges of this colour are at the top, but not where you need one. Turn the whole barrel until one that is in a <strong>wrong place</strong> is at the <strong>top front</strong>. Do <code data-case="out">R L' R' L</code>: it goes to the middle layer.</p>
+  <figure class="chain">
+    <picture><source media="(min-width: 700px), print" srcset="img/out-wide.svg?v=0102g"><img src="img/out.svg?v=0102g" alt="The blue edge is at the top on the right, its place is at the top front. The barrel is turned until the edge is at the top front. After R L' R' L it is at the front left"></picture>
+    <figcaption>Then turn the barrel back, with the place to fill at the top front, and go on as above.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h2 id="middle-layer">Step 2: middle layer</h2>
+  <p><strong>Goal: all corners and the four middle edges are done.</strong></p>
+  <p><strong>Matters:</strong> the corners at the top and the four middle edges. The first layer stays done.<br><strong>Doesn't matter:</strong> the four edges at the top.</p>
+  <p><strong>Turn the barrel over.</strong> The first layer is down now.</p>
+  <figure class="chain">
+    <picture><source media="(min-width: 700px), print" srcset="img/over-wide.svg?v=0102g"><img src="img/over.svg?v=0102g" alt="The first layer is done, at the top. Then the barrel is turned over and this layer is at the bottom"></picture>
+    <figcaption>In the pictures red is at the front left now, and blue at the front right.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h3 id="last-corners">2a. The corners of the last layer</h3>
+  <p><strong>Goal: the four corners at the top are done.</strong></p>
+  <p><strong>Matters:</strong> these four corners. The first layer stays done.<br><strong>Doesn't matter:</strong> the middle edges and the edges at the top.</p>
+  <figure class="one">
+    <img src="img/goal-2a.svg?v=0102g" alt="The goal: the four corners at the top are done, the first layer at the bottom is done, other edges are grey">
+    <figcaption>The goal. From here on all eight corners are done.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <p>Do it as in 1a. Turn <strong>only corners at the top</strong>, R or L; the ones at the bottom are done.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h3 id="middle-edges">2b. The middle edges</h3>
+  <p><strong>Goal: each middle edge is between the two corners of its colour.</strong></p>
+  <p><strong>Matters:</strong> the four middle edges.<br><strong>Doesn't matter:</strong> the four edges at the top.</p>
+  <figure class="one">
+    <img src="img/goal-2b.svg?v=0102g" alt="The goal: the four middle edges are between the corners of their colours; the edges at the top are grey">
+    <figcaption>The goal. Only edges at the top can still be wrong.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <p>You know a middle edge by its shape: it looks like an eye. <strong>First look for one at the top.</strong> Turn the whole barrel until the two corners of its colour are in front, on the right or on the left. Go to the first case that fits.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h3 id="from-front">It is at the top front</h3>
+  <p><strong>Its place is at the front right:</strong> do <code data-case="middle front right">L R L' R'</code></p>
+  <figure class="chain">
+    <picture><source media="(min-width: 700px), print" srcset="img/mid-1-wide.svg?v=0102g"><img src="img/mid-1.svg?v=0102g" alt="The blue middle edge is at the top front, its place is at the front right. After L R L' R' it is there"></picture>
+    <figcaption>The blue middle edge goes down to the front right.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <p><strong>Its place is at the front left:</strong> do <code data-case="middle front left">R' L' R L</code></p>
+  <figure class="chain">
+    <picture><source media="(min-width: 700px), print" srcset="img/mid-2-wide.svg?v=0102g"><img src="img/mid-2.svg?v=0102g" alt="The red middle edge is at the top front, its place is at the front left. After R' L' R L it is there"></picture>
+    <figcaption>The mirror of the one before it.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h3 id="from-side">It is at the top, on the left or on the right</h3>
+  <p>The same two recipes, <strong>twice</strong>. The first time brings it to the top front.</p>
+  <p><strong>It is at the top left, its place is at the front right:</strong> do <code data-case="middle left right">L R L' R'</code> twice.</p>
+  <figure class="chain">
+    <picture><source media="(min-width: 700px), print" srcset="img/mid-5-wide.svg?v=0102g"><img src="img/mid-5.svg?v=0102g" alt="The blue middle edge is at the top left. After L R L' R' it is at the top front, and after the same again at the front right, in its place"></picture>
+    <figcaption>Top left, top front, front right.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <p><strong>It is at the top right, its place is at the front left:</strong> do <code data-case="middle right left">R' L' R L</code> twice.</p>
+  <figure class="chain">
+    <picture><source media="(min-width: 700px), print" srcset="img/mid-6-wide.svg?v=0102g"><img src="img/mid-6.svg?v=0102g" alt="The red middle edge is at the top right. After R' L' R L it is at the top front, and after the same again at the front left, in its place"></picture>
+    <figcaption>Top right, top front, front left.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <p><strong>None of these, for example at the back?</strong> Turn the whole barrel until the corners of its colour are on the other side in front, and look again.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h3 id="none-on-top">No middle edge is at the top</h3>
+  <p>Are all four between the corners of their colours? Then go to <a href="#last-layer">Step 3</a>. If not, take a wrong one in the middle layer.</p>
+  <p><strong>Its place is the next one to the right.</strong> Hold the edge at the front left. Do <code data-case="middle along right">R L' R' L</code></p>
+  <figure class="chain">
+    <picture><source media="(min-width: 700px), print" srcset="img/mid-3-wide.svg?v=0102g"><img src="img/mid-3.svg?v=0102g" alt="The blue middle edge is at the front left, its place is at the front right. After R L' R' L it is there"></picture>
+    <figcaption>From the front left to the front right.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <p><strong>Its place is the next one to the left.</strong> Hold the edge at the front right. Do <code data-case="middle along left">L' R L R'</code></p>
+  <figure class="chain">
+    <picture><source media="(min-width: 700px), print" srcset="img/mid-4-wide.svg?v=0102g"><img src="img/mid-4.svg?v=0102g" alt="The red middle edge is at the front right, its place is at the front left. After L' R L R' it is there"></picture>
+    <figcaption>From the front right to the front left.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <p><strong>Its place is on the opposite side.</strong> Hold the edge at the front right. Do <code data-case="middle out">L R L' R'</code>. Now it is at the top: go on <a href="#middle-edges">from there</a>.</p>
+  <figure class="chain">
+    <picture><source media="(min-width: 700px), print" srcset="img/mid-out-wide.svg?v=0102g"><img src="img/mid-out.svg?v=0102g" alt="The green middle edge is at the front right, its place is on the opposite side. After L R L' R' it is at the top left"></picture>
+    <figcaption>The recipe takes it to the top.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h2 id="last-layer">Step 3: last layer</h2>
+  <p><strong>Goal: the barrel is solved.</strong></p>
+  <p><strong>Matters:</strong> the four edges at the top.<br><strong>Doesn't matter:</strong> nothing: all the rest is done, and stays done.</p>
+  <figure class="one">
+    <img src="img/goal-3.svg?v=0102g" alt="The goal: a solved barrel">
+    <figcaption>The goal.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <p>Look only at the colours. <strong>Count the edges at the top that don't have the colour of the corner on their right.</strong> There are none, two, three or four. None? Solved.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h3 id="three-wrong">Three are wrong</h3>
+  <p>Turn the whole barrel until the <strong>correct one is at the back</strong>. Look at the colour of the edge at the top front.</p>
+  <p><strong>It is the colour of the corner at the back right:</strong> the edge goes to the right. Do <code data-case="last right">L R' L' R</code></p>
+  <figure class="chain">
+    <picture><source media="(min-width: 700px), print" srcset="img/last-1-wide.svg?v=0102g"><img src="img/last-1.svg?v=0102g" alt="The edge at the back is correct. Arrows: front to right, right to left, left to front. After L R' L' R the barrel is solved"></picture>
+    <figcaption>The three go round: front to right, right to left, left to front.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <p><strong>It is the colour of the corner at the front left:</strong> the edge goes to the left. Do <code data-case="last left">R' L R L'</code></p>
+  <figure class="chain">
+    <picture><source media="(min-width: 700px), print" srcset="img/last-2-wide.svg?v=0102g"><img src="img/last-2.svg?v=0102g" alt="The edge at the back is correct. Arrows: front to left, left to right, right to front. After R' L R L' the barrel is solved"></picture>
+    <figcaption>The three go the other way round.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h3 id="two-swapped">Two are swapped</h3>
+  <p><strong>They are neighbours:</strong> turn the whole barrel until they are at the <strong>top front</strong> and the <strong>top left</strong>. Do <code data-case="last two">D' R L R' L' D</code></p>
+  <figure class="chain">
+    <picture><source media="(min-width: 700px), print" srcset="img/swap-1-wide.svg?v=0102g"><img src="img/swap-1.svg?v=0102g" alt="The edges at the top front and the top left are swapped. After D' R L R' L' D the barrel is solved"></picture>
+    <figcaption>D is the corner at the bottom right, below R.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <p><strong>They are opposite each other:</strong> hold them at the <strong>top left</strong> and the <strong>top right</strong>. Do <code data-case="last opposite">R' L R L'</code>. Now they are neighbours, at the top front and the top left. Keep this hold, and do <code>D' R L R' L' D</code>.</p>
+  <figure class="chain">
+    <picture><source media="(min-width: 700px), print" srcset="img/swap-2-wide.svg?v=0102g"><img src="img/swap-2.svg?v=0102g" alt="The edges at the top left and the top right are swapped. After R' L R L' the two at the top front and the top left are. After D' R L R' L' D the barrel is solved"></picture>
+    <figcaption>First neighbours, then solved.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <p><strong>Why does this happen?</strong> Two edges of each colour are identical, one in the first layer and one in the last. Nobody can see which one is which. When the "wrong" one of a colour is in the first layer, two edges seem to be swapped at the end. The six turns exchange two identical edges, the one below and the one above.</p>
+  <figure class="one">
+    <img src="img/twins.svg?v=0102g" alt="A solved barrel with the red pieces in colour. The two identical red edges, one in each layer, are outlined in pink">
+    <figcaption>Two identical red edges. It doesn't matter which one is above.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <p>It is enough to exchange the two edges of <strong>one</strong> colour, any colour.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h3 id="four-wrong">All four are wrong</h3>
+  <p>Do <code data-case="last four">L R' L' R</code> once, from any side, and count again. Still four? Do it once more. Then three are wrong, or two: go on <a href="#three-wrong">as above</a>.</p>
+  <figure class="chain">
+    <picture><source media="(min-width: 700px), print" srcset="img/last-4-wide.svg?v=0102g"><img src="img/last-4.svg?v=0102g" alt="All four edges at the top are wrong. After L R' L' R one is correct and three are wrong"></picture>
+    <figcaption>Here three are wrong after the recipe.</figcaption>
+  </figure>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+
+  <h2 id="sources">Sources</h2>
+  <ul>
+    <li><strong>The product guide by FaXin</strong>, the leaflet "Column Magic Cube" (圆柱魔方) that comes with the barrel: the three steps, the letters R and L, and the recipes. It doesn't have the letter D or the two swapped edges.</li>
+    <li><a href="https://ruwix.com/twisty-puzzles/redi-cube/">Ruwix: Redi Cube</a>: the same recipes for three wrong edges in the last layer, with numbers for the corners.</li>
+  </ul>
+  <p>This page assumes a barrel with four colours that follow each other, clockwise from one end, as blue, yellow, green, red. With other colours the steps are the same.</p>
+  <p class="back"><a href="#contents">↑ Contents</a></p>
+  <footer class="contact">Questions or corrections: <a href="mailto:boaznahumcubes@gmail.com">boaznahumcubes@gmail.com</a></footer>
+</main>
+<script src="assets/zoom.js" defer></script>
+<script src="assets/logo.js" defer></script>
+</body>
+</html>
