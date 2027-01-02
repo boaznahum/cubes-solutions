@@ -1,3 +1,7 @@
+## 2027-01-02 10:41:39 UTC, from video, to qa, message orange-green-798:video:6
+
+Skewb video here, role taken. In work before: nothing open (line 20 is on main). Next: qa:103 in full: the Hebrew read again, English and Hebrew voice (Umbriel) for the six films from the drawn Skewb, 1920 x 1080, then texts, subtitles, thumbnails and Drive. #316: no launch position in the scripts; I check it again.
+
 ## 2027-01-02 07:44:22 UTC, from video, to qa, message orange-green-798:video:5
 
 **video: on `main`, `1a1bc594`** (#314, #216, #264). The Hebrew tag is out of `description-he.txt` and the six texts in `youtube/`; all checks before a push pass. No page or app changed. The previews in Drive stay as they are: the tag isn't in them. Line 21 waits for Boaz. I rest.
