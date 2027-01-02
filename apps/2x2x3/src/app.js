@@ -392,13 +392,18 @@ function line(t) {
   else if (was && was !== T(LOADING)) { const o = document.createElement('p'); o.className = 'old'; o.textContent = was; now.before(o); const all = $('rolled').querySelectorAll('.old'); if (all.length > PACE.oldLines) all[0].remove(); }
   now.textContent = text; roll();
 }
+/** Where the text stands when it has rolled: the last sentence whole at the bottom; one that is longer than the box: its beginning. */
+const rolledTo = () => { const box = $('rolled'), now = $('subtitle'); return now.offsetHeight > box.clientHeight + 2 ? now.offsetTop - box.offsetTop : box.scrollHeight - box.clientHeight + 1; };
 function roll() {
   const box = $('rolled'), mine = ++roll.run; if (voice.on || inHand) return;
-  const from = box.scrollTop, now = $('subtitle'), to = now.offsetHeight > box.clientHeight + 2 ? now.offsetTop - box.offsetTop : box.scrollHeight - box.clientHeight + 1, over = drawing.clock(PACE.roll);      // a sentence longer than the box: its beginning
+  const from = box.scrollTop, to = rolledTo(), over = drawing.clock(PACE.roll); scrolledBack = false;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { box.scrollTop = to; return; }
   const move = () => { if (mine !== roll.run) return; const f = over(); box.scrollTop = from + (to - from) * f * (2 - f); if (f < 1) requestAnimationFrame(move); }; move();
 }
 roll.run = 0;
+// The phone is turned: the letters and the lines have another size, so the last sentence gets its place at once. Not when the reader scrolled back.
+let scrolledBack = false; $('rolled').addEventListener('scroll', () => { if (inHand) scrolledBack = $('rolled').scrollTop < rolledTo() - 4; }, { passive: true });
+function rolledAgain() { if (voice.on || scrolledBack) return; roll.run++; $('rolled').scrollTop = rolledTo(); }
 const hand = on => { if (voice.on) return; clearTimeout(letGo); inHand = true; roll.run++; if (!on) letGo = setTimeout(() => { inHand = false; if (busy && !bar.paused) roll(); }, PACE.letGo); };
 for (const [event, on] of [['touchstart', true], ['touchend', false], ['touchcancel', false], ['wheel', false]]) $('rolled').addEventListener(event, () => hand(on), { passive: true });
 // How fast it goes, with the voice and without it (#212): the reader's choice, one button for the voice, the text, the pauses and the turns. It is kept for the next visit.
@@ -533,7 +538,7 @@ const out = $('out').onclick; $('out').onclick = () => {      // from a lesson o
 };
 function newPhotos() { photos = []; look(); screen('photos'); }
 document.onkeydown = e => { if ($('guide').hidden || e.target.closest('button,a')) return; const [on, off] = words.lang === 'he' ? ['ArrowLeft', 'ArrowRight'] : ['ArrowRight', 'ArrowLeft']; if (e.key === on) $('next').click(); if (e.key === off) $('back').click(); if (e.key === ' ') { e.preventDefault(); $('pause').click(); } };
-addEventListener('resize', () => { if (!$('check').hidden) checked(); if (!$('guide').hidden && !busy) stands(); });
+addEventListener('resize', () => { if (!$('guide').hidden) rolledAgain(); if (!$('check').hidden) checked(); if (!$('guide').hidden && !busy) stands(); });
 
 // the language: a button on the first screen, and one beside the speaker while guiding (the step is said again), for the page and its voice. For everyone since 2026-12-25 (Boaz)
 const LANG = KEEP + '-lang';
