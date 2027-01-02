@@ -190,7 +190,7 @@ def outlines(label):
             a, b = b, c; line.append(b); used.add((a, b)); used.add((b, a))
         p = np.array(line, float); closed = line[0] == line[-1]
         p = np.column_stack([(p[:, 1] - 1) / SCALE - HALF, HALF - (p[:, 0] - 1) / SCALE])
-        arcs.append((one, two, simplify(smooth(p, closed), .35 / SCALE)))
+        arcs.append((one, two, simplify(smooth(p, closed), .6 / SCALE)))
     joints = [v for v, e in nxt.items() if len(e) != 2]
     for v in joints + list(nxt):
         for b, one, two in nxt[v]:

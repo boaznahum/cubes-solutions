@@ -14,6 +14,7 @@
   .cheat-card .cyc figure { position: relative; width: calc(100% * var(--w) / var(--row)); }
   .cheat-card .cyc figure::before { content: ""; position: absolute; top: 6%; bottom: 6%; left: calc(-50% * var(--gap) / var(--w)); border-left: 1px solid var(--line); }
   .cheat-card .cyc img { max-width: none; }
+  .cheat-card img.num { max-width: 40%; }
   .cheat-card .cyc:not(.three) figure:nth-child(odd)::before { display: none; }
   @media not print { .cheat-card .cyc.three figure:nth-child(odd)::before { display: none; } }
   /* two columns that pack top to bottom, under a strip with the moves, so the pictures stay big enough to read */
@@ -32,7 +33,6 @@
     .cheat-card .cyc.three figure:nth-child(3n + 1)::before { display: none; }
     .cheat-card .cyc img { margin: 2px auto; }
     .cheat-card img.one { max-width: 42%; }
-    .cheat-card .cyc.small { max-width: 76%; }
   }
 </style>
 </head>
@@ -108,22 +108,16 @@
     <section class="cheat-card">
       <h2>Step 5: corners to places</h2>
       <p><strong>Goal:</strong> each top corner between its three centres (may be turned).</p>
-      <p><code>y</code> so a corner in place is front right. Then <code>U R U' L' U R' U' L</code>. Not all in place? Once more.</p>
-      <div class="cyc small">
-        <figure style="--w:10.0"><img src="img/cheat-cycle-1.svg?v=1228a" alt="Three corners go anticlockwise, front right stays: U R U' L' U R' U' L once"></figure>
-        <figure style="--w:10.0"><img src="img/cheat-cycle-2.svg?v=1228a" alt="Three corners go clockwise, front right stays: the same sequence twice"></figure>
-      </div>
+      <p><code>y</code> so a corner in place is front right. Which corner belongs at the front left? The number where it is now says how many times:</p>
+      <img class="num" src="img/cheat-times-round.svg?v=0102a" alt="The corner that belongs at the front left: there 0, at the back left 1, at the back right 2 times. U R U' L' U R' U' L">
       <p>None in place? Once from any side.</p>
     </section>
 
     <section class="cheat-card">
       <h2>Step 6: turn the corners</h2>
       <p><strong>Goal:</strong> solved.</p>
-      <p>Never turn the whole cube now. <code>U'</code> until a wrong corner is top front right. Yellow right: <code>(R' D' R D) ×2</code> once; yellow front: twice. Repeat, then <code>U</code> to match.</p>
-      <div class="cyc">
-        <figure style="--w:11.4"><img src="img/cheat-twist-1.svg?v=1227a" alt="Top front right corner, yellow on the right. After (R' D' R D) x2, yellow on top"></figure>
-        <figure style="--w:11.4"><img src="img/cheat-twist-2.svg?v=1227a" alt="Corner with yellow in front. After (R' D' R D) x2 twice, yellow on top"></figure>
-      </div>
+      <p>Never turn the whole cube now. <code>U'</code> until a wrong corner is top front right. The number where its yellow is says how many times. Repeat, then <code>U</code> to match.</p>
+      <img class="num" src="img/cheat-times-twist.svg?v=0102a" alt="Yellow on top 0, on the right 1, in front 2 times. (R' D' R D) x2">
       <p>The lower layers look broken between corners: keep going.</p>
     </section>
   </div>

@@ -23,14 +23,14 @@ Fixed on 2 January 2027. **It gets shorter, never longer:** something new that a
    - [x] app: play with the cube (#279), live in 1.53, 2 January; the other cubes wait for his word
    - [x] app: lessons on the page of the guiding (#250), #316: nothing to change
    - [ ] app: the lock and the tick travel with the piece (#276)
-   - [ ] guide: the picture with the numbers (#285)
+   - [x] guide: the picture with the numbers (#285), live 2 January
 5. **Polaris**
    - [x] guide: no step repeats one sequence, so no picture with numbers (#285)
    - [ ] app: the picture after the background, #316
 6. **2x2: finished, 2 January**
    - [x] app: the picture after the background (2.4); #316: nothing to replace
-7. **Bandaged 5x5**
-   - [ ] app: the outlines to the last turn, checked (#280), #316
+7. **Bandaged 5x5: finished, 2 January**
+   - [x] app 3.2: the outlines to the last turn, checked (#280), #316
 8. **Redi Barrel, the new cube** (Boaz, 2 January, 14:47: "Start the cube creator to crate design a new cube [...] Stop only in critical questions [...] if capacity allows start the team"; working name "New cube", role `new-cube-creator`)
    - [x] the plan, `tools/redi-barrel/PLAN.md`, issues, its QA (2 January)
    - [ ] guide, app and videos, by the plan; its team starts when places are free

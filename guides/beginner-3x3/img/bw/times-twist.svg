@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-91 -94 173 190" role="img" aria-label="How many times: yellow on top 0, on the right 1, in front 2. (R' D' R D) x2."><style>text{font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;text-anchor:middle;fill:#000}.l{font-weight:700}.w{fill:#333}</style><rect x="-91" y="-94" width="173" height="190" fill="#fff"/><polygon points="0.0,-90.0 26.0,-75.0 0.0,-60.0 -26.0,-75.0" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="-26.0,-75.0 0.0,-60.0 -26.0,-45.0 -52.0,-60.0" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="-52.0,-60.0 -26.0,-45.0 -52.0,-30.0 -77.9,-45.0" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="26.0,-75.0 52.0,-60.0 26.0,-45.0 0.0,-60.0" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="0.0,-60.0 26.0,-45.0 0.0,-30.0 -26.0,-45.0" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="-26.0,-45.0 0.0,-30.0 -26.0,-15.0 -52.0,-30.0" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="52.0,-60.0 77.9,-45.0 52.0,-30.0 26.0,-45.0" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="26.0,-45.0 52.0,-30.0 26.0,-15.0 0.0,-30.0" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="0.0,-30.0 26.0,-15.0 0.0,0.0 -26.0,-15.0" fill="#f3f3f3" stroke="#8a8a8a" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="0.0,-90.0 77.9,-45.0 0.0,0.0 -77.9,-45.0" fill="none" stroke="#000" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="-77.9,45.0 -52.0,60.0 -52.0,30.0 -77.9,15.0" fill="#e6e6e6" stroke="#8a8a8a" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="-77.9,15.0 -52.0,30.0 -52.0,0.0 -77.9,-15.0" fill="#e6e6e6" stroke="#8a8a8a" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="-77.9,-15.0 -52.0,0.0 -52.0,-30.0 -77.9,-45.0" fill="#e6e6e6" stroke="#8a8a8a" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="-52.0,60.0 -26.0,75.0 -26.0,45.0 -52.0,30.0" fill="#e6e6e6" stroke="#8a8a8a" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="-52.0,30.0 -26.0,45.0 -26.0,15.0 -52.0,0.0" fill="#e6e6e6" stroke="#8a8a8a" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="-52.0,0.0 -26.0,15.0 -26.0,-15.0 -52.0,-30.0" fill="#e6e6e6" stroke="#8a8a8a" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="-26.0,75.0 0.0,90.0 0.0,60.0 -26.0,45.0" fill="#e6e6e6" stroke="#8a8a8a" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="-26.0,45.0 0.0,60.0 0.0,30.0 -26.0,15.0" fill="#e6e6e6" stroke="#8a8a8a" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="-26.0,15.0 0.0,30.0 0.0,0.0 -26.0,-15.0" fill="#e6e6e6" stroke="#8a8a8a" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="-77.9,45.0 0.0,90.0 0.0,0.0 -77.9,-45.0" fill="none" stroke="#000" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="77.9,45.0 77.9,15.0 52.0,30.0 52.0,60.0" fill="#d9d9d9" stroke="#8a8a8a" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="52.0,60.0 52.0,30.0 26.0,45.0 26.0,75.0" fill="#d9d9d9" stroke="#8a8a8a" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="26.0,75.0 26.0,45.0 0.0,60.0 0.0,90.0" fill="#d9d9d9" stroke="#8a8a8a" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="77.9,15.0 77.9,-15.0 52.0,0.0 52.0,30.0" fill="#d9d9d9" stroke="#8a8a8a" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="52.0,30.0 52.0,0.0 26.0,15.0 26.0,45.0" fill="#d9d9d9" stroke="#8a8a8a" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="26.0,45.0 26.0,15.0 0.0,30.0 0.0,60.0" fill="#d9d9d9" stroke="#8a8a8a" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="77.9,-15.0 77.9,-45.0 52.0,-30.0 52.0,0.0" fill="#d9d9d9" stroke="#8a8a8a" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="52.0,0.0 52.0,-30.0 26.0,-15.0 26.0,15.0" fill="#d9d9d9" stroke="#8a8a8a" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="26.0,15.0 26.0,-15.0 0.0,0.0 0.0,30.0" fill="#d9d9d9" stroke="#8a8a8a" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="77.9,45.0 77.9,-45.0 0.0,0.0 0.0,90.0" fill="none" stroke="#000" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="0.0,-28.8 23.9,-15.0 0.0,-1.2 -23.9,-15.0" fill="#fff" stroke="#000" stroke-width="4.5" stroke-linejoin="round"/>
+<polygon points="-24.9,14.4 -1.0,28.2 -1.0,0.6 -24.9,-13.2" fill="#fff" stroke="#000" stroke-width="4.5" stroke-linejoin="round"/>
+<polygon points="24.9,14.4 24.9,-13.2 1.0,0.6 1.0,28.2" fill="#fff" stroke="#000" stroke-width="4.5" stroke-linejoin="round"/>
+<circle cx="0.0" cy="-15.0" r="9.6" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<circle cx="-13.0" cy="7.5" r="9.6" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<circle cx="13.0" cy="7.5" r="9.6" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="-60" y="89" font-size="18" class="w">front</text>
+<text x="0.0" y="-9.0" font-size="17" class="l">0</text>
+<text x="-13.0" y="13.5" font-size="17" class="l">2</text>
+<text x="13.0" y="13.5" font-size="17" class="l">1</text></svg>

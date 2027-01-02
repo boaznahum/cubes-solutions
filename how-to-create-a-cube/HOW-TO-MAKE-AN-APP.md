@@ -35,6 +35,8 @@ Boaz, 2026-12-25: one common page "with all features", instructions, "issues his
 | Bandaged 3x3 app | [`bandaged-3x3-tiles`](../apps/bandaged-3x3-tiles/) | `bandaged-3x3-tiles` | Bandaged 3x3 app | Bandaged 3x3 QA |
 | 2x2x3 app | [`2x2x3`](../apps/2x2x3/) | `2x2x3` | 2x2x3 app | 2x2x3 QA |
 
+Only begun: Redi Barrel app. (It gets its row here, and its column in `CAPABILITIES.md`, when its folder has all files; then this line goes.)
+
 The names are those of 2026-12-26. Boaz renames sessions, and a name can have two or three spaces in a row: take the exact title and the id from `list_sessions` each time.
 
 ## Shared code, "cube infra"
