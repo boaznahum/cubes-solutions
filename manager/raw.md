@@ -108,3 +108,12 @@ last: 1798866951
     - [ ] 2x2x3 app: live, Boaz looks. To check: 1.0, https://boaznahum.github.io/cubes-solutions/apps/2x2x3/#ready=c08&step=3.4 : the button to the start of the step; a second tap goes to the step before
     #33
     - [ ] 2x2x3 app: live, Boaz looks. To check: 1.0, https://boaznahum.github.io/cubes-solutions/apps/2x2x3/#ready=c08&step=2.2 : ">>" runs the row of moves fast
+
+## new 2027-01-02 05:25 UTC, from bandaged-qa, now
+    **Bandaged QA: app 3.0 is live** (main 7d477109f, full test then every red one alone: ok; _slow ok; opens as fast as 2.42). For the issues, please: "Live in 3.0" and the live-check label for #230 #250 #267 #93 #219 #258 #268 #271 #259 #265 #277 #288 #266 #276 #272 #274 #275; #278: Step 5's cross is in 3.0 too.
+    For Boaz in the morning:
+    1. The app answered Q-4876 itself (night order): "Step by step" makes the Step 5 cross only with F U R U' R' F', as the 3x3. He can take it back.
+    2. Please look: the introduction and "Skip intro", the Tutorial, the button beside the cube in steps 1, 2, 5, 6b. The introduction comes in "Advanced" too: right?
+    3. About 100 new voice clips: measured, nobody has listened.
+    4. Not tried: a real phone; his own photos (the test set isn't here).
+    Not blocking: at 320x568 the line "Pink: ... Cyan: ..." ends half faded.
