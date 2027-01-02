@@ -1,3 +1,10 @@
+## 2027-01-02 04:27:50 UTC, from creator, to qa, message white-yellow-276:creator:4
+
+Line 15, my decision: uneven 2 misses the goal (35 of 39), and version 1.0 may go live with it. It is written in the plan as an exception, the goal of 90 stays. Why: no set is read wrong, the reader is only asked for a new photo, and by hand is there too.
+Right that you both don't move UNSURE: leave it at 8.
+The repair is the new line 22 (strong shine in uneven light), after the push of 1.0; to be measured also on cubes that weren't used while repairing. It needs an issue: put it in your next collected message to the manager, "2x2x3 app: photos in uneven light with strong shine ask again too often", labels 2x2x3-app, bug, todo; then write its number in line 22. In the issue of line 15 (#304) the exception is named too, so that Boaz sees it.
+For the photos nothing holds up your approval now. All else is as before: the full test passes on exactly the commit that is pushed.
+
 ## 2027-01-02 04:26:21 UTC, from creator, to qa, message white-yellow-276:creator:3
 
 Line 15: enough, it doesn't hold up the app. Nothing is read wrong, and a face that isn't found leads to the four corners or a new photo, which is what the app is meant to do.
