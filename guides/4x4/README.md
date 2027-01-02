@@ -1,0 +1,69 @@
+# 4x4 Cube: Beginner's Method (Reduction)
+
+Page: https://boaznahum.github.io/cubes-solutions/guides/4x4/ (not live yet: it waits for [`big-cubes`](../big-cubes/), whose steps it links to)
+
+The plan, with the source of every sequence and what it was compared with: [`tools/4x4/PLAN.md`](../../tools/4x4/PLAN.md).
+
+| File | What it is |
+| --- | --- |
+| `index.html` | the page, written by hand |
+| `model.py` | what every sequence of the page does, in `CHECKS`. The cube itself is the one of `guides/big-cubes/model.py`. `python3 model.py` (under a second); it fails too when the page has a sequence that isn't in `CHECKS` |
+
+Tools in `tools/4x4/`:
+
+- `solve_test.py [COUNT] [SEED]`: 2,000 cubes with centres and pairs done, solved by the text of the page and of the 3x3 guide, with colours only (8 seconds).
+- `qa_model.py` (the QA's own engine, on the QA's branch until the page is live).
+
+## Sources
+
+- The method and both special cases: Boaz's [cubesolve](https://github.com/boaznahum/cubesolve) at `fe71fab2`, only read. A short: `EdgeSliceParity.py`, lines 139 to 156 (there from the left side, `l'`). A long: lines 158 to 182. B: `CornerSwapParity.py`, lines 89 to 116.
+- The last `U2` of B: [Ruwix, big cubes](https://ruwix.com/twisty-puzzles/big-cubes-nxnxn-solution/).
+- Centres and pairs: the guide `big-cubes`. The 3x3 part: the guide [`beginner-3x3`](../beginner-3x3/), linked, never written again.
+
+## What was decided, and why
+
+- **A has the short sequence** `(r' U2) ×4 r'` as the main one; the long one that keeps everything is only under "Advanced", in the guide and in the app (Boaz, 2 January 2027).
+- **"Parity"** stands once at each special case, for those who search for it. The text says "one pair is flipped" and "two corners to swap".
+- **After B only the side colours of the cross and the corners are done again,** not the whole 3x3 part as in cubesolve.
+- **The last `U2` of B** is not needed by a reader who goes on with step 4b, because that step turns `U` anyway. It is there because with it only the two pairs move: it also solves two swapped pairs at once.
+- **Two long sequences that solve B at once are not on the page,** because each needs its own case and has no pattern (`CornerSwapParity.py`; `model.py` uses them to make the cubes for its test):
+  - two diagonal corners: `Rw2 f2 U2 Fw2 U' Rw2 U2 Fw2 U Fw2 R2 U2 F2 Rw2 U` (lines 286 to 330)
+  - two corners side by side: `z r2 U2 R' U2 R' U2 R x U2 Rw2 U2 B2 L U2 L' U2 Rw2 U2 z' y'` (lines 334 to 393)
+
+What `solve_test.py` prints, turns on average from "centres and pairs done" to solved, 500 cubes each (the yellow cross with the two sequences of "Advanced"; turns of the whole cube not counted):
+
+| | no case | only A | only B | A and B |
+| --- | --- | --- | --- | --- |
+| short sequence for A | 153 | 268 | 190 | 306 |
+| long sequence for A | 153 | 165 | 190 | 203 |
+
+A never came a second time on the same cube, and B neither.
+
+## Assumptions
+
+- The colours of the site: yellow opposite white, blue opposite green, red opposite orange; yellow up and blue in front, red is on the right. Boaz's cube is the same.
+- Not tried on the real cube yet.
+
+## The pictures, before they are drawn
+
+Realistic, with the cube of `big-cubes`, from the front and right, "Figure N" under each. Grey: doesn't matter. On a phone one below the other.
+
+| Where | Picture |
+| --- | --- |
+| Top of the page | photo of Boaz's solved cube (5029: red, blue, yellow), background removed |
+| The pieces | one cube, three times: the centre pieces, the edge pairs, the corners in colour, the rest grey |
+| Notation | `r` beside `R`, and `Uw`: the turning layers in colour, with an arrow |
+| The story | the goals in a row: mixed, centres, pairs, solved |
+| Step 1, centres | goal: all six centres, the rest grey, with the hidden faces beside the cube so that the order of all six colours is seen |
+| | a row: before → after `l' F2 l` |
+| | the commutator: the three pieces with arrows, before → after |
+| Step 2, pairs | goal: centres and pairs, corners grey |
+| | slice, flip, slice back: the two pieces at front left and front right, one picture after each part (`d`, `R F' U R' F`, `d'`) |
+| Step 3 | a 4x4 beside a 3x3 in the same state: a pair is one edge, four centre pieces are one centre |
+| Case A, how to see it | the top from above: one yellow pair up, and three. Beside them what a 3x3 shows: none, two in an L, two in a line, four |
+| Case A, short | before: the pair at the top front, outlined → after: the four open pairs outlined, with the hidden faces at the back and the bottom. Between them one picture after each `r' U2` |
+| Case A, long | before → after: only that pair has turned over |
+| Case B, how to see it | the top from above with the sides folded out: two corners in their places, side by side and diagonal, arrows on the two to swap. Beside them a 3x3: one in its place |
+| Case B | before → after: the top front and the top back pair, arrows both ways, the back as a hidden face. One picture after each of the 7 turns |
+| | then: the cross with its side colours to do again, and below it everything done |
+| Cheat sheets | one each for: a row, the commutator, the pair sequence, A, B, and the six steps of the 3x3 |
