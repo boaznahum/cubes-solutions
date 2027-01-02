@@ -18,6 +18,6 @@ export function change(parts, rules, from, at, hand, way) {
   if (left[left.length - 1].way === way) return { parts: left, go: null };                     // back to the way of these moves: as if nothing was tapped
   const i = begins(left, steps, at), next = steps.findIndex((s, k) => k > at && s.round !== steps[at].round), now = steps[at].end || same(steps[i].cube);
   const cut = steps[at].end ? at : now ? i : next < 0 ? steps.length - 1 : next, s = steps[cut], before = left.filter((p, k) => !k || p.cut < cut);
-  const part = s.stage === 'start' ? first(s.cube.colours, way, cut) : { colours: s.cube.colours, way, open: { stage: s.stage, intro: !!s.intro, done: s.count || 0 }, cut };
+  const part = s.stage === 'start' ? first(s.cube.colours, way, cut) : { colours: s.cube.colours, way, open: { stage: s.stage, intro: !!s.intro, done: s.stage === 'next' ? s.count || 0 : 0 }, cut };
   return { go: now && !steps[at].done ? cut : null, parts: [...(s.stage === 'start' ? left.filter(p => p.cut < cut) : before), part] };
 }

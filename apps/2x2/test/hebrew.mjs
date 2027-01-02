@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import { HE, he, shown, spoken } from '../src/he.js';
 import { T, page } from '../src/words.js';
-import { sentences } from '../build/voice_list.mjs';
+import { all } from '../build/voice_list.mjs';      // the guiding and the lessons
 import { readPage } from '../src/page.js';
 import { STAGES, script } from '../src/guide.js';
 import { CELLS, Cube, SOLVED } from '../src/cube.js';
@@ -14,7 +14,6 @@ const file = f => fs.readFileSync(new URL(f, import.meta.url), 'utf8'), { cases 
 /** English left over: any Latin letter that is no move and no L of a shape. */
 const left = t => t.replace(/[\u2066\u2069]/g, '').replace(/JPG|PNG|GitHub|2x2/g, '').replace(/(?<![A-Za-z])[UDFBRLxyz]['2]?(?![A-Za-z0-9])/g, '').match(/[A-Za-z]+/);
 const see = (what, t) => { n[what] = (n[what] || 0) + 1; const h = T(t); if (h === t && /[A-Za-z]{2}/.test(t) || left(h) || /undefined|null|NaN/.test(h)) bad.add(`${what}: ${t} -> ${h}`); };
-const all = sentences(cases);
 for (const t of all) {
   see('sentence', t); const h = he(t); if (!h) { bad.add('no Hebrew: ' + t); continue; }
   const points = /[\u05b0-\u05bc\u05c1\u05c2]/, said = spoken(h);
