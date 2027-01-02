@@ -10,7 +10,7 @@ server.listen(0, async () => {
     const c = document.querySelector('canvas'), d = new Drawing(c), turns = []; let b = scramble(), ended = true, same = true; d.rate = 40;
     for (const a of solve(b, RECIPES)) { const m = `${a.hold} ${a.moves}`; ended = await d.play(b, m, [{ at: 'UF', colour: 'orange' }]) && ended; b = b.copy().turn(m); same = same && d.last[0].key === b.key; turns.push(m); }
     d.show(new Barrel()); const w = c.clientWidth, h = c.clientHeight, taps = [[.5, .4], [.35, .6], [.5, .75], [.01, .01]].map(([x, y]) => d.pieceAt(w * x, h * y)?.piece ?? null);
-    d.rate = 1; const late = d.play(b, '1'); d.stop(); return { ended, same, solved: b.solved(), taps, stopped: await late === false, things: turns.length };
+    d.rate = 1; const late = d.play(b, 'R'); d.stop(); return { ended, same, solved: b.solved(), taps, stopped: await late === false, things: turns.length };
   });
   await browser.close(); server.close(); console.log(JSON.stringify(r)); assert.deepEqual(faults, []); assert.deepEqual({ ...r, things: 0 }, { ended: true, same: true, solved: true, taps: ['UF', 'FL', 'DF', null], stopped: true, things: 0 }); console.log('ok  the drawing plays a whole solution');
 });

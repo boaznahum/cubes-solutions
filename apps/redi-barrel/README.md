@@ -4,10 +4,10 @@ The app of the guide [`guides/redi-barrel`](../../guides/redi-barrel/). The plan
 
 | File | What it does |
 | --- | --- |
-| `src/barrel.js` | the barrel: 20 pieces, the turns, what a reader sees of a place (shape, colour, where the flat end looks). The same as the guide's `model.py` |
+| `src/barrel.js` | the barrel: 20 pieces, the turns, what a reader sees of a place (shape, colour, where the flat side of a corner looks). The same as the guide's `model.py` |
 | `src/engine.js` | **the solution**: the guide's three steps and nothing else, with only what a reader sees |
 | `src/page.js`, `src/recipe.js` | the recipes, read from the guide's page (`data-case`); the numbers of its words, so that a change is seen |
-| `cubes.json`, `src/bank.js` | the ten ready barrels (made by `build/bank.mjs`), and Scramble |
+| `cubes.json`, `src/bank.js` | the twelve ready barrels (made by `build/bank.mjs`), and Scramble |
 | `src/legal.js` | what the reader enters for each place (shape, colour, where the flat side looks) -> the barrel, or the reason why there is no such one |
 | `src/guide.js` | the solution as pages: what is said, turned and marked on each one |
 | `index.html`, `src/app.js` | the page, its looks, and all its buttons |
@@ -26,7 +26,7 @@ The app of the guide [`guides/redi-barrel`](../../guides/redi-barrel/). The plan
 | --- | --- |
 | `python3 test/qa.py [live]` | **all of it**, the shared tests too, four at a time |
 | `python3 test/stress.py [HOWMANY]` | the same answers as the guide's solver in Python on 2,000 scrambles: each place seen the same, each turn, case and hold |
-| `python3 test/stress.py broken` | twelve engines with a fault in them: each one is found |
+| `python3 test/stress.py broken` | sixteen engines with a fault in them: each one is found |
 | `node build/bank.mjs check` | the ready barrels are solved and use every case; 500 scrambles are solved |
 | `node test/legal.mjs` | 1,500 barrels are found again from what one sees of them, in all 8 ways to hold them, also half entered; spoiled ones are refused with the reason |
 | `node test/script.mjs` | every page of 610 solutions: it follows the one before, and its sentences are true. `show [SEED]` prints one solution |
