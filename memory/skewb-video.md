@@ -1,4 +1,4 @@
-Saved 2027-01-02 11:09 UTC, commit 6888e44d2
+Saved 2027-01-02 11:10 UTC, commit ab46ec03d
 
 **WHERE IT STANDS (2 January 2027): #315, plan line 21, is done, approved by `skewb-qa` and on `main`: 6888e44d2. Six films, both voices, drawn Skewb, 1920 x 1080. Nothing open; Boaz listens and uploads. When he pastes a YouTube link: tools/published.py, commit 3ad0db80b.
 
@@ -14,3 +14,6 @@ Saved 2027-01-02 11:09 UTC, commit 6888e44d2
 - The spoken clips are only in the container (~/.cache/bandaged-video): in a new one a changed sentence means that all are spoken again, unless the cache is there.
 - A film is drawn in one to two minutes, all five in about six.
 - Never a letter in a spoken sentence; letters only in the row under the Skewb.
+
+**Issues, 2 January 2027:** #315 done, on main, films in Drive; open until Boaz has listened and uploaded. #216 (logo) and #264 (address, links in the descriptions): done for the Skewb videos. Only Boaz closes them.
+**Shut down in order on 2 January 2027.** The container has nothing that matters, only the spoken clips (see Lessons).
