@@ -1,0 +1,95 @@
+# Part 3: step 2, slowly. Edit, then run:  python3 make.py part3-step2.txt --check
+# The same solve as the story's (solve.txt, lines 2a, over, 2b). It has every case: one pair, no pair, four pairs.
+# All commands: README.md
+
+speed 1.1
+
+title Step 2: the corners in order
+colour step1
+show solve_step1
+text Step 2, slowly. White is on top.|We begin with this layer, the first one.
+wait 1
+text Goal: on each side, the two top stickers in one colour.|Everything below them doesn't matter yet.
+goal 2a 5
+picture off
+
+title What is a pair?
+during shadows left back
+text The left side and the back, which we can't see,|float beside the cube.
+wait 1
+text Two top stickers beside each other on one side,|in one colour: that is a pair.
+cyan UFL:L UBL:L
+wait 1.5
+text In front there are two colours.|So there is no pair here.
+outline UFL:F UFR:F
+wait 1.5
+text Look at all four sides and count the pairs.|There are four, one or none.
+wait 1
+text Here there is one.
+cyan UFL:L UBL:L
+wait 1
+
+title One pair
+text Turn the whole cube until the pair is on the left.|Here it is there already.
+cyan UFL:L UBL:L
+wait 1
+picture pair-a 1
+text The guide's picture: the two corners on the right|must change places.
+wait 1.5
+picture off
+text This is the first sequence to learn.|Watch the pair, and the two corners on the right.
+cyan UFL:L UBL:L
+arrow UFR:U UBR:U
+outline UFR UBR
+wait 1
+do R2 U R2 U' R2 F2 U' F2 U F2
+text Now every side has a pair.
+cyan UFL:L UBL:L UFL:F UFR:F UFR:R UBR:R UBR:B UBL:B
+wait 1
+text The layer has also made a quarter turn.|The pair from the left is at the back now.
+cyan UBL:B UBR:B
+wait 1.5
+same solve_step2a
+text Four pairs: the first layer is done.
+wait 1
+shadows off
+
+title Turn the cube over
+text Turn the whole cube over. Yellow comes to the top,|and the first layer goes to the bottom.
+do z2
+text Goal: the same for the last layer, the yellow one.|The middle layer still doesn't matter.
+goal 2b 5
+picture off
+
+title No pair
+shadows left back
+text Count the pairs again.|The colours are different on every side: no pair.
+outline UFL:L UBL:L UFL:F UFR:F UFR:R UBR:R UBR:B UBL:B
+wait 1.5
+text Do the same sequence, from any side.
+wait 0.5
+do R2 U R2 U' R2 F2 U' F2 U F2
+text Count again. Now there is one pair, in front.
+cyan UFL:F UFR:F
+wait 1
+
+title One pair again
+text You know this case. Turn the whole cube|until the pair is on the left.
+cyan UFL:F UFR:F
+do y
+text And the same sequence once more.
+cyan UFL:L UBL:L
+arrow UFR:U UBR:U
+outline UFR UBR
+wait 1
+do R2 U R2 U' R2 F2 U' F2 U F2
+text Four pairs on top,|and the first layer, at the bottom, is as it was.
+wait 1.5
+same solve_step2b
+shadows off
+
+title Step 2 is done
+text The two layers needn't match yet.|That is the beginning of step 3.
+wait 1
+text Next, step 3: the middle layer.
+wait 5

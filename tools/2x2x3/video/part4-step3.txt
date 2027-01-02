@@ -1,0 +1,130 @@
+# Part 4: step 3, slowly. Edit, then run:  python3 make.py part4-step3.txt --check
+# The same solve as the story's (solve.txt, line 3): one piece fits, then two across. Then two more cubes, those of the guide's
+# pictures: two side by side, and none. All commands: README.md
+
+speed 1.1
+
+title Step 3: the middle layer
+colour step2b
+show solve_step2b
+text Step 3, slowly.|All corners are in order.
+wait 1
+text Goal: the whole cube solved.|Now the four middle pieces matter too.
+goal 3 5
+picture off
+
+title The last layer above the first one
+text First look only at the corners.|On each side, the colour on top must be the one at the bottom.
+outline UFL:F UFR:F DFL:F DFR:F
+wait 1.5
+text Turn the top until they match.|Yours can need two or three turns.
+do U'
+text Blue above blue, red above red.|Now all eight corners are right.
+outline UFL:F UFR:F DFL:F DFR:F UFR:R UBR:R DFR:R DBR:R
+wait 1
+
+title Does a piece fit?
+during shadows left back
+text Now the middle pieces.|The left side and the back float beside the cube.
+wait 1
+text A piece fits when both its colours are those|of the corners above and below it.
+outline FR
+wait 1.5
+text Here it is red in front, between blue and blue.|It doesn't fit.
+outline FR:F UFR:F DFR:F
+wait 1.5
+ticks on
+text No piece fits here. So turn the middle layer,|and stop as soon as one fits.
+do E
+text A tick: this piece fits, with both colours.
+outline BR
+wait 1.5
+text But the one in front, on the right, doesn't fit.|Blue is right, orange isn't. One right colour is not enough.
+outline FR
+wait 2
+text Now count the pieces that fit.|Here there is one.
+wait 1
+
+title One fits
+text Turn the whole cube until it is at the back left.
+do y'
+picture one 1
+text The guide's picture: the piece at the back left stays.|The two on the right change places.
+wait 1.5
+picture off
+text This is the second sequence:|R2 U2, three times.
+arrow FR:R BR:R
+wait 1
+text On the way the cube looks broken. That is expected:|go on to the end, and the corners are back.
+arrow FR:R BR:R
+do R2 U2 R2 U2 R2 U2
+text Count again. Now two fit,|across from each other.
+outline BL FR
+wait 1.5
+
+title Two fit, across from each other
+text Hold them at the back left and the front right.|Here they are there already.
+outline BL FR
+wait 1
+picture across 1
+text The guide's picture: the other two|must change places.
+wait 1.5
+picture off
+text F2 brings them together on the right. Then the same sequence.|And F2 again brings everything back.
+do F2 R2 U2 R2 U2 R2 U2 F2
+text All four fit. The cube is solved!
+wait 2
+same solve_step3
+text Your cube can come to two more cases.
+wait 1
+
+title Two fit, side by side
+show picture side 1
+text Another cube. Two pieces fit, side by side.|Hold the cube so that they are on the left.
+outline FL BL
+wait 1.5
+text The wrong two are on the right.|They change places with the same sequence.
+marks side 1
+wait 1
+do R2 U2 R2 U2 R2 U2
+text Solved.
+wait 1.5
+
+title None fits
+show picture nothing 1
+text Another cube. No piece fits.|Turn the middle layer, and look each time.
+wait 1
+do E E E E
+text That was once all the way round.|No piece fits in any position.
+wait 1
+text Then do the sequence, from any side.
+marks nothing 1
+wait 1
+do R2 U2 R2 U2 R2 U2
+text Now turn the middle layer again,|until a piece fits. That always works now.
+do E
+text Count: one fits. You know this case.|It can also be two.
+outline BL
+wait 1.5
+text Three never fit alone: when three are right,|the fourth is too.
+wait 1
+
+title A piece that looks flipped
+show picture fit-turned 1
+text One more thing. This is the right piece,|but its two colours are swapped.
+outline FR
+wait 1.5
+text The cube is not broken. The piece doesn't fit, that is all.|The same steps bring it home.
+outline FR
+wait 1.5
+
+title Solved
+ticks off
+shadows off
+show solve_step3
+text This is our cube again, and it is solved:|three steps, and two sequences.
+wait 1
+text The written guide has every picture,|and two shorter ways, for later.
+wait 1
+text Thank you for watching, and have fun!
+wait 5

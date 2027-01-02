@@ -26,7 +26,7 @@ const serve = (q, r) => {
       try { await p.waitForFunction(() => !document.getElementById('guide').hidden, null, { timeout: 20000 }); await p.waitForTimeout(1500); } catch { bad.push(`${l.href} opens no page`); await c.close(); continue; }
       await p.screenshot({ path: path.join(out, `app-${String(l.i).padStart(2, '0')}.png`) });
       const text = await p.evaluate(() => document.getElementById('guide').innerText.replace(/\s+/g, ' ').slice(0, 160));
-      const way = () => p.getAttribute('[data-way][aria-pressed=true]', 'data-way'), asked = /way=advanced/.test(l.href) ? 'advanced' : 'beginner';
+      const way = async () => { const w = await p.getAttribute('[data-way][aria-pressed=true]', 'data-way'); return { learn: 'beginner', quick: 'advanced' }[w] || w; }, asked = /way=advanced/.test(l.href) ? 'advanced' : 'beginner';
       if (await way() !== asked) bad.push(`${l.text}: opens in ${await way()}, not in ${asked}`);
       await p.evaluate(() => document.getElementById('choose').click()); await p.waitForSelector('#list button');      // the reader's next cube, from the list
       await p.evaluate(() => document.querySelector('#list button').click()); await p.waitForFunction(() => !document.getElementById('guide').hidden); await p.waitForTimeout(300);
