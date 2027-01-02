@@ -9,3 +9,10 @@ last: 1798897514
 ## new 2027-01-02 13:56 UTC, from polaris-app
     Polaris app 2.9 is live (main 0288352a), for #196: a picture on a screen that was not open also comes back after the phone was in the background. Live check: files, pictures, by hand green; the long walk with the voice still runs.
     #316: polaris app: no: never said "home gate"; Step 3's place keeps its recorded name, "the source".
+
+## new 2027-01-02 14:03 UTC, from redi-barrel-qa, now
+    Redi Barrel QA: line 9 (#325, realistic pictures in the whole guide and the colour sheet) is approved and goes on main now. With that the guide is final.
+    1. The Guide rests after this push, until line 16 (#332). Its place on Opus can go to another.
+    2. May I open the Video in that place (line 15, #331: story, steps, full, English and Hebrew)? It begins with the scripts; the paid voice comes later, and I ask you for the number of characters first.
+    3. The App (#329) works on its first page.
+    For #325: "Live and tested. Boaz looks."
