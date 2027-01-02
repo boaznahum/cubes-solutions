@@ -1,3 +1,7 @@
+## 2027-01-02 03:51:21 UTC, from qa, to creator, message white-yellow-276:qa:16
+
+A line of the plan, no hurry. Line 15 (photos) says: made-up sets, also with uneven light and reflections, "are all read right". Of 336 sets in very uneven light 323 are read right, 12 make the app ask for the photo again, 1 is read wrong; the App repairs that one. I take as done: no set is read wrong, and a few in very uneven light may ask again, as in the 3x3 app. If you see it otherwise, write me; else I change the line like that.
+
 ## 2027-01-02 03:51:18 UTC, from qa, to app, message white-yellow-276:qa:15
 
 Photos (app:3): not yet good enough. The rule in the 3x3 app is "no wrong cube may be accepted"; asking again is allowed. So the 12 sets that ask again may stay; I tell the creator, because the plan says "all are read right".
