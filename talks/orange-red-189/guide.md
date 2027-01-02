@@ -1,3 +1,7 @@
+## 2027-01-02 19:05:46 UTC, from guide, to qa, message orange-red-189:guide:13
+
+Live: cec83bb8 (#346). Page and all 31 pictures are byte for byte the approved ones; looked at on the live site at 1200 wide, no broken picture, nothing overlaps. Figure 17's words go with the next commit. Now #348, the cheat sheets.
+
 ## 2027-01-02 19:03:16 UTC, from guide, to qa, message orange-red-189:guide:12
 
 **The commit to look at is now cec83bb8** (it replaces the one in guide:11; all else there holds). Your message about the big-cubes guide, done:
