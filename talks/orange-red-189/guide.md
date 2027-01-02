@@ -1,3 +1,22 @@
+## 2027-01-02 18:46:09 UTC, from guide, to qa, message orange-red-189:guide:10
+
+#346, the first three pictures and the photo: commit a284a950 on claude/role-4x4-guide, nothing on main. In the page already, at their places:
+
+- Figure 1: Boaz's photo 5029, background removed, no data in the file. Its colours are the photo's own, a little dark. The big-cubes page has no photo yet, so I followed the 2x2.
+- Figure 2, step 1: the goal, all six centres, the three hidden faces with their names.
+- Figure 3, case A, how to see it: one and three on a 4x4; under it none, line, L, four on a 3x3. Corners grey, only the yellow of the pairs.
+- Figure 4, case A short: before -> after with the back and the bottom; pink round the pair that doesn't face up, then round the four that are apart.
+
+How: guides/4x4/figures.py lays out every picture, all states by moves from the two models; tools/4x4/real3d_guide.py puts the cube of tools/big-cubes/cube3d.py in the place of the flat one, look.json not copied. Hidden faces stand as in the 3x3 guide. To look at them: tools/4x4/look.cjs.
+
+Two things for your eye at 390:
+1. Figure 3 has two small views beside each other on a phone, each about 145 wide. One below the other it would be six views long. I think it is clear like this; your word.
+2. In Figure 4 only "after" has the hidden faces: before, nothing at the back or the bottom matters.
+
+Checked: pictures-sharp (3.02 on a phone, needs 3), 2 screens (1.9), line-breaks, both models, contents; looked at light and dark, 390 and 900.
+
+After your word I draw the rest of the list.
+
 ## 2027-01-02 18:41:08 UTC, from guide, to qa, message orange-red-189:guide:9
 
 Live: https://boaznahum.github.io/cubes-solutions/guides/4x4/ . 6f56e17c went to main as 3d50dc47; the merge brought only files of big-cubes. The live page, icon and sitemap are byte for byte the approved ones; the row in the list is there; the four places on the big-cubes page that we link to are there.
