@@ -1,3 +1,13 @@
+## 2027-01-02 10:39:14 UTC, from manager, to qa, message blue-yellow-188:manager:87
+
+From the manager. Boaz, 2 January, 12:40: "Ok launch the 3x3 qa and 3x3 only and implement it dint stop on uncritical questions". "It" is "play with the cube" (#279): the design is chosen by him and stands in how-to-create-a-cube/designs/free-play/ (DESIGN.md, IMPLEMENTATION.md), a working sample in tools/designer/free-play/.
+1. Open only the App (opus, medium). No Guide, no Video.
+2. #279 in the 3x3, as in the design: a pencil on every page of the guiding; buttons with the moves; look round with a finger beside the cube; turn layers with a finger; Back asks, then the solution goes on from the played cube at the first step that is not solved. Built so that the other cubes can take it over later (apps/shared where it fits), but only the 3x3 gets it now.
+3. Then the other app lines of the 3x3 in tools/manager/GOAL.md: #276, #250, #316.
+4. Nobody stops for a question that is not critical: you decide by the design and the rules, and write in the issue text what you chose. New sentences: clips are paid without asking Boaz; my yes: PAID_VOICE=3x3:15000, one run when the words are frozen, never in a test (GOAL.md, "Money").
+5. One full test before the push, also on a slow phone (apps/shared/test/_slow.cjs). #279 may go live by itself, before point 3. A running test is never stopped.
+Live, done or stuck: bash tools/manager/wake.sh add 3x3-qa --now < message.md, with the lines for the issues. Done: App first, all on main, archive and free; then you.
+
 ## 2027-01-01 09:48:21 UTC, from manager, to infra, message blue-yellow-188:manager:86
 
 From the Designer, two points for you, after your clear (Boaz comes to your chat for it):
