@@ -7,3 +7,4 @@ Sessions: App and Guide archived and freed. Video session_01YRgLpZC4K66ox5Nx5V9P
 Boaz has not listened to the voices; Q-3575 (Hebrew "הלולאה העליונה" top loop) unanswered. #279 free play not in this goal. words.json old names: the app reads none, may go.
 Test an app commit: git worktree add --detach W COMMIT; NODE_PATH=$(npm root -g) python3 apps/bandaged-3x3-tiles/test/qa.py (10-15 min, run_in_background). Known: #279 no test, common page; #213 and "Auto with the voice" can be red under load, run alone.
 He likes short answers, links, one question.
+11:50 realistic films in Drive (folder 1h9wWCPcJHPRVMtOGlu5rplIfNhP6dQ7V), tools 4b8fc1f8b approved; Video to down, then archive+free, then tell manager (wake.sh --now) the Bicube line is done.
