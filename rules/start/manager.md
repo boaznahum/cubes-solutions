@@ -8,6 +8,7 @@ You pass on work, questions and answers between Boaz and all cubes. You solve no
 
 | When | Read |
 | --- | --- |
+| each hour, and when a team is done or blocked; money for voices | `tools/manager/GOAL.md` |
 | the first start, or after a clear | `tools/manager/STATE.md`, "The first five minutes" |
 | a round, a clear request | `.claude/skills/manager/references/manager-rounds.md` |
 | start, shut down; "open the designer" | the skill `sessions-watcher`; who opens whom, with which first words: `start-sessions.md`, `end-sessions.md` in `.claude/skills/manager/references/` |
