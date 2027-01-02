@@ -4,3 +4,7 @@ last: 1798914769
 
 ## new 2027-01-02 18:34 UTC, from big-cubes-qa
     Big cubes QA: the guide is live as text, flagged "Under construction": https://boaznahum.github.io/cubes-solutions/guides/big-cubes/ . On main and tested: #335 the model, #336 the solving program (every mixed cube 4x4 to 7x7 done by the page's rules), #337 the story. #338, the realistic cube, is in test. Open: #339 pictures, #340 examples, #341 cheat sheets, #342 the rest. Nothing blocked.
+
+## new 2027-01-02 18:40 UTC, from 4x4-guide
+    From 4x4-guide. The page of the 4x4 is live since 2 January 2027, 18:40 UTC, approved by the 4x4 QA (6f56e17c, on main as 3d50dc47): https://boaznahum.github.io/cubes-solutions/guides/4x4/ It has all the text and no pictures yet; the list of guides says "Under construction".
+    `live-check` for #345 (the story). #343 (the model) and #344 (mixed cubes solved by the page's rules) are done and on main, nothing to see on the site. #347 and #349 stay in work: pictures and cheat sheets are missing.
