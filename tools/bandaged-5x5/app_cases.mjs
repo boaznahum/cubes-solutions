@@ -8,14 +8,14 @@ import { asked } from '../../apps/shared/link.js'; import { pageOf } from '../..
 const file = f => fs.readFileSync(new URL('../../' + f, import.meta.url), 'utf8'), html = file('guides/bandaged-5x5/index.html'), bank = JSON.parse(file('apps/bandaged-5x5-step2/cubes.json'));
 const open = t => t.replaceAll('&amp;', '&').replaceAll('&#x27;', "'").replace(/([RULDFB])w('|2|)/g, (_, l, n) => `${l.toLowerCase()}${n} ${l}${n}`).split(/\s+/).filter(Boolean).join(' ');      // Fw' = f' F'
 const TWIST = "Rw' Dw' Rw Dw Rw' Dw' Rw Dw";
-const WANT = { 'The cross': ['1.cross', ''], 'The corners': ['1.corners', ''], 'Second layer, to the right': ['5.middle', "Uw Rw Uw' Rw' Uw' Fw' Uw Fw"], 'Second layer, to the left': ['5.middle', "Uw' Lw' Uw Lw Uw Fw Uw' Fw'"], 'The cross, a line': ['5.cross', "Fw Rw Uw Rw' Uw' Fw'"],
-  'The side colours': ['5.sides', "Rw Uw Rw' Uw Rw Uw2 Rw' Uw"], 'The corners to their places': ['5.places', "Uw Rw Uw' Lw' Uw Rw' Uw' Lw"], 'A corner, once': ['5.twist', TWIST], 'A corner, twice': ['5.twist', `${TWIST} ${TWIST}`] };      // no ready cube has the cross's dot or L with that sequence
+const WANT = { 'The cross': ['1.cross', ''], 'The corners': ['1.corners', ''], 'Second layer, to the right': ['5.middle', "Uw Rw Uw' Rw' Uw' Fw' Uw Fw"], 'Second layer, to the left': ['5.middle', "Uw' Lw' Uw Lw Uw Fw Uw' Fw'"], 'The cross, a line': ['5.cross', "Fw Rw Uw Rw' Uw' Fw'"], 'The cross, a dot or an L': ['5.cross', "Fw Uw Rw Uw' Rw' Fw'"],
+  'The side colours': ['5.sides', "Rw Uw Rw' Uw Rw Uw2 Rw' Uw"], 'The corners to their places': ['5.places', "Uw Rw Uw' Lw' Uw Rw' Uw' Lw"], 'A corner, once': ['5.twist', TWIST], 'A corner, twice': ['5.twist', `${TWIST} ${TWIST}`] };      // (the line: only Advanced has the guide's moves for it)
 const bad = [], had = new Set(); let n = 0;
 /** These turns, after turns that only bring the piece (y, U, Uw), and maybe one more of them at the end. */
 const fits = (turns, want) => { const t = open(turns), w = open(want), i = t.indexOf(w), side = /^((y|U|u)[2']? ?)*$/; return i >= 0 && side.test(t.slice(0, i)) && side.test(t.slice(i + w.length).trim()); };
 for (const m of html.matchAll(/apps\/bandaged-5x5-step2\/(#ready=[^"]*)">▶ ([^<]*), in the app</g)) {
   const link = asked(m[1].replaceAll('&amp;', '&')), cube = bank.find(c => c.id === link.ready), words = m[2], say = t => bad.push(`${m[1]} "${words}": ${t}`); n++; if (!cube) { say('no such cube'); continue; }
-  const steps = pages(cube); if (link.step && pageOf(steps, link.step) < 0) { say('no such part'); continue; }
+  const steps = pages(cube, link.way); if (link.step && pageOf(steps, link.step) < 0) { say('no such part'); continue; }
   const num = /^Case (\d+)$/.exec(words);
   if (num) { const at = link.step ? pageOf(steps, link.step) : 0, first = steps.slice(at).find(s => s.place?.number)?.place.number, sec = html.slice(0, m.index).match(/id="step2-p(\d+)"/g).pop(); if (first !== +num[1] || sec !== `id="step2-p${num[1]}"`) say(`shows case ${first}, under ${sec}`); had.add(words); continue; }
   const its = part(steps, link.step), turns = its.flatMap(s => s.turn || []).join(' '), ids = [...new Set(its.map(s => s.place?.id).filter(i => i && i !== 'set'))];
