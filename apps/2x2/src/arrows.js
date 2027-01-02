@@ -20,8 +20,8 @@ const PLANE = Object.fromEntries([['UDy', 0, 2, -1], ['RLx', 2, 1, -1], ['FBz', 
 /** How far a turn goes in its plane. */
 export const sweep = move => PLANE[move[0]].sign * quarters(move) * Math.PI / 2;
 /** Along the layer that turns, from a piece to where it goes: a round on a face that is seen, or along its row, as far as that is seen. y, x: the whole cube: the face that is wanted comes to the front (y) or to the top (x, z). */
-function layer(move, from) {
-  const { a, b, axis, layer: at, seen } = PLANE[move[0]], by = sweep(move), way = Math.sign(by), put = (t, r) => { const p = []; p[a] = r * Math.cos(t); p[b] = r * Math.sin(t); p[axis] = at; return p; };
+function layer(move, from, times = 1) {
+  const { a, b, axis, layer: at, seen } = PLANE[move[0]], by = sweep(move) * times, way = Math.sign(by), put = (t, r) => { const p = []; p[a] = r * Math.cos(t); p[b] = r * Math.sin(t); p[axis] = at; return p; };
   const c = from ? [0, 1, 2].map(i => [...from].reduce((s, f) => s + (N[f]?.[i] ?? 0), 0)) : null, goal = c ? Math.atan2(c[b], c[a]) + by : Math.PI / 2, end = Math.atan2(Math.sin(goal), Math.cos(goal)), start = end - by;
   if (seen) return row(f => put(start + way * .06 + (by - way * .12) * f, .72));
   const trim = c ? .23 : 0, first = way < 0 ? Math.min(start - trim, Math.PI * .76) : Math.max(start + trim, -Math.PI * .26), last = end - way * trim;      // (behind the edge of the cube nothing is seen)
@@ -29,11 +29,19 @@ function layer(move, from) {
 }
 /** The whole cube turns (#260): the axis out of the side that is seen, and a ring round it. */
 export const ring = move => whole([0, 1, 2].map(i => (i === 'xyz'.indexOf(move[0]) ? HALF : 0)), Math.sign(quarters(move)));
-/** What an algorithm does -> what is drawn: ['round', a, b, c]: each to the next, on the top; ['swap', a, b]: these two change places (two heads); ['layer', move, from]: the piece at `from` goes round with its layer; ['layer', move]: the whole cube turns; ['roll', at, face]: this side comes up. */
+/** From p to q, pulled to c on the way. */
+const curve = (p, c, q) => row(t => p.map((v, i) => v * (1 - t) ** 2 + 2 * c[i] * t * (1 - t) + q[i] * t * t));
+/** The corner at the bottom front right goes up to its place, white from this face to the top: beside the edge of the cube. */
+const rise = face => { const i = face === 'R' ? 0 : 2, put = (x, y) => { const p = [.5, y, .5]; p[i] = x; return p; }; return curve(put(1.12, -.5), put(1.45, 1.25), put(.5, 1.12)); };
+/** What an algorithm does -> what is drawn: ['round', a, b, c]: each to the next, on the top; ['swap', a, b]: these two change places (two heads); ['layer', move, from, times]: the piece at `from` goes round with its layer, so many times; ['layer', move]: the whole cube turns; ['roll', at, face]: this side comes up;
+ *  ['rise', face]: the corner goes up to its place, this side comes to the top; ['tip']: it stays at the bottom, and its lower side comes to the right; ['down', a, b]: a corner goes from a down to b, along the front (#265). */
 const KIND = {
   round: (...l) => l.map((a, i) => ({ pts: bow(a, l[(i + 1) % l.length], 'U', -.12, .1) })),
   swap: (a, b) => [{ pts: bow(a, b, 'U', 0, a[1] === b[1] || a[2] === b[2] ? -.14 : .03), both: true }],
-  layer: (move, from) => ('xyz'.includes(move[0]) ? ring(move) : [{ pts: layer(move, from) }]),
+  layer: (move, from, times) => ('xyz'.includes(move[0]) ? ring(move) : [{ pts: layer(move, from, times) }]),
+  rise: face => [{ pts: rise(face) }],
+  tip: () => [{ pts: curve([.55, -1.12, .55], [1.25, -1.25, .5], [1.12, -.25, .5]) }],
+  down: (a, b) => [{ pts: bow(a, b, 'F', -.12, .1) }],
   roll: (at, face) => [{ pts: roll(at, face) }],
 };
 export const drawn = list => list.flatMap(([kind, ...a]) => KIND[kind](...a));
