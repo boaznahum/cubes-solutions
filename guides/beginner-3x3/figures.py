@@ -99,10 +99,9 @@ def tile(p, n, up=0.0, inset=0.05):
 
 
 def sticker_colour(st, p, n, show):
-    c = M.col(st, p, n)
-    if show is None or show(st, p):
-        return HEX[c]
-    return HEX["grey"]
+    """show may also give the name of a colour: then every side of the piece has it."""
+    c, v = M.col(st, p, n), show is None or show(st, p)
+    return HEX[v if isinstance(v, str) else c if v else "grey"]
 
 
 HIDDEN = {"left": (-1, 0, 0), "back": (0, 0, -1), "bottom": (0, -1, 0)}
@@ -374,15 +373,15 @@ def beside(f, x, y, label):
     f.arrow(x - 26, y, x + 26)
 
 
-def case_fig(name, label, cases, show, view="cube", w=560, h=285, s=28, track_fn=None, front=False):
+def case_fig(name, label, cases, show, view="cube", w=560, h=285, s=28, track_fn=None, front=False, cheat=True):
     """cases: list of (title, sub, before_state, seq). Before -> seq -> after, side by side.
-    front: write "front" under the front face of the first cube."""
+    front: write "front" under the front face of the first cube. cheat: also a copy for the sheet."""
     n = len(cases)
     if n > 1:                    # one picture per case, so they stack on a phone
         for i, case in enumerate(cases):
             big = 36 if view == "cube" else 38      # one case per picture: room for bigger cubes
             case_fig(name.replace(".svg", f"-{i+1}.svg"), f"{label} ({case[0]})", [case], show,
-                     view=view, w=w, h=h, s=big, track_fn=track_fn, front=front)
+                     view=view, w=w, h=h, s=big, track_fn=track_fn, front=front, cheat=cheat)
         stale = os.path.join(OUT, name)
         if os.path.exists(stale):
             os.remove(stale)
@@ -422,7 +421,7 @@ def case_fig(name, label, cases, show, view="cube", w=560, h=285, s=28, track_fn
                 swap_arrow(f, st0, st1, x - col * 0.25 - 1.5 * s, 110, s)
             beside(f, x, 118 + 1.5 * s, label)
     f.save(name)
-    if n == 1:
+    if n == 1 and cheat:
         cheat_fig("cheat-" + name, f.label, cases[0], show, view, track_fn)
 
 
@@ -834,13 +833,7 @@ def fig_corner_cycle():
         top(f, dict(M.SOLVED), x0, 90, s, show=no_corners)
         corner_arrows(f, seq, x0, 90, s)
         f.text(x, 312, label, 16, True, mono=True)
-        f.save(f"cycle-{i+1}.svg")
-        g = Fig(300, 256, f.label)          # cheat sheet copy: tighter, bigger text
-        g.text(150, 24, f"{title}: {times.split()[-1]}", 20, True)
-        top(g, dict(M.SOLVED), 150 - 1.5 * 46, 46, 46, show=no_corners)
-        corner_arrows(g, seq, 150 - 1.5 * 46, 46, 46)
-        g.text(150, 248, label, 23 if i == 0 else 18, True, mono=True)
-        g.save(f"cheat-cycle-{i+1}.svg")
+        f.save(f"cycle-{i+1}.svg")             # the sheet has times-round in their place
     if os.path.exists(os.path.join(OUT, "cycle.svg")):
         os.remove(os.path.join(OUT, "cycle.svg"))
 
@@ -855,7 +848,60 @@ def fig_twist():
              "Yellow on the front: twice. Only that corner changes in the top layer", [
                  ("yellow on the right", "do it once", st1, M.TWIST, "(R' D' R D) ×2"),
                  ("yellow on the front", "do it twice", st2, M.TWIST + " " + M.TWIST, "(R' D' R D) ×2, twice")],
-             show, view="cube", s=28, track_fn=lambda st: (M.pos("UFR"),), front=True)
+             show, view="cube", s=28, track_fn=lambda st: (M.pos("UFR"),), front=True, cheat=False)      # the sheet has times-twist in their place
+
+
+CYAN = "#19c8f5"                          # the numbers' pictures (#285): the home of the piece; its other places are pink, as in the 2x2
+
+
+def number(f, x, y, r, k):
+    f.p.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" fill="#fff" stroke="#1f1f1c" stroke-width="1.5"/>'
+               f'<text x="{x:.1f}" y="{y + .54 * r:.1f}" font-size="{1.52 * r:.0f}" font-weight="700" fill="#1f1f1c" text-anchor="middle">{k}</text>')
+
+
+def fig_times():
+    """One picture with a number at each place: how many times to do the sequence when the piece is there (#285). 0 is its home."""
+    n = M.times_round()
+    label = (f"Seen from above, front at the bottom. How many times to do {M.CYCLE}, for the corner that belongs at the front left. It is there: "
+             f"{n['UFL']}. At the back left: {n['UBL']}. At the back right: {n['UBR']}. The front right corner has a tick: it is in its place")
+    for name, w, h, y, c in (("times-round.svg", 450, 326, 78, 50), ("cheat-times-round.svg", 300, 268, 52, 50)):
+        cheat = name.startswith("cheat")
+        f, x = Fig(w, h, label), w / 2 - 1.5 * c
+        f.text(w / 2, 26 if cheat else 30, "front left: where is its corner?", 18, True)
+        if not cheat:
+            f.text(w / 2, 50, "the number: how many times", 13, cls="muted")
+        top(f, dict(M.SOLVED), x, y, c, show=lambda st, p: not (M.kind(p) == "corner" and p[1] == 1))
+        mid = lambda k: (x + (M.pos(k)[0] + 1.5) * c, y + (M.pos(k)[2] + 1.5) * c)
+        for k, i in n.items():
+            cx, cy = mid(k)
+            for col, t in (("#1f1f1c", 8), (CYAN if i == 0 else PINK, 4.5)):
+                f.p.append(f'<rect x="{cx - .5 * c + 3:.1f}" y="{cy - .5 * c + 3:.1f}" width="{c - 6}" height="{c - 6}" rx="5" fill="none" stroke="{col}" stroke-width="{t}"/>')
+            number(f, cx, cy, .29 * c, i)
+        cx, cy = mid("UFR")
+        for col, t in (("#fff", 11), ("#1c8a3c", 6)):
+            f.p.append(f'<path d="M{cx - .22 * c:.1f},{cy + .02 * c:.1f} L{cx - .05 * c:.1f},{cy + .19 * c:.1f} L{cx + .25 * c:.1f},{cy - .19 * c:.1f}" '
+                       f'fill="none" stroke="{col}" stroke-width="{t}" stroke-linecap="round" stroke-linejoin="round"/>')
+        f.text(w / 2, h - (6 if cheat else 14), M.CYCLE, 23 if cheat else 20, True, mono=True)
+        f.save(name)
+    n, p = M.times_twist(), M.pos("UFR")
+    label = f"How many times to do (R' D' R D) x2, for the corner at the top front right. Yellow on top: {n['U']}. On the right: {n['R']}. In front: {n['F']}"
+    for name, s in (("times-twist.svg", 46), ("cheat-times-twist.svg", 46)):
+        cheat = name.startswith("cheat")
+        y = (38 if cheat else 62) + 3 * s
+        f, x = Fig(360, round(y + 3 * s + 42), label), 180
+        f.text(x, 26, "where is its yellow?", 21 if cheat else 18, True)
+        if not cheat:
+            f.text(x, 47, "the number: how many times", 14, cls="muted")
+        cube(f, M.SOLVED, x, y, s, show=lambda st, q: "yellow" if q == p else False)
+        sides = sorted(n.items(), key=lambda t: -t[1])
+        for k, i in sides:                                      # the home last: its outline lies on top
+            for col, t in (("#1f1f1c", 8), (CYAN if i == 0 else PINK, 4.5)):
+                f.p.append(f'<polygon points="{pts(tile(p, M.NORMAL[k], 0, .04), x, y, s)}" fill="none" stroke="{col}" stroke-width="{t}" stroke-linejoin="round"/>')
+        for k, i in sides:
+            number(f, *proj([p[j] + .5 * M.NORMAL[k][j] for j in range(3)], x, y, s), .29 * s, i)
+        f.text(x - 1.5 * s * C30 - 20, y + 1.5 * s * 1.75, "front", 17 if cheat else 13, cls="muted")
+        f.text(x, f.h - 10, "(R' D' R D) ×2", 23 if cheat else 20, True, mono=True)
+        f.save(name)
 
 
 def fig_twist_mess():
@@ -924,5 +970,6 @@ if __name__ == "__main__":
     fig_cross_sides()
     fig_corner_cycle()
     fig_twist()
+    fig_times()
     fig_twist_mess()
     fig_icon()
