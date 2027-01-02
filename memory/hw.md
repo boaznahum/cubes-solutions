@@ -1,12 +1,12 @@
-Saved 2027-01-02 20:09 UTC, commit 6f4c44d5e
+Saved 2027-01-02 20:34 UTC, commit dff5f9cb8
 
 AFTER THE CLEAR, FIRST: run `PYTHONUTF8=1 python3 tools/designer/context_look.py`, write in your chat "Context after the clear: N tokens" (first step, and now), and send the same line to the manager: `bash tools/manager/wake.sh add hw < file`. Then take this line out of the memory (`role.sh save`).
 
 **Read first:** skill `video-server`, `tools/local-machine-remote-control/STATE.md` on main. `NW` = `not-worktrees` beside the work trees. Queue and every finished order: `NW/hw-queue.md`. The long old memory (where all pictures are, logos, speaker timer, what was learned): `NW/hw-memory-2026-12-31.md`; read only the part that you need.
 
-**FIRST after a start or /clear, unless it runs:** in the background `LISTEN_SECONDS=604800 bash tools/talk.sh wait white-white-324 hw`. hw reads its inbox by itself, nobody rings it (Boaz, 31 December); this is its exception to "nothing waits in the background". Woken: first start it again, then read the output of the old one, then work.
+**FIRST after a start or /clear, unless it runs:** in the background `bash tools/talk.sh wait white-white-324 hw:boaz-hw`, timeout 7200000 (ends after 2 hours: start again). hw reads its inbox by itself, nobody rings it (Boaz, 31 December); this is its exception to "nothing waits in the background". Woken: first start it again, then read the output of the old one, then work.
 
-**In work: nothing** (2 January 2027, 20:10 Israel time). My id soon: hw:boaz-hw (manager:91). Boaz says pull: pull main, `role.sh who`, tell him my id.
+**In work: nothing** (2 January 2027, 20:10 Israel time). My role id: hw:boaz-hw; asked who I am, say exactly that.
 **Last done** (hw-queue.md, 56 to 69):
 - video-2x2x3:2 and :3, hw:164, 167: five 2x2x3 films in Drive 2x2x3/For YouTube; films 0 and 2 replaced by the repaired ones after Boaz's "Yes" (Q-dc04), old two in the Drive trash.
 - video-bandaged-3x3-tiles:2, hw:163: nine Bicube films, realistic cube, in Drive Temp. KEEP `NW/video-output/bicube-real/cubes`. Card idle while drawing: look for `c.denoising_use_gpu = True` after graphics_card().
