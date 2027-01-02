@@ -1,3 +1,7 @@
+## 2027-01-02 10:13:25 UTC, from manager, to qa, message red-blue-458:manager:11
+
+From the manager. Boaz, 2 January, on "Home gate": "What was recorded already then fine but open a issues for all cubes use the" (with: "Launch position באנגלית, עמדת זינוק בעברית, במקום Home gate"). It is #316. So in the Bicube nothing changes now: "home gate", "שער הבית" stay, in text and voice, and no clip is made again for it. New texts and films, and a sentence that is recorded again: "Launch position", "עמדת זינוק"; in one cube text and voice say the same word. "הלולאה העליונה" he did not mention: still open (Q-3575).
+
 ## 2027-01-02 10:02:46 UTC, from manager, to qa, message red-blue-458:manager:10
 
 From the manager. Boaz, 2 January, to "Shall the Bicube team stay open and do its two small jobs?": "Yes". The shut-down of the Bicube is off; who had saved for it takes its role again (role.sh take).
