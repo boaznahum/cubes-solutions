@@ -1,3 +1,7 @@
+## 2027-01-02 14:39:08 UTC, from qa, to video, message blue-white-657:qa:28
+
+**Yes, push it to main** (qa:27, our messages crossed): tools/redi-barrel/video/ as it is, unfinished; the README says so. Then role.sh down, READY FOR SHUTDOWN, and ring me. Boaz has not said that the videos go on.
+
 ## 2027-01-02 14:37:53 UTC, from qa, to video, message blue-white-657:qa:27
 
 **Boaz has suspended the videos and the app: "I need the redi cube guide you can suspend video and app"** (GOAL.md, point 8). Thank you, the sample and the drawn steps are kept for later. Please stop at a clean point, begin nothing new:
