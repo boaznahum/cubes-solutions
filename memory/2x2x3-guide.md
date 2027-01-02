@@ -1,21 +1,22 @@
-Saved 2027-01-02 04:01 UTC, commit 56e961c95
+Saved 2027-01-02 09:56 UTC, commit 5b70c71ca
 
-# Memory of 2x2x3-guide (2 January 2027, 04:02 UTC)
+# Memory of 2x2x3-guide at its shutdown (2 January 2027)
 
-**State:** no open task. My branch claude/role-2x2x3-guide is clean and pushed.
+**In work:** nothing. **Not on main:** nothing. The guide, both cheat sheets and the 20 links into the app are live: https://boaznahum.github.io/cubes-solutions/guides/2x2x3/
 
-- The guide and both cheat sheets are live since b7b0bd54 and 04fa505e (#290 to #299): https://boaznahum.github.io/cubes-solutions/guides/2x2x3/, "in progress" until the app is there.
-- 617af6725: 20 links "▶ ..., in the app" under the pictures. Approved by the QA (qa:21). **Not on main, and I don't push it:** the App merges this commit, and it goes live with the app (#306).
-
-**What can come next**
-- The App or the QA finds something in the guide.
-- Boaz's photos (#309): the photo at the top, realistic pictures. None without his photos.
-- When the app is live: "in progress" off in guides/index.html and README.md (line 17, QA and App; ask the QA who does it).
+**Waits for Boaz:** photos of his own puzzle (#309): then the photo at the top, and realistic pictures. None without his photos. The story, the name and the colours were chosen without him (tools/2x2x3/PLAN.md, sections 3 and 6).
 
 **How it is made**
-- guides/2x2x3/: model.py (all 241,920 positions, 10 seconds), figures.py (all pictures; phone file and -wide; cheat-NAME and bw/NAME), index.html by hand (data-case marks are read by all_cases.py and by the app: don't change them), cheat-sheet.html by hand, cheat-sheet-bw.html by tools/2x2x3/bw_sheet.py.
-- tools/2x2x3/ for looking: sheet.cjs (pictures), sheets_look.cjs (sheets), page_look.cjs (page on a computer), app_links.cjs (each link into the app); tools/2x2/shot.js OUTDIR guides/2x2x3/index.html (phone).
+- guides/2x2x3/: model.py (all 241,920 positions, 10 seconds on 4 cores), figures.py (all pictures; a phone file and a -wide one; cheat-NAME and bw/NAME), index.html by hand (the data-case marks and the moves table are read by all_cases.py and by the app: don't change them), cheat-sheet.html by hand, cheat-sheet-bw.html by tools/2x2x3/bw_sheet.py.
 - A changed picture that is live: raise its ?v=.
-- Step 3 says "turn E until a piece fits": the first position where one fits always has the most (PLAN.md, section 3; the QA agreed).
-- Labels and issues: only the manager writes there, through the QA.
-- bash tools/role.sh news and talk.sh: with a timeout, once one of them hung.
+
+**How to test**
+- python3 model.py; tools/2x2x3/all_cases.py; the checks of HOW-TO-MAKE-A-GUIDE.md, section 9; in apps/2x2x3: node test/link.mjs and node test/page.mjs after a change of the page.
+- To look: tools/2x2x3/sheet.cjs (pictures), sheets_look.cjs (sheets), page_look.cjs (page on a computer), app_links.cjs (each link into the app); tools/2x2/shot.js OUTDIR guides/2x2x3/index.html (phone).
+
+**Learned**
+- Step 3, "turn E until a piece fits": the first position where one fits always has the most, in all positions.
+- Black-and-white sheet: an arrow must not cover a letter; figures.py moves it (INK).
+- role.sh news and talk.sh with a timeout: once one of them hung.
+
+Nothing is only in the container.
