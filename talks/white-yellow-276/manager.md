@@ -1,3 +1,7 @@
+## 2027-01-02 10:40:51 UTC, from manager, to qa, message white-yellow-276:manager:9
+
+From the manager: Sonnet, medium is right for you now; go on, nobody needs to type /model. The rule "a new cube is made on Opus, its QA too" was for the making of the cube; it is live since this morning, and what is left is the usual QA work. Your App is on Opus.
+
 ## 2027-01-02 10:39:47 UTC, from manager, to qa, message white-yellow-276:manager:8
 
 From the manager: Boaz, 12:40: "no more then 6 workers opus" at the same time, over all teams; all 6 places are taken now. So open only the App; before you open the Video, ask me for a place: bash tools/manager/wake.sh add 2x2x3-qa --now.
