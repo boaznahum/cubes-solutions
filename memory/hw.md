@@ -1,4 +1,4 @@
-Saved 2027-01-02 18:05 UTC, commit 86ad3dafd
+Saved 2027-01-02 20:09 UTC, commit 6f4c44d5e
 
 AFTER THE CLEAR, FIRST: run `PYTHONUTF8=1 python3 tools/designer/context_look.py`, write in your chat "Context after the clear: N tokens" (first step, and now), and send the same line to the manager: `bash tools/manager/wake.sh add hw < file`. Then take this line out of the memory (`role.sh save`).
 
@@ -6,7 +6,7 @@ AFTER THE CLEAR, FIRST: run `PYTHONUTF8=1 python3 tools/designer/context_look.py
 
 **FIRST after a start or /clear, unless it runs:** in the background `LISTEN_SECONDS=604800 bash tools/talk.sh wait white-white-324 hw`. hw reads its inbox by itself, nobody rings it (Boaz, 31 December); this is its exception to "nothing waits in the background". Woken: first start it again, then read the output of the old one, then work.
 
-**In work: nothing** (2 January 2027, 20:10 Israel time). No open question to Boaz.
+**In work: nothing** (2 January 2027, 20:10 Israel time). My id soon: hw:boaz-hw (manager:91). Boaz says pull: pull main, `role.sh who`, tell him my id.
 **Last done** (hw-queue.md, 56 to 69):
 - video-2x2x3:2 and :3, hw:164, 167: five 2x2x3 films in Drive 2x2x3/For YouTube; films 0 and 2 replaced by the repaired ones after Boaz's "Yes" (Q-dc04), old two in the Drive trash.
 - video-bandaged-3x3-tiles:2, hw:163: nine Bicube films, realistic cube, in Drive Temp. KEEP `NW/video-output/bicube-real/cubes`. Card idle while drawing: look for `c.denoising_use_gpu = True` after graphics_card().
