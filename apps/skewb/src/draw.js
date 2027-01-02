@@ -7,6 +7,7 @@ import { CELLS, PLACE, PLACES, SPIN, inTurn, movedTo, placeOf, spec, spun, squar
 import { EYE, floating, onPicture, scene, solid } from './render.js';
 import { NAMED, place } from './view.js';
 import { faceOf, ridden } from './signs.js';
+import { CLICK_AT } from '../../shared/click.js';
 import { badge } from '../../shared/signs.js';
 import { arrow } from '../../shared/arrow.js';
 import { solid as body } from '../../shared/solid.js';
@@ -30,6 +31,7 @@ export class Drawing extends Moving {
   room = 1;                                                           // a small picture: so much larger than the puzzle, for arrows that stand out from it (the list of moves)
   /** The guiding (view.js, #258): the picture fills its room, and only these hidden faces are drawn. free(): the boxes of the buttons on it. null: all three, in the shape of the picture. */
   faces = null; free = () => [];
+  sound = null;                                                       // only the big Skewb of the guiding has one (app.js)
   signs = []; signed = true;                                          // the signs on the pieces (signs.js, #266), and whether the reader wants them (#272)
   /** Other faces from now on: the Skewb grows or shrinks to its new size, those faces go and these come, softly (#271). True at the end; hurried(): the reader doesn't wait, so it is there at once.
    *  A phone must not draw it all anew sixty times a second: it is drawn once, in its larger size, and these pictures are then only made smaller and paler. */
@@ -127,10 +129,13 @@ export class Drawing extends Moving {
     let c = cube.copy();
     for (const [i, m] of moves.entries()) {
       const more = () => i < moves.length - 1 || follows();
-      const move = spec(m), next = c.copy().turn(m), then = carried(marks, m), over = this.clock(m === 'y2' ? PACE.halfTurn : whole(m) ? PACE.wholeTurn : PACE.turn);
+      const move = spec(m), next = c.copy().turn(m), then = carried(marks, m), ms = m === 'y2' ? PACE.halfTurn : whole(m) ? PACE.wholeTurn : PACE.turn, over = this.clock(ms);
+      let sound = whole(m) ? null : this.sound;                          // a click for each turn of a half, none when the whole Skewb is turned (#274)
+      sound?.slide(ms / this.rate);
       while (true) {
         const f = over();
-        if (run !== this.run) return false;
+        if (run !== this.run) { sound?.stop(); return false; }
+        if (sound && f >= CLICK_AT) { sound.click(this.rate >= PACE.fast); sound = null; }      // the half looks closed before f is 1
         this.show(c, marks.map(x => (goes(x, m) ? x : { ...x, still: true, leaves: inTurn(move, placeOf(squares(x.at)[0])) })), { move, name: m, f: f * f * (3 - 2 * f), part: f, next, then, more });
         if (f === 1) break;
         await this.next();

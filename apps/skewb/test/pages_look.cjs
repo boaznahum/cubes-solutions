@@ -4,7 +4,7 @@ const { chromium } = require('playwright'), path = require('path'), { serve } = 
 (async () => {
   const s = await serve(path.join(__dirname, '../../..')), b = await chromium.launch(), p = await (await b.newContext({ viewport: { width: W, height: H } })).newPage(); p.on('pageerror', e => console.log('WRONG', e.message));
   await p.route('**/src/app.js*', async r => { const a = await r.fetch(); await r.fulfill({ response: a, body: await a.text() + '\nwindow.app = { drawing, halt, inside, marksAt, steps: () => steps, to: (i, n) => { at = i; halt(n, n !== null); } };' }); });
-  await p.goto(`http://localhost:${s.address().port}/apps/skewb/#ready=${ID}`); await p.waitForFunction(() => window.app?.steps().length > 1); if (he) await p.click('#lang');
+  await p.goto(`http://localhost:${s.address().port}/apps/skewb/#ready=${ID}`); await p.waitForFunction(() => window.app?.steps().length > 1); if (he) await p.evaluate(() => document.getElementById('lang').click());
   if (rest.includes('list')) console.log((await p.evaluate(() => app.steps().map((x, i) => `${i + 1} ${x.stage}: ${x.title}${x.sum ? ` (${x.sum})` : ''} [${x.turn.join(' ')}]`))).join('\n'));
   const shots = []; for (const a of rest.filter(a => /^\d+(\.\d+)*a?$/.test(a))) {
     await p.evaluate(async a => {
