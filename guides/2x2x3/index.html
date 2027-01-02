@@ -12,6 +12,8 @@
 .chain img { max-width: 430px; margin: 0 auto; }
 @media (min-width: 700px), print { .numbered .chain img { max-width: 100%; } }
 @media (max-width: 350px) { main.whole-moves code { font-size: .76rem; } }  /* a very narrow phone: the long sequences stay on one line */
+.inapp { display: block; } .inapp a { display: inline-block; padding: 10px 16px 10px 0; }  /* the links from a case into the app; high enough for a finger */
+@media print { .inapp, .inapp-note { display: none; } }
 </style>
 <script defer src="../../apps/shared/app-versions.js"></script>
 </head>
@@ -23,7 +25,7 @@
   <p class="lead">The 2x2x3 is a tower: two by two, and three layers high. It has 8 corners and 4 middle pieces, and no centres. You solve it in three steps, with two short sequences to learn. Everything you need is on this page.</p>
   <p class="ask">Comments, fixes or ideas to make this better? Write to me: <a href="mailto:boaznahumcubes@gmail.com">boaznahumcubes@gmail.com</a></p>
 
-  <p id="app" class="note"><strong><a href="../../apps/2x2x3/">Your own cube, step by step: open the app</a></strong> <small class="app-version" data-app="2x2x3"></small><br>Add six photos of your cube, enter its colours by hand, or choose a ready one. The app follows the three steps below, one move at a time, with pictures. The photos stay on your phone.</p>
+  <p id="app" class="note"><strong><a href="../../apps/2x2x3/">Your own cube, step by step: open the app</a></strong> <small class="app-version" data-app="2x2x3"></small><br>Add six photos of your cube, enter its colours by hand, or choose a ready one. The app follows the three steps below, one move at a time, with pictures. The photos stay on your phone.<span class="inapp-note"><br>The links with ▶ under the pictures open the app too, with another cube at the same case.</span></p>
   <nav class="toc-box" id="contents" aria-labelledby="contents-title">
   <h2 id="contents-title">Contents</h2>
   <ol class="toc">
@@ -124,7 +126,7 @@
   <p>Turn the whole cube over, <code data-case="1 over">z2</code>. Now three or four are on top.</p>
   <figure class="chain">
     <picture><source media="(min-width: 700px), print" srcset="img/over-wide.svg?v=0102a"><img src="img/over.svg?v=0102a" alt="One white on top and three at the bottom. After z2 three are on top"></picture>
-    <figcaption>One white on top means three at the bottom. So turn the cube over.</figcaption>
+    <figcaption>One white on top means three at the bottom. So turn the cube over. <span class="inapp"><a href="../../apps/2x2x3/#ready=c10&amp;step=1.1">▶ One white on top, in the app</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
@@ -133,13 +135,13 @@
   <p><strong>Side by side at the bottom too:</strong> turn <code>D</code> until they are <strong>on the right</strong>. Then <code data-case="1 side/side">R2</code>. All four are on top.</p>
   <figure class="chain">
     <picture><source media="(min-width: 700px), print" srcset="img/two-1-wide.svg?v=0102a"><img src="img/two-1.svg?v=0102a" alt="Whites on the left of the top; at the bottom two side by side in front. After D they are on the right. Arrows show them going up. After R2 all four whites are on top"></picture>
-    <figcaption>The two whites of the bottom, outlined in pink, go up to the places outlined in cyan.</figcaption>
+    <figcaption>The two whites of the bottom, outlined in pink, go up to the places outlined in cyan. <span class="inapp"><a href="../../apps/2x2x3/#ready=c09&amp;step=1.2">▶ Side by side, below too, in the app</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <p><strong>Across from each other at the bottom:</strong> do <code data-case="1 side/across">R2</code>. Now three are on top: go to <a href="#three">three whites</a>.</p>
   <figure class="chain">
     <picture><source media="(min-width: 700px), print" srcset="img/two-2-wide.svg?v=0102a"><img src="img/two-2.svg?v=0102a" alt="Whites on the left of the top; at the bottom two across from each other. After R2 one of them, outlined in pink, is on top: three whites"></picture>
-    <figcaption>One white is on the right of the bottom, whichever way the bottom is turned. It goes up.</figcaption>
+    <figcaption>One white is on the right of the bottom, whichever way the bottom is turned. It goes up. <span class="inapp"><a href="../../apps/2x2x3/#ready=c08&amp;step=1.1">▶ Side by side, below across, in the app</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
@@ -148,13 +150,13 @@
   <p><strong>Side by side at the bottom:</strong> turn <code>D</code> until they are <strong>on the right</strong>. Then <code data-case="1 across/side">R2</code>. Now three are on top: go to <a href="#three">three whites</a>.</p>
   <figure class="chain">
     <picture><source media="(min-width: 700px), print" srcset="img/two-3-wide.svg?v=0102a"><img src="img/two-3.svg?v=0102a" alt="Whites across from each other on top; at the bottom two side by side in front. After D they are on the right. After R2 three whites are on top"></picture>
-    <figcaption>Two whites go up and one goes down: three.</figcaption>
+    <figcaption>Two whites go up and one goes down: three. <span class="inapp"><a href="../../apps/2x2x3/#ready=c07&amp;step=1.1">▶ Across, below side by side, in the app</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <p><strong>Across from each other at the bottom too:</strong> turn <code>D</code> until <strong>each white is right below a white</strong>. Then <code data-case="1 across/across">R2</code>. Now there are two side by side, on top and at the bottom: go to <a href="#two-side">two whites, side by side</a>.</p>
   <figure class="chain">
     <picture><source media="(min-width: 700px), print" srcset="img/two-4-wide.svg?v=0102b"><img src="img/two-4.svg?v=0102b" alt="Whites across from each other on top and at the bottom, not below each other. After D each white at the bottom, in pink, is below a white on top, in cyan. After R2 the whites are side by side on top and at the bottom; the one that came up is in pink, the one that went down in cyan"></picture>
-    <figcaption>Don't leave out the turn of the bottom: without it, <code>R2</code> can give the same case again.</figcaption>
+    <figcaption>Don't leave out the turn of the bottom: without it, <code>R2</code> can give the same case again. <span class="inapp"><a href="../../apps/2x2x3/#ready=c09&amp;step=1.1">▶ Across, below too, in the app</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
@@ -166,7 +168,7 @@
   </ol>
   <figure class="chain">
     <picture><source media="(min-width: 700px), print" srcset="img/three-wide.svg?v=0102a"><img src="img/three.svg?v=0102a" alt="Three whites on top, yellow at the front right; the white at the bottom is at the back left. After D it is at the front left, outlined in pink. After R2 D R2 it is on top at the back right, and all four whites are on top"></picture>
-    <figcaption>The white from the bottom goes to the back right. The one that was there goes to the front right.</figcaption>
+    <figcaption>The white from the bottom goes to the back right. The one that was there goes to the front right. <span class="inapp"><a href="../../apps/2x2x3/#ready=c08&amp;step=1.2">▶ Three whites, in the app</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
@@ -190,20 +192,20 @@
   <p><strong>A pair</strong> is two top stickers beside each other on one side, in one colour. Look at all four sides and count the pairs. <strong>There are four, one or none.</strong></p>
   <figure class="one">
     <img src="img/pair.svg?v=0102a" alt="The two top stickers in front are both green, outlined in cyan: a pair. The two on the right side are red and blue: no pair">
-    <figcaption>A pair in front. On the right side there is none.</figcaption>
+    <figcaption>A pair in front. On the right side there is none. <span class="inapp"><a href="../../apps/2x2x3/#ready=c05&amp;step=2.1">▶ What is a pair, in the app</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <p><strong>Four pairs:</strong> this layer is done.</p>
   <p><strong>One pair:</strong> turn the whole cube (<code>y</code>) until the pair is <strong>on the left</strong>. The two corners on the right must change places. Do <code data-case="2 one pair">R2 U R2 U' R2 F2 U' F2 U F2</code>. Now there are four pairs.</p>
   <figure class="chain">
     <picture><source media="(min-width: 700px), print" srcset="img/pair-a-wide.svg?v=0102a"><img src="img/pair-a.svg?v=0102a" alt="The pair, green, outlined in cyan, is on the left side. An arrow with two heads goes between the two corners on the right. After R2 U R2 U' R2 F2 U' F2 U F2 each side has one colour on top, and the green pair is at the back"></picture>
-    <figcaption>Cyan: the pair. The arrow: these two change places. The layer on top also ends <strong>a quarter turn further</strong>, so the pair is at the back afterwards. The left side and the back, which you can't see, float beside the cube.</figcaption>
+    <figcaption>Cyan: the pair. The arrow: these two change places. The layer on top also ends <strong>a quarter turn further</strong>, so the pair is at the back afterwards. The left side and the back, which you can't see, float beside the cube. <span class="inapp"><a href="../../apps/2x2x3/#ready=c10&amp;step=2.2">▶ One pair, white on top, in the app</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <p><strong>No pair:</strong> do the same sequence, <code data-case="2 no pair">R2 U R2 U' R2 F2 U' F2 U F2</code>, from any side. Now there is one pair. Turn the whole cube until it is on the left, and do the sequence once more.</p>
   <figure class="chain">
     <picture><source media="(min-width: 700px), print" srcset="img/none-a-wide.svg?v=0102a"><img src="img/none-a.svg?v=0102a" alt="No side has a pair. After R2 U R2 U' R2 F2 U' F2 U F2 the front has one, green, outlined in cyan. After y, a turn of the whole cube, it is on the left"></picture>
-    <figcaption>None, then one. From there it goes on as above.</figcaption>
+    <figcaption>None, then one. From there it goes on as above. <span class="inapp"><a href="../../apps/2x2x3/#ready=c10&amp;step=2.1">▶ No pair, white on top, in the app</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
@@ -221,13 +223,13 @@
   <p><strong>One pair:</strong> hold it <strong>on the left</strong> and do <code>R2 U R2 U' R2 F2 U' F2 U F2</code>.</p>
   <figure class="chain">
     <picture><source media="(min-width: 700px), print" srcset="img/pair-b-wide.svg?v=0102a"><img src="img/pair-b.svg?v=0102a" alt="Yellow on top, the green pair on the left, outlined in cyan; an arrow with two heads goes between the two corners on the right. After the sequence each side of the last layer has one colour, and the pair is at the back. The first layer, at the bottom, is as before"></picture>
-    <figcaption>Four pairs on top, and the first layer, at the bottom, is as it was.</figcaption>
+    <figcaption>Four pairs on top, and the first layer, at the bottom, is as it was. <span class="inapp"><a href="../../apps/2x2x3/#ready=c09&amp;step=2.2">▶ One pair, yellow on top, in the app</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <p><strong>No pair:</strong> do <code>R2 U R2 U' R2 F2 U' F2 U F2</code> from any side. Then there is one pair: hold it on the left, and once more.</p>
   <figure class="chain">
     <picture><source media="(min-width: 700px), print" srcset="img/none-b-wide.svg?v=0102a"><img src="img/none-b.svg?v=0102a" alt="Yellow on top, no side of the last layer has a pair. After the sequence the front has one, green, outlined in cyan. After y it is on the left"></picture>
-    <figcaption>None, then one.</figcaption>
+    <figcaption>None, then one. <span class="inapp"><a href="../../apps/2x2x3/#ready=c08&amp;step=2.2">▶ No pair, yellow on top, in the app</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
@@ -246,7 +248,7 @@
   <p>Turn <code>U</code> until the side colours on top are those at the bottom. Now all eight corners are right.</p>
   <figure class="chain">
     <picture><source media="(min-width: 700px), print" srcset="img/match-wide.svg?v=0102a"><img src="img/match.svg?v=0102a" alt="On top the front is orange, at the bottom blue: they don't match. After U the front is blue on top and at the bottom, the right side red"></picture>
-    <figcaption>Before and after <code>U</code>. Yours can need two or three turns.</figcaption>
+    <figcaption>Before and after <code>U</code>. Yours can need two or three turns. <span class="inapp"><a href="../../apps/2x2x3/#ready=c02&amp;step=3.1">▶ The layers match, in the app</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
@@ -256,7 +258,7 @@
   <p><strong>A piece fits when both its colours are those of the corners above and below it.</strong> One right colour is not enough.</p>
   <figure class="one">
     <img src="img/fit-fits.svg?v=0102a" alt="The middle piece at the front right is blue in front and red on the right. So are the corners above and below it: it fits">
-    <figcaption>It fits: both colours are right.</figcaption>
+    <figcaption>It fits: both colours are right. <span class="inapp"><a href="../../apps/2x2x3/#ready=c02&amp;step=3.2">▶ Does it fit, in the app</a></span></figcaption>
   </figure>
   <figure class="one">
     <img src="img/fit-turned.svg?v=0102a" alt="The middle piece at the front right is red in front and blue on the right; the corners above and below it are blue in front and red on the right: it doesn't fit">
@@ -271,7 +273,7 @@
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <figure class="chain">
     <picture><source media="(min-width: 700px), print" srcset="img/count-wide.svg?v=0102a"><img src="img/count.svg?v=0102a" alt="The middle layer doesn't fit anywhere. After E still none fits. After E again two pieces, at the front right and the back right, have ticks: stop here"></picture>
-    <figcaption>A tick: this piece fits. Each piece has two colours, on two sides, so a piece that fits has two ticks.</figcaption>
+    <figcaption>A tick: this piece fits. Each piece has two colours, on two sides, so a piece that fits has two ticks. <span class="inapp"><a href="../../apps/2x2x3/#ready=c04&amp;step=3.3">▶ Turn E until a piece fits, in the app</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
@@ -289,25 +291,25 @@
   <p><strong>Two fit, side by side:</strong> turn the whole cube (<code>y</code>) until they are <strong>on the left</strong>. The wrong two are on the right. Do <code data-case="3 two side">(R2 U2) ×3</code>. Solved.</p>
   <figure class="chain">
     <picture><source media="(min-width: 700px), print" srcset="img/side-wide.svg?v=0102a"><img src="img/side.svg?v=0102a" alt="The two middle pieces on the left have ticks. An arrow with two heads goes between the two on the right. After (R2 U2) ×3 the cube is solved"></picture>
-    <figcaption>The arrow: these two change places.</figcaption>
+    <figcaption>The arrow: these two change places. <span class="inapp"><a href="../../apps/2x2x3/#ready=c01&amp;step=3.3">▶ Two, side by side, in the app</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <p><strong>Two fit, across from each other:</strong> turn the whole cube until they are at the <strong>back left and the front right</strong>. Do <code data-case="3 two across">F2 (R2 U2) ×3 F2</code>. Solved.</p>
   <figure class="chain">
     <picture><source media="(min-width: 700px), print" srcset="img/across-wide.svg?v=0102a"><img src="img/across.svg?v=0102a" alt="The middle pieces at the back left and the front right have ticks. An arrow with two heads goes between the other two. After F2 (R2 U2) ×3 F2 the cube is solved"></picture>
-    <figcaption>The first <code>F2</code> brings the two wrong ones together on the right, the last <code>F2</code> brings everything back.</figcaption>
+    <figcaption>The first <code>F2</code> brings the two wrong ones together on the right, the last <code>F2</code> brings everything back. <span class="inapp"><a href="../../apps/2x2x3/#ready=c08&amp;step=3.4">▶ Two, across, in the app</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <p><strong>One fits:</strong> turn the whole cube until it is at the <strong>back left</strong>. Do <code data-case="3 one">(R2 U2) ×3</code>. Now two fit: go to that case.</p>
   <figure class="chain">
     <picture><source media="(min-width: 700px), print" srcset="img/one-wide.svg?v=0102a"><img src="img/one.svg?v=0102a" alt="Only the middle piece at the back left has ticks. After (R2 U2) ×3 the one at the front right fits too"></picture>
-    <figcaption>One, then two. Here they are across from each other.</figcaption>
+    <figcaption>One, then two. Here they are across from each other. <span class="inapp"><a href="../../apps/2x2x3/#ready=c03&amp;step=3.3">▶ One fits, in the app</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
   <p id="none"><strong>None fits,</strong> in no position of the middle layer: do <code data-case="3 none">(R2 U2) ×3</code> from any side. Then go back to <a href="#fit">3b</a>: turn <code>E</code> until a piece fits, and count again.</p>
   <figure class="chain">
     <picture><source media="(min-width: 700px), print" srcset="img/nothing-wide.svg?v=0102a"><img src="img/nothing.svg?v=0102a" alt="No middle piece fits. After (R2 U2) ×3 and a turn of the middle layer, E, the one at the back left fits"></picture>
-    <figcaption>None, then one. Yours can have two after it.</figcaption>
+    <figcaption>None, then one. Yours can have two after it. <span class="inapp"><a href="../../apps/2x2x3/#ready=c04&amp;step=3.2">▶ None fits, in the app</a></span></figcaption>
   </figure>
   <p>Exactly three never fit: when three are right, the fourth is too. You do <code>(R2 U2) ×3</code> three times at most.</p>
   <p class="back"><a href="#contents">↑ Contents</a></p>
@@ -319,7 +321,7 @@
   <p>In Step 2, 2a or 2b, no side has a pair. Then two corners across from each other must change places. Do <code data-case="adv across">R2 U2 F2 U R2 U2 F2 U' R2 U2 F2</code> from any side. Now there are four pairs.</p>
   <figure class="chain">
     <picture><source media="(min-width: 700px), print" srcset="img/adv-across-wide.svg?v=0102a"><img src="img/adv-across.svg?v=0102a" alt="Yellow on top, no side has a pair; an arrow with two heads goes between two corners across from each other. After R2 U2 F2 U R2 U2 F2 U' R2 U2 F2 each side of the last layer has one colour"></picture>
-    <figcaption>Here also the layer on top ends a quarter turn further.</figcaption>
+    <figcaption>Here also the layer on top ends a quarter turn further. <span class="inapp"><a href="../../apps/2x2x3/#ready=c08&amp;step=2.2&amp;way=advanced">▶ No pair, in one go, in the app</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
@@ -327,7 +329,7 @@
   <p>In <a href="#count">3c</a> only one middle piece fits. Then the other three go round in a circle. Hold the one that fits at the <strong>back left</strong> and do <code data-case="adv circle">R2 U D' F2 U' D</code>. Not solved yet? The same once more: they had to go the other way round.</p>
   <figure class="chain">
     <picture><source media="(min-width: 700px), print" srcset="img/adv-circle-wide.svg?v=0102a"><img src="img/adv-circle.svg?v=0102a" alt="The middle piece at the back left has ticks. Arrows show the other three: from the back right to the front right, from there to the front left, from there to the back right. After R2 U D' F2 U' D the cube is solved"></picture>
-    <figcaption>The arrows: where each piece goes. Here once is enough.</figcaption>
+    <figcaption>The arrows: where each piece goes. Here once is enough. <span class="inapp"><a href="../../apps/2x2x3/#ready=c03&amp;step=3.3&amp;way=advanced">▶ Three in a circle, in the app</a></span></figcaption>
   </figure>
   <p class="back"><a href="#contents">↑ Contents</a></p>
 
