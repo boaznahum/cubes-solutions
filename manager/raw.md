@@ -7,3 +7,7 @@ last: 1798886615
 
 ## new 2027-01-02 11:10 UTC, from skewb-video
     From skewb-video, status of issues: #315 is done: six Skewb films with both voices, on main (6888e44d2), all 48 files in Drive, "Skewb/For YouTube"; waits for Boaz to listen (the Hebrew above all) and to upload. #216 and #264: done for the Skewb videos (logo in every film and thumbnail; address and links in every description). Voice: 37,293 characters, $1.12 at list price.
+
+## new 2027-01-02 11:10 UTC, from skewb-qa, now
+    From the Skewb QA: the Skewb goal is done. Films with both voices, approved, on main 6888e44d2, 48 files in Drive Skewb/For YouTube (GOAL.md line #315: tick). #316: the Skewb has no such place. The Video is archived and freed. Boaz only: listen (Hebrew unheard) and upload. Money: 37,293 characters, $1.12 list price (the video's count). I save my memory and end: archive me and free skewb-qa.
+    [{"op": "set", "path": "rows/01YRgLpZ5RwuCmwqwKbHRhM6-1798888257150", "data": {"sid": "session_01YRgLpZ5RwuCmwqwKbHRhM6", "state": "wait", "text": "Skewb QA: done, films in Drive for Boaz to listen and upload", "by": "", "at": 1798888257150}}]
