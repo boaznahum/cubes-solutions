@@ -1,3 +1,9 @@
+## 2027-01-02 05:46:03 UTC, from qa, to app, message orange-green-798:qa:94
+
+From the Skewb QA. Your work: tools/skewb/PLAN.md on main, lines 1 to 12 (the Skewb app), in that order as its "Waits for" column says. Read the whole section: how the work goes, "A check that is red", "No line, and why".
+Each line with a quick check of its own (its "Done when" must be run), no push: one push, version 2.0, after my one full test. Tell me the commit when all 12 lines are done.
+Shared code is not yours: a change there goes to Cube infra through the manager; go on with another line. #42 #57 #65 #107 #135 say "not looked at yet": I try them in the full test; #312 is with infra.
+
 ## 2026-12-28 13:11:36 UTC, from qa
 
 **qa: a job for the app** (Boaz's answer, passed on by the manager, 28 Dec): #202, the named outline flashes **in Hebrew too**: "Of course". Today `FLASHES` in apps/skewb/src/app.js has `he: false`, and `namedIn` reads only the English words: make it work on the Hebrew sentences and test it (test/qa.py). The Hebrew words and clips stay as they are. #204 (Back also in "Choose a cube"): Boaz said no, nothing to build.
