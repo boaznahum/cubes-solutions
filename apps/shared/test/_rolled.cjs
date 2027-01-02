@@ -10,7 +10,9 @@ const QUICK = { sentence: 60, letter: 0, shortest: 60, longest: 60, beforeMoves:
   const look = () => p.evaluate(id => { const b = document.getElementById(id), last = document.getElementById('subtitle') || b.lastElementChild, q = b.getBoundingClientRect(), r = last.getBoundingClientRect(), long = last.offsetHeight > b.clientHeight + 2; return { cut: Math.round(long ? Math.abs(r.top - q.top) : Math.max(r.bottom - q.bottom, 0)), rolls: b.scrollHeight - b.clientHeight, top: b.scrollTop, long }; }, BOX);
   /** Until the page stands still: no new text and no rolling for 1.2 seconds. */
   const rest = async () => { let was = '', since = Date.now(); for (const end = Date.now() + 60000; Date.now() < end && Date.now() - since < 1200;) { const now = await p.evaluate(id => { const b = document.getElementById(id); return b.textContent + b.scrollTop; }, BOX); if (now !== was) { was = now; since = Date.now(); } await p.waitForTimeout(100); } };
-  const turn = async v => { await p.setViewportSize(v); await p.waitForTimeout(300); await rest(); return look(); }, MOST = 3, seen = []; let tried = 0, scrolled = 0;
+  /** Cut, but the page went on just then (a sentence can come later than 1.2 seconds after the one before): that was the middle of the rolling, so look again. Cut and standing still is a fault. */
+  const still = async () => { for (let i = 0; ; i++) { await rest(); const at = await look(); if (at.cut <= MOST || i === 5) return at; const text = () => p.evaluate(id => document.getElementById(id).textContent, BOX), was = await text(); await p.waitForTimeout(1500); const now = await look(); if (await text() === was && now.top === at.top) return at; } };
+  const turn = async v => { await p.setViewportSize(v); await p.waitForTimeout(300); return still(); }, MOST = 3, seen = []; let tried = 0, scrolled = 0;
   for (let i = 0; i < 60 && tried < 8; i++) {
     await rest(); const before = await look();
     if (before.rolls > 8 && before.cut <= MOST) {
