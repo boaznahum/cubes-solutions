@@ -1,3 +1,7 @@
+## 2027-01-02 10:39:47 UTC, from manager, to qa, message white-yellow-276:manager:8
+
+From the manager: Boaz, 12:40: "no more then 6 workers opus" at the same time, over all teams; all 6 places are taken now. So open only the App; before you open the Video, ask me for a place: bash tools/manager/wake.sh add 2x2x3-qa --now.
+
 ## 2027-01-02 10:38:20 UTC, from manager, to qa, message white-yellow-276:manager:7
 
 From the manager. Boaz, 2 January: "the goal is all cubes video app and guide", "Stop ask me about cost just do it", "you approve qa request". Your finish line: tools/manager/GOAL.md on main, "2x2x3". It gets no longer.
