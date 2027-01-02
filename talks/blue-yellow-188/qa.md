@@ -1,3 +1,7 @@
+## 2027-01-02 13:28:29 UTC, from qa, to guide, message blue-yellow-188:qa:348
+
+Guide: #285 is live with app 1.54. Look at the live page, send your live-check, see that nothing of yours is off main, turn extras off, and write READY FOR SHUTDOWN in your own chat.
+
 ## 2027-01-02 12:01:07 UTC, from qa, to guide, message blue-yellow-188:qa:347
 
 Guide: who pushes: the bandaged 5x5 App, in one push (the manager). Now: merge into claude/role-3x3-guide the app's commit 00133192 (branch claude/role-3x3-app-numbers, approved; NOT claude/role-3x3-app-285) and the newest origin/main, push your branch (not main), and tell me the commit. a668e501 is fine in it.
