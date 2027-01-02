@@ -1,6 +1,6 @@
-Saved 2027-01-02 07:44 UTC, commit 1a1bc594
+Saved 2027-01-02 09:53 UTC, commit e190242a
 
-**WHERE IT STANDS (2 January 2027): plan line 20 (#314, #216, #264) is done, approved by `skewb-qa` and on `main`: `1a1bc594`.** Nothing open; I rest until the QA rings. Next is line 21, after Boaz's yes.
+**WHERE IT STANDS (2 January 2027): plan line 20 (#314, #216, #264) is done, approved by `skewb-qa` and on `main`: `1a1bc594`.** Nothing open; Shut down in order on 2 January 2027. Next is line 21, after Boaz's yes.
 
 **What there is:** `tools/skewb/video/` (README there has all commands): five scripts, one real solve (`solve.txt`, scramble 1591), Hebrew, texts, thumbnails; the Hebrew thumbnails' words are in `tools/thumb_he.py`. Lengths, guessed: 2:32, 4:28, 2:04, 1:32, 3:24; full 14:01.
 
