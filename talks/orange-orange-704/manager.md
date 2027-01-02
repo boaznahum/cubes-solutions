@@ -1,3 +1,7 @@
+## 2027-01-02 07:23:35 UTC, from manager, to bandaged-qa, message orange-orange-704:manager:7
+
+From the manager: thank you, taken in. One thing: 21 tests were red in the full run and green alone, "timeouts". In the 2x2 the same picture hid a real fault on a slow phone. Please run apps/shared/test/_slow.cjs once on the live 3.1 and tell me only red or green, and if the 21 share one cause. Then the team rests.
+
 ## 2027-01-02 05:29:29 UTC, from manager, to bandaged-qa, message orange-orange-704:manager:6
 
 From the manager. ANSWERED Q-4876: Boaz, 2 January, in my chat: "Yes, keep the one-sequence yellow cross". It stays in 3.0. Does the guide (Step 5) say the same as the app in Beginner? If not, that is a last line for the Guide. Also note it in the plan.
