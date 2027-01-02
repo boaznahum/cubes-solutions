@@ -3,6 +3,8 @@
     python3 voice.py --words                              # what each voice is given, and how many characters; speaks nothing
     PAID_VOICE=2x2x3:CHARACTERS python3 voice.py          # speaks what isn't spoken yet, then writes sound/ (tools/paid_voice.py)
     python3 voice.py --full FOLDER                        # the Hebrew voices as they are called in Drive, the full video's too
+    python3 voice.py --hear FOLDER                        # the English voices, each with its words: then, in FOLDER, for each part
+                                                          # python3 .../tools/polaris-cube/video/listen.py part1-story.m4a (it turns them back into text)
 
 How it speaks, which take it uses and what is in sound/: ../../skewb/video/voice.py, which does the work. Here is only what the voices are
 given: the letters of the moves, and the numbers, as words.
@@ -11,6 +13,7 @@ import importlib.util
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 
@@ -47,12 +50,25 @@ def given(said):
     return {"en": en, "he": he}
 
 
+def hear(folder):
+    """For listen.py: each part's English voice, and beside it an .srt with the words as they are spoken."""
+    import youtube as Y
+    os.makedirs(folder, exist_ok=True)
+    for part, _ in V.PARTS:
+        length, _, said = Y.timed(part)
+        words = [w for _, w in said]
+        Y.srt(os.path.join(folder, part + ".srt"), said, length, dict(zip(words, given(words)["en"])).get)
+        shutil.copyfile(os.path.join(SOUND, part + ".m4a"), os.path.join(folder, part + ".m4a"))
+
+
 V.given = given
 full, SOUND = V.full, V.SOUND
 
 if __name__ == "__main__":
     if sys.argv[1:2] == ["--full"]:
         full(sys.argv[2])
+    elif sys.argv[1:2] == ["--hear"]:
+        hear(sys.argv[2])
     elif sys.argv[1:] == ["--words"]:
         words = given(V.sentences())
         print("\n".join(f"{a}\n  {b}" for a, b in zip(words["en"], words["he"])))
