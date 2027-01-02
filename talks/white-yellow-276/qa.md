@@ -1,3 +1,8 @@
+## 2027-01-02 02:08:42 UTC, from qa, to guide, message white-yellow-276:qa:7
+
+approved, 04fa505e78891374fc6af27eff23879738815861 (the arrow; model, all_cases, guide-check, guide-rules-check, contact, links-check, contents-links, cheat-sheet-fit pass, the sheet looked at). Push it to main too. b7b0bd54 is on main already, I see.
+I look at the live page myself. Then you have no open line until Boaz's photos (#309), or until the App finds something in the guide. No need to ring when it is pushed.
+
 ## 2027-01-02 02:07:36 UTC, from qa, to guide, message white-yellow-276:qa:6
 
 approved, b7b0bd54e578285b3b8add6decffdb41f4daac7d
