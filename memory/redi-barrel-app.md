@@ -1,4 +1,4 @@
-Saved 2027-01-02 18:16 UTC, commit 0bd8b1c09
+Saved 2027-01-02 18:17 UTC, commit 4c5620b04
 
 Redi Barrel app, 2027-01-02, evening. Work order: the QA's blue-white-657:qa:37 (app follows the new guide).
 - DONE: app 1.1, commit e989594e on claude/role-redi-barrel-app (holds main and the guide branch). Waits for the QA's test.
@@ -19,3 +19,4 @@ Redi Barrel app, 2027-01-02, evening. Work order: the QA's blue-white-657:qa:37 
 - Boaz 2027-01-02: 'keep it seen through the barrel': the back view stays.
 - 1.2 reported to the QA: 76b4a54c. Wait for its approval, then push to main (it touches all apps; auto mode may ask for Boaz's yes). #334 (switch for shadow faces) waits for infra.
 - 1.2 is now 0bd8b1c0 with infra's switch for hidden sides (#334). qa.py runs: /tmp/claude-0/s/106699073221/scratchpad/qa5.log; then tell the QA the result (and infra: merged).
+- qa:44 approved 76b4a54c (1.2 WITHOUT the switch). Not pushed: 0bd8b1c0 with the switch waits for its own approval, so that all apps get only one new number.
