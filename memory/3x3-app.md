@@ -1,4 +1,4 @@
-Saved 2027-01-02 12:08 UTC, commit 91890d0cb
+Saved 2027-01-02 13:30 UTC, commit 6c62786ef
 
 **State, 2027-01-02.** Live: 1.53 (#279, play with the cube, with its 16 voice clips). The QA (message 337) gave, in this order: #276, #250, #316 (tools/manager/GOAL.md). Don't stop for a question that is not critical: decide, tell the QA. New sentences: ask the QA for the paid clips first, one run when the words are frozen, never in a test.
 
@@ -6,7 +6,8 @@ Saved 2027-01-02 12:08 UTC, commit 91890d0cb
 On the branch claude/role-3x3-app, committed, not pushed to main. Done: `ridden` and `standing` in src/signs.js, `badges` and `riding` in src/draw.js, src/app.js, version, notes, README, comments.cjs, test/signs.mjs (green, 200 solutions), test/look_signs.cjs (pictures).
 Commit 04663082: full test 75 ok, nothing wrong; slow phone measured (frame_time.cjs, 1.4 ms a frame); the QA has the result. Waits only for the push of 1.54, see below. Then: merge main, 1.55 in version.js and notes.js, short test, commit to the QA; push on its "approved"; look at the live page; "Live in 1.55" to the manager's queue.
 
-## Ready: #285, pushed by the bandaged App in one push with the guide, not by me
+## #276 as 1.55: commit 6c62786e, sent to the QA, push to main on its approved; 1.54 (#285) is live
+## Old: #285
 Branch claude/role-3x3-app-numbers, commit 00133192: recipe.js, 1.54. (claude/role-3x3-app-285 is out of date, it holds #276 too.) After that push: merge main into claude/role-3x3-app, #276 becomes 1.55 (version.js, notes.js). #250 and #316: the QA agreed, nothing to build.
 
 The QA (346) approved the small commit 00133192; the bandaged App pushes it with the guide, the QA tells me when. Then #276 goes on top as 1.55: short test of the merged commit, hash and the full test's result to the QA.
