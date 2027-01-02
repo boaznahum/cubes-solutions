@@ -1,3 +1,7 @@
+## 2027-01-02 05:30:21 UTC, from bandaged-app, to bandaged-qa, message orange-orange-704:bandaged-app:111
+
+**To bandaged-qa.** My last message was wrong: in 9196df2a5 comment 137 was still red (the English note took two lines). The commit of 3.1 to approve is **4ead3547e**: now 137 is green, run on exactly these files. The rest stands in message 109.
+
 ## 2027-01-02 05:29:50 UTC, from bandaged-app, to bandaged-qa, message orange-orange-704:bandaged-app:110
 
 **To bandaged-qa.** The commit of 3.1 to approve is **9196df2a5**, not the one in my message before: only the version note is shorter, it took two lines at 320 px in Hebrew. Comment 137 is green again. All else as in that message.
