@@ -1,6 +1,6 @@
 # 4x4: the work plan
 
-By the creator, 2 January 2027. **Name** "4x4", **slug** `4x4` (guide `guides/4x4/`, app `apps/4x4/`, tools `tools/4x4/`). **The team waits for Boaz's word;** this is design and documents only.
+By the creator, 2 January 2027. **Name** "4x4", **slug** `4x4` (guide `guides/4x4/`, app `apps/4x4/`, tools `tools/4x4/`). **Boaz, 2 January 2027: "Short one, start 4x4"**: the team starts, and special case A has the short sequence as the main one.
 
 Boaz, 2 January 2027: "design and write documents for next cube 4x4 the reduction method use the simplest algorithm for parity edge and corner swap, use my cubesolve repo as reference don't invite any new algorithm" (invent; typing mistakes corrected).
 
@@ -14,7 +14,7 @@ The source ([cubesolve](https://github.com/boaznahum/cubesolve) at `fe71fab2`), 
 
 ## 2. The story
 
-Proposal for Boaz: the story needs his yes before the steps are written.
+Boaz has said start with this plan: the steps can be written.
 
 | Step | Start, goal | How | Where |
 | --- | --- | --- | --- |
@@ -38,7 +38,7 @@ Steps 4 and 5 are not "after step 3": the page says at which step of the 3x3 gui
 | `Rw U2 Rw' U2 Rw U2 Rw U2 Lw' U2 Rw U2 Rw' U2 x' U2 Rw2`, [Ruwix](https://ruwix.com/twisty-puzzles/big-cubes-nxnxn-solution/) | 15 and a cube turn | the same | top layer only |
 | `r2 B2 U2 l U2 r' U2 r U2 F2 r F2 l' B2 r2`, [Ruwix's 4x4 page](https://ruwix.com/twisty-puzzles/4x4x4-rubiks-cube-rubiks-revenge/) | 15 | no pattern | nothing |
 
-**Why the first:** it is the only one that a reader knows by heart after one look, and it is the basic one of Boaz's own solver. Its price is real: much is done twice. So the second one stands under it, in Advanced: "keeps everything". **This is the one choice that Boaz should look at.** If he prefers the long one as the main one, only the order of the two boxes changes.
+**Why the first:** it is the only one that a reader knows by heart after one look, and it is the basic one of Boaz's own solver. Its price is real: much is done twice. So the second one stands under it, in Advanced: "keeps everything". Boaz chose the short one (2 January 2027).
 
 ### Special case B: two corners, or two pairs, to swap
 
@@ -57,15 +57,15 @@ cubesolve solves the whole 3x3 again at this point. That isn't needed: with the 
 
 The two long ones need two different cases and are not on the page; the README names them.
 
-## 3. The work, when Boaz says go
+## 3. The work
 
 All of [`CAPABILITIES.md`](../../how-to-create-a-cube/CAPABILITIES.md) is in these lines. App and videos begin when the guide is final and on `main`.
 
 | No. | Work | Who | Waits for | Done when |
 | --- | --- | --- | --- | --- |
 | 1 | `guides/4x4/model.py` on the model of `big-cubes`, with the sequences of section 2 in `CHECKS` | Guide | big-cubes 1 | `python3 model.py` passes |
-| 2 | The whole method by the page's rules, with the 3x3 guide's own steps for step 3 | Guide | 1, big-cubes 2 | 2,000 mixed cubes solved; A and B each come up in about half of them; the turns with the simple and the long sequence A are printed, for Boaz's choice |
-| 3 | The story on the page | Guide | Boaz's yes | he agreed |
+| 2 | The whole method by the page's rules, with the 3x3 guide's own steps for step 3 | Guide | 1, big-cubes 2 | 2,000 mixed cubes solved; A and B each come up in about half of them; the turns with the simple and the long sequence A are printed |
+| 3 | The story on the page | Guide | - | the QA reads it against section 2 |
 | 4 | Pictures, realistic, with the cube of `big-cubes`; how to see A and B, beside the 3x3 picture of the same step | Guide | 1, big-cubes 4 | as in `CAPABILITIES.md`, the QA on a phone |
 | 5 | The page with steps 1 to 5; links into `big-cubes` and the 3x3 guide, which open at the right step | Guide | 2, 3, 4, big-cubes 8 | the guide lines of `CAPABILITIES.md` |
 | 6 | Cheat sheets: centres, pairs, A, B, and the 3x3 steps in short, one page each | Guide | 5 | `tools/cheat-sheet-fit.js` |
@@ -84,6 +84,4 @@ All of [`CAPABILITIES.md`](../../how-to-create-a-cube/CAPABILITIES.md) is in the
 
 ## 5. What still needs Boaz
 
-1. "Go" for the team.
-2. His yes to the story, and with it the choice in special case A.
-3. Later, for the app: six photos of the mixed cube. For nicer pictures: one with a layer half turned.
+Only line 10 waits for him: six photos of the mixed cube, for the app. For nicer pictures, not needed: one with a layer half turned.
