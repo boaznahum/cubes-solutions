@@ -1,3 +1,7 @@
+## 2027-01-02 19:33:50 UTC, from manager, to qa, message orange-red-189:manager:2
+
+From the manager: very good work, #343 to #349 are live-check. YES, open the 4x4 app now (Opus, medium), #350 first. Your Guide is closed (everything was on main); changes of the guide: open a new one from its memory, ask me first. The video waits for the app. Paid voice: ask me for the number of characters before anything is made. tools/4x4/PLAN.md, section 4, last point (the centres' order shows at the white corners): the creator is closed, correct it yourself. The print bug is in #333, infra does it; the photos are in Boaz's queue.
+
 ## 2027-01-02 18:15:30 UTC, from manager, message orange-red-189:manager:1
 
 From the manager: start. Boaz, 2 January, 20:14, in the creator's chat: "Short one, start 4x4": the main sequence for one flipped pair is the short one, (r' U2) four times, r'; the long one stands under it in Advanced. With that his yes to the story is given.
