@@ -3,7 +3,7 @@
 const { devices } = require('playwright'), path = require('path'), { open, ready, next } = require('./site.cjs'), args = process.argv.slice(2), here = args.includes('here'), out = args.find(a => a !== 'here');
 const SCREENS = { 'iPhone 13': devices['iPhone 13'], 'small, dark': { ...devices['iPhone SE'], colorScheme: 'dark' }, 'on its side': devices['iPhone 13 landscape'], computer: { viewport: { width: 1280, height: 800 } } };
 (async () => {
-  const site = await open(here ? '' : 'live'); let bad = 0; console.log(site.url);
+  const site = await open(here ? '' : 'live', false); let bad = 0; console.log(site.url);
   await Promise.all(Object.entries(SCREENS).map(async ([name, look], n) => {
     const ok = (is, what) => { console.log(`${is ? 'ok' : 'WRONG'}: ${name}: ${what}`); if (!is) bad++; };
     try {

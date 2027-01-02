@@ -92,3 +92,8 @@ export function he(t) {
 }
 /** The subtitle: a move stays left to right (R', not 'R). */
 export const shown = t => t.replace(/(?<![A-Za-z])[RLD]'?(?![A-Za-z])/g, m => `\u2066${m}\u2069`);
+const LETTER = { R: 'אָר', L: 'אֶל', D: 'דִי' };
+/** What the voice gets: only these points, on words that can be read in two ways (as in the 2x2's app; זהות: identical, not identity; הקלה: the easy one, not relief). */
+const ONLY = { 'פונה': 'פונֶה', 'שלה': 'שלָהּ', 'אותה': 'אותָהּ', 'עליה': 'עליהָ', 'הפכו': 'הִפכו', 'סובבו': 'סובְבו', 'עשו': 'עֲשו', 'צלע': 'צֶלע', 'צבע': 'צֶבע', 'זהות': 'זֵהות', 'הקלה': 'הקַלה' };
+/** As it is spoken: moves in Hebrew words, and the points of ONLY. */
+export const spoken = t => t.replace(/(?<![א-ת])(וה|ש?ה|ו|ל|ב)?([א-ת]+)/g, (w, a = '', b) => (w === 'האלה' ? w : ONLY[w] || (ONLY[b] ? a + ONLY[b] : w))).replace(/-/g, ' ').replace(/(?<![A-Za-z])([RLD])('?)(?![A-Za-z])/g, (_, m, back) => LETTER[m] + (back ? ' גֵרֵש' : ''));

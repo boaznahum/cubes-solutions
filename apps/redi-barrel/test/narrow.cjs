@@ -3,7 +3,7 @@
 //   NODE_PATH=$(npm root -g) node test/narrow.cjs [live] [folder for screenshots]      ONLY=390,664,en before it: that screen alone
 const { open, ready, next } = require('./site.cjs'), out = process.argv.slice(2).find(a => a !== 'live');
 (async () => {
-  const site = await open(process.argv.includes('live') ? 'live' : ''), { all } = await import('./sentences.mjs'), { he, shown } = await import('../src/he.js'), words = await import('../src/words.js'), { steps, lessons } = await import('./sentences.mjs'); let bad = 0;
+  const site = await open(process.argv.includes('live') ? 'live' : '', false), { all } = await import('./sentences.mjs'), { he, shown } = await import('../src/he.js'), words = await import('../src/words.js'), { steps, lessons } = await import('./sentences.mjs'); let bad = 0;
   const every = [...new Set([...steps, ...lessons].filter(s => !s.sequence).map(s => s.title))];
   await Promise.all([[390, 664], [320, 568], [375, 553]].flatMap(size => ['en', 'he'].map(lang => [...size, lang])).filter(s => !process.env.ONLY || s.join() === process.env.ONLY).map(async ([w, h, lang]) => {
     const p = await site.page('', { viewport: { width: w, height: h }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }, p => p.route('**/pace.js*', async r => { const a = await r.fetch(); return r.fulfill({ response: a, body: (await a.text()).replace(/^( *(?:turn|wholeTurn|halfTurn|afterTurn|outline|arrow|firstWords|beforeMoves): )[\d.]+/gm, '$130') }); })), found = new Map(); let pages = 0; if (lang === 'he') await p.click('#lang');

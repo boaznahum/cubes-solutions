@@ -3,7 +3,8 @@
 const { chromium, devices } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path'), root = path.join(__dirname, '../../..');
 const LIVE = 'https://boaznahum.github.io/cubes-solutions/apps/redi-barrel/', TYPE = { html: 'text/html', js: 'text/javascript', css: 'text/css', svg: 'image/svg+xml', json: 'application/json' };
 exports.LIVE = LIVE;
-exports.open = async address => {
+/** voice: on, as a new reader has it. false: off, for a test that doesn't want to wait for the sentences. */
+exports.open = async (address, voice = true) => {
   let url = address === 'live' ? LIVE : address, server = null;
   if (!url) {
     server = http.createServer((q, r) => { let f = path.join(root, decodeURIComponent(q.url.split('?')[0])); if (f.endsWith('/')) f += 'index.html'; if (!f.startsWith(root) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': TYPE[f.split('.').pop()] || 'application/octet-stream' }); r.end(fs.readFileSync(f)); });
@@ -13,7 +14,7 @@ exports.open = async address => {
   /** A phone that has never seen the page. errors: what went wrong in it. */
   const page = async (query = '', look = devices['iPhone 13'], before = async () => {}) => {
     const p = await (await b.newContext(look)).newPage(); p.errors = []; p.on('pageerror', e => p.errors.push(e.message)); p.on('response', r => { if (r.status() >= 400) p.errors.push(`${r.status()} ${r.url()}`); });
-    await before(p); await p.goto(url + query); await p.waitForFunction(() => document.getElementById('photos') && document.documentElement.dataset.x !== '' && performance.getEntriesByType('resource').some(e => /src\/app\.js/.test(e.name))); await p.waitForFunction(() => document.getElementById('choose').onclick, null, { timeout: 60000 }); await p.waitForTimeout(server ? 500 : 1000); return p;      // a tap before the buttons work is lost: beside other checks the page needs longer
+    if (!voice) await p.addInitScript(() => { try { if (!localStorage.getItem('redi-barrel-sound')) localStorage.setItem('redi-barrel-sound', '{"on":false,"time":0}'); } catch { /* not allowed here */ } }); await before(p); await p.goto(url + query); await p.waitForFunction(() => document.getElementById('photos') && document.documentElement.dataset.x !== '' && performance.getEntriesByType('resource').some(e => /src\/app\.js/.test(e.name))); await p.waitForFunction(() => document.getElementById('choose').onclick, null, { timeout: 60000 }); await p.waitForTimeout(server ? 500 : 1000); return p;      // a tap before the buttons work is lost: beside other checks the page needs longer
   };
   return { url, page, close: async () => { await b.close(); if (server) server.close(); } };
 };

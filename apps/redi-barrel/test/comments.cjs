@@ -21,7 +21,7 @@ const TESTS = {
   334: run('a switch in the settings for the hidden sides', ['shadows.cjs', ...LIVE]),
 };
 (async () => {
-  const site = await open(LIVE[0]), done = {}; let bad = 0; const wait = Object.keys(TESTS).filter(n => !only.length || only.includes(n));
+  const site = await open(LIVE[0], false), done = {}; let bad = 0; const wait = Object.keys(TESTS).filter(n => !only.length || only.includes(n));
   await Promise.all(Array.from({ length: 3 }, async () => { for (let n; (n = wait.shift());) { let r; try { r = await TESTS[n].test({ site }); } catch (e) { r = [false, 'ERROR ' + e.message.split('\n')[0]]; bad++; } done[n] = r[0]; console.log(`${r[0] ? 'FIXED' : 'OPEN '} #${n} ${TESTS[n].says}: ${r[1]}`); } }));
   if (args.includes('issues')) for (const i of JSON.parse(execFileSync('gh', ['api', 'repos/boaznahum/cubes-solutions/issues?state=open&labels=redi-barrel-app&per_page=100'], { encoding: 'utf8' }))) { if (i.pull_request) continue; if (!TESTS[i.number]) { bad++; console.log(`WRONG #${i.number} has no test: ${i.title}`); } else if (live(i.labels.map(l => l.name), 'redi-barrel') && done[i.number] === false) { bad++; console.log(`WRONG #${i.number} is live and not done`); } }
   await site.close(); process.exit(bad ? 1 : 0);

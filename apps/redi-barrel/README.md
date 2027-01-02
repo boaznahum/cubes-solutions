@@ -32,8 +32,18 @@ The app of the guide [`guides/redi-barrel`](../../guides/redi-barrel/). The plan
 | `node test/script.mjs` | every page of 610 solutions: it follows the one before, and its sentences are true. `show [SEED]` prints one solution |
 | `python3 test/turns.py [DIR]` | all 16 turns (8 corners, both ways) at 0, 30, 60, 90 and 120 degrees, and from mixed barrels: at each point of the picture the same piece as in the guide's own drawing. With DIR also the pictures, to look at |
 | `node test/hebrew.mjs`, `lesson.mjs`, `moves.mjs`, `link.mjs`, `page.mjs`, `hand.mjs` | the Hebrew; what the Tutorial says is true; the arrows of the list; the links; the guide's marks and words; what can be entered |
-| `node test/hand.cjs`, `narrow.cjs`, `one_voice.cjs`, `live.cjs`, `update.cjs` | in the page: a barrel tapped in; small phones; no voice is promised; four screens; an open page when a new version comes |
+| `node test/hand.cjs`, `narrow.cjs`, `one_voice.cjs`, `live.cjs`, `update.cjs` | in the page: a barrel tapped in; small phones; only the recorded voice; four screens; an open page when a new version comes |
 | `node test/comments.cjs [NUMBER]` | issue by issue |
 | `node test/play.cjs` | the drawing plays a whole solution and ends as the barrel does; stopping; a tap finds its piece |
 
 Pictures of every kind of page: `node tools/redi-barrel/app_look.cjs DIR [he] [320x568]`, from the root. The browser tests need `NODE_PATH=$(npm root -g)`. To look at by hand: serve the repository (`python3 -m http.server`) and open `apps/redi-barrel/test/turns.html#play`, `#sides`, `#U` or `#D`.
+
+## The voice
+
+143 sentences in each language, one clip each, in `voice/` and `voice/he/`. A new or changed sentence:
+
+1. `node build/voice_list.mjs en > LIST`, then from `tools/bandaged-5x5/video/`: `PAID_VOICE=redi-barrel:CHARACTERS python3 voice_clips.py LIST ../../../apps/redi-barrel/voice`. They come out too quiet: `python3 ../2x2/build/voice_level.py $PWD/voice/FILE.m4a ...`, only the new ones, and once.
+2. `node build/voice_list.mjs he > LIST`, then `PAID_VOICE=redi-barrel:CHARACTERS python3 ../skewb/build/voice_he_clips.py LIST voice/he`. Words that can be read in two ways: `ONLY` in `src/he.js`.
+3. `node build/voice_list.mjs index`, then `python3 build/voice_check.py` (with `--again`, paid: new takes of the faulty ones). In the page: `node test/real_voice.cjs`.
+
+A sentence that another app has already: copy its clip, the file has the same name.

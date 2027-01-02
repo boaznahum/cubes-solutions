@@ -33,7 +33,7 @@ import * as hand from './hand.js';
 
 const $ = id => document.getElementById(id), KEEP = 'redi-barrel', SCREENS = ['photos', 'library', 'bank', 'mix', 'hand', 'check', 'lost', 'tutorial', 'guide'];
 $('version').textContent = VERSION; const click = clicks(), set = settings(KEEP, { signs: true, shadows: true, sound: click }, name => { if (name === 'shadows') return shadows(); if (name !== 'signs') return; drawing.signed = set.now.signs; if (!$('guide').hidden) drawing.again(); });      // the gear in the menu (#272)
-const SPEAKS = false;      // no clips yet: then the loudspeaker is only for the click of a turn, and the help says nothing of a voice
+const SPEAKS = true;      // recorded clips (voice/, #329). false: the loudspeaker is only for the click of a turn, and the help says nothing of a voice
 const thing = { en: 'barrel', he: ['חבית', 'חביות'] };      // what the shared sentences call it (../../shared/thing.js)
 menu({ version: VERSION, notes: NOTES, thing, voice: SPEAKS, ...ABOUT, settings: set, hold: (on, left) => bar.menu(on, left) });
 top({ lost: $('lostBtn'), again: $('again'), back: $('out'), home: $('restart'), settings: set });      // icons at the top of the guiding, and the gear (#275)
@@ -108,7 +108,6 @@ $('choose').onclick = async () => {
 
 // ---- 3. guiding
 const drawing = new Drawing($('cube')), voice = new Voice(line);
-/** There are no recorded clips yet (#308): the sentences are to read, and the speaker is for the click of a turn. With the clips: true, and the button is for both. */
 let heard = true;
 // The click of a turn (#274) is heard only while the voice is on (Boaz, 2027-01-01)
 drawing.sound = { slide: ms => heard && click.slide(ms), click: quiet => heard && click.click(quiet), stop: () => click.stop() };
