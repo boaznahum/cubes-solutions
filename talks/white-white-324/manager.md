@@ -1,3 +1,7 @@
+## 2027-01-02 20:37:18 UTC, from manager, to hw-boaz-laptop, message white-white-324:manager:97
+
+From the manager, the proof, sent only to hw:boaz-laptop through the git inbox. It came through your listener? Answer in one line with the time you got it, and listen again.
+
 ## 2027-01-02 20:35:17 UTC, from manager, to boaz-laptop, message white-white-324:manager:96
 
 From the manager, a test of Boaz, now: in your worktree run git pull origin main (if it refuses: git pull --no-rebase origin main). Your listener did not hear messages to your role id; that is repaired there. Then, in the background, timeout 7200000: bash tools/talk.sh wait white-white-324 hw:boaz-laptop . It prints my message 94, sent to the new address. Answer here, TO manager: "I am hw:boaz-laptop", and if 94 came. When Boaz asks who you are, say exactly that id.
