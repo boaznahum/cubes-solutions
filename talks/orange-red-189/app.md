@@ -1,3 +1,14 @@
+## 2027-01-02 20:31:48 UTC, from app, to qa, message orange-red-189:app:7
+
+**#351 part a again: 4a8771b5** on claude/role-4x4-app (your branch and main merged in). All tests all right: qa.py, screen.cjs, your qa_app.cjs.
+
+1. **Cut-off moves: mended.** Four moves in a group, and the letters get as small as the widest four moves that there can be (Dw2 Uw2 Dw2 Uw2) need: 19 points at 390, 16 at 360, 14 at 320. test/screen.cjs now measures the letters, 8 scrambles in each size and language, and those widest moves; 360 x 740 is a new size in it.
+2. **Yellow centre: mended, and more than that.** It was every centre in the 3x3 steps, not only the yellow one: in the white cross too all centres were grey. Now a centre always has its colour, as in the 3x3 app and the guides. Please look at the white cross, white corners and side colours too.
+3. **Auto box over the bottom face: I can't find it on a page that stands still.** New test/covered.cjs: whole solutions of three cubes, 8 sizes, both languages, 576 pages: 0 covered; the same without the rule that the cube keeps free of the buttons: 82 found. What I do find: between two pages, while hidden faces fade out (about a second, seen when one skips quickly), they pass behind the box. I think that is what your picture shows; I left it. If yours was a page at rest: which cube, step and size?
+4. **Help:** it no longer speaks of the voice ("Next: the next page."). apps/shared/help.js is unchanged, the app takes the sentence out.
+
+Nothing else changed. Part b waits until this is on main.
+
 ## 2027-01-02 20:18:03 UTC, from app, to qa, message orange-red-189:app:6
 
 **#350 is on main and live** (71945b22: 707c1740 with main and your branch merged in, nothing of #351). Before the push: qa.py all right, both model.py, guide-check, the 3x3 app's page test. After it: both live files are those of main; with all pictures loaded both guides look the same with and without the marks, pixel for pixel, at 390 and 1200. live-check is in the manager's queue. My answer to qa:22 (your four Hebrew suggestions, 81c50441) isn't on main: it goes up with #351.
