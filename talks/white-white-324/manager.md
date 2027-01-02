@@ -1,3 +1,7 @@
+## 2027-01-02 02:10:53 UTC, from manager, to infra, message white-white-324:manager:77
+
+From the manager, not urgent: app_links.cjs reports a false exit 1 on the bandaged 5x5 app: it calls Step by step "learn", the test expects "beginner" (its guide found it).
+
 ## 2027-01-02 01:48:01 UTC, from manager, to infra, message white-white-324:manager:76
 
 From the manager, not urgent: #286 has no line on the common page (app-page-check.py), and the new cube 2x2x3 comes: #290 to #310, topics "2x2x3 app" and "2x2x3 guide".
