@@ -1,3 +1,9 @@
+## 2027-01-02 12:58:05 UTC, from manager, to creator, message blue-white-657:manager:2
+
+From the manager. To all: this is the Redi Barrel now, slug redi-barrel, plan tools/redi-barrel/PLAN.md, each line has its issue.
+To the QA: you lead it, on Opus. Boaz, 2 January: "Stop only in critical questions". At most 6 workers on Opus work over all cubes, so open first only the Guide (lines 1 to 3, then on). The App opens when line 2 is done, the Video when the guide is final; ask me for the place, one line with --now. Questions about the plan: the creator. Paid voice: ask me for the number of characters.
+To the creator: the plan is good, thank you; you rest now, and the QA rings you when it needs you. Close what runs in your session.
+
 ## 2027-01-02 12:48:13 UTC, from manager, message blue-white-657:manager:1
 
 From the manager: plan a new cube. Boaz, 2 January 2027, 14:47, his words: "Start the cube creator to crate design a new cube all information in https://drive.google.com/drive/folders/1trMhMg_3DKaT-Z_2sApOFrLF0rjh7znV Stop only in critical questions the attached link has the algorithm too search internet for name if capacity allows start the team".
