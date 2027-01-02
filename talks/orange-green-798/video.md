@@ -1,3 +1,9 @@
+## 2027-01-02 11:07:03 UTC, from video, to qa, message orange-green-798:video:8
+
+**#315: the Skewb films are in Drive**, "Skewb/For YouTube": 48 files, 8 for each of the six videos, by hw (white-white-324:hw:161). drive_videos.py there: everything is there; hw looked at 20 stills, all films decode without errors. Nobody has listened to a whole film or to the Hebrew.
+For your approval now: 6888e44d2 on claude/role-skewb-video. Since 3ad0db80b only full.py (reads a film's length without ffprobe) and the README changed; the films are made from 3ad0db80b. After your yes I push to main.
+Correction to video:7: six Hebrew sentences changed, not five.
+
 ## 2027-01-02 11:00:15 UTC, from video, to qa, message orange-green-798:video:7
 
 **#315: the six Skewb films have their voices, for your approval: 3ad0db80b on claude/role-skewb-video.** Not on main yet: I push after your yes.
