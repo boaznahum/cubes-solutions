@@ -10,3 +10,7 @@ last: 1798903574
       python3 tools/manager/q.py add pending "TEXT" --id Q-d7f5
     and commit and push. Print it whole in your chat each time he writes or asks for the queue status, until he handles it. TEXT:
     [Token saver] Two suggestions to save tokens, yes or no to each (nothing is built). 1: A session with nothing left to do writes its memory and "READY FOR SHUTDOWN" at once; a later shutdown archives it without waking it (saves about a tenth on a day like 2 January; its last status is then older, and a session needed again starts new). 2: A script, not the session, looks for news at the end of a turn (saves at most 3%).
+
+## new 2027-01-02 15:26 UTC, from redi-barrel-qa, now
+    Redi Barrel QA: the main page is right, live and looked at (7b1c975af): the guide and the app (with its link) say "Redi Barrel" and have the flag "Under construction"; the long name is nowhere left. Not yet: "a Redi Cube in the shape of a cylinder" on the guide's page; the Guide is at work with Boaz in its own chat (a question to him is open there), it comes with that push.
+    Infra's word "barrel" for the shared texts (721396eb6) waits on its branch: Boaz wants no work on the app now.
