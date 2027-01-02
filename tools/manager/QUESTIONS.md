@@ -64,8 +64,6 @@ Nothing.
 
 2b. *Task.* **[Polaris auditor]** (30 December, 19:14) Go over the auditor's results. Second audit: 15 points, all open (guide 1 to 10, sheets 11 to 13, video 14, app 15). The worst: in dark mode Figure 2 loses its labels. First audit: only point 1 is open (new move names, app 1.17 and new clips). Say "show it" and I make you a page of it.
 
-Q-a72d. *Question.* **[Polaris video]** (30 December, 21:38) The voice for the three clips made again: about 1,100 characters, Google voice Umbriel, about 3 cents at list price, and likely free within Google's monthly million (not looked up). May it be spoken? Yes or no. The same chat also asks about the length of the "sharp moves" clip (up to about 28 minutes of drawing on your computer): answer both there.
-
 Q-9e3d. *Question.* **[Bandaged 5x5 app]** (31 December, 02:16) #232: finished parts now keep their colours (2.33 live). One place left: step 5, the page "What is left", one part is lit while it is said and all else is pale, as you asked in #80. Leave it (A), or keep finished parts coloured there too (B)?
 
 Q-ca65. *Question.* **[Polaris]** (1 January, 02:10) The red "under construction" flag is off the Polaris app. Take it off the Polaris guide in the list of guides too? Yes or no.
@@ -88,7 +86,7 @@ Q-d4bf. *Notification.* **[Bandaged 5x5 video]** (2 January, 03:51) In the night
 
 Q-0e56. *Task.* **[2x2x3]** (2 January, 07:09) The new cube is live, guide and app 1.0: https://boaznahum.github.io/cubes-solutions/guides/2x2x3/ and https://boaznahum.github.io/cubes-solutions/apps/2x2x3/ . Look at the story, the name "Tower Cube", the colours and Step 3: all was chosen without you (tools/2x2x3/PLAN.md, section 3). The Hebrew of the app and of the films was read by nobody yet.
 
-Q-543b. *Question.* **[2x2x3]** (2 January, 04:10) Please photograph your own 2x2x3: the six faces from straight above, two or three views of a corner, solved and with a layer half turned; and the six faces of a mixed one. Daylight, no flash, full size. And may its voice be made, if it costs money?
+Q-543b. *Question.* **[2x2x3]** (2 January, 04:10) Please photograph your own 2x2x3: the six faces from straight above, two or three views of a corner, solved and with a layer half turned; and the six faces of a mixed one. Daylight, no flash, full size.
 
 Q-8ed8. *Task.* **[Bandaged 5x5 app]** (2 January, 07:27) https://boaznahum.github.io/cubes-solutions/apps/bandaged-5x5-step2/ : 3.0 is live with the whole list of features. Look at the introduction (it comes in Advanced too: right?), the Tutorial, the lessons beside the cube in Steps 1, 2, 5 and 6b. About 100 new voice clips: nobody has listened. Not tried on a real phone.
 
@@ -96,9 +94,7 @@ Q-fcbf. *Notification.* **[Skewb]** (2 January, 09:21) App 2.0 and the guide are
 
 Q-9cdd. *Question.* **[Bandaged 5x5]** (2 January, 09:23) The introduction with "Skip intro" also comes in Advanced: right, or only in Beginner? https://boaznahum.github.io/cubes-solutions/apps/bandaged-5x5-step2/
 
-Q-1d6b. *Task.* **[Skewb video]** (2 January, 09:45) Watch the six previews without a voice; the Hebrew is a draft. Then: shall the films get a voice, also if it costs a little (#315)? https://drive.google.com/drive/folders/1CluU44Q77s_9RKZDIZ0fh4c9AAdC3m_h
-
-Q-ccf3. *Notification.* **[Token saver]** (2 January, 12:03) The order to save tokens is done, all on main. The same small manager job, measured three times each: 42% lower cost at list prices; a whole day will save less. Not tested: a day of real work. Shall its session be closed?
+Q-1d6b. *Task.* **[Skewb video]** (2 January, 09:45) Watch the six previews without a voice; the Hebrew is a draft. https://drive.google.com/drive/folders/1CluU44Q77s_9RKZDIZ0fh4c9AAdC3m_h
 
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 

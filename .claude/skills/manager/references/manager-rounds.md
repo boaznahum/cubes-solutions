@@ -6,7 +6,7 @@ Everything for the manager waits in one background queue on git (`tools/manager/
 
 1. **First at every wake, also when Boaz writes:** `bash tools/manager/wake.sh take`. Not when the hook says "Your background queue is empty": it has just looked (2027-01-01). It looks once at the open teams (`watch.sh`: stuck, wrong model, the site's publishing failed) and gives all that waits.
 2. Handle all of it in one round. What Boaz must see or decide goes in his queue, `python3 tools/manager/q.py add KIND "[Who] text"`; "ANSWERED Q-1a2b": `q.py answered Q-1a2b "his words; to whom"`; the rest you pass on or answer. Push.
-   **"from ROLE, Boaz, now":** Boaz typed it in that session's chat. Handle it first. What he ordered goes on at once; for money, uploads and deleting he must still say yes in the manager's own chat.
+   **"from ROLE, Boaz, now":** Boaz typed it in that session's chat. Handle it first. What he ordered goes on at once; for uploads and deleting he must still say yes in the manager's own chat (money: `tools/manager/GOAL.md`).
 3. `bash tools/manager/wake.sh done`. Restarted before that: the next `take` gives the items again.
 4. End your turn. Start nothing that waits for messages: no listener, no loop, no wake-up on a timer. Between two wakes nobody looks at the teams.
 
