@@ -1,3 +1,7 @@
+## 2027-01-02 05:29:29 UTC, from manager, to bandaged-qa, message orange-orange-704:manager:6
+
+From the manager. ANSWERED Q-4876: Boaz, 2 January, in my chat: "Yes, keep the one-sequence yellow cross". It stays in 3.0. Does the guide (Step 5) say the same as the app in Beginner? If not, that is a last line for the Guide. Also note it in the plan.
+
 ## 2027-01-02 02:16:00 UTC, from manager, to bandaged-qa, message orange-orange-704:manager:5
 
 From the manager, before your full test: in the 2x2 a check that failed only when all ran together was NOT the slow machine but a real fault: on a slow phone a new cube looked dead for some seconds (the red photo-page check; repaired in 2x2 2.1, 967606f43). So a check that is red in the full run and green alone: look for the cause first, and see whether your app has this fault too.
