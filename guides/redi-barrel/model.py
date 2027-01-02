@@ -18,6 +18,7 @@ over, the front stays in front (left and right change).
 Run:  python3 model.py        (prints each check; fails loudly if one is wrong)
 """
 import random
+from functools import lru_cache
 from itertools import product
 
 CORNERS = list(product((-1, 1), repeat=3))
@@ -31,11 +32,15 @@ UP, DOWN = (0, 1, 0), (0, -1, 0)
 
 
 def dot(a, b): return sum(p * q for p, q in zip(a, b))
+@lru_cache(None)
 def app(m, v): return tuple(dot(r, v) for r in m)
+@lru_cache(None)
 def mul(a, b): return tuple(tuple(sum(a[i][k] * b[k][j] for k in range(3)) for j in range(3)) for i in range(3))
+@lru_cache(None)
 def inv(m): return tuple(zip(*m))
 
 
+@lru_cache(None)
 def third(a):
     """A third of a turn about corner a, clockwise for somebody who looks at that corner from outside."""
     col = lambda v: tuple((a[i] * dot(a, v) - v[i] - c) // 2 for i, c in enumerate(
@@ -43,12 +48,15 @@ def third(a):
     return inv(tuple(col(v) for v in ID))
 
 
+@lru_cache(None)
 def place(name):
     """'UF' -> (0, 1, 1), 'DFL' -> (-1, -1, 1)"""
     return tuple((p in name) - (m in name) for p, m in ("RL", "UD", "FB"))
 
 
-def name(v): return ("U" if v[1] > 0 else "D" if v[1] else "") + ("F" if v[2] > 0 else "B" if v[2] else "") + ("R" if v[0] > 0 else "L" if v[0] else "")
+@lru_cache(None)
+def name(v): return "".join("" if not v[i] else p if v[i] > 0 else m for i, p, m in ((1, "U", "D"), (2, "F", "B"), (0, "R", "L")))
+@lru_cache(None)
 def kind(v): return "corner" if v in CORNERS else "end edge" if v[1] else "long edge"
 
 
