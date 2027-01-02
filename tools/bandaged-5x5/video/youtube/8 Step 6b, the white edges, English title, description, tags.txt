@@ -1,0 +1,42 @@
+TITLE
+Bandaged 5x5 cube: step 6b, the white edges and parity
+
+DESCRIPTION
+The halves of the four white edges, and what to do when two halves are left swapped (parity).
+
+The written guide, with every picture: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/
+This step in the guide: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step6b
+Cheat sheet to print: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/cheat-sheet.html
+The app, for your own cube, step by step: https://boaznahum.github.io/cubes-solutions/apps/bandaged-5x5-step2/
+
+All guides and applications: https://boaznahum.github.io/cubes-solutions/guides/
+
+Comments, fixes or ideas to make this better? Write to me: boaznahumcubes@gmail.com
+
+Chapters of this video
+0:00 Step 6b: the white edges
+0:27 How it works
+0:50 Part 1: white on top
+1:11 Part 1: white on the side
+1:39 Part 1: from the back halves
+2:13 Part 1: left of the middle
+3:15 The back edge, and an empty store
+3:30 Part 2: the last two edges
+4:39 Part 2: good half at the back left
+5:30 Two halves swapped: parity
+6:17 The whole step 6b
+
+The other videos in this series
+Video 1: The story
+Video 2: Step 1, the yellow layer
+Video 3: Step 2, the long tiles up
+Video 4: Step 3, the long tiles home
+Video 5: Step 4, the yellow centres
+Video 6: Step 5, finish the 3x3
+Video 7: Step 6a, the side edges
+Video 9: Step 6c, the last centres
+
+#cube #bandagedcube #5x5cube
+
+TAGS
+bandaged cube, bandaged 5x5, 5x5 cube, cube solving, puzzle tutorial, how to solve, twisty puzzle

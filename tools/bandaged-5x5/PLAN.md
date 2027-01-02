@@ -54,6 +54,12 @@ Guide lines 16 to 20 and line 21 wait for nothing of the app and are pushed on t
 
 **What I chose, in place of a question:** no signs in Steps 1, 2, 4 and 6c, where pink, grey and colour already say what is done and the signs would cover small squares; three shown faces at most, and never changed in the middle of a case; one big version 3.0; the picture of #285 only for the twist, because every other case of this guide is done once.
 
+**What the guide session chose (lines 16 to 20):**
+
+- Line 16: 49 links; `app_cases.mjs` proves each one. **Cases 2, 10 and 11 of Step 2 have none:** only cubes that begin at Step 2 have them, and there `src/link.js` finds no part of Step 2 (`step=2.2` opens the first page). When the App repairs that: `c09` (2), `c05` (10), `c11` (11). No ready cube shows the dot or L of Step 5's cross with the guide's own sequence.
+- Lines 18 and 19: `figures.readable` makes the words as large as the phone needs; the goal pictures are drawn with more points.
+- Line 20: the picture has its words inside it, so the text that the app follows didn't change. **No picture on the sheets:** the colour one would need a fifth page on Letter paper, so it says it in words; the black-and-white one has one line for Step 5 (Boaz).
+
 **What went wrong in other cubes:** a cell said "yes" and nobody had looked. So a line is done only when its "Done when" was run. A test that clicks through many pages is cut by a time limit and then says OPEN: run `test/comments.cjs` in its five parts (`PART=1` to `5`), three at a time.
 
 **What still needs Boaz** (no line waits for it):
