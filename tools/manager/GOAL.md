@@ -42,7 +42,10 @@ Fixed on 2 January 2027. **It gets shorter, never longer:** something new that a
    - [ ] the guide
 10. **4x4, reduction method** (the same message: "Ask the cube creator to design abd write documents for nex cube 4x4")
    - [x] design and documents, `tools/4x4/PLAN.md` (2 January)
-   - [ ] his "go" and his choice for one flipped pair; then its issues and its team
+   - [x] his "Short one, start 4x4" (2 January, 20:14), its issues, its QA and Guide
+   - [ ] the guide
+   - [ ] the app (after the guide)
+   - [ ] the videos (after the app)
 
 **Only Boaz can do these; no team waits for them, and they don't keep a cube from being finished:** upload to YouTube, try a real phone, listen, photograph a puzzle (#309), close issues. They stand in his queue, once. "Play with the cube" (#279) in the other cubes is not part of this goal before his word.
 

@@ -31,6 +31,7 @@
 | 2x2x3: QA, App, Guide, Video, and its creator (all Opus until the cube is finished) | `white-yellow-276` as `qa`, `app`, `guide`, `video`, `creator` | App `app-2x2x3`, Video `video-2x2x3` |
 | Redi Barrel: QA, App, Guide, Video, and its creator `new-cube-creator` (all Opus until the cube is finished) | `blue-white-657` as `qa`, `app`, `guide`, `video`, `creator` | App `app-redi-barrel`, Video `video-redi-barrel` |
 | Big cubes (commutators, edge pairing): QA, Guide; and the creator of the 4x4, `4x4-creator` | `green-green-466` as `qa`, `guide`, `creator` | |
+| 4x4: QA, Guide (App, Video later) | `orange-red-189` as `qa`, `guide`, `app`, `video` | |
 | Hardware | | `hw` |
 | Cloud hardware (reserve) | | `cloud` |
 | Designer | | `designer`, only with the manager |
