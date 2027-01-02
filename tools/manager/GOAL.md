@@ -15,7 +15,7 @@ Fixed on 2 January 2027. **It gets shorter, never longer:** something new that a
    - [x] the films with the realistic cube (#253), logo and descriptions (#216, #264): in Drive, 2 January
 2. **2x2x3**
    - [ ] app: the voice (#308); photos in uneven light (#311); the picture after the background
-   - [ ] the films with a voice, with the drawn cube (#310)
+   - [x] the films with a voice, with the drawn cube (#310): in Drive, 2 January
 3. **Skewb: finished, 2 January**
    - [x] the films with a voice (#315): in Drive, 2 January
    - [x] "Launch position" (#316): it never said "home gate", nothing to replace
