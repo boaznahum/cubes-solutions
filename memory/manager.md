@@ -1,4 +1,4 @@
-Saved 2027-01-02 06:39 UTC, commit f945d9f29
+Saved 2027-01-02 07:20 UTC, commit c0e52a13d
 
 Manager, 2 January, 03:20. Times: Israel (UTC+2). Boaz set this chat to Opus. Every message to him ends with the line of tools/manager/queue_line.py.
 TOOLS: queue only with tools/manager/q.py; tools/manager/issue_line.py for one line of an "All" issue (then the label CUBE-live). Push: commit, bash tools/manager/push_main.sh [PATHS], git push origin HEAD:claude/role-manager.
@@ -17,4 +17,4 @@ CONTEXT TEST after a /clear: manager 45,445; designer 55,637; 3x3 app 44,809; be
 q.py add: the text is an argument, not stdin: q.py add KIND "[Who] text", one argument.
 SKEWB (his yes 07:31, "be careful too many teams are on"): plan on main (21 lines), planner done (session_01YRgLpbAnyXQM8n9isaQez9); "Skewb QA" open since 07:45 (session_01YRgLpaAWKz9YrzuXSrfxGJ, Sonnet, talk orange-green-798 TO qa), opens App and Guide; Video only when both rest. #313 to #315 new.
 Asked him 07:35 and 08:20: shut down the finished teams Polaris, 2x2, Bicube (12 sessions)? #312 is live in their apps, nothing holds them. Nobody is closed before his yes.
-Skewb guide is live (lines 14 to 17), its App builds 2.0. Bandaged 5x5 3.1 and 2x2x3 1.1 LIVE 08:38, both teams rest (#311 open: 21 of 24, goal 22). Skewb App 2.0 built, 3e13b6472, waits for the QA.
+Skewb guide is live (lines 14 to 17), its App builds 2.0. Bandaged 5x5 3.1 and 2x2x3 1.1 LIVE 08:38, both teams rest (#311 open: 21 of 24, goal 22). SKEWB app 2.0 and guide LIVE 09:20, issue lines written; App and Guide rest; Video at work on line 20 (session_01YRgLpbgeKsiiGqUt5yoCSN); then the team is done, line 21 (#315) waits for Boaz.
