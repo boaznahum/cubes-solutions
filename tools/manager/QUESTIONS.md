@@ -86,7 +86,11 @@ Q-618a. *Task.* **[2x2 app]** (2 January, 03:38)
 
 Q-a119. *Notification.* **[Polaris app]** (2 January, 03:51)
 
-Q-d4bf. *Notification.* **[Bandaged 5x5 video]** (2 January, 03:51) 
+Q-d4bf. *Notification.* **[Bandaged 5x5 video]** (2 January, 03:51)
+
+Q-0e56. *Task.* **[2x2x3 guide]** (2 January, 04:10)
+
+Q-543b. *Question.* **[2x2x3]** (2 January, 04:10) 
 
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 
