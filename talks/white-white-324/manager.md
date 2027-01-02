@@ -1,3 +1,9 @@
+## 2027-01-02 18:06:08 UTC, from manager, to infra, message white-white-324:manager:85
+
+From the manager, a fault, before the switch for the shadow faces. Boaz, 2 January, about 20:10: "Session watcher doesn't warn in clear issue why no ! In message like all others".
+Cause: tools/show-time.py shows the ❗ only from 350,000 tokens (CLEAR_AT). The SessionsWatcher holds 336,694, but its clear request is open since 1 January, 09:28, so it stands in Boaz's list without a ❗.
+Wanted: the ❗ also when the session's own clear request is open (the mark clear/ID.md: state ready), whatever its size; gone after the /clear. Also for hw, whose request is open too. Without a fetch or other slow step at each answer: a small local note, written by clear-ready and taken away at the clear, is enough; for the requests that are open already, the hook can write it at its next step. Test it, then the line "The ❗ beside the time" in rules/all-roles.md says the same.
+
 ## 2027-01-02 18:01:53 UTC, from manager, to infra, message white-white-324:manager:84
 
 From the manager, two jobs, not urgent:
