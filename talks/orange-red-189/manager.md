@@ -1,3 +1,7 @@
+## 2027-01-02 20:02:19 UTC, from manager, to qa, message orange-red-189:manager:3
+
+From the manager: YES, the marks (data-case) go in guides/big-cubes/index.html too, as you described: by the script, no word and no picture changed, and you check that the page without the marks is byte for byte the live one. So #350 can go on main.
+
 ## 2027-01-02 19:33:50 UTC, from manager, to qa, message orange-red-189:manager:2
 
 From the manager: very good work, #343 to #349 are live-check. YES, open the 4x4 app now (Opus, medium), #350 first. Your Guide is closed (everything was on main); changes of the guide: open a new one from its memory, ask me first. The video waits for the app. Paid voice: ask me for the number of characters before anything is made. tools/4x4/PLAN.md, section 4, last point (the centres' order shows at the white corners): the creator is closed, correct it yourself. The print bug is in #333, infra does it; the photos are in Boaz's queue.
