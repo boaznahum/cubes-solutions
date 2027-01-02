@@ -57,7 +57,7 @@ void main() {
     if (kind != 1. && a.y < .1 && !onEnd) { float hole = length(vec2(min(angle, 2. * Q - angle), a.y)); shade *= mix(.1, 1., fine(.045, hole)); }      // the small hole in the middle of a side
     for (int i = 0; i < 2; i++) { float q = marks[i]; if (q > 0.) { float inner = 1. - fine(.072, d.z), band = fine(.012, d.z) * (1. - fine(.058, d.z)); mark = mix(mark, mix(ring[2 * i + 1], ring[2 * i], band), inner * q); on = max(on, inner * q); } }
   }
-  if (mode < -.5 && on == 0.) discard;                                                   // only the outline
+  if (mode < -.5 && (on == 0. || facing < .03)) discard;                                 // only the outline, of what looks to the reader
   vec3 c;
   if (far > 0) c = base * mix(.6, 1., shade) * .92;                                     // seen through the barrel: flat and plain
   else {
@@ -97,6 +97,7 @@ export function round([x, y, z], angle) { const c = Math.cos(angle), s = Math.si
 /** All pieces of this barrel: [piece, how it is turned now, its colour, its outlines]. shown(piece): the name of its colour, or 'grey'. marks: [{at: place, colour: 'orange' or 'cyan', alpha}]. t: {corner (null: the whole barrel), axis, angle} while something turns. */
 function pieces(barrel, shown, marks, t) {
   const by = t && round(t.axis, t.angle);
+  if (barrel.entries) return barrel.entries.map(({ piece, how, colour, at }) => [piece, by ? product(by, SPUN[how]) : SPUN[how], PAINT[colour], marks.filter(x => x.at === at)]);      // one that is entered by hand and not whole yet (hand.js)
   return PLACES.map((p, i) => { const where = barrel.where(p), m = SPUN[barrel.how[i]]; return [p, t && (!t.corner || goesWith(t.corner, where)) ? product(by, m) : m, PAINT[shown(p)], marks.filter(x => x.at === where && !stays(x, t))]; });
 }
 /** The outline of a place stands still while the piece in it turns away. */
@@ -107,6 +108,7 @@ export function solid(S, barrel, shown, marks = [], t = null) {
   g.disable(g.DEPTH_TEST); g.uniform1f(u.mode, 2); g.uniform1f(u.grow, 1 + Math.max(.012, 1.3 / S.s)); for (const [p, m] of all) S.piece(p, m, [RIM, RIM]);
   g.enable(g.DEPTH_TEST); g.uniform1f(u.mode, 0); g.uniform1f(u.grow, 1); for (const l of all) S.piece(...l);
   g.uniform1f(u.mode, -1); g.uniform1f(u.grow, 1.003); for (const m of marks) if (stays(m, t)) S.piece(m.at, ONE, PAINT.grey, [m]);
+  g.disable(g.DEPTH_TEST); for (const l of all) if (l[3].length) S.piece(...l); g.enable(g.DEPTH_TEST);      // once more, over everything: a piece that sticks out must not hide the outline of the one behind it
 }
 /** Which piece is where on a picture of w x h points: a function of [across, down], from the top left: {piece, part: 0 its flat end, 1 its side, 2 a wall, 3 the black inside}, or null. */
 export function ids(S, w, h, barrel, t = null) {
