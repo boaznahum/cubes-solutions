@@ -120,7 +120,7 @@ export function together(d, small, cap = CAP) {
 const AGAIN = 40, RIVAL = 20;
 /** Two photos of one face: nearer than this at the best way round, for one square on average. One light may be stronger than the other, and warmer by LAMPS: red never becomes orange by it. The two small faces often look alike on a good cube, so two sides that are as near go before them. */
 const TWICE = 6, BENT = 12, LAMPS = .3, mid = l => { const s = l.slice().sort((x, y) => x - y).slice(1, -1); return s.reduce((a, b) => a + b, 0) / s.length; };
-/** A cube that is not to be trusted: the light is hard (the colours are far from any light, all squares together by more than HARD), and the photos fit no cube unless they are bent by more than UNSURE. Then another cube may be the true one: the page asks for new photos (#304). Measured on 39 made-up cubes, test/photos.py. */
+/** A cube that is not to be trusted: the light is hard (the colours are far from any light, all squares together by more than HARD), and the photos fit no cube unless they are bent by more than UNSURE. Then another cube may be the true one: the page asks for new photos (#304). HARD was 300 until the white light of a lamp counted (#311); the same squares cost less than half since then. Measured on made-up cubes, test/photos.py, and with a strange photo in every set, tools/2x2x3/photo_mixed.mjs. */
 const HARD = 110, UNSURE = 8;
 /** With shine much can be explained, so it must need little bending. */
 const LAMP = 6;

@@ -85,8 +85,8 @@ def mixed(a):
     return how, r, f"{how}  cube {os.path.basename(there)} with a photo of {os.path.basename(other)}: {r.get('error')}, bend {r.get('bend')}, cost {r.get('cost')}"
 
 
-# The made-up cubes of make_photos.py that ask for new photos in ordinary light, in version 1.0: (cube, light). Strong shine made brighter still; 21: a plain cube, one face isn't found. Another one is a step back (#304).
-ASKS = {("12", "brighter"), ("47", "brighter"), ("68", "brighter"), ("21", "flat")}
+# The made-up cubes of make_photos.py that ask for new photos in the light of LIGHTS, in version 1.1: {cube: lights}. All have strong shine, but 21: a plain cube, one face isn't found. Another one is a step back (#304, #311).
+ASKS = {(cube, light) for cube, lights in {"12": "warmer brighter flat", "21": "flat", "103": "colder", "145": "colder brighter", "215": "brighter", "229": "brighter", "250": "colder darker brighter"}.items() for light in lights.split()}
 
 
 if __name__ == "__main__":
