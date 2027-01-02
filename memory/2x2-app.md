@@ -1,11 +1,11 @@
-Saved 2027-01-02 01:11 UTC, commit 423be05aa
+Saved 2027-01-02 01:43 UTC, commit 165b456cd
 
 # Memory of 2x2-app (2027-01-02)
 
 ## Live: 2x2 app 2.0, main 423be05aa
 Lines 1 to 12 of tools/2x2/PLAN.md: #258 #268 #271 #259 #265 #266 #276 #272 #274 #275 #230 #267 #286. My choices are in the plan, "What the app chose". The QA runs qa.py live next.
 
-## In work: nothing. Not on main: nothing.
+## In work: 2.1, commit 165b456cd, waits for the QA's yes (blue-blue-773:app, the newest). It repairs: a new cube waited for cubes.json. Then push to main, look at the live page.
 
 ## Not checked
 Nobody has listened to the 7 new clips of each language; no real phone.
