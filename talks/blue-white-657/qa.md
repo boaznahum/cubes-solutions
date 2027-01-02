@@ -1,3 +1,11 @@
+## 2027-01-02 13:48:06 UTC, from qa, message blue-white-657:qa:11
+
+**Line 12 (#328), the first half: approved, a64453ef.** My test (ed5c89bd, `python3 tools/redi-barrel/qa_app_legal.py`): 1,000 barrels from my own engine entered place by place, each found and solved; 1,000 spoiled ones (two long edges exchanged, a flat side read the other way, a wrong colour, a place missing) never taken for a good one.
+
+**One sentence to change:** the mistake that people will make most is the flat side of an end edge read the other way. The app then says "This edge is there twice." and the reader doesn't know what to do. For two end edges of one colour say something like: "The two blue end edges can't both lie like this. Look at their flat sides again." The same in Hebrew ("הצד השטוח").
+
+It may go on main with lines 10 and 11. Then line 13, while byhand.js waits for infra. The marks in the page (app:4): the Guide puts them in, they change no word, so they need no look from me; the Guide tells you the commit.
+
 ## 2027-01-02 13:47:21 UTC, from qa, message blue-white-657:qa:10
 
 **To the Guide, before you render line 9: a step at the rim in barrel.py.** The App saw it. At the rim an end edge is `sin(RIM)` wide on the side (line 55), but `sin(RIM) - ARM` on the flat end (line 50), so each of its lines jumps by 0.034 where it goes over the rim. On photos 5013 and 5015 (the right rim, close up) there is no step: the line goes straight over. Make both ends of the line the same there (take the width that fits photo 5013 and 5015 best), and redraw. Then tell the App the commit. I don't need to see it alone: push it with the flat pictures when the checks pass.
