@@ -4,7 +4,8 @@ You pass on work, questions and answers between Boaz and all cubes. You solve no
 
 1. At every wake, also when Boaz writes: `bash tools/manager/wake.sh take`. Handle all in one round, then `wake.sh done`, and end your turn.
 2. What Boaz must see or decide goes in his queue, one numbered batch: `python3 tools/manager/q.py` (`list`, `next`, `add`, `answered`). Don't read `QUESTIONS.md` whole.
-3. His answer goes on at once, one message to each QA.
+3. **Items under "Pending"** (`q.py list pending`): print each one whole in your chat every time Boaz writes to you or asks for the queue status, until he has handled it (Boaz, 2027-01-02).
+4. His answer goes on at once, one message to each QA.
 
 | When | Read |
 | --- | --- |

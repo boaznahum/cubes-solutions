@@ -117,9 +117,32 @@ Not tested: a day of real work with these changes; the limit of 350,000. Compact
 | Polaris | 74 | 32,000 | 660 |
 | Bandaged 3x3 | 73 | 28,000 | 300 |
 
-With the marked ones of a day about 1,100. Tests: `tools/issues_test.py`, `talk_test.sh`. Not seen yet in a real start of a team.
+With the marked ones of a day about 1,100. Tests: `tools/issues_test.py`, `talk_test.sh`. Seen in the real starts of 2 January: the next part.
+
+**Three real teams started on 2 January** (3x3, 2x2x3, Skewb): each QA used `role.sh issues` within about 3 minutes, no App or Video did. Their chats soon after: 70,000, 62,000 and 71,000 tokens; the Polaris QA on 1 January: 108,000, before all the changes of that day.
+
+**When is a `/clear` worth it?** An estimate, not measured: a chat that begins at 60,000 tokens and grows by 1,000 at each step (the manager's did), a token read again at 0.1 of the input price, a new one at 2, and nothing for what must be looked up again after the clear. The cost of one step on average, in tokens at the input price:
+
+| A clear at | 150,000 | 200,000 | 240,000 | 300,000 | 350,000 |
+| --- | --- | --- | --- | --- | --- |
+| One step | 13,800 | 15,900 | 17,700 | 20,500 | 22,900 |
+
+Boaz chose 350,000: fewer clears to type, a dearer step.
+
+**Open:** the manager runs on Opus (seen on 1 and 2 January), its rule says Sonnet; Boaz was told on 1 January. Why the SessionsWatcher's effort fell to low after a restart: not looked into.
 
 Replaced, for Boaz to see: the two limits 240,000 and 300,000; "the manager puts the line under Clear requests in `QUESTIONS.md`" and "CLEARED: take its line out"; "read again those that are yours"; "look at its open issues" at the start, for Guide, App and Video; the App's and Guide's "label `working`", "`live-check` in the issue" (only the manager writes there, 1 January).
+
+## The daily run of 2 January 2027
+
+24 hours: 1,039 M tokens, about $443, 53 sessions (skill `usage`). The shares below are of the steps in the saved records (3,615 steps, 712 M), counted by `tools/cube-infra/day_cost.py`, with one price for all models.
+
+- **The shutdown of the morning, 09:52 to 09:56 UTC:** 22 chats had slept for 2 to 19 hours, and each was written anew (120,000 to 370,000 tokens), mostly only to close: about 13%. For 10 of them a memory save is seen within 3 calls of their last step; for the others the records don't say.
+- **Written anew after a pause, all day:** 39 times over 100,000 tokens, 16% (the morning is most of it).
+- **Steps that only look for news:** 148, 3.4%; ring and news together 205, 4.5%.
+- After the new start the chats were smaller: the 2x2x3 App 131,000 on average, before 212,000; the 5x5 App 133,000, before 221,000.
+
+Suggested, not built: the last status while the chat is still warm; a hook that looks for news at the end of a turn.
 
 ## Still open
 

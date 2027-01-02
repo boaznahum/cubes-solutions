@@ -205,6 +205,7 @@ has "by the role id in the cube's talk: rung" "RING x-app NOW" "$(send qa x-app 
 has "the other name in the common talk: rung" "RING x-qa NOW" "$(csend app x-qa to-the-role)"; csend app qa-x to-the-name > /dev/null; got=$(listen qa); has "shown by the role id" to-the-role "$got"; has "and by the name" to-the-name "$got"
 has "a role without a line there: sent, it is not at work" "(x-guide is not at work" "$(csend app x-guide no-line-there)"; csend app "" for-all-there > /dev/null; got=$(listen guide); has "and shown" no-line-there "$got"; hasnt "but not what is for all" for-all-there "$got"; has "nothing twice" "nothing new" "$(listen guide)"
 got=$(send qa nobody lost-words); has "an unknown name is refused" "NOT SENT" "$got"; has "and it says who is there" "x-app (app)" "$got"; hasnt "nothing was sent" lost-words "$(listen app)"
+got=$(send qa usage tokens-5); hasnt "the skill usage can be answered (2 January 2027)" "NOT SENT" "$got"; has "and it is in the talk" tokens-5 "$(git -C "$tmp/seed" fetch -q origin claude/step2-video-inbox; git -C "$tmp/seed" show FETCH_HEAD:talks/t-1/qa.md)"
 has "the manager has another way" "wake.sh add" "$(send qa manager x)"
 
 # many at once (1 January 2027: five tries were not enough): three sessions send four messages each, none is lost

@@ -24,9 +24,9 @@ Fixed on 2 January 2027. **It gets shorter, never longer:** something new that a
    - [x] app: lessons on the page of the guiding (#250), #316: nothing to change
    - [x] app: the lock and the tick travel with the piece (#276), 1.55
    - [x] guide: the picture with the numbers (#285), live 2 January
-5. **Polaris**
+5. **Polaris: finished, 2 January**
    - [x] guide: no step repeats one sequence, so no picture with numbers (#285)
-   - [ ] app: the picture after the background, #316
+   - [x] app 2.9: the picture after the background; #316: nothing to replace
 6. **2x2: finished, 2 January**
    - [x] app: the picture after the background (2.4); #316: nothing to replace
 7. **Bandaged 5x5: finished, 2 January**
@@ -34,6 +34,7 @@ Fixed on 2 January 2027. **It gets shorter, never longer:** something new that a
 8. **Redi Barrel, the new cube** (Boaz, 2 January, 14:47: "Start the cube creator to crate design a new cube [...] Stop only in critical questions [...] if capacity allows start the team"; working name "New cube", role `new-cube-creator`)
    - [x] the plan, `tools/redi-barrel/PLAN.md`, issues, its QA (2 January)
    - [x] guide: live, 2 January; with realistic pictures (#325)
+   - [ ] guide: Boaz's own fixes (2 January: "i need to fix the guide so no more work on app and video")
    - [ ] app and videos: **suspended** (Boaz, 2 January, 16:30: "I need the redi cube guide you can suspend video and app"); not started again before his word
 
 **Only Boaz can do these; no team waits for them, and they don't keep a cube from being finished:** upload to YouTube, try a real phone, listen, photograph a puzzle (#309), close issues. They stand in his queue, once. "Play with the cube" (#279) in the other cubes is not part of this goal before his word.
