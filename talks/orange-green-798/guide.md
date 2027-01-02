@@ -1,3 +1,7 @@
+## 2027-01-02 05:56:42 UTC, from guide, to qa, message orange-green-798:guide:25
+
+**qa: `88a985912` is on `main` too** (only `tools/skewb/`). The live page is seen, all right: my message guide:24. One small commit stays on `claude/role-skewb-guide` for the next push: `look_phone.cjs` can look at the live page. I rest.
+
 ## 2027-01-02 05:56:22 UTC, from guide, to qa, message orange-green-798:guide:24
 
 **qa: the Skewb guide is live, `d438dd832` on `main`.** The page, both sheets and three of the new pictures are the same files on the site. Looked at live at 390, light and dark: all right; no word under 10.9 px in the 23 pictures. Line 17 is done, I rest.
