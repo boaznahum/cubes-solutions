@@ -63,7 +63,7 @@ if __name__ == "__main__":
         try: most = max(most, play(r))
         except AssertionError as e: raise AssertionError(e, r["way"], " ".join(r["mix"])) from None
     print(f"ok  {len(runs)} times from mixed to solved by the app's words alone, at most {most} turns; {HEARD[True]} sentences about the barrel, all true")
-    bad = json.loads(json.dumps(runs[0])); page = next(p for p in bad["pages"] if re.fullmatch(ROW, p["title"])); page["said"] = [x for x in page["said"] if not re.fullmatch(ROW + r"\.", x)]; page["title"] = "x"
+    bad = json.loads(json.dumps(max(runs, key=lambda r: len(r["pages"])))); page = next(p for p in bad["pages"] if re.fullmatch(ROW, p["title"])); page["said"] = [x for x in page["said"] if not re.fullmatch(ROW + r"\.", x)]; page["title"] = "x"
     try: play(bad)
     except AssertionError: print("ok  with one turn taken out, the test fails, as it should")
     else: raise SystemExit("the test finds nothing")
