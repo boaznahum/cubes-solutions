@@ -96,11 +96,15 @@ if __name__ == "__main__":
     true = names([json.load(open(f"{d}/truth.json"))["squares"] for d in dirs])
     jobs = [(d, all_dirs[(all_dirs.index(d) + 1) % len(all_dirs)], 1 + i % 6) for i, d in enumerate(dirs)] if kind == "mixed" else [(d, n, x) for d, n in zip(dirs, true) for x in {"shapes": SHAPES, "uneven": UNEVEN}.get(kind, LIGHTS)]
     with ThreadPoolExecutor(os.cpu_count()) as pool:
-        got, free, sides = [], 0, 0
-        for g in pool.map(mixed if kind == "mixed" else one, jobs):
+        got, free, sides, each = [], 0, 0, {}
+        for job, g in zip(jobs, pool.map(mixed if kind == "mixed" else one, jobs)):
             got.append(g[0].split(" (")[0])
             unsure = (g[1].get("sure") or [False] * 6).count(False)
             free, sides = free + (g[0] == "right" and not unsure), sides + unsure
             print(g[2], flush=True)
+            if kind != "mixed":
+                each.setdefault(job[2], []).append(got[-1])
+    for k, l in each.items():      # each kind of photo by itself (#304)
+        print(f"  {k}: " + ", ".join(f"{l.count(h)} {h}" for h in dict.fromkeys(l)) + f" of {len(l)}")
     print(", ".join(f"{got.count(h)} {h}" for h in dict.fromkeys(got)), f"of {len(got)}" + ("" if kind == "mixed" else f"; {free} without any question; corners asked for {sides} of {6 * len(got)} sides"))
     sys.exit(1 if "WRONG" in got or "NOT NOTICED" in got else 0)

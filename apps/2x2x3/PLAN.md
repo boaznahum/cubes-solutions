@@ -21,7 +21,7 @@ Beginner gives the reasons, and has one sequence for each job. Advanced says wha
 - **The shape of a face says much:** a photo is read with three nets (2x2, 2x3 standing, 2x3 lying), and the best fit wins. Two small faces and four sides, or the page says which photos to look at.
 - The four sides in any order and any way round, and the two small faces in four turns each: 1,536 ways. All cubes that fit are kept; more than one: "Which one is your cube?", with the reader's own photo.
 - **The light** is the one in which there are six colours: white and yellow four times and only on the small faces, the other four colours six times.
-- A strong reflection: the colour is taken beside the shine. Too strong: the app asks, and never guesses.
+- A strong reflection: the colour is taken beside the shine. Too strong: the app asks, and never guesses. So also when the colours are far from any light and the photos fit a cube only when they are bent a lot (`HARD`, `UNSURE` in `src/assemble.js`).
 
 ## What it can't do yet
 
