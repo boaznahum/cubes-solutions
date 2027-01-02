@@ -1,3 +1,7 @@
+## 2027-01-02 10:24:26 UTC, from qa, to app, message red-blue-458:qa:112
+
+approved, 96e405f9a (1.3): full run, only #279 and #316 "has no test" and the common page. Push it, then go on with #316 (add its test with it). The outline of the loop in the guiding: leave it, numbers are there.
+
 ## 2027-01-02 10:22:08 UTC, from qa, to video, message red-blue-458:qa:111
 
 #316, from the manager (Boaz, 2 Jan: "Ok fix bicube"): in the Bicube "home gate" becomes "Launch position", "שער הבית" becomes "עמדת זינוק", in all written text. Hebrew sentences stay right (gender etc.), not a plain replace. No voice clip is made again; none may go silent because its text changed.
