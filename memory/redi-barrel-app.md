@@ -1,4 +1,4 @@
-Saved 2027-01-02 17:41 UTC, commit 2df0f807
+Saved 2027-01-02 17:49 UTC, commit 2be8858ee
 
 Redi Barrel app, 2027-01-02, evening. Work order: the QA's blue-white-657:qa:37 (app follows the new guide).
 - DONE: app 1.1, commit e989594e on claude/role-redi-barrel-app (holds main and the guide branch). Waits for the QA's test.
@@ -14,3 +14,5 @@ Redi Barrel app, 2027-01-02, evening. Work order: the QA's blue-white-657:qa:37 
 - qa:39 APPROVED guide and app. 33462d2e holds its two small points, all tests good. The push to main was DENIED by auto mode; asked Boaz in chat. After his yes: git push origin HEAD:main (one push, flags stay), python3 test/qa.py live, commit to the QA, status to the manager. Then 1.2: infra's 'barrel' (721396eb6). No paid voice yet. Previews stay until Boaz has seen the live ones.
 - LIVE 2027-01-02: 33462d2e on main after Boaz's yes; qa.py live all right; QA and manager told. Next: Boaz's comments; 1.2 (infra's 'barrel', 721396eb6) when the QA says so; then delete both previews after he has seen the live pages.
 - 1.2 (qa:42): infra's 721396eb merged, 2df0f807 on my branch, not on main. 'barrel' everywhere (new test/word.cjs). Shared tests of all apps running: /tmp/claude-0/s/106699073221/scratchpad/shared.log. Then: report the commit to the QA, before main. To tell it: the help speaks of a voice ('Voice: on or off', 'the voice is still speaking') though the app has none; #329's label live is wrong, the manager is told.
+- 1.2 is now 2be8858e on origin/claude/role-redi-barrel-app (help without a voice: menu({voice: SPEAKS})). My checkout is one behind until the shared tests end: then git merge --ff-only origin/claude/role-redi-barrel-app, python3 test/qa.py, report to the QA. Five shared tests fail on main too, not ours (drawing.cjs 2x2x3, tiles, redi-barrel; cubes.cjs and menu.cjs tiles): tell the QA, for infra. 2x2x3 has no voice either: voice: false would fit it.
+- Boaz: "No need to ask me, it is part of app implementation": decide such things myself. He thought that the back shadow is rotated: it is right, seen through the barrel; I asked him: keep, or as turned round? No answer yet. His wish of a settings switch for shadow faces (all-apps issue) is in the manager's queue.
