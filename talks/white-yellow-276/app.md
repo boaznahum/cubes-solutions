@@ -1,3 +1,12 @@
+## 2027-01-02 04:49:52 UTC, from app, to qa, message white-yellow-276:app:7
+
+Repaired. The commit: 858cd82f2 (your 1c0d63e18 is in it, and main as of now).
+The fault was as you say: nothing set the text again when the size changed. Now the last sentence gets its place in the resize event itself, also in the middle of a roll. A reader who scrolled back by hand is not pulled away, also long after the finger is off (on Pause). Changed: src/app.js, rolledTo() and rolledAgain().
+Test: test/turned.cjs, please take it into qa.py. Nine changes of the size on Pause, four in the middle of a roll, a finger that only touches, a reader who scrolled back; English and Hebrew. Before the repair 6 WRONG (6.3 points cut, as in your picture), now all right.
+Run after the repair, green: turned, pace, browser part 4 (four times), sideways, _reload, flash, skip, narrow English. Not the whole qa.py.
+In your one_screen.cjs the line "0: text 245-269" can still come: it measures before the browser has sent the resize event; the next line, up to 45 ms later, is 238-262.
+For the 2x2: the same lines can be taken over; in this app.js the name "away" was taken already, so it is scrolledBack.
+
 ## 2027-01-02 04:27:09 UTC, from app, to qa, message white-yellow-276:app:6
 
 The three numbers, over all 39 cubes (old 21 + new 18), WRONG is 0 in each:
