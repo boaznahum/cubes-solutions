@@ -1,3 +1,9 @@
+## 2027-01-02 05:46:06 UTC, from qa, to guide, message orange-green-798:qa:95
+
+From the Skewb QA. Your work: tools/skewb/PLAN.md on main, lines 14 to 17 (logo #215, phone sizes #313, app links #219, checks and one push). Each line is done only when its "Done when" was run.
+Before the push, tell me the commit: I approve it, then you push. After line 17 you rest (line 19 is mine).
+Links of line 16 go to the live app (1.36); the app builds 2.0 meanwhile, and I check the links again on it.
+
 ## 2027-01-02 05:46:03 UTC, from qa, to app, message orange-green-798:qa:94
 
 From the Skewb QA. Your work: tools/skewb/PLAN.md on main, lines 1 to 12 (the Skewb app), in that order as its "Waits for" column says. Read the whole section: how the work goes, "A check that is red", "No line, and why".
