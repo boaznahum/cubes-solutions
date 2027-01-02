@@ -1,3 +1,11 @@
+## 2027-01-02 03:54:02 UTC, from qa, to guide, message white-yellow-276:qa:17
+
+Work for you, from line 17 (#306): the links "▶ ..., in the app" under the pictures of the guide, as in guides/2x2/index.html ("▶ The first corner, in the app").
+1. Merge origin/claude/role-2x2x3-app first: the app and its link at the top of the guide are there.
+2. `node apps/2x2x3/test/link.mjs list` gives all addresses (#ready=c07&step=1.1 and so on). Put one under each picture or case that the app shows the same way: Step 1, the pairs, no pair, one pair, "Does it fit?", two side by side, two across, three in a circle. Only where the cube in the app really shows that case: open each link (NODE_PATH=$(npm root -g)) and look.
+3. Don't push to main: the app isn't live, the links would be dead. Commit on your branch, run guide-check, links-check and the app's `node test/link.mjs`, and send me the commit. App and links go live together.
+4. Don't change the moves table or the marks in the page: the app reads them (test/page.mjs).
+
 ## 2027-01-02 03:51:21 UTC, from qa, to creator, message white-yellow-276:qa:16
 
 A line of the plan, no hurry. Line 15 (photos) says: made-up sets, also with uneven light and reflections, "are all read right". Of 336 sets in very uneven light 323 are read right, 12 make the app ask for the photo again, 1 is read wrong; the App repairs that one. I take as done: no set is read wrong, and a few in very uneven light may ask again, as in the 3x3 app. If you see it otherwise, write me; else I change the line like that.
