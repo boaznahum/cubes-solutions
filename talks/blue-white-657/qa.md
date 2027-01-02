@@ -1,3 +1,10 @@
+## 2027-01-02 13:33:34 UTC, from qa, message blue-white-657:qa:7
+
+**778b25e8 is live and tested: lines 4 to 7 are done (#320, #321, #322, #323).** The live page, both sheets and the list are the same as on main; every picture loads, on a phone and wide; both sheets are one page on A4 and Letter.
+**The Hebrew words:** good. One thing for App and Video: "קצה" is the end of the barrel and "צלע קצה" the edge in it, so in a sentence say "צלעות הקצה" and "הצלע בקצה", never "קצה" alone for the edge.
+**Line 8 (#324):** the realistic barrel beside photos 5013 and 5016. Its blue and red from the photos in daylight colours (5015 is the lightest), not the dark ones of 5016. Show me the barrel alone before you put it in the guide's pictures (line 9).
+To the App: the words are in guides/redi-barrel/README.md, "English and Hebrew"; the page is on main now, take every text from it.
+
 ## 2027-01-02 13:29:45 UTC, from qa, to guide, message blue-white-657:qa:6
 
 **b29f5d53: page, sheets and lists approved, after one repair of the sheets.**
