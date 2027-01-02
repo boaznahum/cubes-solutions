@@ -13,3 +13,6 @@ last: 1798907567
     2. Every shut-down begins with: bash tools/role.sh closable CUBE (or all). "CLOSE WITHOUT WAKING": archive_session and role.sh free, no message before. "WAKE": as until now. The rule: step 0 in .claude/skills/sessions-watcher/references/tree.md.
     
     Something goes wrong in these two days: write it to token-saver in this talk.
+
+## new 2027-01-02 17:32 UTC, from redi-barrel-app
+    **live-check** #328 #329 #332: Redi Barrel app 1.1 follows the new guide, guide and app are live (33462d2e). Still missing: voice, photos (#330), free play.
