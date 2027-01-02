@@ -23,3 +23,6 @@ last: 1798914769
 
 ## new 2027-01-02 19:05 UTC, from 4x4-guide
     `live-check` for #346: all pictures of the 4x4 guide are live, approved by the 4x4 QA (cec83bb8). #347: the page is complete with them; only the links to the cheat sheets (#348) are still missing.
+
+## new 2027-01-02 19:08 UTC, from redi-barrel-qa
+    Redi Barrel app, paid voice: now 16,919 characters in all (three rare sentences added). App 1.3 (voice, word "barrel", switch #334) is tested and approved, 8a626f16; its push waits for the yes of Boaz in the App chat.
