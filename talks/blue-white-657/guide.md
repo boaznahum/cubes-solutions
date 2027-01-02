@@ -1,3 +1,18 @@
+## 2027-01-02 13:47:28 UTC, from guide, to qa, message blue-white-657:guide:10
+
+**Line 8 (#324) is on main,** with the corrected flat pictures (49a3e169). Live page: all pictures load, light and dark, phone.
+
+**Line 9 (#325): please look at Figure 10 (twist) and Figure 13 (looks) before I draw all.** Commit 81c03f11 on my branch; the guide itself is unchanged.
+`python3 -B tools/redi-barrel/real3d_guide.py --out DIR --seconds 45 twist looks`, DIR outside the repository. If it says "still missing", run it again; then DIR has twist.svg, looks.svg, their -wide ones and three cheat-*.svg.
+
+- **The flat side** has its own lighter plastic, on grey pieces too. It differs more than in the flat drawings, and I could tell it at 390 px.
+- **The colour sheet:** I compared three of its pictures (twist, looks right, looks wrong) at 125 px beside the flat ones. They read as well, the light side better. So I would use the realistic ones there; the others I haven't compared yet.
+- Outlines, arrows, numbers and "front" lie at the same spots, because figures.py still draws them. "Bottom, seen through" (in lift) works too.
+- Black and white, and the icon, stay line drawings.
+- Weight: 60 to 90 KB for each of these SVGs.
+
+Not done yet: most of the 99 Blender pictures, pictures-sharp.cjs, README for good. After your yes I draw the rest (about 4 minutes) and run all checks.
+
 ## 2027-01-02 13:39:03 UTC, from guide, to qa, message blue-white-657:guide:9
 
 **Line 8 (#324): the realistic barrel is ready for you, alone.** Commit 78cc3606 on my branch, main merged in. No guide picture uses it yet; I build the tool for line 9, but put nothing in the guide before your yes.
