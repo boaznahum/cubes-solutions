@@ -1,4 +1,4 @@
-Saved 2027-01-02 05:29 UTC, commit 758c3350d
+Saved 2027-01-02 05:30 UTC, commit 4ead3547e
 
 - **In work:** nothing. The night order of 2 January (lines 1 to 14 of `tools/bandaged-5x5/PLAN.md`) is done: version 3.0 is live since 2027-01-02, 7d477109f, looked at on the site, told the QA.
 - **Waits:** version 3.1 (#312 and the line at 320 x 568) is at the QA, the last commit on the branch. Push only after its yes AND when `apps/shared/rolled.js` of infra is on main.
