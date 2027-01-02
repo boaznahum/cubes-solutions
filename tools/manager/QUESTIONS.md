@@ -96,7 +96,7 @@ Q-9cdd. *Question.* **[Bandaged 5x5]** (2 January, 09:23) The introduction with 
 
 Q-1d6b. *Task.* **[Skewb video]** (2 January, 09:45) Watch the six previews without a voice; the Hebrew is a draft. https://drive.google.com/drive/folders/1CluU44Q77s_9RKZDIZ0fh4c9AAdC3m_h
 
-Q-04a5. *Money.* **[All cubes]** (2 January, 12:38) January so far: about 49,000 characters spoken, 1.48 dollars at list price, nothing to pay: Google gives 1,000,000 characters free each month. Partly an estimate; the films' voices and takes made again are not in it. Google's account can't be read from the cloud; its billing page shows it for sure.
+Q-b6ba. *Money.* **[All cubes]** (2 January, 12:40) Google voice, from Google's own count of sentences. January so far: 1,713 sentences, about 103,000 characters, 3.08 dollars at list price, nothing to pay: 1,000,000 characters are free each month. December: 11,295 sentences, about 680,000 characters, under the free million too. The characters are an estimate; the bill itself stands only on Google's billing page.
 
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 
