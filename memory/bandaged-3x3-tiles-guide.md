@@ -1,8 +1,8 @@
-Saved 2027-01-02 09:56 UTC, commit 776def046
+Saved 2027-01-02 10:25 UTC, commit f9124886d
 
 # Memory of bandaged-3x3-tiles-guide
 
-**2 January: #270 is live** (links from the guide into the app, 1 + 14). Nothing of mine is open. The QA announced a shut-down message. Start nothing new.
+**2 January: #270 is live** (links from the guide into the app, 1 + 14). **In work: #316**, "launch position" in place of "home gate", f9124886d on my branch, guide:59. NOT alone to main: words.mjs of the app must change with it; wait for the QA.
 
 
 **Live now** (main b23ff5e5f, 1 January): the NEW story in the guide and both cheat sheets. Boaz: "Publish and give me link I want to read in browser". He got the links with ?new=3; next time a higher number (his browser keeps old pages).
@@ -15,7 +15,7 @@ Saved 2027-01-02 09:56 UTC, commit 776def046
 
 **What he decided, 1 January (also in guides/bandaged-3x3-tiles/README.md)**
 - Step 1: each sub-step is named after its piece; 1.4 is the single corner. End of 1.3: "not in its place yet? That is right".
-- Names: home gate, loop, top loop, long corner, single corner. "Bring it to the home gate", "Bring it home".
+- Names: launch position (was home gate, #316), loop, top loop, long corner, single corner. "Bring it to the home gate", "Bring it home".
 - 2.1.1 bottom front right: F' U L F U L' U2 straight home, jump to 2.2 (his choice A). 2.2 without the other way. The whole cube is never turned in steps 2 and 3.
 - In the loop's sub-steps ONE picture with a number at each place: how many times to do the loop (times-1 to times-5). No list, no picture for each place ("Why you complvated it so much"). Never name a place that the step before has finished.
 
