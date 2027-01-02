@@ -1,5 +1,5 @@
 # The Hebrew subtitles: each English sentence of the scripts, and under it the Hebrew. | = new line. As in the 2x2x3's hebrew.txt.
-# A draft (#314): nobody has gone over it yet, and no voice is made of it. make.py reckons from it how long each sentence will take.
+# Gone over once more before it was spoken (#315, 2 January 2027). After a change: voice.py, then the films again (README.md).
 # Words as in the app (tools/skewb/voice/SENTENCES.md): Skewb = סקיוב, centre = מרכז, moves = מהלכים, sledgehammer = הפטיש,
 # star algorithm = אלגוריתם הכוכב, half round = חצי סיבוב, matches = מתאים.
 
@@ -27,7 +27,7 @@ First the corners, then the centres.
 קודם הפינות, ואחר כך המרכזים.
 
 Steps 2, 3 and 4 use the same four moves.|So there is not much to learn.
-בשלבים 2, 3 ו-4 יש אותם ארבעה מהלכים.|לכן אין הרבה מה ללמוד.
+בשלבים 2, 3 ו-4 משתמשים באותם ארבעה מהלכים.|לכן אין הרבה מה ללמוד.
 
 First we go quickly over the main steps.|Then we go slowly through each one.
 קודם עוברים מהר על השלבים.|אחר כך לאט, על כל שלב.
@@ -74,13 +74,13 @@ First, how to hold it. A face towards you is the front.|The top is up.
 קודם, איך מחזיקים אותו. הפאה שפונה אליכם היא הקדמית.|החלק העליון למעלה.
 
 Right down:|the top comes down to the front.
-ימין למטה:|מה שלמעלה יורד לקדימה.
+ימין למטה:|מה שלמעלה יורד קדימה.
 
 Right up: the front goes up to the top.|It undoes Right down.
 ימין למעלה: מה שמקדימה עולה למעלה.|זה מבטל את ימין למטה.
 
 Left down:|the top comes down to the front.
-שמאל למטה:|מה שלמעלה יורד לקדימה.
+שמאל למטה:|מה שלמעלה יורד קדימה.
 
 Left up: the front goes up to the top.|It undoes Left down.
 שמאל למעלה: מה שמקדימה עולה למעלה.|זה מבטל את שמאל למטה.
@@ -193,7 +193,7 @@ They are in their places already.|They can only be twisted.
 הן כבר במקומות שלהן.|ייתכן רק שהן מסובבות.
 
 Look at the four top corners.|None, two or all four show yellow on top.
-הסתכלו על ארבע הפינות העליונות.|הצהוב פונה למעלה באף אחת, בשתיים או בכל הארבע.
+הסתכלו על ארבע הפינות העליונות.|בכמה מהן הצהוב פונה למעלה: אפס, שתיים או ארבע?
 
 Here there are two.
 כאן יש שתיים.
@@ -305,7 +305,7 @@ Here the front centre is orange, and its corners are blue.|It doesn't match.
 כאן המרכז הקדמי כתום, והפינות שלו כחולות.|הוא לא מתאים.
 
 Look at all four sides.|None, one or all four match.
-הסתכלו על כל ארבעת הצדדים.|מתאימים אף אחד, אחד או כל הארבעה.
+הסתכלו על כל ארבעת הצדדים.|כמה מרכזים מתאימים: אפס, אחד או ארבעה?
 
 All four? Then it is solved.|Here none matches.
 כל הארבעה? אז הוא פתור.|כאן אף אחד לא מתאים.
@@ -368,7 +368,7 @@ This is our Skewb again, and it is solved:|four steps, and mostly the same four 
 זה שוב הסקיוב שלנו, והוא פתור:|ארבעה שלבים, ורוב הזמן אותם ארבעה מהלכים.
 
 The written guide has every picture,|and the app helps you with your own Skewb.
-במדריך הכתוב יש את כל התמונות,|והאפליקציה עוזרת לכם עם הסקיוב שלכם.
+במדריך הכתוב נמצאות כל התמונות,|והאפליקציה עוזרת לכם עם הסקיוב שלכם.
 
 Thank you for watching, and have fun!
 תודה שצפיתם, ותיהנו!

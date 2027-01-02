@@ -50,8 +50,6 @@ Nothing.
 
 3m. *Notification.* **[Cube infra]** (1 January, 09:29) #209 is live in all six apps. Everything of tonight's goal that doesn't wait for you is done.
 
-3c. *Task.* **[Bicube 3x3 video]** (2 January, 00:09) The 8 silent films tell the new story now: are story, steps and speed right? In Drive, "Temp, not for YouTube" (#252); the links are in its QA's chat.
-
 2t. *Notification.* **[3x3 app]** (31 December, 22:31) 1.39 is live: links that open a ready cube at a step (#219) and the speed "Quick" (#225). The 3x3 guide has no such links yet (its Guide is closed). https://boaznahum.github.io/cubes-solutions/apps/beginner-3x3/
 
 2q. *Notification.* **[All apps]** (31 December, 17:53) #226 is live in all five apps: a green "?" with help in English and Hebrew. https://boaznahum.github.io/cubes-solutions/apps/beginner-3x3/
@@ -94,13 +92,28 @@ Q-fcbf. *Notification.* **[Skewb]** (2 January, 09:21) App 2.0 and the guide are
 
 Q-9cdd. *Question.* **[Bandaged 5x5]** (2 January, 09:23) The introduction with "Skip intro" also comes in Advanced: right, or only in Beginner? https://boaznahum.github.io/cubes-solutions/apps/bandaged-5x5-step2/
 
-Q-1d6b. *Task.* **[Skewb video]** (2 January, 09:45) Watch the six previews without a voice; the Hebrew is a draft. https://drive.google.com/drive/folders/1CluU44Q77s_9RKZDIZ0fh4c9AAdC3m_h
+Q-b6ba. *Money.* **[All cubes]** (2 January, 12:40) Google voice, from Google's own count of sentences. January so far: 1,713 sentences, about 103,000 characters, 3.08 dollars at list price, nothing to pay: 1,000,000 characters are free each month. December: 11,295 sentences, about 680,000 characters, under the free million too. The characters are an estimate; the bill itself stands only on Google's billing page.
 
-Q-04a5. *Money.* **[All cubes]** (2 January, 12:38) January so far: about 49,000 characters spoken, 1.48 dollars at list price, nothing to pay: Google gives 1,000,000 characters free each month. Partly an estimate; the films' voices and takes made again are not in it. Google's account can't be read from the cloud; its billing page shows it for sure.
+Q-d62a. *Task.* **[Skewb video]** (2 January, 13:11) The Skewb is finished. Six films with English and Hebrew voices are in Drive, "Skewb/For YouTube": listen, the Hebrew above all, and upload them.
+
+Q-3f0b. *Money.* **[Skewb, Bicube]** (2 January, 13:11) The voices of their films, and the Bicube's new name in the app: about 69,000 characters, 2.07 dollars at list price, nothing to pay. January so far 170,419 of the 1,000,000 free characters.
+
+Q-f913. *Task.* **[3x3 app]** (2 January, 13:38) Play with the cube is live, 1.53: try it on your phone. The pencil beside the title, buttons, a finger on a layer, a finger beside the cube, then Back. Shall the other cubes get it too? https://boaznahum.github.io/cubes-solutions/apps/beginner-3x3/
+
+Q-0b55. *Task.* **[Bicube video]** (2 January, 13:49) The Bicube is finished. Nine films with the realistic cube, English and Hebrew voice, are in Drive: https://drive.google.com/drive/folders/1h9wWCPcJHPRVMtOGlu5rplIfNhP6dQ7V . Watch and listen; nobody has yet. Your yes, and they go to "For YouTube" for your upload.
+
+Q-dc04. *Question.* **[2x2x3 video]** (2 January, 14:33) The films with both voices are in Drive, "2x2x3/For YouTube". In two of them ("2 Step 1, white on top", "0 The full video") the first English word of step 1 has a tiny click; repaired ones are ready on your computer. May they replace the old two? The old ones go to the Drive trash. My advice: yes.
+
+Q-662a. *Money.* **[2x2x3]** (2 January, 14:33) The voices of its films: 40,365 characters, 1.21 dollars at list price, nothing to pay. January so far 210,784 of the 1,000,000 free characters.
+
+Q-5856. *Question.* **[Redi Barrel]** (2 January, 14:58) Your photos show only the solved puzzle, no algorithm. The plan uses your own notes, the document "Redi Cube" in your Drive, beside the folder "Cylinder". Is that the algorithm you meant? The team goes on with it meanwhile.
+
+Q-011b. *Task.* **[Redi Barrel]** (2 January, 14:58) Photos of your barrel, when you have time: daylight, no flash, original files, in the same Drive folder. 1. One corner half turned. 2. The barrel scrambled: both ends and four sides. 3. The second end, solved, whole in the picture. Only the app's photo reading waits for them.
+
+Q-0586. *Task.* **[2x2x3]** (2 January, 14:59) The 2x2x3 is finished: guide, app 1.2 and films, all with voices. Please listen, the Hebrew above all: nobody has yet. https://boaznahum.github.io/cubes-solutions/apps/2x2x3/ and in Drive, "2x2x3/For YouTube", then upload the films.
 
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 
-- **[3x3 app] Play with the cube** (#279, 1 January: "I want to do it first in the 3 on 3, but I need to leave it as an open. I want to remember that I need to do it.") Say "start play with the cube": the 3x3 team opens and builds it. The design is ready.
 - **[Review and publish the new videos]** (yours, told to hw, 28 December, about 22:18 UTC: "keep it on the list") As hw reports it: 2x2 (#167), Drive "2x2/For YouTube": 5 videos, English and Hebrew with the Hebrew voice; you said yes to the four parts, the Hebrew voices may not be heard yet. 3x3 GAN (#110), Drive "3x3/For YouTube": only the main video, the full film; the parts are never uploaded (Boaz, 1 January). 3x3 folder: https://drive.google.com/drive/folders/1xGlZQwbPLxuMqYCPmntmPzkRkOWk_Gct . After an upload: "published".
 - **[3x3 app] Review part 3, the letters A, B, C, E, F** (moved here by Boaz, 28 December). App https://boaznahum.github.io/cubes-solutions/apps/beginner-3x3/ . Prepare: a solved cube, R2 U2; three sides photographed at the window, three under a lamp. A: "Add photos", all six: a line at the bottom "Reading photo 3 of 6…", then "Analyzing your cube…" (#62, #65). B: colors read right despite two lights (#107). C: "Which one is your cube?" (maybe the yellow and blue layout) shows yours, or goes straight to it (#60, #55, #57). E: "Is this your cube?", a wrong color on a small square: orange frame, "Yes, start" gone, back when put right (#6). F: Android, "Take a photo" opens the camera (#7). "Good" ticks the 3x3 line of an "All apps" issue and takes `3x3-app` off, or closes an issue of the 3x3 alone; wrong: to the 3x3 QA; never bring up #134. Still after it: 4. Guided with the voice: #1, #2, #3, #4, #38, #82, #101, #103. 5. Voice off: #94, #182, #157, #21. 6. Leave and come back: #100, #196, #46, #54, #45, #79.
 - **[Five Axis 5x5 guide]** (#111, 20:07 UTC) With the puzzle in the hand: do 1a, step 2, step 4a, and in 4b A, B and B backwards work as the page says? (A backwards and the parity were tried on 18 December.) Link: guides/shengshou-five-axis-5x5/.

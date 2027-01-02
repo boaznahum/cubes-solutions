@@ -1,0 +1,61 @@
+1
+00:00:00,000 --> 00:00:04,917
+Step 2.3: the yellow-blue-red corner. This is the easiest one.
+
+2
+00:00:04,967 --> 00:00:09,417
+Two corners are home already. The loop doesn't move them.
+
+3
+00:00:09,467 --> 00:00:18,417
+The goal: the yellow-blue-red corner is home.
+The yellow, the blue and the red centre meet bottom back right.
+
+4
+00:00:18,467 --> 00:00:26,017
+Is it home already? Then go to step 2.4.
+Not home? Then it must be in the loop.
+
+5
+00:00:26,067 --> 00:00:35,283
+Its home is in the loop too, the first one like that.
+So it needs no launch position: the loop itself brings it home.
+
+6
+00:00:35,333 --> 00:00:40,817
+The number says how many times to do the loop,
+until the corner is home.
+
+7
+00:00:40,867 --> 00:00:54,817
+Ours is top front left, at number 1. So one loop.
+
+8
+00:00:55,267 --> 00:00:56,983
+It is home.
+
+9
+00:00:58,033 --> 00:01:02,583
+Is your corner at another place? Then you need more loops.
+
+10
+00:01:02,633 --> 00:01:06,250
+Here it is at number 2. So two loops.
+
+11
+00:01:06,300 --> 00:01:14,150
+The first loop.
+
+12
+00:01:14,200 --> 00:01:21,950
+The second loop.
+
+13
+00:01:22,000 --> 00:01:27,983
+It is home. Step 2.3 is finished. Four loops are the most that you need.
+
+14
+00:01:28,033 --> 00:01:35,683
+From now on, don't use the loop any more.
+It would take this corner away from its home.
+

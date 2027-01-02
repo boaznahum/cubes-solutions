@@ -1,0 +1,15 @@
+{
+"Step 3: the top layer.": 1.72,
+"The bottom layer is ready. Hold the cube as before:|orange on top, white in front.": 5.76,
+"The goal: the last three long corners are home, and the cube is solved.": 4.12,
+"They come home together.|So look at one corner only: the white-green-orange one.": 5.32,
+"Its home is top front left, and that is in the top loop. So|it needs no launch position: the top loop itself brings it home.": 7.4,
+"The number says how many times to do the top loop,|until the corner is home.": 4.8,
+"Ours is top back left, at number 1. So one top loop.": 3.52,
+"It is home, and with it the others. The cube is solved.": 4.32,
+"Is your corner top back right? That is number 2: do the top loop twice.": 4.52,
+"The first time.": 1.16,
+"The second time.": 0.96,
+"Solved.": 0.44,
+"That is the whole way: the shape, the bottom layer, the top layer.|The written guide and the cheat sheet are in the description.": 7.56
+}

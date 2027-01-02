@@ -1,5 +1,6 @@
 # Part 3: the new hold, the words for a place, and the loop. Words: the page's. Commands: README.md.
 voice Umbriel
+room hebrew
 card The new hold|and the loop
 show solve_step1
 colour step1

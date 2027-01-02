@@ -1,0 +1,16 @@
+{
+"Step 2.3: the yellow-blue-red corner. This is the easiest one.": 4.24,
+"Two corners are home already. The loop doesn't move them.": 2.96,
+"The goal: the yellow-blue-red corner is home.|The yellow, the blue and the red centre meet bottom back right.": 7.08,
+"Is it home already? Then go to step 2.4.|Not home? Then it must be in the loop.": 6.88,
+"Its home is in the loop too, the first one like that.|So it needs no launch position: the loop itself brings it home.": 6.28,
+"The number says how many times to do the loop,|until the corner is home.": 4.0,
+"Ours is top front left, at number 1. So one loop.": 3.36,
+"It is home.": 0.68,
+"Is your corner at another place? Then you need more loops.": 3.24,
+"Here it is at number 2. So two loops.": 2.84,
+"The first loop.": 0.76,
+"The second loop.": 0.84,
+"It is home. Step 2.3 is finished. Four loops are the most that you need.": 5.32,
+"From now on, don't use the loop any more.|It would take this corner away from its home.": 4.24
+}

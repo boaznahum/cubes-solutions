@@ -1,0 +1,15 @@
+{
+"Step 2.4: the last corner of the bottom layer.": 3.16,
+"Three corners are home.": 1.6,
+"The goal: the white-green-red corner is home.|The white, the green and the red centre meet bottom front left.": 6.96,
+"Is it home already? Then go to step 3. Not home?|Then it must be on top, for the other three are home.": 7.4,
+"We can't use the loop any more: it would move this corner,|the yellow-blue-red one, and that is home.": 4.52,
+"So we use another loop, the top loop.|It moves only the three long corners on top.": 5.28,
+"The launch position is top back left. The top loop brings the corner there,|and from there one move takes it home.": 6.92,
+"The number says how many times to do the top loop,|until the corner is at the launch position.": 4.64,
+"Ours is top back right, at number 1. So one top loop: nine turns.": 5.56,
+"Now it is top back left. This is the launch position.": 4.0,
+"Bring it home: ten turns.": 1.8,
+"It is home, and the bottom layer is ready.": 2.24,
+"Step 2 is finished. Only three corners are left.": 2.44
+}

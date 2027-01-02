@@ -1,0 +1,58 @@
+1
+00:00:00,000 --> 00:00:04,117
+Step 2.4: the last corner of the bottom layer.
+
+2
+00:00:04,167 --> 00:00:06,483
+Three corners are home.
+
+3
+00:00:06,533 --> 00:00:15,483
+The goal: the white-green-red corner is home.
+The white, the green and the red centre meet bottom front left.
+
+4
+00:00:15,533 --> 00:00:23,617
+Is it home already? Then go to step 3. Not home?
+Then it must be on top, for the other three are home.
+
+5
+00:00:23,667 --> 00:00:31,617
+We can't use the loop any more: it would move this corner,
+the yellow-blue-red one, and that is home.
+
+6
+00:00:31,667 --> 00:00:39,783
+So we use another loop, the top loop.
+It moves only the three long corners on top.
+
+7
+00:00:39,833 --> 00:00:49,283
+The launch position is top back left. The top loop brings the corner there,
+and from there one move takes it home.
+
+8
+00:00:49,333 --> 00:00:56,150
+The number says how many times to do the top loop,
+until the corner is at the launch position.
+
+9
+00:00:56,200 --> 00:01:10,150
+Ours is top back right, at number 1. So one top loop: nine turns.
+
+10
+00:01:14,200 --> 00:01:18,983
+Now it is top back left. This is the launch position.
+
+11
+00:01:19,033 --> 00:01:32,983
+Bring it home: ten turns.
+
+12
+00:01:38,167 --> 00:01:41,783
+It is home, and the bottom layer is ready.
+
+13
+00:01:41,833 --> 00:01:47,183
+Step 2 is finished. Only three corners are left.
+
