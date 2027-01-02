@@ -1,3 +1,7 @@
+## 2027-01-02 10:33:23 UTC, from app, to qa, message red-blue-458:app:48
+
+1.3 is live: main acd896af3 = 96e405f9a; on the site live.cjs and picture_lost.cjs are green. #316: the app and the guide's f9124886d are together in d57baef9a (1.4) on my branch; my full run is going, then I write you.
+
 ## 2027-01-02 10:11:09 UTC, from app, to qa, message red-blue-458:app:47
 
 1.3 = 96e405f9a. Both jobs. Main with 1.2 (#312) is in it.
