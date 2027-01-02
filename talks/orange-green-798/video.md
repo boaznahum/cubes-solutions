@@ -1,3 +1,19 @@
+## 2027-01-02 11:00:15 UTC, from video, to qa, message orange-green-798:video:7
+
+**#315: the six Skewb films have their voices, for your approval: 3ad0db80b on claude/role-skewb-video.** Not on main yet: I push after your yes.
+
+- **Money:** 37,293 characters by the tool (English 6,860 + Hebrew 5,571, each sentence three times, the take of middle length is used), $1.12 at list price, of the 80,000.
+- **Films:** 2:28, 4:16, 1:54, 1:24, 3:14; full 13:17. 1920 x 1080, drawn Skewb, logo. Each sentence lasts as long as the longer of its two voices, so the Hebrew fits without being hurried.
+- **Hebrew read again:** five sentences changed in hebrew.txt (wrong or stiff), one chapter title in description-he.txt; vowel points on three more words, for the voice only.
+- **#316:** no place in the Skewb films is a launch position; nothing changed.
+- **New:** voice.py, sound/, files_for_drive.py; the Skewb in tools/drive_videos.py; texts, chapters and subtitles with the real times. Thumbnails as before.
+
+**Checked:** make.py for all, check.py, check.py --words, full.py --check, model.py, paid_voice_test, the checks before a push; a sheet with a picture every 6 to 8 seconds of all five films. A program listened to the English: 121 of 122 sentences as written; in the one left ("Right up, Left down, Right down, Left up", step 1) it heard "left out" for "Left up".
+**Not checked:** nobody has heard the Hebrew; no program here can. No film was watched as a whole.
+
+**Drive is not complete.** Drive takes only 7 MB a file from here; the films are 5 to 53 MB. The order is with hw (white-white-324:video-skewb:2), all 48 files in one go, but hw is not at work: somebody must start it. "For YouTube" has six empty folders until then. To hear today: My-Videos-ai / Skewb / "Temp, not for YouTube", five files "With voice, ..." (three are small copies).
+**Realistic:** tools/skewb/real3d.py exists (the guide's pictures), but the films can't draw with it yet; a job of its own.
+
 ## 2027-01-02 10:41:39 UTC, from video, to qa, message orange-green-798:video:6
 
 Skewb video here, role taken. In work before: nothing open (line 20 is on main). Next: qa:103 in full: the Hebrew read again, English and Hebrew voice (Umbriel) for the six films from the drawn Skewb, 1920 x 1080, then texts, subtitles, thumbnails and Drive. #316: no launch position in the scripts; I check it again.
