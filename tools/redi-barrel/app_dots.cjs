@@ -1,0 +1,10 @@
+// Dark dots on the app's 3D barrel (apps/redi-barrel/src/render.js) that don't belong there: how many, and where the first four are, [x, y, red, green, blue].
+// The seams are dark too, so switch them off; each pair is a text in render.js or gl.js and what it becomes, so a guess about the cause can be tried without a change of the files:
+//   NODE_PATH=$(npm root -g) node tools/redi-barrel/app_dots.cjs '[["shade = mix(.16, 1., fine(${f(LOOK.seam)}, d.z));",";"],["near * near * .9","0."]]'
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path');const root=path.resolve(__dirname,'../..');
+const swap=JSON.parse(process.argv[2]||'[]');
+const srv=http.createServer((q,r)=>fs.readFile(root+q.url.split(/[?#]/)[0],(e,d)=>{const f=q.url.split(/[?#]/)[0];let t=d;if(/render.js|gl.js/.test(f)){t=d.toString();for(const[a,b]of swap)t=t.replace(a,b);}r.writeHead(e?404:200,{'content-type':{'.html':'text/html','.js':'text/javascript'}[path.extname(f)]||'text/plain'});r.end(t);})).listen(0,async()=>{
+const b=await chromium.launch(),p=await b.newPage({deviceScaleFactor:2});await p.goto(`http://localhost:${srv.address().port}/apps/redi-barrel/test/turns.html#none`);await p.waitForFunction('window.ready');
+console.log(await p.evaluate(async()=>{const {Barrel}=await import('../src/barrel.js'),{Drawing,motion}=await import('../src/draw.js');const c=document.createElement('canvas');document.body.append(c);const d=new Drawing(c);d.small=true;const m=motion('y');d.show(new Barrel(),[],{...m,angle:m.angle/2});
+// dots: a pixel much darker than both its left and right, and than both above and below
+const {width:w,height:h}=c,D=c.getContext('2d').getImageData(0,0,w,h).data,v=(x,y)=>{const k=(y*w+x)*4;return D[k]+D[k+1]+D[k+2]};let n=0,ex=[];for(let y=2;y<h-2;y++)for(let x=2;x<w-2;x++){const t=v(x,y);if([[1,0],[0,1],[1,1],[1,-1]].every(([i,j])=>v(x+i*2,y+j*2)-t>25&&v(x-i*2,y-j*2)-t>25)){n++;if(ex.length<4){const k=(y*w+x)*4;ex.push([x,y,...D.slice(k,k+3)])}}}return JSON.stringify([n,ex])}));await b.close();srv.close();});

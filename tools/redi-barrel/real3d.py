@@ -95,28 +95,45 @@ def linear(h):
     return [x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in c] + [1]
 
 
-def material(name, colour, rough=0.45, coat=0.04):
-    m = bpy.data.materials.new(name); m.use_nodes = True
-    b = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
-    b.inputs["Base Color"].default_value = linear(colour); b.inputs["Roughness"].default_value = rough
+def material(name, colour, rough=0.45, coat=0.04, light=None):
+    """light: another colour for the flat side of the piece (the part that lies in an end of the solved barrel)."""
+    m = bpy.data.materials.new(name); m.use_nodes = True; t = m.node_tree
+    b = next(n for n in t.nodes if n.type == "BSDF_PRINCIPLED")
+    b.inputs["Base Color"].default_value = linear(colour)
+    if light:
+        a, mix = t.nodes.new("ShaderNodeAttribute"), t.nodes.new("ShaderNodeValToRGB"); a.attribute_name = "flat"
+        mix.color_ramp.elements[0].color, mix.color_ramp.elements[1].color = linear(colour), linear(light)
+        t.links.new(a.outputs["Fac"], mix.inputs["Fac"]); t.links.new(mix.outputs["Color"], b.inputs["Base Color"])
+    b.inputs["Roughness"].default_value = rough
     b.inputs["Coat Weight"].default_value = coat; b.inputs["Coat Roughness"].default_value = 0.3
     return m
 
 
-def build(state, colour=None):
-    """state: {piece: matrix} as in model.py, also with a part of a turn. colour(piece) -> a name of PLASTIC, None = its own."""
-    mats = {c: material(c, h) for c, h in PLASTIC.items()}; meshes = {}
+def build(state, colour=None, light={}):
+    """state: {piece: matrix} as in model.py, also with a part of a turn. colour(piece) -> a name of PLASTIC, None = its own.
+    light: {name: the colour of the flat side}. The result is {piece: (object, its turn at home)}, for place()."""
+    mats = {c: material(c, h, light=light.get(c)) for c, h in PLASTIC.items()}; meshes, made = {}, {}
     for p, r in state.items():
         kind, m = home_turn(p)
         if kind not in meshes:
             v, f = shape(kind); me = bpy.data.meshes.new(kind)
             # marching_cubes looks to the inside of our solid (positive inside), so the triangles are turned over
             me.from_pydata([turned(q) for q in v], [], f[:, ::-1].tolist()); me.shade_smooth(); meshes[kind] = me
-        o = bpy.data.objects.new(M.name(p), meshes[kind].copy()); bpy.context.collection.objects.link(o)
-        o.data.materials.append(mats[(colour and colour(p)) or M.COLOUR[p]])
-        t = np.array(r, float) @ np.array(m, float); c = np.array([[1, 0, 0], [0, 0, -1], [0, 1, 0]])       # our axes to Blender's
-        o.matrix_world = Matrix((c @ t @ c.T).tolist()).to_4x4()
+            me.attributes.new("flat", "FLOAT", "POINT").data.foreach_set("value", np.clip((v[:, 1] - .965) / .02, 0, 1).astype(np.float32))
+        if not meshes[kind].materials: meshes[kind].materials.append(None)
+        o = bpy.data.objects.new(M.name(p), meshes[kind]); bpy.context.collection.objects.link(o)
+        o.material_slots[0].link = "OBJECT"; made[p] = (o, m)
+    place(made, state, colour)
     bpy.ops.mesh.primitive_uv_sphere_add(radius=CORE, segments=48, ring_count=24); bpy.context.object.data.materials.append(material("inside", INSIDE, .8, 0))
+    return made
+
+
+def place(made, state, colour=None):
+    """Turn and colour the pieces that build() has made."""
+    for p, (o, m) in made.items():
+        o.material_slots[0].material = bpy.data.materials[(colour and colour(p)) or M.COLOUR[p]]
+        t = np.array(state[p], float) @ np.array(m, float); c = np.array([[1, 0, 0], [0, 0, -1], [0, 1, 0]])      # our axes to Blender's
+        o.matrix_world = Matrix((c @ t @ c.T).tolist()).to_4x4()
 
 
 def light(at, power, size):
@@ -131,9 +148,14 @@ def setup(view, px, half=1.75, samples=48, roll=0, lights=((-2, 9, 2), (-4, 3, 9
     sc.world = bpy.data.worlds.new("w"); sc.world.use_nodes = True
     back = sc.world.node_tree.nodes["Background"]; back.inputs[0].default_value, back.inputs[1].default_value = (.97, .98, 1, 1), .5
     sc.render.engine, sc.cycles.samples, sc.cycles.use_denoising = "CYCLES", samples, True
-    sc.render.resolution_x = sc.render.resolution_y = px; sc.render.resolution_percentage = 100
     sc.view_settings.view_transform = "Standard"; sc.render.image_settings.file_format, sc.render.film_transparent = "PNG", True
     cam = bpy.data.objects.new("camera", bpy.data.cameras.new("camera")); bpy.context.collection.objects.link(cam); sc.camera = cam
+    aim(view, px, half, roll)
+
+
+def aim(view, px, half, roll=0):
+    sc = bpy.context.scene; cam = sc.camera
+    sc.render.resolution_x = sc.render.resolution_y = px; sc.render.resolution_percentage = 100
     x, y, z = (turned(a) for a in (view.right, view.up, view.eye)); a = math.radians(roll)
     x, y = x * math.cos(a) + y * math.sin(a), y * math.cos(a) - x * math.sin(a)
     cam.matrix_world = Matrix.Translation(z * 30) @ Matrix((x, y, z)).transposed().to_4x4()

@@ -1,7 +1,7 @@
 """The app's engine gives the same answers as the guide's solver in Python (tools/redi-barrel/solve_by_page.py).
 
-    python3 test/solve.py [HOWMANY]      # default 2000 scrambles: each place seen the same, the same turns, cases and holds
-    python3 test/solve.py broken         # engines with a fault in them: each one must be found
+    python3 test/stress.py [HOWMANY]      # default 2000 scrambles: each place seen the same, the same turns, cases and holds
+    python3 test/stress.py broken         # engines with a fault in them: each one must be found
 """
 import collections, concurrent.futures, json, os, pathlib, re, shutil, subprocess, sys, tempfile
 HERE = pathlib.Path(__file__).resolve().parent; APP = HERE.parent; ROOT = APP.parents[1]
@@ -29,7 +29,7 @@ def app(files, src=APP / "src"): return subprocess.run(["node", HERE / "solve.mj
 def recipes():
     """The app's recipes are those of the page, and model.py checks each one."""
     mine = set(re.findall(r"'((?:[1-4]i? ){3}[1-4]i?)'", (APP / "src/recipe.js").read_text()))
-    page = {c for c in re.findall(r"<code>([^<]+)</code>", (ROOT / "guides/redi-barrel/index.html").read_text()) if " " in c}
+    page = {c for c in re.findall(r"<code[^>]*>([^<]+)</code>", (ROOT / "guides/redi-barrel/index.html").read_text()) if " " in c}
     assert mine == page == {s for _, s, _ in M.CHECKS}, (mine ^ page, "the recipes of the app, of the page and of CHECKS aren't the same")
     print("ok  the", len(mine), "recipes are those of the page and of CHECKS in model.py")
 
