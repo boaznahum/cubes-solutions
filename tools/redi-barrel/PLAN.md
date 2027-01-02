@@ -62,22 +62,22 @@ The manager opens the issues; the numbers come in the last column. The state is 
 
 | No. | Work | Who | Waits for | Done when | Issue |
 | --- | --- | --- | --- | --- | --- |
-| 1 | `guides/redi-barrel/model.py`: pieces, turns, colours, the flat ends; the seven sequences in `CHECKS` (begin with `method_check.py`) | Guide | - | `python3 model.py` passes; a solved barrel drawn from it has the colours of the six photos | |
-| 2 | A program that solves by the page's own rules, with only what a reader sees (also: which of two end edges of one colour belongs here) | Guide | 1 | 5,000 scrambles solved, each case of the page used | |
-| 3 | The barrel as a drawing: one point of view that shows the top end and a gap in the front, hidden places as shadow pictures, grey for what doesn't matter, the numbers 1, 2, 4 | Guide | 1 | the QA sees the solved barrel and one half turn beside the photos | |
-| 4 | The page: story, the pieces, the notation, steps 1 to 3 with goal, matters / doesn't matter, goal picture, cases, recipe; "two look swapped"; credit; contents, contact, logo, figure numbers | Guide | 2, 3 | the checks at the end of `HOW-TO-MAKE-A-GUIDE.md` pass, and the QA solves a scramble from the page alone | |
-| 5 | Cheat sheets, colour and black and white (in black and white the four colours need letters) | Guide | 4 | `cheat-sheet-fit.js`: each on one page | |
-| 6 | The Hebrew, by the rules of `HOW-TO-MAKE-A-GUIDE.md`, section 7 | Guide | 4 | the QA read it on a phone | |
-| 7 | Icon, row in the list, `README.md` of the folder (with the assumptions: shape of the pieces, "flat end"), `sitemap.xml`, `TODO.md`, canonical link; the guide goes on `main` | Guide | 4, 5 | `guide-rules-check.py redi-barrel` passes, live page looked at | |
-| 8 | Realistic barrel from the photos (`real3d.py`, as the Skewb), first from the six that are there | Guide | 3 | the QA sees it beside photos 5013 and 5016 | |
-| 9 | Realistic pictures in the whole guide and in the sheets | Guide | 4, 8 | no flat picture is left, `pictures-sharp.cjs` passes | |
-| 10 | App, the engine: the model in JavaScript, the solver of line 2, ready barrels, "Scramble" | App | 2 | the same answers as Python on 2,000 scrambles | |
-| 11 | App, the barrel in 3D: turning, the turn of a corner, outlines, hidden side, light and dark | App | 3 | every one of the 16 turns looks right, shots to the QA | |
-| 12 | App, by hand: colour by colour on a barrel laid flat. A colour alone is not enough: an end edge needs "flat" or "not flat", a corner its twist | App | 10, 11 | every scramble of a test can be entered; a barrel that can't be is refused with a reason | |
-| 13 | App, the guiding, in the words of the guide, both languages, the voice, and all other rows of `CAPABILITIES.md`, "The app" | App | 7, 10, 11 | `capabilities.py open` has no row of this app without a yes or a reason; version 1.0 live | |
-| 14 | App, photos: two ends and the sides, round a cylinder with no centres | App | 13, his photos of a scrambled barrel | reads his photos right, and asks when it isn't sure | |
-| 15 | Videos: story, steps, full, English and Hebrew, each with its files | Video | 7, 9 | `CAPABILITIES.md`, "The videos", every row | |
-| 16 | The guide and the app link to each other and to the videos | Guide | 13, 15 | `app-versions-test.cjs` passes | |
+| 1 | `guides/redi-barrel/model.py`: pieces, turns, colours, the flat ends; the seven sequences in `CHECKS` (begin with `method_check.py`) | Guide | - | `python3 model.py` passes; a solved barrel drawn from it has the colours of the six photos | #317 |
+| 2 | A program that solves by the page's own rules, with only what a reader sees (also: which of two end edges of one colour belongs here) | Guide | 1 | 5,000 scrambles solved, each case of the page used | #318 |
+| 3 | The barrel as a drawing: one point of view that shows the top end and a gap in the front, hidden places as shadow pictures, grey for what doesn't matter, the numbers 1, 2, 4 | Guide | 1 | the QA sees the solved barrel and one half turn beside the photos | #319 |
+| 4 | The page: story, the pieces, the notation, steps 1 to 3 with goal, matters / doesn't matter, goal picture, cases, recipe; "two look swapped"; credit; contents, contact, logo, figure numbers | Guide | 2, 3 | the checks at the end of `HOW-TO-MAKE-A-GUIDE.md` pass, and the QA solves a scramble from the page alone | #320 |
+| 5 | Cheat sheets, colour and black and white (in black and white the four colours need letters) | Guide | 4 | `cheat-sheet-fit.js`: each on one page | #321 |
+| 6 | The Hebrew, by the rules of `HOW-TO-MAKE-A-GUIDE.md`, section 7 | Guide | 4 | the QA read it on a phone | #322 |
+| 7 | Icon, row in the list, `README.md` of the folder (with the assumptions: shape of the pieces, "flat end"), `sitemap.xml`, `TODO.md`, canonical link; the guide goes on `main` | Guide | 4, 5 | `guide-rules-check.py redi-barrel` passes, live page looked at | #323 |
+| 8 | Realistic barrel from the photos (`real3d.py`, as the Skewb), first from the six that are there | Guide | 3 | the QA sees it beside photos 5013 and 5016 | #324 |
+| 9 | Realistic pictures in the whole guide and in the sheets | Guide | 4, 8 | no flat picture is left, `pictures-sharp.cjs` passes | #325 |
+| 10 | App, the engine: the model in JavaScript, the solver of line 2, ready barrels, "Scramble" | App | 2 | the same answers as Python on 2,000 scrambles | #326 |
+| 11 | App, the barrel in 3D: turning, the turn of a corner, outlines, hidden side, light and dark | App | 3 | every one of the 16 turns looks right, shots to the QA | #327 |
+| 12 | App, by hand: colour by colour on a barrel laid flat. A colour alone is not enough: an end edge needs "flat" or "not flat", a corner its twist | App | 10, 11 | every scramble of a test can be entered; a barrel that can't be is refused with a reason | #328 |
+| 13 | App, the guiding, in the words of the guide, both languages, the voice, and all other rows of `CAPABILITIES.md`, "The app" | App | 7, 10, 11 | `capabilities.py open` has no row of this app without a yes or a reason; version 1.0 live | #329 |
+| 14 | App, photos: two ends and the sides, round a cylinder with no centres | App | 13, his photos of a scrambled barrel | reads his photos right, and asks when it isn't sure | #330 |
+| 15 | Videos: story, steps, full, English and Hebrew, each with its files | Video | 7, 9 | `CAPABILITIES.md`, "The videos", every row | #331 |
+| 16 | The guide and the app link to each other and to the videos | Guide | 13, 15 | `app-versions-test.cjs` passes | #332 |
 
 Side by side at the start: 1, then 2 and 3 together; App begins with 10 as soon as 2 is there. This is earlier than the general order ("app when the guide is final"), because 10 and 11 take nothing from the page's words.
 

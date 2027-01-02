@@ -31,8 +31,8 @@ Fixed on 2 January 2027. **It gets shorter, never longer:** something new that a
    - [x] app: the picture after the background (2.4); #316: nothing to replace
 7. **Bandaged 5x5**
    - [ ] app: the outlines to the last turn, checked (#280), #316
-8. **A new cube** (Boaz, 2 January, 14:47: "Start the cube creator to crate design a new cube [...] Stop only in critical questions [...] if capacity allows start the team"; working name "New cube", role `new-cube-creator`)
-   - [ ] the plan, with its name, from the photos in his Drive
+8. **Redi Barrel, the new cube** (Boaz, 2 January, 14:47: "Start the cube creator to crate design a new cube [...] Stop only in critical questions [...] if capacity allows start the team"; working name "New cube", role `new-cube-creator`)
+   - [x] the plan, `tools/redi-barrel/PLAN.md`, issues, its QA (2 January)
    - [ ] guide, app and videos, by the plan; its team starts when places are free
 
 **Only Boaz can do these; no team waits for them, and they don't keep a cube from being finished:** upload to YouTube, try a real phone, listen, photograph a puzzle (#309), close issues. They stand in his queue, once. "Play with the cube" (#279) in the other cubes is not part of this goal before his word.

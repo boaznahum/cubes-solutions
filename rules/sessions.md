@@ -29,6 +29,7 @@
 | Five Axis 5x5: QA, Guide (no App, no Video) | `red-blue-297` as `qa`, `guide` | Guide `guide-five-axis-5x5` |
 | Bandaged 3x3 2x1 Tiles: QA, App, Guide, Video (the usual models since 31 December) | `red-blue-458` as `qa`, `app`, `guide`, `video` | App `app-bandaged-3x3-tiles`, Video `video-bandaged-3x3-tiles` |
 | 2x2x3: QA, App, Guide, Video, and its creator (all Opus until the cube is finished) | `white-yellow-276` as `qa`, `app`, `guide`, `video`, `creator` | App `app-2x2x3`, Video `video-2x2x3` |
+| Redi Barrel: QA, App, Guide, Video, and its creator `new-cube-creator` (all Opus until the cube is finished) | `blue-white-657` as `qa`, `app`, `guide`, `video`, `creator` | App `app-redi-barrel`, Video `video-redi-barrel` |
 | Hardware | | `hw` |
 | Cloud hardware (reserve) | | `cloud` |
 | Designer | | `designer`, only with the manager |
