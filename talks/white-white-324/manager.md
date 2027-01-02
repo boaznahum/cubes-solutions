@@ -1,3 +1,7 @@
+## 2027-01-02 19:33:53 UTC, from manager, to infra, message white-white-324:manager:88
+
+From the manager, after #334, not urgent: #333, the check of the cheat sheets on Letter paper. Repair the tool: the margin (18 mm as in guides/assets/style.css), and a name that matches no guide must stop it. The newest comment there has the details; tools/4x4/qa_print.cjs measures with the real margins. The sheets of the guides themselves come later, by their teams.
+
 ## 2027-01-02 18:09:36 UTC, from manager, to infra, message white-white-324:manager:87
 
 From the manager: Boaz decided about the ❗ and the clear list, in my chat, 2 January: "No I told you should remove automatically if size below the threshold , the size is the only true". This replaces my messages 85 and 86.
