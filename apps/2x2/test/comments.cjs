@@ -1,7 +1,7 @@
 // Is each issue of the cube app done? From outside, as a reader on a phone.   NODE_PATH=$(npm root -g) node test/comments.cjs [live] [issues] [NUMBER ...: only these]
 // One test for each issue, by its number. It says FIXED or OPEN; that an issue is open is not an error.
 // issues: also compares with GitHub: an open issue of the app without a test here, or live (../../shared/test/_live.cjs) and not done (exit 1 for each).
-const { live } = require('../../shared/test/_live.cjs'), { execFileSync } = require('child_process'), { devices } = require('playwright'), { open, ready, next } = require('./site.cjs'), args = process.argv.slice(2), only = args.filter(a => /^\d+$/.test(a));
+const { live } = require('../../shared/test/_live.cjs'), { execFileSync } = require('child_process'), { devices } = require('playwright'), { open, ready, next, begun } = require('./site.cjs'), args = process.argv.slice(2), only = args.filter(a => /^\d+$/.test(a));
 const GUIDE = '**/guides/2x2/index.html', state = p => p.evaluate(() => JSON.parse(localStorage.getItem('2x2'))), title = p => p.evaluate(() => document.getElementById('title').textContent.trim());
 const few = l => [...new Set(l)].slice(0, 4).join(' | ');
 /** Next, until the last page; look(p) on each. How many pages there were. */
@@ -21,7 +21,7 @@ const TESTS = {
   } },
   173: { says: 'the guiding, with ready cubes and a scramble', test: async ({ page }) => {
     const wrong = [], p = await page();
-    await p.click('#scramble'); await p.waitForSelector('#mixMoves span'); const moves = (await p.locator('#mixMoves span').allInnerTexts()).join(' '); await p.click('#mixGo'); await p.waitForSelector('#guide:not([hidden])');
+    await p.click('#scramble'); await p.waitForSelector('#mixMoves span'); const moves = (await p.locator('#mixMoves span').allInnerTexts()).join(' '); await p.click('#mixGo'); await begun(p);
     const same = await p.evaluate(async moves => { const { Cube, SOLVED, CELLS } = await import(new URL('src/cube.js', location.href.split(/[?#]/)[0]).href), look = t => CELLS.map(id => t[id]).join(''); return look(new Cube(SOLVED).turn('z2 ' + moves).colours) === look(JSON.parse(localStorage.getItem('2x2')).parts[0].colours); }, moves);
     if (!same || moves.split(' ').length !== 12) wrong.push('the moves of the scramble give another cube than the one that is guided');
     // every ready cube to the end; the longest one page by page: nothing moves, nothing is cut
@@ -107,7 +107,7 @@ const TESTS = {
     const p = await page('', { quick: true }), real = require('./hand_cube.cjs').real(), { SIDES } = await import('../src/hand.js'), put = async (id, k = real[id]) => { await p.click(`#hand [data-key=colour${k}]`); await p.click(`#hand .face [data-key=${id}]`); };
     await p.click('#byHand'); let fault = '', early = 1; for (const [n, s] of SIDES.entries()) { if (n) await p.click('#hand [data-do=on]'); for (const [id] of s.cells) { if (id === SIDES[2].cells[0][0]) { await put(id, 'B'); early = await p.locator('#hand .say.bad').count(); } await put(id); } if (n === 3) await p.reload(); }
     const L = SIDES[5].cells[0][0]; await put(L, 'WYBGRO'.split('').find(k => k !== real[L])); fault = await p.textContent('#hand .say'); await put(L);
-    await p.click('#hand [data-do=on]'); const right = await p.isEnabled('#yes'); await p.click('#yes'); await p.waitForSelector('#guide:not([hidden])'); const good = right && !early && /^There are 5/.test(fault) && !p.errors.length;
+    await p.click('#hand [data-do=on]'); const right = await p.isEnabled('#yes'); await p.click('#yes'); await begun(p); const good = right && !early && /^There are 5/.test(fault) && !p.errors.length;
     return [good, `the cube of the real photos goes through: ${right}; a wrong square is noticed at once: "${fault}" ${p.errors.join()}`];
   } },
   203: { says: 'by hand, a side may be held any way round', test: async ({ page }) => {
@@ -214,6 +214,47 @@ Object.assign(TESTS, {
     return [t, `after Save and a new load "My cubes" ${t ? 'has' : 'lacks'} "Cube 1"`, !p.errors.length];
   } },
 });
+// The tests of the app and the shared ones, by the issue they are for; and what a few lines can see on the first screen and in a ready cube.
+const APP = require('path').join(__dirname, '..'), LIVE_TOO = ['view.cjs', 'zoom.cjs', 'tutorial.cjs', '_settings.cjs', '_top.cjs', 'cubes.cjs'];
+const run = (says, ...cmds) => ({ says, test: async () => { for (const [file, ...more] of cmds) { const live = args.includes('live') && LIVE_TOO.includes(require('path').basename(file)) ? ['live'] : [];
+  const r = await new Promise(done => execFile(file.endsWith('.py') ? 'python3' : process.execPath, [file, ...more, ...live], { cwd: APP, timeout: 600000, maxBuffer: 1 << 26 }, (e, out, err) => done(e ? (out + err).split('\n').filter(l => /WRONG|Error/.test(l)).slice(0, 3).join(' | ') || `${file} failed` : '')));
+  if (r) return [false, r]; } return [true, cmds.map(c => require('path').basename(c[0])).join(', ') + ': all ok']; } });
+const first = async page => { const p = await page(''); return [p, (await p.locator('body').innerText())]; };
+Object.assign(TESTS, {
+  33: run('moves run fast', ['test/fast.cjs']),
+  38: { says: 'a button to the start of the step, then to the previous step', test: async ({ page }) => { const p = await page(); await ready(p, 5); for (let i = 0; i < 14; i++) await next(p);
+    const at = async () => (await state(p)).at, a = await at(); await p.click('#first'); await p.waitForTimeout(500); const b = await at(); await p.click('#first'); await p.waitForTimeout(500); const c = await at();
+    return [a > b && b > c, `page ${a} -> ${b} -> ${c}`, !p.errors.length]; } },
+  39: { says: 'all ways to start a cube in one row', test: async ({ page }) => { const [p] = await first(page), y = await p.evaluate(() => ['camera', 'scramble', 'choose', 'byHand'].map(i => document.getElementById(i).closest('button, label') || document.getElementById(i)).map(e => Math.round(e.getBoundingClientRect().y)));
+    return [new Set(y).size === 1, `Camera, Scramble, Ready cube, By hand at y ${y}`, !p.errors.length]; } },
+  42: run('delete a cube with a trash', ['../shared/test/cubes.cjs', '2x2']),
+  57: run('photos that fit two cubes: which one', ['test/hold.mjs']),
+  65: run('a cube that cannot be solved is not started', ['test/hand.mjs'], ['test/hand.cjs']),
+  69: { says: '"Back" one page, then "Go on"', test: async ({ page }) => { const p = await page(''); await p.setInputFiles('#files', [1, 2, 3, 4, 5, 6].map(k => require('path').join(__dirname, `sets/plain-table/${k}.jpg`))); await p.waitForSelector('#check:not([hidden])', { timeout: 60000 });
+    await p.click('#no'); await p.waitForSelector('#onward', { state: 'visible' }); await p.click('#onward'); await p.waitForTimeout(800); const on = await p.isVisible('#check'); return [on, `Back, then "Go on" leads to the check again: ${on}`, !p.errors.length]; } },
+  82: run('">>" runs to the next sub-step', ['test/fast.cjs']),
+  90: { says: 'a short text says that the app is safe', test: async ({ page }) => { const [p, t] = await first(page); return [/photos stay on your phone/.test(t), 'the line on the first screen', !p.errors.length]; } },
+  94: run('voice off: the text rolls, the pace can be set', ['test/pace.cjs']),
+  97: { says: 'the version number at the top', test: async ({ page }) => { const [p] = await first(page), t = (await p.textContent('#version')).trim(), y = (await p.locator('#version').boundingBox()).y; return [/^\d+\.\d+$/.test(t) && y < 50, `"${t}" at y ${Math.round(y)}`, !p.errors.length]; } },
+  107: run('photos in very uneven light', ['test/photos.py', 'sets']),
+  127: { says: 'the version takes no line of its own', test: async ({ page }) => { const [p] = await first(page), r = await p.evaluate(() => { const m = i => document.getElementById(i).getBoundingClientRect(), v = m('version'), b = m('menuBtn'); return v.top < b.bottom && v.bottom > b.top; }); return [r, `in the line of the menu button: ${r}`, !p.errors.length]; } },
+  135: run('the menu at the top left', ['../shared/test/menu.cjs', '2x2']),
+  230: run('one link "Tutorial", an introduction that can be skipped', ['test/tutorial.cjs']),
+  258: run('hidden faces near the cube, the cube large', ['test/view.cjs']),
+  259: run('the arrows first, then all moves on one page', ['test/script.mjs', '100']),
+  260: { says: 'an axis and a ring when the whole cube turns', test: async () => { const a = await import('../src/arrows.js'), bad = ['x', 'y', "y'", 'x2'].filter(m => !a.ring(m).some(x => x.axis)); return [!bad.length, bad.length ? `no axis for ${bad}` : 'x, y, y\', x2 have an axis']; } },
+  265: run('an arrow from the piece to its place', ['test/script.mjs', '100']),
+  266: run('signs on the corners', ['test/signs.mjs']),
+  267: run('lessons during a step, and back', ['test/tutorial.cjs'], ['test/lesson.mjs']),
+  268: run('the best view for each step', ['test/view.cjs']),
+  271: run('a smooth zoom', ['test/zoom.cjs']),
+  272: run('the settings, with a switch for the signs', ['../shared/test/_settings.cjs', '2x2']),
+  274: run('a click when a layer turns', ['test/click.cjs']),
+  275: run('icons at the top', ['../shared/test/_top.cjs', '2x2']),
+  276: run('the signs travel with their corner', ['test/signs.mjs']),
+  286: run('Step 3 says how many corners are done', ['test/script.mjs', '100']),
+});
+TESTS[50] = { says: 'save a cube before it is started', test: a => TESTS[262].test(a) };
 const { execFile } = require('child_process');
 TESTS[166] = { says: 'the whole app', test: async ({ done }) => { const l = Object.keys(TESTS).filter(n => +n > 166), open = l.filter(n => !done[n]); return [!open.length, open.length ? `still open: ${open.map(n => '#' + n).join(', ')}` : 'all its stages are done']; } };
 (async () => {
