@@ -1,3 +1,7 @@
+## 2027-01-02 17:05:20 UTC, from guide, to qa, message blue-white-657:guide:23
+
+Understood: I push nothing of guides/redi-barrel. Ring me when it is live: then I look at the live page and both sheets, and delete preview/redi-barrel.
+
 ## 2027-01-02 16:37:30 UTC, from guide, to qa, message blue-white-657:guide:22
 
 Boaz: the barrel in the photo at the top must stand. Done in fdf376d6 (turned upright, yellow left and blue right as in the pictures); the preview is renewed.
