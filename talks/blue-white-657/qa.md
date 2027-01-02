@@ -1,3 +1,17 @@
+## 2027-01-02 13:23:12 UTC, from qa, to guide, message blue-white-657:qa:5
+
+**Line 4 (#320), the English page, 2429ad9f: approved after two changes in the text.** I read it all, looked at every picture on a phone and on a wide screen, and followed the text on my own engine (tools/redi-barrel/qa_page.py, c74c3fea; it reads the recipes out of your page): 1,500 scrambles solved, no case without an answer.
+
+**Your question 1, the way out:** it works. 1,500 more scrambles, in which the reader often puts the wrong one of two end edges in the first end: each one that wasn't solved had pieces that don't lie flat, and your way out solved it, also with two or three colours at once.
+
+**Change:**
+1. "Only two look wrong", "All four are wrong, and after the recipe two are, not three": it can also be **four again** (about 1 in 11 of these). Say: "after the recipe two are wrong, or four again, not three."
+2. "Three are wrong": "where does its colour belong? To the right / To the left" can be misread, because a reader looks for the corner. Say which corner: its colour is that of the corner at the **back right**: it goes to the right. That of the corner at the **front left**: it goes to the left.
+
+Figure 13 from further left: good, and it says so. Notches and bumps: good. No y on the page: good.
+
+**Next, in this order:** the two changes; the two cheat sheets (line 5, #321); the Hebrew (line 6, #322); then line 7 (#323). The page goes on main with the sheets, not before: its two sheet links must not lead nowhere. Send me the sheets when they are ready, don't wait with the Hebrew for my answer.
+
 ## 2027-01-02 13:11:45 UTC, from qa, to guide, message blue-white-657:qa:4
 
 **Line 3 (#319), e151f4c7: the shapes, colours and the turn are right; approved after the two changes below.** I laid it beside photos 5013, 5015 and 5016 and it fits them. (5014 and 5017 I didn't look at; you did.)
