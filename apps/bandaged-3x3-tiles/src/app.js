@@ -318,7 +318,7 @@ async function go(i, done = 0, fast = false, seen = true) {
   while (turned < p.moves.length) {
     await bar.gate; if (!on()) return; drawing.arrows = []; drawing.signs = signsAt(p, known.E, turned); const cube = cubeAt(p, turned), m = p.moves[turned]; quiet(); moving = true;
     if (turned > done && 'xyz'.includes(m[0]) && !bar.rush && !leaving && !await drawing.grow(dimmed(p, cube, known.E), marks(p, cube, known.E, turned), m, PACE.arrow)) return; await bar.gate; if (!on()) return; drawing.arrows = [];      // each turn of the whole cube has its own ring
-    const played = await drawing.play(dimmed(p, cube, known.E), [m], marks(p, cube, known.E, turned)); if (!on()) return; moving = false; if (!played) return;
+    const played = await drawing.play(dimmed(p, cube, known.E), [m], marks(p, cube, known.E, turned, -1, true)); if (!on()) return; moving = false; if (!played) return;
     turned++; kept(); paint(); bar.show(false);
   }
   drawing.arrows = []; if (bar.paused || p.end || !bar.rush && !leaving) picture();
