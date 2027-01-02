@@ -1,4 +1,4 @@
-Saved 2027-01-02 02:21 UTC, commit e9dabb0d7
+Saved 2027-01-02 02:22 UTC, commit 7458f67fb
 
 AFTER THE CLEAR, FIRST: run python3 tools/designer/context_look.py, write in your chat "Context after the clear: N tokens" (first step, and now), and send the same line to the manager: bash tools/manager/wake.sh add infra. Then take this line out of the memory. Begin no new work before Boaz says "go on".
 
@@ -18,7 +18,7 @@ AFTER THE CLEAR, FIRST: run python3 tools/designer/context_look.py, write in you
 
 **On main:** apps/shared/test/_top.cjs and _settings.cjs take APP; an app with signs needs a line in EXPLAINS of _settings.cjs (the 2x2 team adds its own). Nothing of mine is in work.
 
-**In work:** byhand.js many as an object (2x2x3), six versions up, #286 #288, app_links.cjs: d623adf33, branch claude/role-infra-small, worktree rel, all tests right; waits for the yes of 2x2-qa (infra:17), then to_main.sh (a version taken meanwhile: one higher), look live, tell the manager (76, 77) and bandaged-app.
+**In work:** byhand.js many as an object (2x2x3), six versions up, #286 #288, app_links.cjs: d623adf33 and 678202951 (_slow.cjs, new test), branch claude/role-infra-small, worktree rel, all tests right; waits for the yes of 2x2-qa (infra:17), then to_main.sh (a version taken meanwhile: one higher), look live, tell the manager (76, 77) and bandaged-app.
 
 **Waits for Boaz:** Q-d4b5: the YouTube link of the 2x2 video(s), then tools/published.py add. Q-5936: soft zoom (#268) for the other apps, the 2x2 first? Q-9e3d: bandaged "What is left" (#80). #265 for the other apps.
 
