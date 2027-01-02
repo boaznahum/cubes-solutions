@@ -17,6 +17,11 @@ const TESTS = {
     const left = fs.readdirSync(__dirname).filter(f => /\.(py|c?m?js)$/.test(f) && !helpers.includes(f) && !text.includes(f)); return [!left.length, left.length ? 'nobody runs: ' + few(left) : 'each test file is run by qa.py'];
   } },
   309: { says: 'realistic pictures in the guide and the app', test: async () => { const there = require('fs').existsSync(require('path').join(__dirname, '../../../tools/2x2x3/real3d_guide.py')); return [there, there ? 'made by real3d_guide.py' : 'not yet: they wait for photos of the real puzzle']; } },
+  103: { says: 'one name for the layer in the middle', test: async () => {      // "middle layer", "middle piece", as in the guide; never "second layer"
+    const { all } = await import('./sentences.mjs'), guide = require('fs').readFileSync(require('path').join(__dirname, '../../../guides/2x2x3/index.html'), 'utf8'), other = /second layer|equator|slice/i, bad = all.filter(s => other.test(s)), n = all.filter(s => /middle (layer|piece)/i.test(s)).length;
+    return [n > 0 && !bad.length && !other.test(guide), bad.length ? 'another name: ' + few(bad) : `"middle" in ${n} sentences of the app, no other name there; in the guide another name: ${other.test(guide)}`]; } },
+  101: { says: 'no moves on the back in the cross', test: async () => {      // this cube has no cross; no move on the back or the left anywhere, in both ways
+    const { steps } = await import('./sentences.mjs'), back = steps.flatMap(s => s.turn).filter(m => /^[BL]/.test(m)); return [steps.length > 100 && !back.length, `no cross here; ${steps.length} steps, moves on the back or the left: ${back.length}`]; } },
   311: { says: 'photos in uneven light with strong shine', test: async () => [false, 'much better in 1.1, not done: on 24 cubes kept aside 21 right when the photos are made brighter (22 wanted), 22 or more in each uneven mix, none wrong; measured by photos.py'] },
   312: { says: 'the last line of the text stays whole after the phone is turned', test: () => run('', ['test/turned.cjs']).test() },
   301: { says: 'the solution comes from the guide', test: async ({ page }) => {
@@ -211,6 +216,7 @@ const run = (says, ...cmds) => ({ says, test: () => once(JSON.stringify(cmds), a
   if (r) return [false, r]; } return [true, cmds.map(c => require('path').basename(c[0])).join(', ') + ': all ok']; }) });
 const first = async page => { const p = await page(''); return [p, (await p.locator('body').innerText())]; };
 Object.assign(TESTS, {
+  280: run('the outlines stay from the first turn to the last', ['../shared/test/outlines.cjs', '2x2x3']),
   33: run('moves run fast', ['test/fast.cjs']),
   38: { says: 'a button to the start of the step, then to the previous step', test: async ({ page }) => { const p = await page(); await ready(p, 7); for (let i = 0; i < 14; i++) await next(p);
     const at = async () => (await state(p)).at, a = await at(); await p.click('#first'); await p.waitForTimeout(500); const b = await at(); await p.click('#first'); await p.waitForTimeout(500); const c = await at();
