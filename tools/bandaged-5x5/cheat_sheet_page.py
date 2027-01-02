@@ -41,6 +41,7 @@ def figures(html):
     for f in re.findall(r"<figure[^>]*>.*?</figure>", html, re.S):
         if re.search(r'src="img/goal', f):
             continue
+        f = re.sub(r' <span class="inapp">.*?</span>', "", f)     # the links into the app: nothing for paper
         f = re.sub(r' data-[a-z]+="[^"]*"', "", f)     # the guide's copyable ids and the robot's data: clutter on a sheet
         moves = " ".join(re.findall(r"<code>([^<]*)</code>", f)).split()
         for letter, says in MIDDLE.items():

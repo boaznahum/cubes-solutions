@@ -7,6 +7,8 @@ import { NAMES } from '../src/legal.js';
 import { SAY, down, history, script } from '../src/guide.js';
 import { change, first, made, starts } from '../src/way.js';
 import { sentences } from '../build/voice_list.mjs';
+import { ready } from '../src/bank.js';
+import { readFileSync } from 'fs';
 import { CASES, scramble } from './solve.mjs';
 const N = +(process.argv[2] || 150), bad = {}, used = new Set(), all = new Set(sentences(CASES)), wrong = t => { bad[t] = (bad[t] || 0) + 1; }, WAYS = ['beginner', 'advanced'], LETTER = Object.fromEntries(Object.entries(NAMES).map(([k, v]) => [v, k]));
 const cols = c => CELLS.map(id => c.colours[id]).join(''), text = a => (typeof a === 'string' ? a : a.say), TOP = ['UFL', 'UFR', 'UBR', 'UBL'], home = (c, at) => c.piece(at).replace('Y', '') === c.piece('D' + at.slice(1)).replace('W', '');
@@ -37,9 +39,9 @@ function holds(t, c, marks, s, coming) {
 /** Does the arrow show what the turn, or the row of moves, does? */
 function arrowTrue([kind, a, ...b], act, next, s, c, k) {
   if (kind === 'layer') {
-    const one = drawn([['layer', a, b[0]]])[0], l = one.pts, end = l[l.length - 1], ax = spec(a)[0], way = l.slice(1).reduce((t, p, k) => { const [x, y] = [0, 1, 2].filter(i => i !== ax), d = Math.atan2(p[y], p[x]) - Math.atan2(l[k][y], l[k][x]); return t + Math.atan2(Math.sin(d), Math.cos(d)); }, 0) * (ax === 1 ? -1 : 1);
+    const one = drawn([['layer', a, ...b]])[0], l = one.pts, end = l[l.length - 1], ax = spec(a)[0], way = l.slice(1).reduce((t, p, k) => { const [x, y] = [0, 1, 2].filter(i => i !== ax), d = Math.atan2(p[y], p[x]) - Math.atan2(l[k][y], l[k][x]); return t + Math.atan2(Math.sin(d), Math.cos(d)); }, 0) * (ax === 1 ? -1 : 1);
     if (a !== next || Math.sign(way) !== Math.sign(quarters(a))) return false;
-    if (b[0]) { const to = movedTo(b[0], a); return near(end, to) && (near(l[0], b[0]) || 'DLB'.includes(a[0])); }
+    if (b[0]) { const turns = b[1] || 1, to = Array.from({ length: turns }).reduce(at => movedTo(at, a), b[0]); if (s.sequence && (s.sequence.length !== turns || s.sequence.some(m => m !== a))) return false; return near(end, to) && (near(l[0], b[0]) || 'DLB'.includes(a[0])); }
     const [, face, to] = /(?:the (right|back|left|front|bottom) face|yellow) comes to the (front|top)/.exec(act.say) || [], F = { right: 'R', back: 'B', left: 'L', front: 'F', bottom: 'D' }, t = { front: 'F', top: 'U' }[to], after = c.copy().turn(a), all = (x, f) => PLACES.filter(p => p.includes(f)).map(p => x.see(p, f)).sort().join();
     // the whole cube (#260): a ring round the axis of the turn, which comes out of the side that is seen
     return !!t && !!one.axis && one.far > 1 && one.axis.every((v, i) => (i === ax ? v > 0 : v === 0)) && all(after, t) === all(c, face ? F[face] : 'D') && (face || !all(after, 'U').includes('W'));
@@ -47,6 +49,11 @@ function arrowTrue([kind, a, ...b], act, next, s, c, k) {
   if (kind === 'swap') {                                               // the whole case, and for two across the top after it: these two have changed places, the others not
     const end = c.copy().turn(s.rule.moves.join(' '));
     return ['', 'U', 'U2', "U'"].some(m => { const x = end.copy().turn(m); return x.piece(a) === c.piece(b[0]) && x.piece(b[0]) === c.piece(a) && TOP.every(p => p === a || p === b[0] || x.piece(p) === c.piece(p)); });
+  }
+  if (['rise', 'tip', 'down'].includes(kind)) {                         // one corner, and where its white goes
+    const end = c.copy().turn(s.sequence.join(' ')), l = drawn([[kind, a, ...b]])[0].pts, at = (p, x) => near(p, x);
+    if (kind === 'down') return end.piece(b[0]) === c.piece(a) && a.includes('F') && b[0].includes('F') && at(l[0], a) && at(l[l.length - 1], b[0]);
+    return kind === 'rise' ? c.see('DFR', a) === 'W' && end.see('UFR', 'U') === 'W' && end.piece('UFR') === c.piece('DFR') && at(l[0], 'DFR') && at(l[l.length - 1], 'UFR') : c.see('DFR', 'D') === 'W' && end.piece('DFR') === c.piece('DFR') && end.see('DFR', 'R') === 'W';
   }
   const now = c.copy(); for (let n = 0; n < (kind === 'roll' ? s.rule.parts.length : 1); n++) now.turn(s.sequence.join(' '));
   if (kind === 'round') return !(s.at > 0) && [a, ...b].every((x, i, l) => c.piece(x) === now.piece(l[(i + 1) % l.length])) && c.piece('UFR') === now.piece('UFR');
@@ -76,7 +83,9 @@ function check(steps, way, start) {
     if (cols(c) !== cols(s.after)) wrong('the turns do not lead to the end of the step');
     // the outlines: orange stays on its own pieces from the first turn to the last; at the end they are where the page says; a cyan place is where it was, seen from the pieces that don't move
     if (s.marks.length && JSON.stringify(marks.map(m => [m.at, m.ids, m.colour])) !== JSON.stringify(s.marks.map(m => [m.at, m.ids, m.colour]))) wrong(`${way}: other outlines at the end: ${s.title}`);
-    if (s.turn.length && !s.acts.some(a => a.arrows) && !(s.at > 0) && !/^[2-4] of/.test(s.sum || '') && !(s.rule && /corner/.test(s.rule.case)) && s.stage !== 'twist') wrong(`${way}: a turn without an arrow: ${s.title}`);
+    if (s.turn.length && !s.acts.some(a => a.arrows) && !(s.stage === 'twist' && /^[2-4] of/.test(s.sum || ''))) wrong(`${way}: a turn without an arrow: ${s.title}`);      // (#265; Step 3: one arrow for all four or all two times)
+    if (s.sequence && (!s.together || s.sequence.join() !== s.turn.join())) wrong(`${way}: a row of moves that is not on one page: ${s.title}`);      // (#259)
+    if (s.stage === 'twist' && !s.done && s.count !== (i && steps[i - 1].round === s.round && steps[i - 1].stage === s.stage ? steps[i - 1].count : TOP.filter(p => s.cube.see(p, 'U') === 'Y').length)) wrong(`${way}: Step 3 counts wrong: ${s.title}`);      // (#286)
     if (s.stage === 'twist' && s.turn.some(m => /[xyz]/.test(m))) wrong('the whole cube turns in step 3');
     if (s.sequence && s.sequence.length > 1 && (s.at === undefined || s.at === s.sequence.length - 1) && s.marks.some(m => m.away)) wrong('the place is still away at the end of the row');
     if (way === 'beginner' && s.turn.length && !(s.at > 0) && !/^[2-4] of/.test(s.sum || '') && !says.some(t => t.length > 4)) wrong('a turn without its reason: ' + s.title);
@@ -99,6 +108,7 @@ for (let k = 0; k < N; k++) {
     if (!starts(parts, steps, 0)) wrong('the first step does not begin a sub-step');
   }
 }
+for (const c of JSON.parse(readFileSync(new URL('../cubes.json', import.meta.url)))) for (const way of WAYS) { const cube = ready(c); check(script(cube, CASES, way, { from: 'bank' }), way, cube); }      // and every ready cube
 for (const w of WAYS) console.log(`${w}: for one cube ${total[w].map(v => Math.round(v / N)).join(' / ')} steps / times Next / turns`);
 console.log(`arrows, all true: ${Object.entries(kinds).map(([k, v]) => `${k} ${v}`).join(', ')}; Advanced started from a layer that was done: ${mine.advanced}`); if (mine.advanced < N / 30) wrong('too few cubes with the layer done');
 const not = [...all].filter(t => !used.has(t)); console.log(`${all.size} sentences, ${not.length} not used by these cubes: ${not.join(' ')}`);

@@ -1,0 +1,98 @@
+TITLE
+Bandaged 5x5 cube: step 2, the long tiles up
+
+DESCRIPTION
+Step 2 of the bandaged 5x5 cube: bring the 8 long tiles up, next to yellow. One recipe that is the same for every position, 11 cases to look up, and three whole solves of this step, on real scrambled cubes.
+
+The written guide, with every picture: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/
+This step in the guide: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2
+Cheat sheet to print: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/cheat-sheet.html
+The app, for your own cube, step by step: https://boaznahum.github.io/cubes-solutions/apps/bandaged-5x5-step2/
+
+All guides and applications: https://boaznahum.github.io/cubes-solutions/guides/
+
+Comments, fixes or ideas to make this better? Write to me: boaznahumcubes@gmail.com
+
+The recipe, the same for every case
+1. Colour: green, then blue, then grey.
+2. Side: hold one side in front, yellow on top. y turns to the next side.
+3. Dw: four positions of the bottom two layers.
+4. Source: every long tile that is down and shows in front. Does its case fit?
+Three checks: Cyan: free? Purple: free? Red: all empty?
+It fits: do the moves, and start again with green.
+
+The cases: moves / mirror moves
+1 (green) Standing, both are free: Dw2 r2 / Dw2 l2
+2 (green) Standing, the opposite is free or occupied: r Dw2 r' Dw2 r' / l' Dw2 l Dw2 l
+3 (green) Flat on white, both are free: r / l'
+4 (green) Flat on white, the opposite is free or occupied: Fw d Fw' / Fw' d' Fw
+5 (green) Flat on white, another back slot is free: Fw2 l Fw2 / Fw2 r' Fw2
+6 (green) Lying across, the opposite is free or occupied: Rw f' Rw' / Lw' f Lw
+7 (green) Lying across, the back slot is free: Lw Fw' r' Fw Lw' / Rw' Fw l Fw' Rw
+8 (green) Flat on yellow, the opposite is free: r / l'
+9 (blue) Standing: Lw2 Dw2 Lw Dw2 Lw2 / Rw2 Dw2 Rw' Dw2 Rw2
+10 (grey) Flat on yellow, the opposite is occupied: r / l'
+11 (grey) Lying across: Lw2 Dw2 Lw Dw2 Lw2 / Rw2 Dw2 Rw' Dw2 Rw2
+
+Every case in the guide
+Case 1: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-p1
+Case 2: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-p2
+Case 3: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-p3
+Case 4: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-p4
+Case 5: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-p5
+Case 6: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-p6
+Case 7: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-p7
+Case 8: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-p8
+Case 9: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-p9
+Case 10: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-p10
+Case 11: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2-p11
+
+Notation
+Capital letter with w: two layers together. Rw is the two right layers, Dw the two bottom layers.
+Small letter: only the second layer. r is the second layer from the right.
+y: the whole cube turns like U, the right face comes to the front. ' is the other way, 2 is twice.
+
+Chapters of this video
+0:00 Step 2: the long tiles up
+0:25 Everything is in the guide
+0:37 The words: long tile and slot
+0:58 The words: hidden faces and opposite
+1:32 The words: the source
+1:53 The recipe
+3:01 The recipe: a first search
+3:35 How to read a picture
+4:29 When it doesn't fit
+4:55 Green cases
+5:13 Case 1: Standing, both are free
+6:05 Case 2: Standing, the opposite is free or occupied
+6:49 Case 3: Flat on white, both are free
+7:32 Case 4: Flat on white, the opposite is free or occupied
+8:18 Looking back: the tile stands, or lies flat on white
+8:33 Case 5: Flat on white, another back slot is free
+9:18 Case 6: Lying across, the opposite is free or occupied
+9:53 Case 7: Lying across, the back slot is free
+10:38 Case 8: Flat on yellow, the opposite is free
+11:13 Looking back: the four ways
+11:38 Case 9: Standing
+12:37 Case 10: Flat on yellow, the opposite is occupied
+13:15 Case 11: Lying across
+13:46 More cubes
+16:53 A whole step 2: three tiles down
+18:11 A whole step 2: four tiles down
+20:35 A whole step 2: seven tiles down
+23:18 Step 2 is done
+
+The other videos in this series
+Video 1: The story
+Video 2: Step 1, the yellow layer
+Video 4: Step 3, the long tiles home
+Video 5: Step 4, the yellow centres
+Video 6: Step 5, finish the 3x3
+Video 7: Step 6a, the side edges
+Video 8: Step 6b, the white edges
+Video 9: Step 6c, the last centres
+
+#cube #bandagedcube #5x5cube
+
+TAGS
+bandaged cube, bandaged 5x5, 5x5 cube, cube solving, puzzle tutorial, how to solve, twisty puzzle

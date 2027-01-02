@@ -1,0 +1,37 @@
+TITLE
+Bandaged 5x5 cube: step 1, the yellow layer
+
+DESCRIPTION
+How to see a big 3x3 in the 5x5, why we turn two layers together, and how to build the yellow layer.
+
+The written guide, with every picture: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/
+This step in the guide: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step1
+Cheat sheet to print: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/cheat-sheet.html
+The app, for your own cube, step by step: https://boaznahum.github.io/cubes-solutions/apps/bandaged-5x5-step2/
+
+All guides and applications: https://boaznahum.github.io/cubes-solutions/guides/
+
+Comments, fixes or ideas to make this better? Write to me: boaznahumcubes@gmail.com
+
+Chapters of this video
+0:00 Step 1: the yellow layer
+0:16 Two layers together
+0:36 Step 1: the yellow layer
+0:54 Step 1: the edges
+2:14 Step 1: the corners
+3:35 One more case
+
+The other videos in this series
+Video 1: The story
+Video 3: Step 2, the long tiles up
+Video 4: Step 3, the long tiles home
+Video 5: Step 4, the yellow centres
+Video 6: Step 5, finish the 3x3
+Video 7: Step 6a, the side edges
+Video 8: Step 6b, the white edges
+Video 9: Step 6c, the last centres
+
+#cube #bandagedcube #5x5cube
+
+TAGS
+bandaged cube, bandaged 5x5, 5x5 cube, cube solving, puzzle tutorial, how to solve, twisty puzzle

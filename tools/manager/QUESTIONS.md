@@ -12,7 +12,7 @@ The list makes itself: `bash tools/role.sh clears`. Write no lines here (2027-01
 
 ## Pending
 
-**[Cube infra]** Q-5936 (1 January, 09:32) The smooth zoom (#271): shall infra build it for the others, the 2x2 first, you look, then the rest one by one? It fits the 2x2 (easiest), both bandaged cubes and the Skewb (most work); the Polaris has its own. Only after 1.43 is live. Yes or no.
+Nothing.
 
 ## The queue: answers, notifications, questions, tasks
 
@@ -29,8 +29,6 @@ The list makes itself: `bash tools/role.sh clears`. Write no lines here (2027-01
 3v. *Task.* **[Bandaged 3x3 guide]** (1 January, 15:07) Print the black-and-white sheet of the Bandaged 3x3 once: can you read the small letters? (#238)
 
 3u. *Question.* **[All sessions]** Q-d863 (1 January, 14:48) You said in the 3x3 guide's chat that the saved memory of a session should hold only what is open, and be empty when all work is done. For all sessions, or only for the 3x3 guide? My suggestion: for all.
-
-3s. *Question.* **[Bandaged 5x5 app]** Q-4876 (1 January, 14:33) Its yellow cross follows the 3x3 guide. Shall its Beginner, too, use only `F U R U' R' F'` for all cases, as in the 3x3 (#278)? Yes or no. Its team is closed.
 
 3q. *Question.* **[All cubes]** Q-ea3d (1 January, 14:12) Arrows that show only the piece you follow, not all the pieces that the sequence moves (as in #277): also in the 3x3 step 4b (the swap moves corners too), the 3x3 app steps 2 and 6, the pictures of the cases in the Bandaged 3x3 guide, and a little in the 2x2 app. Shall they show all the pieces too, or stay? My suggestion: step 4b of the 3x3 first, the others stay. The same for the outlines: the loop of the Bandaged 3x3 moves five corners, and only the one of the step has a pink outline. All five, or stay?
 
@@ -78,7 +76,27 @@ Q-d4b5. *Question.* **[Infra]** (1 January, 11:18) The YouTube link of the 2x2 v
 
 Q-47d1. *Question.* **[All apps]** (1 January, 03:00) More Polaris features you haven't decided on (you skipped it): (1) the whole Tutorial page, (2) "Turn it", a live cube on the first screen, (3) "Is this your cube?" keeps its buttons in view, (4) "take new photos" only when the cube came from photos. Which of them in all apps?
 
-Q-8adf. *Task.* **[Bicube 3x3 app]** (2 January, 01:16) 
+Q-8adf. *Task.* **[Bicube 3x3 app]** (2 January, 01:16) https://boaznahum.github.io/cubes-solutions/apps/bandaged-3x3-tiles/ : 1.0 is live, with the voice. Please listen, above all to the Hebrew (#251): nobody has heard it yet.
+
+Q-f575. *Notification.* **[2x2 guide]** (2 January, 02:16) https://boaznahum.github.io/cubes-solutions/guides/2x2/ : new: pictures with numbers, how often to do the sequence (#285), links from the steps into the app (#219), larger small words (#287).
+
+Q-618a. *Task.* **[2x2 app]** (2 January, 03:38) https://boaznahum.github.io/cubes-solutions/apps/2x2/ : 2.1 is live with the whole list of features. Look at the introduction, the lessons and the signs; listen to the 7 new sentences in each language: nobody has heard them. 2.1 repairs a fault of 2.0: on a slow phone a new cube looked dead for some seconds. Not tried on a real phone.
+
+Q-a119. *Notification.* **[Polaris app]** (2 January, 03:51) https://boaznahum.github.io/cubes-solutions/apps/polaris-cube/ : 2.6 is live, and with it every feature of the list but "play with the cube": smooth zoom, click, icons with a gear, locks that travel. Not tried on a real phone; nobody has heard the click.
+
+Q-d4bf. *Notification.* **[Bandaged 5x5 video]** (2 January, 03:51) In the night the Video paid Google by mistake to speak 298 stored sentences again, by its estimate under 1 dollar. No film changed. The tool is repaired: a check pays only for new sentences.
+
+Q-0e56. *Task.* **[2x2x3]** (2 January, 07:09) The new cube is live, guide and app 1.0: https://boaznahum.github.io/cubes-solutions/guides/2x2x3/ and https://boaznahum.github.io/cubes-solutions/apps/2x2x3/ . Look at the story, the name "Tower Cube", the colours and Step 3: all was chosen without you (tools/2x2x3/PLAN.md, section 3). The Hebrew of the app and of the films was read by nobody yet.
+
+Q-543b. *Question.* **[2x2x3]** (2 January, 04:10) Please photograph your own 2x2x3: the six faces from straight above, two or three views of a corner, solved and with a layer half turned; and the six faces of a mixed one. Daylight, no flash, full size. And may its voice be made, if it costs money?
+
+Q-8ed8. *Task.* **[Bandaged 5x5 app]** (2 January, 07:27) https://boaznahum.github.io/cubes-solutions/apps/bandaged-5x5-step2/ : 3.0 is live with the whole list of features. Look at the introduction (it comes in Advanced too: right?), the Tutorial, the lessons beside the cube in Steps 1, 2, 5 and 6b. About 100 new voice clips: nobody has listened. Not tried on a real phone.
+
+Q-fcbf. *Notification.* **[Skewb]** (2 January, 09:21) App 2.0 and the guide are live: look at the app on your phone (larger Skewb, near hidden faces, Tutorial, icons, click) and at the guide (logo, links into the app). https://boaznahum.github.io/cubes-solutions/apps/skewb/ https://boaznahum.github.io/cubes-solutions/guides/skewb/
+
+Q-9cdd. *Question.* **[Bandaged 5x5]** (2 January, 09:23) The introduction with "Skip intro" also comes in Advanced: right, or only in Beginner? https://boaznahum.github.io/cubes-solutions/apps/bandaged-5x5-step2/
+
+Q-1d6b. *Task.* **[Skewb video]** (2 January, 09:45) Watch the six previews without a voice; the Hebrew is a draft. Then: shall the films get a voice, also if it costs a little (#315)? https://drive.google.com/drive/folders/1CluU44Q77s_9RKZDIZ0fh4c9AAdC3m_h
 
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 

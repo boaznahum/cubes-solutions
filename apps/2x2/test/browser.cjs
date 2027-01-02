@@ -1,7 +1,7 @@
 // The page in a phone-size browser.   NODE_PATH=$(npm root -g) node test/browser.cjs DIR|- [OUTDIR]
 // PART=1..4: only that part, so that they can run at the same time (4: the photos).
 // DIR: one cube of test/make_photos.py (1.jpg ... 6.jpg). OUTDIR: for pictures of the screens. APP=DIR: another copy of the page (build/preview.py).
-const { chromium, devices } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
+const { begun } = require('./site.cjs'), { chromium, devices } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
 const own = path.join(__dirname, '..'), APP = process.env.APP || own, root = APP === own ? path.join(own, '../..') : APP, [given, out] = process.argv.slice(2), dir = given === '-' ? '' : given, TYPE = { html: 'text/html', txt: 'text/plain', js: 'text/javascript', css: 'text/css', svg: 'image/svg+xml', json: 'application/json' };
 const server = http.createServer((q, r) => {
   let f = path.join(root, decodeURIComponent(q.url.split('?')[0])); if (f.endsWith('/')) f += 'index.html';
@@ -66,10 +66,10 @@ const server = http.createServer((q, r) => {
     ok(seen.turn?.length > 5 && seen.turn.every(x => x) && others.every(t => /whole cube/.test(t)), `the arrow: at ${seen.turn?.filter(x => x).length} of ${seen.turn?.length} turns, at ${seen.other.filter(x => x).length} of ${seen.other.length} other steps (the whole cube turns) ${others}`);
   }
   if (await part('3')) {                                             // scramble, small and big screens
-    await p.click('#scramble'); await p.waitForTimeout(200); await shot('F-scramble'); const m = await p.textContent('#mixMoves'); await p.click('#mixNew'); ok(m !== await p.textContent('#mixMoves'), 'another scramble: ' + await p.textContent('#mixMoves')); await p.click('#mixGo'); await p.waitForSelector('#guide:not([hidden])');
+    await p.click('#scramble'); await p.waitForTimeout(200); await shot('F-scramble'); const m = await p.textContent('#mixMoves'); await p.click('#mixNew'); ok(m !== await p.textContent('#mixMoves'), 'another scramble: ' + await p.textContent('#mixMoves')); await p.click('#mixGo'); await begun(p);
     await p.click('[data-way=advanced]'); for (let k = 0; k < 200 && !/^Step 2/.test(await p.textContent('#where')) && (await p.textContent('#title')).trim() !== 'Solved!'; k++) await next(); for (let tries = 0; await p.evaluate(() => document.querySelector('#title').children.length < 8); ) {      // (one scramble in six has nothing to do in Step 2, one in 160 is solved after Step 1: then another one)
       if (!/^Solved!/.test((await p.textContent('#title')).trim())) { await next(); continue; }
-      if (++tries > 9) throw new Error('no scramble with a Step 2'); await p.goto(url); await p.evaluate(() => localStorage.clear()); await p.goto(url); await p.click('#scramble'); await p.waitForTimeout(200); await p.click('#mixGo'); await p.waitForSelector('#guide:not([hidden])'); await p.click('[data-way=advanced]'); await p.waitForTimeout(100);
+      if (++tries > 9) throw new Error('no scramble with a Step 2'); await p.goto(url); await p.evaluate(() => localStorage.clear()); await p.goto(url); await p.click('#scramble'); await p.waitForTimeout(200); await p.click('#mixGo'); await begun(p); await p.click('[data-way=advanced]'); await p.waitForTimeout(100);
     }
     for (const [width, height] of [[375, 547], [390, 664], [440, 796], [390, 600], [393, 480], [844, 340], [1200, 800]]) { await p.setViewportSize({ width, height }); await p.waitForTimeout(150); await fitsScreen(`${width}x${height}`); const long = await p.evaluate(all => { const s = document.querySelector('#subtitle'), was = s.textContent, bad = all.filter(t => { s.textContent = t; return s.scrollHeight > s.clientHeight + 2; }); s.textContent = was; return bad; }, all); ok(!long.length, `${width}x${height}: every sentence has room ${long.slice(0, 3).join(' | ')}`); await shot(`G-${width}x${height}`); }
     await p.setViewportSize({ width: 390, height: 664 }); await end('a scrambled cube, advanced');
@@ -95,7 +95,7 @@ const server = http.createServer((q, r) => {
     await p.click('#no'); await p.locator('#thumbs > div > button').first().click(); await shot('6-corners'); await p.click('#cornersOk'); await p.waitForSelector('#check:not([hidden])');
     await p.click('#no'); await p.locator('#thumbs > div > button').first().click(); await p.click('#remove'); await p.setInputFiles('#files', photos.slice(1, 2)); await p.waitForFunction(() => /^Photos \d and \d seem/.test(document.querySelector('#problem').textContent), null, { timeout: 60000 }); ok(true, await p.textContent('#problem')); await shot('7-twice');
     await p.locator('#thumbs > div > button').first().click(); await p.click('#remove'); await p.setInputFiles('#files', photos.slice(0, 1)); await p.waitForSelector('#check:not([hidden])', { timeout: 60000 });
-    await p.click('#yes'); await p.waitForSelector('#guide:not([hidden])'); await p.click('[data-way=advanced]'); await end('photos, advanced');
+    await p.click('#yes'); await begun(p); await p.click('[data-way=advanced]'); await end('photos, advanced');
   }
   await b.close(); server.close(); console.log(errors.length ? 'ERRORS\n' + errors.join('\n') : 'no errors'); process.exit(errors.length ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });

@@ -1,0 +1,52 @@
+[
+ {
+  "id": "c01",
+  "name": "Two middle pieces, side by side",
+  "colours": "GGOOOOYYYYBBRRRRRRBGGGOOBGBBWWWW"
+ },
+ {
+  "id": "c02",
+  "name": "Two middle pieces, across",
+  "colours": "OOORGGYYYYRRROBBGGBGRRBBGBOOWWWW"
+ },
+ {
+  "id": "c03",
+  "name": "One middle piece fits",
+  "colours": "OOGBRRYYYYRRBGOOGGORBBBBORGGWWWW"
+ },
+ {
+  "id": "c04",
+  "name": "No middle piece fits",
+  "colours": "RRBBGGYYYYOOGGBBBBRRRRGGOOOOWWWW"
+ },
+ {
+  "id": "c05",
+  "name": "One pair",
+  "colours": "OOBGGBYYYYRRBGRRGGOOOGBBRRBOWWWW"
+ },
+ {
+  "id": "c06",
+  "name": "No pair",
+  "colours": "OOORBGYYYYRRROGBGGBGROBBGBORWWWW"
+ },
+ {
+  "id": "c07",
+  "name": "Two whites on top",
+  "colours": "RBOORGYYWWGGRRGBORBBOORBGGOBWYYW"
+ },
+ {
+  "id": "c08",
+  "name": "A whole cube",
+  "colours": "OOROGBWYYWOBORRGGGBGOBRBGBRRWWYY"
+ },
+ {
+  "id": "c09",
+  "name": "A hard cube",
+  "colours": "GOBBRBWYYWRGGGBOGBROOORRROGBWYYW"
+ },
+ {
+  "id": "c10",
+  "name": "The hardest cube",
+  "colours": "OROROBWWYWOBROGBGBBGORRGGBRGYYWY"
+ }
+]

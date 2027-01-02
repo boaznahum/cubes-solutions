@@ -10,7 +10,7 @@ Run it after every change to figures.py, in place of figures.py: it writes each 
 DIR/img/), each cube inside as a WebP picture. With names, only those are drawn, and nothing else in img/ changes.
 --count: draws nothing, says how many different cubes there are to draw.
 --keep-cubes: only for a change of what lies on top (arrows, outlines, words): takes each cube from the picture that is
-there, in seconds. It stops if the number, place or size of the cubes changed; it can't see changed stickers.
+there, in seconds; a cube may stand in another place. It stops if the number or size of the cubes changed; it can't see changed stickers.
 """
 import base64
 import io
@@ -81,7 +81,8 @@ def picture(key):
         rx, ry = max(abs(x) for x, _ in xy) + 2, max(abs(y) for _, y in xy) + 2
         img = None
         if not (COUNT or KEEP):
-            t, frame = time.time(), (2 * max(rx, ry) / (S0 * math.sqrt(1.5)), round(2 * rx * SS), round(2 * ry * SS))
+            big = size / S0 if size > 60 else 1             # a large cube gets more points, or it is blurred on a phone
+            t, frame = time.time(), (2 * max(rx, ry) / (S0 * math.sqrt(1.5)), round(2 * rx * SS * big), round(2 * ry * SS * big))
             sc = R.scene(int(SAMPLES))
             build(fills)
             R.guide_view(sc, *frame)
@@ -102,9 +103,9 @@ FLAT = re.compile(r'class="body"|fill="#[0-9a-f]{6}" class="ln" stroke-width="1"
 ORIG_CUBE = G.cube
 
 
-def cube(f, st, ox, oy, s=52, hot=(), track=(), marks=(), show=None, shadows=()):
+def cube(f, st, ox, oy, s=52, hot=(), track=(), marks=(), show=None, shadows=(), small=13):
     k = len(f.p)
-    ORIG_CUBE(f, st, ox, oy, s, hot=hot, track=track, marks=marks, show=show, shadows=shadows)
+    ORIG_CUBE(f, st, ox, oy, s, hot=hot, track=track, marks=marks, show=show, shadows=shadows, small=small)
     f.p[k:] = [e for e in f.p[k:] if not FLAT.search(e)]            # the flat body and stickers go; outlines and words stay
     seen = list(G.VIEW) + [G.HIDDEN[name] for name in shadows]      # only what shows, so that equal pictures are drawn once
     fills = tuple((p, n, FACE_BY_HEX[G.fill(st, p, n, show)]) for p in G.CORNERS for n in G.faces_of(p) if n in seen)
@@ -135,9 +136,10 @@ def save(self, name):
             continue
         box = f'<image x="{x + dx:.1f}" y="{y + dy:.1f}" width="{w:.1f}" height="{h:.1f}" '
         if KEEP:
-            if not old[int(m[1])].startswith(box):
-                sys.exit(f"{name}: a cube has another place or size than before; draw it without --keep-cubes")
-            parts.append(old[int(m[1])])
+            size = re.search(r'width="[^"]*" height="[^"]*" ', box)[0]
+            if size not in old[int(m[1])]:
+                sys.exit(f"{name}: a cube has another size than before; draw it without --keep-cubes")
+            parts.append(box + old[int(m[1])].split(size, 1)[1])
             continue
         buf = io.BytesIO()
         img.save(buf, "WEBP", quality=94, method=6)
@@ -155,7 +157,7 @@ if __name__ == "__main__":
     G.cube, G.Fig.save = cube, save
     G.OUT = tempfile.mkdtemp()                            # draw elsewhere, then copy
     for fn in (lambda: G.fig_notation(2, "notation.svg"), lambda: G.fig_notation(4, "notation-wide.svg"), G.fig_goals,
-               G.fig_step1, G.fig_step2, G.fig_step3, G.fig_swap):
+               G.fig_step1, G.fig_step2, G.fig_step3, G.fig_times, G.fig_swap):
         fn()
     if COUNT:
         print(f"{len(DONE)} pictures, {len(CACHE)} different cubes to draw, {sum(bool(p) for _, p in CACHE)} of them with shadow faces")
