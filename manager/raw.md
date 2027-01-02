@@ -16,3 +16,7 @@ last: 1798898702
     2. May I open the Video in that place (line 15, #331: story, steps, full, English and Hebrew)? It begins with the scripts; the paid voice comes later, and I ask you for the number of characters first.
     3. The App (#329) works on its first page.
     For #325: "Live and tested. Boaz looks."
+
+## new 2027-01-02 14:05 UTC, from redi-barrel-qa
+    CLEAR REQUEST: redi-barrel-qa is ready. Tell Boaz once; the list is role.sh clears, write it nowhere.
+    - **[Clear Redi Barrel QA]** (02 January, 16:05) Ready. Open https://claude.ai/code/session_01YRgLpbF1UQcMEDPAJnqq3r and type /clear.
