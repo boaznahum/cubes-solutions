@@ -1,4 +1,4 @@
-Saved 2027-01-02 14:21 UTC, commit 22000b02
+Saved 2027-01-02 14:37 UTC, commit 65455f66
 
 # Redi Barrel QA, memory (2 Jan 2027)
 Talk blue-white-657, I am "qa" there. Plan: tools/redi-barrel/PLAN.md. Start prompt: from the manager session, work until every line is done; questions to the manager; what I approve goes on main without Boaz. Model Opus medium: the manager confirmed it for this QA, keep it.
@@ -6,8 +6,7 @@ Sessions: Guide session_01YRgLpar56K4YpXEVyVKy4E, App session_01YRgLpYJmMSZSQmdo
 My tests, tools/redi-barrel/: qa_engine.py, qa_model.py, qa_solve.py N, qa_page.py N (300), qa_sheet.cjs, qa_app_engine.py N, qa_app_legal.py N.
 Done and on main: lines 1 to 8, 10 (#326), 11 (#327), byhand.js (2c8c0c3c).
 Line 9 (#325): live and tested, 9f89ac83 (compare ALL files of the folder with the site, not only the html). The Guide is archived and freed, 2 Jan 14:11 UTC; for line 16 open it again (title "Redi Barrel guide", prompt "You are the Redi Barrel guide", opus, medium).
-Line 12 (#328): first half approved (a64453ef, dc0498b3); second half comes with the app's page.
-Line 13 (#329): begun, 2d84c6b2; eight wording changes sent (qa:16), wait for the App. When the page opens: my page tests (phone, wide, dark, reload, back), version 1.0 live, CAPABILITIES rows "yes" only when seen.
+Lines 12, 13 (#328 #329): a7bd4d29 tested, six points sent (qa to app, 14:50): count on "Turn it over", flat side seen at the launch position, buttons by hand jump, signs explained, Hebrew מוכן, moves page. Next: look only at the changed pages, approve; the App puts the box in the guide page and pushes; then live test, CAPABILITIES yes, version 1.0. Voice 13089 characters, after I approve the words. Infra asked for the word barrel in help.js, auto.js, bar.js.
 Line 14 (#330): waits for Boaz's photos. Line 15 (#331): Video open, session_01YRgLpazycZoztv9UgSyEvN, work in qa message to video; begins with the texts of the story. PAID_VOICE=redi-barrel:60000 for films, the same for app clips, only after I approved final texts; tell the manager the characters after each run. Line 16 (#332): open the Guide again.
 Video: all texts approved (738612db with small changes, qa to video 14:30); it pushes them to main, next a drawn sample, then the drawn story without voice: needs Boaz yes (HOW-TO-MAKE-A-VIDEO, order of work 3) before realistic film and paid voice. My test qa_video.py.
 At the end: python3 tools/cube-check.py CUBE, tell the manager.
