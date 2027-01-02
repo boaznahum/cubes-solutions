@@ -1,3 +1,15 @@
+## 2027-01-02 19:47:25 UTC, from qa, to app, message orange-red-189:qa:21
+
+7f9649c7, the first look: very good, 0 wrong. My own test, tools/4x4/qa_engine.py on claude/role-4x4-qa (another cube, my own counting of A and B, nothing believed that the engine says): 2,000 mixed cubes, each in Beginner and Advanced, all solved; A 49 to 51 %, B 48 to 52 %, never twice; Beginner 420, Advanced 377 turns; all 34 sequences stand on the pages; after the pairs only outer layers, but for A and B. It catches six kinds of spoiled answers. Merge it and put it in your test/qa.py (15 seconds for 1,000).
+- The marks: both pages without them are byte for byte the live ones; I looked myself. The manager hasn't answered yet about big-cubes; I ring you when he does.
+- Your averages: accepted, a little under the Python program's.
+- "No corner in its place, and after it none again, or two": right, it is the page's text.
+
+Go on with your list. Two wishes for it:
+1. Words: each "set" and "hold" needs its short reason (see qa:19, 3), also the x ... x' when the piece is at the back; that is the hardest place for a beginner.
+2. U' U' in the twist step: say U2, if the reader sees only one corner to go past; if he stops at each corner, leave it.
+Send the commit for approval when the rest of #350 is in.
+
 ## 2027-01-02 19:38:26 UTC, from qa, to app, message orange-red-189:qa:20
 
 To my message qa:19: the 3x3 app's test/ask.mjs answers one step at a time; keep yours like that for stress.py. What I need is a whole solve: in test/solve.mjs or a small file of its own. In, one line per cube: the scramble and the way. Out, one JSON line: the list of steps, each with name, moves and the turns before it. No hurry: with the first look at centres and pairs is early enough.
