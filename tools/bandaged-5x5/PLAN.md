@@ -85,5 +85,5 @@ Guide lines 16 to 20 and line 21 wait for nothing of the app and are pushed on t
 - **Words (line 14):** 86 new clips; three Hebrew clips that were cut at their loudest were made again. Other clips of the site that are a little faster or higher than usual stay: they were heard.
 - **The cross in Step 5:** "Step by step" uses only `F U R U' R' F'`, as the 3x3 since its 1.50 (#278, #81: Step 5 is exactly the 3x3's).
 - **A link to Step 2** now works also for cubes that begin with it: `#ready=c05&step=2.3` (line 16, #219).
-- **For a later version:** on 320 x 568 the line "Pink: the piece. Cyan: where it goes." ends half faded under the buttons (QA, 2027-01-02; in 2.42 on other pages too).
+- **Version 3.1:** the text stays whole after the phone is turned (#312, `apps/shared/rolled.js`); on a narrow phone the line under the cube has no indent, so "Pink: the piece. Cyan: where it goes." is one line.
 
