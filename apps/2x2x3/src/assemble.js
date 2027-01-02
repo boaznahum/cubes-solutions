@@ -36,7 +36,7 @@ const lightOf = (sq, by, all, hold, white, top) => {
 const FULL = .97, looked = (p, g, white, top) => labOf(p.map((v, k) => Math.min(v + white, top[k] / g[k])));
 const tint = g => Math.abs(Math.log(g[0] / g[1])) + Math.abs(Math.log(g[2] / g[1]));
 /** White light on a square (#311). A lamp that is mirrored in a sticker lies on a part of it, so its colour was taken beside that spot, but some of the white light is there too: up to SPOT of what the spot has more (glare) each part costs CHEAP, and above it DEAR. A pale photo has a VEIL over all its squares. All in parts of the white of this light. */
-const env = (n, v) => +(globalThis.process?.env[n] ?? v), SPOT = env('SPOT', .9), CHEAP = env('CHEAP', 8), DEAR = env('DEAR', 50), PARTS = [0, .03, .07, .12, .2, .3, .45, .6], VEILS = [0, .02, .04, .07, .11], VEIL = env('VEIL', 60);
+const SPOT = .9, CHEAP = 8, DEAR = 25, PARTS = [0, .03, .07, .12, .2, .3, .45, .6], VEILS = [0, .02, .04, .07, .11], VEIL = 60;
 /** How far the square c is from each colour in the light g: [[how far, how much white light is on it], ...]. off: how much the colours of this cube are other than the plain ones; veil: the white light on all the photo. */
 const reach = (c, glare, top, g, fits, off, veil = 0) => { const x = labOf(under(c, g)), most = SPOT * glare / g[1]; return LIN.map((p, k) => { if (!fits[k]) return [NEVER, 0]; let best = [Infinity, 0]; for (const n of PARTS) { const price = CHEAP * Math.min(n, most) + DEAR * Math.max(0, n - most); if (price >= best[0]) break; const t = looked(p, g, n + veil, top), f = far(x, off ? t.map((v, j) => v + off[k][j]) : t) + price; if (f < best[0]) best = [f, n + veil]; } return best; }); };
 /** The likely readings of the six photos, the best first: {d[square][colour]: how far, by: the colour of each square by itself, cost}. The squares as in row(). */
@@ -51,20 +51,22 @@ export function readings(faces, most = 4) {
       const k = now.by.join(''), cost = now.cost + 10 * tint(g); if (!got.has(k) || got.get(k).cost > cost) got.set(k, { by: now.by, g, cost });
     }
   }
-  // each photo in its own light, not far from that of all; and the colours of this very cube, not far from the plain ones
-  return [...got.values()].sort((a, b) => a.cost - b.cost).slice(0, most).map(({ by, g }) => {
-    let d, now = { by }, own = faces.map(() => g), veil = faces.map(() => 0), white = sq.map((c, i) => reach(c, glare[i], top[i], g, fits[i])[by[i]][1]);
-    for (let n = 0; n < 5; n++) {
-      own = faces.map((_, i) => {
-        const mine = l => l.slice(from[i], from[i] + size[i]), [q, by, gl, w, t] = [sq, now.by, glare, white, top].map(mine); let best;
-        for (const v of VEILS) { const o = lightOf(q, by, g, .6, w.map(x => Math.max(0, x - veil[i]) + v), t), cost = q.reduce((s, c, k) => s + reach(c, gl[k], t[k], o, FITS(isSmall(faces[i])), null, v)[by[k]][0], VEIL * v); if (!best || cost < best.cost) best = { cost, o, v }; }
-        veil[i] = best.v; return best.o;
-      });
-      const off = NOMINAL.map(() => [0, 0, 0]); sq.forEach((c, i) => { const g = own[photo[i]], x = labOf(under(c, g)), t = looked(LIN[now.by[i]], g, white[i], top[i]); x.forEach((v, j) => { off[now.by[i]][j] += (v - t[j]) / ((small[i] ? 4 : 6) + 3); }); });      // the sum of its squares, held by three plain ones
-      const all = sq.map((c, i) => reach(c, glare[i], top[i], own[photo[i]], fits[i], off, veil[photo[i]])); d = all.map(x => x.map(y => y[0])); now = shared(d, small); white = all.map((x, i) => x[now.by[i]][1]);
-    }
-    return { d, own, g, white, by: now.by, cost: now.cost + 10 * tint(g) + 6 * own.reduce((s, o) => s + tint(o.map((v, k) => v / g[k])), 0) / 6 };
-  });
+  return [...got.values()].sort((a, b) => a.cost - b.cost).slice(0, most).map(({ by, g }) => inOwn(faces, by, g));
+}
+/** Each photo in its own light, not far from that of all, g; and the colours of this very cube, not far from the plain ones. by: the colours to begin with. */
+function inOwn(faces, by, g) {
+  const { sq: raw, glare, top, small, photo, from, n: size } = row(faces), sq = raw.map(q => linear(q).map(v => Math.max(v, .003))), fits = small.map(FITS);
+  let d, now = { by }, own = faces.map(() => g), veil = faces.map(() => 0), white = sq.map((c, i) => reach(c, glare[i], top[i], g, fits[i])[by[i]][1]);
+  for (let n = 0; n < 5; n++) {
+    own = faces.map((_, i) => {
+      const mine = l => l.slice(from[i], from[i] + size[i]), [q, by, gl, w, t] = [sq, now.by, glare, white, top].map(mine); let best;
+      for (const v of VEILS) { const o = lightOf(q, by, g, .6, w.map(x => Math.max(0, x - veil[i]) + v), t), cost = q.reduce((s, c, k) => s + reach(c, gl[k], t[k], o, FITS(isSmall(faces[i])), null, v)[by[k]][0], VEIL * v); if (!best || cost < best.cost) best = { cost, o, v }; }
+      veil[i] = best.v; return best.o;
+    });
+    const off = NOMINAL.map(() => [0, 0, 0]); sq.forEach((c, i) => { const g = own[photo[i]], x = labOf(under(c, g)), t = looked(LIN[now.by[i]], g, white[i], top[i]); x.forEach((v, j) => { off[now.by[i]][j] += (v - t[j]) / ((small[i] ? 4 : 6) + 3); }); });      // the sum of its squares, held by three plain ones
+    const all = sq.map((c, i) => reach(c, glare[i], top[i], own[photo[i]], fits[i], off, veil[photo[i]])); d = all.map(x => x.map(y => y[0])); now = shared(d, small); white = all.map((x, i) => x[now.by[i]][1]);
+  }
+  return { d, own, g, white, by: now.by, cost: now.cost + 10 * tint(g) + 6 * own.reduce((s, o) => s + tint(o.map((v, k) => v / g[k])), 0) / 6 };
 }
 
 /** A lamp that shines on some stickers (#134): each square may be a colour darker or brighter, with white light on top; the more of it, the dearer. In the light g of all photos, or in each photo's own. */
@@ -114,10 +116,12 @@ export function together(d, small, cap = CAP) {
 }
 
 // ---- all of it
+/** So far the photos may be bent before the light is looked for again with what the pieces say. RIVAL: another cube that is so little worse is as likely: then the page asks for new photos (#311). Of 459 sets, with other numbers above too, the true cube was 22 or more ahead, a wrong one 14 at most. */
+const AGAIN = 40, RIVAL = 20;
 /** Two photos of one face: nearer than this at the best way round, for one square on average. One light may be stronger than the other, and warmer by LAMPS: red never becomes orange by it. The two small faces often look alike on a good cube, so two sides that are as near go before them. */
 const TWICE = 6, BENT = 12, LAMPS = .3, mid = l => { const s = l.slice().sort((x, y) => x - y).slice(1, -1); return s.reduce((a, b) => a + b, 0) / s.length; };
 /** A cube that is not to be trusted: the light is hard (the colours are far from any light, all squares together by more than HARD), and the photos fit no cube unless they are bent by more than UNSURE. Then another cube may be the true one: the page asks for new photos (#304). Measured on 39 made-up cubes, test/photos.py. */
-const HARD = 300, UNSURE = 8;
+const HARD = 110, UNSURE = 8;
 /** With shine much can be explained, so it must need little bending. */
 const LAMP = 6;
 /** Every way round that a photo can be: which of its squares (as in row()) comes where. */
@@ -139,17 +143,23 @@ export const inFront = (c, read, small, p) => { const m = held(c, read, small, p
  *  or {error: 'kinds', small: how many show a small face}, {error: 'twice', photos: these two show one face}, 'moved': the colours are plain, and yet no cube is like that, 'fit': the photos that are the least clear. */
 export function assemble(faces) {
   const small = faces.map(isSmall), ends = small.filter(Boolean).length; if (ends !== 2) return { error: 'kinds', small: ends, photos: [] };
-  const all = readings(faces, 12), look = (l, cap) => l.map(r => { const t = together(r.d, small, cap); return t && { ...t, d: r.d, worth: r.cost + 3 * t.bend + (t.solvable ? 0 : 25) }; }).filter(Boolean).sort((a, b) => a.worth - b.worth);
-  let found = look(all.slice(0, 4)), shine = false; if (!found.length) { shine = true; found = look([true, false].flatMap(each => all.map(r => shining(faces, r, each))), LAMP).filter(f => f.solvable); }
+  const all = readings(faces, 12), worth = (r, t) => r.cost + 3 * t.bend + (t.solvable ? 0 : 25), look = (l, cap) => l.map(r => { const t = together(r.d, small, cap); return t && { ...t, d: r.d, worth: worth(r, t) }; }).filter(Boolean).sort((a, b) => a.worth - b.worth);
+  // the pieces say more about the colours than each square by itself: with what they say the light is looked for again
+  const again = l => l.flatMap(r => { const out = [r]; for (let n = 0, now = r; n < 3; n++) { const t = together(now.d, small, AGAIN); if (!t || t.read.join() === now.by.join()) break; now = inOwn(faces, t.read, r.g); if (out.some(o => o.by.join() === now.by.join() && Math.abs(o.cost - now.cost) < .1)) break; out.push(now); } return out; });
+  let found = look(again(all.slice(0, 4)), CAP), shine = false; if (!found.length) { shine = true; found = look([true, false].flatMap(each => all.map(r => shining(faces, r, each))), LAMP).filter(f => f.solvable); }
   // a cube may truly have two faces that look alike: only when the colours must be bent for it, or no cube fits, is it one face twice
   if (!found.length || shine || found[0].bend > BENT) { const two = faces.flatMap((_, i) => faces.slice(0, i).map((__, j) => [nearness(faces[j], faces[i]) + (small[i] ? TWICE / 2 : 0), j, i])).sort((a, b) => a[0] - b[0]); if (two[0][0] < TWICE) return { error: 'twice', photos: two[0].slice(1), cost: all[0].cost }; }
-  const doubt = found.length > 0 && found[0].cost > HARD && found[0].bend > UNSURE;
-  if (!found.length || doubt) { const { d, cost } = all[0], bad = sliced(d.map(r => Math.min(...r)), small).map(l => Math.max(...l)), most = Math.max(...bad); return most < 14 && !doubt ? { error: 'moved', photos: [], cost } : { error: 'fit', photos: bad.map((v, i) => (v > most * .7 ? i : -1)).filter(i => i >= 0), cost }; }
+  const other = found.slice(1).find(f => f.solvable && f.cubes.every(c => found[0].cubes.every(o => oneName(o.colours) !== oneName(c.colours)))), rival = found.length ? Math.min(3 * found[0].gap, other ? other.worth - found[0].worth : Infinity) : 0;
+  const doubt = found.length > 0 && (found[0].cost > HARD && found[0].bend > UNSURE || rival < RIVAL);
+  if (!found.length || doubt) {
+    const { d, cost } = all[0], bad = sliced(d.map(r => Math.min(...r)), small).map(l => Math.max(...l)), most = Math.max(...bad), [a, b] = [found[0], other].map(f => f && sliced(f.read, small).map(l => l.join())), two = b ? a.flatMap((l, i) => (l === b[i] ? [] : [i])) : [];
+    return most < 14 && !doubt ? { error: 'moved', photos: [], cost } : { error: 'fit', photos: rival < RIVAL && two.length ? two : bad.map((v, i) => (v > most * .7 ? i : -1)).filter(i => i >= 0), cost, rival };
+  }
   const f = found[0], hard = f.d.map((r, i) => { const mine = r[f.read[i]]; return mine > 24 || r.some((v, c) => c !== f.read[i] && v < mine + 6 + f.bend); });      // the further the photos had to be bent, the more squares are in doubt
   const front = f.cubes.length > 1 ? holding(f.read, small) : { photo: small.indexOf(false), clear: 'yes' };
   f.cubes.forEach((c, i) => { const m = held(c, f.read, small, front.photo); c.turn(m); f.where[i].turn(m); });
   const unsures = f.where.map(w => CELLS.filter(id => hard[w.colours[id]]));
-  return { cubes: f.cubes, front, unsures, unsure: unsures[0], moved: [], shine, solvable: f.solvable, cost: f.cost, bend: f.bend, gap: f.gap, read: f.read.map(c => CS[c]).join('') };
+  return { cubes: f.cubes, front, unsures, unsure: unsures[0], moved: [], shine, solvable: f.solvable, cost: f.cost, bend: f.bend, gap: f.gap, rival, read: f.read.map(c => CS[c]).join('') };
 }
 /** The same without photos: six faces of colours that are known, each from top to bottom, in any order and any way round (entered by hand, #203). {cubes, front, read, small}, as assemble(); odd: every piece is there, but a middle piece is the wrong way round, so no turns can solve it. */
 export function exactly(faces) {
