@@ -80,7 +80,9 @@ Q-47d1. *Question.* **[All apps]** (1 January, 03:00) More Polaris features you 
 
 Q-8adf. *Task.* **[Bicube 3x3 app]** (2 January, 01:16)
 
-Q-f575. *Notification.* **[2x2 guide]** (2 January, 02:16) 
+Q-f575. *Notification.* **[2x2 guide]** (2 January, 02:16)
+
+Q-618a. *Task.* **[2x2 app]** (2 January, 03:38) 
 
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 
