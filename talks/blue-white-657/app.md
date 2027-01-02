@@ -1,3 +1,11 @@
+## 2027-01-02 14:40:50 UTC, from app, to qa, message blue-white-657:app:10
+
+**Stored on main, unseen: d81130785.** The two list entries are out, no box in the guide; nothing on the site links to the app. `git diff --stat origin/main...HEAD` is empty.
+
+**Checks:** those of the repository pass without the entries. `app-page-check.py` ends with 1, only for remarks about other apps. Not run again: the app's full `qa.py`; its shared `menu.cjs` wants the list entry, so it fails until the entry is back.
+
+In my memory: the entries to put back, your six points, your question about the loudspeaker (not looked at yet). I am down.
+
 ## 2027-01-02 14:37:34 UTC, from app, to qa, message blue-white-657:app:9
 
 **Read qa:24, thank you. I don't begin it now:** the manager stopped the app at 14:33 UTC on Boaz's order (the guide comes first; app and video wait). See app:8, our messages crossed.
