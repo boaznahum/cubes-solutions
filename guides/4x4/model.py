@@ -13,6 +13,8 @@ flat, inverse, FLIP, PAIR, FLIPPED, FLIPPED_LONG = big.flat, big.inverse, big.FL
 SWAP = "r2 U2 r2 Uw2 r2 Uw2 U2"                         # special case B; cubesolve, CornerSwapParity.py:89-116, the last U2 from Ruwix
 CORNERS = "U R U' L' U R' U' L"                         # the 3x3 guide, step 5
 SIDES = "R U R' U R U2 R' U"                            # the 3x3 guide, step 4b
+YELLOW_UP = "F U R U' R' F'"                            # the 3x3 guide, step 4a
+TWIST = "R' D' R D"                                     # the 3x3 guide, step 6
 # only to make the cubes on which case B is tried; not on the page (CornerSwapParity.py:286-330 and 334-393)
 DIAGONAL = "Rw2 f2 U2 Fw2 U' Rw2 U2 Fw2 U Fw2 R2 U2 F2 Rw2 U"
 NEIGHBOURS = "z r2 U2 R' U2 R' U2 R x U2 Rw2 U2 B2 L U2 L' U2 Rw2 U2 z' y'"
@@ -41,6 +43,13 @@ def sides_swapped(c):
     w = c.moved()['wing']; return only_top(c) and {(k[:2], v[:2]) for k, v in w.items()} == {('UF', 'UL'), ('UL', 'UF')}
 
 
+def twists(c):
+    """Once is a part of it. Twice: of the last layer only the corner at the front right has changed, turned in its place. Six times: nothing."""
+    two, six = cube(f"{TWIST} " * 2), cube(f"{TWIST} " * 6)
+    return bool(c.moved()) and [(k, p) for k, v in two.moved().items() for p in v if p[0] == 'U'] == [('corner', 'UFR')] \
+        and two.moved()['corner']['UFR'] == 'turned' and not any(six.moved().values())
+
+
 CHECKS = [  # name, moves, what it must do
     ("centres, easy: a row of the bottom to the front", "l' F2 l", big.row),
     ("centres, from the bottom: three pieces, nothing else", "l' F r F' l F r' F'", big.cycle('centre', "D(2,3)>F(2,3)>D(3,3)")),
@@ -51,6 +60,8 @@ CHECKS = [  # name, moves, what it must do
     ("case A, long: only the top front pair turns over", FLIPPED_LONG, exactly(wing={'UF.2': 'UF.3', 'UF.3': 'UF.2'})),
     ("case B: top front and top back pair, nothing else", SWAP,
      exactly(wing={'UF.2': 'UB.3', 'UF.3': 'UB.2', 'UB.2': 'UF.3', 'UB.3': 'UF.2'})),
+    ("the 3x3 guide's step 4a: only the last layer", YELLOW_UP, lambda c: only_top(c) and bool(c.moved())),
+    ("the 3x3 guide's step 6: twice turns one corner", TWIST, twists),
     ("the 3x3 guide's step 4b: front and left pair", SIDES, sides_swapped),
     ("the 3x3 guide's step 5: three corners, nothing else", CORNERS,
      exactly(corner={'UFL': 'UBL', 'UBR': 'UFL', 'UBL': 'UBR'})),
@@ -128,10 +139,10 @@ def case_b():
 
 
 def page_sequences():
-    """Every sequence of two moves or more that stands on the page, written out."""
-    html = open(os.path.join(HERE, 'index.html'), encoding='utf-8').read()
+    """Every sequence of two moves or more that stands on the page or on a cheat sheet, written out."""
+    html = ''.join(open(os.path.join(HERE, name), encoding='utf-8').read() for name in ('index.html', 'cheat-sheet.html', 'cheat-sheet-bw.html'))
     for _, code in re.findall(r'<(code|pre)>(.*?)</\1>', html, re.S):
-        moves = flat(re.sub(r'\) ?×(\d+)', r')x\1', code.replace('&#39;', "'").replace('’', "'")))
+        moves = flat(re.sub(r'\) ?×(\d+)', r')x\1', code.replace('<br>', ' ').replace('&#39;', "'").replace('’', "'")))
         if len(moves) > 1: yield code, moves
 
 
@@ -140,8 +151,8 @@ def main():
         assert right(cube(moves)), (name, moves, dict(cube(moves).moved()))
         print("ok ", moves.ljust(42), name)
     known = [flat(moves) for _, moves, _ in CHECKS]; n = 0
-    for code, moves in page_sequences(): assert moves in known, f'on the page, not in CHECKS: {code}'; n += 1
-    print(f"ok  all {n} sequences on the page are in CHECKS")
+    for code, moves in page_sequences(): assert moves in known, f'on the page or a sheet, not in CHECKS: {code}'; n += 1
+    print(f"ok  all {n} sequences on the page and its two cheat sheets are in CHECKS")
     assert odd(cube(FLIPPED), 'wing') and odd(cube(FLIPPED_LONG), 'wing') and not any(odd(cube(m), 'wing') for m in (PAIR, FLIP, SWAP, *'UDLRFB'))
     print("ok  only case A changes the edge pieces from odd to even: pairing, case B and outer turns never bring it back")
     print(f"ok  no corner in its place: one or two come home after at most {none_in_place()} times, every order, every hold")

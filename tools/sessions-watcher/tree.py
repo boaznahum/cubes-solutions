@@ -40,8 +40,22 @@ def roles():
     return out
 
 
+NAMES = {}      # the id inside -> as people see it, guide:3x3
+
+
+def inside(*words):
+    """Roles said in any way, "guide:3x3", "3x3-guide", to the ids inside; the one place that knows: norm() in tools/talk.sh."""
+    return subprocess.run(["bash", "tools/role.sh", "norm", *words], capture_output=True, text=True).stdout.split() if words else []
+
+
+def shown(name):
+    if not NAMES:
+        NAMES.update(line.split() for line in subprocess.run(["bash", "tools/role.sh", "names"], capture_output=True, text=True).stdout.splitlines())
+    return NAMES.get(name, name)
+
+
 def open_(role):
-    return bool(role.get("session", "").strip())
+    return bool(role.get("session", "").strip()) or role.get("state", "").startswith("working")      # a computer at home has no number there
 
 
 def got_since(name, start):
@@ -93,7 +107,7 @@ def draw(run):
     lines = []
 
     def node(name, prefix, branch, below):
-        lines.append(f"{prefix + branch + name:<36} {state(name)}")
+        lines.append(f"{prefix + branch + shown(name):<36} {state(name)}")
         kids = children(name)
         for i, kid in enumerate(kids):
             last = i == len(kids) - 1
@@ -112,6 +126,12 @@ def main():
     runs = load()                                  # one for each tree in work, by its cube (or "all")
     if "kind" in runs:                             # a file of the older form: one tree only
         runs = {}
+    if command in ("up", "down") and args[0] != "all":
+        args[0] = inside(f"qa:{args[0]}")[0][:-3]      # a cube said in any way
+    if command == "got":
+        args = inside(*args)
+    if command == "note":
+        args[:1] = inside(args[0])
     if command in ("up", "down"):
         extra = [f"{args[0]}-{job}" for job in args[1:] if job == "auditor"]      # "up polaris auditor": only when Boaz asks
         only = [f"{args[0]}-{job}" for job in ("qa", *args[1:]) if job != "auditor"]

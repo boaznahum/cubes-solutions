@@ -2,6 +2,7 @@
 
 This page and the page of your role are all that you read at the start, at most 6,000 characters together (Boaz, 2027-01-01: "Each role read a short part. This short part, it doesn't get bigger and bigger"). A new rule goes in the long files, not here.
 
+- **Your role id: TYPE:INSTANCE,** `guide:3x3`. Asked who you are: say it so.
 - **Files on `main` win** over your memory and over old messages.
 - **Model and effort:** `get_session`. Manager, QA: Sonnet; the QA of a new cube, and all others: Opus; effort medium; the auditor: what Boaz chose. Wrong: tell Boaz which `/model` and `/effort` to type, and wait.
 - **To Boaz:** short, the answer first, simple English, Israel time, only about your own cube. Something to see or hear: in the chat, with a link; never a GitHub link.
@@ -25,11 +26,11 @@ This page and the page of your role are all that you read at the start, at most 
 | `office` | Word, PDF, Excel, PowerPoint, Google files |
 | `workflows`, `plugins`, `more-skills` | many agents at once; new plugins; research, charts, phone widgets and more |
 
-**One exception** (Boaz, 2027-01-01: "Only the session watcher and the manager"): these two, only for the page "Cube sessions", switch `pages` on without asking, and off right after. Nobody else, no QA.
+**One exception** (Boaz, 2027-01-01): the SessionsWatcher and the manager, only for the page "Cube sessions", switch `pages` on without asking, and off right after.
 
 **Clear, shut down or kill, from Boaz or the manager:** extras off first; tell Boaz so. **Shut down:** then `role.sh down < memory.md`, and ask your parent to close you, as it prints (Boaz, 2027-01-02).
 
-Gmail, Calendar, Notion, Google Docs, Sheets and Slides: off for good; a job needs one: ask him.
+Gmail, Calendar, Notion, Google Docs, Sheets, Slides: off for good; else ask him.
 
 | When | Read |
 | --- | --- |
