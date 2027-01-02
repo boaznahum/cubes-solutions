@@ -38,7 +38,7 @@ Steps 4 and 5 are not "after step 3": the page says at which step of the 3x3 gui
 | `Rw U2 Rw' U2 Rw U2 Rw U2 Lw' U2 Rw U2 Rw' U2 x' U2 Rw2`, [Ruwix](https://ruwix.com/twisty-puzzles/big-cubes-nxnxn-solution/) | 15 and a cube turn | the same | top layer only |
 | `r2 B2 U2 l U2 r' U2 r U2 F2 r F2 l' B2 r2`, [Ruwix's 4x4 page](https://ruwix.com/twisty-puzzles/4x4x4-rubiks-cube-rubiks-revenge/) | 15 | no pattern | nothing |
 
-**Why the first:** it is the only one that a reader knows by heart after one look, and it is the basic one of Boaz's own solver. Its price is real: much is done twice. So the second one stands under it, in Advanced: "keeps everything". Boaz chose the short one (2 January 2027).
+**Why the first:** it is the only one that a reader knows by heart after one look, and it is the basic one of Boaz's own solver. Its price is real: much is done twice. So the second one stands under it, in Advanced: "keeps everything". Boaz chose the short one (2 January 2027), and the same day: **"the long one is in the advanced section in the guide and in the application"**. So in both: Beginner has only the short one, Advanced the long one.
 
 ### Special case B: two corners, or two pairs, to swap
 
@@ -71,7 +71,7 @@ All of [`CAPABILITIES.md`](../../how-to-create-a-cube/CAPABILITIES.md) is in the
 | 6 | Cheat sheets: centres, pairs, A, B, and the 3x3 steps in short, one page each | Guide | 5 | `tools/cheat-sheet-fit.js` |
 | 7 | Icon, README, list, `sitemap.xml`; link from `big-cubes`; live | Guide, QA | 5, 6 | live on a phone |
 | 8 | App: the engine: model, solver by the guide's steps, ready cubes, Scramble | App | 7 | the engine's own test, 1,000 cubes |
-| 9 | App: 3D, free play with the inner layers (a swipe on an inner layer), colours by hand, guiding in both languages, voice; the 3x3 steps from the code of the 3x3 app | App | 8 | each row of the app's table: yes, or why not |
+| 9 | App: 3D, free play with the inner layers (a swipe on an inner layer), colours by hand, guiding in both languages, voice; special case A: Beginner the short sequence, Advanced the long one, as in the guide; the 3x3 steps from the code of the 3x3 app | App | 8 | each row of the app's table: yes, or why not |
 | 10 | App: photos | App | 8, photos of a mixed cube from Boaz | his photos are read without a mistake |
 | 11 | Videos, English and Hebrew | Video | 7, 9 | the videos' part of `CAPABILITIES.md` |
 | 12 | Guide, app and videos link to each other | QA | 9, 11 | every link tapped |
