@@ -1,7 +1,7 @@
 // The arrows on the Skewb, before a turn: which way it goes. Thick, tapered, purple with a white rim.
 // An arrow is a row of points, in space or on the picture (two numbers); draw.js puts them in the canvas.
 import { AXIS, spec, spun } from './cube.js';
-import { FLOAT, onPicture } from './render.js';
+import { EYE, FLOAT, onPicture } from './render.js';
 import { row } from '../../shared/arrow.js';
 import { whole } from '../../shared/solid.js';
 const LIFT = 1.1;
@@ -33,8 +33,6 @@ function centre(a, b) {
   const from = FLOAT.B.map((v, i) => v - [.35, -.1][i]), to = onPicture(q).map((v, i) => v + [.12, .08][i]), mid = [1.15, 1.95];
   return bent(from, mid, to);
 }
-/** Where the reader stands: the direction that is a point on the picture. */
-const EYE = (([x, y]) => [x[1] * y[2] - x[2] * y[1], x[2] * y[0] - x[0] * y[2], x[0] * y[1] - x[1] * y[0]])([0, 1].map(j => [[1, 0, 0], [0, 1, 0], [0, 0, 1]].map(e => onPicture(e)[j])));
 /** The whole Skewb turns (#260): the axis out of the side that is seen, and a ring round it. */
 export const ring = move => { const { axis, by } = spec(move); return whole(axis, Math.sign(by), { eye: EYE }); };
 const KIND = { turn: m => [{ pts: turn(m) }], hands: ring, corner: (a, b) => [{ pts: corner(a, b) }], centre: (a, b) => [{ pts: centre(a, b) }] };

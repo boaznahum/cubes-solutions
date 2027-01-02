@@ -17,6 +17,8 @@ function camera(pitch, yaw = 28) {
   return { right, up: cross(eye, right), eye };
 }
 const CAM = camera(22), LOW = camera(44);                          // the floating bottom lies more open than the Skewb itself, or it would be a thin strip
+/** The direction to who looks at the Skewb. */
+export const EYE = CAM.eye;
 /** Where the middle of each floating face is on the picture. */
 export const FLOAT = { L: [-1.98, .42], B: [2.38, 1.02], D: [0, -2.52] };
 /** A point in space -> on the picture; of a floating face, if its letter is given. */

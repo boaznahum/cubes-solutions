@@ -75,7 +75,7 @@ export function script(start, rules, way, { from = 'photos', open = null } = {})
     if (!(open && open.stage === name && !open.intro)) {
       if (hit.do === 'done') { step({ title, acts: [SAY.step[name], SAY.already[name]], intro: true, wait: false }); continue; }
       const n = count(cube, name);
-      step({ title, acts: [SAY.step[name], ...why(SAY.goal[name]), ...(MATTERS[name] ? once(SAY.grey) : []), ...why(n && SAY.some(n), name === 'yellow' && SAY.inPlace)], intro: true });
+      step({ title, acts: [SAY.step[name], ...why(SAY.goal[name]), ...(MATTERS[name] ? once(SAY.grey) : []), ...why(n && SAY.some(n), name === 'yellow' && SAY.inPlace), ...('yellow sides'.includes(name) ? once(SAY.signs).map(t => ({ say: t, signs: true })) : [])], intro: true });      // what the signs mean, where they come first
     }
     for (let n = 0; hit.do !== 'done'; n++) {
       if (hit.do === 'none') { round++; step({ title: 'No answer', acts: [SAY.no], end: true, none: true }); return steps; }

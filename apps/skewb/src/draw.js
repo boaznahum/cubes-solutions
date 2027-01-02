@@ -3,9 +3,11 @@
 import { PACE } from './pace.js';
 import { T } from './words.js';
 import { drawn } from './arrows.js';
-import { CELLS, PLACE, PLACES, SPIN, inTurn, movedTo, placeOf, spec, squares, whole } from './cube.js';
-import { floating, onPicture, scene, solid } from './render.js';
+import { CELLS, PLACE, PLACES, SPIN, inTurn, movedTo, placeOf, spec, spun, squares, whole } from './cube.js';
+import { EYE, floating, onPicture, scene, solid } from './render.js';
 import { NAMED, place } from './view.js';
+import { faceOf, ridden } from './signs.js';
+import { badge } from '../../shared/signs.js';
 import { arrow } from '../../shared/arrow.js';
 import { solid as body } from '../../shared/solid.js';
 import { Moving, inside, quiet } from '../../shared/drawing.js';
@@ -15,6 +17,7 @@ const goes = (m, move) => m.colour === 'orange' || whole(move);
 export const carried = (marks, move) => marks.map(m => (goes(m, move) ? { ...m, at: movedTo(m.at, move) } : m));
 
 /** 1 as a turn begins and ends, 0 in the middle. */
+const SIGN = .17;                                                    // the radius of a sign
 const ends = f => Math.max(0, Math.min(1, Math.abs(f - .5) * 4 - 1));
 /** The outlines in the order in which they are drawn. */
 const ordered = marks => marks.filter(m => m.colour !== 'cyan' || m.leaves || !marks.some(o => o.colour === 'orange' && !o.along && o.at && o.at === m.at)).sort((a, b) => (b.colour === 'orange') - (a.colour === 'orange'))
@@ -27,6 +30,7 @@ export class Drawing extends Moving {
   room = 1;                                                           // a small picture: so much larger than the puzzle, for arrows that stand out from it (the list of moves)
   /** The guiding (view.js, #258): the picture fills its room, and only these hidden faces are drawn. free(): the boxes of the buttons on it. null: all three, in the shape of the picture. */
   faces = null; free = () => [];
+  signs = []; signed = true;                                          // the signs on the pieces (signs.js, #266), and whether the reader wants them (#272)
   /** Other faces from now on: the Skewb grows or shrinks to its new size, those faces go and these come, softly (#271). True at the end; hurried(): the reader doesn't wait, so it is there at once.
    *  A phone must not draw it all anew sixty times a second: it is drawn once, in its larger size, and these pictures are then only made smaller and paler. */
   async look(faces, cube, marks, ms, hurried = () => false) {
@@ -48,7 +52,7 @@ export class Drawing extends Moving {
       if (el.width !== w || el.height !== h) return;                  // the phone was turned: the end of it comes at once
       for (const k of ['s', 'ox', 'oy']) this[k] = from[k] + (to[k] - from[k]) * f; g.clearRect(0, 0, w, h);
       for (const { c, at, alpha } of shots) { const k = this.s / at.s; g.globalAlpha = alpha(f); g.drawImage(c, this.ox - at.ox * k, this.oy - at.oy * k, w * k, h * k); }
-      for (const t in NAMED) this.word(t, (has(old, t) ? 1 - f : 0) + (has(faces, t) ? f : 0)); g.globalAlpha = 1;
+      this.badges(null, 0); for (const [l, a] of [[old, 1 - f], [faces, f]]) this.afloat(this.signs, l, l === old ? faces : old, a); for (const t in NAMED) this.word(t, (has(old, t) ? 1 - f : 0) + (has(faces, t) ? f : 0)); g.globalAlpha = 1;
     };
   }
   size() {
@@ -79,6 +83,18 @@ export class Drawing extends Moving {
   /** A small word on the picture, so much of it seen. */
   word(t, alpha) { const { g } = this; if (!alpha) return; g.fillStyle = quiet(); g.font = `${Math.min(.215 * this.s, 15 * (window.devicePixelRatio || 1))}px system-ui, sans-serif`; g.textAlign = 'center'; g.globalAlpha = alpha; g.fillText(T(t), ...this.at(NAMED[t][0])); g.globalAlpha = 1; }
 
+  /** The signs on the Skewb itself, also while it turns (#276): where each is then, and how much of it is seen: less the more it looks away, nothing behind the Skewb. */
+  badges(t) { if (this.signed) for (const s of this.signs) { const { p, alpha } = this.riding(s, t); if (alpha > 0) badge(this.g, this.at(p), s.kind, this.s * SIGN, alpha); } }
+  /** The signs on the hidden faces that are drawn. other: on the way to or from these faces, a sign that is on both is there all the time. */
+  afloat(signs, faces, other, alpha) { if (this.signed && alpha) for (const s of signs) { const f = faceOf(s), both = other?.includes(f); if (faces.includes(f) && !(both && alpha < .5)) badge(this.g, this.at(onPicture(s.p, f)), s.kind, this.s * SIGN, both ? 1 : alpha); } }
+  riding({ at, p, n }, t) {
+    if (!t) return { p, alpha: 'URF'.includes(faceOf({ n })) ? 1 : 0 };
+    const on = inTurn(t.move, at); if (on) [p, n] = [spun(t.move, p, t.f), spun(t.move, n, t.f)]; const dot = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0), looks = dot(n, EYE); if (looks <= 0) return { p, alpha: 0 };
+    const within = q => q.every(v => Math.abs(v) < .97), { half, axis } = t.move;
+    for (let k = .08; half && k < 2.6; k += .08) { const q = p.map((v, i) => v + EYE[i] * k), r = spun(t.move, q, -t.f); if (within(q) && dot(q, axis) < 0 || within(r) && dot(r, axis) > 0) return { p, alpha: 0 }; }      // is something of the Skewb in front of it?
+    return { p, alpha: Math.min(1, looks * 4) };
+  }
+
   /** this.matters(piece, colour, square) = false: that square is drawn grey. A piece keeps its colour or its grey when it moves. */
   show(cube, marks = [], turning) {
     this.last = [cube, marks, turning];
@@ -94,6 +110,7 @@ export class Drawing extends Moving {
     layer(() => solid(S, shown, M, turning), 1);
     if (!turning) for (const a of this.arrows) if (a.axis) body(g, p => this.at(p), a); else arrow(g, a.pts.map(p => this.at(p)), this.s * .62, a);
     if (this.small) return;
+    this.badges(turning); this.afloat(come ? ridden(this.signs, turning.name) : this.signs, faces, null, there);
     for (const t in NAMED) if (has(faces, t)) this.word(t, NAMED[t][1] ? there : 1);      // the name of a hidden face goes and comes with it
   }
   stop() { super.stop(); this.away = false; }
@@ -114,11 +131,11 @@ export class Drawing extends Moving {
       while (true) {
         const f = over();
         if (run !== this.run) return false;
-        this.show(c, marks.map(x => (goes(x, m) ? x : { ...x, still: true, leaves: inTurn(move, placeOf(squares(x.at)[0])) })), { move, f: f * f * (3 - 2 * f), part: f, next, then, more });
+        this.show(c, marks.map(x => (goes(x, m) ? x : { ...x, still: true, leaves: inTurn(move, placeOf(squares(x.at)[0])) })), { move, name: m, f: f * f * (3 - 2 * f), part: f, next, then, more });
         if (f === 1) break;
         await this.next();
       }
-      c = next; marks = then; this.away = more();
+      c = next; marks = then; this.signs = ridden(this.signs, m); this.away = more();
       this.show(c, marks);
       await new Promise(r => setTimeout(r, PACE.afterTurn / this.rate));
       if (run !== this.run) return false;

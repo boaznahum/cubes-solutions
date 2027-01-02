@@ -1,4 +1,5 @@
 // The page: photos, a scrambled or a ready Skewb -> check -> guiding. Everything runs in the browser.
+import { standing } from './signs.js';
 import { needed } from './view.js';
 import { LINES, findFace, onto, readFace } from './photos.js';
 import { assemble } from './assemble.js';
@@ -368,7 +369,7 @@ async function go(i, done = 0, fast = false) {               // done: turns of t
   let cube = inside(s, done), acts = s.acts;
   if (done) { let n = 0; acts = acts.slice(acts.findIndex(a => a.move && ++n === done) + 1); }
   drawing.stop(); paint(s); bar.says('Pause'); bar.show(false);
-  drawing.matters = matters(s) || null; drawing.arrows = [];
+  drawing.matters = matters(s) || null; drawing.arrows = []; drawing.signs = standing(steps, i, done);
   let drawn = marksAt(i, done);       // the outlines that are on the cube now
   const faces = needed(steps)[i], film = faces !== drawing.faces && !bar.rush && !$('guide').hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches;      // other hidden faces: only where a new piece begins (#258, #271)
   if (!film) { drawing.faces = faces; drawing.show(cube, drawn); }      // at once: nobody may see the Skewb of the page before
@@ -376,6 +377,7 @@ async function go(i, done = 0, fast = false) {               // done: turns of t
   if (bar.looks(i)) { $('subtitle').textContent = ''; if (!(await wait(PACE.autoLook))) return; }
   for (const [k, a] of acts.entries()) {
     const follows = () => !bar.paused && !!acts[k + 1]?.move;      // the next turn comes at once: the hidden faces wait for the last one
+    if (a.signs && !drawing.signed) continue;                         // nothing to explain
     if (a.move && s.together) title(s, done);
     if (a.marks) {
       const saying = speak(a.say), [said, there] = await Promise.all([saying, wait(PACE.firstWords).then(async ok => ok && await placed && (a.arrows && same(drawn, a.marks) || await drawing.fade(cube, drawn, a.marks, namedIn(a.say) ? PACE.outlineNamed : PACE.outline)) && (!a.arrows || drawing.grow(cube, a.marks, a.arrows, PACE.arrow)) && flashing(a.say, a.marks, saying))]);
@@ -399,7 +401,7 @@ async function go(i, done = 0, fast = false) {               // done: turns of t
     if (through) { await bar.gate; if (!on()) return; if (done === s.turn.length) { go(at + 1); return; } drawing.rate = PACE.fast; }
   }
   if (s.together) title(s);
-  if (!(await placed)) return; drawing.arrows = [];
+  if (!(await placed)) return; drawing.arrows = []; drawing.signs = standing(steps, i, s.turn.length);
   drawing.show(cube, s.marks);
   if (bar.rush && !s.end) { await bar.gate; if (on()) runOn(); return; }
   if (s.done && !matchMedia('(prefers-reduced-motion: reduce)').matches && !(await drawing.play(cube, ['y2', 'y2']))) return;      // the solved cube shows itself all round
@@ -420,7 +422,7 @@ function halt(done = null, open = false) {
   paint(s); if (part && s.together) title(s, done); drawing.matters = matters(s) || null; drawing.arrows = []; drawing.faces = needed(steps)[at]; stands(); bar.says(part ? 'Go on' : 'Repeat'); bar.show(true);
 }
 /** The page while nothing moves: its end, or where it waits. */
-function stands() { const s = steps[at]; if (waits === null) drawing.show(s.after, s.marks); else drawing.show(inside(s, waits), marksAt(at, waits)); }
+function stands() { const s = steps[at]; drawing.signs = standing(steps, at, waits ?? s.turn.length); if (waits === null) drawing.show(s.after, s.marks); else drawing.show(inside(s, waits), marksAt(at, waits)); }
 /** Next, before the turns of this page are over: the talk ends at once, they are all played, and then the next page comes. A second tap, also while the Skewb turns, goes straight to the next page (Boaz, #183). So with one tap for each page every turn is seen. */
 let through = false, showing = false;                                 // showing: the turns of the first page, which only show something
 function next() {
