@@ -142,7 +142,7 @@ const TESTS = {
 };
 Object.assign(TESTS, require('../../shared/test/_common.cjs')('skewb'));
 // The issues of all apps (tools/skewb/PLAN.md, line 13). One shared script or test of this app at a time: beside each other they are too slow for their time limits.
-const LOCAL = ['_kept.mjs'], LIVE_TOO = ['_settings.cjs', '_top.cjs', 'view.cjs', 'zoom.cjs', 'tutorial.cjs'];
+const LOCAL = ['_kept.mjs'], LIVE_TOO = ['_settings.cjs', '_top.cjs', 'view.cjs', 'zoom.cjs', 'tutorial.cjs', 'features.cjs', 'hand.cjs'];
 let turn = Promise.resolve(); const done_ = new Map(), once = (key, f) => { if (!done_.has(key)) done_.set(key, turn = turn.then(f, f)); return done_.get(key); };
 const path = require('path'), APP = path.join(__dirname, '..'), SHARED = path.join(APP, '../shared/test');
 const script = (file, more = []) => new Promise(done => require('child_process').execFile(file.endsWith('.py') ? 'python3' : process.execPath, [file, ...more], { cwd: APP, timeout: 600000, maxBuffer: 1 << 26 }, (e, out, err) => done(e ? (out + err).split('\n').filter(l => /WRONG|Error/.test(l)).slice(0, 3).join(' | ') || `${path.basename(file)} failed` : '')));
@@ -193,6 +193,31 @@ Object.assign(TESTS, {
   275: shared('icons at the top', '_top.cjs'),
   276: run('the signs travel with their piece', [path.join(APP, 'test/signs.mjs')]),
   280: shared('the outlines stay during the turns', 'outlines.cjs'),
+});
+// The older issues of all apps: mostly one test each of features.cjs, named by its number or its words.
+const feature = (says, word) => run(says, [path.join(APP, 'test/features.cjs'), word]), own = n => path.join(APP, 'test', n);
+const first = async page => { const p = await page(); return [p, await p.locator('body').innerText()]; };
+Object.assign(TESTS, {
+  33: feature('fast play sequences', '(#82)'),
+  38: { says: 'a button to the start of the step, then to the previous step', test: async ({ page }) => { const p = await page('', { quick: true }); await ready(p, 5); for (let i = 0; i < 14; i++) await next(p);
+    const at = async () => (await state(p)).at, a = await at(); await p.click('#first'); await p.waitForTimeout(500); const b = await at(); await p.click('#first'); await p.waitForTimeout(500); const c = await at();
+    return [a > b && b > c && !p.errors.length, `page ${a} -> ${b} -> ${c}`]; } },
+  39: feature('all ways to start a Skewb in one row', 'one row'),
+  42: shared('delete a Skewb with a trash', 'cubes.cjs'),
+  50: { says: 'save a Skewb before it is started', test: a => TESTS[262].test(a) },
+  57: run('photos that fit two Skewbs: which one', [own('hand.mjs')], [own('hand.cjs')]),
+  65: run('a Skewb that cannot be solved is not started', [own('legal.mjs')], [own('hand.mjs')]),
+  69: { says: '"Back" one page, then "Go on"', test: async ({ page }) => {      // the reader's way of #149 to "Is this your Skewb?", then Back
+    let p; await TESTS[149].test({ page: async (...a) => (p = await page(...a)) }); await p.click('#no'); await p.waitForSelector('#onward', { state: 'visible', timeout: 10000 }); await p.click('#onward'); await p.waitForTimeout(800);
+    const on = await p.isVisible('#check'); return [on && !p.errors.length, `Back, then "Go on" leads to the check again: ${on}`]; } },
+  82: feature('">>" runs to the next sub-step', '(#82)'),
+  90: { says: 'a short text says that the app is safe', test: async ({ page }) => { const [p, t] = await first(page); return [/photos stay on your phone/.test(t) && !p.errors.length, 'the line on the first screen']; } },
+  94: run('voice off: the text rolls, and the pace can be set', [own('features.cjs'), 'the text rolls']),
+  97: { says: 'the version number at the top', test: async ({ page }) => { const [p] = await first(page), t = (await p.textContent('#version')).trim(), y = (await p.locator('#version').boundingBox()).y; return [/^\d+\.\d+$/.test(t) && y < 60 && !p.errors.length, `"${t}" at y ${Math.round(y)}`]; } },
+  107: run('photos in very uneven light', [own('read_photos.mjs'), '3', 'shine', '11', 'plastic'], [own('plastic.mjs'), '2'], [own('real_photos.mjs'), '20']),
+  127: feature('the version takes no line of its own', '(#127)'),
+  135: shared('a menu at the top left', 'menu.cjs'),
+  312: shared('the last line of the rolling text after a turn of the phone', '_rolled.cjs'),
 });
 TESTS[146] = { says: 'the whole app', test: async ({ done }) => { const l = Object.keys(TESTS).filter(n => +n > 146), open = l.filter(n => !done[n]); return [!open.length, open.length ? `still open: ${open.map(n => '#' + n).join(', ')}` : 'all its stages are done']; } };
 (async () => {
