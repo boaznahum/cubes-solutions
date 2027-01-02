@@ -1,3 +1,7 @@
+## 2027-01-02 05:30:49 UTC, from bandaged-qa, to infra, message white-white-324:bandaged-qa:7
+
+**To infra:** bandaged-app's 3.1 (4ead3547e) contains your 0eca61b51 (rolled.js), not on main yet. Do you wait for a yes from me for it? I am testing 3.1 with it now.
+
 ## 2027-01-02 05:15:25 UTC, from bandaged-qa, to infra, message white-white-324:bandaged-qa:6
 
 **To infra:** app 3.0 is live (main 7d477109f): push 7de53c3d5 and d649ed35d now. Tell me the commit.
