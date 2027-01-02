@@ -1,0 +1,140 @@
+# Part 2: step 1, slowly. Edit, then run:  python3 make.py part2-step1.txt --check
+# First the four moves; then the same solve as the story's (solve.txt, line 1). It has a corner at the bottom back left, one at
+# each place on top, both twists, and a corner that needs none. All commands: README.md
+
+speed 1.3
+
+title The hold and the moves
+show solved
+text First, how to hold it. A face towards you is the front.|The top is up.
+wait 1
+text Only two corners turn: the two top corners of the front,|the Left one and the Right one.
+outline ULF URF
+wait 1.5
+text Right down:|the top comes down to the front.
+demo R'
+text Right up: the front goes up to the top.|It undoes Right down.
+demo R
+text Left down:|the top comes down to the front.
+demo L
+text Left up: the front goes up to the top.|It undoes Left down.
+demo L'
+text Sometimes you turn the whole Skewb.|Turn left: the right face comes to the front.
+demo y
+text Turn right: the left face comes to the front.
+demo y'
+text Turn half round: the back comes to the front.
+demo y2 y2
+
+title Step 1: the white face
+show solve
+text Step 1, slowly.|This is the Skewb of our story.
+wait 1
+text Goal: four white corners round the white centre,|and on each side the two bottom corners in one colour.
+goal 1 6
+picture off
+shadows bottom
+text The bottom, which we can't see, floats below the Skewb.|The white centre stays there for all of step 1.
+outline D
+wait 1.5
+
+title The first corner
+text Take any white corner at the bottom. Turn the whole Skewb|until it is at the front right. Here it is there already.
+outline DRF
+wait 1
+text White must face down.|Here it faces the front.
+outline DRF:F
+wait 1
+picture s1-twist-front
+text The guide's picture: white faces the front.|These four moves twist the corner.
+wait 1
+picture off
+text Left down, Right up,|Left up, Right down.
+outline DRF
+do L R L' R'
+text White faces down:|this corner is done.
+outline DRF
+wait 1.5
+text No white corner at the bottom? Take one on top,|at the front left. Soon you see how it comes down.
+wait 1
+
+title The second corner
+text Turn left. The corner that is done goes|to the bottom front left.
+outline DRF
+do y
+text The next empty place comes|to the bottom front right.
+place DRF
+wait 1
+text Which corner goes there? It has white, and the front colour|of the corner beside it. Here that is orange.
+outline DLF:F
+place DRF
+wait 1.5
+shadows left back bottom
+text It is the white, orange and blue corner.|Here it is at the bottom, at the back left.
+outline DLB
+wait 1.5
+text Only the second corner can be there.|First it must go to the top.
+outline DLB
+wait 1
+text Half round, Right up,|and half round again.
+outline DLB
+do y2 R y2
+shadows bottom
+text Now it is on top, at the back right.|Right up brings it to its place.
+outline URB
+place DRF
+wait 1
+do R
+text White faces the right.
+outline DRF:R
+wait 1
+picture s1-twist-right
+text The guide's picture: for this case|there are four other moves.
+wait 1
+picture off
+text Right up, Left down,|Right down, Left up.
+outline DRF
+do R L R' L'
+text White faces down. Two corners are done.
+outline DLF DRF
+wait 1.5
+
+title The third corner
+text Turn left again.
+do y
+text The corner that is done has blue in front.|So now we want the white, blue and red corner.
+outline DLF:F ULF
+place DRF
+wait 1.5
+text It is on top, at the front left:|Right down brings it to its place.
+outline ULF
+place DRF
+wait 1
+do R'
+text White faces the right.|You know these moves.
+outline DRF
+wait 0.5
+do R L R' L'
+text Three corners are done.
+outline DRF
+wait 1
+
+title The fourth corner
+text Turn left once more.
+do y
+text The last one is white, red and green.|It is on top, at the back right: Right up.
+outline URB
+place DRF
+wait 1
+do R
+text White faces down already.|There is nothing to twist.
+outline DRF
+wait 1.5
+same solve_step1
+
+title Step 1 is done
+text Four white corners round the white centre,|and on each side the two bottom corners in one colour.
+outline DRF DLF DRB DLB
+wait 2
+text Next, step 2: the yellow corners.
+wait 4

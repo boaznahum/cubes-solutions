@@ -92,7 +92,7 @@ def referee(stage, st, now, hit, way):
         if name == "middle-out" and not (is_ >= was and any(at(now, "U33") not in {at(now, s) for s in e.split()} for e in EDGES)):
             return "no edge came to the top"
     if stage == "up":
-        want = 4 if way == "quick" else {0: 2, 2: 4}[up(st)] if hit["shape"] != "L" else 2
+        want = 4 if way == "quick" or hit["shape"] == "L" else 2      # Step by step: a dot becomes a line, a line an L, an L the cross (#278)
         if up(now) != want:
             return f"{hit['shape']}: {up(now)} white edges on top, not {want}"
     if stage == "sides" and (up(now) != 4 or not fits(now, EDGES[1]) or hit.get("to") == "UL" and len(right(now, EDGES)) != 4 or hit.get("to") == "UB" and not fits(now, EDGES[2])):

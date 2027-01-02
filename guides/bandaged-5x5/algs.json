@@ -1,9 +1,9 @@
 {
- "version": "c8bd37cf",
+ "version": "965f5260",
  "steps": {
   "2": "83772a82",
   "3": "81c634b4",
-  "5": "effc0210",
+  "5": "230cf231",
   "4": "c8336595",
   "6a": "6978a228",
   "6b": "35d7bbe0",
@@ -1295,7 +1295,7 @@
     "setup": [
      "Uw"
     ],
-    "when": "Top cross: a dot, or an L held at the back left",
+    "when": "Top cross: a dot, or an L held at the back left. Beginner: also a line held left to right, it becomes an L",
     "check": [
      [
       "U13 = U",
@@ -1308,10 +1308,16 @@
       "U31 != U",
       "U35 != U",
       "U53 != U"
+     ],
+     [
+      "U31 = U",
+      "U35 = U",
+      "U13 != U",
+      "U53 != U"
      ]
     ]
    },
-   "secret": "6f16ec77"
+   "secret": "73f39a69"
   },
   {
    "step": "5",

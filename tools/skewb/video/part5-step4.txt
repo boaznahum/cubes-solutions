@@ -1,0 +1,104 @@
+# Part 5: step 4, slowly. Edit, then run:  python3 make.py part5-step4.txt --check
+# The same solve as the story's (solve.txt, line 4): none matches, then one. Then the case that it doesn't meet, with the half turn, on
+# the Skewb of the guide's picture. All commands: README.md
+
+speed 1.3
+
+title Step 4: the last centres
+colour step3
+show solve_step3
+text Step 4, slowly.|Only the four side centres are left.
+wait 1
+text Goal: every centre has the colour of its face.|Then the Skewb is solved.
+goal 4 5
+picture off
+
+title Which centres match?
+shadows left back
+text A centre matches when it has the colour|of the corners round it.
+outline F
+wait 1.5
+text Here the front centre is orange, and its corners are blue.|It doesn't match.
+outline F
+wait 1.5
+text Look at all four sides.|None, one or all four match.
+outline F R B L
+wait 1.5
+text All four? Then it is solved.|Here none matches.
+outline F R B L
+wait 1
+
+title None matches
+text Lay it on its side: the top goes to the right,|the bottom to the left.
+do side
+text White and yellow are at the sides now.|There they stay.
+outline L R
+wait 1.5
+text Do the star algorithm: the sledgehammer,|half round, and the sledgehammer.
+wait 1
+do R' L R L' y2 R' L R L'
+text Stand it up, white at the bottom:|again the top goes to the right.
+do side
+ticks on
+text Now one matches, with a tick.|Here it is at the back.
+wait 1.5
+
+title One matches
+text Turn the whole Skewb|until the centre that matches is on the right.
+do y
+text Lay it on its side. The centre that matches|goes to the bottom, and stays there.
+do side
+shadows back bottom
+text There it is.
+wait 1
+ticks off
+shadows back
+text Look at the top centre, and at the corners of the front.|Here both are orange.
+outline U ULF:F URF:F
+wait 1.5
+picture s4-go
+text The guide's picture: the top centre|has the colour of the front.
+wait 1.5
+picture off
+text So the star algorithm solves it.|The top centre goes to the front.
+outline U
+arrows BU UF FB
+wait 2
+do R' L R L' y2 R' L R L'
+text Every centre matches.|The Skewb is solved!
+wait 2
+same solve_step4
+shadows back bottom
+
+title One matches, with half round
+show picture s4-half
+text Another Skewb, on its side already.|The centre that matches is at the bottom.
+outline D
+wait 1.5
+shadows back
+text The top centre is green, and the front corners are blue.|The back corners are green.
+outline U
+wait 1.5
+text So first turn half round.
+outline U
+do y2
+text Now the top centre has the colour of the front.
+outline U ULF:F URF:F
+wait 1.5
+text And the star algorithm solves it.
+outline U
+arrows BU UF FB
+wait 1
+do R' L R L' y2 R' L R L'
+text Solved.
+wait 1.5
+shadows off
+
+title Solved
+show solve_step4
+text This is our Skewb again, and it is solved:|four steps, and mostly the same four moves.
+wait 1
+text The written guide has every picture,|and the app helps you with your own Skewb.
+wait 1
+text Thank you for watching, and have fun!
+wait 5

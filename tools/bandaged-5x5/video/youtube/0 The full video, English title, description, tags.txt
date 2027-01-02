@@ -1,0 +1,38 @@
+TITLE
+Bandaged 5x5 cube: the full solution, step by step
+
+DESCRIPTION
+The whole solution of the bandaged 5x5 cube: first the story in 3 minutes, then every step slowly.
+
+The written guide, with every picture: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/
+Cheat sheet to print: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/cheat-sheet.html
+The app, for your own cube, step by step: https://boaznahum.github.io/cubes-solutions/apps/bandaged-5x5-step2/
+Step 1, the yellow layer: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step1
+Step 2, the long tiles up: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step2
+Step 3, the long tiles home: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step3
+Step 4, the yellow centres: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step4
+Step 5, finish the 3x3: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step5
+Step 6a, the side edges: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step6a
+Step 6b, the white edges: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step6b
+Step 6c, the last centres: https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/#step6c
+The 3x3 beginner guide (its steps 3 to 6): https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/
+
+All guides and applications: https://boaznahum.github.io/cubes-solutions/guides/
+
+Comments, fixes or ideas to make this better? Write to me: boaznahumcubes@gmail.com
+
+Chapters
+0:00 The story
+3:18 Step 1, the yellow layer
+7:02 Step 2, the long tiles up
+27:22 Step 3, the long tiles home
+31:58 Step 4, the yellow centres
+38:21 Step 5, finish the 3x3
+44:18 Step 6a, the side edges
+47:45 Step 6b, the white edges
+55:24 Step 6c, the last centres
+
+#cube #bandagedcube #5x5cube
+
+TAGS
+bandaged cube, bandaged 5x5, 5x5 cube, cube solving, puzzle tutorial, how to solve, twisty puzzle

@@ -18,7 +18,7 @@ import contact                                                                  
 import figures as F                                                                                   # noqa: E402
 import model as M                                                                                     # noqa: E402
 
-V = "1227h"
+V = "0102a"
 OUT = os.path.join(ROOT, "img", "bw")
 pos, proj = F.pos, F.proj
 TINT = {(0, 1, 0): "#f3f3f3", (0, 0, 1): "#e9e9e9", (1, 0, 0): "#dcdcdc", (-1, 0, 0): "#eee", (0, 0, -1): "#eee", (0, -1, 0): "#eee"}
@@ -67,9 +67,10 @@ def letter(st, p, n):
     return M.col(st, p, n)[0].upper()
 
 
-def cube(name, label, st, show, thick, to=None, shadows=(), arrow=None, good=(), seq=None):
+def cube(name, label, st, show, thick, to=None, shadows=(), arrow=None, good=(), seq=None, numbers=()):
     """show: corners with their letters. thick: corners with a thick outline. to: the corner's place, an empty thick box.
-    good: corners in their places, a tick on top. seq: arrows on top for where it takes the corners; two that change places get one arrow."""
+    good: corners in their places, a tick on top. seq: arrows on top for where it takes the corners; two that change places get one arrow.
+    numbers: (corner, face, number), how many times to do the sequence when the piece is there (#285)."""
     f = Pic()
     faces = [(F.HIDDEN[k], F.SHADOW_D, k) for k in shadows] + [(n, 0, None) for n in F.VIEW]
     mid = lambda p, n, d: tuple(.5 * p[i] + (.5 + d) * n[i] for i in range(3))
@@ -108,6 +109,10 @@ def cube(name, label, st, show, thick, to=None, shadows=(), arrow=None, good=(),
                 mx, mz = .28 * (a[0] + b[0]) / 2, .28 * (a[2] + b[2]) / 2          # the short ones a little outwards
                 k = lambda t: up((a[0] + t * (b[0] - a[0])) / 2 + mx, (a[2] + t * (b[2] - a[2])) / 2 + mz)
                 f.arrow(k(-.1), k(1.1), 0)
+    for p, n, k in numbers:
+        x, y = proj(mid(p, n, 0), 0, 0, S)
+        f.p.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="15" fill="#fff" stroke="#000" stroke-width="1.5"/>')
+        f.text(x, y, k, 23)
     x, y = -S * F.C30 - 12, 1.75 * S
     f.text(x, y, "front", 15, False)
     f.see((x - 20, y + 8))
@@ -138,21 +143,17 @@ def pictures():
     cube("in-place", "In its place, but turned: yellow, red, blue above white, red, blue", F.pick(lambda s: turned(s) and "UFR" in F.right(s)), column, {place}, shadows=("bottom",))
     cube("not-in-place", "Not in its place: yellow, red, green above white, red, blue",
          F.pick(lambda s: turned(s) and M.colours(s, place) == {"yellow", "red", "green"}), column, {place}, shadows=("bottom",))
-    once, twice = M.CYCLE, f"{M.CYCLE} {M.CYCLE}"
-    for name, seq in (("cycle-once", once), ("cycle-twice", twice)):
-        st = M.run(M.inverse(seq), F.PLACES_GOAL)
-        assert F.right(st) == {"UFR"} and len(F.right(M.run(seq, st))) == 4
-        cube(name, "The front right corner is in its place; arrows show where the other three go", st, set(F.CORNERS), (), shadows=F.BEHIND, good=[place], seq=seq)
     for name, seq, start, words, shadows in (("parity", M.SWAP_LEFT, F.PLACES_GOAL, "the two at the right are in their places; the two at the left", F.BEHIND),
                                              ("swap", M.SWAP_FRONT, M.SOLVED, "the two at the back are in their places; the two in front", F.BEHIND)):
         st = M.run(M.inverse(seq), start)
         good = [pos(k) for k in M.TOP if k in F.right(st)]
         assert len(good) == 2 and len(F.right(M.run(seq, st))) == 4
         cube(name, words[0].upper() + words[1:] + " change places", st, set(F.CORNERS), (), shadows=shadows, good=good, seq=seq)
-    for name, n, seq in (("twist-right", (1, 0, 0), M.TWIST), ("twist-front", (0, 0, 1), f"{M.TWIST} {M.TWIST}")):
-        st = M.run(M.inverse(seq))
-        assert F.mark(st, place, "yellow")[1] == n
-        cube(name, "The top front right corner, yellow " + ("on the right" if n[0] else "in front"), st, {place}, {place})
+    up = (0, 1, 0)
+    cube("times-round", "The corner that belongs at the front left: how many times from each place", M.SOLVED, {place, *(p for p in F.CORNERS if p[1] < 0)}, (), to=pos("UFL"), good=[place],
+         numbers=[(pos(k), up, n) for k, n in M.times_round().items()])
+    cube("times-twist", "The top front right corner: how many times for yellow on each of its sides", M.SOLVED, (), {place},
+         numbers=[(place, M.NORMAL[k], n) for k, n in M.times_twist().items()])
 
 
 STYLE = """<style>
@@ -224,18 +225,16 @@ def page():
 {fig("corner-stuck", "On top, wrong: take it down", M.TAKE_DOWN, "On top, wrong: take it down. " + M.TAKE_DOWN)}</div>
   </section>
   <section>
-    <h2>2. Yellow corners to their places</h2><p class="say"><code>x2</code>: yellow on top. <strong>In its place: without Y and W, the same two letters as the corner below it.</strong> <code>U</code> until one is in its place, <code>y</code> until it is at the top front right; from here don't turn the whole cube. <strong>Count the other three.</strong> All: step 3. None: once or twice. Only one, any of them (parity): that sequence, then count the three again: all or none.</p>
+    <h2>2. Yellow corners to their places</h2><p class="say"><code>x2</code>: yellow on top. <strong>In its place: without Y and W, the same two letters as the corner below it.</strong> <code>U</code> until one is in its place, <code>y</code> until it is at the top front right; from here don't turn the whole cube. <strong>Count the other three.</strong> All: step 3. None: which corner belongs at the front left? The number where it is now says how many times. Only one, any of them (parity): that sequence, then count the three again: all or none.</p>
     <div class="row five">{fig("in-place", "In its place:<br>R B, R B", "", "In its place, although turned: red and blue on both corners")}
 {fig("not-in-place", "Not in its place:<br>R G, R B", "", "Not in its place: red and green above red and blue")}
-{fig("cycle-once", "None, this way<br>round: once", two, "None of the other three: they go anticlockwise. " + c)}
-{fig("cycle-twice", "None, the other way<br>round: twice", f"({two}) ×2", "The others go clockwise: the same sequence twice")}
+{fig("times-round", "None: the number where the<br>front left corner is now", two, "None of the other three. How many times, for the corner that belongs at the front left: there 0, at the back left 1, at the back right 2. " + c)}
 {fig("parity", "Only one: parity.<br>Then count again", f"{two} U2<br>{two} U'", "Only one of the other three is in its place: parity. The two at the left are swapped. " + M.SWAP_LEFT)}</div>
   </section>
   <div class="duo">
   <section>
-    <h2>3. Orient the yellow corners</h2><p class="say">Don't turn the whole cube. <code>U'</code> until a corner with yellow not on top is at the top front right. After it <code>U'</code> to the next one. The first layer looks broken until the last corner. At the end <code>U</code> until the sides match.</p>
-    <div class="row">{fig("twist-right", "Yellow on the right: once", "(R' D' R D) ×2", "Yellow on the right. (R' D' R D) x2")}
-{fig("twist-front", "Yellow in front: twice", "(R' D' R D) ×2, twice", "Yellow in front. (R' D' R D) x2, twice")}</div>
+    <h2>3. Orient the yellow corners</h2><p class="say">Don't turn the whole cube. <code>U'</code> until a corner with yellow not on top is at the top front right. The number where its yellow is says how many times. After it <code>U'</code> to the next one. The first layer looks broken until the last corner. At the end <code>U</code> until the sides match.</p>
+    <div class="row">{fig("times-twist", "The number where its yellow is", "(R' D' R D) ×2", "How many times: yellow on top 0, on the right 1, in front 2. (R' D' R D) x2")}</div>
   </section>
   <section>
     <h2>Advanced: swap two corners</h2><p class="say">If you like, in place of the sequences in step 2: <code>U</code> until two side by side are in their places, and hold them at the back. Never two side by side or all four: once, then <code>U</code> again.</p>

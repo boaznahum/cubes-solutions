@@ -7,7 +7,7 @@
 <meta name="description" content="Photograph your bandaged 5x5 and be guided from a full scramble to the solved cube, move by move, with voice and pictures.">
 <link rel="icon" href="../../guides/bandaged-5x5/img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../guides/assets/style.css">
-<link rel="stylesheet" href="app.css?v=73238309">
+<link rel="stylesheet" href="app.css?v=2ff66293">
 <script>
 // Hebrew is known before anything is drawn. The button עברית / English changes it, and the choice is kept; ?lang=he opens the page in Hebrew
 { let l = new URLSearchParams(location.search).get('lang'); try { l = l || localStorage.getItem('bandaged-step2-lang'); } catch { /* private window */ } if (l === 'he') { document.documentElement.lang = 'he'; document.documentElement.dir = 'rtl'; } }
@@ -29,7 +29,7 @@
       <button id="scramble" aria-label="Scramble a cube"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h3.5c5 0 6 10 11 10H21M3 17h3.5c1.8 0 3-1.3 4-3M13.6 9.8c1-1.6 2.2-2.8 3.9-2.8H21M18 4l3 3-3 3M18 14l3 3-3 3"/></svg><span>Scramble</span></button>
       <button id="choose" aria-label="Choose a ready cube"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>Ready cube</span></button>
     </div>
-    <button id="mine">My cubes</button>
+    <div class="row" id="more2"><button id="mine">My cubes</button><button id="learn">Tutorial</button></div>
     <button id="goOn" class="go" hidden>Go on</button>
     <div id="thumbs"></div>
     <p id="problem" role="alert"></p>
@@ -96,12 +96,12 @@
 
   <section id="guide" hidden>
     <div id="stage">
-    <div id="head"><div class="ways" role="group" aria-label="How to go"><button data-way="learn">Step by step</button><button data-way="quick">Advanced</button></div>
+    <div id="head"><b id="lesson" data-own></b><div class="ways" role="group" aria-label="How to go"><button data-way="learn">Step by step</button><button data-way="quick">Advanced</button></div>
     <button class="lang" id="lang2"></button><button id="sound"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" aria-hidden="true"><path class="full" d="M3 9.5v5h3.6L12 19V5L6.6 9.5z"/><path class="on" d="M15.2 9a4.2 4.2 0 0 1 0 6M17.8 6.4a8 8 0 0 1 0 11.2"/><path class="off" d="M15.8 9.4l5.2 5.2M21 9.4l-5.2 5.2"/></svg></button></div>
     <p id="where"></p>
     <h2 id="title" aria-live="polite"></h2>
     <div id="rolled"><p id="subtitle"></p></div>
-    <div id="cubebox"><div id="pace" data-own></div><canvas id="cube" class="cube" role="img" aria-label="Your cube now, from the front and right"></canvas></div>
+    <div id="cubebox"><div id="pace" data-own></div><canvas id="cube" class="cube" role="img" aria-label="Your cube now, from the front and right"></canvas><div id="after" hidden><span>After</span><canvas id="afterCube" aria-hidden="true"></canvas></div></div>
     <div id="listbox"><ul id="lines"></ul></div>
     <nav class="row" id="bar"><button id="first"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M20 5.5v13l-7-6.5zM12.5 5.5v13l-7-6.5zM3 5.5h2v13H3z"/></svg></button><button id="back"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Back</span></button><button id="pause"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><span>Pause</span></button><button id="next" class="go">Next</button><button id="fast" aria-label="Fast forward"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l7 7-7 7M13 5l7 7-7 7"/></svg></button><button id="skip" hidden><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M4 5.5v13l7-6.5zM11.5 5.5v13l7-6.5zM19 5.5h2v13h-2z"/></svg></button></nav>
     </div>

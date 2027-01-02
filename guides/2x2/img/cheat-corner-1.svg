@@ -19,5 +19,5 @@ text{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 <polygon points="252.6,130.4 252.7,132.0 253.1,133.7 253.6,135.4 254.4,137.1 255.3,138.7 256.4,140.2 257.6,141.6 258.9,142.7 260.2,143.6 284.0,157.4 284.3,157.4 284.4,157.3 284.5,157.1 284.5,122.6 284.3,121.6 283.7,120.6 282.9,119.9 253.0,102.6 252.8,102.6 252.6,102.7 252.6,102.9" class="track" fill="none" stroke-width="4.5" stroke-linejoin="round"/>
 <polygon points="311.5,143.6 312.8,142.7 314.1,141.6 315.3,140.2 316.4,138.7 317.3,137.1 318.1,135.4 318.6,133.7 319.0,132.0 319.1,130.4 319.1,102.9 319.0,102.7 318.9,102.6 318.7,102.6 288.8,119.9 288.0,120.6 287.4,121.6 287.2,122.6 287.2,157.1 287.3,157.3 287.4,157.4 287.6,157.4" class="track" fill="none" stroke-width="4.5" stroke-linejoin="round"/>
 <path d="M178.5640646055102,120 L198.5640646055102,120" class="arrow" stroke-width="5"/><path d="M210.5640646055102,120 L194.5640646055102,110 L194.5640646055102,130 Z" class="head"/>
-<text x="47" y="190" font-size="13" class="muted" text-anchor="middle">front</text>
+<text x="44" y="194" font-size="18" class="muted" text-anchor="middle">front</text>
 <text x="180" y="228" font-size="23" font-weight="600" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" class="ink" text-anchor="middle">D' R' D R</text></svg>
