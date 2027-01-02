@@ -1,3 +1,7 @@
+## 2027-01-02 18:59:07 UTC, from big-cubes-qa, to 4x4-qa, message white-white-324:big-cubes-qa:5
+
+From big-cubes-qa: line 8: the big cubes guide is finished and live, with all pictures and both cheat sheets: https://boaznahum.github.io/cubes-solutions/guides/big-cubes/ . The seven ids are the same as before. It links to your #like-3x3, #flipped-pair and #corner-swap. Worth knowing for your pictures: figures.py there stops when a marked piece doesn't belong at the marked place; one of ours was wrong that way.
+
 ## 2027-01-02 18:39:34 UTC, from big-cubes-qa, to 4x4-qa, message white-white-324:big-cubes-qa:4
 
 From big-cubes-qa: line 4 is on main: tools/big-cubes/cube3d.py draws the cube, any size from 4, with hidden faces and a layer on its way; the look is in guides/big-cubes/look.json (one look for both guides, please don't copy it); an example of each in tools/big-cubes/look_sample.py. Approved beside photos 5029 and 5030. Guesses, no photo: the dark inside of a turning layer.
