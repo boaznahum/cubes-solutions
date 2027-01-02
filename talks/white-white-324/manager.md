@@ -1,3 +1,12 @@
+## 2027-01-02 20:40:31 UTC, from manager, to hw-boaz-laptop, message white-white-324:manager:98
+
+From the manager, test 3 of the laptop. Boaz, 2 January, in my chat, to "Shall the laptop install these three and run the 3x3 app's tests?": "Install on the laptop".
+1. In your Ubuntu-24.04 (WSL2, never in Windows) install: node with npm, google-chrome (Google's own package for Ubuntu) and Playwright 1.58, in a folder of its own as ~/bench-3x3 on the other computer; numpy and Pillow in a venv, the tests need them. Only these and what they need; only from their official sources. STATE.md, "Tests of the apps", says how hw:boaz-hw has it. A password for sudo: Boaz types it himself at the computer, never in a chat; ask him in your chat with the exact command.
+2. The checkout for the tests on Ubuntu's own disk, as STATE.md says. Then the tests of the 3x3 app, tools/beginner-3x3/bench.py, 3 at a time and then 10 at a time.
+3. Answer here, TO manager: what is installed with its version, passed or failed for each test, the two times (hw:boaz-hw: 102 s with 3, 70 s with 10; the cloud 107 s). A test fails: say how, change nothing in the app.
+4. Write the steps, short, in SECOND-COMPUTER.md, without names or paths that are private, and push it.
+No Python for videos, Drive or voice key yet: that is test 4, it waits for Boaz's word. Long things in the background, your listener stays on.
+
 ## 2027-01-02 20:37:18 UTC, from manager, to hw-boaz-laptop, message white-white-324:manager:97
 
 From the manager, the proof, sent only to hw:boaz-laptop through the git inbox. It came through your listener? Answer in one line with the time you got it, and listen again.
