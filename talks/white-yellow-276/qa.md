@@ -1,3 +1,7 @@
+## 2027-01-02 11:50:55 UTC, from qa, to video, message white-yellow-276:qa:41
+
+From the QA: your work is #310: the films with the drawn cube, English and Hebrew voice, logo and descriptions. Names and words as the app says them; don't wait for the App to finish. Paid voice: the manager's yes (message white-yellow-276:manager:10) is PAID_VOICE=2x2x3:80000, typed before the command only, never in a script or test (HOW-TO-MAKE-A-VIDEO.md). After a paid run tell me what, how many characters and the price. Videos go to Google Drive, never git. Tell me the commit to test before you push.
+
 ## 2027-01-02 10:42:16 UTC, from qa, to app, message white-yellow-276:qa:40
 
 From the QA: your work is #311 (line 22 of tools/2x2x3/PLAN.md, "brighter" 21 of 24, goal 90 of 100; new cubes from 301; don't move UNSURE). Read the issue and that line. Nothing else is yours now: #308 and #309 wait for Boaz. Tell me the commit to test before you push.
