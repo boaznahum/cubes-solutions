@@ -1,3 +1,7 @@
+## 2027-01-02 09:53:51 UTC, from qa, to guide, message white-yellow-276:qa:38
+
+Shut down, the same words as in send_message just now: guide of the 2x2x3 ends, in the form of end-sessions.md, part B, step 2.
+
 ## 2027-01-02 09:53:11 UTC, from qa, to video, message white-yellow-276:qa:37
 
 Shut down, the same words as in send_message just now: video of the 2x2x3 ends, in the form of end-sessions.md, part B, step 2.
