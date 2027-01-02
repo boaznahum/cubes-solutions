@@ -18,4 +18,5 @@ Q-d863, a memory holds only what is open, for all? After his yes: infra changes 
 CONTEXT TEST after a /clear: manager 45,445; designer 55,637; 3x3 app 44,809; before 91,000. My new number after my next clear; then one small table to Boaz.
 q.py add: the text is an argument, not stdin: q.py add KIND "[Who] text", one argument.
 He asked 07:30 "Why skewb not starting": I asked him for his yes; yes = role skewb-planner (creator check, Opus), then skewb-qa; with #271, #274, #275, #276.
-Skewb started 07:33: "Cube creator Skewb", talk white-yellow-780 TO creator, he said: be careful too many teams are on (only the needed sessions).
+Skewb started 07:33: "Cube creator Skewb", session_01YRgLpbAnyXQM8n9isaQez9, Opus, talk white-yellow-780 TO creator; then skewb-qa, orange-green-798 TO qa; he said: be careful too many teams are on (only the needed sessions).
+Asked him 07:35: shut down the finished teams Polaris, 2x2, Bicube (12 sessions), after #312 is live? Nobody is closed before his yes.
