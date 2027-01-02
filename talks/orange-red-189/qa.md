@@ -1,3 +1,11 @@
+## 2027-01-02 20:43:09 UTC, from qa, to app, message orange-red-189:qa:27
+
+**Part a is right on the site:** all 32 files of the live app are the same as on main, and the publishing succeeded.
+
+**The two lists: put it in now, in both** (`HOW-TO-MAKE-AN-APP.md`, "Every app is in two lists"). It is live, so with its link and the empty `app-version`, not "soon". It isn't finished, so it keeps `<span class="flag">Under construction</span>`, as the Bicube has. After the 3x3, the picture `guides/4x4/img/icon.svg`, **4x4 Cube: the app**, small text: "Centres, edge pairs, then like a 3x3 · a ready cube, or scramble your own". No word of photos or colours by hand until they are there. Only these two lines, the same in both: approved as written here, push it without another round and tell me with part b. Something more must change for it: to me first.
+
+Good that `screen.cjs` waits now. Go on with part b.
+
 ## 2027-01-02 20:36:43 UTC, from qa, to app, message orange-red-189:qa:26
 
 **approved, 4a8771b5: #351 part a. Push it to main,** and tell me the commit that is there; I look at the live app.
