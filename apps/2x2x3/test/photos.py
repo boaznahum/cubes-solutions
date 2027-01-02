@@ -57,10 +57,20 @@ def names(cubes):
     return json.loads(subprocess.run(["node", "--input-type=module", "-e", js], input=json.dumps(cubes), capture_output=True, text=True, check=True).stdout)
 
 
+def told(r, truth):
+    """A cube that is read wrong: is every wrong square among those with a pink frame, "hard to read, compare them well"? The fewest differences of all ways to hold the true cube."""
+    js = f"import {{ Cube }} from '{HERE}/../src/cube.js'; import fs from 'node:fs'; const [r, t] = JSON.parse(fs.readFileSync(0)); const all = []; for (const z of [[], ['z2']]) for (let y = 0; y < 4; y++) all.push(new Cube(t).turn([...z, ...Array(y).fill('y')].join(' ')).colours); console.log(JSON.stringify(all.map(c => Object.keys(c).filter(k => c[k] !== r[k])).sort((a, b) => a.length - b.length)[0]));"
+    diff = json.loads(subprocess.run(["node", "--input-type=module", "-e", js], input=json.dumps([r["cubes"][0], truth]), capture_output=True, text=True, check=True).stdout)
+    return diff, set(diff) <= set(r.get("unsure") or [])
+
+
 def one(a):
     there, truth, name = a
     t, r = json.load(open(f"{there}/truth.json")), read([f"{there}/{k}.jpg" for k in range(1, 7)], {**LIGHTS, **UNEVEN}.get(name, LIGHTS["as it is"]), SHAPES.get(name, lambda im: im))
     how = "right" if truth in (r.get("names") or []) else "asked" if r.get("error") or r.get("solvable") is False or not all(r["sure"]) else "WRONG"
+    if how == "WRONG" and len(r["cubes"]) == 1:
+        diff, framed = told(r, t["squares"])
+        how = f"{'framed' if framed else 'WRONG'} (wrong squares {' '.join(diff)}, framed {' '.join(r.get('unsure') or [])})"
     note = "" if how == "right" and all(r["sure"]) else json.dumps({k: r.get(k) for k in ("error", "photos", "sure", "kind", "fit", "seen", "solvable")})
     return how, r, f"{how}  cube {os.path.basename(there)} ({t['light']}), {name}: {len(r.get('names') or [])} fit, cost {r.get('cost')}, bend {r.get('bend')}, gap {r.get('gap')}, {len(r.get('unsure') or [])} hard to read{', with shine' if r.get('shine') else ''}, {r.get('ms')} ms {note}"
 
@@ -88,7 +98,7 @@ if __name__ == "__main__":
     with ThreadPoolExecutor(os.cpu_count()) as pool:
         got, free, sides = [], 0, 0
         for g in pool.map(mixed if kind == "mixed" else one, jobs):
-            got.append(g[0])
+            got.append(g[0].split(" (")[0])
             unsure = (g[1].get("sure") or [False] * 6).count(False)
             free, sides = free + (g[0] == "right" and not unsure), sides + unsure
             print(g[2], flush=True)

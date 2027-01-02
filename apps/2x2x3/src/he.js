@@ -112,7 +112,7 @@ export const HE = {
   'With a 2: the same turn twice.': 'עם המספר שתיים: אותו סיבוב פעמיים.',
   'D, clockwise as you look from below: the front goes to the right.': 'D, עם כיוון השעון כשמסתכלים מלמטה: החלק הקדמי עובר ימינה.',
   'E turns the same way as D.': 'E מסתובבת באותו כיוון כמו D.',
-  'The sides have always a 2: half a turn.': 'לצדדים יש תמיד 2: חצי סיבוב.',
+  'The sides always have a 2: half a turn.': 'לצדדים יש תמיד 2: חצי סיבוב.',
   'A small letter turns the whole cube.': 'אות קטנה מסובבת את כל הקובייה.',
   'A row of moves: one after the other, from left to right.': 'שורה של סיבובים: אחד אחרי השני, משמאל לימין.',
   'The button Moves shows all moves with their letters.': 'הכפתור סיבובים מראה את כל הסיבובים עם האותיות שלהם.',

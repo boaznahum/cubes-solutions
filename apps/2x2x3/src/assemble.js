@@ -128,7 +128,7 @@ export function assemble(faces) {
   // a cube may truly have two faces that look alike: only when the colours must be bent for it, or no cube fits, is it one face twice
   if (!found.length || shine || found[0].bend > BENT) { const two = faces.flatMap((_, i) => faces.slice(0, i).map((__, j) => [nearness(faces[j], faces[i]) + (small[i] ? TWICE / 2 : 0), j, i])).sort((a, b) => a[0] - b[0]); if (two[0][0] < TWICE) return { error: 'twice', photos: two[0].slice(1), cost: all[0].cost }; }
   if (!found.length) { const { d, cost } = all[0], bad = sliced(d.map(r => Math.min(...r)), small).map(l => Math.max(...l)), most = Math.max(...bad); return most < 14 ? { error: 'moved', photos: [], cost } : { error: 'fit', photos: bad.map((v, i) => (v > most * .7 ? i : -1)).filter(i => i >= 0), cost }; }
-  const f = found[0], hard = f.d.map((r, i) => { const mine = r[f.read[i]]; return mine > 24 || r.some((v, c) => c !== f.read[i] && v < mine + 6); });
+  const f = found[0], hard = f.d.map((r, i) => { const mine = r[f.read[i]]; return mine > 24 || r.some((v, c) => c !== f.read[i] && v < mine + 6 + f.bend); });      // the further the photos had to be bent, the more squares are in doubt
   const front = f.cubes.length > 1 ? holding(f.read, small) : { photo: small.indexOf(false), clear: 'yes' };
   f.cubes.forEach((c, i) => { const m = held(c, f.read, small, front.photo); c.turn(m); f.where[i].turn(m); });
   const unsures = f.where.map(w => CELLS.filter(id => hard[w.colours[id]]));

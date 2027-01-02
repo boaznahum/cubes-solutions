@@ -52,6 +52,7 @@ apps/                       web pages that do something with a guide
   PROMPT-beginner-3x3-app.md  how the 3x3 app began (history; a new app: the skill cube)
   PROMPT-beginner-3x3-simple-rules.md  for the same session: the simple rules (2026-12-25)
   2x2/                      reads a 2x2 from six photos and guides to the solved cube (see its README)
+  2x2x3/                    reads a 2x2x3 from six photos and guides to the solved cube (see its README)
   beginner-3x3/             reads a 3x3 from six photos and guides to the solved cube (see its README)
   bandaged-5x5-step2/       reads a bandaged 5x5 from six photos and guides through all steps, from a full scramble (see its README)
   skewb/                    reads a Skewb from six photos and guides to the solved one (see its README)
