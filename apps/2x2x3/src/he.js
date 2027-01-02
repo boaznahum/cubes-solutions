@@ -1,0 +1,141 @@
+// The Hebrew of every sentence (SAY in guide.js, TELL in lesson.js). The code keeps its English sentences; they are turned into Hebrew only when they are shown.
+// Words as in the other apps and in the videos of this cube: corner פינה, face פאה, side צד, layer שכבה, middle piece חלק אמצעי, pair זוג, move מהלך, sequence רצף, fits מתאים. The reader is addressed in the plural. Vowel points for the voice come with its clips (#308).
+const HE_M = { white: 'לבן', yellow: 'צהוב', blue: 'כחול', red: 'אדום', green: 'ירוק', orange: 'כתום' };            // the colour: he
+const ALL = 'את כל הקובייה', GOAL = 'המטרה: ', FIRST = 'השכבה הראשונה, הלבנה', LAST = 'השכבה האחרונה, הצהובה';      // the names of the layers, as in guide.js: the role first, then the colour
+
+export const HE = {
+  'This is your cube.': 'זאת הקובייה שלכם.',
+  'This is the cube you chose.': 'זאת הקובייה שבחרתם.',
+  'This is the scrambled cube.': 'זאת הקובייה המעורבבת.',
+  'Hold it like the one on the screen.': 'החזיקו אותה כמו זאת שעל המסך.',
+  'The first layer, the white one, is in order already. We start from it.': FIRST + ', כבר בסדר. מתחילים ממנה.',
+  'We solve it in three steps.': 'נפתור אותה בשלושה שלבים.',
+  'Press Next to start.': 'לחצו על הבא כדי להתחיל.',
+  'This cube is solved already.': 'הקובייה הזאת כבר פתורה.',
+  // the steps
+  'Step 1: white on top.': 'שלב ראשון: לבן למעלה.',
+  'Step 2: the corners in order. We begin with the first layer, the white one.': 'שלב שני: הפינות בסדר. מתחילים עם ' + FIRST + '.',
+  'Now the same for the last layer, the yellow one.': 'ועכשיו אותו דבר עם ' + LAST + '.',
+  'Step 3: the middle layer.': 'שלב שלישי: השכבה האמצעית.',
+  'The goal: four whites on top.': GOAL + 'ארבע מדבקות לבנות למעלה.',
+  'The goal: on each side, the two top stickers have one colour.': GOAL + 'בכל צד, שתי המדבקות העליונות בצבע אחד.',
+  'The goal is the same: on each side, the two top stickers have one colour.': 'המטרה אותה מטרה: בכל צד, שתי המדבקות העליונות בצבע אחד.',
+  'The goal: the cube is solved.': GOAL + 'הקובייה פתורה.',
+  "Grey squares don't matter yet.": 'המשבצות האפורות עוד לא חשובות.',
+  'Four whites are on top.': 'ארבע מדבקות לבנות למעלה.',
+  'Four pairs: the first layer, the white one, is in order.': 'ארבעה זוגות: ' + FIRST + ', בסדר.',
+  'Four pairs: all eight corners are in order.': 'ארבעה זוגות: כל שמונה הפינות בסדר.',
+  'Four whites are on top already.': 'ארבע מדבקות לבנות כבר למעלה.',
+  'The first layer, the white one, is in order already.': FIRST + ', כבר בסדר.',
+  'The last layer, the yellow one, is in order already.': LAST + ', כבר בסדר.',
+  'The corners with the small lock are finished.': 'הפינות עם המנעול הקטן גמורות.',
+  "Small signs: a tick means that the piece fits, a cross that it doesn't fit yet.": 'סימנים קטנים: וי, החלק מתאים. איקס, הוא עוד לא מתאים.',
+  'Now do the moves.': 'עכשיו עשו את המהלכים.', 'You know these moves.': 'את המהלכים האלה אתם מכירים.',
+  // the whole cube
+  'Turn the whole cube, y: like U, so the right side comes to the front.': `סובבו ${ALL}, y: כמו U, כך שהצד הימני עובר קדימה.`,
+  'Turn the whole cube twice, y2: the back side comes to the front.': `סובבו ${ALL} פעמיים, y2: הצד האחורי עובר קדימה.`,
+  "Turn the whole cube the other way, y': the left side comes to the front.": `סובבו ${ALL} לכיוון השני, y': הצד השמאלי עובר קדימה.`,
+  'Turn the whole cube over, z2: the bottom comes to the top.': `הפכו ${ALL}, z2: החלק התחתון עובר למעלה.`,
+  'Turn the whole cube over, z2: yellow comes to the top.': `הפכו ${ALL}, z2: הצהוב עובר למעלה.`,
+  // step 1
+  'We count the whites on top.': 'סופרים את המדבקות הלבנות למעלה.',
+  'No white is on top.': 'אין אף מדבקה לבנה למעלה.', 'Only one white is on top.': 'רק מדבקה לבנה אחת למעלה.',
+  'Fewer than two: turn the whole cube over. Then three or four are on top.': `פחות משתיים: הופכים ${ALL}. אז שלוש או ארבע יהיו למעלה.`,
+  'Two whites are on top, side by side, highlighted in pink.': 'שתי מדבקות לבנות למעלה, זו ליד זו, מסומנות בוורוד.',
+  'Two whites are on top, across from each other, highlighted in pink.': 'שתי מדבקות לבנות למעלה, זו מול זו באלכסון, מסומנות בוורוד.',
+  'Three whites are on top.': 'שלוש מדבקות לבנות למעלה.',
+  'At the bottom two whites are side by side too, highlighted in pink.': 'גם למטה שתי הלבנות זו ליד זו, מסומנות בוורוד.',
+  'At the bottom the two whites, highlighted in pink, are across from each other.': 'למטה שתי הלבנות, שמסומנות בוורוד, נמצאות זו מול זו באלכסון.',
+  'At the bottom the two whites, highlighted in pink, are across from each other too.': 'גם למטה שתי הלבנות, שמסומנות בוורוד, נמצאות זו מול זו באלכסון.',
+  'At the bottom the two whites, highlighted in pink, are side by side.': 'למטה שתי הלבנות, שמסומנות בוורוד, נמצאות זו ליד זו.',
+  'These two must be on the left.': 'שתי אלה צריכות להיות משמאל.', 'They must be on the left.': 'הם צריכים להיות משמאל.',
+  'Hold the cube any way.': 'החזיקו את הקובייה איך שתרצו.',
+  'Turn D until they are on the right.': 'סובבו D עד שהן מימין.',
+  'Turn D until each white is right below a white.': 'סובבו D עד שכל לבנה נמצאת בדיוק מתחת ללבנה.',
+  'The yellow one on top, highlighted in pink, must be at the front, on the right.': 'המדבקה הצהובה למעלה, שמסומנת בוורוד, צריכה להיות מקדימה, מימין.',
+  'The white at the bottom, highlighted in pink, must come to the place highlighted in cyan, at the front, on the left. Turn D.': 'הלבנה שלמטה, שמסומנת בוורוד, צריכה להגיע למקום שמסומן בתכלת, מקדימה, משמאל. סובבו D.',
+  'The right side turns by half: all four whites come to the top.': 'הצד הימני מסתובב חצי סיבוב: כל ארבע הלבנות מגיעות למעלה.',
+  'The right side turns by half. Then three whites are on top.': 'הצד הימני מסתובב חצי סיבוב. אז שלוש לבנות למעלה.',
+  'The right side turns by half. Then two whites are side by side, on top and at the bottom.': 'הצד הימני מסתובב חצי סיבוב. אז שתי לבנות זו ליד זו, גם למעלה וגם למטה.',
+  'These moves bring the last white to the top.': 'המהלכים האלה מביאים את הלבנה האחרונה למעלה.',
+  // step 2
+  'A pair: two top stickers beside each other on one side, in one colour.': 'זוג: שתי מדבקות עליונות זו ליד זו באותו צד, בצבע אחד.',
+  'Here is one, highlighted in pink.': 'הנה זוג אחד, מסומן בוורוד.',
+  'These two, highlighted in pink, are not a pair.': 'שתי אלה, שמסומנות בוורוד, הן לא זוג.',
+  'Look at all four sides and count the pairs: there are four, one or none.': 'הסתכלו על כל ארבעת הצדדים וספרו את הזוגות: יש ארבעה, אחד או אף אחד.',
+  'One side has a pair, highlighted in pink.': 'בצד אחד יש זוג, מסומן בוורוד.',
+  'The pair must be on the left.': 'הזוג צריך להיות משמאל.',
+  'The two corners on the right must change places. The moves do it.': 'שתי הפינות שמימין צריכות להתחלף. המהלכים עושים את זה.',
+  'No side has a pair.': 'באף צד אין זוג.',
+  'Do the same moves as for one pair, from any side. Then there is one pair.': 'עושים אותם מהלכים כמו עם זוג אחד, מכל צד שרוצים. אז יש זוג אחד.',
+  'Two corners across from each other must change places. Do the moves from any side.': 'שתי פינות שנמצאות זו מול זו באלכסון צריכות להתחלף. עשו את המהלכים מכל צד שרוצים.',
+  // step 3
+  'The corners are in order already.': 'הפינות כבר בסדר.',
+  'Turn U until the side colours on top are those at the bottom.': 'סובבו U עד שבכל צד הצבע למעלה הוא הצבע למטה.',
+  'Now all eight corners are right.': 'עכשיו כל שמונה הפינות נכונות.',
+  'A middle piece fits when both its colours are those of the corners above and below it.': 'חלק אמצעי מתאים כששני הצבעים שלו הם הצבעים של הפינות שמעליו ומתחתיו.',
+  'The same two colours: it fits.': 'אותם שני צבעים: הוא מתאים.',
+  "Only one colour is the same. That is not enough: it doesn't fit.": 'רק צבע אחד זהה. זה לא מספיק: הוא לא מתאים.',
+  "The same two colours, but the other way round: it doesn't fit.": 'אותם שני צבעים, אבל הפוך: הוא לא מתאים.',
+  "Not the same colours: it doesn't fit.": 'לא אותם צבעים: הוא לא מתאים.',
+  'We look at the other three like that too.': 'גם את שלושת האחרים בודקים ככה.',
+  'None fits. Turn the middle layer, E, until a piece fits.': 'אף אחד לא מתאים. סובבו את השכבה האמצעית, E, עד שחלק אחד מתאים.',
+  'No piece fits, in any position of the middle layer.': 'אף חלק לא מתאים, בשום מצב של השכבה האמצעית.',
+  'Do the moves from any side. Then we look again.': 'עשו את המהלכים מכל צד שרוצים. אחר כך בודקים שוב.',
+  'Two fit, side by side, highlighted in pink.': 'שניים מתאימים, זה ליד זה, מסומנים בוורוד.',
+  'Two fit, across from each other, highlighted in pink.': 'שניים מתאימים, זה מול זה באלכסון, מסומנים בוורוד.',
+  'They must be at the back left and at the front right.': 'הם צריכים להיות מאחור משמאל ומקדימה מימין.',
+  'Only one fits, highlighted in pink.': 'רק אחד מתאים, מסומן בוורוד.',
+  'It must be at the back, on the left.': 'הוא צריך להיות מאחור, משמאל.',
+  'The moves swap the two middle pieces on the right, and nothing else.': 'המהלכים מחליפים בין שני החלקים האמצעיים שמימין, ושום דבר אחר לא משתנה.',
+  'The moves swap the other two, and nothing else.': 'המהלכים מחליפים בין שני האחרים, ושום דבר אחר לא משתנה.',
+  'Then two fit.': 'אז שניים מתאימים.',
+  'The moves take the other three one place further, in a circle.': 'המהלכים מקדמים את שלושת האחרים מקום אחד, במעגל.',
+  'Not solved yet: the same moves once more.': 'עוד לא פתורה: אותם מהלכים עוד פעם.',
+  'In the middle of it the cube looks broken. Go on: the corners come back at the end.': 'באמצע הדרך הקובייה נראית מקולקלת. המשיכו: הפינות חוזרות בסוף.',
+  'The cube is solved. Well done!': 'הקובייה פתורה. כל הכבוד!',
+  'The guide has no answer for this cube.': 'למדריך אין תשובה לקובייה הזאת.',
+  // the lessons of the Tutorial (lesson.js)
+  'This is the solved cube: a tower of three layers. It has eight corners and four middle pieces, and nothing else.': 'זאת הקובייה הפתורה: מגדל של שלוש שכבות. יש בה שמונה פינות וארבעה חלקים אמצעיים, ושום דבר אחר.',
+  'A corner, highlighted in pink, has three colours.': 'לפינה, שמסומנת בוורוד, יש שלושה צבעים.',
+  'A middle piece, highlighted in pink, has two colours.': 'לחלק אמצעי, שמסומן בוורוד, יש שני צבעים.',
+  'A turn moves the whole piece. Its colours always stay together.': 'סיבוב מזיז את כל החלק. הצבעים שלו תמיד נשארים יחד.',
+  'White and yellow are only on the two small faces.': 'לבן וצהוב נמצאים רק על שתי הפאות הקטנות.',
+  'The sides turn only by half. Only the layers turn by a quarter.': 'הצדדים מסתובבים רק חצי סיבוב. רק השכבות מסתובבות רבע סיבוב.',
+  'First four whites on top. Then the corners in order. Then the middle layer.': 'קודם ארבע לבנות למעלה. אחר כך הפינות בסדר. ואז השכבה האמצעית.',
+  'Each letter is one side or one layer of the cube.': 'כל אות היא צד אחד או שכבה אחת של הקובייה.',
+  'U is the top layer, D is the bottom layer.': 'U היא השכבה העליונה, D היא השכבה התחתונה.',
+  'E is the middle layer.': 'E היא השכבה האמצעית.',
+  'R is the right side, F is the front.': 'R הוא הצד הימני, F הוא הצד הקדמי.',
+  'The letter alone: a quarter turn clockwise, as you look at that side.': 'האות לבד: רבע סיבוב עם כיוון השעון, כשמסתכלים על הצד הזה.',
+  'With the small line: the same layer, the other way.': 'עם הגרש הקטן: אותה שכבה, בכיוון ההפוך.',
+  'With a 2: the same turn twice.': 'עם המספר שתיים: אותו סיבוב פעמיים.',
+  'D, clockwise as you look from below: the front goes to the right.': 'D, עם כיוון השעון כשמסתכלים מלמטה: החלק הקדמי עובר ימינה.',
+  'E turns the same way as D.': 'E מסתובבת באותו כיוון כמו D.',
+  'The sides have always a 2: half a turn.': 'לצדדים יש תמיד 2: חצי סיבוב.',
+  'A small letter turns the whole cube.': 'אות קטנה מסובבת את כל הקובייה.',
+  'A row of moves: one after the other, from left to right.': 'שורה של סיבובים: אחד אחרי השני, משמאל לימין.',
+  'The button Moves shows all moves with their letters.': 'הכפתור סיבובים מראה את כל הסיבובים עם האותיות שלהם.',
+  'Here the two stickers have two colours: no pair.': 'כאן לשתי המדבקות יש שני צבעים: לא זוג.',
+  "The middle layer doesn't count here.": 'השכבה האמצעית לא נחשבת כאן.',
+  'Two middle pieces, highlighted in pink, must change places. All else is right.': 'שני חלקים אמצעיים, שמסומנים בוורוד, צריכים להתחלף. כל השאר נכון.',
+  'These six moves swap them.': 'ששת המהלכים האלה מחליפים ביניהם.',
+  'Now the corners are in the wrong places too. That is expected: go on.': 'עכשיו גם הפינות לא במקום שלהן. זה צפוי: המשיכו.',
+  'The corners are back, and the two middle pieces have changed places.': 'הפינות חזרו, ושני החלקים האמצעיים התחלפו.',
+};
+for (const l of ['U', 'D', 'E', 'R', 'F', 'L', 'B']) for (const t of ['', "'", '2']) HE[`${l + t}.`] = `${l + t}.`;
+
+// the sentences with colours in them
+const COL = '(white|yellow|blue|red|green|orange)';
+const LIKE = [
+  [`This middle piece, highlighted in pink, is ${COL} and ${COL}.`, (a, b) => `החלק האמצעי הזה, שמסומן בוורוד, הוא ${HE_M[a]} ו${HE_M[b]}.`],
+  [`The corners above and below it, highlighted in cyan: ${COL} and ${COL}.`, (a, b) => `הפינות שמעליו ומתחתיו, שמסומנות בתכלת: ${HE_M[a]} ו${HE_M[b]}.`],
+].map(([t, make]) => [new RegExp(`^${t.replace(/\./g, '\\.')}$`), make]);
+/** The Hebrew of a sentence; undefined: there is none. */
+export function he(t) {
+  if (HE[t]) return HE[t];
+  for (const [like, make] of LIKE) { const m = like.exec(t); if (m) return make(...m.slice(1)); }
+}
+const MOVE = /(?<![A-Za-z])[UDEFBRLyz](?:['2](?![A-Za-z0-9]))?/g;
+/** The subtitle: a move stays left to right (U', not 'U). */
+export const shown = t => t.replace(MOVE, m => `\u2066${m}\u2069`);
