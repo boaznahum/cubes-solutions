@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """The queue for Boaz (QUESTIONS.md) without reading it: one short line comes back.
 
-    python3 tools/manager/q.py list [KIND]                        # one line each; KIND: question, notification, answer, task, pending, blocks, long
+    python3 tools/manager/q.py list [KIND]                        # one line each; KIND: question, notification, money, answer, task, pending, blocks, long
     python3 tools/manager/q.py next [KIND]                        # the first one, whole; without KIND by Boaz's order (QUEUE-RULES.md)
     python3 tools/manager/q.py show ID                            # one item, whole
     python3 tools/manager/q.py add KIND "[Who] text" [--id Q-1a2b] [--first]   # id and time come by themselves; --first: it goes to the top
-    python3 tools/manager/q.py answered ID "his words; to whom"   # out of the queue, into ANSWERED.md; also for a notification that was shown
+    python3 tools/manager/q.py answered ID "his words; to whom"   # out of the queue, into ANSWERED.md; also for a notification or money that was shown
 
 It changes only the two files: commit and push them yourself.
 """
@@ -14,7 +14,7 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 
 HERE = pathlib.Path(__file__).parent
-ORDER = ["blocks", "pending", "answer", "notification", "question", "task"]
+ORDER = ["blocks", "pending", "answer", "notification", "money", "question", "task"]
 QUEUE = "## The queue"
 
 
@@ -75,8 +75,8 @@ def main():
     elif a.what == "show":
         x = find(text, a.a); print(text[x[2]:x[3]])
     elif a.what == "add":
-        if a.a not in ("answer", "notification", "question", "task") or not (a.text or "").strip():
-            sys.exit('q.py add answer|notification|question|task "[Who] text"')
+        if a.a not in ("answer", "notification", "money", "question", "task") or not (a.text or "").strip():
+            sys.exit('q.py add answer|notification|money|question|task "[Who] text"')
         now = datetime.now(ZoneInfo("Asia/Jerusalem"))
         who = re.match(r"(\*\*)?\[([^\]]+)\](\*\*)? *(.*)", a.text, re.S)
         if not who:
