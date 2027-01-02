@@ -1,8 +1,8 @@
-Saved 2027-01-02 15:25 UTC, commit ed1b4a993
+Saved 2027-01-02 15:26 UTC, commit 1c1f70a67
 
 AFTER THE CLEAR, FIRST: run python3 tools/designer/context_look.py, write in your chat "Context after the clear: N tokens" (first step, and now), and send the same line to the manager: bash tools/manager/wake.sh add infra. Then take this line out of the memory. Begin no new work before Boaz says "go on".
 
-**In work:** 1. #329: shared texts say "barrel": apps/shared/thing.js, branch claude/role-infra-thing, 721396eb6 (eight apps, new numbers), waits for the yes of redi-barrel-qa (asked in white-white-324:infra:43), then to_main.sh, live look, tell redi-barrel-app (blue-white-657). manager:83 is reported. 2. 7b1f8149a + 30c88206e, claude/role-infra-small (3x3 site.cjs, sizes in _auto.cjs): _auto.cjs beginner-3x3 was red for 3 turn times, runs alone (auto3.log): load or true? Then a QA's yes. 3. Don't delete claude/role-infra: #226 shows pictures from its history.
+**In work:** 1. #329: shared texts say "barrel": apps/shared/thing.js, branch claude/role-infra-thing, 721396eb6 (eight apps, new numbers), RESTS: Boaz stopped the Redi Barrel app on 2 January 16:45; redi-barrel-qa rings when it goes on. Then new version numbers if needed, its yes, to_main.sh, live look, tell redi-barrel-app (blue-white-657). manager:83 is reported. 2. 7b1f8149a + 30c88206e, claude/role-infra-small (3x3 site.cjs, sizes in _auto.cjs): _auto.cjs beginner-3x3 was red for 3 turn times, runs alone (auto3.log): load or true? Then a QA's yes. 3. Don't delete claude/role-infra: #226 shows pictures from its history.
 
 **"Money" (manager:81) is done,** 5dbdd08ea: tools/paid_voice.py (guard PAID_VOICE=CUBE:CHARACTERS, ledger money/voice.tsv on the inbox branch), q.py money. hw can read Google's count of sentences (not characters, not the bill): January 1,713, December 11,295; passed on. Not tried yet with a real sentence. Then rest.
 
