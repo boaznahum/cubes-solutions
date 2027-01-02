@@ -26,7 +26,7 @@ import { tutorial } from '../../shared/tutorial.js';
 import { settings } from '../../shared/settings.js';
 import { clicks } from '../../shared/click.js';
 import { top } from '../../shared/top.js';
-import { signs } from './signs.js';
+import { standing } from './signs.js';
 import { about, packed, ready } from './bank.js';
 import { asked as linkOf, pageOf } from './link.js';
 import { keepLasting, openLasting } from './lasting.js';
@@ -272,7 +272,7 @@ $('choose').onclick = async () => {
 };
 
 // ---- 3. guiding
-const drawing = new Drawing($('cube')), signsOf = (s, cube) => (s.done ? [] : signs(s.stage, cube)), voice = new Voice(line);
+const drawing = new Drawing($('cube')), voice = new Voice(line);
 // The click of a turn (#274) is heard only while the voice is on (Boaz, 2027-01-01)
 drawing.sound = { slide: ms => voice.on && click.slide(ms), click: quiet => voice.on && click.click(quiet), stop: () => click.stop() };
 /** In a tap: the browser lets the voice and the click of a turn (#274) be heard from now on. */
@@ -446,7 +446,7 @@ async function go(i, done = 0, fast = false) {
   let cube = inside(s, done), acts = s.acts;
   if (done) { let n = 0; acts = acts.slice(acts.findIndex(a => a.move && ++n === done) + 1); }
   drawing.stop(); paint(s); bar.says('Pause'); bar.show(false);
-  drawing.matters = matters(s) || null; drawing.arrows = []; drawing.signs = done ? [] : signsOf(s, s.cube);      // in the middle of a row there are none
+  drawing.matters = matters(s) || null; drawing.arrows = []; drawing.signs = standing(steps, i, done);
   let drawn = marksAt(i, done);       // the outlines that are on the cube now
   const placed = drawing.look(needed(steps)[i], cube, drawn, bar.rush || $('guide').hidden || matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : PACE.zoom).then(ok => { if (!ok || !on()) return false; drawing.show(cube, drawn); return true; });      // other hidden faces: only where a new piece begins (#258). The words don't wait for it, all else that is drawn does
   const look = bar.looks(i);
@@ -466,14 +466,14 @@ async function go(i, done = 0, fast = false) {
     }
     if (a.rest && !(await wait(PACE.beforeMoves))) return;
     if (!a.move) continue;
-    if (!(await placed)) return; drawing.arrows = []; drawing.signs = [];
+    if (!(await placed)) return; drawing.arrows = [];
     await bar.gate; if (!on()) return;
     moving = true; const played = await drawing.play(cube, [a.move], drawn); if (!on()) return; moving = false; if (!played) return;
     cube = cube.copy().turn(a.move); drawn = carried(drawn, a.move); turned = ++done; keep(true);
   }
   if (s.together) title(s);
   if (!(await placed)) return; drawing.arrows = [];
-  drawing.signs = signsOf(s, cube); drawing.show(cube, s.marks);
+  drawing.signs = standing(steps, i, s.turn.length); drawing.show(cube, s.marks);
   if (bar.rush && !s.end) { await bar.gate; if (on()) runOn(); return; }
   if (leaving) { await bar.gate; if (on()) go(i + 1); return; }
   if (s.done && !matchMedia('(prefers-reduced-motion: reduce)').matches && !(await drawing.play(cube, ['y2', 'y2']))) return;      // the solved cube shows itself all round
@@ -494,7 +494,7 @@ function halt(done = null, open = false) {
   paint(s); if (part && s.together) title(s, done); drawing.matters = matters(s) || null; drawing.arrows = []; drawing.faces = needed(steps)[at]; stands(); bar.says(part ? 'Go on' : 'Repeat'); bar.show(true);
 }
 /** The page while nothing moves: its end, or where it waits. */
-function stands() { const s = steps[at]; drawing.signs = waits === null ? signsOf(s, s.after) : waits ? [] : signsOf(s, s.cube); if (waits === null) drawing.show(s.after, s.marks); else drawing.show(inside(s, waits), marksAt(at, waits)); }
+function stands() { const s = steps[at]; drawing.signs = standing(steps, at, waits ?? s.turn.length); if (waits === null) drawing.show(s.after, s.marks); else drawing.show(inside(s, waits), marksAt(at, waits)); }
 function next() {
   if (waits !== null) return go(at, waits);
   if (at >= steps.length - 1 && !lessons.helping) return;
