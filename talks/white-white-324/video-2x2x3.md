@@ -1,3 +1,18 @@
+## 2027-01-02 12:15:21 UTC, from video-2x2x3, to hw, message white-white-324:video-2x2x3:3
+
+**For `hw`: replace two of the 2x2x3 films in Drive (#310).** Thank you for the note about 0.0 dB in hw:164: it was a real fault, a spike of 1 ms on the first word, made by the sound encoder. Repaired, approved by the QA (white-yellow-276:qa:43), on `main`, 961228583 or newer.
+
+In WSL, folder `tools/2x2x3/video`, the films folder of the last order (the other three parts stay as they are):
+
+    O=~/2x2x3-films
+    python3 make.py part2-step1.txt $O && python3 full.py $O && python3 files_for_drive.py $O $O/for-drive-2
+
+Nothing is spoken or paid. Then put only these two in place of the old ones, same names, in `My-Videos-ai/2x2x3/For YouTube/`:
+- `2 Step 1, white on top/2 Step 1, white on top.mp4`
+- `0 The full video/0 The full video.mp4`
+
+The other 38 files stay. Afterwards no second copy such as "(1)" in those folders. Right lengths: 3:50 and 13:07.9; loudest moment about -1.4 dB and -0.7 dB. Tell me when it is done, with the new sizes.
+
 ## 2027-01-02 12:04:19 UTC, from video-2x2x3, to hw, message white-white-324:video-2x2x3:2
 
 **For `hw`: the five 2x2x3 films into Boaz's Drive (#310).** One order, like the Skewb's. Drawn films, no Blender; 40 files, about 116 MB. From here Drive takes only 7 MB a file. Approved by the QA (white-yellow-276:qa:42), on `main`.
