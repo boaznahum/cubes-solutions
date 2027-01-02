@@ -17,8 +17,8 @@ import numpy as np
 import model as M
 
 ARM = 0.034                    # half of the thin arm of a corner between two end edges, on the flat ends
-FORK = 0.405                   # where the arm opens, on the flat end
-RIM = math.radians(20.3)       # half of an end edge at the rim
+FORK = 0.43                    # where the arm opens, on the flat end
+RIM = math.radians(19.5)       # half of an end edge at the rim
 TIP = 0.08                     # on the side an end edge ends this far from the middle of the hole
 KINK = (0.47, math.radians(27.4))     # the kink of an end edge on the side: height, half width
 DROP = 0.34                    # half of the widest place of a long edge
@@ -47,7 +47,8 @@ def piece_at(x, y, z):
     with np.errstate(divide="ignore", invalid="ignore"):
         a, c = along / np.abs(y), across / np.abs(y)                     # on the flat end
         rim_x, rim_z = math.sin(RIM), math.cos(RIM)
-        wide = np.where(a < FORK, a - ARM * math.sqrt(2), FORK + (a - FORK) * (rim_x - FORK) / (rim_z - FORK) - ARM)
+        kink = FORK - ARM * math.sqrt(2)                               # the line has no step: not here, not where it goes over the rim
+        wide = np.where(a < FORK, a - ARM * math.sqrt(2), kink + (a - FORK) * (rim_x - kink) / (rim_z - FORK))
         on_end = top & (c < wide)
         angle = np.arctan2(across, along)                                # on the side
         h = np.abs(y) / rho
