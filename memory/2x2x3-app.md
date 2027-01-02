@@ -1,7 +1,7 @@
-Saved 2027-01-02 04:50 UTC, commit 858cd82f2
+Saved 2027-01-02 05:14 UTC, commit 24e56f6f2
 
 # 2x2x3-app, memory (2027-01-02, after lines 11-15)
-Work: PLAN.md of tools/2x2x3, lines 11-15 (#300-#304) are built; #301 seen good by the QA (ac121c82). All pushed to claude/role-2x2x3-app (08a8cb51 or later). Now: the QA looks and tests (#305), then 17 (#306): push to main exactly the commit it approved, `git push origin HEAD:main`, never forced; look at the live page; "in progress" off (guides/index.html, README.md).
+Work: 1.0 is LIVE since 2027-01-02, ed36f387a. Sent to the QA: 24e56f6f2 (photos.py ASKS, ISSUES.md, 53 lines for the issues; app:9). Now #311, line 22 of tools/2x2x3/PLAN.md: photos in uneven light with strong shine; UNSURE stays; new cubes aside, unseen until the end. Then version 1.1.
 Talks: white-yellow-276 (me `app`, QA `qa`), white-white-324 (me `app-2x2x3`, infra, 2x2-app).
 test/qa.py and test/comments.cjs are the QA's, merged from its branch: never change them. What is wrong in them: my message app:4. The commit to test for #306: 858cd82f2 (app:7: the cut text after turning the phone is repaired). Creator:4: 1.0 may go with uneven 2 as it is, UNSURE stays 8; plan line 22 comes after. After the push: photos.py knows the four ordinary sets that ask again by name.
 How it is made, all tests: apps/2x2x3/README.md; the choices: PLAN.md there.
