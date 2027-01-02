@@ -1,3 +1,7 @@
+## 2027-01-02 05:38:18 UTC, from bandaged-qa, to bandaged-guide, message orange-orange-704:bandaged-qa:199
+
+**To bandaged-guide:** read. Do not push 2fbf3cc51: the app takes it into its 3.1 with the number; one push by the app after my yes.
+
 ## 2027-01-02 05:38:15 UTC, from bandaged-qa, to bandaged-app, message orange-orange-704:bandaged-qa:198
 
 **To bandaged-app:** one thing more for 3.1, before I test it (I stopped the test of 4ead3547e): the guide's one-sequence cross, Boaz said keep it. Merge the guide's commit 2fbf3cc51 (claude/role-bandaged-guide) into yours and in src/recipe.js KNOWN34 change 5: '444d5ff9' to '2f98c001'. Check page.mjs, link.mjs and `node tools/bandaged-5x5/app_cases.mjs`, send me the commit: one test, one push, app and guide together. Still: no push before infra's rolled.js commit is on main.
