@@ -2,7 +2,7 @@
 // The corners never change their places, so with the blue ones at the front left each corner's colour is known, and only the way it lies is open until it is tapped.
 // A value: 'blue.up': a corner or an end edge, its colour and where its flat side looks, for the barrel as it is held on the first page; 'blue': a long edge.
 import { Barrel, CORNERS, EDGES, PLACES, moved, words } from './barrel.js';
-import { check as legal, lies, ways } from './legal.js';
+import { check as legal, lies, look, ways } from './legal.js';
 import { LOOK } from './look.js';
 import { field } from './shape.js';
 
@@ -61,6 +61,10 @@ const entered = c => Object.fromEntries(PLACES.filter(p => c[p]).map(p => { cons
 export function check(c) { const r = legal(entered(c)); return { wrong: r.wrong, why: r.why }; }
 /** The barrel, held as for this page; only when all is there and fits. */
 export const barrelOf = (c, side) => legal(entered(c)).barrel?.copy().turn(HOLD[side]) || null;
+/** The other way round: a whole barrel as if it had been entered. */
+export function whole(barrel) {
+  for (const over of ['', 'flip']) for (const y of ['', 'y', 'y2', 'yi']) { const b = barrel.copy().turn(`${over} ${y}`); if (b.colour('UFL') !== 'blue' || b.colour('UFR') !== 'red') continue; return Object.fromEntries(PLACES.map(p => { const l = look(b, p); return [p, l.flat ? `${l.colour}.${l.flat}` : l.colour]; })); }
+}
 /** What is there so far, to be drawn, held for this page; grey where nothing is entered. */
 export function soFar(c, side) {
   const all = entered(c), entries = PLACES.map(p => {

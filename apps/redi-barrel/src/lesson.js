@@ -17,8 +17,8 @@ export const TELL = {
   alone: 'The number alone: clockwise, as you look straight at that corner.', other: 'With an i: the same corner, the other way.', below: 'A corner at the bottom turns clockwise too, as you look straight at it.',
   places: 'The numbers belong to the places. When you turn the whole barrel, other corners get them.', over: 'This is how you turn it over.', row: 'A row of moves: one after the other, from left to right.', button: 'The button Moves shows all moves with their numbers.',
   lies: 'This corner, highlighted in pink, lies flat: its flat side is part of the end of the barrel.', not: 'This corner, highlighted in pink, doesn\'t lie flat: its flat side looks to the front.', edge: 'This end edge, highlighted in pink, doesn\'t lie flat either.', bumps: 'A mixed barrel has bumps and gaps. That is normal.',
-  five: 'Each colour has five pieces: two corners, the long edge between them, and two end edges.', next: 'The blue end edge, highlighted in pink, is next to the blue corner, highlighted in cyan: clockwise, as you look at that end.', between: 'The blue long edge, highlighted in pink, is between the two blue corners, highlighted in cyan.',
-  launch: 'The launch position is the long place at the front left, highlighted in cyan.', from: 'From there four moves take an end edge up to the top left.', fits: 'Flat side to the left: this is the right one.',
+  five: 'Each colour has five pieces: two corners, the long edge between them, and two end edges.', next: 'The blue end edge, highlighted in pink, comes after the blue corner, highlighted in cyan, clockwise.', between: 'The blue long edge, highlighted in pink, is between the two blue corners, highlighted in cyan.',
+  launch: 'The launch position is the long place at the front left, highlighted in cyan.', from: 'From there four moves take an end edge up to the top left.', fits: 'Flat side to the left: this one fits.',
 };
 const pink = (...l) => l.map(at => ({ at, colour: 'orange' })), cyan = (...l) => l.map(at => ({ at, colour: 'cyan' })), turn = m => ({ move: m, say: SAY.move(m) });
 

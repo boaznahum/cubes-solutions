@@ -30,7 +30,7 @@ const UI = {
   'Does your barrel look like this?': 'החבית שלכם נראית כך?', 'Turn the whole barrel until you see it from the same side.': 'סובבו את כל החבית עד שתראו אותה מאותו צד.', 'No, go one turn back': 'לא, סיבוב אחד אחורה', 'Yes, go on from here': 'כן, להמשיך מכאן', 'You know which turn went wrong? Undo it on your barrel, then compare again.': 'אתם יודעים איזה סיבוב השתבש? בטלו אותו בחבית, והשוו שוב.', 'Nothing fits: enter it again': 'שום דבר לא מתאים: להזין מחדש',
   // the guiding
   'Beginner': 'מתחילים', 'Advanced': 'מתקדמים', 'Pause': 'עצירה', 'Go on': 'להמשיך', 'Repeat': 'שוב', 'Next': 'הבא', 'Turn the voice off': 'לכבות את הקול', 'Turn the voice on': 'להפעיל את הקול', 'Turn the sound off': 'לכבות את הצליל', 'Turn the sound on': 'להפעיל את הצליל',
-  'The corners of the first end': 'הפינות של הקצה הראשון', 'The end edges of the first end': 'צלעות הקצה של הקצה הראשון', 'The corners of the last end': 'הפינות של הקצה האחרון', 'The long edges': 'הצלעות הארוכות', 'The last end': 'הקצה האחרון',
+  'The corners of the first end': 'הפינות של הקצה הראשון', 'End edges of the first end': 'צלעות הקצה של הקצה הראשון', 'The corners of the last end': 'הפינות של הקצה האחרון', 'The long edges': 'הצלעות הארוכות', 'The last end': 'הקצה האחרון',
   'first end, corners': 'קצה ראשון, פינות', 'first end, edges': 'קצה ראשון, צלעות', 'last end, corners': 'קצה אחרון, פינות', 'long edges': 'צלעות ארוכות', 'last end': 'קצה אחרון',
   'The place to fill': 'המקום למלא', 'Hold its corners in front': 'הפינות שלה מקדימה', 'Three are wrong': 'שלוש לא נכונות',
   'Your barrel': 'החבית שלכם', 'The barrel you chose': 'החבית שבחרתם', 'The scrambled barrel': 'החבית המעורבבת', 'Solved!': 'פתורה!', 'No answer': 'אין תשובה',
@@ -38,6 +38,7 @@ const UI = {
   'The barrels could not be loaded. Check your connection and try again.': 'אי אפשר לטעון את החביות. בדקו את החיבור ונסו שוב.',
   // at the pictures of the list "Moves"
   'the left to the front': 'שמאל עובר קדימה', 'halfway round': 'חצי סיבוב', 'turn it over': 'הופכים',
+  'The guide has changed. This page may not follow it yet.': 'המדריך השתנה. ייתכן שהדף הזה עוד לא מתאים לו.', 'The guide could not be read. Check your connection and open the page again.': 'אי אפשר לקרוא את המדריך. בדקו את החיבור ופתחו את הדף שוב.',
   // for a screen reader
   'The scrambled barrel, the back and the bottom next to it': 'החבית המעורבבת, והצד האחורי והתחתון לידה', 'Your barrel from the front, the back and the bottom next to it': 'החבית שלכם מקדימה, והצד האחורי והתחתון לידה', 'How to go': 'איך ללמוד', 'How your barrel should look, from the front, the back and the bottom next to it': 'כך החבית שלכם צריכה להיראות מקדימה, והצד האחורי והתחתון לידה', 'Your barrel now, from the front': 'החבית שלכם עכשיו, מקדימה',
   // on the picture

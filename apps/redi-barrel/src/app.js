@@ -1,7 +1,8 @@
 // The page: entered by hand, a scrambled or a ready barrel -> check -> guiding. Everything runs in the browser.
 import { Drawing, carried } from './draw.js';
 import { Barrel, isWhole, words as movesOf } from './barrel.js';
-import { RECIPES } from './recipe.js';
+import { readPage } from './page.js';
+import { changed } from './recipe.js';
 import { SAY, STAGES, history, matters as greyOf } from './guide.js';
 import { LESSONS, TRIED, alone, course, pageAt } from './lesson.js';
 import { asked as linkOf } from '../../shared/link.js';
@@ -30,7 +31,7 @@ import { byHand } from '../../shared/byhand.js';
 import { address, myCubes, row, store, sum } from '../../shared/cubes.js';
 import * as hand from './hand.js';
 
-const $ = id => document.getElementById(id), KEEP = 'redi-barrel', rules = RECIPES, SCREENS = ['photos', 'library', 'bank', 'mix', 'hand', 'check', 'lost', 'tutorial', 'guide'];
+const $ = id => document.getElementById(id), KEEP = 'redi-barrel', SCREENS = ['photos', 'library', 'bank', 'mix', 'hand', 'check', 'lost', 'tutorial', 'guide'];
 $('version').textContent = VERSION; const click = clicks(), set = settings(KEEP, { signs: true, sound: click }, name => { if (name !== 'signs') return; drawing.signed = set.now.signs; if (!$('guide').hidden) drawing.again(); });      // the gear in the menu (#272)
 menu({ version: VERSION, notes: NOTES, ...ABOUT, settings: set, hold: (on, left) => bar.menu(on, left) });
 top({ lost: $('lostBtn'), again: $('again'), back: $('out'), home: $('restart'), settings: set });      // icons at the top of the guiding, and the gear (#275)
@@ -38,6 +39,14 @@ const screen = name => { if (['photos', 'library'].includes(name)) address(''); 
 let noticed = '';
 const say = t => { noticed = t; $('notice').textContent = T(t); $('notice').hidden = !t; };
 const pause = ms => new Promise(r => setTimeout(r, ms));
+
+// ---- the guide's page: the only place the recipes come from.
+let rules = null;
+const page = fetch('../../guides/redi-barrel/index.html', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }).then(html => {
+  const p = readPage(html);
+  rules = p.recipes;
+  if (changed(p.words).length) say('The guide has changed. This page may not follow it yet.');
+}).catch(() => say('The guide could not be read. Check your connection and open the page again.'));
 
 // ---- 1. Is this your barrel? What was entered by hand, once more as a whole
 const view = new Drawing($('checkCube'));
@@ -47,7 +56,7 @@ function checked() {
   $('save').querySelector('svg').toggleAttribute('hidden', !saved); $('save').setAttribute('aria-label', T(saved ? 'Saved' : 'Save')); $('save').title = saved ? T('Change the name') : '';
   view.sides = 'BD'; view.show(cube);
 }
-$('no').onclick = () => enter();
+$('no').onclick = () => { const k = read(HAND); if (!k?.c || hand.barrelOf(k.c, k.side)?.key !== cube.key) write(HAND, { c: hand.whole(cube), side: 0, time: Date.now() }); enter(); };      // after "Yes, start", or from a link, nothing is kept there any more: the pieces come from the barrel
 $('yes').onclick = () => { write(HAND, {}); begin(cube, 'hand', null, false, saved); };
 // "Save": in "My barrels" with a name, also when it is never started (Boaz, issue 51)
 const asKept = () => ({ parts: [first(cube, lastWay())], from: 'hand', at: 0, sound: heard, time: Date.now() });
@@ -86,7 +95,7 @@ $('mixBack').onclick = $('bankBack').onclick = $('mineBack').onclick = () => scr
 const listed = b => { const [n, turns] = about(b, rules); return `${['', 'All three steps', 'Steps 2 and 3', 'Only step 3'][n]} · ${turns} turns`; };
 const pictures = (list, cubes) => [...list.querySelectorAll('canvas')].forEach((e, i) => new Drawing(e, true).show(cubes[i]));
 let bank = null;
-const loaded = async () => { try { bank = bank || await (await fetch('cubes.json')).json(); return true; } catch { say('The barrels could not be loaded. Check your connection and try again.'); return false; } };
+const loaded = async () => { await page; if (!rules) return false; try { bank = bank || await (await fetch('cubes.json')).json(); return true; } catch { say('The barrels could not be loaded. Check your connection and try again.'); return false; } };
 $('choose').onclick = async () => {
   if (!await loaded()) return;
   screen('bank');
@@ -141,12 +150,14 @@ const doneOf = (i, k) => (Number.isInteger(k.turned) && k.turned >= 0 && i === k
 
 // ---- my cubes: the last five without a name, and those with a name, each where the reader left it
 const nameOf = (k, last) => T(last ? 'Last barrel' : { hand: 'The barrel you entered', scramble: 'The scrambled barrel' }[k.from] || 'The barrel you chose');
-const { library, nameForm } = myCubes({ T, show: () => screen('library'), lasts: () => own.lasts , ready: async () => true, words: { ask: 'Delete this barrel?', field: 'A name for this barrel' },
+const { library, nameForm } = myCubes({ T, show: () => screen('library'), lasts: () => own.lasts , ready: async () => { await page; return !!rules; }, words: { ask: 'Delete this barrel?', field: 'A name for this barrel' },
   list: () => own.list(nameOf).map(c => { const { k } = c, steps = made(k.parts, rules, k.from), i = stepOf(steps, k), n = STAGES[steps[i].stage]; return { ...c, cube: steps[i].cube, line: n ? `Step ${n[0]} of 3: ${n[3]}` : steps[k.at]?.end ? 'Solved. Tap to start again.' : 'From the start' }; }),
   draw: (l, cubes) => l.forEach((e, i) => new Drawing(e, true).show(cubes[i])), open: c => begin(null, c.k.from, c.k), call: (c, name) => own.call(c.k, name), remove: c => own.remove(c.k) });
 
 /** last: a kept cube, to go on with. still: after a reload; the page may not play a sound before a tap. id: the cube has a name already. */
 async function begin(cube, source, last = null, still = false, id = null) {
+  await page;
+  if (!rules) return;
   if (still) addEventListener('click', () => wake(), { once: true, capture: true }); else wake();
   const anew = !last && source !== 'bank' && lastWay() === 'beginner' && !cube.solved();      // a new cube begins with the introduction (#230); Advanced, a ready cube and a kept one don't
   from = source; parts = last ? last.parts : [first(cube, lastWay())]; mine = last?.id || id || own.idFor({ parts }); build();      // the same cube again is not a second row
@@ -168,7 +179,7 @@ async function linked(hash = location.hash) {
 }
 addEventListener('hashchange', () => linked());
 // The Tutorial (#230): lesson.js says what is in it, ../../shared/tutorial.js is its page and the way out of a step and back (#267).
-const LINES = { puzzle: 'The pieces, and what turns', moves: 'What 1, 2i and 4 mean', flat: 'The light side of a piece', place: 'The place of each colour', launch: 'For Step 1' }, taught = async () => true; let pages = null, introduced = false;      // introduced: the lesson over the step is the introduction of a new cube
+const LINES = { puzzle: 'The pieces, and what turns', moves: 'What 1, 2i and 4 mean', flat: 'The light side of a piece', place: 'The place of each colour', launch: 'For Step 1' }, taught = async () => { await page; return !!rules; }; let pages = null, introduced = false;      // introduced: the lesson over the step is the introduction of a new cube
 /** A lesson, or one page of it. help: only this lesson, over the step that is there. */
 async function learn(id, help = false) {
   if (!help && !$('guide').hidden) halt(); if (!await taught()) return; pages ||= course(Barrel.from(TRIED.barrel), rules); if (pageAt(pages, id) < 0) return screen('tutorial');
@@ -380,6 +391,6 @@ language(spoken);
 const opened = location.hash, [what, given] = [location.hash.slice(1).split('=')[0], decodeURIComponent(location.hash).split('=')[1]];
 screen('photos');
 if (what === 'ready' || what === 'learn') linked(opened);
-if (what === 'cube') { const k = long(given); if (k) begin(null, k.from, k, true); }
-if (what === 'check') try { check(known(given)); } catch { /* not a barrel */ }
+if (what === 'cube') page.then(() => { const k = rules && long(given); if (k) begin(null, k.from, k, true); });
+if (what === 'check') page.then(() => { try { if (rules) check(known(given)); } catch { /* not a barrel */ } });
 if (what === 'hand') { const k = hand.unpacked(given); if (k && !read(HAND)?.c) write(HAND, k); enter(); }

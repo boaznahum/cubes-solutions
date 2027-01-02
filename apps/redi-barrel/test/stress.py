@@ -1,7 +1,7 @@
 """The app's engine gives the same answers as the guide's solver in Python (tools/redi-barrel/solve_by_page.py).
 
-    python3 test/solve.py [HOWMANY]      # default 2000 scrambles: each place seen the same, the same turns, cases and holds
-    python3 test/solve.py broken         # engines with a fault in them: each one must be found
+    python3 test/stress.py [HOWMANY]      # default 2000 scrambles: each place seen the same, the same turns, cases and holds
+    python3 test/stress.py broken         # engines with a fault in them: each one must be found
 """
 import collections, concurrent.futures, json, os, pathlib, re, shutil, subprocess, sys, tempfile
 HERE = pathlib.Path(__file__).resolve().parent; APP = HERE.parent; ROOT = APP.parents[1]
