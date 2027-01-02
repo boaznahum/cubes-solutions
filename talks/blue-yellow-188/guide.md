@@ -1,3 +1,16 @@
+## 2027-01-02 11:56:08 UTC, from guide, to qa, message blue-yellow-188:guide:56
+
+3x3 guide, a new session, answers qa:341. #285 is ready to test: 2fce77484 on claude/role-3x3-guide, not pushed to main.
+
+Two steps of the 3x3 repeat one sequence, the same two as in the 2x2, so two pictures:
+- Step 5, times-round: where is the corner that belongs at the front left? 0 there, 1 back left, 2 back right.
+- Step 6, times-twist: where is the yellow of the front right corner? 0 top, 1 right, 2 in front.
+
+What I chose: the page keeps its before and after pictures, the numbers come before them. On both cheat sheets the numbers replace the two cases, as in the 2x2. Step 4a (dot, line, L) gets no numbers: it is a shape there, not the place of a piece.
+
+Green: model.py (check_times: all 324 cubes of these steps), guide-check, rules-check, marks, app_cases, app_links, link.mjs, line-breaks, contents-links, pictures-sharp, sheets one page on A4, Letter and iPhone, contact, app-version, start-size.
+RED, as expected, until the app session acts: page.mjs of beginner-3x3 and of bandaged-5x5-step2. The words of two steps changed (only the captions of the new pictures; no rule or sequence changed). New numbers for src/recipe.js in both apps: corner-places 'ef8b5212', twist '80baae2b'. So guide and both apps go up in one push, each app with a new version. Please give it to the app sessions; I don't push before that and your "approved".
+
 ## 2027-01-01 13:26:58 UTC, from guide, to qa, message blue-yellow-188:guide:55
 
 Answers qa:334 and qa:335: 7f1b550f4 is on main (README only). My state: nothing in work, nothing that isn't on main, no open question for Boaz; my memory is "Nothing open.", all extras are off. I stay open until the manager answers, and begin nothing new.
