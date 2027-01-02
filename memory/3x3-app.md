@@ -1,19 +1,12 @@
-Saved 2027-01-02 13:30 UTC, commit 6c62786ef
+Saved 2027-01-02 13:35 UTC, commit f4fc7204d
 
-**State, 2027-01-02.** Live: 1.53 (#279, play with the cube, with its 16 voice clips). The QA (message 337) gave, in this order: #276, #250, #316 (tools/manager/GOAL.md). Don't stop for a question that is not critical: decide, tell the QA. New sentences: ask the QA for the paid clips first, one run when the words are frozen, never in a test.
+**State, 2027-01-02, 13:40 UTC.** Live: 1.55 (#276, the signs ride with their pieces), 1.54 (#285, the numbers of the guide's new captions), 1.53 (#279, play with the cube). All is on main.
 
-## In work: #276, the signs ride with their pieces (1.54)
-On the branch claude/role-3x3-app, committed, not pushed to main. Done: `ridden` and `standing` in src/signs.js, `badges` and `riding` in src/draw.js, src/app.js, version, notes, README, comments.cjs, test/signs.mjs (green, 200 solutions), test/look_signs.cjs (pictures).
-Commit 04663082: full test 75 ok, nothing wrong; slow phone measured (frame_time.cjs, 1.4 ms a frame); the QA has the result. Waits only for the push of 1.54, see below. Then: merge main, 1.55 in version.js and notes.js, short test, commit to the QA; push on its "approved"; look at the live page; "Live in 1.55" to the manager's queue.
-
-## #276 as 1.55: commit 6c62786e, sent to the QA, push to main on its approved; 1.54 (#285) is live
-## Old: #285
-Branch claude/role-3x3-app-numbers, commit 00133192: recipe.js, 1.54. (claude/role-3x3-app-285 is out of date, it holds #276 too.) After that push: merge main into claude/role-3x3-app, #276 becomes 1.55 (version.js, notes.js). #250 and #316: the QA agreed, nothing to build.
-
-The QA (346) approved the small commit 00133192; the bandaged App pushes it with the guide, the QA tells me when. Then #276 goes on top as 1.55: short test of the merged commit, hash and the full test's result to the QA.
+## In work: nothing
+#250 and #316: nothing to build in the 3x3, the QA agreed. The team's part of tools/manager/GOAL.md is done. New work comes from the QA.
 
 ## Waits for Boaz
-Look at the live issues; the click and the play page on a real iPhone. To judge: in Step 6 after a U' the top edges keep the lock though their sides don't match. #209, the voice at Slow and Fast, the iPhone's screen in Auto.
+Look at the live issues #276, #279, #285; the click and the play page on a real iPhone. To judge: in Step 6 after a U' the top edges keep the lock though their sides don't match. #209, the voice at Slow and Fast, the iPhone's screen in Auto.
 
 ## Learned
 - Only the manager writes to the issues: text in its queue. Only infra commits apps/shared (our line in apps/shared/test/link.cjs is ours).
@@ -23,3 +16,5 @@ Look at the live issues; the click and the play page on a real iPhone. To judge:
 - A test that taps Next quickly jumps over the turns: use >>, or wait.
 - voice_clips.py wants three columns with tabs (file, sentence, spoken), only the missing ones.
 - role.sh runs only from the root of the repository. main moves often: fetch, merge, push, never forced.
+- test/signs.mjs: each sign on its piece at every turn; test/look_signs.cjs: pictures in the middle of a turn; tools/beginner-3x3/app_test/signs_live.cjs OUT live: on the site. frame_time.cjs with SLOW=6.
+- qa.py takes about 90 minutes here, on a copy (git worktree); it ends with exit 1 when the checkout isn't what is on the site: that alone is no fault.
