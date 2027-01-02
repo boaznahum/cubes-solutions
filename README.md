@@ -12,7 +12,7 @@ Everything for the website lives in `guides/`, so other things can sit next to i
 | Puzzle | Folder | Page |
 | --- | --- | --- |
 | 2x2 Cube: Beginner's Method | [`guides/2x2/`](guides/2x2/) | [page](https://boaznahum.github.io/cubes-solutions/guides/2x2/) |
-| 2x2x3 Tower Cube: Beginner's Method | [`guides/2x2x3/`](guides/2x2x3/) | [page](https://boaznahum.github.io/cubes-solutions/guides/2x2x3/) (in progress) |
+| 2x2x3 Tower Cube: Beginner's Method | [`guides/2x2x3/`](guides/2x2x3/) | [page](https://boaznahum.github.io/cubes-solutions/guides/2x2x3/) |
 | 3x3 Cube: Beginner's Method (Layer by Layer) | [`guides/beginner-3x3/`](guides/beginner-3x3/) | [page](https://boaznahum.github.io/cubes-solutions/guides/beginner-3x3/) |
 | 3x3 Octahedron | [`guides/3x3-octahedron/`](guides/3x3-octahedron/) | [page](https://boaznahum.github.io/cubes-solutions/guides/3x3-octahedron/) |
 | Bandaged 5x5 | [`guides/bandaged-5x5/`](guides/bandaged-5x5/) | [page](https://boaznahum.github.io/cubes-solutions/guides/bandaged-5x5/) |

@@ -71,7 +71,7 @@ button, :where(#ways) label { font: inherit; border: 1px solid var(--line); back
 .naming { display: flex; flex-wrap: wrap; gap: .5rem; width: 100%; } .naming input { font: inherit; font-size: max(1rem, 16px); flex: 1 1 100%; min-width: 0; min-height: 48px; padding: .5rem .8rem; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--fg); } .naming button { flex: 1; }
 .top { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: .8rem; padding: .4rem 0; background: var(--bg); } .top button { flex: none; min-height: 44px; padding: .4rem 1rem; } .top h2 { margin: 0; min-width: 0; }      /* Back above a long list, and it stays there while the list moves (issue 204) */
 #library h2, #bank h2, #mix h2, #lost h2 { border: 0; margin: .3rem 0; padding: 0; } #mix p, #lost p { margin: .3rem 0; }
-#mixMoves { direction: ltr; font-size: 1.5rem; font-weight: 700; display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0 1rem; } #mix .cube { max-width: min(100%, 36svh); }
+#mixMoves { direction: ltr; font-size: 1.5rem; font-weight: 700; display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0 1rem; } #mix .cube { max-width: min(100%, 36svh); } @media (max-height: 620px) { #mix .cube { max-width: min(100%, calc((100svh - 23.8rem) / 1.14)); } } @media (max-width: 350px) { #mix .cube { max-width: min(100%, calc((100svh - 26.5rem) / 1.14)); } }
 /* guiding: everything on one screen, the cube takes the room that is left */
 .guiding .crumb { margin: 0; } .guiding .cube { max-width: min(100%, 46svh); }
 #head { display: flex; gap: .5rem; } #head .ways { flex: 1; } #sound, #lang2 { flex: none; width: 48px; min-height: 44px; padding: 0; display: grid; place-items: center; }
@@ -104,6 +104,7 @@ h2 .now { color: var(--accent); } h2 .seq { opacity: .4; }
 /* a phone on its side: the cube on the left, the rest on the right */
 :is(#lost, #corners) h2 { border: 0; margin: 0; padding: 0; font-size: 1.15rem; line-height: 1.3; } #lost .row button { padding: .35rem .5rem; line-height: 1.2; }      /* with Back (#231) the buttons are still on the screen */
 @media (max-height: 480px) and (min-width: 560px) {
+  #mix:not([hidden]) { display: grid; grid-template-columns: 1fr auto; column-gap: 1.5rem; align-content: start; } #mix > * { grid-column: 1; } #mix p, #mix h2 { margin: .1rem 0; line-height: 1.3; } #mix #mixMoves { font-size: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); } #mix .row { margin: .3rem 0 0; } #mix .cube { grid-column: 2; grid-row: 1 / 6; align-self: center; width: calc((100svh - 6.5rem) / 1.14); max-width: 36vw; }
   main.guiding { max-width: 900px; }
   /* before the guiding (#263): the two texts side by side, the ways in one row, the photos in one row */
   main:has(> :is(#photos, #check, #which, #corners, #lost):not([hidden])) { max-width: 900px; } main:has(> #photos:not([hidden])) #name { font-size: 1.3rem; margin: .2rem 0 .3rem; } main:has(> #corners:not([hidden])) #name { display: none; }
