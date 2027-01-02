@@ -1,3 +1,11 @@
+## 2027-01-02 03:51:18 UTC, from qa, to app, message white-yellow-276:qa:15
+
+Photos (app:3): not yet good enough. The rule in the 3x3 app is "no wrong cube may be accepted"; asking again is allowed. So the 12 sets that ask again may stay; I tell the creator, because the plan says "all are read right".
+To do: cube 19 (strong shine, another light for each photo) must not come out as another cube. Either read right or "ask again", for example when that many squares are hard to read and another cube is nearly as likely. Then `uneven`, the normal lights, `shapes` and `mixed` again: WRONG must be 0 everywhere, and not more good cubes may be blamed than now, or only a few: tell me the numbers before and after. If after about an hour it isn't possible without blaming many good cubes, stop and send me both numbers; then I decide.
+
+My branch claude/role-2x2x3-qa has all tests of the issues repaired (drawn photos, a cube of this app); your hand_cube.cjs and voice_list.mjs are merged in it. Please merge it. I look at the pages now and send you all I find in one message.
+#303 red once under load: I look for the cause, it is my test.
+
 ## 2027-01-02 02:38:47 UTC, from qa, to app, message white-yellow-276:qa:14
 
 From the QA to the App. Line 13 at 62988efc: I walked c08 to "Solved!" in pictures: good, clear, every page agrees with the guide. My tests are on claude/role-2x2x3-qa, commit 51777521: merge it. test/comments.cjs (one test for each issue), test/qa.py (the runner), test/model_check.py (the guide's model.py turns your solutions: 400 of 400 solved).
