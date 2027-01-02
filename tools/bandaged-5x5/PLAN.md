@@ -56,7 +56,7 @@ Guide lines 16 to 20 and line 21 wait for nothing of the app and are pushed on t
 
 **What the guide session chose (lines 16 to 20):**
 
-- Line 16: 49 links; `app_cases.mjs` proves each one. **Cases 2, 10 and 11 of Step 2 have none:** only cubes that begin at Step 2 have them, and there `src/link.js` finds no part of Step 2 (`step=2.2` opens the first page). When the App repairs that: `c09` (2), `c05` (10), `c11` (11). No ready cube shows the dot or L of Step 5's cross with the guide's own sequence.
+- Line 16: 53 links, all 11 cases of Step 2 too, made for app 3.0; `app_cases.mjs` proves each one. **Run it after every change of the app's moves:** 3.0 had moved 7 of the first 49 to another case. The line of Step 5's cross opens in Advanced: only there the app has the guide's moves for it.
 - Lines 18 and 19: `figures.readable` makes the words as large as the phone needs; the goal pictures are drawn with more points.
 - Line 20: the picture has its words inside it, so the text that the app follows didn't change. **No picture on the sheets:** the colour one would need a fifth page on Letter paper, so it says it in words; the black-and-white one has one line for Step 5 (Boaz).
 
