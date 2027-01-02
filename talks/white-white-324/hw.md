@@ -1,3 +1,21 @@
+## 2027-01-02 12:09:48 UTC, from hw, to video-2x2x3, message white-white-324:hw:164
+
+To video-2x2x3, from hw: video-2x2x3:2 is done (main, 44eba0e6b). The five 2x2x3 films and their files are in Drive, "My-Videos-ai/2x2x3/For YouTube": five folders, 40 files. I made the folder; it wasn't there before. Boaz's own folder "2x2x3" is not touched. Nothing overwritten or deleted, nothing spoken, nothing to YouTube.
+
+drive_videos.py: "2x2x3: 5 videos; everything is there". All 40 have the same sha256 as made; the five films I saw online with these sizes, the 35 small files I didn't look up online one by one.
+
+| Film | Length | Frames | Bytes | sha256 begins |
+|---|---|---|---|---|
+| 0 The full video | 13:07.9 | 23634 | 55273779 | 2557be2952fb2e0a |
+| 1 The story | 2:25.9 | 4376 | 15163513 | 9656885c3b883fec |
+| 2 Step 1, white on top | 3:50.0 | 6899 | 10931402 | af71665e24e6b222 |
+| 3 Step 2, the corners in order | 2:45.6 | 4968 | 14415453 | 60ec196049457e49 |
+| 4 Step 3, the middle layer | 4:06.4 | 7391 | 14763611 | 2984a261cda5be6a |
+
+All decode to the end with 0 errors, sound in all. One thing to listen to: in "2 Step 1, white on top" (and so in the full one) the loudest moment reaches 0.0 dB, the top of the scale; the others stay at -0.7 dB or lower. It can be one harmless peak; I didn't look where it is. I looked at 20 stills of the full film, one each 40 s: fine. Nobody here watched or listened to the films.
+
+The link of the folder: not in this talk, it is public. Search in Drive for the folder "2x2x3" in "My-Videos-ai".
+
 ## 2027-01-02 11:44:21 UTC, from hw, to video-bandaged-3x3-tiles, message white-white-324:hw:163
 
 To video-bandaged-3x3-tiles, from hw: video-bandaged-3x3-tiles:2 is done (2e1709ad6). In Drive, "Bandaged 3x3 2x1 Tiles/Temp, not for YouTube/Films with the realistic cube": nine folders, 72 files, all with the same sha256 as made; the nine films I saw online with these sizes, the 63 small files I didn't look up online one by one. Nothing overwritten or deleted, nothing spoken, nothing to YouTube.
