@@ -17,17 +17,17 @@ export const hidden = id => SPIN[id].some(v => v < 0);
 export const middle = (id, up = 0, float = false) => PLACE[id].map((v, i) => v + SPIN[id][i] * (.5 + up + (float ? FAR[id[0]] : 0)));
 
 const VERTEX = `#version 300 es
-in vec3 at, normal; uniform mat3 turn, spin; uniform vec3 place; uniform float grow; uniform vec4 view; out vec3 N, P, L;
-void main() { vec3 p = turn * (place + spin * (at + normal * grow)); N = turn * spin * normal; P = p; L = at;
+in vec3 at, normal; uniform mat3 turn, spin; uniform vec3 place; uniform float grow; uniform vec4 view; out vec3 N, P, L, O;
+void main() { vec3 p = turn * (place + spin * (at + normal * grow)); N = turn * spin * normal; P = p; L = at; O = normal;
   gl_Position = vec4((p.x - p.z) * ${C30} * view.x + view.z, (p.y - (p.x + p.z) * .5) * view.y + view.w, -(p.x + p.y + p.z) * .03, 1.); }`;
 const PIXEL = `#version 300 es
-precision highp float; in vec3 N, P, L; uniform mat3 sides; uniform vec4 colour; uniform float kind; out vec4 result;
+precision highp float; in vec3 N, P, L, O; uniform mat3 sides; uniform vec4 colour; uniform float kind; out vec4 result;
 const vec3 LAMP[3] = vec3[3](vec3(-2., 12., -2.), vec3(-3., 2., 12.), vec3(12., 2., -3.));
 void main() {
   if (kind > 1.5) { result = vec4(pow(colour.rgb, vec3(1. / 2.2)) * colour.a, colour.a); return; }
-  vec3 base = colour.rgb, a = abs(L), s = colour.rgb; vec2 q; float top;             // which side of the piece this is, and where on it
-  if (L.x > max(a.y, a.z)) { s = sides[0]; q = a.yz; top = L.x; } else if (L.y > max(a.x, a.z)) { s = sides[1]; q = a.xz; top = L.y; } else if (L.z > max(a.x, a.y)) { s = sides[2]; q = a.xy; top = L.z; } else { q = vec2(9.); top = 0.; }
-  float h = .5 - ${STICKER.inset}, r = ${STICKER.round}, d = length(max(q - (h - r), 0.)) - r, w = max(fwidth(d), 1e-4), on = kind > .5 ? clamp(.5 - d / w, 0., 1.) : 0.;
+  vec3 base = colour.rgb, a = abs(L), o = abs(O), s = colour.rgb; vec2 q;             // which side of the piece this is, and where on it
+  if (O.x > max(o.y, o.z)) { s = sides[0]; q = a.yz; } else if (O.y > max(o.x, o.z)) { s = sides[1]; q = a.xz; } else if (O.z > max(o.x, o.y)) { s = sides[2]; q = a.xy; } else q = vec2(9.);
+  float h = .5 - ${STICKER.inset}, r = ${STICKER.round}, d = length(max(q - (h - r), 0.)) - r, w = clamp(fwidth(d), 1e-4, .05), on = kind > .5 ? clamp(.5 - d / w, 0., 1.) : 0.;
   base = mix(base, s, on); float dark = mix(1., .72, on * smoothstep(-.03, 0., d));      // the sticker, a little darker at its edge
   vec3 n = normalize(N), eye = normalize(vec3(1.)), back = reflect(-eye, n), light = vec3(.9, .93, 1.) * .34, shine = vec3(0.);
   float edge = .055 + .5 * pow(1. - max(dot(n, eye), 0.), 5.);

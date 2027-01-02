@@ -95,7 +95,7 @@ export class Drawing extends Moving {
     const grey = {};
     if (this.matters) for (const p of PLACES) { const name = cube.piece(p); for (const id of squares(p)) grey[id] = !this.matters(name, cube.colours[id], id); }
     const shown = id => (grey[id] || this.stays?.(id) ? 'grey' : cube.colours[id]);      // stays(square): it doesn't go with the move (the list of moves)
-    const M = marks.filter(m => m.colour !== 'cyan' || !marks.some(o => o.colour === 'orange' && o.at && o.at === m.at)).sort((a, b) => (a.colour === 'orange') - (b.colour === 'orange')).map(m => ({ ...m, ids: m.ids || squares(m.at) }));      // the orange one on top
+    const M = marks.filter(m => m.colour !== 'cyan' || !marks.some(o => o.colour === 'orange' && (o.at && o.at === m.at || o.ids && o.ids.join() === m.ids?.join()))).sort((a, b) => (a.colour === 'orange') - (b.colour === 'orange')).map(m => ({ ...m, ids: m.ids || squares(m.at) }));      // the orange one on top
     return { shown, M };
   }
 

@@ -1,52 +1,52 @@
 [
  {
   "id": "c01",
-  "name": "Turn the last corners",
-  "colours": "GGGGWWWWORBBOYOOYRRRYYBB"
+  "name": "Two middle pieces, side by side",
+  "colours": "GGOOOOYYYYBBRRRRRRBGGGOOBGBBWWWW"
  },
  {
   "id": "c02",
-  "name": "Turn all four corners",
-  "colours": "YYGGWWWWORBBGYOOYGRRORBB"
+  "name": "Two middle pieces, across",
+  "colours": "OOORGGYYYYRRROBBGGBGRRBBGBOOWWWW"
  },
  {
   "id": "c03",
-  "name": "Three corners go round, once",
-  "colours": "YOGGWWWWBYBBYYOORBRRGORG"
+  "name": "One middle piece fits",
+  "colours": "OOGBRRYYYYRRBGOOGGORBBBBORGGWWWW"
  },
  {
   "id": "c04",
-  "name": "Three corners go round, twice",
-  "colours": "RRGGWWWWGBBBYYOOYYRRBGOO"
+  "name": "No middle piece fits",
+  "colours": "RRBBGGYYYYOOGGBBBBRRRRGGOOOOWWWW"
  },
  {
   "id": "c05",
-  "name": "Parity: two swapped corners, side by side",
-  "colours": "BGBBWWWWRYGGYBRRGOOORYYO"
+  "name": "One pair",
+  "colours": "OOBGGBYYYYRRBGRRGGOOOGBBRRBOWWWW"
  },
  {
   "id": "c06",
-  "name": "Parity: two swapped corners, across",
-  "colours": "ORRRWWWWYYOOGRGGOGBBYYBB"
+  "name": "No pair",
+  "colours": "OOORBGYYYYRRROGBGGBGROBBGBORWWWW"
  },
  {
   "id": "c07",
-  "name": "Three corners fit already",
-  "colours": "GRBGOOWOGBYBYROGWWWYBRYR"
+  "name": "Two whites on top",
+  "colours": "RBOORGYYWWGGRRGBORBBOORBGGOBWYYW"
  },
  {
   "id": "c08",
   "name": "A whole cube",
-  "colours": "GYWGRGOORYBOBYYWOWWBRRGB"
+  "colours": "OOROGBWYYWOBORRGGGBGOBRBGBRRWWYY"
  },
  {
   "id": "c09",
   "name": "A hard cube",
-  "colours": "RROWWRRWYYBYWOBOOBGGGYGB"
+  "colours": "GOBBRBWYYWRGGGBOGBROOORRROGBWYYW"
  },
  {
   "id": "c10",
   "name": "The hardest cube",
-  "colours": "WBYOBGWRORYYWWBOGROBRGGY"
+  "colours": "OROROBWWYWOBROGBGBBGORRGGBRGYYWY"
  }
 ]

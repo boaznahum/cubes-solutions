@@ -1,21 +1,23 @@
-// The small signs on the corners of the last layer, Steps 2 and 3 (#266): a tick: in its place (Step 2), yellow on top (Step 3); a cross: not yet; a lock: the corner at the front right that stays in Step 2 (Beginner).
-// Each goes with its corner while the cube turns (#276). What it says changes only when all moves of a case are made. The picture of a sign is ../../shared/signs.js. Without a page: the tests use it too.
-import { PLACES, SPIN, carry, square, squares } from './cube.js';
-const TOP = ['UFL', 'UFR', 'UBR', 'UBL'], PLACE_OF = Object.fromEntries(PLACES.flatMap(p => squares(p).map(id => [id, p])));
-/** Is this corner of the top in its place: the same two colours as the corner below it? */
-export const home = (c, at) => c.piece(at).replace('Y', '') === c.piece('D' + at.slice(1)).replace('W', '');
+// The small signs (#266): a lock on each corner of the first layer, which is finished, while the last layer is put in order (Step 2); in Step 3, when the corners are right, a tick on a middle piece that fits and a cross on one that doesn't yet.
+// Each goes with its piece while the cube turns (#276). What it says changes only when all moves of a case are made. The picture of a sign is ../../shared/signs.js. Without a page: the tests use it too.
+import { MIDDLES, PLACES, SPIN, carry, square, squares } from './cube.js';
+const PLACE_OF = Object.fromEntries(PLACES.flatMap(p => squares(p).map(id => [id, p]))), RINGS = ['FR', 'BR', 'BL', 'FL'];
+/** Is the last layer right above the first one: on each side the same colour on top and at the bottom? */
+export const matched = c => RINGS.every(at => [...at].every(f => c.see('U' + at, f) === c.see('D' + at, f)));
+/** Does this middle piece fit: both its colours are those of the corners above and below it? (the corners are matched) */
+export const fits = (c, at) => [...at].every(f => c.see(at, f) === c.see('D' + at, f));
 export const hidden = id => SPIN[id].some(v => v < 0);
-/** [{id: the square it stands on, kind}] for the cube of this page while nothing of its case is turned, or when all of it is. safe: the corner with the lock. */
-function signs(s, cube, safe) {
-  if (!['places', 'twist'].includes(s.stage) || s.done || s.lesson || TOP.some(at => !cube.piece(at).includes('Y'))) return [];
-  return TOP.map(at => ({ id: square(at, 'U'), kind: s.stage === 'twist' ? (cube.see(at, 'U') === 'Y' ? 'yes' : 'no') : !home(cube, at) ? 'no' : cube.piece(at) === safe ? 'safe' : 'yes' }));
+/** The square of a piece that its sign stands on: one that is seen, if it has one; else on the left. */
+const seat = at => squares(at).find(id => !hidden(id) && id[0] !== 'U') || square(at, 'L');
+/** [{id: the square it stands on, kind}] for the cube of this page while nothing of its case is turned, or when all of it is. */
+function signs(s, cube) {
+  if (s.done || s.lesson) return [];
+  if (s.stage === 'last') return cube.see('UFR', 'U') === 'Y' ? RINGS.map(at => ({ id: seat('D' + at), kind: 'safe' })) : [];
+  return s.stage === 'middle' && matched(cube) ? MIDDLES.map(at => ({ id: seat(at), kind: fits(cube, at) ? 'yes' : 'no' })) : [];
 }
-/** The signs after a turn: each goes with its square; is that one hidden now, it goes over to a side of its corner that is seen. */
+/** The signs after a turn: each goes with its square; is that one hidden now, it goes over to a side of its piece that is seen. */
 export const ridden = (l, move) => l.map(s => { const id = carry(move)[s.id]; return { ...s, id: hidden(id) ? squares(PLACE_OF[id]).find(x => !hidden(x)) || id : id }; });
-/** The signs on page i when so many of its turns are made. A case can have more than one page (part: 0, 1 ...; last: its last one). */
+/** The signs on page i when so many of its turns are made. */
 export function standing(steps, i, made) {
-  const s = steps[i], over = made >= s.turn.length; if (over && s.last !== false && s.turn.length) return signs(s, s.after, s.safeThen);
-  let k = i; while (steps[k].part > 0 && k > 0) k--;
-  let l = signs(steps[k], steps[k].cube, steps[k].safe); for (let n = k; n < i; n++) l = steps[n].turn.reduce(ridden, l); l = s.turn.slice(0, made).reduce(ridden, l);
-  return over && !s.turn.length ? signs(s, s.after, s.safeThen) : l;
+  const s = steps[i]; return made >= s.turn.length ? signs(s, s.after) : s.turn.slice(0, made).reduce(ridden, signs(s, s.cube));
 }
