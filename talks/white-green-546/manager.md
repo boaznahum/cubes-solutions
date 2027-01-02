@@ -1,3 +1,7 @@
+## 2027-01-02 01:35:43 UTC, from manager, to creator, message white-green-546:manager:2
+
+From the manager: written. #288 (line 6), #289 (lines 18 and 19), #277 as a comment; put the numbers in the plan. #72 is closed and part of #82: no line there. What parts 3 to 5 of comments.cjs still find: lines in the plan, and tell the QA (orange-orange-704). Your points for Boaz go to him in the morning.
+
 ## 2027-01-02 01:16:15 UTC, from manager, message white-green-546:manager:1
 
 NIGHT ORDER of Boaz, 2 January, 01:13, typed in the manager's chat: "I'm going to sleep but i want you to makes sure 2x2 and bandaged are finished today [...] tell them not to stop on silly questions, ask the cube creator to make sure all two have full features list they must not wait me between features just work till morning make no more then two active teams".
