@@ -36,4 +36,4 @@ Gmail, Calendar, Notion, Google Docs, Sheets and Slides: off for good; a job nee
 | your context is full | there, "A clear request" |
 | issues and labels | `rules/issues.md` |
 | who does what, the hardware session | `rules/sessions.md` |
-| what every cube must have | its row in `how-to-create-a-cube/CAPABILITIES.md`, and the folder that it links to |
+| what every cube must have | `python3 tools/capabilities.py open CUBE` or `show "#274"`, not the whole `how-to-create-a-cube/CAPABILITIES.md`; the folder that the row links to |
