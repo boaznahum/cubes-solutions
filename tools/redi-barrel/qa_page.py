@@ -11,7 +11,7 @@ html = (pathlib.Path(__file__).parents[2] / "guides/redi-barrel/index.html").rea
 def recipe(title):                                       # the first four turns after this sentence of the page
     text = re.sub(r"<[^>]+>", " ", html); i = text.index(title) + len(title)
     return re.search(r"\b[1-4]i?(?: [1-4]i?){3}\b", text[i:]).group()
-LIFT = recipe("this is the right one")
+LIFT = recipe("this one fits" if "this one fits" in html else "this is the right one")
 LONG = {("L","right"): recipe("The edge is at the top right:"), ("R","left"): recipe("The edge is at the top left:")}
 full = html
 html = full[full.index("The edge is at the top right:"):]; LONG["L","front"] = recipe("The edge is at the top in front:")
