@@ -3,7 +3,7 @@ import { Drawing, carried } from './draw.js';
 import { Barrel, isWhole, words as movesOf } from './barrel.js';
 import { readPage } from './page.js';
 import { changed } from './recipe.js';
-import { SAY, STAGES, history, matters as greyOf } from './guide.js';
+import { SAY, STAGES, history, turnName, matters as greyOf } from './guide.js';
 import { LESSONS, TRIED, alone, course, pageAt } from './lesson.js';
 import { asked as linkOf } from '../../shared/link.js';
 import { pageOf } from './link.js';
@@ -179,7 +179,7 @@ async function linked(hash = location.hash) {
 }
 addEventListener('hashchange', () => linked());
 // The Tutorial (#230): lesson.js says what is in it, ../../shared/tutorial.js is its page and the way out of a step and back (#267).
-const LINES = { puzzle: 'The pieces, and what turns', moves: 'What 1, 2i and 4 mean', flat: 'The light side of a piece', place: 'The place of each colour', launch: 'For Step 1' }, taught = async () => { await page; return !!rules; }; let pages = null, introduced = false;      // introduced: the lesson over the step is the introduction of a new cube
+const LINES = { puzzle: 'The pieces, and what turns', moves: 'What R, L\' and D mean', flat: 'The light side of a corner', place: 'The place of each colour', twins: 'For the end of Step 3' }, taught = async () => { await page; return !!rules; }; let pages = null, introduced = false;      // introduced: the lesson over the step is the introduction of a new cube
 /** A lesson, or one page of it. help: only this lesson, over the step that is there. */
 async function learn(id, help = false) {
   if (!help && !$('guide').hidden) halt(); if (!await taught()) return; pages ||= course(Barrel.from(TRIED.barrel), rules); if (pageAt(pages, id) < 0) return screen('tutorial');
@@ -187,7 +187,7 @@ async function learn(id, help = false) {
   parts = [{ way: lastWay(), cut: 0 }]; mine = null; steps = help ? alone(pages, id) : pages; at = pageAt(steps, id); bar.jumped = linkedAt = -1; screen('guide'); go(at);
 }
 const lessons = tutorial({ T, screen, home: () => screen('photos'), ready: taught, play: learn, follow: link => { wake(); linked(link); }, keep: () => { if (!$('guide').hidden) keep(); },
-  rows: Object.entries(LESSONS).flatMap(([id, name]) => (id === 'steps' ? [[1, 'The first end'], [2, 'The long edges'], [3, 'The last end']].map(([n, title]) => ({ id: 'steps.' + n, name: `Step ${n}`, line: title, tries: `#ready=${TRIED.id}&step=${n}` })) : [{ id, name, line: LINES[id] }])),
+  rows: Object.entries(LESSONS).flatMap(([id, name]) => (id === 'steps' ? [[1, 'The first layer'], [2, 'The middle layer'], [3, 'The last layer']].map(([n, title]) => ({ id: 'steps.' + n, name: `Step ${n}`, line: title, tries: `#ready=${TRIED.id}&step=${n}` })) : [{ id, name, line: LINES[id] }])),
   hold: () => { const was = { parts, from, mine, steps, at, linkedAt, jumped: bar.jumped }, done = busy || waits !== null ? turned : null; halt(done); return () => { const begins = introduced; introduced = false; halt(); ({ parts, from, mine, steps, at, linkedAt } = was); bar.jumped = was.jumped; screen('guide'); if (begins) go(at); else resume(done, done !== null); }; } });
 $('learn').onclick = () => screen('tutorial');
 /** The button beside the cube: one at a time, with two the cube gets too small on a small phone. */
@@ -195,7 +195,7 @@ function helps(s) {
   const to = (text, lesson) => [{ text, tap: () => lessons.help(lesson) }];
   if (lessons.helping) return [{ text: introduced ? 'Skip intro' : 'To your step', tap: lessons.leave }];
   if (s.lesson) return s.lesson === 'puzzle' ? [{ text: 'Skip intro', tap: () => go(pageAt(steps, 'moves')) }] : [];
-  return s.done ? [] : { '1a': to('Does it lie flat?', 'flat'), '1b': to('Launch position?', 'launch'), '2a': to('Does it lie flat?', 'flat'), '2b': to('Where does it belong?', 'place'), 3: to('Where does it belong?', 'place') }[s.stage] || to('Read the moves', 'moves');
+  return s.done ? [] : { '1a': to('Where is its flat side?', 'flat'), '1b': to('Where does it belong?', 'place'), '2a': to('Where is its flat side?', 'flat'), '2b': to('Where does it belong?', 'place'), 3: s.case?.startsWith('two') ? to('Two are swapped?', 'twins') : to('Where does it belong?', 'place') }[s.stage] || to('Read the moves', 'moves');
 }
 /** The two ways, and the small line under the heading. */
 function ways() {
@@ -354,7 +354,7 @@ function compare(k) {
   back = k;
   const { step, done, cube } = past[k], last = done ? steps[step].turn[done - 1] : null;
   screen('lost');
-  $('lostWhen').textContent = T(`${k ? `${k} turn${k > 1 ? 's' : ''} back` : 'Now'}${last ? (isWhole(last) ? ', after the turn of the whole barrel' : `, just after ${last}`) : k === past.length - 1 ? ', the barrel you started with' : ''}.`);
+  $('lostWhen').textContent = T(`${k ? `${k} turn${k > 1 ? 's' : ''} back` : 'Now'}${last ? (isWhole(last) ? ', after the turn of the whole barrel' : `, just after ${turnName(last)}`) : k === past.length - 1 ? ', the barrel you started with' : ''}.`);
   $('lostNo').disabled = k === past.length - 1;
   const d = new Drawing($('lostCube')); d.sides = 'BD'; d.show(cube);
 }

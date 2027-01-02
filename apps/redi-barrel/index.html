@@ -51,6 +51,7 @@ main:has(:is(#check, #mix, #hand):not([hidden])) { padding-bottom: 0; } main:has
 .top { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: .8rem; padding: .4rem 0; background: var(--bg); } .top button { flex: none; min-height: 44px; padding: .4rem 1rem; } .top h2 { margin: 0; min-width: 0; }      /* Back above a long list, and it stays there while the list moves (issue 204) */
 #library h2, #bank h2, #mix h2, #lost h2 { border: 0; margin: .3rem 0; padding: 0; } #mix p, #lost p { margin: .3rem 0; }
 #mixMoves { direction: ltr; font-size: 1.35rem; font-weight: 700; display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; } #mixMoves span { white-space: nowrap; } #mix .cube { max-width: min(100%, 36svh); } @media (max-height: 620px) { #mix .cube { max-width: min(100%, calc(100svh - 25.5rem)); } }
+#hand .say { min-height: 4.05em; }      /* room for the longest sentence: the buttons below it never move */
 /* guiding: everything on one screen, the cube takes the room that is left */
 .guiding .crumb { margin: 0; } .guiding .cube { max-width: min(100%, 46svh); }
 #head { display: flex; gap: .5rem; } #head .ways { flex: 1; } #sound, #lang2 { flex: none; width: 48px; min-height: 44px; padding: 0; display: grid; place-items: center; }
