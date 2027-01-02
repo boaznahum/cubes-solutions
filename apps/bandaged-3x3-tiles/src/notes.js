@@ -1,12 +1,13 @@
 // What the menu (../../shared/menu.js) says about this app. One line for each version, the newest first, [version, English, Hebrew]: what the reader gets, short enough for one line on a 320 px phone. A new version adds its line here (#135).
 export const NOTES = [
+  ['1.4', 'A clearer name for the place before home: "launch position"', 'שם ברור יותר למקום שלפני הבית: "עמדת הזינוק"'],
   ['1.3', 'The loop in the Tutorial: all the corners that it moves have an outline', 'הלולאה במדריך הקצר: לכל הפינות שהיא מזיזה יש מסגרת'],
   ['1.2', 'Text stays whole when you turn', 'הטקסט נשאר שלם כשמסובבים'],
   ['1.1', 'Small improvements inside', 'שיפורים קטנים מבפנים'],
   ['1.0', 'The app speaks: every sentence, in English and Hebrew', 'האפליקציה מדברת: כל משפט, בעברית ובאנגלית'],
   ['0.24', 'The app has a new name: Bicube (bandaged) 3x3', 'לאפליקציה שם חדש: \u2066Bicube (bandaged) 3x3\u2069'],
   ['0.23', 'The loop: a number at each place says how many times to do it', 'הלולאה: מספר בכל מקום אומר כמה פעמים לעשות אותה'],
-  ['0.22', 'Clearer names: each part of step 1 is named after its piece, the "home gate", the "top loop"; the first corner goes straight home when it can', 'שמות ברורים יותר: כל חלק של שלב 1 נקרא על שם החלק שהוא מביא, "שער הבית", "הלולאה העליונה"; הפינה הראשונה הולכת ישר הביתה כשאפשר'],
+  ['0.22', 'Clearer names: each part of step 1 is named after its piece, the "launch position", the "top loop"; the first corner goes straight home when it can', 'שמות ברורים יותר: כל חלק של שלב 1 נקרא על שם החלק שהוא מביא, "עמדת הזינוק", "הלולאה העליונה"; הפינה הראשונה הולכת ישר הביתה כשאפשר'],
   ['0.21', 'Small improvements inside', 'שיפורים קטנים מבפנים'],
   ['0.20', 'The signs move with their corners', 'הסימנים זזים עם הפינות'],
   ['0.19', 'An introduction; corners home are counted', 'היכרות; כמה פינות כבר בבית'],

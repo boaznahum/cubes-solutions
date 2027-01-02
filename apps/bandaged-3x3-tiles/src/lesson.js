@@ -110,7 +110,7 @@ export function lesson(name, E, solved) {
       ['After five loops every corner is back. So the loop brings a corner to any of the five places.', 'אחרי חמש לולאות כל פינה חזרה. כך הלולאה מביאה פינה לכל אחד מחמשת המקומות.']);
     page('out', ['Two corners stay', 'שתי פינות נשארות'], c, [
       ['Two places are not in the loop: bottom front right and bottom back left.', 'שני מקומות אינם בלולאה: למטה מקדימה מימין, ולמטה מאחור משמאל.', { lit: k => ['DFR', 'DBL'].flatMap(x => E.squaresAt(k, x)), marks: k => ['DFR', 'DBL'].map(x => pink(E.squaresAt(k, x))) }],
-      ['A corner whose home is there goes through a home gate: the loop brings it to the gate, and from there one move takes it home.', 'פינה שהבית שלה שם עוברת דרך שער הבית: הלולאה מביאה אותה אל השער, ומשם מהלך אחד מביא אותה הביתה.']]);
+      ['A corner whose home is there goes through a launch position: the loop brings it to this position, and from there one move takes it home.', 'פינה שהבית שלה שם עוברת דרך עמדת הזינוק: הלולאה מביאה אותה אל העמדה, ומשם מהלך אחד מביא אותה הביתה.']]);
   }
   function circle() {
     const top = k => CIRCLE.flatMap(x => E.squaresAt(k, x));

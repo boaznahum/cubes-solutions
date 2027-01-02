@@ -26,11 +26,14 @@ export function sentences(lang, more = 1500) {
   }
   return [...new Set(kept.flatMap(p => { const { lines, then } = page(p, lang); return [...lines, ...then.slice(0, 1)].map(heard); }))];
 }
+/** The words in the recording of a sentence. Boaz, 2027-01-02 (#316): the place is now called "launch position" on the page, and no clip is made again for it: 12 in each language still say "home gate". They are to be made again: empty OLD, then voice_list.mjs. */
+const OLD = [['to this position, and', 'to the gate, and'], ['launch position', 'home gate'], ['זאת עמדת הזינוק', 'זה שער הבית'], ['צריכה עמדת זינוק', 'צריכה שער'], ['אותה לעמדת הזינוק', 'אותה לשער'], ['פינה שבבית', 'פינה שכבר בבית'], ['אל העמדה', 'אל השער'], ['עמדת הזינוק', 'שער הבית']];
+export const recorded = t => OLD.reduce((s, [now, was]) => s.replaceAll(now, was), t);
 /** An English sentence as the voice gets it */
-export const aloud = t => t.replace('Jaap Scherphuis', 'Yahp Skairp-house');
+export const aloud = t => recorded(t).replace('Jaap Scherphuis', 'Yahp Skairp-house');
 // A Hebrew sentence as the voice gets it: the letters of the turns by name, numbers in words, and points on words that can be read in two ways
 const LETTER = { U: 'יוּ', F: 'אֶף', B: 'בִּי', L: 'אֶל', R: 'אָר' }, NUMBER = ['אפס', 'אחת', 'שתיים', 'שלוש', 'ארבע', 'חמש'];
 const ONLY = { 'שלה': 'שלָהּ', 'אותה': 'אותָהּ', 'איתה': 'אִיתָהּ', 'סובבו': 'סובְבו', 'עשו': 'עֲשו', 'צבע': 'צֶבע', 'שם': 'שָם', 'משם': 'מִשָם', 'לשם': 'לְשָם', 'ומשם': 'ומִשָם', 'אלה': 'אֵלה', 'מהן': 'מֵהן', 'מהם': 'מֵהם', 'רצף': 'רֶצף', 'שער': 'שַעַר', 'לשער': 'לַשַעַר', 'מהלך': 'מַהֲלָך', 'צד': 'צַד' };
-export const spoken = t => t.replace(/[\u2066-\u2069]/g, '').replace('Jaap Scherphuis', 'יאפ סקרפ האוס').replace(/(\d)\.(\d)/g, (_, a, b) => `${NUMBER[a]} נקודה ${NUMBER[b]}`).replace(/-(?=\d)/g, '').replace(/\d/g, n => NUMBER[n]).replace(/[UFBLR]/g, l => LETTER[l])
+export const spoken = t => recorded(t).replace(/[\u2066-\u2069]/g, '').replace('Jaap Scherphuis', 'יאפ סקרפ האוס').replace(/(\d)\.(\d)/g, (_, a, b) => `${NUMBER[a]} נקודה ${NUMBER[b]}`).replace(/-(?=\d)/g, '').replace(/\d/g, n => NUMBER[n]).replace(/[UFBLR]/g, l => LETTER[l])
   .replace(/(?<![א-ת])(וה|ש?ה|ו|ל|מ)?([א-ת]+)/g, (w, a = '', b) => (w === 'האלה' ? w : ONLY[w] || (ONLY[b] ? a + ONLY[b] : w))).replace(/-/g, ' ');
 if (process.argv[1]?.endsWith('sentences.mjs')) { const lang = process.argv[2] || 'en', l = sentences(lang); console.log(l.map(t => `${t}\t${lang === 'he' ? spoken(t) : aloud(t)}`).join('\n')); console.error(`${lang}: ${l.length} sentences, ${l.join('').length} letters`); }
