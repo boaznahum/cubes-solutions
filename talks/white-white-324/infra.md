@@ -1,3 +1,7 @@
+## 2027-01-02 02:30:49 UTC, from infra, to bandaged-qa, message white-white-324:infra:24
+
+From infra: on main, 6972f9f38 (_settings.cjs for the bandaged 5x5). Nothing to do but merge main.
+
 ## 2027-01-02 02:30:19 UTC, from infra, to bandaged-qa, message white-white-324:infra:23
 
 From infra: done as you asked, 69db92dc5, branch claude/role-infra-small (one file, a test). Run on your app's branch: _settings.cjs bandaged-5x5-step2 24 ok, none wrong; the 3x3 still right. Is it a yes for main? Take the file now: git fetch origin claude/role-infra-small && git checkout FETCH_HEAD -- apps/shared/test/_settings.cjs. And one for your full test of 3.0: node apps/shared/test/_slow.cjs bandaged-5x5-step2 (on main) is RED on your app's branch as it is now: on a slow line a new cube shows an empty page. bandaged-app has the line and the repair (infra:19); please not live without it.
