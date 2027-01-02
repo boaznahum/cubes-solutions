@@ -96,6 +96,10 @@ one folder per video (names: `how-to-create-a-cube/HOW-TO-MAKE-A-VIDEO.md`. The 
 Every title-and-description file that goes to Drive also has a `TAGS` part (the words for YouTube's Tags box, with commas
 between them), and its name ends in `.txt` (Boaz, 2026-12-23). The scripts write it; the words are `VIDEO_TAGS` in `youtube.py`.
 
+**The title, description and tags of all eleven films are in [`youtube/`](youtube/)**, English and Hebrew (#264): `python3 youtube_texts.py` writes
+and checks them in seconds, without a video; `--check` only compares. The cubes of the step 2 films have their step 1 moves in `step2_film_cubes.txt`
+and `../step2_advanced_cubes.txt`: the 3x3 solver finds other moves when the 3x3 guide changes.
+
 **Hebrew needs four things for every video: subtitles, title, description and tags** (Boaz, 2026-12-23).
 `python3 youtube_he.py YTDIR OUTDIR` makes them all, one `.ytt` (subtitles) and one `.txt` per video, and an `.srt` with the same subtitles.
 **On YouTube use the Hebrew `.ytt`, not the `.srt`**: YouTube shows a Hebrew `.srt` aligned to the left; the `.ytt` says "right" (it works, Boaz, 2026-12-23). The words are in `subtitles-he.txt`,
