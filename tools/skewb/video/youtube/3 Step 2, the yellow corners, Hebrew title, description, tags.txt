@@ -1,0 +1,32 @@
+TITLE
+איך פותרים סקיוב: שלב 2, הפינות הצהובות
+
+DESCRIPTION
+ארבעה מהלכים קצרים, הפטיש, מסובבים את הפינות הצהובות: כשהצהוב פונה למעלה בשתיים, וכשהוא לא פונה למעלה באף אחת.
+
+המדריך הכתוב (באנגלית), עם כל התמונות: https://boaznahum.github.io/cubes-solutions/guides/skewb/
+דף מהלכים להדפסה: https://boaznahum.github.io/cubes-solutions/guides/skewb/cheat-sheet.html
+האפליקציה, לסקיוב שלכם, שלב אחרי שלב: https://boaznahum.github.io/cubes-solutions/apps/skewb/
+השלב הזה במדריך: https://boaznahum.github.io/cubes-solutions/guides/skewb/#step2
+
+כל המדריכים והאפליקציות: https://boaznahum.github.io/cubes-solutions/guides/
+
+הערות, תיקונים או רעיונות לשיפור? כתבו לי: boaznahumcubes@gmail.com
+
+פרקים
+0:00 שלב 2: הפינות הצהובות
+0:20 בכמה הצהוב פונה למעלה?
+0:30 בשתיים הצהוב פונה למעלה
+1:10 באף אחת הצהוב לא פונה למעלה
+1:49 שלב 2 גמור
+
+הסרטונים האחרים בסדרה
+סרטון 1: כל הפתרון בקצרה
+סרטון 2: שלב 1, הפאה הלבנה
+סרטון 4: שלב 3, המרכז הצהוב
+סרטון 5: שלב 4, המרכזים האחרונים
+
+#skewb #cube #twistypuzzle #beginner
+
+TAGS
+סקיוב, איך פותרים סקיוב, פתרון סקיוב, קוביית סקיוב, הפטיש, סקיוב למתחילים
