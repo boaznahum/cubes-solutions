@@ -1,5 +1,6 @@
 // "How to use the app", behind the "?" beside the menu (#226): one text for all apps. menu.js opens it, in the same panel, with everything the menu does: the guiding waits, Back closes it.
 // A line is there only when the app has its button; its picture is the button's own, so it can't become another one. What belongs to one app comes in as own: [{ en: [name, text], he: [name, text] }], below the common part.
+import { called } from './thing.js';
 const TEXT = {
   en: {
     help: 'How to use the app', close: 'Close the help', begin: 'The app shows you what to turn. Do the same on your cube, then tap Next.', under: 'Under the cube', beside: 'Beside the cube', top: 'At the top', auto: 'Auto', speed: 'Speed', voice: 'Voice',
@@ -31,9 +32,9 @@ export const HELP_LOOKS = `
 #menu .h div { display: flex; align-items: center; gap: 12px; min-height: 36px; padding: 3px 0; line-height: 1.35; font-size: .95rem; } #menu .h i { flex: none; display: grid; place-items: center; width: 34px; height: 30px; border: 1px solid var(--line); border-radius: 8px; color: var(--fg); } #menu .h .h-go { background: var(--accent); border-color: var(--accent); color: var(--card); } #menu .h .h-top { border-color: transparent; color: var(--accent); } #menu .h .h-on { color: var(--accent); border-color: var(--accent); } #menu .h i svg { width: 20px; height: 20px; } [dir=rtl] #menu .h .h-bars svg { transform: scaleX(-1); } #menu .h .last { margin: 12px 0 0; }
 @media (max-width: 374px) { #menu .h { padding-inline: 12px; } }`;
 
-/** What stands in the panel now. */
-export function help(own = []) {
-  const w = words(), he = w === TEXT.he, row = (pic, text, cls = '', called = '') => { const i = el('i', cls, pic); i.setAttribute('aria-hidden', 'true'); return el('div', '', i, el('span', '', ...(called ? [el('b', '', called), ': '] : []), text)); };
+/** What stands in the panel now. thing: what the reader holds, when it isn't a cube (thing.js). */
+export function help(own = [], thing) {
+  const said = words(), he = said === TEXT.he, w = called(said, thing), row = (pic, text, cls = '', called = '') => { const i = el('i', cls, pic); i.setAttribute('aria-hidden', 'true'); return el('div', '', i, el('span', '', ...(called ? [el('b', '', called), ': '] : []), text)); };
   const line = (id, text) => { const b = $(id); if (!b) return []; const called = b.textContent.trim(); return [b.querySelector('svg') ? row(copied(id), text, 'h-top', called) : el('p', '', el('b', '', called), ': ', text)]; },      // an icon of top.js (#275), or a link in words
     bar = [['first'], ['back'], ['pause'], ['next', 'h-go'], ['fast', $('fast') && $('skip') && getComputedStyle($('fast')).color !== getComputedStyle($('skip')).color ? 'h-on' : ''], ['skip']], ways = [...document.querySelectorAll('[data-way]')].slice(0, 2);
   return el('div', 'h', el('h2', '', w.help), el('p', '', w.begin),
