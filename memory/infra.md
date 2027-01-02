@@ -1,8 +1,8 @@
-Saved 2027-01-02 13:49 UTC, commit 41195e4f1
+Saved 2027-01-02 13:58 UTC, commit 517fcfb8f
 
 AFTER THE CLEAR, FIRST: run python3 tools/designer/context_look.py, write in your chat "Context after the clear: N tokens" (first step, and now), and send the same line to the manager: bash tools/manager/wake.sh add infra. Then take this line out of the memory. Begin no new work before Boaz says "go on".
 
-**In work (manager:83):** 1. byhand.js for the Redi Barrel (#328), branch claude/role-infra-byhand, seven apps get a next version: hand.cjs of each app runs (logs scratchpad/h-*.log), then the yes of redi-barrel-qa (also 3x3-qa, polaris-qa for theirs), to_main.sh, live look, one line to the manager. 2. 30c88206e, claude/role-infra-small (3x3 site.cjs takes a step before the page), asks 3x3-qa's yes when _auto.cjs is right. 3. Scripts on main with 1; previews are out. Don't delete claude/role-infra: #226 shows pictures from its history.
+**In work (manager:83):** 1. byhand.js (#328) is live, 2c8c0c3c6, seven apps; still: hand.cjs live, one line to the manager. 2. 7b1f8149a + 30c88206e, claude/role-infra-small (3x3 site.cjs, sizes in _auto.cjs): _auto.cjs beginner-3x3 is red for 3 turn times (1,005 ms, 653 right), runs alone now: load or true? Then a QA's yes (3x3-qa is closed). 3. Scripts are on main; previews are out. Don't delete claude/role-infra: #226 shows pictures from its history.
 
 **"Money" (manager:81) is done,** 5dbdd08ea: tools/paid_voice.py (guard PAID_VOICE=CUBE:CHARACTERS, ledger money/voice.tsv on the inbox branch), q.py money. hw can read Google's count of sentences (not characters, not the bill): January 1,713, December 11,295; passed on. Not tried yet with a real sentence. Then rest.
 
