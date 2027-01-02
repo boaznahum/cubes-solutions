@@ -1,7 +1,7 @@
 // The engine against the guide's solver in Python: the same barrel, seen the same, and the same turns, cases and holds, one by one.
-//   node test/solve.mjs FILE...      the files are from test/python_solutions.py; test/solve.py does all of it
+//   node test/solve.mjs FILE...      the files are from test/python_solutions.py; test/stress.py does all of it
 import { readFileSync } from 'node:fs';
-const src = process.env.SRC || '../src';                            // test/solve.py broken: a copy with a fault in it
+const src = process.env.SRC || '../src';                            // test/stress.py broken: a copy with a fault in it
 const { Barrel, PLACE, PLACES, ROTATIONS, isWhole, moved, words } = await import(src + '/barrel.js');
 const { solve, count } = await import(src + '/engine.js');
 const { RECIPES } = await import(src + '/recipe.js');

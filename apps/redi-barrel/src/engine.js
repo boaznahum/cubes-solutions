@@ -1,7 +1,7 @@
 // THE solution: the guide's three steps, and nothing more. The app and its test both use this file.
 // The Reader gives it only what one sees in a place: shape(place), colour(place), flat(place) = where the flat end looks. No names of pieces, no homes, and it can't try a turn.
 // What comes out is a list: {step: '1b', case, moves: '4i 2i 4 2', hold, about}. hold: how the whole barrel is turned before it ('' or y, yi, y2, flip, flip y ...).
-// The same turns as tools/redi-barrel/solve_by_page.py, in the same order: test/solve.py compares them.
+// The same turns as tools/redi-barrel/solve_by_page.py, in the same order: test/stress.py compares them.
 import { isWhole, moved, words } from './barrel.js';
 
 /** The parts of the guide, in their order. */
@@ -70,7 +70,7 @@ function firstEnd(r) {
       if (below.length) { toLaunch(r, below[0], { ...about, other }); continue; }
       yes(top.length, 'an end edge is missing');
       const n = TOP.indexOf(top[0]) - TOP.indexOf('UL');             // "The same four turns take it out."
-      r.y(n); r.recipe('1b', 'wrong place', 'lift', { ...about, other, goal: TOP[((TOP.indexOf('UL') - n) % 4 + 4) % 4], edge: 'UL' }); r.y(-n);
+      r.y(n); r.recipe('1b', 'wrong place', 'lift out', { ...about, other, goal: TOP[((TOP.indexOf('UL') - n) % 4 + 4) % 4], edge: 'UL' }); r.y(-n);
     }
     r.y();
   }
@@ -92,7 +92,7 @@ function longEdges(r) {
     } else {
       let k = 0; while (k < 4 && r.colour('FL') === r.colour('UFL')) { r.y(); k++; }
       if (k === 4) return;
-      r.recipe('2b', 'none at the top', 'left/UR', { colour: r.colour('FL'), edge: 'FL' });
+      r.recipe('2b', 'none at the top', 'long out', { colour: r.colour('FL'), edge: 'FL' });
     }
   }
   yes(false, 'step 2 has no end');
@@ -102,7 +102,7 @@ function lastEnd(r) {
   const right = p => r.colour(p) === r.colour(BEFORE[p]), wrong = () => TOP.filter(p => !right(p)).length;
   yes(TOP.every(p => r.shape(p) === 'end edge' && (!right(p) || r.flat(p) === 'up')), 'a right colour that doesn\'t lie flat');
   let n = wrong(); if (!n) return;
-  if (n === 4) { r.recipe('3', 'four wrong', 'last right', {}); n = wrong(); }
+  if (n === 4) { r.recipe('3', 'four wrong', 'last four', {}); n = wrong(); }
   yes(n === 3, n + ' wrong');
   while (!right('UB')) r.y();
   const way = r.colour('UF') === r.colour(BEFORE.UR) ? 'right' : 'left';
@@ -110,11 +110,11 @@ function lastEnd(r) {
 }
 
 const DO = { '1a': r => flatCorners(r, '1a'), '1b': firstEnd, '2a': r => flatCorners(r, '2a'), '2b': longEdges, 3: lastEnd };
-/** What the reader does from here to the end. first: the part that begins now; 2a begins with the first end still at the top (the barrel is turned over first), 2b and 3 with it at the bottom.
+/** What the reader does from here to the end. first: the part that begins now; 2a begins with the first end still at the top (the barrel is turned over first; over: it is already), 2b and 3 with it at the bottom.
  *  Each: {step, case, hold, moves, about, from: the barrel after `hold`, before `moves`}. */
-export function solve(barrel, recipes, first = '1a') {
+export function solve(barrel, recipes, first = '1a', over = false) {
   const r = new Reader(barrel, recipes);
-  for (const part of PARTS.slice(PARTS.indexOf(first))) { if (part === '2a') r.flip(); DO[part](r); }
+  for (const part of PARTS.slice(PARTS.indexOf(first))) { if (part === '2a' && !over) r.flip(); DO[part](r); }
   yes(r.now.solved(), 'not solved');
   return r.list;
 }

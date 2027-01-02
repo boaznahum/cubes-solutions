@@ -15,6 +15,8 @@ function table(held) {
 export const look = (b, place) => ({ shape: b.shape(place), colour: b.colour(place), flat: b.flat(place) });
 const same = (a, b) => a.shape === b.shape && a.colour === b.colour && a.flat === b.flat, TABLES = {};
 const tableOf = key => (TABLES[key] ||= table(HELD[key]));
+/** The barrel held with the blue corners at the front left: [piece, its rotation] of what lies in this place like this, or null. */
+export const lies = (place, l) => tableOf('blue,yellow,green,red')[place].find(([, , o]) => same(l, o))?.slice(0, 2) || null;
 /** Where the flat side of a piece can look in this place, in a fixed order: a corner three ways, an end edge two, a long edge none. */
 export const ways = (place, shape) => (shape === 'long edge' ? [null] : (shape === 'corner') !== (place.length === 3) ? [] : [...place].map(l => ({ U: 'up', D: 'down', F: 'front', B: 'back', L: 'left', R: 'right' })[l]));
 

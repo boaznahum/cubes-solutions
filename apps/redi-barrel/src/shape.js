@@ -54,5 +54,7 @@ export function home(place) {
 }
 /** The line round the field of a place, in space. */
 export const outline = place => { const m = home(place); return FIELDS[kind(place)].round.map(p => [0, 1, 2].map(i => m[i] * p[0] + m[3 + i] * p[1] + m[6 + i] * p[2])); };
+/** The field of a place as it lies before who looks at it: of the upper end from above (front down), or of a long place at the side in front; all from -1 to 1, across and down. */
+export function field(place) { const m = home(place); return kind(place) === 'long edge' ? FIELDS['long edge'].round.map(p => [m[0] * p[0] + m[6] * p[2], -p[1]]) : FIELDS[kind(place)].end.map(([x, z]) => [m[0] * x + m[6] * z, m[2] * x + m[8] * z]); }
 /** A point in the middle of a place: where an arrow begins or ends. */
 export function middle(place) { const [x, y, z] = PLACE[place]; return x && y && z ? [x * .707, y * .74, z * .707] : !y ? [x * .707, 0, z * .707] : y > 0 ? [x * .62, 1, z * .62] : [x, -.66, z]; }

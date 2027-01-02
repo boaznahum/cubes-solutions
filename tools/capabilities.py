@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The app's features in how-to-create-a-cube/CAPABILITIES.md without reading the file (28,000 characters): one line for each row.
 
-    python3 tools/capabilities.py open [CUBE]              # what is not "yes" and not "no": all apps, or one: 3x3, bandaged, skewb, 2x2, polaris, "bandaged 3x3", 2x2x3
+    python3 tools/capabilities.py open [CUBE]              # what is not "yes" and not "no": all apps, or one: 3x3, bandaged, skewb, 2x2, polaris, "bandaged 3x3", 2x2x3, "redi barrel"
     python3 tools/capabilities.py show WORD [CUBE]         # the rows with this word or number (#274), whole, with their cells; CUBE: only its cell
     python3 tools/capabilities.py set WORD CUBE "VALUE"    # one cell: yes, "#14", "todo: ...", "no: why". Only when WORD finds exactly one row
     python3 tools/capabilities.py add "HEADING" "FEATURE"  # a new row at the end of that part ("The guiding"), todo for every app
