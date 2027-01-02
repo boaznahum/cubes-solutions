@@ -40,6 +40,7 @@ The browser tests need `NODE_PATH=$(npm root -g)`.
 | `node test/hand.cjs`, `tutorial.cjs`, `browser.cjs -` (each with `PART=1`, `2` ...: the parts at the same time) | the pages as a reader uses them |
 | `node test/photo_page.cjs`, `picture_lost.cjs` | the photos on the page, every question and fault; a phone that takes the pictures away |
 | `node test/view.cjs`, `zoom.cjs`, `flash.cjs`, `narrow.cjs` | each outlined square is seen and the cube covers no button; the zoom; the outline that a sentence names; the smallest phones |
+| `node test/turned.cjs` | the phone is turned: the last sentence of the text stays whole, also in the middle of a roll |
 | `node test/scramble.cjs` | "Scramble a cube" fits on every screen |
 | `node test/skip.cjs`, `next_twice.cjs`, `fast.cjs`, `pace.cjs`, `click.cjs` | the buttons, the pace, the click |
 | `node test/update.cjs COMMIT` | a change from the version of that commit to this one loses nothing |
