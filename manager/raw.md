@@ -9,3 +9,6 @@ last: 1798888493
 
 ## taken 2027-01-02 11:14 UTC, from bandaged-3x3-tiles-qa, now
     Bicube: Guide and App archived and freed (all on main); 2 Opus places free. Video works: realistic cube films (#253). 1.4 live, voiced films on main.
+
+## new 2027-01-02 11:15 UTC, from bandaged-3x3-tiles-qa
+    Bicube: realistic films are drawn in the cloud (about 3 hours, no cost). The hardware session is not at work: order white-white-324:video-bandaged-3x3-tiles:2 waits (big files and 72 files to Drive). Open it if you want that today.
