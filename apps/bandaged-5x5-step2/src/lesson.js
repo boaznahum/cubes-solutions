@@ -111,5 +111,9 @@ export const alone = (pages, lesson) => pages.filter(p => p.lesson === lesson).m
 export const pageAt = (pages, id) => { const [lesson, step] = id.split('&step='); return pages.findIndex(p => (step ? p.lesson === lesson && (String(p.nr) === step || p.id === `${lesson}.${step}`) : p.id === id || p.lesson === id)); };
 /** What the lessons say, for the recorded voice and the tests. */
 export const lessonSays = pages => [...new Set(pages.flatMap(p => p.acts).map(a => (typeof a === 'string' ? a : a.say)).filter(Boolean))];
-/** The ready cubes that the lessons are shown on. */
-export const SHOWN = { mixed: 'c23', slots: 'c08', swapped: 'c22' };
+/** The ready cubes that the lessons are shown on, written here too, so that the introduction never waits for cubes.json. */
+export const SHOWN = {
+  mixed: { id: 'c23', colours: 'GROYWGRWYWWWGRRYGWYBYGORBRYGWRYWRYRGGWYOWBBWOYBBYOBBRRRRRBGGGGBGYBBYOYBBROYBBOOYBBOOYYOOBYORWBWORWBWWWBYOWYOWOBBRRRGGROOGGWGGOOGWWOOORRYYYYWWWGGGRRBGG', tiles: 'B34-B35 B42-B52 B45-B55 D15-D25 D45-D55 F11-F12 F21-F22 F31-F32 F42-F52 L13-L23 L41-L51 L44-L54 R31-R32 R41-R42 R44-R45 R51-R52 R54-R55 U12-U22 U24-U25 U51-U52' },
+  slots: { id: 'c08', colours: 'GGGYGGGGBGRBGWWYYOGBGGGGBOOWOOWWOOOORWYOYYROOWYRWWBYBOBBWBOBWWBBWGGWYWGGBBBOOOROOOOROGYOGRRBBWWRBBRWRBRBRRBRRROYRYBBWOGGWYGWRYRYRYWRRBWYGYGYWRWYYYRYYY', tiles: 'B11-B21 B13-B23 B15-B25 B44-B54 D24-D25 F11-F21 F13-F23 F14-F24 F15-F25 L11-L21 L13-L23 L15-L25 L42-L52 R11-R21 R12-R22 R13-R23 R15-R25 R44-R45 U12-U22 U42-U52' },
+  swapped: { id: 'c22', colours: 'GGGGGGGGGGGGGGGRROWRGWGWGWGWGWBBWWBWBWGWOGWOWWOWOWBBBBBBBBBBBBBWBGBRRWBRBWBOOOOOOOOOOOOOWOWWRGWOGOWORRRRRRRRRRRBRORBORWBRORRRYYYYYYYYYYYYYYYYYYYYYYYYY', tiles: 'B11-B21 B12-B22 B13-B23 B14-B24 B15-B25 F11-F21 F12-F22 F13-F23 F14-F24 F15-F25 L11-L21 L12-L22 L13-L23 L14-L24 L15-L25 R11-R21 R12-R22 R13-R23 R14-R24 R15-R25' },
+};

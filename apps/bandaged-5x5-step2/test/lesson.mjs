@@ -4,10 +4,11 @@ import { LESSONS, SHOWN, TELL, alone, course, lessonSays, pageAt } from '../src/
 import { ready } from '../src/bank.js'; import { readLater, readPage } from '../src/page.js'; import { pieceOf, moved } from '../src/cube.js'; import { solved } from '../src/guide6.js'; import { solved5 } from '../src/guide5.js';
 import { EXACT } from '../src/he.js'; import { hebrew, missing } from '../src/words.js'; import { SAY } from '../src/guide.js'; import { MOVES } from '../src/moves.js';
 const read = f => fs.readFileSync(new URL('../../../guides/' + f, import.meta.url), 'utf8'), html = read('bandaged-5x5/index.html'), { cases } = readPage(html), later = readLater(html, JSON.parse(read('bandaged-5x5/algs.json')), read('beginner-3x3/index.html'));
-const bank = JSON.parse(fs.readFileSync(new URL('../cubes.json', import.meta.url))), cubes = Object.fromEntries(Object.entries(SHOWN).map(([k, id]) => [k, ready(bank.find(c => c.id === id))])), pages = course(cubes, cases, later);
+const bank = JSON.parse(fs.readFileSync(new URL('../cubes.json', import.meta.url))), cubes = Object.fromEntries(Object.entries(SHOWN).map(([k, c]) => [k, ready(c)])), pages = course(cubes, cases, later);
 let bad = 0; const ok = (is, what) => { console.log(`${is ? 'ok' : 'WRONG'}: ${what}`); if (!is) bad++; }, page = id => pages[pageAt(pages, id)], col = (c, id) => c.colours[id], text = a => (typeof a === 'string' ? a : a.say);
 if (process.argv[2] === 'says') for (const p of pages) console.log(`${p.id} | ${p.title} | ${p.turn.join(' ')} | ${p.acts.map(text).filter(Boolean).join(' / ')}`);
 
+ok(Object.values(SHOWN).every(c => { const b = bank.find(x => x.id === c.id); return b && b.colours === c.colours && b.tiles === c.tiles; }), 'the cubes of the lessons are those of cubes.json');
 // true on the cube that is shown
 const yellow = page('puzzle.tiles').cube, can = m => !yellow.blocked(m), tiles = c => new Set(c.look().flatMap(t => [t, t.split(' ').reverse().join(' ')])), two = ['R', 'L', 'U', 'D', 'F', 'B'].map(f => f + 'w');
 ok(solved(yellow) && yellow.colours.U33 === 'Y' && yellow.colours.F33 === 'B', 'the lessons begin with the solved cube, yellow on top, blue in front');
