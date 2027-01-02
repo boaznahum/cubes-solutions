@@ -7,6 +7,7 @@ import { EXACT1, PATTERNS1 } from './he1.js';
 import { FIRST_HE } from './layers.js';
 import { EXACT5, PATTERNS5 } from './he5.js';
 import { EXACT6, PATTERNS6 } from './he6.js';
+import { EXACT_L, PATTERNS_L } from './helesson.js';
 import { EXACTHAND, PATTERNSHAND } from './hehand.js';
 import { CALLED, calledHe } from '../../shared/photos.js';
 
@@ -105,7 +106,7 @@ export const EXACT = {
   'The cyan slot is free': 'משבצת התכלת פנויה', 'The purple slot is free': 'המשבצת הסגולה פנויה', 'A tile stands in the purple slot': 'אריח עומד במשבצת הסגולה', 'Every red outline is empty': 'כל המסגרות האדומות ריקות',
   // buttons, links and notices
   "I'm lost": 'הלכתי לאיבוד', 'Start again': 'מההתחלה', 'Home': 'דף הבית', 'Step by step': 'צעד אחר צעד', Advanced: 'מתקדמים',
-  Back: 'אחורה', Pause: 'הפסקה', 'Go on': 'המשך', Repeat: 'שוב', Slow: 'לאט', Normal: 'רגיל', Fast: 'מהר', 'How fast': 'כמה מהר', Next: 'הבא', 'Fast forward': 'קדימה מהר', 'Back to the start of the step. Twice: the previous step': 'חזרה לתחילת השלב. פעמיים: לשלב הקודם', 'Turn the voice off': 'כיבוי הקול', 'Turn the voice on': 'הפעלת הקול',
+  Back: 'אחורה', After: 'אחרי', Pause: 'הפסקה', 'Go on': 'המשך', Repeat: 'שוב', Slow: 'לאט', Normal: 'רגיל', Fast: 'מהר', 'How fast': 'כמה מהר', Next: 'הבא', 'Fast forward': 'קדימה מהר', 'Back to the start of the step. Twice: the previous step': 'חזרה לתחילת השלב. פעמיים: לשלב הקודם', 'Turn the voice off': 'כיבוי הקול', 'Turn the voice on': 'הפעלת הקול',
   'This is an example.': 'זו דוגמה.', 'Your cube must look like this now.': 'כך הקובייה צריכה להיראות עכשיו.', 'Skip to the end': 'לדלג לסוף',
   'Your cube must look like this, or press Home.': 'הקובייה שלכם צריכה להיראות כך.', 'Press Next to go on.': 'כדי להמשיך, לחצו על הבא.',
   'The recipe in the guide has changed. This page may not follow it yet.': 'המתכון במדריך השתנה. ייתכן שהדף הזה עוד לא תואם לו.',
@@ -153,7 +154,7 @@ export const EXACT = {
   'All eight tiles to place': 'כל שמונת האריחים', 'All eight tiles, the long way': 'כל שמונת האריחים, הדרך הארוכה', 'The rarest: case 11': 'הנדירה ביותר: מקרה 11', 'All eight tiles, and case 11': 'כל שמונת האריחים, וגם מקרה 11',
   'The hardest: ten cases, three of them blue': 'הקשה ביותר: עשרה מקרים, שלושה מהם כחולים',
   'Step 3: one swap, then step 4': 'שלב 3: החלפה אחת, ואז שלב 4', 'Step 3: two swaps at once, then two more': 'שלב 3: שתי החלפות בבת אחת, ואז עוד שתיים', 'Step 3: four times': 'שלב 3: ארבע פעמים', 'Step 4: only three pieces': 'שלב 4: רק שלושה חלקים', 'Step 5: a short one': 'שלב 5: קצרה', 'Step 5: nearly every case': 'שלב 5: כמעט כל המקרים', 'Step 4: all seven cases': 'שלב 4: כל שבעת המקרים',
-  ...EXACT1, ...EXACT5, ...EXACT6, ...EXACTHAND, ...TITLES, ...Object.fromEntries(Object.entries(TITLES).map(([a, b]) => [a + '.', b + '.'])),
+  ...EXACT1, ...EXACT5, ...EXACT6, ...EXACT_L, ...EXACTHAND, ...TITLES, ...Object.fromEntries(Object.entries(TITLES).map(([a, b]) => [a + '.', b + '.'])),
 };
 
 const WHERE = { top: 'למעלה', bottom: 'למטה' };
@@ -161,7 +162,7 @@ const WHERE = { top: 'למעלה', bottom: 'למטה' };
 export const PATTERNS = [
   [/^This cube can't be solved: ((?:one corner is twisted|one edge middle is flipped|two pieces are swapped|, and )+)\.$/, (_, l) => `אי אפשר לפתור את הקובייה הזאת: ${l.split(', and ').map(x => ({ 'one corner is twisted': 'פינה אחת מסובבת במקום שלה', 'one edge middle is flipped': 'אמצע צלע אחד הפוך', 'two pieces are swapped': 'שני חלקים התחלפו' }[x])).join(', וגם ')}.`],
   [/^Is every square as on your cube\? Then (.*), and (take new photos|enter it again)\.$/, (_, what, then) => `כל הריבועים כמו בקובייה שלכם? אז ${{ 'twist one corner that has no long tile a third of a turn, clockwise': 'סובבו פינה אחת בלי אריח ארוך, במקום שלה, שליש סיבוב, עם כיוון השעון', 'twist one corner that has no long tile a third of a turn, against the clock': 'סובבו פינה אחת בלי אריח ארוך, במקום שלה, שליש סיבוב, נגד כיוון השעון', 'take out one edge middle that has no long tile, and put it back turned round': 'הוציאו אמצע צלע אחד בלי אריח ארוך, והחזירו אותו הפוך', 'take out two edge middles that have no long tile, and swap them': 'הוציאו שני אמצעי צלעות בלי אריח ארוך, והחליפו ביניהם' }[what]}, ${then[0] === 't' ? 'וצלמו שוב' : 'והזינו אותה שוב'}.`],
-  ...PATTERNS1, ...PATTERNS5, ...PATTERNS6, ...PATTERNSHAND,
+  ...PATTERNS1, ...PATTERNS5, ...PATTERNS6, ...PATTERNS_L, ...PATTERNSHAND,
   [/^The yellow face is on top, the (\w+) face is in front\.$/, (_, c) => `הפאה הצהובה למעלה, והפאה ${FACE[c]} מלפנים.`],
   [/^The (yellow|white) face on top, the (\w+) face in front\.$/, (_, u, c) => `הפאה ${FACE[u]} למעלה, והפאה ${FACE[c]} מלפנים.`],
   [/^(\d) long tiles are not in place yet\.$/, (_, n) => `${OF(+n)} אריחים ארוכים עוד לא במקום.`],
@@ -221,4 +222,4 @@ const LETTER = { U: 'יוּ', D: 'דִי', F: 'אֶף', B: 'בִּי', L: 'אֶ�
 const ONLY = { 'פונה': 'פונֶה', 'עולה': 'עולָה', 'מעלה': 'מעלֶה', 'שלה': 'שלָהּ', 'אותה': 'אותָהּ', 'אליה': 'אליהָ', 'צלע': 'צֶלע', 'צבע': 'צֶבע', 'קו': 'קַו', 'שם': 'שָם', 'אלה': 'אֵלה', 'מהן': 'מֵהן', 'מכניס': 'מַכניס' };
 const pointed = text => text.replace(/F2 שם /g, 'F2 שָׂם ').replace(/(?<![א-ת])(וה|ש?ה|ו|ל)?([א-ת]+)(?![\u05b0-\u05c7])/g, (w, a = '', b) => (w === 'למעלה' || w === 'האלה' ? w : ONLY[w] || (ONLY[b] ? a + ONLY[b] : w)));
 /** Written -> spoken, as in the Hebrew videos (voice_he.py): Fw' -> אף דאבל יו גרש, r2 -> אר קטנה שתיים; "ה-3x3" is said as one word. */
-export const spokenHe = text => pointed(text).replace(/(?<![א-ת])(וה|[והבלכמש])-(?=[A-Za-z\d])/g, '$1').replace(/(?<![A-Za-z])(?:([UDFBLRMES])(w?)|([udfblr])|([yz]))(['2]?)(?![A-Za-z0-9])/g, (_, big, w, small, y, t) => (y ? LETTER[y.toUpperCase()] : small ? LETTER[small.toUpperCase()] + ' קטנה' : LETTER[big] + (w ? ' דאבל יוּ' : '')) + AFTER[t]).replace(/3x3/g, 'שלוש על שלוש').replace(/מרכז X/g, 'מרכז אֶקְס').replace(/מרכז T/g, 'מרכז טִי').replace(/(?<=[א-ת])-(?=[א-ת])/g, ' ').replace(/^אִי\.$/, 'אִי!');      // ("E." alone comes out silent)
+export const spokenHe = text => pointed(text).replace(/(?<![א-ת])(וה|[והבלכמש])-(?=[A-Za-z\d])/g, '$1').replace(/(?<![A-Za-z])(?:([UDFBLRMES])(w?)|([udfblr])|([yz]))(['2]?)(?![A-Za-z0-9])/g, (_, big, w, small, y, t) => (y ? LETTER[y.toUpperCase()] : small ? LETTER[small.toUpperCase()] + ' קטנה' : LETTER[big] + (w ? ' דאבל יוּ' : '')) + AFTER[t]).replace(/3x3/g, 'שלוש על שלוש').replace(/(?<![A-Za-z])w(?![A-Za-z])/g, 'דאבל יוּ').replace(/מרכז X/g, 'מרכז אֶקְס').replace(/מרכז T/g, 'מרכז טִי').replace(/(?<=[א-ת])-(?=[א-ת])/g, ' ').replace(/^אִי\.$/, 'אִי!');      // ("E." alone comes out silent)

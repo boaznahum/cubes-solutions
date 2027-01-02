@@ -1,0 +1,4 @@
+/** Pictures (SVG) of a folder side by side, each as wide as a phone shows it (358).
+ *  Run:  NODE_PATH=$(npm root -g) node tools/skewb/picture_sheet.cjs DIR OUT.png a.svg b.svg ... */
+const {chromium}=require('playwright'),fs=require('fs');const [dir,out,...names]=process.argv.slice(2);(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1160,height:900},deviceScaleFactor:1.4});
+await p.setContent('<body style="margin:8px;background:#fcfbf7;columns:3;column-gap:12px;font:11px sans-serif">'+names.map(n=>`<div style="break-inside:avoid;border:1px solid #ccc;margin:0 0 8px;width:358px">${n}<img style="width:358px;display:block" src="data:image/svg+xml;base64,${fs.readFileSync(dir+'/'+n).toString('base64')}"></div>`).join(''));await p.screenshot({path:out,fullPage:true});await b.close()})()

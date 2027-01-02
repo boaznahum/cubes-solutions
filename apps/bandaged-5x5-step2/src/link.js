@@ -7,7 +7,8 @@ const NAMED = { 1: { cross: 'cross1', corners: 'corners1' }, 5: { middle: 'middl
 export function pageOf(steps, step) {
   if (!step) return 0;
   const m = /^([1-6])(?:(?<=6)([abc])|\.([a-z]+))?(?:\.(\d+))?$/.exec(step), n = m && +m[1], name = m && (m[2] || m[3]), stage = name && NAMED[n]?.[name]; if (!m || name && !stage || n === 6 && m[3]) return -1;
-  const from = steps.findIndex(s => s.opens === n); if (from < 0) return -1; if (!name && !m[4]) return from;
+  const opens = steps.findIndex(s => s.opens === n), from = opens < 0 && n === 2 && steps[0].opens && !steps[0].first && steps.some(s => s.place?.colour) ? 0 : opens; if (from < 0) return -1;      // (a cube that begins with step 2 has no page of its own that opens it)
+  if (!name && !m[4]) return from;
   // from the opening of the step to the opening of the next one
   const next = steps.findIndex((s, i) => i > from && s.opens && s.opens !== n), its = steps.map((s, i) => ({ s, i, round: s.round })).slice(from, next < 0 ? undefined : next).filter(({ s }) => !s.opens && !s.ends && (!stage || s.place?.stage === stage));
   if (!m[4]) return its[0]?.i ?? -1;
