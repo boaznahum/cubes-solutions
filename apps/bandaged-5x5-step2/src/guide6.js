@@ -3,7 +3,7 @@
 import { next as ask } from './engine6.js';
 import { kind, moved, pieceOf } from './cube.js';
 import { NAMES } from './assemble.js';
-import { SAY34, SAY_Y } from './guide34.js';
+import { SAY34, SAY_Y, signed } from './guide34.js';
 import { SAY5, solved5 } from './guide5.js';
 import { LAST } from './layers.js';
 
@@ -114,7 +114,7 @@ export function part6({ cube, step: add, next, slow, later, known }) {
       const again = known.has(part), here = { side: SIDE.filter(id => [id, other(id)].every(x => colour(x) === centre(x[0]))), white: WHITE.flatMap(p => p.split(' ').slice(0, 1)).filter(id => [id, other(id)].every(x => colour(x) === centre(x[0]))), centres: [] }[part];
       half = part !== 'white' || hit.last || hit.kind === 'swapped' ? 0 : 1;
       const two = part !== 'white' ? [] : half ? [S.half1, ...(again ? [] : why(S.store))] : hit.last ? [S.done1] : [];
-      step({ title: half ? 'White edges: front and back' : NAME[part], acts: again ? [S.again6[part], ...two] : [S.part6[part], ...why(S.goal6[part], S.more6[part]), ...two], marks: orange([]), lines: here.length ? [{ ok: true, text: `${COUNT[here.length]} of ${part === 'side' ? 'four' : 'eight'} in place already` }] : [], wait: slow() });
+      step({ title: half ? 'White edges: front and back' : NAME[part], acts: again ? [S.again6[part], ...two] : [S.part6[part], ...why(S.goal6[part], S.more6[part]), ...two, ...(part === 'centres' ? [] : signed(known))], marks: orange([]), lines: here.length ? [{ ok: true, text: `${COUNT[here.length]} of ${part === 'side' ? 'four' : 'eight'} in place already` }] : [], wait: slow() });
       known.add(part); last = {};
     }
     ({ side, white, centres })[part](hit, last, mine);

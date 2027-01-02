@@ -8,6 +8,9 @@ import { plain } from './plain.js';
 import { C30, floating, scene, solid } from './render.js';
 import { show } from './words.js';
 import { place } from './view.js';
+import { ridden } from './signs.js';
+import { badge } from '../../shared/signs.js';
+import { CLICK_AT } from '../../shared/click.js';
 import { arrow } from '../../shared/arrow.js';
 import { solid as body } from '../../shared/solid.js';
 import { Moving, inside, keepDrawn, kept } from '../../shared/drawing.js';
@@ -32,6 +35,7 @@ export class Drawing extends Moving {
   room = 1;                                                           // a small picture: so much larger than the puzzle, for arrows that stand out from it (the list of moves)
   /** The guiding (view.js, #258): the picture fills its room, and only these hidden faces are drawn. free(): the boxes of the buttons on it. null: all faces, in the shape of the picture. */
   faces = null; free = () => [];
+  signs = []; signed = true; sound = null;                            // the signs on the pieces (signs.js, #266), and whether the reader wants them (#272); sound: only the big cube of the guiding has one (app.js, #274)
   /** Other faces from now on, or another room for the cube: the cube grows or shrinks to its new size, those faces go and these come, softly (#271); drawn at once if nothing changes, or without ms. True at the end.
    *  A phone must not draw the whole cube anew sixty times a second: it is drawn once, in its larger size, and these pictures are then only made smaller and paler. */
   async look(faces, cube, marks, ms) {
@@ -53,7 +57,7 @@ export class Drawing extends Moving {
       if (el.width !== w || el.height !== h) return;                  // the phone was turned: the end of it comes at once
       for (const k of ['s', 'ox', 'oy']) this[k] = from[k] + (to[k] - from[k]) * f; g.clearRect(0, 0, w, h);
       for (const { c, at, alpha } of shots) { const k = this.s / at.s; g.globalAlpha = alpha(f); g.drawImage(c, this.ox - at.ox * k, this.oy - at.oy * k, w * k, h * k); }
-      for (const [l, a] of [[old, 1 - f], [faces, f]]) this.words(l, a, l === old ? faces : old); g.globalAlpha = 1;
+      this.badges(stay); for (const [l, a] of [[old, 1 - f], [faces, f]]) this.words(l, a, l === old ? faces : old); g.globalAlpha = 1;
     };
   }
   again() { this.behind = null; super.again(); }                      // the phone may have emptied the kept floating faces too
@@ -106,8 +110,24 @@ export class Drawing extends Moving {
     } else { start(); floating(S, tiles, M, faces); solid(S, tiles, cube.tiles, M); put(S.el); }
     if (!turning) for (const a of this.arrows) if (a.axis) body(g, p => this.at(p), a); else arrow(g, a.pts.map(p => this.at(p)), 1.6 * this.s, a);
     if (!turning) for (const a of this.arrows) if (grown(a)) turnsOver(g, this.at(a.over), 1.6 * this.s);
-    if (this.small) return;
+    this.badges(faces, turning); if (this.small) return;
     this.words(faces);
+  }
+  /** The signs: on the cube, and on the hidden faces that are drawn; while a layer turns only those on the cube, each where its piece is now. */
+  badges(faces, turning) {
+    if (!this.signed) return; const { g } = this;
+    for (const { ids, kind } of this.signs) {
+      const f = ids[0][0], float = FLOAT[f], at = ids.reduce((s, id) => add(s, PLACE[id], 1 / ids.length), [0, 0, 0]).map((v, i) => v + SPIN[ids[0]][i] * .5), r = this.s * .25;
+      if (turning) { const { p, alpha } = this.riding(ids[0], at, turning); if (alpha) badge(g, this.at(p), kind, r, alpha); } else if (!float || faces.includes(f)) badge(g, this.at(float ? add(at, float) : at), kind, r);
+    }
+  }
+  /** A sign while its layer turns (#276): where its piece is now, and how much of it is seen: less the more its square looks away, nothing behind the cube. (As in the Bandaged 3x3 app.) */
+  riding(id, at, { axis, layers, angle }) {
+    const on = layers.includes(PLACE[id][axis]), [a, b] = [(axis + 1) % 3, (axis + 2) % 3], turn = ([...v], by) => { const c = Math.cos(by), s = Math.sin(by), x = v[a], y = v[b]; v[a] = x * c - y * s; v[b] = x * s + y * c; return v; };
+    const n = on ? turn(SPIN[id], angle) : SPIN[id], p = on ? turn(at, angle) : at, looks = (n[0] + n[1] + n[2]) / Math.sqrt(3); if (looks <= 0) return { p, alpha: 0 };
+    const inside = q => q.every(v => Math.abs(v) < 2.47), among = q => layers.includes(Math.max(-2, Math.min(2, Math.round(q[axis]))));
+    for (let t = .1; t < 5; t += .1) { const q = p.map(v => v + t), r = turn(q, -angle); if (inside(q) && !among(q) || inside(r) && among(r)) return { p, alpha: 0 }; }
+    return { p, alpha: Math.min(1, looks * 4) };
   }
 
   /** The words beside the faces that are drawn; "front" and "right" only where all stand round the cube. alpha: how much of them is seen; other: on the way to or from these faces, a word that is there too is there all the time. */
@@ -144,15 +164,17 @@ export class Drawing extends Moving {
     const run = ++this.run;
     let c = cube.copy();
     for (const m of moves) {
-      const [axis, layers, k] = spec(m), angle = (k === 3 ? -1 : k) * Math.PI / 2, over = this.clock(k === 2 ? PACE.halfTurn : PACE.turn);
+      const [axis, layers, k] = spec(m), angle = (k === 3 ? -1 : k) * Math.PI / 2, ms = k === 2 ? PACE.halfTurn : PACE.turn, over = this.clock(ms);
+      let sound = 'xyz'.includes(m[0]) ? null : this.sound; sound?.slide(ms / this.rate);      // a click for each turn of a layer, none when the whole cube is turned (#274)
       while (true) {
         const f = over();
-        if (run !== this.run) return false;
+        if (run !== this.run) { sound?.stop(); return false; }
+        if (sound && f >= CLICK_AT) { sound.click(this.rate >= PACE.fast); sound = null; }      // the layer looks closed before f is 1
         this.show(c, marks, { axis, layers, angle: angle * (f * f * (3 - 2 * f)) });
         if (f === 1) break;
         await new Promise(r => setTimeout(r, 16));
       }
-      c = c.copy().turn(m); marks = marks.map(x => (x.still ? x : { ...x, place: moved(x.place, m) }));
+      c = c.copy().turn(m); this.signs = ridden(this.signs, m); marks = marks.map(x => (x.still ? x : { ...x, place: moved(x.place, m) }));
       this.show(c, marks);
       await new Promise(r => setTimeout(r, PACE.afterTurn / this.rate));
       if (run !== this.run) return false;

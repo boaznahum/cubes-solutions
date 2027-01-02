@@ -5,7 +5,7 @@ import { STAGES, next as ask } from './engine5.js';
 import { big, moved, pieceOf, spot } from './cube.js';
 import { simple } from './page.js';
 import { NAMES } from './assemble.js';
-import { SAY34, SAY_Y } from './guide34.js';
+import { SAY34, SAY_Y, signed } from './guide34.js';
 import { LAST, SECOND } from './layers.js';
 
 const NOW = 'Now do the moves.', ORDER = 'BRGO', NUMBER = ['', 'One edge is', 'Two edges are', 'Three edges are'];
@@ -138,7 +138,7 @@ export function part5({ cube, step: add, next, slow, later, known }) {
     if (hit.over) { pale = 'all'; step({ opens: 5, title: 'Turn z2', acts: [...whole(hit.moves, []), S.white], place: { stage: null } }); pale = name; hit = ask(name, rules(), see); }
     const right = name === 'middle' ? ['FR', 'BR', 'BL', 'FL'].filter(at => [...at].every(f => see(at, f) === see(f, f))).length : 0;
     if (hit.do === 'done') { step({ title: NAME[name], acts: [S.stage[name], S.already[name]], wait: false }); continue; }
-    step({ title: NAME[name], acts: [S.stage[name], ...why(S.aim[name], name === 'places' && S.turned, right && S.some(right)), ...(name === 'twist' ? [S.noTurn(NAMES[see('F', 'F')]), S.broken, S.keep] : [])], wait: slow() });
+    step({ title: NAME[name], acts: [S.stage[name], ...why(S.aim[name], name === 'places' && S.turned, right && S.some(right)), ...(name === 'twist' ? [S.noTurn(NAMES[see('F', 'F')]), S.broken, S.keep] : []), ...(name === 'middle' ? [] : signed(known))], wait: slow() });
     for (; hit.do !== 'done'; hit = ask(name, rules(), see, mine)) {
       ({ middle, up, sides, places, twist })[name](hit);
       last = hit.do === 'case' ? hit.rule.case : hit.do; mine = hit.piece || null;

@@ -1,4 +1,8 @@
 // The page: photos -> check -> guiding. Everything runs in the browser.
+import { standing } from './signs.js';
+import { settings } from '../../shared/settings.js';
+import { clicks } from '../../shared/click.js';
+import { top } from '../../shared/top.js';
 import { needed } from './view.js';
 import { answer, reason, solvable } from './analyse.js';
 import { scramble } from './scramble.js';
@@ -282,7 +286,12 @@ function follow() {
 $('byHand').onclick = enter;
 
 // ---- 2. guiding
-const drawing = new Drawing($('cube')), voice = new Voice(line);
+const click = clicks(), set = settings(KEEP, { signs: true, sound: click }, name => { if (name !== 'signs') return; drawing.signed = set.now.signs; if (!$('guide').hidden) drawing.again(); });      // the gear in the menu (#272)
+const drawing = new Drawing($('cube')), voice = new Voice(line); drawing.signed = set.now.signs;
+// The click of a turn (#274) is heard only while the voice is on (Boaz, 2027-01-01)
+drawing.sound = { slide: ms => voice.on && click.slide(ms), click: quiet => voice.on && click.click(quiet), stop: () => click.stop() };
+/** In a tap: the browser lets the voice and the click of a turn be heard from now on. */
+const wake = () => { voice.unlock(); click.unlock(); };
 drawing.faces = 'LBD'; drawing.free = () => { const o = $('cubebox').getBoundingClientRect(); return [...['pace', 'movesBtn', 'after'].map($)].filter(e => e && e.offsetWidth).map(e => e.getBoundingClientRect()).map(r => [r.left - o.left, r.top - o.top, r.right - o.left, r.bottom - o.top]); };      // the buttons on the picture (#258)
 /** A row of the white cross: beside the cube stands a small one, as it is after these moves (#277). Its room is kept in all of this part, so the cube doesn't jump. */
 const result = new Drawing($('afterCube'), true);
@@ -314,7 +323,7 @@ const doneOf = (i, k) => (Number.isInteger(k.turned) && k.turned >= 0 && i === k
 
 /** last: a kept cube, to go on with. still: after a reload; the page may not play a sound before a tap. */
 async function begin(cube, source = 'photos', last = null, still = false) {
-  if (still) addEventListener('click', () => voice.unlock(), { once: true, capture: true }); else voice.unlock();
+  if (still) addEventListener('click', wake, { once: true, capture: true }); else wake();
   await page;
   if (!cases) return;
   if (!last) way = readers(); if (!still) mine.setLink(null);
@@ -330,7 +339,7 @@ let linkedAt = -1;                                                  // the page 
 async function linked(hash = location.hash) {
   const a = linkOf(hash); if (!a) return; if (!$('guide').hidden) halt(); if (!await loaded()) return;
   const c = bank.find(c => c.id === a.ready); if (!c) return $('choose').click();
-  addEventListener('click', () => voice.unlock(), { once: true, capture: true });
+  addEventListener('click', wake, { once: true, capture: true });
   const was = readers(); way = a.way === 'advanced' ? 'quick' : 'learn'; mine.setLink({ was, way }); start = ready(c); from = 'bank'; steps = script(start, cases, way, from, later); bar.jumped = -1; at = Math.max(0, pageOf(steps, a.step)); linkedAt = at; if (at) bar.jumped = at;
   opener.opened(); say(''); screen('guide'); go(at);
 }
@@ -446,7 +455,7 @@ async function go(i, done = 0, fast = false) {               // done: turns of t
   const wait = async ms => { for (let t = 0; t < ms && !skims(); t += 50 * tempo()) { await bar.gate; if (!on()) return false; await new Promise(r => setTimeout(r, 50)); } await bar.gate; return on(); };
   let cube = cubeAt(s, done), acts = s.acts;
   if (done) { let n = 0; acts = acts.slice(acts.findIndex(a => a.move && ++n === done) + 1); }
-  drawing.stop(); paint(s, !tries.length); bar.says('Pause'); bar.show(false); drawing.arrows = [];
+  drawing.stop(); paint(s, !tries.length); bar.says('Pause'); bar.show(false); drawing.arrows = []; drawing.signs = standing(steps, i, done);
   const rows = t => [...box.children].slice(t.row, t.row + t.rows);
   tries.forEach(t => rows(t).forEach(li => { li.hidden = true; }));     // the answers come when they are said
   box.scrollTop = 0; edges();
@@ -460,6 +469,7 @@ async function go(i, done = 0, fast = false) {               // done: turns of t
   // a sentence, and while it is said the outlines fade in; the one that it names flashes until it is over
   const point = async (text, marks) => { const saying = speak([text]), [said, there] = await Promise.all([saying, wait(PACE.firstWords).then(async ok => ok && await placed && await drawing.fade(cube, drawn, marks, namedIn(text) ? PACE.outlineNamed : PACE.outline) && glowing(text, marks, saying))]); drawn = marks; return said && there; };
   for (const a of acts) {
+    if (a.signs && !set.now.signs) continue;                          // nothing to explain
     if (a.move && s.together) title(s, (s.start || 0) + done);
     const arrows = a.arrows || a.move && !s.sequence && [['turn', a.move]];                // before a turn that isn't one of a row: which way it goes
     if (arrows) { const [c, d] = [cube, drawn]; grown = placed.then(ok => ok && drawing.grow(c, d, arrows, a.move ? PACE.arrow / 2 : PACE.arrow)); }               // nobody waits for them; they stay until the first turn
@@ -492,7 +502,7 @@ async function go(i, done = 0, fast = false) {               // done: turns of t
     } else if (!(await speak(t.say))) return;
     if (k < tries.length - 1 && !(await wait(PACE.afterCase))) return;
   }
-  if (!(await placed)) return; if (!tries.length) drawing.show(cube, s.marks);
+  if (!(await placed)) return; drawing.signs = standing(steps, i, moves); if (!tries.length) drawing.show(cube, s.marks);
   if (bar.rush && !s.end) { await bar.gate; if (on()) runOn(); return; }
   if (s.end) auto.end();
   if (auto.on) {
@@ -514,7 +524,7 @@ function halt(done = null, open = false) {
   bar.free(); voice.stop(); drawing.stop(); drawing.arrows = []; const y = box.scrollTop; paint(s); box.scrollTop = y; edges(); stands(); if (part && s.together) title(s, (s.start || 0) + done); else title(s); bar.says(part ? 'Go on' : 'Repeat'); bar.show(true);
 }
 /** The screen while nothing moves: its end, or where it waits. */
-function stands() { const s = steps[at]; if (waits === null) drawing.show(s.after, s.marks); else drawing.show(cubeAt(s, waits), marksAt(s, waits)); }
+function stands() { const s = steps[at]; drawing.signs = standing(steps, at, waits ?? s.turn.length); if (waits === null) drawing.show(s.after, s.marks); else drawing.show(cubeAt(s, waits), marksAt(s, waits)); }
 function next() {
   if (waits !== null) { go(at, waits); return; }
   if (at >= steps.length - 1) return;
@@ -570,7 +580,8 @@ const fixed = [];                                                    // the text
 for (const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); w.nextNode();) { const n = w.currentNode, en = n.data.trim(); if (en && !n.parentNode.closest('script,.lang,[data-own]')) fixed.push([t => { n.data = n.data.replace(n.data.trim(), () => t); }, en]); }
 for (const e of document.querySelectorAll('[aria-label]:not([data-own])')) fixed.push([t => e.setAttribute('aria-label', t), e.getAttribute('aria-label')]);
 fixed.push([t => { document.title = t; }, document.title]);
-menu({ version: VERSION, notes: NOTES, ...ABOUT, hold: (on, left) => bar.menu(on, left) });
+menu({ version: VERSION, notes: NOTES, ...ABOUT, settings: set, hold: (on, left) => bar.menu(on, left) });
+top({ lost: $('lostBtn'), again: $('again'), back: $('out'), home: $('restart'), settings: set });      // icons at the top of the guiding, and the gear (#275)
 const fitting = none({ screen: name => screen(name), hold: () => T(`the ${asked[0]} face towards you, the ${asked[1]} middle square at the bottom`), fresh: () => (byHandNow ? enter() : newPhotos()), words: { get en() { return byHandNow ? HAND_WORDS.en : {}; }, get he() { return byHandNow ? HAND_WORDS.he : {}; } } });
 function language(l) {
   setLang(l);
@@ -585,7 +596,7 @@ document.querySelectorAll('.lang').forEach(b => { b.onclick = () => {
   const l = lang === 'he' ? 'en' : 'he', on = !$('guide').hidden; let from1 = null;      // from1: it waited after so many turns
   try { localStorage.setItem(KEEP + '-lang', l); } catch { /* private window */ }
   window.history.replaceState(null, '', location.pathname + location.hash);
-  if (on) { const plays = auto.on; from1 = waits; halt(); auto.on = plays; } voice.unlock();      // Auto plays on in the other language
+  if (on) { const plays = auto.on; from1 = waits; halt(); auto.on = plays; } wake();      // Auto plays on in the other language
   language(l);
   if (on) go(at, from1 || 0); else if (photos.length) thumbs();
 }; });

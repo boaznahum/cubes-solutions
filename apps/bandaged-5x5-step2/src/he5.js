@@ -37,6 +37,7 @@ export const EXACT5 = {
   "These corners and edges don't fit together. Press Put the colours right.": 'הפינות והצלעות האלה לא מתאימות זו לזו. לחצו על לתקן את הצבעים.', 'Step 5 could not be read from the guide. This page stops after step 4.': 'אי אפשר לקרוא את שלב 5 מהמדריך. הדף הזה נעצר אחרי שלב 4.',
   // the headings
   'What is left': 'מה נשאר', 'The first layer is done: the yellow one.': 'השכבה הראשונה גמורה: הצהובה.', 'Still to do: the second layer, four edges.': 'נשאר לעשות: השכבה השנייה, ארבע צלעות.', 'The second layer is done too.': 'גם השכבה השנייה גמורה.', 'Still to do: the last layer, the white one. First its cross.': 'נשאר לעשות: השכבה האחרונה, הלבנה. קודם הצלב שלה.', 'The white cross is done too.': 'גם הצלב הלבן גמור.', 'And then its corners.': 'ואחר כך הפינות שלה.', 'Still to do: the white corners.': 'נשאר לעשות: הפינות הלבנות.',
+  'Small signs: a tick is right, a cross is not right yet, a lock is finished.': 'סימנים קטנים: וי, נכון. איקס, עוד לא נכון. מנעול, גמור.',
   'The second layer': 'השכבה השנייה', 'The white cross': 'הצלב הלבן', 'The side colours': 'צבעי הצדדים', 'Corners to their places': 'הפינות למקומות שלהן', 'Turn the corners': 'מסובבים את הפינות', 'A dot': 'נקודה', 'An L': 'צורת L', 'A line': 'קו',
 };
 const C = '(blue|red|green|orange)';

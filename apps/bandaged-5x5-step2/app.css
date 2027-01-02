@@ -85,8 +85,8 @@ i.green { background: #1f7a43; } i.blue { background: #2362a8; } i.grey { backgr
 #safe { font-size: .85rem; }
 #lost h2 { border: 0; margin: .3rem 0; padding: 0; } #lost p { margin: .3rem 0; }
 /* narrow phones: the first line stays one line, with the version in it */
-@media (max-width: 385px) { .guiding .crumb a, #tools .link { font-size: 3.8vw; } #tools .link { padding-inline: .2rem; } #tools { margin-inline-end: -.2rem; } }
-/* Hebrew: its words are longer, and they stay on one line beside the "?" */ #tools { white-space: nowrap; } @media (max-width: 430px) { [dir=rtl] #tools .link { font-size: min(1rem, 3.55vw); padding-inline: .15rem; } }
+@media (max-width: 385px) { .guiding .crumb a { font-size: 3.8vw; } #tools { margin-inline-end: -.2rem; } }
+#tools { white-space: nowrap; }
 .guiding .crumb { margin: 0; } .guiding .ways button { padding: .35rem; min-height: 44px; } @media (max-width: 385px) { [dir=rtl] .guiding .ways button, .guiding[dir=rtl] .ways button { font-size: min(.95rem, 3.9vw); padding-inline: .15rem; white-space: nowrap; } }
 .guiding .cube { max-width: min(100%, 52vh); max-width: min(100%, 52svh); }
 #guide #cube { width: 100cqw; height: 100cqh; max-width: none; margin: 0; }      /* the picture fills its room; how large the cube is: src/view.js (#258) */

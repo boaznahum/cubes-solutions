@@ -3,7 +3,7 @@
 //   NODE_PATH=$(npm root -g) node apps/shared/test/_settings.cjs [APP] [live] [OUTDIR for pictures]      APP: 2x2, skewb, ...; the signs are looked for from page to page in ready cube 2 of the list. An app with signs gets a line in EXPLAINS
 const args = process.argv.slice(2), fs = require('fs'), path = require('path'), APPS = path.join(__dirname, '../..'), is = a => /^[\w-]+$/.test(a) && fs.existsSync(path.join(APPS, a, 'src/app.js')), app = args.find(is) || 'polaris-cube', polaris = app === 'polaris-cube', out = args.find(a => a !== 'live' && !is(a)), { open, ready } = require('./_site.cjs')(app, true);
 /** Where the text explains the signs: the address of the page, or a ready cube (its number in the list) and the title of the page. The Polaris looks it up itself. */
-const EXPLAINS = { 'beginner-3x3': '#ready=c06&step=4a', 'bandaged-3x3-tiles': { cube: 24, title: 'Step 2: the bottom layer' }, '2x2': '#ready=c08&step=2' };
+const EXPLAINS = { 'beginner-3x3': '#ready=c06&step=4a', 'bandaged-3x3-tiles': { cube: 24, title: 'Step 2: the bottom layer' }, '2x2': '#ready=c08&step=2', 'bandaged-5x5-step2': '#ready=c08&step=3' };
 let bad = 0; const ok = (is, what) => { if (!is) bad++; console.log(`${is ? 'ok' : 'WRONG'}: ${what}`); };
 (async () => {
   const site = await open(args.includes('live') ? 'live' : ''), ROW = '#menu [data-part=settings]', SIGNS = '#menu [data-set=signs]', MANY = polaris ? 300 : 40; if (out) fs.mkdirSync(out, { recursive: true });
@@ -12,9 +12,9 @@ let bad = 0; const ok = (is, what) => { if (!is) bad++; console.log(`${is ? 'ok'
   /** The Polaris: the page that explains the signs; it stands still. */
   const goPolaris = async p => { await p.click('#choose'); await p.waitForSelector('#list button'); await p.click('#list button:nth-child(2)'); await p.waitForFunction(() => globalThis.app?.steps?.length); await p.evaluate(async () => { const { SAY } = await import('./src/say.js'); const i = app.steps.findIndex(s => s.acts.some(a => a.say === SAY.signs)); if (i < 0) throw new Error('no page explains the signs'); app.go(i); }); await p.waitForFunction(() => !app.busy, null, { timeout: 90000 }); await p.waitForTimeout(300); };
   /** The other apps: from page to page to the first one with signs. Pause: it stands still. */
-  const still = async p => { if (await p.locator('#pause').isEnabled().catch(() => false) && /^(Pause|השהיה|עצירה)/.test(await p.evaluate(() => { const b = document.getElementById('pause'); return b.getAttribute('aria-label') || b.textContent; }))) await p.click('#pause').catch(() => {}); await p.waitForTimeout(300); };
+  const still = async p => { if (await p.locator('#pause').isEnabled().catch(() => false) && /^(Pause|השהיה|עצירה|הפסקה)/.test(await p.evaluate(() => { const b = document.getElementById('pause'); return b.getAttribute('aria-label') || b.textContent; }))) await p.click('#pause').catch(() => {}); await p.waitForTimeout(300); };
   /** Next, and while it is grey because the page plays, Pause before it. */
-  const next = p => p.evaluate(async () => { const $ = id => document.getElementById(id); for (let k = 0; $('next').disabled; k++) { if (k > 900) throw new Error('Next stays grey'); if (!$('pause').disabled && /^(Pause|השהיה|עצירה)/.test($('pause').getAttribute('aria-label') || $('pause').textContent)) $('pause').click(); await new Promise(r => setTimeout(r, 20)); } $('next').click(); });
+  const next = p => p.evaluate(async () => { const $ = id => document.getElementById(id); for (let k = 0; $('next').disabled; k++) { if (k > 900) throw new Error('Next stays grey'); if (!$('pause').disabled && /^(Pause|השהיה|עצירה|הפסקה)/.test($('pause').getAttribute('aria-label') || $('pause').textContent)) $('pause').click(); await new Promise(r => setTimeout(r, 20)); } $('next').click(); });
   /** Does the page at this address say "a tick ...", without the voice? It plays until then, or until its end, or 25 seconds. */
   const says = async (p, hash) => {
     if (!p.quiet) { await p.click('#sound'); p.quiet = true; }

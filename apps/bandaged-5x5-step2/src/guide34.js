@@ -57,6 +57,8 @@ export function partOf(cube, later) {
 }
 
 /** The steps of part 3 or 4. ctx: {cube, step(s): adds a step and turns the cube, next(): the next round, slow(): is the reader in step by step now, later, known} */
+/** What the small signs mean (signs.js): once, where they first come. */
+export const signed = known => { if (known.has('signs')) return []; known.add('signs'); return [{ say: 'Small signs: a tick is right, a cross is not right yet, a lock is finished.', signs: true }]; };
 export function part(n, { cube, step, next, slow, later, known }) {
   const S = SAY34, solve = n === 3 ? step3 : step4, name = S.part[n].slice(0, -1), out = (colour, places) => places.map(place => ({ place, colour }));
   const place = more => ({ part: n, ...more });
@@ -77,7 +79,7 @@ export function part(n, { cube, step, next, slow, later, known }) {
     known.add(id);
   }
   next();
-  step({ opens: n, title: `Step ${n}`, place: place(), acts: [S.part[n], S.goal[n], n === 3 ? S.stays : S.small, S.compare], part: n });
+  step({ opens: n, title: `Step ${n}`, place: place(), acts: [S.part[n], S.goal[n], n === 3 ? S.stays : S.small, S.compare, ...(n === 3 ? signed(known) : [])], part: n });
   if (!readRight(cube, n)) { step({ title: 'Some squares are not right', place: place(), acts: [S.misread], lines: [{ ok: false, text: 'Put the colours right, or take new photos.' }], end: true, mend: true, part: n }); return false; }
   for (let k = 0; ; k++) {
     const hit = solve(later[n], eyes(cube));
