@@ -29,7 +29,7 @@ export function holding(cube) {
 export const held = cube => cube.copy().turn(holding(cube));
 
 /** On the first page the Skewb moves by itself: the Left corner down and up again, then the Right one. */
-const SHOW = ['L', "L'", "R'", 'R'];
+export const SHOW = ['L', "L'", "R'", 'R'];
 
 /** All steps from this Skewb to the end. Each: {stage, round, count, cube (before the turn), after, turn: [moves], title, acts, before, marks (the outlines at its start and its end), wait, ...}
  *  open: {stage, intro}: begin in this stage, with or without its first words (the reader changed the way). */
@@ -63,7 +63,7 @@ export function script(start, rules, way, { from = 'photos', open = null } = {})
 
   if (!open) {
     const over = cube.solved(), todo = undone(cube), done = way === 'advanced' && !over ? STEPS[STEPS.indexOf(todo) - 1] : null;
-    step({ title: { bank: 'The Skewb you chose', scramble: 'The scrambled Skewb' }[from] || 'Your Skewb', acts: over ? [SAY.cube[from], SAY.ready] : [SAY.cube[from], { say: SAY.two, show: SHOW }, SAY.facing(NAMES[see('D', 'D')], NAMES[see('F', 'F')]), ...(done ? [SAY.from[done]] : []), ...why(SAY.plan), SAY.start], end: over });
+    step({ title: { bank: 'The Skewb you chose', scramble: 'The scrambled Skewb' }[from] || 'Your Skewb', acts: over ? [SAY.cube[from], SAY.ready] : [SAY.cube[from], SAY.facing(NAMES[see('D', 'D')], NAMES[see('F', 'F')]), ...(done ? [SAY.from[done]] : []), SAY.start], end: over });
     if (over) return steps;
   }
   const ready = open || slow ? 0 : STEPS.indexOf(undone(cube));      // the steps that the first words have spoken of already

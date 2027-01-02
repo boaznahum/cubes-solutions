@@ -9,6 +9,7 @@ const of = marks => marks.flatMap(m => (m.ids || squares(m.at)).map(id => id[0])
 const KNOWN = new WeakMap(), BEGINS = (s, was) => s.stage !== was.stage || s.round !== was.round;
 /** For each page of the guiding: the hidden faces, 'LBD', 'LB' ... ''. */
 export function needed(steps) {
+  if (steps[0]?.lesson) return steps.map(s => s.faces);                // a lesson says itself what it needs (lesson.js)
   if (KNOWN.has(steps)) return KNOWN.get(steps);
   const runs = []; steps.forEach((s, i) => {
     if (!i || BEGINS(s, steps[i - 1])) runs.push({ pages: [], faces: new Set(), marked: false }); const r = runs[runs.length - 1]; r.pages.push(i);

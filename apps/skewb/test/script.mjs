@@ -9,8 +9,9 @@ import { SAY, held, history, matters, names, script } from '../src/guide.js';
 import { readPage } from '../src/page.js';
 import { sentences } from '../build/sentences.mjs';
 import { change, first, made, pending } from '../src/way.js';
+import { course, lessonSays } from '../src/lesson.js';
 const { cases } = readPage(fs.readFileSync(new URL('../../../guides/skewb/index.html', import.meta.url), 'utf8'));
-let arrowed = 0; const N = +(process.argv[2] || 300), bad = {}, all = new Set(sentences()), used = new Set(), wrong = t => { bad[t] = (bad[t] || 0) + 1; };
+let arrowed = 0; const N = +(process.argv[2] || 300), bad = {}, all = new Set(sentences()), used = new Set(lessonSays(course(cases))), wrong = t => { bad[t] = (bad[t] || 0) + 1; };
 let seed = 7; const rnd = n => { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.floor(seed / 65536) % n; };
 const mixed = () => new Cube(SOLVED).turn(Array.from({ length: 40 }, () => ['R', "R'", 'L', "L'", 'y', 'side'][rnd(6)]).join(' ')), same = (a, b) => JSON.stringify(a) === JSON.stringify(b), total = { beginner: [], advanced: [] };
 const letter = Object.fromEntries(Object.entries(NAMES).map(([k, v]) => [v, k])), fits = (c, f) => CORNERS.filter(at => at.includes(f)).every(at => c.see(at, f) === c.see(f, f));
@@ -55,7 +56,6 @@ function look(steps, way) {
     if (new Set(here.filter(t => !Object.values(SAY.move).includes(t))).size !== here.filter(t => !Object.values(SAY.move).includes(t)).length) wrong('the same sentence twice on a page: ' + here.join(' / '));
     if (!same(marks, s.marks)) wrong(`${way}: the outlines at the end of "${s.title}" (${s.stage})`);
     if (!same(c.colours, s.after.colours)) wrong('the end of a step');
-    if (!i && s.stage === 'start' && !s.end && s.acts.findIndex(a => a.show) !== 1) wrong('the first page must move by itself, after one sentence');
     if (s.turn.length && !s.acts.some(a => a.arrows)) wrong('a turn without an arrow');
     // homeward (#265): a row that moves an outlined piece to another place has its arrow, and each arrow is what the model does. The star algorithm is one thing, its half round taken back
     const ways = s.acts.flatMap(a => a.arrows || []).filter(a => a[0] === 'centre' || a[0] === 'corner').map(a => a.join(' ')).sort(), star = s.sequence && s.before.some(x => x.colour === 'orange' && x.at.length === 1);
