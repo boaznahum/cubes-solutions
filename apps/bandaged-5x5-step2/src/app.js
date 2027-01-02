@@ -1,4 +1,5 @@
 // The page: photos -> check -> guiding. Everything runs in the browser.
+import { needed } from './view.js';
 import { answer, reason, solvable } from './analyse.js';
 import { scramble } from './scramble.js';
 import { onto, findFace, readFace } from './photos.js';
@@ -282,6 +283,13 @@ $('byHand').onclick = enter;
 
 // ---- 2. guiding
 const drawing = new Drawing($('cube')), voice = new Voice(line);
+drawing.faces = 'LBD'; drawing.free = () => { const o = $('cubebox').getBoundingClientRect(); return [...['pace', 'movesBtn', 'after'].map($)].filter(e => e && e.offsetWidth).map(e => e.getBoundingClientRect()).map(r => [r.left - o.left, r.top - o.top, r.right - o.left, r.bottom - o.top]); };      // the buttons on the picture (#258)
+/** A row of the white cross: beside the cube stands a small one, as it is after these moves (#277). Its room is kept in all of this part, so the cube doesn't jump. */
+const result = new Drawing($('afterCube'), true);
+function after(s) {
+  const box = $('after'), part = s.place?.stage === 'up', row = part && s.sequence?.length > 1; if (box.hidden === part) { box.hidden = !part; drawing.sat = null; }
+  box.style.visibility = row ? '' : 'hidden'; if (row) { result.pale = s.pale; result.show(s.after); }
+}
 let start = null, from = 'photos', steps = [], at = 0, way = 'learn', busy = false, turned = 0, waits = null;      // turned: the turns of this screen that are made; waits: after a reload in the middle of a screen: go on after so many turns (#223)
 const lookOf = s => `${s.title} ${packed(s.after)}`;
 /** A cube that was kept before 2026-12-25 has all squares by name. */
@@ -348,7 +356,7 @@ function paint(s, told = true) {
   pressed();
   const p = s.place;
   where(s, told);
-  title(s); drawing.pale = s.pale || null;
+  title(s); drawing.pale = s.pale || null; after(s);
   $('lines').replaceChildren(...s.lines.map(l => { const li = document.createElement('li'), text = show(l.text), name = p && /^(Case|מקרה) \d+/.exec(text); if (name) { const e = document.createElement('span'); e.className = 'c-' + p.colour; e.textContent = name[0]; li.append(e, text.slice(name[0].length)); } else li.textContent = text; if (l.ok !== undefined) li.dataset.ok = l.ok; if (l.small) li.className = 'small'; if (l.head) li.className = 'head'; return li; }));
   if (at === bar.jumped || at === linkedAt) { const li = document.createElement('li'); li.className = 'head'; li.textContent = show(at === linkedAt ? 'This is an example.' : 'Your cube must look like this now.'); $('lines').append(li); }
   const to = bar.ahead(), n = to && !to.s.done && numberOf(to.s.place); $('skip').hidden = $('skip').disabled = !to;
@@ -444,25 +452,26 @@ async function go(i, done = 0, fast = false) {               // done: turns of t
   box.scrollTop = 0; edges();
   let tiles = tilesAt(s, done), drawn = marksAt(s, done);             // the moves of a case: the pink outline stays on the tile; drawn: the outlines that are on the cube now
   const orange = () => pink(tiles);
-  drawing.show(cube, drawn);
+  // other hidden faces: the cube grows or shrinks softly (#271). The words don't wait for it, all else that is drawn does
+  const placed = drawing.look(needed(steps)[i], cube, drawn, done || fast || turnsFirst || matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : PACE.zoom).then(ok => ok && on());
   if (bar.looks(i)) { put($('subtitle'), ''); if (!(await wait(PACE.autoLook))) return; }
   let grown = Promise.resolve();                                                              // the arrows have grown: only then may an outline flash, one drawing at a time
-  const glowing = async (text, marks, said) => { const colour = namedIn(text); if (!colour || skims() || !marks.some(m => m.colour === colour) || matchMedia('(prefers-reduced-motion: reduce)').matches) return true; let over = false; said.then(() => { over = true; }); await grown; return !on() || drawing.glow(cube, marks, colour, () => over || skims(), () => bar.paused); };
+  const glowing = async (text, marks, said) => { const colour = namedIn(text); if (!colour || skims() || !marks.some(m => m.colour === colour) || matchMedia('(prefers-reduced-motion: reduce)').matches) return true; let over = false; said.then(() => { over = true; }); await placed; await grown; return !on() || drawing.glow(cube, marks, colour, () => over || skims(), () => bar.paused); };
   // a sentence, and while it is said the outlines fade in; the one that it names flashes until it is over
-  const point = async (text, marks) => { const saying = speak([text]), [said, there] = await Promise.all([saying, wait(PACE.firstWords).then(async ok => ok && await drawing.fade(cube, drawn, marks, namedIn(text) ? PACE.outlineNamed : PACE.outline) && glowing(text, marks, saying))]); drawn = marks; return said && there; };
+  const point = async (text, marks) => { const saying = speak([text]), [said, there] = await Promise.all([saying, wait(PACE.firstWords).then(async ok => ok && await placed && await drawing.fade(cube, drawn, marks, namedIn(text) ? PACE.outlineNamed : PACE.outline) && glowing(text, marks, saying))]); drawn = marks; return said && there; };
   for (const a of acts) {
     if (a.move && s.together) title(s, (s.start || 0) + done);
     const arrows = a.arrows || a.move && !s.sequence && [['turn', a.move]];                // before a turn that isn't one of a row: which way it goes
-    if (arrows) grown = drawing.grow(cube, drawn, arrows, a.move ? PACE.arrow / 2 : PACE.arrow);               // nobody waits for them; they stay until the first turn
-    if (a.lit) { drawing.pale = a.lit; drawing.show(cube, drawn); }                         // one part of the cube has its full colour while it is said (#80)
+    if (arrows) { const [c, d] = [cube, drawn]; grown = placed.then(ok => ok && drawing.grow(c, d, arrows, a.move ? PACE.arrow / 2 : PACE.arrow)); }               // nobody waits for them; they stay until the first turn
+    if (a.lit) { if (!(await placed)) return; drawing.pale = a.lit; drawing.show(cube, drawn); }                         // one part of the cube has its full colour while it is said (#80)
     if (a.flash && !skims()) {                                                                // the squares that the sentence speaks of (#93)
-      const said = speak([a.say]), [ok, there] = await Promise.all([said, drawing.flash(cube, [...drawn, ...a.flash], 'cyan', said, () => bar.paused)]);
+      const said = speak([a.say]), [ok, there] = await Promise.all([said, placed.then(ok => ok && drawing.flash(cube, [...drawn, ...a.flash], 'cyan', said, () => bar.paused))]);
       if (!ok || !there || !on()) return; drawing.show(cube, drawn);
     } else if (a.marks && a.say) { if (!(await point(a.say, a.marks))) return; }
-    else if (a.marks) { if (!(await drawing.fade(cube, drawn, a.marks, PACE.soonOutline)) || !on()) return; drawn = a.marks; }
+    else if (a.marks) { if (!(await placed) || !(await drawing.fade(cube, drawn, a.marks, PACE.soonOutline)) || !on()) return; drawn = a.marks; }
     else if (!a.rest) { const text = a.say || a, saying = speak([text]), there = glowing(text, drawn, saying); if (!(await saying) || !(await there)) return; }
     if (a.rest && !(await wait(PACE.beforeMoves))) return;
-    if (!a.move) continue;
+    if (!a.move) continue; if (!(await placed)) return;
     const along = a.along || orange(); drawing.arrows = []; await bar.gate; if (!on()) return;
     turning = true; speed(); if (!(await drawing.play(cube, [a.move], along)) || !on()) return; turning = false; speed();
     cube = cube.copy().turn(a.move); tiles = tiles.map(t => moved(t, a.move)); drawn = along.map(m => (m.still ? m : { ...m, place: moved(m.place, a.move) }));
@@ -470,7 +479,7 @@ async function go(i, done = 0, fast = false) {               // done: turns of t
     if (turnsFirst && done === moves) { await bar.gate; if (on()) go(i + 1); return; }
   }
   for (const [k, t] of tries.entries()) {
-    if (k) { drawn = s.open || s.marks; drawing.show(cube, drawn); }
+    if (!(await placed)) return; if (k) { drawn = s.open || s.marks; drawing.show(cube, drawn); }
     if (!(await point(SAY.look(t.number), t.all)) || !(await wait(PACE.beforeMoves))) return;
     rows(t).forEach(li => { li.hidden = false; li.classList.add('new'); });
     if (!t.line) where(s, true);
@@ -483,7 +492,7 @@ async function go(i, done = 0, fast = false) {               // done: turns of t
     } else if (!(await speak(t.say))) return;
     if (k < tries.length - 1 && !(await wait(PACE.afterCase))) return;
   }
-  if (!tries.length) drawing.show(cube, s.marks);
+  if (!(await placed)) return; if (!tries.length) drawing.show(cube, s.marks);
   if (bar.rush && !s.end) { await bar.gate; if (on()) runOn(); return; }
   if (s.end) auto.end();
   if (auto.on) {
@@ -499,6 +508,7 @@ go.run = 0;
 function outlines(s, i) { const l = s.lines[i], li = box.children[i]; drawing.show(s.after, l.marks || s.marks); [...box.children].forEach(e => e.classList.toggle('now', e === li && !!l.marks)); edges(); }
 /** It stops, and shows the end of the screen. done: after so many of its turns, to go on from there. */
 function halt(done = null, open = false) {
+  if (steps.length) { drawing.faces = needed(steps)[at]; drawing.sat = null; }
   if (!$('guide').hidden && steps.length) keep();                     // the list too: "My cubes" goes on at the same turn
   const s = steps[at], part = done !== null && (open || done < s.turn.length); go.run++; auto.end(); busy = turning = false; bar.hurry(false); turned = part ? done : s.turn.length; waits = part ? done : null;
   bar.free(); voice.stop(); drawing.stop(); drawing.arrows = []; const y = box.scrollTop; paint(s); box.scrollTop = y; edges(); stands(); if (part && s.together) title(s, (s.start || 0) + done); else title(s); bar.says(part ? 'Go on' : 'Repeat'); bar.show(true);

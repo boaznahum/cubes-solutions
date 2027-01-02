@@ -7,6 +7,7 @@ import { pale6 } from './guide6.js';
 import { plain } from './plain.js';
 import { C30, floating, scene, solid } from './render.js';
 import { show } from './words.js';
+import { place } from './view.js';
 import { arrow } from '../../shared/arrow.js';
 import { solid as body } from '../../shared/solid.js';
 import { Moving, inside, keepDrawn, kept } from '../../shared/drawing.js';
@@ -29,12 +30,42 @@ export class Drawing extends Moving {
   /** small: only the cube, without the hidden faces */
   constructor(canvas, small = false) { super(canvas, small, PACE.flashNamed); this.pale = null; this.stays = null; }      // stays(square): it doesn't go with the move (the list of moves); pale: guide5.js, guide6.js
   room = 1;                                                           // a small picture: so much larger than the puzzle, for arrows that stand out from it (the list of moves)
+  /** The guiding (view.js, #258): the picture fills its room, and only these hidden faces are drawn. free(): the boxes of the buttons on it. null: all faces, in the shape of the picture. */
+  faces = null; free = () => [];
+  /** Other faces from now on, or another room for the cube: the cube grows or shrinks to its new size, those faces go and these come, softly (#271); drawn at once if nothing changes, or without ms. True at the end.
+   *  A phone must not draw the whole cube anew sixty times a second: it is drawn once, in its larger size, and these pictures are then only made smaller and paler. */
+  async look(faces, cube, marks, ms) {
+    const old = this.faces, there = () => { this.show(cube, marks); return true; };
+    const was = old !== null && this.seat && { ...this.seat }, run = ++this.run; this.faces = faces; if (!was || !ms) return there(); this.size(); if (old === faces && was.s === this.seat.s && was.ox === this.seat.ox && was.oy === this.seat.oy) return there();
+    const film = this.film(old, was, cube, marks); if (!film) return there();
+    for (const over = this.clock(ms); ;) { const f = over(); if (f === 1) break; film(f * f * (3 - 2 * f)); await this.next(); if (run !== this.run) return false; }
+    this.show(cube, marks); return true;
+  }
+  /** The pictures on the way from the faces `old`, with the cube at `was`, to those of now: f => draws it, 0 to 1. */
+  film(old, was, cube, marks) {
+    const S = scene(); if (!S) return null; this.size(); this.last = [cube, marks];
+    const { el, g, seat, faces } = this, { width: w, height: h } = el, d = window.devicePixelRatio || 1, px = o => ({ s: o.s * d, ox: o.ox * d, oy: o.oy * d }), from = px(was), to = px(seat), large = from.s > to.s ? from : to, { tiles, M } = this.seen(cube, marks);
+    const only = (a, b) => [...a].filter(f => !b.includes(f)).join(''), stay = [...old].filter(f => faces.includes(f)).join('');
+    const shots = [[only(old, faces), from, f => 1 - f], [only(faces, old), to, f => f], [stay, large, () => 1], [null, large, () => 1]].filter(([l]) => l !== '').map(([l, at, alpha], i) => {
+      const c = (this.shots ||= [])[i] ||= document.createElement('canvas'); c.width = w; c.height = h; S.start(w, h, at.s, at.ox, at.oy); if (l) floating(S, tiles, M, l); else solid(S, tiles, cube.tiles, M); c.getContext('2d').drawImage(S.el, 0, 0, w, h, 0, 0, w, h); return { c, at, alpha };
+    });
+    return f => {
+      if (el.width !== w || el.height !== h) return;                  // the phone was turned: the end of it comes at once
+      for (const k of ['s', 'ox', 'oy']) this[k] = from[k] + (to[k] - from[k]) * f; g.clearRect(0, 0, w, h);
+      for (const { c, at, alpha } of shots) { const k = this.s / at.s; g.globalAlpha = alpha(f); g.drawImage(c, this.ox - at.ox * k, this.oy - at.oy * k, w * k, h * k); }
+      for (const [l, a] of [[old, 1 - f], [faces, f]]) this.words(l, a, l === old ? faces : old); g.globalAlpha = 1;
+    };
+  }
   again() { this.behind = null; super.again(); }                      // the phone may have emptied the kept floating faces too
   next() { return new Promise(r => setTimeout(r, 30)); }
 
   size() {
-    const w = this.wide = this.el.clientWidth || this.wide || 360, r = window.devicePixelRatio || 1, h = w * (this.small ? 1.12 : 1.02);
-    if (this.el.width !== Math.round(w * r)) { this.el.width = Math.round(w * r); this.el.height = Math.round(h * r); }
+    const w = this.wide = this.el.clientWidth || this.wide || 360, r = window.devicePixelRatio || 1, h = this.faces === null ? w * (this.small ? 1.12 : 1.02) : this.high = this.el.clientHeight || this.high || 365;
+    if (this.el.width !== Math.round(w * r) || this.el.height !== Math.round(h * r)) { this.el.width = Math.round(w * r); this.el.height = Math.round(h * r); }
+    if (this.faces !== null) {
+      const key = [w, h, this.faces, document.documentElement.dir].join(); if (this.sat !== key) { this.sat = key; const one = place(w, h, this.faces, this.free()); this.seat = { ...one, s: one.s * .6 }; }      // (place() counts in cubies of the big 3x3)
+      const { seat } = this; this.s = seat.s * r; this.ox = seat.ox * r; this.oy = seat.oy * r; return;
+    }
     this.s = this.el.width / (this.small ? 9.1 * this.room : 17.4); this.ox = this.el.width / 2; this.oy = this.el.height * (this.small ? .5 : .445);
   }
   at([x, y, z]) { return [this.ox + (x - z) * C30 * this.s, this.oy + ((x + z) / 2 - y) * this.s]; }
@@ -55,23 +86,35 @@ export class Drawing extends Moving {
     }
     return null;
   }
+  /** The tiles with their colours, and the outlines with their tiles. */
+  seen(cube, marks) {
+    const long = cube.long(), six = this.pale === 'side' || this.pale === 'white', isGrey = id => this.stays ? this.stays(id) : (six ? pale6(cube, id, this.pale, long) : isPale(cube, id, this.pale, long));
+    const tiles = CELLS.filter(id => !(long[id] && long[id] < id)).map(id => [id, long[id] || id, cube.colours[id] + (isGrey(id) && (!long[id] || isGrey(long[id])) ? 'pale' : '')]), M = marks.map(m => ({ ...m, tiles: outlined(m) }));
+    return { tiles, M };
+  }
   /** marks: [{place: 'F14 F24', colour: 'orange'}]; turning: {axis, layers, angle} while a move goes on: the outlines turn with their layer (still: a place that its layer doesn't take along, #75) */
   show(cube, marks = [], turning) {
     this.last = [cube, marks, turning]; this.size();
-    const g = this.g, { width: w, height: h } = this.el, S = scene(), long = cube.long(), six = this.pale === 'side' || this.pale === 'white', isGrey = id => this.stays ? this.stays(id) : (six ? pale6(cube, id, this.pale, long) : isPale(cube, id, this.pale, long));
-    const tiles = CELLS.filter(id => !(long[id] && long[id] < id)).map(id => [id, long[id] || id, cube.colours[id] + (isGrey(id) && (!long[id] || isGrey(long[id])) ? 'pale' : '')]), M = marks.map(m => ({ ...m, tiles: outlined(m) }));
+    const g = this.g, { width: w, height: h } = this.el, S = scene(), faces = this.faces ?? 'LBD', { tiles, M } = this.seen(cube, marks);
     const start = () => S.start(w, h, this.s, this.ox, this.oy), put = (from, on = g) => { on.clearRect(0, 0, w, h); on.drawImage(from, 0, 0, w, h, 0, 0, w, h); };
-    if (!S) { g.clearRect(0, 0, w, h); plain(this, tiles, M, turning); }
+    if (!S) { g.clearRect(0, 0, w, h); plain(this, tiles, M, turning, faces); }
     else if (this.small) { start(); solid(S, tiles, cube.tiles, M, turning); put(S.el); }
     else if (turning) {                                             // the floating faces wait until the turn is over: their picture is made once
-      const key = JSON.stringify([w, tiles, M]), b = this.back = this.back || document.createElement('canvas');
-      if (this.behind !== key) { this.behind = key; b.width = w; b.height = h; start(); floating(S, tiles, M); const on = b.getContext('2d'); on.globalAlpha = .3; put(S.el, on); }
+      const key = JSON.stringify([w, h, tiles, M, faces, this.s, this.ox, this.oy]), b = this.back = this.back || document.createElement('canvas');
+      if (this.behind !== key) { this.behind = key; b.width = w; b.height = h; start(); floating(S, tiles, M, faces); const on = b.getContext('2d'); on.globalAlpha = .3; put(S.el, on); }
       start(); solid(S, tiles, cube.tiles, M, turning); put(b); g.drawImage(S.el, 0, 0, w, h, 0, 0, w, h);
-    } else { start(); floating(S, tiles, M); solid(S, tiles, cube.tiles, M); put(S.el); }
+    } else { start(); floating(S, tiles, M, faces); solid(S, tiles, cube.tiles, M); put(S.el); }
     if (!turning) for (const a of this.arrows) if (a.axis) body(g, p => this.at(p), a); else arrow(g, a.pts.map(p => this.at(p)), 1.6 * this.s, a);
     if (!turning) for (const a of this.arrows) if (grown(a)) turnsOver(g, this.at(a.over), 1.6 * this.s);
     if (this.small) return;
-    this.names([['left', [-7.1, 3.1, -.6]], ['back', [-.6, 3.1, -7.1]], ['front', [-3.7, -4.2, 2.5]], ['right', [2.5, -4.2, -3.7]], ['bottom', [3.2, -7.1, 3.2]]].map(([t, p]) => [show(t), p]), .62 * this.s);
+    this.words(faces);
+  }
+
+  /** The words beside the faces that are drawn; "front" and "right" only where all stand round the cube. alpha: how much of them is seen; other: on the way to or from these faces, a word that is there too is there all the time. */
+  words(faces, alpha = 1, other = null) {
+    const named = { left: 'L', back: 'B', bottom: 'D' }, has = (l, t) => (named[t] ? l.includes(named[t]) : l === 'LBD');
+    for (const [both, a] of other === null ? [[false, alpha]] : [[false, alpha], [true, alpha < .5 ? 0 : 1]]) { if (!a) continue; this.g.globalAlpha = a; this.names([['left', [-7.1, 3.1, -.6]], ['back', [-.6, 3.1, -7.1]], ['front', [-3.7, -4.2, 2.5]], ['right', [2.5, -4.2, -3.7]], ['bottom', [4.58, -7.1, .92]]].filter(([t]) => has(faces, t) && (other === null || has(other, t) === both)).map(([t, p]) => [show(t), p]), Math.min(.62 * this.s, 15 * (window.devicePixelRatio || 1))); }
+    this.g.globalAlpha = 1;
   }
 
   /** Arrows (the kinds in arrows.js) grow on the cube; they stay until this.arrows is emptied. */

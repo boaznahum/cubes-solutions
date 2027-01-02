@@ -5,7 +5,7 @@
 // A fourth word, 'swap': two change places, so each arrow has a wide bow on its own side.
 // Step 5 has the arrows of the 3x3 app (#81), on the big 3x3: ['swap', a, b]: two on the top change places; ['round', a, b, c]: each to the next, on the top; ['in', side]: the top front edge goes down to the right (1) or the left (-1);
 // ['turn', move, at, times]: the same turn so many times, one long arrow; ['go', a, b]: one colour of an edge goes from square a to square b, and where its piece turns over on the way a round sign stands on the arrow; ['tip']: the corner stays at the bottom front right, and its lower side comes to the right;
-// ['pop']: out of the front right to the top, dashed: it only gets out; ['roll', side, top]: this side comes up; ['drop', side, top]: the top goes down to this side. a, b, side, top: squares.
+// ['pop']: out of the front right to the top, dashed: it only gets out; ['roll', side, top]: this side comes up. a, b, side, top: squares.
 import { PLACE, SPIN, moved, pieceOf, spec } from './cube.js';
 import { row as points } from '../../shared/arrow.js';
 import { whole } from '../../shared/solid.js';
@@ -77,7 +77,7 @@ export function leads(from, moves) {
 }
 const KIND = { turn: (move, at, times) => (spec(move)[0] === 1 || !at ? around(move, at, times) : wheel(move, at)), to, tile, go, tip: () => curve([2.05, -2.62, 2.05], [2.85, -2.85, 2], [2.62, -1.6, 2]),
   swap: (a, b) => Object.assign(half(a, b), { both: true }), in: side => curve([0, 2.7, 1.8], side > 0 ? [.4, 1.8, 3.2] : [-.9, 2, 3.2], [1.67 * side, -.1, 2.7]), pop: () => Object.assign(curve([2.7, .15, 1.67], [2.9, 3.5, .9], [.2, 2.7, -1.5]), { dash: true }),
-  roll: (side, top) => roll(side, top), drop: (side, top) => roll(side, top).reverse() };
+  roll: (side, top) => roll(side, top) };
 /** Each: its points; both: a head at each end; dash: in pieces. */
 export const drawn = list => list.flatMap(([kind, ...a]) => (kind === 'round' ? a.map((p, i) => bow(p, a[(i + 1) % a.length])) : [KIND[kind](...a)]));
 /** The whole cube turns (#260): the axis out of the side that is seen, and a ring round it. */
