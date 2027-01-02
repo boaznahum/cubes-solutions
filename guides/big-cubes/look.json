@@ -1,0 +1,12 @@
+{
+  "about": "How the real 4x4 looks, measured on Boaz's photos (Drive, folder 4x4: 5024, 5029, 5030). Lengths: a piece is 1 wide, a cube of n layers is n. core_in: the dark ball inside has the radius n/2 - core_in. The same pieces make a cube of any size. Read by tools/big-cubes/cube3d.py and figures.py.",
+  "gap": 0.02,
+  "round": {"about": "The corner of a side where four pieces meet. Together four of them leave the small hole.", "inner": 0.17, "rim": 0.035},
+  "bevel": 0.05,
+  "coloured_depth": 0.34,
+  "core_in": 0.62,
+  "inside": "#141416",
+  "rim": "#8d8a83",
+  "roughness": 0.3,
+  "colours": {"white": "#e6e3dd", "yellow": "#e2dc26", "blue": "#0b6cc6", "green": "#3fa51f", "red": "#cb0d07", "orange": "#f4762a", "grey": "#a3a19c"}
+}
