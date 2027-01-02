@@ -13,8 +13,8 @@ Fixed on 2 January 2027. **It gets shorter, never longer:** something new that a
    - [x] "Launch position", "עמדת זינוק" (#316) in the text and the voice (1.4, 2 January)
    - [x] the drawn films with a voice (#252)
    - [x] the films with the realistic cube (#253), logo and descriptions (#216, #264): in Drive, 2 January
-2. **2x2x3**
-   - [ ] app: the voice (#308); photos in uneven light (#311); the picture after the background
+2. **2x2x3: finished, 2 January**
+   - [x] app 1.2: the voice (#308); photos in uneven light better (#311 stays open: the worst light asks for new photos a little too often); the picture after the background
    - [x] the films with a voice, with the drawn cube (#310): in Drive, 2 January
 3. **Skewb: finished, 2 January**
    - [x] the films with a voice (#315): in Drive, 2 January
