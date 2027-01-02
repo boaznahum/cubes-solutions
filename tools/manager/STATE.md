@@ -21,6 +21,8 @@ Boaz, then the manager, then one QA for each cube, then its Guide, App and Video
 - A cube opens again: search `STATE-2026-12.md` for it, there are small things for its next QA.
 - The page "Cube sessions" is built by the SessionsWatcher; I put the rows on it that the QAs send (`rules/all-roles.md`).
 - GitHub Actions are off (Boaz, 29 December); only Pages publishes.
+- **The Token saver belongs to the SessionsWatcher** (Boaz, 2 January 2027): it starts it once a day and shuts it down; the manager doesn't start, close or archive it. Its suggestions come into the queue as **pending**, beginning `[Token saver]`: print each pending item whole every time Boaz writes, until he has handled it.
+- **The goal and who is at work:** `tools/manager/GOAL.md`. All seven cubes finished on 2 January 2027; the Redi Barrel: its guide, by Boaz's own fixes.
 
 ## Keep it true
 
