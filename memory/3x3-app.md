@@ -1,4 +1,4 @@
-Saved 2027-01-02 12:00 UTC, commit 9c74afa4a
+Saved 2027-01-02 12:01 UTC, commit 9c74afa4a
 
 **State, 2027-01-02.** Live: 1.53 (#279, play with the cube, with its 16 voice clips). The QA (message 337) gave, in this order: #276, #250, #316 (tools/manager/GOAL.md). Don't stop for a question that is not critical: decide, tell the QA. New sentences: ask the QA for the paid clips first, one run when the words are frozen, never in a test.
 
@@ -9,7 +9,7 @@ Commit 04663082 (branch pushed). Pictures looked at: good. The full test runs si
 ## Ready: #285, pushed by the bandaged App in one push with the guide, not by me
 Branch claude/role-3x3-app-numbers, commit 00133192: recipe.js, 1.54. (claude/role-3x3-app-285 is out of date, it holds #276 too.) After that push: merge main into claude/role-3x3-app, #276 becomes 1.55 (version.js, notes.js). #250 and #316: the QA agreed, nothing to build.
 
-The QA (345) approved 4d470575 (branch claude/role-3x3-app-285, #276 and #285, 1.54) IF the full test of 04663082 is all green; I don't push, I send it the result. I told it: one of the two commits, never both; which one it took, its next message says.
+The QA (346) approved the small commit 00133192; the bandaged App pushes it with the guide, the QA tells me when. Then #276 goes on top as 1.55: short test of the merged commit, hash and the full test's result to the QA.
 
 ## Waits for Boaz
 Look at the live issues; the click and the play page on a real iPhone. To judge: in Step 6 after a U' the top edges keep the lock though their sides don't match. #209, the voice at Slow and Fast, the iPhone's screen in Auto.
