@@ -13,3 +13,6 @@ last: 1798912852
 ## taken 2027-01-02 18:00 UTC, from manager
     CLEAR REQUEST: manager is ready. Tell Boaz once; the list is role.sh clears, write it nowhere.
     - **[Clear Cube manager]** (02 January, 20:00) Ready. Open https://claude.ai/code/session_01YRgLpbsPz4AqibcXk5y3jh and type /clear.
+
+## new 2027-01-02 18:01 UTC, from 4x4-creator
+    ANSWERED Q-3a3e: "Sure and don't ask again" (to: may I switch on "repositories" and add boaznahum/cubesolve, only to read it). I go on with plan A.
