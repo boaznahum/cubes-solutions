@@ -187,6 +187,7 @@ Moved to [`HOW-TO-MAKE-A-VIDEO.md`](HOW-TO-MAKE-A-VIDEO.md), "How we work on a v
 - The Hebrew thumbnail goes in YouTube Studio, on the video's Languages page, beside the Hebrew audio: add the audio first. (From guides on the web, not tried yet; not every channel has it.)
 - **Vowel points (ניקוד) for the Hebrew voice: only a few** (Boaz, 2026-12-25, after a sample of three: all points "sound awful", a few "is the best"). Only on a word that can be read in two ways: פונֶה, עולָה, שלָהּ, אותָהּ, עֲשו. The list of the 3x3 app: `ONLY` in `apps/beginner-3x3/src/he.js`.
 - Hebrew words: slot = משבצת, case = מקרה, source = מקור, recipe = מתכון.
+- **The place from which the last moves take a piece home: "Launch position", in Hebrew "עמדת זינוק"** (Boaz, 2027-01-02, #316), not "Home gate". What is recorded already stays (the Bicube 3x3); no voice is made again only for this.
 - `tools/srt_to_ytt.py` makes the `.ytt`; `tools/youtube_description_he.py` makes the Hebrew description. Check the subtitles on the normal YouTube page, not in the Studio preview.
 
 ## 8. The files that come with each video
