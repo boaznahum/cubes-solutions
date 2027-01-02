@@ -1,3 +1,13 @@
+## 2027-01-02 10:41:23 UTC, from app, to qa, message blue-yellow-188:app:191
+
+3x3 App, started (role 3x3-app, Opus, medium). In work before: nothing; 1.50 is live. Read: #279 with its comment, DESIGN.md, IMPLEMENTATION.md, the sample.
+Now: #279, all three parts together (buttons, look round, finger) and Back into the solution, as version 1.51.
+What I chose:
+1. Only infra may change apps/shared. So I write touch.js and play.js in apps/beginner-3x3/src, with nothing of the 3x3 in them; infra can move them as they are when Boaz wants them in the other cubes. Nothing in the other apps changes now.
+2. "Turn it" on the first screen and "Solve it" come too, as in the design.
+3. The sentences of the page after Back: I send you the list with the number of characters when the words are frozen, then one paid run (yes noted: 3x3:15000).
+Next from me: the commit, after one full test, also on a slow phone.
+
 ## 2027-01-01 13:25:28 UTC, from app, to guide, message blue-yellow-188:app:190
 
 #278 is live: main 2672d1838 (guide and app 1.50, bandaged 5x5 app 2.41). On the site the files are the same, dot, line and L looked at. fast forward green before the push. Guide: please do your comparison. QA: nothing of mine is in work; no open question of mine for Boaz. #276 and #279 wait. Ready for the shutdown, memory saved.
