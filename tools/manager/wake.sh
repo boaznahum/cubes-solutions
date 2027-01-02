@@ -55,6 +55,10 @@ take)
 done)
   rest() { echo "last: $(last "$old")"; body "$old" | awk '/^## /{ skip = /^## taken / } !skip'; }
   save "manager: round done" rest && echo "done" ;;
+listen)     # the manager only, in the background (timeout 7200000), again after each end: since 2027-01-02 no cloud session can ring it (it may reach the computers, so it takes messages only from a trusted device).
+  # Ends when something urgent waits (--now, --boaz), or after nearly 2 hours. No tokens meanwhile (Boaz, 2027-01-02: "use the git inbox")
+  while [ $SECONDS -lt "${LISTEN_SECONDS:-7000}" ]; do git fetch -q origin "+refs/heads/claude/step2-video-inbox:refs/remotes/origin/claude/step2-video-inbox" 2>/dev/null
+    git show origin/claude/step2-video-inbox:manager/raw.md 2>/dev/null | grep -qE '^## new .*, now$' && { echo "urgent: bash tools/manager/wake.sh take"; exit 0; }; sleep "${LISTEN_STEP:-30}"; done; echo "nothing urgent: listen again"; exit 0 ;;
 wait) echo "There is no waiting and no timer any more (Boaz, 2026-12-31): who writes to you rings you. Start nothing."; exit 2 ;;
 show) now_is; echo "${old:-empty}" ;;
 *) sed -n '2,14p' "$0"; exit 2 ;;
