@@ -133,3 +133,11 @@ The four recipes of the leaflet. Needs a clear rule for a middle edge that is in
 - The QA's thought: teach one side, RIGHT, and name LEFT in one sentence; it avoids one of the two causes.
 
 Scripts: `leaflet_check.py` (the recipes), `leaflet_solve.py` (20,000 solves by the leaflet alone), `leaflet_human.py` (the same, seeing only what a human sees), `leaflet_two_swapped.py` (the last layer), `leaflet_colours.py` (by colours alone), `letters_picture.py` (the corners R, L, D and their turns), `last_layer_picture.py` (all cases of the last layer, by colours), `leaflet_middle.py` (the middle edges), `names_picture.py`, `flat_picture.py` and `flat_real_picture.py`, `middle_real_picture.py` (the pictures; the last two are the realistic barrel: it fits, it doesn't fit).
+
+## The guide is written (2 January 2027)
+
+Boaz: "Now rewrite the model and guide with the new approach!!!" The page, the model, the pictures and both sheets follow this method now. Found while writing, by `solve_by_page.py`:
+
+- **Four wrong in the last layer:** the recipe once doesn't always leave three. It leaves three, two, or four again; after a second time never four. So the page says: count again, still four: once more.
+- **A middle edge that fits none of the four pictures** has a simple rule: at the top on the far side of its place, the recipe of the top front **twice**; none at the top: along the middle layer, or, when its place is opposite, out to the top first.
+- All mixed barrels are solved by the page's words alone; about half of them meet two swapped edges, as on Boaz's barrel.
