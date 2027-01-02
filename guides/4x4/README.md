@@ -9,13 +9,15 @@ The plan, with the source of every sequence and what it was compared with: [`too
 | `index.html` | the page, written by hand |
 | `model.py` | what every sequence of the page does, in `CHECKS`. The cube itself is the one of `guides/big-cubes/model.py`. `python3 model.py` (under a second); it fails too when the page has a sequence that isn't in `CHECKS` |
 | `figures.py` | every picture, the states from the model. Alone it draws flat cubes, to try a layout; never commit those |
+| `cheat-sheet.html`, `cheat-sheet-bw.html` | one printed page each. The second is made from the first by `tools/4x4/bw_sheet.py`: change only the first. Their pictures: `figures.py`, `sheets` (`img/cheat-*.svg`, `img/bw/`) |
 | `img/photo.webp` | Boaz's photo 5029 (Drive, folder "4x4"), background removed by `tools/photo-cutout.py --size 900`, without the data of the file |
 
 Tools in `tools/4x4/`:
 
 - `solve_test.py [COUNT] [SEED]`: 2,000 fully mixed cubes, and 400 with the special cases put in, solved by the text of the page, of `big-cubes` and of the 3x3 guide, with colours only (20 seconds). Centres and pairs: `tools/big-cubes/solve_test.py`; the 3x3 steps: `guides/beginner-3x3/model.py`.
 - `real3d_guide.py [NAME ...] [--store FOLDER]`: **makes the pictures of the page,** with the realistic cube of `big-cubes` in the place of the flat one. Run it instead of `figures.py`. All of them: some five minutes in two parts at the same time, each with half of the names and the same `--store`; then nothing is drawn twice.
-- `look.cjs`: pictures, or the page at a heading, as on a phone or a computer, light or dark.
+- `look.cjs`: pictures, or the page at a heading, as on a phone or a computer, light or dark; `look.cjs FOLDER print`: both cheat sheets as they print.
+- `bw_sheet.py`: makes `cheat-sheet-bw.html`. Run it after every change of `cheat-sheet.html`.
 - `qa_model.py`: the QA's own engine, which reads the sequences from the page.
 
 ## Sources
@@ -48,13 +50,13 @@ What `solve_test.py` prints for the 2,000 fully mixed cubes: A came up in 50 % o
 
 ## Still missing
 
-Cheat sheets (colour and black and white). Until then the list of guides says "Under construction".
+Nothing of the plan. The list of guides says "Under construction" until the QA says that the guide is final.
 
 **The ids `centres`, `pairs`, `like-3x3`, `flipped-pair` and `corner-swap` never change.**
 
 ## The pictures
 
-The list that the QA read on 2 January 2027; all of it is drawn but the cheat sheets. "The cross to do again" has no picture of its own: it is the "after" of case B.
+The list that the QA read on 2 January 2027; all of it is drawn. "The cross to do again" has no picture of its own: it is the "after" of case B.
 
 Realistic, with the cube of `big-cubes`, from the front and right, "Figure N" under each. Grey: doesn't matter. On a phone before and after stand one below the other, small views two beside each other.
 
@@ -76,4 +78,4 @@ Realistic, with the cube of `big-cubes`, from the front and right, "Figure N" un
 | Case B | before → after: the top front and the top back pair, arrows both ways, the back as a hidden face. One picture after each of the 7 turns |
 | | then: the cross with its side colours to do again, and below it everything done |
 | | small, beside its sentence: two opposite pairs swapped, the corners right |
-| Cheat sheets | one each for: a row, the commutator, the pair sequence, A, B, and the six steps of the 3x3 |
+| Cheat sheets | a row, one piece, turn an edge round, join a pair, A (how to see it, where to hold it), B (the same); each in colour and with letters |

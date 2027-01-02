@@ -17,7 +17,7 @@ import figures as G
 import cube3d as C
 from PIL import Image
 POINTS = 84                                                     # of a drawn cube for each piece: enough for the largest one; then scaled down
-SHARP = {360: 3, 760: 2.5}                                      # picture points for each unit of a drawing this wide: a phone has 3 for each of its 360
+SHARP = {360: 3, 760: 2.5}                                      # picture points for each unit of a drawing this wide: a phone has 3 for each of its 360; the small ones of the cheat sheets too
 
 
 DRAWN = {}
@@ -49,7 +49,7 @@ def picture(n, seen, hidden):
 
 
 def draw(f, n, seen, hidden, ox, oy, s):
-    img, rx, ry = picture(n, seen, hidden); box = img.getbbox(); k = s / POINTS; sharp = SHARP[f.w]; buf = io.BytesIO()
+    img, rx, ry = picture(n, seen, hidden); box = img.getbbox(); k = s / POINTS; sharp = SHARP.get(f.w, 3.3); buf = io.BytesIO()
     x, y, w, h = ox - rx * s + box[0] * k, oy - ry * s + box[1] * k, (box[2] - box[0]) * k, (box[3] - box[1]) * k
     img.crop(box).resize((round(w * sharp), round(h * sharp)), Image.LANCZOS).save(buf, 'WEBP', quality=90, method=6)
     f.p.append(f'<image x="{x:.2f}" y="{y:.2f}" width="{w:.2f}" height="{h:.2f}" href="data:image/webp;base64,{base64.b64encode(buf.getvalue()).decode()}"/>')
