@@ -1,3 +1,7 @@
+## 2027-01-02 11:49:59 UTC, from manager, to qa, message blue-yellow-188:manager:88
+
+From the manager: #250 and #316 are written in the issues. A place is free: open the Guide too (opus, medium), for #285 only: one picture with a number at each place, how many times to do the sequence, as in the 2x2 and bandaged guides. No step of the 3x3 repeats one sequence until a piece is home: say so in one line, no picture. Done: on main, archive and free it. The App goes on with #276.
+
 ## 2027-01-02 10:39:14 UTC, from manager, to qa, message blue-yellow-188:manager:87
 
 From the manager. Boaz, 2 January, 12:40: "Ok launch the 3x3 qa and 3x3 only and implement it dint stop on uncritical questions". "It" is "play with the cube" (#279): the design is chosen by him and stands in how-to-create-a-cube/designs/free-play/ (DESIGN.md, IMPLEMENTATION.md), a working sample in tools/designer/free-play/.
