@@ -1,15 +1,16 @@
 // "How to use the app", behind the "?" beside the menu (#226): one text for all apps. menu.js opens it, in the same panel, with everything the menu does: the guiding waits, Back closes it.
 // A line is there only when the app has its button; its picture is the button's own, so it can't become another one. What belongs to one app comes in as own: [{ en: [name, text], he: [name, text] }], below the common part.
+import { called } from './thing.js';
 const TEXT = {
   en: {
-    help: 'How to use the app', close: 'Close the help', begin: 'The app shows you what to turn. Do the same on your cube, then tap Next.', under: 'Under the cube', beside: 'Beside the cube', top: 'At the top', auto: 'Auto', speed: 'Speed', voice: 'Voice',
-    first: 'To the start of this step. Tap twice: the step before.', back: 'One page back.', pause: 'Pause, go on, or see it again.', next: 'the next page. Grey: the voice is still speaking.', fast: 'Runs fast to the next part.', skip: 'To the next step. Your cube must then look like the one on the screen.',
+    help: 'How to use the app', close: 'Close the help', begin: 'The app shows you what to turn. Do the same on your cube, then tap Next.', under: 'Under the cube', beside: 'Beside the cube', top: 'At the top', auto: 'Auto', speed: 'Speed', voice: 'Voice', click: 'Sound',
+    first: 'To the start of this step. Tap twice: the step before.', back: 'One page back.', pause: 'Pause, go on, or see it again.', next: 'the next page. Grey: the voice is still speaking.', silent: 'the next page.', fast: 'Runs fast to the next part.', skip: 'To the next step. Your cube must then look like the one on the screen.',
     plays: 'goes on by itself, without Next, to the solved cube.', pace: 'each tap changes it.', ways: ['every step explained.', 'shorter.'], sound: 'on or off. Beside it: the language.', lost: 'your cube looks different? This finds the place again.', again: 'the same cube, from the first page.', out: 'the screen before this one.', home: 'the first screen. Your cube stays in My cubes.', gear: 'what you want to see and hear.',
     leave: 'You can leave at any time. When you come back, the app waits where you were.',
   },
   he: {
-    help: 'איך משתמשים באפליקציה', close: 'סגירת העזרה', begin: 'האפליקציה מראה מה לסובב. עושים אותו דבר בקובייה שלכם, ואז לוחצים על הכפתור הכחול.', under: 'מתחת לקובייה', beside: 'ליד הקובייה', top: 'למעלה', auto: 'אוטומטי', speed: 'מהירות', voice: 'קול',
-    first: 'לתחילת השלב. לחיצה כפולה: לשלב הקודם.', back: 'עמוד אחד אחורה.', pause: 'עצירה, המשך, או לראות שוב.', next: 'העמוד הבא. אפור: הקול עוד מדבר.', fast: 'רץ מהר לחלק הבא.', skip: 'לשלב הבא. הקובייה שלכם צריכה להיראות אז כמו זו שעל המסך.',
+    help: 'איך משתמשים באפליקציה', close: 'סגירת העזרה', begin: 'האפליקציה מראה מה לסובב. עושים אותו דבר בקובייה שלכם, ואז לוחצים על הכפתור הכחול.', under: 'מתחת לקובייה', beside: 'ליד הקובייה', top: 'למעלה', auto: 'אוטומטי', speed: 'מהירות', voice: 'קול', click: 'צליל',
+    first: 'לתחילת השלב. לחיצה כפולה: לשלב הקודם.', back: 'עמוד אחד אחורה.', pause: 'עצירה, המשך, או לראות שוב.', next: 'העמוד הבא. אפור: הקול עוד מדבר.', silent: 'העמוד הבא.', fast: 'רץ מהר לחלק הבא.', skip: 'לשלב הבא. הקובייה שלכם צריכה להיראות אז כמו זו שעל המסך.',
     plays: 'ממשיך לבד, בלי ללחוץ, עד הקובייה הפתורה.', pace: 'כל לחיצה משנה אותה.', ways: ['הסבר לכל צעד.', 'קצר יותר.'], sound: 'מופעל או כבוי. לידו: השפה.', lost: 'הקובייה שלכם נראית אחרת? כאן מוצאים שוב את המקום.', again: 'אותה קובייה, מהעמוד הראשון.', out: 'למסך הקודם.', home: 'המסך הראשון. הקובייה נשארת ב"הקוביות שלי".', gear: 'בוחרים מה לראות ומה לשמוע.',
     leave: 'אפשר לצאת בכל רגע. כשחוזרים, האפליקציה מחכה במקום שבו הייתם.',
   },
@@ -31,15 +32,15 @@ export const HELP_LOOKS = `
 #menu .h div { display: flex; align-items: center; gap: 12px; min-height: 36px; padding: 3px 0; line-height: 1.35; font-size: .95rem; } #menu .h i { flex: none; display: grid; place-items: center; width: 34px; height: 30px; border: 1px solid var(--line); border-radius: 8px; color: var(--fg); } #menu .h .h-go { background: var(--accent); border-color: var(--accent); color: var(--card); } #menu .h .h-top { border-color: transparent; color: var(--accent); } #menu .h .h-on { color: var(--accent); border-color: var(--accent); } #menu .h i svg { width: 20px; height: 20px; } [dir=rtl] #menu .h .h-bars svg { transform: scaleX(-1); } #menu .h .last { margin: 12px 0 0; }
 @media (max-width: 374px) { #menu .h { padding-inline: 12px; } }`;
 
-/** What stands in the panel now. */
-export function help(own = []) {
-  const w = words(), he = w === TEXT.he, row = (pic, text, cls = '', called = '') => { const i = el('i', cls, pic); i.setAttribute('aria-hidden', 'true'); return el('div', '', i, el('span', '', ...(called ? [el('b', '', called), ': '] : []), text)); };
+/** What stands in the panel now. thing: what the reader holds, when it isn't a cube (thing.js). voice: false: the app doesn't speak yet, its loudspeaker is only for the click of a turn. */
+export function help(own = [], thing, voice = true) {
+  const said = words(), he = said === TEXT.he, w = called(said, thing), row = (pic, text, cls = '', called = '') => { const i = el('i', cls, pic); i.setAttribute('aria-hidden', 'true'); return el('div', '', i, el('span', '', ...(called ? [el('b', '', called), ': '] : []), text)); };
   const line = (id, text) => { const b = $(id); if (!b) return []; const called = b.textContent.trim(); return [b.querySelector('svg') ? row(copied(id), text, 'h-top', called) : el('p', '', el('b', '', called), ': ', text)]; },      // an icon of top.js (#275), or a link in words
     bar = [['first'], ['back'], ['pause'], ['next', 'h-go'], ['fast', $('fast') && $('skip') && getComputedStyle($('fast')).color !== getComputedStyle($('skip')).color ? 'h-on' : ''], ['skip']], ways = [...document.querySelectorAll('[data-way]')].slice(0, 2);
   return el('div', 'h', el('h2', '', w.help), el('p', '', w.begin),
-    el('h3', '', w.under), ...bar.filter(([id]) => $(id)).map(([id, cls]) => row(copied(id, id === 'pause' ? PAUSE : ''), w[id], cls, id === 'next' ? $('next').textContent.trim() : '')),
+    el('h3', '', w.under), ...bar.filter(([id]) => $(id)).map(([id, cls]) => row(copied(id, id === 'pause' ? PAUSE : ''), w[id === 'next' && !voice ? 'silent' : id], cls, id === 'next' ? $('next').textContent.trim() : '')),
     ...($('auto') || $('speed') ? [el('h3', '', w.beside)] : []), ...($('auto') ? [row(drawn(SWITCH), w.plays, 'h-on', w.auto)] : []), ...($('speed') ? [row(drawn(SPEED), w.pace, 'h-bars', w.speed)] : []),
-    el('h3', '', w.top), ...($('sound') ? [row(drawn(SOUND), w.sound, '', w.voice)] : []), ...ways.map((b, i) => el('p', '', el('b', '', b.textContent.trim()), ': ', w.ways[i])),
+    el('h3', '', w.top), ...($('sound') ? [row(drawn(SOUND), w.sound, '', voice ? w.voice : w.click)] : []), ...ways.map((b, i) => el('p', '', el('b', '', b.textContent.trim()), ': ', w.ways[i])),
     ...line('lostBtn', w.lost), ...line('again', w.again), ...line('out', w.out), ...line('restart', w.home), ...line('gearBtn', w.gear),
     ...own.map(o => { const [called, text] = o[he ? 'he' : 'en']; return el('p', '', el('b', '', called), ': ', text); }), el('p', 'last', w.leave));
 }
