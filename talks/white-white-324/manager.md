@@ -1,3 +1,12 @@
+## 2027-01-02 10:33:32 UTC, from manager, to infra, message white-white-324:manager:81
+
+From the manager. Boaz, 2 January: "Stop ask me about cost just do it and add a category to queue "money" , you approve qa request and add check balance at google and add to the queue the fact that used balance if you can". The rules: tools/manager/GOAL.md, "Money". Please build, small:
+1. q.py: the kind "money" (add, list, next money, answered); queue_line.py counts it ("3 money"), after the notifications; it is only to read, never a question.
+2. A ledger: every tool that speaks with the paid Google voice (voice.py, voice_he.py, speak.py, speak_clips.py, the apps clips tool, and so on) writes one line by itself: time, cube, characters, voice, price at list price. One place in git, nothing private in it. And "how much this month", with what Google gives free each month.
+3. What the Google account itself shows, used or left: look at what can be read with what we have (the cloud sessions hold only the key for the voice; the video server on his computer, hw, may be signed in). Only look, change no setting and ask for no new right. Not possible: say so in one line, and the ledger is what we have.
+4. No test may speak with the paid voice: one guard for all tools, if it is not there yet (it has happened twice).
+Push when it is right; one message to me with the sum of this month as far as it is known. Then you rest.
+
 ## 2027-01-02 10:22:18 UTC, from manager, to infra, message white-white-324:manager:80
 
 From the manager. Boaz, 2 January: "Fix bug you have a clear requests on died sessions". What I found: role.sh clears shows 7. All seven sessions are open on the server, none is archived; but most are long asleep (the SessionsWatcher since 1 January, 11:39 Israel time). Closed teams left the list only when their role was freed: this morning it said 16.
