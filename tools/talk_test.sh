@@ -111,39 +111,54 @@ has "memory: too long is refused" "NOT SAVED" "$(as qa bash "$here/role.sh" save
 hasnt "memory: and really not saved" "xxxx" "$(inbox memory/x-qa.md)"
 has "memory: 3,900 characters are saved" "Saved: x-qa" "$(as qa bash "$here/role.sh" save <<< "${big:0:3900}")"
 (cd "$tmp/qa" && mkdir -p .claude tools && cp "$here/../.claude/settings.json" .claude/ && cp "$here/extras.py" tools/ && git add -A && git commit -q -m extras && python3 tools/extras.py on pages > /dev/null)
-ready=$(echo "memory of qa" | as qa bash "$here/role.sh" clear-ready)
+size() { echo "{\"type\":\"assistant\",\"timestamp\":\"$(date -u +%FT%TZ)\",\"message\":{\"model\":\"claude-opus-x\",\"usage\":{\"input_tokens\":5,\"cache_read_input_tokens\":$2,\"output_tokens\":0}}}" >> "$HOME/.claude/projects/p/$1.jsonl"; }
+sized() { local r=$1; shift; as "$r" env CLAUDE_CODE_SESSION_ID="rec-$r" "$@"; }      # as(), in a session whose size is known
+got=$(echo "memory of qa, first" | as qa bash "$here/role.sh" clear-ready); has "size: unknown, no request" "No request" "$got"; has "size: but saved" "memory of qa, first" "$(inbox memory/x-qa.md)"
+size rec-qa 337000; got=$(echo "memory of qa, small" | sized qa bash "$here/role.sh" clear-ready); has "size: under the limit, no request" "No request: your context holds 337005" "$got"
+has "size: and its memory is saved" "memory of qa, small" "$(inbox memory/x-qa.md)"; hasnt "size: the manager isn't told" "CLEAR REQUEST" "$(inbox manager/raw.md)"
+size rec-qa 360000; ready=$(echo "memory of qa" | sized qa bash "$here/role.sh" clear-ready)
 has "extras: clear-ready says it" "All extra tools are off" "$ready"; has "extras: and they are" "pages: off" "$(cd "$tmp/qa" && python3 tools/extras.py)"
 has "clear: the manager is told" "CLEAR REQUEST: x-qa is ready" "$(inbox manager/raw.md)"
 has "clear: with the line for Boaz" "type /clear" "$(inbox manager/raw.md)"
 has "clear: it is in the list" "[Clear x qa]" "$(as app bash "$here/role.sh" clears)"
-has "clear: a second request tells nobody" "nobody is told twice" "$(echo "memory of qa, newer" | as qa bash "$here/role.sh" clear-ready)"
+has "clear: a second request tells nobody" "nobody is told twice" "$(echo "memory of qa, newer" | sized qa bash "$here/role.sh" clear-ready)"
 is1=$(inbox manager/raw.md | grep -c "CLEAR REQUEST: x-qa"); [ "$is1" = 1 ] && ok "clear: one message in the queue" || bad "clear: $is1 messages in the queue"
-echo "memory of app" | as app bash "$here/role.sh" clear-ready > /dev/null; rm -f "$tmp/app/.git/full-told"
+echo "memory of app" | as app env CLAUDE_CODE_SESSION_ID=one bash "$here/role.sh" clear-ready > /dev/null; rm -f "$tmp/app/.git/full-told"
 [ -z "$(step 356000)" ] && ok "full: a request is open, the computer started again: not asked twice" || bad "full: asked twice"
 has "clear: the watcher asks nobody who has asked" "has asked already" "$(as app bash "$here/role.sh" clear-ask x-qa)"
 has "clear: but the memory is the new one" "memory of qa, newer" "$(inbox memory/x-qa.md)"
 resume=$(echo '{"source":"resume"}' | as qa bash "$here/role.sh" who); has "resume: who it is" "still the role x-qa" "$resume"; hasnt "resume: not the rules again" "# Every role, at its start" "$resume"
 has "resume: the request stays" "state: ready" "$(inbox clear/x-qa.md)"
 compact=$(echo '{"source":"compact"}' | as qa bash "$here/role.sh" who); has "compaction: all is printed" "# Every role, at its start" "$compact"
-echo '{"source":"compact"}' | as qa bash "$here/role.sh" who >/dev/null
-has "clear: a compaction is not a clear" "state: ready" "$(inbox clear/x-qa.md)"
+# a compaction: out of the list at once; full again: a new request (Boaz, 2 January 2027: "the size is the only true")
+has "compaction: the request is over" "state: smaller" "$(inbox clear/x-qa.md)"; hasnt "compaction: it is out of the list" "[Clear x qa]" "$(as app bash "$here/role.sh" clears)"
+has "compaction: checked after done" "NOT NEEDED: x-qa" "$(as app bash "$here/role.sh" clear-check x-qa)"
+echo '{"type":"system","subtype":"compact_boundary","compactMetadata":{"preTokens":360005,"postTokens":13219}}' >> "$HOME/.claude/projects/p/rec-qa.jsonl"; has "compaction: its size is known before the next answer" "holds 13219 tokens" "$(echo "memory of qa" | sized qa bash "$here/role.sh" clear-ready)"
+size rec-qa 352000; has "full again: asked again" "Your context holds 352005 tokens" "$(sized qa bash "$here/role.sh" step)"
+echo "memory of qa" | sized qa bash "$here/role.sh" clear-ready > /dev/null; has "full again: in the list again" "[Clear x qa]" "$(as app bash "$here/role.sh" clears)"
+size rec-qa 200000; sized qa bash "$here/role.sh" step; for i in 1 2 3 4 5 6 7 8; do [ "$(inbox runs/x-qa.md | sed -n 's/^context: //p')" = 200005 ] && break; sleep 1; done; hasnt "smaller at the next message: out" "[Clear x qa]" "$(as app bash "$here/role.sh" clears)"; has "smaller at the next message: noted" "state: smaller" "$(inbox clear/x-qa.md)"
+size rec-qa 361000; echo "memory of qa" | sized qa bash "$here/role.sh" clear-ready > /dev/null
 echo '{"source":"clear"}' | as qa bash "$here/role.sh" who >/dev/null
 has "clear: the clear is noted" "state: cleared" "$(inbox clear/x-qa.md)"
 hasnt "clear: no message for it" "CLEARED" "$(inbox manager/raw.md)"; hasnt "clear: it is out of the list" "[Clear x qa]" "$(as qa bash "$here/role.sh" clears)"
 has "clear: checked after done" "YES: x-qa was cleared" "$(as qa bash "$here/role.sh" clear-check x-qa)"
-echo "memory of qa" | as qa bash "$here/role.sh" clear-ready >/dev/null
+echo "memory of qa" | sized qa bash "$here/role.sh" clear-ready >/dev/null
 has "clear: not cleared yet is said" "NO: x-qa is not cleared" "$(as qa bash "$here/role.sh" clear-check x-qa)"
 add() { git -C "$tmp/seed" fetch -q origin claude/step2-video-inbox && git -C "$tmp/seed" checkout -q -f --detach FETCH_HEAD && (cd "$tmp/seed" && "$@" && git add -A && git commit -q -m x && git push -q origin HEAD:claude/step2-video-inbox); }
 # the list of Boaz holds only sessions that are awake and still full (Boaz, 2 January 2027: "you have a clear requests on died sessions")
 marks() { mkdir -p roles clear runs; printf 'title: z %s\nbranch: b\nsession: z%s\nstate: %s\n' "$1" "$1" "$2" > "roles/z-$1.md"; printf 'state: ready\nat: %s\n' "$(($(date +%s) - ${5:-100}))" > "clear/z-$1.md"; printf 'last: %s\ncontext: %s\n' "$(($(date +%s) - $3))" "$4" > "runs/z-$1.md"; }
 grow() { sed -i "s/^context: .*/context: $2/" "runs/z-$1.md"; }; now="working since 2026-01-01 00:00 UTC"
-zs() { marks awake "$now" 21000 360000; marks asleep "$now" 22000 360000 22500; marks ended "ready to end, 2026-01-01 00:00 UTC" 60 360000; marks freed "ready for a new session, since 2026-01-01 00:00 UTC" 60 360000; marks small "$now" 60 360000; marks grown "$now" 60 200000
-  printf 'title: home\nbranch: b\nsession: \nstate: working\n' > roles/hw.md; cp clear/z-asleep.md clear/hw.md; printf 'effort: medium\n' > runs/hw.md; }; add zs
-add grow small 120000; add grow small 180000; add grow grown 340000; list=$(as qa bash "$here/role.sh" clears)
+zs() { marks awake "$now" 21000 360000; marks asleep "$now" 22000 360000 22500; marks ended "ready to end, 2026-01-01 00:00 UTC" 60 360000; marks freed "ready for a new session, since 2026-01-01 00:00 UTC" 60 360000; marks small "$now" 60 360000; marks grown "$now" 60 200000; marks unknown "$now" 60 ""; marks edge "$now" 60 350000; marks under "$now" 60 349999
+  printf 'title: home\nbranch: b\nsession: \nstate: working\n' > roles/hw.md; cp clear/z-asleep.md clear/hw.md; printf 'effort: medium\ncontext: 355000\n' > runs/hw.md; }; add zs
+add grow small 120000; add grow small 180000; add grow grown 352000; list=$(as qa bash "$here/role.sh" clears)
 has "list: a session awake in the last 6 hours" "[Clear z awake]" "$list"; hasnt "list: not one that sleeps longer" "[Clear z asleep]" "$list"; hasnt "list: not one that is ready to end" "z ended" "$list"; hasnt "list: not one whose role is free" "z freed" "$list"
-hasnt "list: not one that shrank by itself, also when it grows again" "z small" "$list"; has "list: one that only grew stays" "[Clear z grown]" "$list"; hasnt "list: the computer at home, silent for 6 hours" "Clear home" "$list"
+hasnt "list: not one that is smaller now" "z small" "$list"; hasnt "list: not one of unknown size" "z unknown" "$list"; hasnt "list: not one under 350,000" "z under" "$list"; has "list: one of exactly 350,000" "[Clear z edge]" "$list"; has "list: one that grew over it" "[Clear z grown]" "$list"; hasnt "list: the computer at home, silent for 6 hours" "Clear home" "$list"
 step_of() { sed -i "s/^last: .*/last: $(date +%s)/" "runs/z-$1.md"; }; add step_of asleep; says() { mkdir -p talks/c-1; echo "## hello" > talks/c-1/hw.md; }; add says; list=$(as qa bash "$here/role.sh" clears)
 has "list: the next step brings a sleeping one back" "[Clear z asleep]" "$list"; has "list: a new message brings the computer at home back" "Clear home" "$list"
+hw_size() { sed -i "s/^context: .*/context: 61000/" runs/hw.md; }; add hw_size; hasnt "list: the computer at home, small now" "Clear home" "$(as qa bash "$here/role.sh" clears)"
+# hw writes its own size, only when it passes the limit, up or down
+at_home() { (cd "$tmp/qa" && CLAUDE_CODE_REMOTE_SESSION_ID= CLAUDE_CODE_SESSION_ID=rec-hw CLAUDE_EFFORT=medium CLAUDE_PROJECT_DIR="$tmp/qa" LISTEN_SECONDS=2 LISTEN_STEP=1 timeout 30 bash "$here/talk.sh" wait c-1 hw > /dev/null 2>&1); inbox runs/hw.md; }
+size rec-hw 355000; has "hw: its size" "context: 355005" "$(at_home)"; size rec-hw 356000; has "hw: not each time" "context: 355005" "$(at_home)"; size rec-hw 61000; has "hw: smaller, at once" "context: 61005" "$(at_home)"; has "hw: and its effort still" "effort: medium" "$(at_home)"
 has "list: clear-check works for one that isn't in it" "NO: z-small is not cleared" "$(as qa bash "$here/role.sh" clear-check z-small)"
 due=$(cd "$here/sessions-watcher" && python3 -c '
 import due
@@ -151,13 +166,14 @@ s = "working since 2026-01-01 00:00 UTC"; t = 1767225600      # that moment in s
 full = {"last": t + 100, "context": 350000}
 print(due.due(s, {}, full, t + 200), due.due(s, {}, {"last": t + 100, "context": 349999}, t + 200),
       due.due(s, {"state": "cleared", "at": t + 150}, full, t + 200),
+      due.due(s, {"state": "smaller", "at": t + 60}, full, t + 200),
       due.due(s, {"state": "ready", "at": t + 60}, full, t + 90000), due.due(s, {"state": "asked", "at": t + 100, "used": 350000}, full, t + 200),
       due.due(s, {"state": "asked", "at": t + 100, "used": 350000}, full, t + 7400))')
 out=$(cd "$here/sessions-watcher" && python3 -c '
 import due
 print(due.night(1767225600), due.night(1767225600 + 36000))')     # 02:00 and 12:00 in Jerusalem
 has "clear: nobody is asked at night" "True False" "$out"
-has "clear: due at 350,000, again after two hours with no answer, not while one is open" "350000 None None None None 350000" "$due"
+has "clear: due at 350,000, again after two hours with no answer, not while one is open" "350000 None None 350000 None None 350000" "$due"
 
 # at a shut-down nothing may be lost: a long memory is saved all the same, and it says so
 out=$(as guide bash "$here/role.sh" down <<< "$big")
