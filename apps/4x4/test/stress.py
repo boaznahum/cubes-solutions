@@ -23,6 +23,7 @@ FACE = [COLOUR[four.big.NAME[face]] for _, face in PLACES]         # the colour 
 MIDDLE = {f: [CELL[f + x] for x in ("22", "23", "32", "33")] for f in "FRBLUD"}
 WORD = {"Y": "yellow", "W": "white", "B": "blue", "G": "green", "R": "red", "O": "orange"}
 EDGES = list(guide.EDGE)
+CORNER = [i for i in range(96) if four.big.Cube(4).kind(i) == "corner"]
 
 
 def centre(c, f):
@@ -69,7 +70,7 @@ def legal(s, page):
         return "" if all(m[0] in "zxFD" and "w" not in m for m in before) and after == (["x'"] if "x" in before else []) and sum(m[0] in "zx" for m in before) <= 2 else f"to its place with {before}, back with {after}"
     if step not in ("pairs",) and name not in ("flipped", "corner-swap") and any(m[0] in "udlrfb" or "w" in m for m in before + moves + after):
         return "an inner layer turns in a 3x3 step"
-    return "" if name in page and " ".join(moves) in page[name] or name not in PAGE4 else f"{name}: other moves than on the page: {moves}"
+    return "" if not page or name not in PAGE4 or " ".join(moves) in page[name] else f"{name}: other moves than on the page: {moves}"
 
 
 PAGE4 = {"centre-row": [four.CHECKS[0][1]], "centre-one": [four.CHECKS[1][1]], "edge-flip": [four.FLIP], "edge-pair": [four.PAIR],
@@ -89,6 +90,8 @@ def referee(s, was, now, way):
         if about.get("behind"):
             return "" if n(now, "D") == n(was, before_face(s, "F")) + 1 else "the piece is not at the bottom"
         gain = n(now, "F") - n(was, "F")
+        if name == "centre-one" and sum(a != b for a, b in zip(was.state, now.state)) != 3:
+            return "not just three centre pieces have moved"
         return "" if gain == about["brings"] and gain >= (2 if name == "centre-row" else 1) else f"the front got {gain} pieces"
     if len(whole(now)) != 6:
         return "the centres are not whole"
@@ -101,6 +104,8 @@ def referee(s, was, now, way):
     if name == "flipped":
         if up(was) not in (1, 3) or guide.Hands(was).up("UF"):
             return "this is not special case A, or the wrong pair is at the top front"
+        if way == "beginner" and [was.state[i] for i in CORNER] != [now.state[i] for i in CORNER]:
+            return "a corner has moved"
         if way == "beginner":
             return "" if sorted(h.open()) == ["DB", "DF", "UB", "UF"] else "not the four pairs have come apart"
         return "" if not h.open() and up(now) == up(was) + 1 and three.done("middle", small(now)) else "more than the pair at the top front has changed"
@@ -155,6 +160,9 @@ def judge(mix, answer, page, until=None):
         was.state = list(c.state)
         if s["name"] in ("hold", "set"):
             c.play(" ".join(s["moves"]))
+            a, h = s["about"], guide.Hands(c)
+            if step == "pairs" and (a["to"] == "FL" and "FL" not in h.open() if "rule" not in a else not any(sorted(WORD[x] for x in a["piece"]) == sorted(p) for p in h.pieces("FR")) or h.pieces("FL") != guide.Hands(was).pieces("FL")):
+                return f"{step}: {s['moves']} did not bring the edge to its place"
             continue
         ready = four.big.Cube(4)
         ready.state = list(c.play(" ".join(s["before"])).state)
