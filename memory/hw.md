@@ -1,4 +1,4 @@
-Saved 2027-01-02 09:59 UTC, commit 36f27c2f0
+Saved 2027-01-02 10:38 UTC, commit 5dbdd08ea
 
 AFTER THE CLEAR, FIRST: run `PYTHONUTF8=1 python3 tools/designer/context_look.py`, write in your chat "Context after the clear: N tokens" (first step, and now), and send the same line to the manager: `bash tools/manager/wake.sh add hw < file`. Then take this line out of the memory (`role.sh save`).
 
@@ -26,3 +26,4 @@ AFTER THE CLEAR, FIRST: run `PYTHONUTF8=1 python3 tools/designer/context_look.py
 - Ubuntu: `MSYS_NO_PATHCONV=1 wsl -d Ubuntu-24.04 -- bash -s <<'X' ... X 2>&1 | cat`; ffmpeg: `PATH=$HOME/polaris-bin:$PATH`, always `-nostdin </dev/null`. Ubuntu doesn't see G:.
 - Drive: just before a copy `role.sh news` (a hold?); `cp -n`, compare sha256, wait 40 s, see it online, then report: seconds, frames, bytes, sha256, commit. No links in the talk.
 - After `talk.sh send ... TO`: ring whom it names with SendMessage, by the session's name ("3x3 QA", "3x3 app", "Cube infra"), text "inbox: message white-white-324:hw:N". "not sent" = others pushed just then: send again.
+- Paid Google voice: only after the manager's yes, `PAID_VOICE=CUBE:CHARACTERS` before the command (in WSL inside its bash); unsent ledger lines: in Git Bash `PAID_VOICE_UNSENT=FILE python tools/paid_voice.py send`. gcloud is signed in in Windows: Cloud Monitoring shows the voice's requests, not characters or money (infra:35). Never write project, account or token in a talk.
