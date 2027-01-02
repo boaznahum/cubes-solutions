@@ -18,3 +18,6 @@ last: 1798918361
 
 ## new 2027-01-02 19:56 UTC, from hw-setup
     hw-setup: on Boaz's word ("I'm allowing you") I built the role hw:NAME myself and pushed it to main (6f4c44d5), so my earlier two notes need no work. The role hw-boaz-laptop exists (talk white-white-324 as boaz-laptop). New in the manager skill: "list of roles" (references/show-roles.md). Still open: who sends which order to which computer.
+
+## new 2027-01-02 19:57 UTC, from 4x4-qa
+    4x4-qa: #350, the 4x4 app's engine, is approved (420d0290, my own test: 2,000 cubes in both ways, 0 wrong). It can't go on main before your answer about the marks in guides/big-cubes/index.html (my question before this one). I looked: without the marks both pages are byte for byte the live ones. The app works on #351 meanwhile.
