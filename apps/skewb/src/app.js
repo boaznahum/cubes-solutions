@@ -1,4 +1,5 @@
 // The page: photos, a scrambled or a ready Skewb -> check -> guiding. Everything runs in the browser.
+import { needed } from './view.js';
 import { LINES, findFace, onto, readFace } from './photos.js';
 import { assemble } from './assemble.js';
 import { NAMES, legal } from './legal.js';
@@ -339,6 +340,7 @@ const tempo = () => PACE.reader[pace];
 voice.speed = tempo; voice.held = () => inHand; voice.time = t => timeFor(T(t));
 /** What the page looks like with and without the voice. */
 function quiet() { drawing.rate = bar.rush ? PACE.fast : tempo(); $('rolled').classList.toggle('off', !voice.on); speed.show(pace); Speed.spoken(voice.audio, PACE.spoken[pace]); if (voice.on) { inHand = false; $('rolled').scrollTop = 0; } }
+drawing.free = () => { const o = $('cubebox').getBoundingClientRect(); return ['pace', 'movesBtn'].map($).filter(e => e && e.offsetWidth).map(e => e.getBoundingClientRect()).map(r => [r.left - o.left, r.top - o.top, r.right - o.left, r.bottom - o.top]); };      // the buttons on the picture (#258)
 // The buttons under the drawing, Pause and >> too: ../../shared/bar.js
 const bar = new Bar({ T, voice, now: () => ({ steps, at, busy, turned }), number: i => number(i), go: i => (waits !== null && i !== bar.jumped && [at, at + 1].includes(i) ? go(at, waits) : go(i)), next, runOn: () => runOn(), hurried: quiet, rushes: () => { through = false; }, held: () => drawing.rest(), auto: { box: $('pace'), PACE } }), { auto } = bar;
 list({ moves: MOVES, small, bar, name: m => ({ y: T('Turn left'), side: T('Lay it on its side') }[m] || m), note: ["R and L: this corner goes clockwise, as you look at it. With ' the other way.", "R ו-L: הפינה הזו מסתובבת עם כיוון השעון, כשמסתכלים עליה. עם ' בכיוון ההפוך."], cube: () => steps[at].cube, keep: () => keep() });      // the button "Moves" (#257)
@@ -365,34 +367,36 @@ async function go(i, done = 0, fast = false) {               // done: turns of t
   drawing.stop(); paint(s); bar.says('Pause'); bar.show(false);
   drawing.matters = matters(s) || null; drawing.arrows = [];
   let drawn = marksAt(i, done);       // the outlines that are on the cube now
-  drawing.show(cube, drawn);
+  const faces = needed(steps)[i], film = faces !== drawing.faces && !bar.rush && !$('guide').hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches;      // other hidden faces: only where a new piece begins (#258, #271)
+  if (!film) { drawing.faces = faces; drawing.show(cube, drawn); }      // at once: nobody may see the Skewb of the page before
+  const placed = film ? drawing.look(faces, cube, drawn, PACE.zoom, () => through || bar.rush).then(ok => { if (!ok || !on()) return false; drawing.show(cube, drawn); return true; }) : Promise.resolve(true);      // the words don't wait for it, all else that is drawn does
   if (bar.looks(i)) { $('subtitle').textContent = ''; if (!(await wait(PACE.autoLook))) return; }
   for (const [k, a] of acts.entries()) {
     const follows = () => !bar.paused && !!acts[k + 1]?.move;      // the next turn comes at once: the hidden faces wait for the last one
     if (a.move && s.together) title(s, done);
     if (a.marks) {
-      const saying = speak(a.say), [said, there] = await Promise.all([saying, wait(PACE.firstWords).then(async ok => ok && (a.arrows && same(drawn, a.marks) || await drawing.fade(cube, drawn, a.marks, namedIn(a.say) ? PACE.outlineNamed : PACE.outline)) && (!a.arrows || drawing.grow(cube, a.marks, a.arrows, PACE.arrow)) && flashing(a.say, a.marks, saying))]);
+      const saying = speak(a.say), [said, there] = await Promise.all([saying, wait(PACE.firstWords).then(async ok => ok && await placed && (a.arrows && same(drawn, a.marks) || await drawing.fade(cube, drawn, a.marks, namedIn(a.say) ? PACE.outlineNamed : PACE.outline)) && (!a.arrows || drawing.grow(cube, a.marks, a.arrows, PACE.arrow)) && flashing(a.say, a.marks, saying))]);
       if (!said || !there || !on()) return;
       drawn = a.marks;
     } else if (a.show) {
       showing = true; quiet(); if (through) drawing.rate = PACE.fast;
-      const show = async () => { for (const [n, m] of a.show.entries()) { if (bar.rush && !n) return true; await bar.gate; if (!on() || !(await drawing.play(cube, [m], drawn, () => !bar.paused && n < a.show.length - 1))) return false; cube = cube.copy().turn(m); } return true; };      // it ends as it began
+      const show = async () => { if (!(await placed)) return false; for (const [n, m] of a.show.entries()) { if (bar.rush && !n) return true; await bar.gate; if (!on() || !(await drawing.play(cube, [m], drawn, () => !bar.paused && n < a.show.length - 1))) return false; cube = cube.copy().turn(m); } return true; };      // it ends as it began
       const [said, shown] = await Promise.all([speak(a.say), show()]); if (!said || !shown || !on()) return;
       showing = false; if (through) { await bar.gate; if (!on()) return; } if (through && !s.turn.length) { go(at + 1); return; }
     } else if (typeof a === 'string' || a.say) {
-      if (a.arrows) drawing.grow(cube, drawn, a.arrows, a.move ? PACE.arrow / 2 : PACE.arrow);      // nobody waits for them; they stay until the first turn
+      if (a.arrows) { const at = cube, now = drawn; placed.then(ok => ok && drawing.grow(at, now, a.arrows, a.move ? PACE.arrow / 2 : PACE.arrow)); }      // nobody waits for them; they stay until the first turn
       if (!(await speak(a.say || a))) return;
     }
     if (a.rest && !(await wait(PACE.beforeMoves))) return;
     if (!a.move) continue;
-    drawing.arrows = [];
+    if (!(await placed)) return; drawing.arrows = [];
     await bar.gate; if (!on()) return;
     quiet(); moving = true; const played = await drawing.play(cube, [a.move], drawn, follows); if (!on()) return; moving = false; if (!played) return;
     cube = cube.copy().turn(a.move); drawn = carried(drawn, a.move); turned = ++done; keep(true);
     if (through) { await bar.gate; if (!on()) return; if (done === s.turn.length) { go(at + 1); return; } drawing.rate = PACE.fast; }
   }
   if (s.together) title(s);
-  drawing.arrows = [];
+  if (!(await placed)) return; drawing.arrows = [];
   drawing.show(cube, s.marks);
   if (bar.rush && !s.end) { await bar.gate; if (on()) runOn(); return; }
   if (s.done && !matchMedia('(prefers-reduced-motion: reduce)').matches && !(await drawing.play(cube, ['y2', 'y2']))) return;      // the solved cube shows itself all round
@@ -410,7 +414,7 @@ go.run = 0;
 function halt(done = null, open = false) {
   if (!$('guide').hidden && steps.length) keep();                     // the lists too: "My Skewbs" goes on at the same turn
   go.run++; auto.end(); busy = moving = through = showing = false; bar.hurry(false); bar.free(); voice.stop(); drawing.stop(); const s = steps[at], part = done !== null && (open || done < s.turn.length); turned = part ? done : s.turn.length; waits = part ? done : null;
-  paint(s); if (part && s.together) title(s, done); drawing.matters = matters(s) || null; drawing.arrows = []; stands(); bar.says(part ? 'Go on' : 'Repeat'); bar.show(true);
+  paint(s); if (part && s.together) title(s, done); drawing.matters = matters(s) || null; drawing.arrows = []; drawing.faces = needed(steps)[at]; stands(); bar.says(part ? 'Go on' : 'Repeat'); bar.show(true);
 }
 /** The page while nothing moves: its end, or where it waits. */
 function stands() { const s = steps[at]; if (waits === null) drawing.show(s.after, s.marks); else drawing.show(inside(s, waits), marksAt(at, waits)); }

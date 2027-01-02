@@ -18,7 +18,7 @@ function camera(pitch, yaw = 28) {
 }
 const CAM = camera(22), LOW = camera(44);                          // the floating bottom lies more open than the Skewb itself, or it would be a thin strip
 /** Where the middle of each floating face is on the picture. */
-export const FLOAT = { L: [-2.13, .42], B: [2.42, 1.02], D: [0, -2.62] };
+export const FLOAT = { L: [-1.98, .42], B: [2.38, 1.02], D: [0, -2.52] };
 /** A point in space -> on the picture; of a floating face, if its letter is given. */
 export const onPicture = (p, face) => { const c = face === 'D' ? LOW : CAM, m = face ? FLOAT[face] : [0, 0], q = face ? p.map((v, i) => (AXIS[face][i] ? 0 : v)) : p; return [m[0] + dot(c.right, q), m[1] + dot(c.up, q)]; };
 
@@ -138,9 +138,9 @@ export function solid(S, shown, marks, t) {
   S.g.disable(S.g.DEPTH_TEST); for (const m of marks.filter(stays)) for (const id of m.ids) if (!HIDDEN.includes(id[0])) mark(m, id); S.g.enable(S.g.DEPTH_TEST);
   for (const m of marks) if (!stays(m)) for (const id of m.ids) if (t || !HIDDEN.includes(id[0])) mark(m, id);
 }
-/** The three hidden faces float beside the Skewb, seen from inside, as if through it. */
-export function floating(S, shown, marks) {
-  for (const f of HIDDEN) {
+/** The hidden faces float beside the Skewb, seen from inside, as if through it; faces: only these of the three. */
+export function floating(S, shown, marks, faces = HIDDEN) {
+  for (const f of faces) {
     const place = AXIS[f].map(v => v * 1), mine = CELLS.filter(id => id[0] === f);                        // the face goes through the middle, so that its place on the picture is FLOAT
     S.look(f === 'D' ? LOW : CAM, FLOAT[f]);
     S.open(null); S.put('plate', LIN.back, { spin: inside(f), place });
