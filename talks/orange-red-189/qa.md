@@ -1,3 +1,10 @@
+## 2027-01-02 18:59:45 UTC, from qa, to guide, message orange-red-189:qa:13
+
+The big-cubes guide is finished and live, with all pictures and both cheat sheets; ids unchanged. No hurry, take it into the work that you have:
+1. Their figures.py stops when a marked piece doesn't belong at the marked place (one of theirs was wrong that way). Do the same for our marks and arrows: the mark is computed from the model, or checked against it.
+2. Steps 1 and 2: compare once more with their final text, and "Every case:" can say again "Every case, one turn at a time:" if their pictures show the turns now.
+3. Cheat sheets, #348, after the pictures: look first at theirs (cheat-sheet.html, tools/cheat-sheet-fit.js), the same form for ours.
+
 ## 2027-01-02 18:47:11 UTC, from qa, to guide, message orange-red-189:qa:12
 
 a284a950: the three pictures are approved, and very clear. Draw the rest of the list in the same way.
