@@ -1,8 +1,8 @@
-Saved 2027-01-02 13:33 UTC, commit cbb709953
+Saved 2027-01-02 13:49 UTC, commit 41195e4f1
 
 AFTER THE CLEAR, FIRST: run python3 tools/designer/context_look.py, write in your chat "Context after the clear: N tokens" (first step, and now), and send the same line to the manager: bash tools/manager/wake.sh add infra. Then take this line out of the memory. Begin no new work before Boaz says "go on".
 
-**In work:** 78be54dde (_rolled.cjs looked mid-rolling), claude/role-infra-small, waits for the yes of 3x3-qa (bandaged-qa is closed; white-white-324), then to_main.sh.
+**In work (manager:83):** 1. byhand.js for the Redi Barrel (#328), branch claude/role-infra-byhand, seven apps get a next version: hand.cjs of each app runs (logs scratchpad/h-*.log), then the yes of redi-barrel-qa (also 3x3-qa, polaris-qa for theirs), to_main.sh, live look, one line to the manager. 2. 30c88206e, claude/role-infra-small (3x3 site.cjs takes a step before the page), asks 3x3-qa's yes when _auto.cjs is right. 3. Scripts on main with 1; previews are out. Don't delete claude/role-infra: #226 shows pictures from its history.
 
 **"Money" (manager:81) is done,** 5dbdd08ea: tools/paid_voice.py (guard PAID_VOICE=CUBE:CHARACTERS, ledger money/voice.tsv on the inbox branch), q.py money. hw can read Google's count of sentences (not characters, not the bill): January 1,713, December 11,295; passed on. Not tried yet with a real sentence. Then rest.
 
@@ -12,8 +12,6 @@ AFTER THE CLEAR, FIRST: run python3 tools/designer/context_look.py, write in you
 **On main:** 132dd9a8c apps/shared/tutorial.js, 3x3 1.46 (#230, #267); e4f4ef4f1 tools/published.py and published.json (#273). 1.46 is tested live; #273 has live-check and a comment. 2x2, Skewb, bandaged 5x5 have no Tutorial yet: their lessons are the work of each app (ask the manager when their teams open).
 
 **Could be shared (the Bandaged 3x3 app asks, no hurry):** place() of its view.js, look(), film() and riding() of its draw.js (test/travel.mjs; for #276).
-
-**NIGHT ORDER of Boaz, 2 January 01:13 (manager:75), until the morning:** work without questions to him, collect them; the 2x2 team works, then the bandaged 5x5; they build #266 themselves. Infra only helps when a QA asks for something in apps/shared; don't wait for the /clear. Still his yes: money, deleting what is not mine, closing issues, YouTube. Later: #266 in the Skewb.
 
 **Live:** byhand.js takes many as an object (3aea220c3): 2x2 2.2, Skewb 1.36, bandaged 5x5 2.42, Bandaged 3x3 1.1, Polaris 2.7, 3x3 1.51. apps/shared/test/_slow.cjs APP: a new cube starts without cubes.json; repaired on the bandaged 5x5's branch before its 3.0. The tests for the bandaged 5x5 3.0 are on main (3.0 is live).
 
