@@ -1,0 +1,256 @@
+# Part 2: step 1, slowly. Edit, then run:  python3 check.py
+# The same solve as the story's (solve.txt, lines 1a and 1b), then the cases it doesn't have, each on a barrel of cases.txt.
+# All commands: README.md.  see = not shown: the check stops if that place doesn't look so at this moment.
+
+# Scene: the solved barrel, upright, "front" under it. The small hole of the front gets a pink ring. Then the numbers 1 to 4 on their corners.
+title The numbers of the corners
+show solved
+text First, how we write the turns. Hold the barrel upright,|with one of its four small holes towards you: the front.
+outline hole
+wait 1
+outline off
+text The four corners round the hole have numbers:|1 top right, 2 top left, 3 bottom right, 4 bottom left.
+numbers on
+wait 2
+
+# Scene: each turn is written under the barrel while it is made, with its arrow round the corner.
+title The turns
+text A number alone: that corner turns clockwise,|as you look straight at it.
+demo 1
+demo 1i
+text With an i, it turns the other way, anticlockwise.|The i stands for inverse.
+demo 4i
+demo 4
+text The numbers belong to the places, not to the pieces.|When you turn the whole barrel, other corners get them.
+hold y
+wait 1
+numbers off
+
+# Scene: our mixed barrel; all but the corners at the top is grey. Split, goal, and back to one.
+title Step 1a: the corners of the first end
+show solve
+colour 1a
+text Step 1, slowly.|This is the barrel of our story.
+wait 1
+text Goal: the four corners at the top lie flat.|All the edges don't matter yet, so they are grey.
+goal 1a 5
+
+# Scene: pink round the corner that is meant, numbers on.
+numbers on
+text This corner lies flat already: its flat side is on top.
+see UFL blue up
+outline UFL:U
+wait 1
+text This one doesn't. It is number 1.|Turn it until it lies flat: here one turn is enough.
+see UFR red front
+outline UFR
+do 1
+see UFR red up
+text The other one is at the back. Turn the whole barrel,|until this corner is number 1. And again one turn.
+see UBL yellow back
+outline UBL
+hold y y
+see UFR yellow front
+do 1
+see UFR yellow up
+hold y y
+text All four lie flat.
+outline UFL:U UFR:U UBR:U UBL:U
+wait 1
+outline off
+
+# Scene: the four end edges of the top get their colours, one after the other. Split, goal, and back to one.
+title Step 1b: the end edges of the first end
+colour 1b
+text Goal: next to each corner, clockwise,|the end edge of its colour.
+goal 1b 5
+# Scene: cyan round the place at the top left; then pink round corner 2.
+text We fill one place after the other.|Hold the place to fill at the top left.
+cyan UL
+wait 1
+text Its colour is that of corner 2. Here it is blue,|so a blue end edge belongs there.
+see UFL blue up
+outline UFL
+wait 1
+# Scene: cyan round the long place at the front left.
+text The long place directly below it, at the front left,|is the launch position. From there four turns take an edge up.
+cyan FL
+wait 2
+
+title The first edge: blue
+# Scene: the bottom floats below the barrel, and stays there to the end of this part. Both blue end edges get their colour and pink.
+shadows bottom
+colour 1b blue
+text Each colour has two end edges, and only one of them fits here.|Here is a blue one, at the bottom in front.
+see DF blue front
+outline DF
+wait 1
+text It touches corner 4. So turn corner 4,|until the edge is in the launch position.
+do 4i
+see FL blue left
+text Corners at the bottom never move the end at the top.
+wait 1
+# Scene: closer, and a little from the left, so that the flat side is seen; pink round it.
+text Now look at its flat side. It looks to the left:|this edge fits.
+look left
+outline FL:L
+wait 2
+look front
+# Scene: the recipe stands under the barrel, and the turn that is made now is marked in it. Cyan: its place.
+text Do 4i 2i 4 2.
+cyan UL
+do 4i 2i 4 2
+see UL blue up
+text Blue is in its place,|and the other three places of this end are as before.
+wait 1
+
+title The next places
+text Turn the whole barrel a quarter turn. Here the yellow one|is in its place already, and it lies flat.
+hold y
+see UFL yellow up
+see UL yellow up
+outline UL
+wait 1
+text Another quarter turn. Corner 2 is green,|and the green end edge isn't there.
+hold y
+see UFL green up
+see UL blue long
+cyan UL
+wait 1
+colour 1b green
+text Both green ones are at the bottom.|Turn corner 4, until the first one is in the launch position.
+see DF green down
+see DL green down
+outline DF
+do 4i
+see FL green front
+text Its flat side looks to the front: this is the wrong one.|We leave it, and take the other green one.
+look left
+outline FL:F
+wait 2
+look front
+text It touches corner 4 too. Turn corner 4 again.
+see DF green front
+outline DF
+do 4i
+see FL green left
+text Flat side to the left: this one fits.|The same four turns.
+look left
+outline FL:L
+wait 1
+look front
+cyan UL
+do 4i 2i 4 2
+see UL green up
+text The last place is red, and it is filled already.
+hold y
+see UFL red up
+see UL red up
+outline UL
+wait 1
+hold y
+same 1b
+text The first end is done.
+outline off
+wait 1
+text Your barrel can come to a few more cases.
+wait 1
+
+# Scene: every other barrel fades in, with the case's name as the title. Only what matters for it is in colour.
+title A corner that needs two turns
+show case twice
+colour 1a
+text Another barrel. This corner doesn't lie flat,|and after one turn it still doesn't.
+see UFR red right
+outline UFR
+do 1
+see UFR red front
+text So turn it once more. Two turns one way|are the same as one turn the other way.
+do 1
+see UFR red up
+same case
+wait 1
+
+title The edge doesn't touch corner 4
+show case from-right
+colour 1b blue
+text Another barrel. The blue edge is on the right,|and it doesn't touch corner 4.
+see FR blue right
+outline FR
+wait 1
+text It touches corner 3. Turn corner 3,|until the edge touches corner 4.
+do 3i
+see DF blue front
+text Now corner 4, as before.
+do 4i
+see FL blue left
+text Flat side to the left: this one fits.|The same four turns.
+cyan UL
+do 4i 2i 4 2
+see UL blue up
+same case
+wait 1
+
+title The edge is at the back
+# Scene: the left side and the back float beside the barrel too.
+show case from-back
+colour 1b blue
+shadows left back bottom
+text Another barrel. This time the blue edge|is at the back, on the left.
+see BL blue left
+outline BL
+wait 1
+text Turn the corner at the bottom there, until the edge|touches corner 4. Turn the whole barrel for it, and back.
+hold y
+do 4
+hold y y y
+see DL blue down
+text Now corner 4. And then the same four turns.
+do 4
+see FL blue left
+cyan UL
+do 4i 2i 4 2
+see UL blue up
+same case
+wait 1
+text From the far side it takes two corners,|one after the other.
+wait 1
+
+title The edge is in a wrong place of the first end
+show case out
+colour 1b blue
+shadows bottom
+text Another barrel. In the launch position is a blue one,|but its flat side looks to the front: the wrong one.
+see FL blue front
+outline FL:F
+wait 1
+text The other one is at the top, in a wrong place.|It must come out first.
+see UB blue back
+outline UB
+wait 1
+text Turn the whole barrel until this edge is at the top left.|The same four turns take it out.
+hold y
+see UL blue left
+do 4i 2i 4 2
+see DF blue down
+text Turn the barrel back, with the place to fill at the top left.
+hold y y y
+see DL blue down
+cyan UL
+text Bring the edge to the launch position, and take it up.
+do 4
+see FL blue left
+do 4i 2i 4 2
+see UL blue up
+same case
+wait 1
+
+# Scene: our barrel again, as it was after step 1.
+title Step 1 is done
+shadows off
+show solve 1b
+colour 1b
+text This is our barrel again. One end is done.
+wait 1
+text Next, step 2: the long edges.
+wait 5

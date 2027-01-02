@@ -1,0 +1,8 @@
+twice | 1 | 1 1
+from-right | 4i 2i 4i 2 4 4 y 4 y y 4 y | 3i 4i 4i 2i 4 2
+from-back | y y y 4i y 2i 4i 2 4 4i y 4i y y y | y 4 y y y 4 4i 2i 4 2
+out | 4i 2i 4i 2 4 4i y 2i 4i 2 4 y y y | y 4i 2i 4 2 y y y 4 4i 2i 4 2
+no-long | flip 1i 2i 1 2 y y y 2 1 2i 1i y 1i 2i 1 2 | 2i 1i 2 1 y y y 1 2 1i 2i y 2i 1i 2 1
+to-right | flip 1i 2 1 2i | 2 1i 2i 1
+all-four | flip 1i 2 1 2i y y y 1i 2 1 2i y | 2 1i 2i 1 y y 1i 2 1 2i
+two-wrong | flip 2 1i 2i 1 1i flip 2i 4i 2 4 4 flip | flip 4i 4i 2i 4 2 flip 1 1i 2 1 2i

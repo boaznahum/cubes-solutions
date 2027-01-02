@@ -4,7 +4,8 @@
 
 The solve: from mixed to solved, each step ends at its goal, each recipe in it is on the page. The story: its steps come in the order of
 the solve, its turns are the model's, and what it says about this solve ("two lie flat already") is so. The words: every sentence has its
-Hebrew and no Hebrew is left over, no line is too long, "right" is only a direction.
+Hebrew and no Hebrew is left over, no line is too long, "right" is only a direction. The steps: together they make exactly the solve, each
+other case (cases.txt) is made as the page's reader makes it, and each "see" is so at its moment.
 """
 import html, pathlib, re, sys
 
@@ -15,6 +16,9 @@ import solve_by_page as P  # noqa: E402
 M, WIDE = P.M, 62
 PAGE = html.unescape(re.sub(r"<[^>]+>", "", (HERE.parents[2] / "guides/redi-barrel/index.html").read_text()))
 STEPS = dict(l.split(" ", 1) for l in (HERE / "solve.txt").read_text().splitlines())
+
+
+WORDS = set("title card text wait show colour outline cyan picture goal play demo turn numbers see do hold same shadows look tick arrow".split())
 
 
 def need(ok, what):
@@ -55,19 +59,50 @@ def solve():
 
 
 def scripts():
-    said = []
+    said, steps = [], [k for k in STEPS if k != "start"]
+    case = {c[0]: c[1:] for c in (l.split(" | ") for l in (HERE / "cases.txt").read_text().splitlines())}
+    at = {"start": M.run(STEPS["start"])}
+    for a, b in zip(["start"] + steps, steps): at[b] = M.run(STEPS[b], at[a])
+    made_of_solve, shown = [], set()
     for f in sorted(HERE.glob("part*.txt")):
-        played = []
+        played, st, now, made = [], M.start(), None, []; to_do = None
         for n, line in enumerate(f.read_text().splitlines(), 1):
-            word, _, rest = line.partition(" ")
+            word, _, rest = line.partition(" "); here = f"{f.name}:{n}: "; args = rest.split()
+            need(not word or line[0] == "#" or word in WORDS, here + f"no such command: {word}")
             if word == "text": said.append(rest)
-            if word in ("demo", "do"): M.run(rest)
+            if word == "text":
+                told = re.findall(r"(?:\d\S* ){3}\di?(?![\d\w])", rest.replace("|", " "))
+                for q in told: need(q in PAGE, here + f"{q} isn't on the page")
+                to_do = told[-1] if told else to_do
+            if word == "do" and len(args) == 4 and to_do: need(rest == to_do, here + f"said {to_do}, done {rest}"); to_do = None
+            if word == "title": to_do = None
+            if word == "demo": M.run(rest)
+            if word == "show":
+                now = None
+                if args[0] == "solved": st = M.start()
+                elif args[0] == "case": now = args[1]; st = M.run(case[now][0]); shown.add(now); made = []
+                else: k = args[1] if args[1:] else "start"; st = at[k]; now = "solve"
+            if word in ("do", "hold"):
+                need(all((m[0] in "1234") == (word == "do") for m in args), here + "do is for corners, hold for the whole barrel")
+                st = M.run(rest, st)
+                if now == "solve": made_of_solve.extend(args)
+                elif now: made.extend(args)
+            if word == "same":
+                if rest == "case": need(" ".join(made) == case[now][1], here + f"{' '.join(made)}, but cases.txt says {case[now][1]}")
+                else: need(st == at[rest], here + f"the barrel isn't as after {rest}")
+            if word == "see":
+                r = P.Reader(st); where, colour, look = args
+                is_ = (r.colour(where), "long" if r.shape(where) == "long edge" else r.flat_end_looks(where))
+                need(is_ == (colour, look), here + f"at {where} is {' '.join(is_)}")
             if word in ("goal", "play"):
-                need(rest.split()[0] in STEPS, f"{f.name}:{n}: no step {rest}")
-                if word == "play": played.append(rest.split()[0])
-            if word == "outline" and rest != "off":
-                for w in rest.split(): need(M.place(w.split(":")[0]) in M.PIECES, f"{f.name}:{n}: no piece {w}")
-        if f.name.startswith("part1"): need(played == [k for k in STEPS if k != "start"], f"{f.name} plays {played}")
+                need(args[0] in STEPS, here + f"no step {rest}")
+                if word == "play": played.append(args[0])
+            if word in ("outline", "cyan", "tick", "arrow") and rest not in ("off", "hole"):
+                for w in args: need(M.place(w.split(":")[0]) in M.PIECES, here + f"no piece {w}")
+        if f.name.startswith("part1"): need(played == steps, f"{f.name} plays {played}")
+    need(made_of_solve == " ".join(STEPS[k] for k in steps).split(), "the step videos together don't make the solve")
+    need(shown == set(case), f"cases that no video shows: {set(case) - shown}")
+    print(f"ok  the step videos make the whole solve, and {len(shown)} cases more; every \"see\" is so")
     lines = [l for l in (HERE / "hebrew.txt").read_text().splitlines() if l and not l.startswith("#")]
     he = dict(zip(lines[::2], lines[1::2]))
     need(len(lines) % 2 == 0 and all(re.search("[א-ת]", v) and not re.search("[א-ת]", k) for k, v in he.items()), "hebrew.txt: not in pairs")
@@ -75,7 +110,7 @@ def scripts():
     for s in he: need(s in said, f"not said any more: {s}")
     for s in list(he) + list(he.values()):
         need(s.count("|") <= 1 and max(map(len, s.split("|"))) <= WIDE, f"too long: {s}")
-        for m in re.finditer(r"\bright\b", s): need(re.search(r"(front|top|bottom|back) $", s[:m.start()]) or re.match(r" side| hand", s[m.end():]), f'"right" not as a direction: {s}')
+        for m in re.finditer(r"\bright\b", s): need(re.search(r"((front|top|bottom|back)|(on|to) the) $", s[:m.start()]) or re.match(r" side| hand", s[m.end():]), f'"right" not as a direction: {s}')
     for a, b in he.items(): need(a.count("|") == b.count("|"), f"not the same number of lines: {a}")
     print(f"ok  {len(said)} sentences, each with its Hebrew")
 
