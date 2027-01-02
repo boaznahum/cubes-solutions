@@ -8,7 +8,7 @@ import { asked } from '../../apps/shared/link.js'; import { pageOf } from '../..
 const file = f => fs.readFileSync(new URL('../../' + f, import.meta.url), 'utf8'), html = file('guides/bandaged-5x5/index.html'), bank = JSON.parse(file('apps/bandaged-5x5-step2/cubes.json'));
 const open = t => t.replaceAll('&amp;', '&').replaceAll('&#x27;', "'").replace(/([RULDFB])w('|2|)/g, (_, l, n) => `${l.toLowerCase()}${n} ${l}${n}`).split(/\s+/).filter(Boolean).join(' ');      // Fw' = f' F'
 const TWIST = "Rw' Dw' Rw Dw Rw' Dw' Rw Dw";
-const WANT = { 'The cross': ['1.cross', ''], 'The corners': ['1.corners', ''], 'Second layer, to the right': ['5.middle', "Uw Rw Uw' Rw' Uw' Fw' Uw Fw"], 'Second layer, to the left': ['5.middle', "Uw' Lw' Uw Lw Uw Fw Uw' Fw'"], 'The cross, a line': ['5.cross', "Fw Rw Uw Rw' Uw' Fw'"], 'The cross, a dot or an L': ['5.cross', "Fw Uw Rw Uw' Rw' Fw'"],
+const WANT = { 'The cross': ['1.cross', ''], 'The corners': ['1.corners', ''], 'Second layer, to the right': ['5.middle', "Uw Rw Uw' Rw' Uw' Fw' Uw Fw"], 'Second layer, to the left': ['5.middle', "Uw' Lw' Uw Lw Uw Fw Uw' Fw'"], 'The cross, a dot': ['5.cross', "Fw Uw Rw Uw' Rw' Fw'"], 'The cross, a line': ['5.cross', "Fw Uw Rw Uw' Rw' Fw'"], 'The cross, an L': ['5.cross', "Fw Uw Rw Uw' Rw' Fw'"], 'The cross, a line, Advanced': ['5.cross', "Fw Rw Uw Rw' Uw' Fw'"],
   'The side colours': ['5.sides', "Rw Uw Rw' Uw Rw Uw2 Rw' Uw"], 'The corners to their places': ['5.places', "Uw Rw Uw' Lw' Uw Rw' Uw' Lw"], 'A corner, once': ['5.twist', TWIST], 'A corner, twice': ['5.twist', `${TWIST} ${TWIST}`] };      // (the line: only Advanced has the guide's moves for it)
 const bad = [], had = new Set(); let n = 0;
 /** These turns, after turns that only bring the piece (y, U, Uw), and maybe one more of them at the end. */
@@ -19,7 +19,7 @@ for (const m of html.matchAll(/apps\/bandaged-5x5-step2\/(#ready=[^"]*)">▶ ([^
   const num = /^Case (\d+)$/.exec(words);
   if (num) { const at = link.step ? pageOf(steps, link.step) : 0, first = steps.slice(at).find(s => s.place?.number)?.place.number, sec = html.slice(0, m.index).match(/id="step2-p(\d+)"/g).pop(); if (first !== +num[1] || sec !== `id="step2-p${num[1]}"`) say(`shows case ${first}, under ${sec}`); had.add(words); continue; }
   const its = part(steps, link.step), turns = its.flatMap(s => s.turn || []).join(' '), ids = [...new Set(its.map(s => s.place?.id).filter(i => i && i !== 'set'))];
-  if (WANT[words]) { const [where, want] = WANT[words]; if (!link.step.startsWith(where + '.') || want && !fits(turns, want)) say(`shows ${ids}: ${turns}`); had.add(words); continue; }
+  if (WANT[words]) { const [where, want] = WANT[words]; if (!link.step.startsWith(where + '.') || want && !fits(turns, want)) say(`shows ${ids}: ${turns}`); const see = /^The cross, (a dot|a line|an L)/.exec(words)?.[1]; if (see && !its.some(s => s.title?.toLowerCase() === see.toLowerCase())) say('shows not ' + see); had.add(words); continue; }
   if (words === 'Parity') { if (ids[0] !== 's6b-parity' || !turns.startsWith('u ')) say(`shows ${ids}: ${turns}`); had.add('s6b-parity'); continue; }
   const from = html.lastIndexOf('<figcaption>', m.index), cap = html.slice(from, m.index), alg = /data-alg="([^":]+):[^"]*">([^<]*)</.exec(cap); if (!alg || cap.includes('</figcaption>')) { say('no sequence in its caption'); continue; }
   if (ids[0] !== alg[1] || ids.length > 1 || !fits(turns, alg[2])) say(`should be ${alg[1]}, shows ${ids}: ${turns}`); had.add(alg[1]);

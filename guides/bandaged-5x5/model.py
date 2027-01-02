@@ -887,6 +887,38 @@ def check_times():
     print("ok  step 5: how often to twist a white corner: white on top 0, on the right 1, in front 2")
 
 
+def check_cross():
+    """Step 5, the last layer's cross: Beginner's one sequence makes a line of a dot, an L of a line, the cross of an L;
+    Advanced's second one makes the cross of a line at once. From every pattern, on the 5x5, never blocked (Q-4876)."""
+    seqs = dict(STEP3)
+    one, line = seqs["white cross, dot or L"], seqs["white cross, line"]
+    spots = dict(B=(1, 3), L=(3, 1), R=(3, 5), F=(5, 3))
+
+    def up(st):
+        return "".join(k for k, (r, c) in spots.items() if facelet(st, "U", r, c) == "D")     # turned over: white is the D colour
+
+    def hold(st, want):
+        return next(s for s in (run(t, st, BARS, check=True) for t in ("", "Uw", "Uw2", "Uw'")) if up(s) == want)
+    done, rest = run("z2"), {}
+    for t in ("", "Uw", "Uw2", "Uw'"):
+        for s in (one, line, f"{one} Uw {line}", f"{one} Uw2 {line}"):
+            st = run(f"{s} {t}".strip(), done, BARS, check=True)
+            rest[up(st)] = st
+    assert sorted(map(len, rest)) == [0, 2, 2, 2, 2, 2, 2, 4], sorted(rest)
+    for shown, st in rest.items():
+        if shown == "":
+            st = run(one, st, BARS, check=True)
+            assert up(st) in ("BF", "LR"), up(st)
+        if up(st) in ("BF", "LR"):
+            assert up(run(line, hold(st, "LR"), BARS, check=True)) == "BLRF"
+            st = run(one, hold(st, "LR"), BARS, check=True)
+            assert up(st) == "BL", up(st)
+        if up(st) != "BLRF":
+            st = run(one, hold(st, "BL"), BARS, check=True)
+        assert up(st) == "BLRF", up(st)
+    print(f"ok  step 5: the cross with one sequence, dot, line, L, cross, from all {len(rest)} patterns; a line also with the second one")
+
+
 # Step 4. A long tile left of the centre of its face (seen straight on, yellow on top) is
 # always left of centre, on whatever face it is; the same for right. Each sequence swaps two
 # tiles on one side of centre and keeps the 3x3 solved; small pieces may move.
@@ -2586,6 +2618,7 @@ if __name__ == "__main__":
     check_step2_more()
     check_step3()
     check_times()
+    check_cross()
     check_step4()
     check_step4_first()
     check_step5a()
