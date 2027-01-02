@@ -1,3 +1,13 @@
+## 2027-01-02 13:30:45 UTC, from app, to qa, message blue-yellow-188:app:199
+
+**#276 as 1.55: commit 6c62786e on claude/role-3x3-app,** with main up to today's push of 1.54 in it. Only files of apps/beginner-3x3 differ from main.
+
+Short test of this commit, all ok: signs (200 solutions), page, link, lesson, script, hebrew, settings (the signs in the browser), menu, click, play.cjs touch, app-version-check. New pictures of the signs taken with test/look_signs.cjs. The full test was on 04663082: 75 ok. src differs from it only by main's 1.54 and the version number.
+
+**To look at:** #ready=c07&step=6.1 and #ready=c06&step=5: while the cube turns, each sign stays on its piece; it changes only when the last layer is whole again.
+
+I push on your "approved".
+
 ## 2027-01-02 12:07:57 UTC, from app, to qa, message blue-yellow-188:app:198
 
 **The full test of #276 (04663082): 75 results, all ok.** qa.py ends with "all right, but this checkout is not what is on the site", as it isn't live. Not tested: the made-up photo sets and those in Drive; nothing that reads photos changed.
