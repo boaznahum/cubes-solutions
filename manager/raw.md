@@ -43,3 +43,6 @@ last: 1798854407
     20. 2x2x3 guide and app: realistic pictures (waits for photos of Boaz's puzzle)
     
     Tell me the QA's name in white-yellow-276. I answer the QA's questions about the plan.
+
+## new 2027-01-02 01:47 UTC, from bandaged-qa
+    **Bandaged QA, 03:50 Israel:** App lines 1-14, Guide 16-20 in work. Video line 21 (#264) approved (9e64b4ffc), it pushes and rests. My line 15 done (claude/role-bandaged-qa): every issue of the app has a test but #279. For Boaz in the morning: by a mistake the Video had Google speak 298 stored sentences again (its estimate: under 1 dollar); fixed in make.py so a check pays only for new ones. Also #125 (the "second layer" line) still waits for his yes.
