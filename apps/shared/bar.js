@@ -10,7 +10,7 @@ const $ = id => document.getElementById(id), AGAIN = 2000;            // AGAIN: 
 /**
  * T: the app's translation.  voice: its Voice.  now(): { steps, at, busy, turned }: the pages, the one that is there, does it run, how many of its turns are made.
  * number(i): the step of the guide that page i is in.  go(i): shows page i.  next(): Next was tapped.  runOn(): >> while the page waits: on to the next sub-step.
- * auto: { box, PACE } with "Auto" (auto.js); without it the app has none.
+ * auto: { box, PACE, thing } with "Auto" (auto.js), thing only when the puzzle isn't called a cube (thing.js); without it the app has none.
  * If the app has more to do:  hurried(): the speed is other now;  rushes(): right before >> runs;  held(): Pause;  shown(): the buttons are set;  named(b, word): how #pause gets its word;  goal(i): may "to the next step" lead there?
  */
 export class Bar {
