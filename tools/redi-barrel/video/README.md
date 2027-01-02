@@ -1,5 +1,7 @@
 # Redi Barrel videos
 
+**Suspended** (Boaz, 2 January 2027; `tools/manager/GOAL.md`, point 8): nothing more is made before his word. Next, when it starts again: in `part2-step1.txt`, "The next places", `outline off` after the `hold y` of "Another quarter turn"; look at the other sheets of `stills.py`; run `draw.py` alone once more (not run since it draws the hidden sides); the drawn steps, without voice; then the whole drawn story, after Boaz's yes to its sample.
+
 The videos of the guide `guides/redi-barrel/`; the rules for a video: [`HOW-TO-MAKE-A-VIDEO.md`](../../../how-to-create-a-cube/HOW-TO-MAKE-A-VIDEO.md). The plan: [`PLAN.md`](../PLAN.md), line 15 (#331).
 
 **Status (2027-01-02): all texts, English and Hebrew, are approved by the QA; the drawn story has a sample.** No voice yet.
