@@ -1,4 +1,4 @@
-"""All tests of the 4x4 app, before every push. There is no GitHub workflow (rules/issues.md): this is the only run.
+"""All tests of the 4x4 app but the one in a browser (node test/screen.cjs, run it after this one), before every push. There is no GitHub workflow (rules/issues.md): this is the only run.
     python3 test/qa.py [SEED] [N]        # N mixed cubes (1000), about a minute; exit code 1 if anything is wrong
 The small tests run side by side with the two long ones, which use all processors themselves and so run one after the other."""
 import os, subprocess, sys, time  # noqa: E401
@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 APP, ROOT = os.path.join(HERE, ".."), os.path.join(HERE, "..", "..", "..")
 seed, count = (sys.argv[1:] + ["qa", "1000"][len(sys.argv) - 1:])[:2]
 LONG = [["python3", "test/stress.py", seed, count], ["python3", "test/stress.py", "broken"], ["python3", "tools/4x4/qa_engine.py", ".", count, seed]]     # the last: the QA's own test, with another cube
-SHORT = [["python3", "test/cube_model.py"], ["node", "test/page.mjs"], ["node", "test/like3.mjs"], ["node", "test/words.mjs"], ["node", "test/scramble.mjs"], ["node", "build/bank.mjs", "check"],
+SHORT = [["python3", "test/cube_model.py"], ["node", "test/page.mjs"], ["node", "test/like3.mjs"], ["node", "test/words.mjs"], ["node", "test/scramble.mjs"], ["node", "build/bank.mjs", "check"], ["node", "build/look.mjs", "check"], ["node", "test/guide.mjs"],
          ["python3", "tools/4x4/marks.py", "--check"], ["python3", "guides/4x4/model.py"], ["python3", "guides/big-cubes/model.py"]]
 
 

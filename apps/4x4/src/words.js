@@ -33,6 +33,30 @@ export const TEXT = {
   flip: ['The colours in front are different. We turn the right edge round.', 'הצבעים מקדימה שונים. הופכים את הצלע הימנית.'],
   join: ['The same colour in front on both: slice, flip, slice back.', 'אותו צבע מקדימה בשניהם: מזיזים שכבה, הופכים, מחזירים.'],
   lastTwo: ['The last two pairs: the same moves join both.', 'שני הזוגות האחרונים: אותם מהלכים מחברים את שניהם.'],
+  // what the guiding adds: the plan, turning the whole cube, what comes to its place first
+  plan: ['We solve it in three steps: centres, edge pairs, then like a 3x3.', 'פותרים בשלושה שלבים: מרכזים, זוגות צלעות, ואז כמו קובייה 3x3.'],
+  already1: ['All six centres are done already.', 'כל ששת המרכזים כבר מוכנים.'],
+  already2: ['All 12 pairs are joined already.', 'כל 12 הזוגות כבר מחוברים.'],
+  some1: ['Centres that are done already: {n}.', 'מרכזים שכבר מוכנים: {n}.'],
+  some2: ['Pairs that are joined already: {n}.', 'זוגות שכבר מחוברים: {n}.'],
+  setRow: ['The row comes to the left of the bottom, its place to the right of the front.', 'השורה באה למטה משמאל, והמקום שלה לקדימה מימין.'],
+  setOne: ['The piece comes to the front left of the bottom, its place to the upper left of the front.', 'החלק בא למרכז התחתון, קדימה משמאל, והמקום שלו למרכז הקדמי, למעלה משמאל.'],
+  "holdx": ['Turn the whole cube, x: the front goes to the top.', 'סובבו את כל הקובייה, x: הפאה הקדמית עוברת למעלה.'],
+  "holdx'": ["Turn the whole cube, x': the top comes to the front.", "סובבו את כל הקובייה, x': הפאה העליונה עוברת קדימה."],
+  "holdx2": ['Turn the whole cube, x2: the bottom comes to the top.', 'סובבו את כל הקובייה, x2: הפאה התחתונה עוברת למעלה.'],
+  "holdz": ['Turn the whole cube, z: the left side goes to the top.', 'סובבו את כל הקובייה, z: הפאה השמאלית עוברת למעלה.'],
+  "holdz'": ["Turn the whole cube, z': the right side goes to the top.", "סובבו את כל הקובייה, z': הפאה הימנית עוברת למעלה."],
+  "holdz2": ['Turn the whole cube, z2: the bottom comes to the top.', 'סובבו את כל הקובייה, z2: הפאה התחתונה עוברת למעלה.'],
+  // the headings
+  centreName: ['The {colour} centre', 'המרכז ה{colour}'],
+  rowName: ['A whole row', 'שורה שלמה'],
+  oneName: ['One piece', 'חלק אחד'],
+  openName: ['The next pair', 'הזוג הבא'],
+  partnerName: ['The other piece', 'החלק השני'],
+  flipName: ['Turn it round', 'הופכים אותו'],
+  joinName: ['Join the pair', 'מחברים את הזוג'],
+  againPairsName: ['Once more: edge pairs', 'עוד פעם: זוגות הצלעות'],
+  againSidesName: ['Once more: the side colours', 'עוד פעם: צבעי הצדדים'],
   // the special cases
   noMistake: ['You made no mistake. A 4x4 can do this, a 3x3 can\'t.', 'לא טעיתם. בקובייה 4x4 זה יכול לקרות, בקובייה 3x3 לא.'],
   countUpOne: ['Count the yellow pairs that face up: one. So one pair is flipped.', 'סופרים את הזוגות שהצהוב שלהם למעלה: אחד. אז זוג אחד הפוך.'],
@@ -62,11 +86,13 @@ export const TEXT = {
   B: ['Two corners to swap', 'שתי פינות להחלפה'],
   both: ['Both special cases', 'שני המקרים המיוחדים'],
 };
+/** English -> Hebrew, of all that was said so far: the steps keep the English, text.js looks here for the other one. */
+export const SAID = new Map();
 /** One sentence: say('row', {colour: 'B', n: 2}) -> {en, he} */
 export function say(id, { colour, other, n } = {}) {
   if (!TEXT[id]) throw new Error('no such sentence: ' + id);
   const fill = (t, one, many = one) => t.replace(/\{(\w+)\}/g, (_, k) => { const v = { colour: colour && one(colour), colours: colour && many(colour), other: other && one(other), n, Colour: colour && one(colour)[0].toUpperCase() + one(colour).slice(1) }[k]; if (v === undefined) throw new Error(`${id}: {${k}} is not given`); return v; });
-  return { en: fill(TEXT[id][0], c => EN[c]), he: fill(TEXT[id][1], c => HE[c][0], c => HE[c][1]) };
+  const said = { en: fill(TEXT[id][0], c => EN[c]), he: fill(TEXT[id][1], c => HE[c][0], c => HE[c][1]) }; SAID.set(said.en, said.he); return said;
 }
 /** What the app says about one answer of engine.js, in the 4x4's own steps and special cases: the reason in a sentence, and no reason that the reader can't see. [] : a sentence of the 3x3 app. */
 export function tell(step, hit) {

@@ -13,6 +13,13 @@ The app of the guide [`guides/4x4/`](../../guides/4x4/). **So far only the engin
 | `src/solve.js` | a whole solution, for the tests, the ready cubes and Scramble |
 | `src/scramble.js` | "Scramble a cube": any, or with the special cases that are wanted |
 | `src/words.js` | every sentence of the 4x4's own part, English and Hebrew side by side |
+| `index.html`, `src/app.js` | the page: first screen, ready cubes, Scramble, "My cubes", the guiding. From the 3x3 app; still missing: voice, free play, colours by hand, photos |
+| `src/guide.js` | the solution as pages: what is said, turned and outlined; data, without a page. After A and B it goes back to an earlier step, and the bar of steps with it |
+| `src/way.js`, `link.js` | the change between Beginner and Advanced; links: `#ready=d01&step=A&way=advanced` |
+| `src/render.js`, `look.js` | the realistic cube. The look is the guides' (`guides/big-cubes/look.json`; `node build/look.mjs`), the shapes are those of `tools/big-cubes/cube3d.py` |
+| `src/spot.js` | where things are in the picture: the cube is 3 wide, as in the 3x3 app, so view and arrows are the same |
+| `src/draw.js`, `arrows.js`, `view.js`, `signs.js`, `moves.js` | from the 3x3 app, for four layers: an outline can be one piece, a pair counts as one |
+| `src/text.js`, `he3.js` | the words of the page; the Hebrew of the 3x3 steps, from the 3x3 app |
 | `cubes.json`, `src/bank.js` | the ready cubes, made by `build/bank.mjs`. An id never changes |
 
 **The marks in the pages** `guides/4x4/` and `guides/big-cubes/`: `tools/4x4/marks.py`. They stand round the `<code>`, not on it, because the checks of these guides look for a plain `<code>`.
@@ -42,6 +49,9 @@ python3 test/cube_model.py             # every turn against the guide's model
 node test/page.mjs                     # the guides' words are the known ones
 node test/like3.mjs                    # the 3x3 steps are the 3x3 app's: the same files, the same turns
 node test/words.mjs [all]              # every answer of the engine has its sentence, in both languages; all: print them
+node test/guide.mjs [N]                # the pages have the engine's turns, each text has its Hebrew, also after a change of the way
+node test/screen.cjs [FOLDER]          # the page in a browser, after qa.py: three sizes, two languages, whole runs, the bar going back; about a minute. FOLDER: pictures
+node test/look.cjs FOLDER [en|he]      # pictures of the arrows, a turn on its way, the list "Moves", to look at
 node test/scramble.mjs                 # each kind of scramble meets what it says
 node build/bank.mjs [check]            # make the ready cubes, or check them
 node test/ask.mjs < cubes              # the whole solution of many cubes, for other programs: its first lines say how
