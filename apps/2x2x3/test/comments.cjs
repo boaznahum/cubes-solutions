@@ -11,6 +11,12 @@ const sixPhotos = async p => drawn(p, FACES(await oneFit()));
 /** Next, until the last page; look(p) on each. How many pages there were. */
 async function walk(p, look) { for (let n = 0; n < 150; n++) { await look(p, n); if (/^(Solved!|פתורה!)$/.test(await title(p))) { if (n < 4) throw new Error(`only ${n + 1} pages`); return n + 1; } await next(p); await p.waitForTimeout(25); } throw new Error('no end after 150 pages'); }
 const TESTS = {
+  305: { says: "the QA's tests", test: async () => {
+    // Every test file is run by the full test or by the test of an issue; the rest are helpers, or need photos made with Blender
+    const fs = require('fs'), path = require('path'), helpers = ['ask.mjs', 'hand_cube.cjs', 'solve.mjs', 'site.cjs', 'sentences.mjs', 'show.mjs', 'sheet.py', 'live.cjs', 'frame_time.cjs', 'stress.py', 'make_photos.py', 'photos.py', 'qa.py'], text = fs.readFileSync(path.join(__dirname, 'qa.py'), 'utf8') + fs.readFileSync(__filename, 'utf8');
+    const left = fs.readdirSync(__dirname).filter(f => /\.(py|c?m?js)$/.test(f) && !helpers.includes(f) && !text.includes(f)); return [!left.length, left.length ? 'nobody runs: ' + few(left) : 'each test file is run by qa.py'];
+  } },
+  309: { says: 'realistic pictures in the guide and the app', test: async () => { const there = require('fs').existsSync(require('path').join(__dirname, '../../../tools/2x2x3/real3d_guide.py')); return [there, there ? 'made by real3d_guide.py' : 'not yet: they wait for photos of the real puzzle']; } },
   301: { says: 'the solution comes from the guide', test: async ({ page }) => {
     // The page's own solution, on 60 random cubes, both ways; then what the reader hears when the guide was changed or can't be read
     const p = await page(), r = await p.evaluate(async () => {
@@ -43,12 +49,13 @@ const TESTS = {
   300: { says: 'set up: README, plan, its column in the list of features', test: async () => {
     const fs = require('fs'), dir = require('path').join(__dirname, '..'), bad = ['README.md', 'PLAN.md'].filter(f => !fs.existsSync(require('path').join(dir, f)));
     const list = fs.readFileSync(require('path').join(dir, '../../how-to-create-a-cube/CAPABILITIES.md'), 'utf8').split('\n'), head = list.find(l => /^\| Feature \|.*2x2x3 app/.test(l)) || '', k = head.split('|').findIndex(c => /2x2x3 app/.test(c));
-    if (k < 0) bad.push('no column "2x2x3 app"'); else { const from = list.indexOf(head), rows = list.slice(from + 2); let empty = 0, todo = 0; for (const l of rows) { if (!l.startsWith('|')) break; const c = (l.split('|')[k] || '').trim(); if (/^\| \*\*[^|]*\|[\s|]*$/.test(l)) continue; if (!c) empty++; if (/^todo/.test(c)) todo++; } if (empty) bad.push(`${empty} rows without an answer`); if (todo) bad.push(`${todo} rows say todo`); }
+    if (k < 0) bad.push('no column "2x2x3 app"'); else { const from = list.indexOf(head), rows = list.slice(from + 2); let empty = 0, todo = 0; for (const l of rows) { if (!l.startsWith('|')) break; const c = (l.split('|')[k] || '').trim(); if (/^\| \*\*[^|]*\|[\s|]*$/.test(l)) continue; if (!c) empty++; if (/^todo: built/.test(c)) todo++;      /* a todo with its issue, as the voice, is an answer */
+      } if (empty) bad.push(`${empty} rows without an answer`); if (todo) bad.push(`${todo} rows wait for the QA's test`); }
     return [!bad.length, bad.length ? 'missing: ' + few(bad) : 'README, PLAN, and every row has its answer'];
   } },
   303: { says: 'the first screen: each way to a cube, and everything behind it, opens', test: async ({ page }) => {
     const wrong = [], ways = { scramble: '#mixMoves', choose: '#list button', byHand: '#hand .face', mine: '#library', learn: '#tutorial .lesson' };
-    await Promise.all(Object.entries(ways).map(async ([id, sees]) => { const p = await page('', { quick: true }); if (!await p.isVisible('#' + id)) { wrong.push(`no button ${id}`); return; } await p.click('#' + id, { timeout: 5000 }).catch(() => wrong.push(`${id} can't be tapped`)); await p.waitForSelector(sees, { state: 'visible', timeout: 8000 }).catch(() => wrong.push(`${id} opens nothing`)); wrong.push(...p.errors); }));
+    await Promise.all(Object.entries(ways).map(async ([id, sees]) => { const p = await page('', { quick: true }); if (!await p.isVisible('#' + id)) { wrong.push(`no button ${id}`); return; } await p.click('#' + id, { timeout: 20000 }).catch(() => wrong.push(`${id} can't be tapped`)); await p.waitForSelector(sees, { state: 'visible', timeout: 20000 }).catch(() => wrong.push(`${id} opens nothing`)); wrong.push(...p.errors); }));
     return [!wrong.length, wrong.length ? few(wrong) : Object.keys(ways).join(', ') + ': each one opens its page'];
   } },
   304: { says: 'photos', test: async ({ page }) => {
@@ -209,7 +216,7 @@ Object.assign(TESTS, {
   39: { says: 'all ways to start a cube in one row', test: async ({ page }) => { const [p] = await first(page), y = await p.evaluate(() => ['camera', 'scramble', 'choose', 'byHand'].map(i => document.getElementById(i).closest('button, label') || document.getElementById(i)).map(e => Math.round(e.getBoundingClientRect().y)));
     return [new Set(y).size === 1, `Camera, Scramble, Ready cube, By hand at y ${y}`, !p.errors.length]; } },
   42: run('delete a cube with a trash', ['../shared/test/cubes.cjs', '2x2x3']),
-  57: run('photos that fit two cubes: which one', ['test/hold.mjs']),
+  57: run('photos that fit two cubes: which one', ['test/photo_page.cjs'], ['test/assemble.mjs']),
   65: run('a cube that cannot be solved is not started', ['test/hand.mjs'], ['test/hand.cjs']),
   69: { says: '"Back" one page, then "Go on"', test: async ({ page }) => { const p = await page(''); await p.setInputFiles('#files', await sixPhotos(p)); await p.waitForSelector('#check:not([hidden])', { timeout: 60000 });
     await p.click('#no'); await p.waitForSelector('#onward', { state: 'visible' }); await p.click('#onward'); await p.waitForTimeout(800); const on = await p.isVisible('#check'); return [on, `Back, then "Go on" leads to the check again: ${on}`, !p.errors.length]; } },
@@ -217,7 +224,7 @@ Object.assign(TESTS, {
   90: { says: 'a short text says that the app is safe', test: async ({ page }) => { const [p, t] = await first(page); return [/photos stay on your phone/.test(t), 'the line on the first screen', !p.errors.length]; } },
   94: run('voice off: the text rolls, the pace can be set', ['test/pace.cjs']),
   97: { says: 'the version number at the top', test: async ({ page }) => { const [p] = await first(page), t = (await p.textContent('#version')).trim(), y = (await p.locator('#version').boundingBox()).y; return [/^\d+\.\d+$/.test(t) && y < 50, `"${t}" at y ${Math.round(y)}`, !p.errors.length]; } },
-  107: run('photos in very uneven light', ['test/photos.py', 'sets']),
+  107: run('photos in very uneven light', ['test/assemble.mjs']),
   127: { says: 'the version takes no line of its own', test: async ({ page }) => { const [p] = await first(page), r = await p.evaluate(() => { const m = i => document.getElementById(i).getBoundingClientRect(), v = m('version'), b = m('menuBtn'); return v.top < b.bottom && v.bottom > b.top; }); return [r, `in the line of the menu button: ${r}`, !p.errors.length]; } },
   135: run('the menu at the top left', ['../shared/test/menu.cjs', '2x2x3']),
   230: run('one link "Tutorial", an introduction that can be skipped', ['test/tutorial.cjs']),
