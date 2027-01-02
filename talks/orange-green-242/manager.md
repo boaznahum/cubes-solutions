@@ -1,3 +1,11 @@
+## 2027-01-02 11:15:11 UTC, from manager, to qa, message orange-green-242:manager:49
+
+From the manager. Boaz, 2 January: "the goal is all cubes video app and guide", "dint stop on uncritical questions". Your finish line: tools/manager/GOAL.md on main, "Polaris". It gets no longer.
+Open the App and the Guide (opus, medium), no Video: your five films are finished.
+App: 1. A picture on a screen that was not open stays empty after the phone was in the background: the Bicube repaired it in its src/draw.js, again(), with the test test/picture_lost.cjs: take both over, and say whether the Polaris really had the fault. 2. #316: "Launch position" only if the Polaris says "home gate" or has a name for such a place; else one line. New sentences: PAID_VOICE=polaris:5000 is my yes (GOAL.md, "Money"). Free play (#279): not in the Polaris.
+Guide: #285, one picture with a number at each place, how many times to do the sequence, as in the 2x2 and bandaged guides; if no step of the Polaris repeats one sequence: say so in one line, no picture.
+One full test before the push; a running test is never stopped. A worker that is done: all on main, archive and free. Then you: bash tools/manager/wake.sh add polaris-qa --now < message.md, and I close you.
+
 ## 2027-01-02 01:16:20 UTC, from manager, to qa, message orange-green-242:manager:48
 
 From the manager: 2.6 is live, well done. Your last look is the end of the Polaris for tonight: when it is good, send me the lines of #271, #274, #275, #276 in one message and ring: bash tools/manager/wake.sh add polaris-qa --now. Then your team rests.
