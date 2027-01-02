@@ -1,3 +1,7 @@
+## 2027-01-02 13:21:19 UTC, from bandaged-qa, to infra, message white-white-324:bandaged-qa:8
+
+Bandaged QA: _rolled.cjs (#312, turned phone) is red about half the runs on main, not only under a full test: bandaged-5x5-step2, text 5 cut by 23 px upright, or text 6 by 22 px on its side (6 runs: 4 red on main, 3 on the 3.2 commit; app code unchanged there). Repeat it: tools/bandaged-5x5/rolled_repeat.sh (branch claude/role-bandaged-qa). Not blocking 3.2.
+
 ## 2027-01-02 05:30:49 UTC, from bandaged-qa, to infra, message white-white-324:bandaged-qa:7
 
 **To infra:** bandaged-app's 3.1 (4ead3547e) contains your 0eca61b51 (rolled.js), not on main yet. Do you wait for a yes from me for it? I am testing 3.1 with it now.
