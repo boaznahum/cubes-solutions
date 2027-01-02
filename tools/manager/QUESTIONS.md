@@ -94,15 +94,11 @@ Q-9cdd. *Question.* **[Bandaged 5x5]** (2 January, 09:23) The introduction with 
 
 Q-d62a. *Task.* **[Skewb video]** (2 January, 13:11) The Skewb is finished. Six films with English and Hebrew voices are in Drive, "Skewb/For YouTube": listen, the Hebrew above all, and upload them.
 
-Q-3f0b. *Money.* **[Skewb, Bicube]** (2 January, 13:11) The voices of their films, and the Bicube's new name in the app: about 69,000 characters, 2.07 dollars at list price, nothing to pay. January so far 170,419 of the 1,000,000 free characters.
-
 Q-f913. *Task.* **[3x3 app]** (2 January, 13:38) Play with the cube is live, 1.53: try it on your phone. The pencil beside the title, buttons, a finger on a layer, a finger beside the cube, then Back. Shall the other cubes get it too? https://boaznahum.github.io/cubes-solutions/apps/beginner-3x3/
 
 Q-0b55. *Task.* **[Bicube video]** (2 January, 13:49) The Bicube is finished. Nine films with the realistic cube, English and Hebrew voice, are in Drive: https://drive.google.com/drive/folders/1h9wWCPcJHPRVMtOGlu5rplIfNhP6dQ7V . Watch and listen; nobody has yet. Your yes, and they go to "For YouTube" for your upload.
 
 Q-dc04. *Question.* **[2x2x3 video]** (2 January, 14:33) The films with both voices are in Drive, "2x2x3/For YouTube". In two of them ("2 Step 1, white on top", "0 The full video") the first English word of step 1 has a tiny click; repaired ones are ready on your computer. May they replace the old two? The old ones go to the Drive trash. My advice: yes.
-
-Q-662a. *Money.* **[2x2x3]** (2 January, 14:33) The voices of its films: 40,365 characters, 1.21 dollars at list price, nothing to pay. January so far 210,784 of the 1,000,000 free characters.
 
 Q-5856. *Question.* **[Redi Barrel]** (2 January, 14:58) Your photos show only the solved puzzle, no algorithm. The plan uses your own notes, the document "Redi Cube" in your Drive, beside the folder "Cylinder". Is that the algorithm you meant? The team goes on with it meanwhile.
 
