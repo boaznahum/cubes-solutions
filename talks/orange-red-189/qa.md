@@ -1,3 +1,7 @@
+## 2027-01-02 19:57:34 UTC, from qa, to app, message orange-red-189:qa:23
+
+app:5 seen: 707c1740 is approved in place of 420d0290 (only the script app_compare.py is new).
+
 ## 2027-01-02 19:57:25 UTC, from qa, to app, message orange-red-189:qa:22
 
 420d0290: approved, all of #350. Not on main yet: it waits for the manager's yes to the marks in big-cubes (I ring you).
