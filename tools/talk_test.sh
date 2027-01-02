@@ -212,6 +212,22 @@ has "the manager has another way" "wake.sh add" "$(send qa manager x)"
 for r in qa app guide; do (for i in 1 2 3 4; do send $r "" "crowd-$r-$i" 2>&1 | grep "NOT SENT"; done) & done > "$tmp/crowd"; wait
 git -C "$tmp/seed" fetch -q origin claude/step2-video-inbox; lost=0; for r in qa app guide; do for i in 1 2 3 4; do git -C "$tmp/seed" show "FETCH_HEAD:talks/t-1/$r.md" | grep -q "crowd-$r-$i" || lost=$((lost + 1)); done; done
 [ "$lost" = 0 ] && [ ! -s "$tmp/crowd" ] && ok "many at once: all twelve are there" || bad "many at once: $lost lost; $(cat "$tmp/crowd")"
+# the goodbye at the end of the work, and a shut-down without waking (2 January 2027)
+c() { as qa bash "$here/role.sh" closable x; }
+for r in qa app guide; do echo tools/ >> "$tmp/$r/.git/info/exclude"; as $r git fetch -q origin; as $r git switch -q -C work origin/main; as $r bash "$here/role.sh" news > /dev/null; done
+has "no goodbye: it is woken" "WAKE  x-app  session_Sapp  (it didn't say" "$(c)"
+echo new > "$tmp/app/new.txt"; has "goodbye: not with an uncommitted file" "NOT DONE: commit" "$(echo mem | as app bash "$here/role.sh" done)"
+as app git add new.txt; as app git commit -q -m new; as app git push -q origin HEAD:main; has "goodbye: not with work that is only on its role's branch" "app.txt" "$(echo mem | as app bash "$here/role.sh" done)"
+as app git push -q origin HEAD:main; has "goodbye: all is on main" "READY FOR SHUTDOWN" "$(echo "last memory" | as app bash "$here/role.sh" done)"
+out=$(c); has "it is closed without waking" "CLOSE WITHOUT WAKING  x-app  session_Sapp" "$out"; has "the others are woken" "WAKE  x-guide" "$out"
+git -C "$tmp/seed" fetch -q origin claude/step2-video-inbox; has "its memory is kept" "last memory" "$(git -C "$tmp/seed" show FETCH_HEAD:memory/x-app.md)"
+send guide qa not-for-app > /dev/null; has "a message to another one changes nothing" "CLOSE WITHOUT WAKING  x-app" "$(c)"
+send qa app one-more > /dev/null; has "a message for it: it is woken" "(a message waits for it" "$(c)"
+has "goodbye: not before the message is read" "one-more" "$(echo mem | as app bash "$here/role.sh" done)"
+echo mem | as app bash "$here/role.sh" done > /dev/null; has "read, and goodbye again" "CLOSE WITHOUT WAKING  x-app" "$(c)"
+as app bash "$here/role.sh" step < /dev/null > /dev/null; has "it was woken: the goodbye is old" "WAKE  x-app" "$(c)"
+echo mem | as app bash "$here/role.sh" done > /dev/null; echo mem | as app bash "$here/role.sh" save > /dev/null; has "it saved again: the goodbye is old" "WAKE  x-app" "$(c)"
+echo mem | as app bash "$here/role.sh" done > /dev/null; as app git commit -q --allow-empty -m more; as app git push -q origin HEAD:claude/role-x-app; has "its branch changed: it is woken" "(its branch is not" "$(c)"
 # the inbox takes nothing: said loudly
 printf '#!/bin/sh\nexit 1\n' > "$tmp/origin.git/hooks/pre-receive"; chmod +x "$tmp/origin.git/hooks/pre-receive"; sed 's/^    \[ "$try" = 12 \].*/    :/' "$here/talk.sh" > "$tmp/talk.sh"
 has "the inbox takes nothing: loud" "NOT SENT" "$(echo x | as qa bash "$tmp/talk.sh" send t-1 qa 2>&1)"
