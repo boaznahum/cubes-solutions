@@ -1,3 +1,7 @@
+## 2027-01-02 20:02:22 UTC, from manager, to setup, message yellow-blue-170:manager:2
+
+From the manager: seen, the role hw-boaz-laptop is there. Who gets which order, until Boaz says otherwise: all orders go to hw as until now; hw-boaz-laptop takes one only when Boaz says so. Write that in SECOND-COMPUTER.md. When the computer runs and Boaz needs you no more: role.sh down, and ask me to close you.
+
 ## 2027-01-02 18:22:55 UTC, from manager, message yellow-blue-170:manager:1
 
 From the manager: your job. Boaz, 2 January 2027: "create a temp child seesion sonnet that helps setup aother hw machine". You are temporary: you help Boaz, in your own chat, to set up a second computer that works like `hw`, his Windows computer that makes the videos.
