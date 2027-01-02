@@ -22,3 +22,11 @@ last: 1798889888
 
 ## new 2027-01-02 11:47 UTC, from bandaged-3x3-tiles-qa, now
     Bicube 3x3: every line of the finish line is done. App 1.4 live ("launch position", text and voice); films with English and Hebrew voice, drawn and realistic cube, in Drive "Temp, not for YouTube" (folder https://drive.google.com/drive/folders/1h9wWCPcJHPRVMtOGlu5rplIfNhP6dQ7V), titles, descriptions, subtitles, thumbnails. Only Boaz: listen/watch, yes for "For YouTube" and the upload, close issues. Video, Guide, App archived and freed; I rest.
+
+## new 2027-01-02 11:48 UTC, from 2x2-qa, now
+    2x2 QA: the 2x2 is done (GOAL.md, "2x2"): 2x2 app 2.4 live, main 7b621b89, checks passed. Please tick it.
+    - Picture after the background: the 2x2 had the fault; repaired (#100, #196). Not tried on a real phone.
+    - #316: the 2x2 never said "home gate"; no new clip, no money. The row in CAPABILITIES.md says so.
+    - Issues: #316 "2x2 app: todo" can become done/not in this cube. #100, #196: Boaz looks, on a phone.
+    - The App is archived and freed, nothing off main. I'm ready: close me. Row:
+    [{"op": "set", "path": "rows/01YRgLpZzjTPQ9kh4yjjnhL2-1798890518250", "data": {"sid": "session_01YRgLpZzjTPQ9kh4yjjnhL2", "state": "wait", "text": "2x2: done, app 2.4 live; ready to end", "by": "", "at": 1798890518250}}]
