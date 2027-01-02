@@ -1,0 +1,166 @@
+# Part 4: step 3, slowly. Edit, then run:  python3 check.py
+# The same solve as the story's (solve.txt, line 3), then the cases it doesn't have, each on a barrel of cases.txt.
+# All commands: README.md
+
+# Scene: our barrel after step 2, the end edges at the top grey; they get their colours. Split, goal, and back to one.
+title Step 3: the last end
+show solve 2b
+colour 2b
+text Step 3, slowly.|Everything but the four end edges at the top is done.
+wait 1
+colour all
+text Goal: the barrel is solved.
+goal 3 4
+
+# Scene: cyan round a corner and pink round the edge after it, one pair after the other; a tick on green.
+title Which ones are wrong?
+text Count the end edges at the top with the wrong colour.|Each needs the colour of the corner before it, clockwise.
+wait 1
+text Only the colour counts here.|This yellow one lies flat, but it is wrong: its corner is red.
+see UL yellow up
+see UFL red up
+outline UL UFL
+wait 2
+text Green is next to the green corner. It is in its place.|The other three are wrong.
+see UB green up
+see UBL green up
+tick UB
+wait 2
+
+title Three are wrong: to the left
+text Turn the barrel until the one in its place is at the back.|Here it is there already.
+wait 1
+text Look at the edge at the top in front. It is red.|Now find the red corner at the top.
+see UF red front
+outline UF
+wait 1
+text It is at the front left: the edge goes to the left.
+see UFL red up
+outline UF UFL
+arrow UF UL
+wait 1
+numbers on
+text Do 1i 2 1 2i.
+do 1i 2 1 2i
+same 3
+text The three went round, and the barrel is solved!
+outline off
+wait 2
+text Your barrel can come to two more cases.
+wait 1
+
+title Three are wrong: to the right
+show case to-right
+text Another barrel. The one in its place is at the back.|The edge in front is yellow.
+see UB green up
+see UF yellow front
+tick UB
+outline UF
+wait 1
+text The yellow corner is at the back right:|the edge goes to the right.
+see UBR yellow up
+outline UF UBR
+arrow UF UR
+wait 1
+text Do 2 1i 2i 1.
+do 2 1i 2i 1
+same case
+text Solved.
+wait 1
+
+title All four are wrong
+show case all-four
+text Another barrel. No end edge at the top|has the colour of its corner.
+see UF red front
+see UL blue left
+see UB yellow back
+see UR green right
+outline UF UL UB UR
+wait 1
+text Do 2 1i 2i 1 once, from any side.
+do 2 1i 2i 1
+text Now one is in its place, and three are wrong.
+see UF blue up
+see UFR blue up
+tick UF
+wait 1
+text Turn the whole barrel, until this one is at the back.|The edge in front is yellow, its corner is at the front left.
+hold y y
+see UB blue up
+see UF yellow front
+see UFL yellow up
+outline UF UFL
+arrow UF UL
+wait 1
+text So do 1i 2 1 2i.
+do 1i 2 1 2i
+same case
+text Solved.
+wait 1
+
+# Scene: pink round the two that look exchanged; then pink round the flat side of the blue one in front, and of the blue one at the bottom.
+title Only two look wrong
+show case two-wrong
+shadows bottom
+text One more thing. Here only two look wrong,|the one on the left and the one on the right.
+see UL yellow up
+see UR red up
+outline UL UR
+wait 2
+text Two alone can never be exchanged.|Something went wrong before, in step 1.
+wait 1
+text Look at the blue one in front. Its colour is correct,|but it doesn't lie flat.
+see UF blue front
+outline UF:F
+wait 1
+text And the blue one at the bottom doesn't lie flat either.|They are in each other's places.
+see DR blue right
+outline DR
+wait 2
+text The way out: turn the barrel over,|so that the first end is at the top again.
+hold flip
+text Hold the edge that doesn't lie flat at the top left.|Here it is there already.
+see UL blue left
+see UFL blue up
+cyan UL
+outline UL
+wait 1
+text Now do step 1b again for this colour.|The other blue one is at the bottom in front.
+see DF blue front
+outline DF
+do 4i
+see FL blue left
+text The four turns take it up,|and the wrong one comes out.
+do 4i 2i 4 2
+see UL blue up
+text The first end is done now, really done.|Then go on from step 2.
+wait 1
+text Turn the barrel over. One corner at the top is twisted.
+hold flip
+see UFR blue front
+outline UFR
+do 1
+see UFR blue up
+text The long edges are in their places.|And three end edges are wrong: you know that case.
+see FL red long
+see FR blue long
+see UB green up
+see UF red front
+outline UF UFL
+wait 1
+do 1i 2 1 2i
+same case
+text Solved.
+wait 1
+
+# Scene: our barrel again, solved, large. It turns round once.
+title Solved
+shadows off
+numbers off
+show solve 3
+text This is our barrel again, and it is solved:|three steps, and every recipe has only four turns.
+turn round
+text The written guide has every case, with pictures,|and a cheat sheet to print.
+wait 1
+text Thank you for watching, and have fun!
+wait 5

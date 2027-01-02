@@ -4,7 +4,7 @@
 # play 1a 4 = the whole of step 1a (solve.txt) in 4 seconds, up to the goal; then the two barrels merge.
 # All commands: README.md
 
-# Scene: the title card, the solved barrel beside it. Logo and address in the corner, as in the whole film.
+# Scene: the title card, the solved barrel beside it, the word "front" under its front, as from now on in every scene. Logo and address in the corner, as in the whole film.
 title Welcome
 card How to solve|the Redi Barrel
 show solved
@@ -20,7 +20,7 @@ demo 1i
 
 # Scene: the same place and size; the solved barrel fades into the mixed one, all in colour.
 show solve
-text Mixed up, it has bumps and gaps. That is normal:|a piece in another place sticks out, or lies deeper.
+text Mixed up, it has bumps and gaps. That is normal:|a twisted corner or a moved edge doesn't fit the round shape.
 wait 3
 
 # Scene: solved again. Pink round the pieces that the sentence names; the whole barrel turns round once, slowly, so that all are seen.
@@ -73,6 +73,7 @@ goal 1a 5
 text Two lie flat already.|Each of the other two needs one turn.
 play 1a 4
 # Scene: the four end edges of this end get their colours, on the goal and on our barrel. Ours shows pink round the edge on its way.
+# Each of the two edges stops for a moment in the launch position (after one turn, and after two), cyan round its place at the top left.
 text Goal: next to each corner, clockwise,|the end edge of its colour.
 goal 1b 5
 text Two are there already. The other two come from below:|first to the launch position, then four turns take them up.

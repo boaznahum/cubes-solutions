@@ -47,6 +47,10 @@ The app and the videos take their words from here (#322). Edge, corner, recipe a
 | launch position | עמדת זינוק |
 | recipe | מתכון |
 | turn the barrel over | הפכו את החבית |
+| done (an end, a step) | מוכן |
+| home, in its place | במקום שלה; "brings it home": מביא אותה למקום שלה |
+| bumps and gaps | בליטות ושקעים |
+| on the side | בצד החבית |
 | clockwise, anticlockwise | עם כיוון השעון, נגד כיוון השעון |
 | `1` | "אחת": פינה אחת, עם כיוון השעון |
 | `1i` | "אחת הפוך": אותה פינה, נגד כיוון השעון |
