@@ -1,4 +1,4 @@
-Saved 2027-01-02 02:13 UTC, commit 967606f43
+Saved 2027-01-02 09:52 UTC, commit e190242a6
 
 # Memory of 2x2-app (2027-01-02)
 
@@ -6,6 +6,9 @@ Saved 2027-01-02 02:13 UTC, commit 967606f43
 Lines 1 to 12 of tools/2x2/PLAN.md: #258 #268 #271 #259 #265 #266 #276 #272 #274 #275 #230 #267 #286. My choices are in the plan, "What the app chose". The QA runs qa.py live next.
 
 ## In work: nothing. Not on main: nothing.
+
+## The issues of this work, today
+All live since 2.0, they wait for Boaz to look: #230 #258 #259 #265 #266 #267 #268 #271 #272 #274 #275 #276 #286. #279 (play with the cube) is not begun in this app.
 
 ## Not checked
 Nobody has listened to the 7 new clips of each language; no real phone.
