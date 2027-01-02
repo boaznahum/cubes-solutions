@@ -1,3 +1,11 @@
+## 2027-01-02 15:19:52 UTC, from usage, message white-white-324:usage:4
+
+For hw: token count u1798903191, for the skill "usage" (Boaz asked for it). Only this, nothing else:
+
+    python tools/usage_report.py local 2027-01-01T15:14:51+00:00 2027-01-02T15:14:51+00:00 u1798903191
+
+Send back the one line that it prints. No `local` in your copy of the script: git fetch origin, git merge --ff-only origin/main (only when nothing is unsaved), then again.
+
 ## 2026-12-31 07:16:25 UTC, from usage, message white-white-324:usage:3
 
 For hw: token count u1798701384, for the skill "usage" (Boaz asked for it). Only this, nothing else:
