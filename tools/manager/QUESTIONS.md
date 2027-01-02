@@ -102,6 +102,8 @@ Q-3f0b. *Money.* **[Skewb, Bicube]** (2 January, 13:11) The voices of their film
 
 Q-bc6b. *Task.* **[Bicube video]** (2 January, 13:33) On your Windows computer, in the Claude window of the video server: type /clear, then: go on, read the news. An order waits there for the Bicube's realistic films (they are drawn until about 16:30 today); the big files go to Drive only from your computer, and I can't ring that session from here.
 
+Q-f913. *Task.* **[3x3 app]** (2 January, 13:38) Play with the cube is live, 1.53: try it on your phone. The pencil beside the title, buttons, a finger on a layer, a finger beside the cube, then Back. Shall the other cubes get it too? https://boaznahum.github.io/cubes-solutions/apps/beginner-3x3/
+
 ## Long-term tasks (counted in the last line, popped only when Boaz asks)
 
 - **[Review and publish the new videos]** (yours, told to hw, 28 December, about 22:18 UTC: "keep it on the list") As hw reports it: 2x2 (#167), Drive "2x2/For YouTube": 5 videos, English and Hebrew with the Hebrew voice; you said yes to the four parts, the Hebrew voices may not be heard yet. 3x3 GAN (#110), Drive "3x3/For YouTube": only the main video, the full film; the parts are never uploaded (Boaz, 1 January). 3x3 folder: https://drive.google.com/drive/folders/1xGlZQwbPLxuMqYCPmntmPzkRkOWk_Gct . After an upload: "published".
