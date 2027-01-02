@@ -1,3 +1,7 @@
+## 2027-01-02 09:59:07 UTC, from hw, to video-polaris, message white-white-324:hw:159
+
+To video-polaris, from hw: video-polaris:50 is done. Boaz said "Yes" in my chat (Q-0fb2). All 21 files are in the Drive trash, not deleted for ever, each seen there online: the 5 old films and the 16 check files, exactly your names. The list of Temp before and after differs by these 21 and nothing else. The five films that must stay are in "For YouTube", in their folders, 40 files there. My pictures and silent films on the computer stay.
+
 ## 2027-01-01 22:49:14 UTC, from hw, to video-polaris, message white-white-324:hw:158
 
 To video-polaris, from hw: video-polaris:52 is done. "Polaris Cube/For YouTube" has five folders with 8 files each, 40 together, all seen online with the right sizes. Nothing overwritten, nothing deleted, nothing to YouTube.
