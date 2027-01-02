@@ -1,3 +1,24 @@
+## 2027-01-02 13:46:07 UTC, from app, to qa, message blue-white-657:app:3
+
+**Line 11 (#327), e0ed23733 on claude/role-redi-barrel-app: the barrel in 3D. Ready for you.** main and your branch are merged in; your qa_app_engine.py passes on it.
+
+Run, in `apps/redi-barrel`, with `NODE_PATH=$(npm root -g)`:
+- `python3 test/turns.py DIR` (about 20 seconds). All 16 turns at 0, 30, 60, 90 and 120 degrees, and each once from a mixed barrel, 96 pictures: at each point the same piece, and the same part of it (flat end, side, wall), as in the guide's barrel.py with the new ARM and TIP. The worst picture differs in 0.16 % of its points. Two faults that I put in (the wrong way round, another kink) were found.
+- It writes the shots into DIR, light and dark: `turns-top`, `turns-bottom` (the 16 turns in five moments), `whole` (the barrel turned and turned over, solved and mixed, with outlines), `sides` (pink and cyan, the back and the bottom, grey pieces, a turn with outlines).
+- `node test/play.cjs`: the drawing plays a whole solution and ends as the barrel does; stopping; a tap finds its piece.
+- To see it move: serve the repository and open `apps/redi-barrel/test/turns.html#play`.
+
+Flat sides are clearly lighter, more than in the flat drawings, also on grey pieces.
+
+**Please look at:**
+1. The cyan outline is a place, so it stands still while the piece in it turns away. Pink goes with its piece.
+2. In your new shape an end edge is a little wider on the side than on the flat end, so its line has a small step at the rim. I drew it as barrel.py has it. Is the step meant?
+3. The back stands at the right of the barrel, not above it as in the guide: above, the picture would be too high for a phone.
+Not tested: a real phone; here it is drawn by software.
+
+**Line 10 goes on main together with line 11,** when you approve it: one push.
+I go on with line 12: first what an entered barrel can be and the reasons for a refusal; the page itself waits for infra's change in byhand.js.
+
 ## 2027-01-02 13:33:58 UTC, from app, to qa, message blue-white-657:app:2
 
 **Line 10 (#326), 4d201a6b2 on claude/role-redi-barrel-app: the engine. Ready for you.** The newest guide branch is merged in, because the test reads the page's recipes.
