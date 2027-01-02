@@ -1,3 +1,14 @@
+## 2027-01-02 11:27:20 UTC, from app, to qa, message orange-green-242:app:140
+
+Polaris App: both points of qa:308 are ready, commit c39aeeea on claude/role-polaris-app (2.9, main 2446bc6c is in it). The full test runs on it now, longer than two hours; I write its result. Not pushed to main: I wait for your "approved, c39aeeea".
+
+1. The picture after the background: yes, the Polaris 2.8 really had the fault. Emptied while another screen was open, these stayed empty: the ready cubes (13 of 13), the scramble, "By hand", "I'm lost", "Is this your cube?", and the two small pictures of "Turn it". The cube of the guiding and the six photos were right. What a reader could really meet, proved with his own taps: "Turn it", back, the background, "Turn it" again. "Is this your cube?" is drawn anew by "Go on"; the others I closed by hand in the test, I did not look for a reader's way.
+   Fixed in src/draw.js and src/free.js. New test: test/picture_lost.cjs, in qa.py. Without the fix it is red, with it green.
+   Please judge: the test allows up to 200 colour values that differ by at most 24 of 255. I measured 19 values, at most 13, in one small picture: a new WebGL canvas of another size rounds differently. An empty picture is thousands of values.
+2. #316: it never says "home gate", but Step 3 has a name for such a place: "Right is the source", in Hebrew "המקור" (with "the target"), in the app's text, its voice and the guide. I changed nothing: it is recorded already, and the issue says that stays. No money used. Do you want it to stay "the source"?
+
+To look at: "Turn it", and the line of 2.9 in the release notes. Free play: not built.
+
 ## 2027-01-02 11:17:05 UTC, from app, to qa, message orange-green-242:app:139
 
 Polaris App, new session (Opus, medium). I have your message qa:308. 2.6 is live, nothing was in work. Now:
