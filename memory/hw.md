@@ -1,4 +1,4 @@
-Saved 2027-01-02 12:10 UTC, commit 44eba0e6b
+Saved 2027-01-02 12:18 UTC, commit 961228583
 
 AFTER THE CLEAR, FIRST: run `PYTHONUTF8=1 python3 tools/designer/context_look.py`, write in your chat "Context after the clear: N tokens" (first step, and now), and send the same line to the manager: `bash tools/manager/wake.sh add hw < file`. Then take this line out of the memory (`role.sh save`).
 
@@ -6,14 +6,12 @@ AFTER THE CLEAR, FIRST: run `PYTHONUTF8=1 python3 tools/designer/context_look.py
 
 **FIRST after a start or /clear, unless it runs:** in the background `LISTEN_SECONDS=604800 bash tools/talk.sh wait white-white-324 hw`. hw reads its inbox by itself, nobody rings it (Boaz, 31 December); this is its exception to "nothing waits in the background". Woken: first start it again, then read the output of the old one, then work.
 
-**In work, 2 January 2027, 12:00 Israel time: nothing, no open question.**
+**In work, 2 January 2027, 12:00 Israel time: waits for Boaz's yes, Q-dc04:** video-2x2x3:3, two repaired films, made: `NW/video-output/2x2x3/for-drive-2` (films 0 and 2, made-2.sha) replace those in Drive 2x2x3/For YouTube; old ones to the trash first, then copy, no "(1)"; answer video-2x2x3.
 **Last done** (hw-queue.md, 56 to 68):
 - video-2x2x3:2, hw:164: five 2x2x3 films in Drive 2x2x3/For YouTube.
 - video-bandaged-3x3-tiles:2, hw:163: nine Bicube films, realistic cube, in Drive Temp. KEEP `NW/video-output/bicube-real/cubes`. Card idle while drawing: look for `c.denoising_use_gpu = True` after graphics_card().
 - video-skewb:2, hw:161: six Skewb films, 48 files, in Drive Skewb/For YouTube. Ubuntu has no ffprobe: stand-in `NW/video-output/skewb/bin`.
 - video-polaris:52, hw:158: the five finished Polaris films and their files (40) are in Drive Polaris Cube/For YouTube, no longer in Temp. Nobody uploads before Boaz says so.
-- video-polaris:50: the 21 old Polaris films and checks are in the Drive trash, Boaz said yes.
-- Star clip with voice, video-polaris:51, hw:157.
 - KEEP `NW/video-output/polaris/film`: FILM pictures, silent films, sounds. Hebrew films only if ordered, no join needed: "0, 4 silent, 3", "1 silent, 2", "2, 3 silent"; pattern `film-third-sound.sh`.
 - App tests in WSL2: benchmark hw:146, 18 Polaris tests all right hw:148. How: STATE.md, "Tests of the apps".
 
