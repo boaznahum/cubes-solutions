@@ -72,3 +72,17 @@ Guide lines 16 to 20 and line 21 wait for nothing of the app and are pushed on t
 **The issue test on the live 2.41** (`test/comments.cjs`, all five parts): 68 of 72 said FIXED. #81 is open: line 5. #75, #196 and #202 failed in the full run and not when they ran alone or two at a time: on a loaded machine repeat such a test alone before you believe it; #202 alone needs more than 5 minutes.
 
 **Not checked by the creator:** the dark mode, the sheets on paper, the app in Hebrew and in "Advanced" by eye (the tests cover both), the films by eye and ear, the files in Drive, a real phone.
+
+### What the app chose (version 3.0)
+
+- **One page for each row (line 3):** in the white and yellow cross the reason stands right before its turn, on the same page. A case with a setup and an undo is one page too. "Part 1 of 3" of a long sequence stays a page of its own, as in the 3x3.
+- **Arrows (line 4):** an arrow shows where the piece goes; where a row leaves the piece alone (setup and undo in 6b), it shows the first layer that turns. Only the second half of a twist has none.
+- **Hidden faces (line 1):** the opening of a step and the first page show all three, there the reader compares the cube. A lesson says itself what it needs.
+- **Settings of a click (line 9), icons (line 10):** exactly those of `apps/shared/`.
+- **Tutorial (line 11):** seven lessons, and the six steps with "Try it" on ready cube c23. A lesson is shown on a solved cube, or on c23, c08 (slots) and c22 (swapped halves). A row of moves stays on one page, as in the 3x3 (Boaz, 2027-01-01: "Keep lessons as now").
+- **Introduction (line 12):** every new cube that begins with Step 1 (photos, by hand, scramble) has it, both in "Step by step" and in "Advanced"; not a ready cube, not a kept one. It doesn't speak of the 3x3: the opening of Step 1 does (#93).
+- **Help lessons (line 13):** one button at a time. In 6b it stands only on the page that says that two halves are swapped, in Step 5 only while the corners are turned.
+- **Words (line 14):** 86 new clips; three Hebrew clips that were cut at their loudest were made again. Other clips of the site that are a little faster or higher than usual stay: they were heard.
+- **The cross in Step 5:** "Step by step" uses only `F U R U' R' F'`, as the 3x3 since its 1.50 (#278, #81: Step 5 is exactly the 3x3's).
+- **A link to Step 2** now works also for cubes that begin with it: `#ready=c05&step=2.3` (line 16, #219).
+
