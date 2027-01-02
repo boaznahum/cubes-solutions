@@ -69,4 +69,6 @@ Guide lines 16 to 20 and line 21 wait for nothing of the app and are pushed on t
 3. The colour cheat sheet, first version (#109): is it good?
 4. The YouTube descriptions of the two films that are online: he pastes the new text himself.
 
+**The issue test on the live 2.41** (`test/comments.cjs`, all five parts): 68 of 72 said FIXED. #81 is open: line 5. #75, #196 and #202 failed in the full run and not when they ran alone or two at a time: on a loaded machine repeat such a test alone before you believe it; #202 alone needs more than 5 minutes.
+
 **Not checked by the creator:** the dark mode, the sheets on paper, the app in Hebrew and in "Advanced" by eye (the tests cover both), the films by eye and ear, the files in Drive, a real phone.
