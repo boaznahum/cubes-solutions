@@ -45,3 +45,19 @@ assert seen["start"][0] == 2 and seen["1a"][:2] == (4, 2) and seen["1b"][:2] == 
 assert seen["2b"] == (4, 1, 4) and seen["3"] == (4, 4, 4)
 one = next(iter(b.m.values())); assert all((r == one).all() for r in b.m.values())
 print("ok  solved on the QA's engine, and what the story says about it is so")
+
+# video/cases.txt: name | the turns that make the barrel | the way the video solves it
+for line in (pathlib.Path(__file__).parent / "video/cases.txt").read_text().splitlines():
+    if not line.strip() or line.startswith("#"): continue
+    name, make, way = (x.strip() for x in line.split("|")); b = qa.Barrel()
+    def play(seq):
+        for w in seq.split():
+            if w in H: b.m = {p: H[w] @ r for p, r in b.m.items()}
+            else: b.do(w)
+    play(make); was = (corners(), home("top"), long_home()); play(way); now = (corners(), home("top"), long_home())
+    one = next(iter(b.m.values())); whole = all((r == one).all() for r in b.m.values())
+    print(f"{name:11} flat corners, end edges home at the top, long edges home: {was} -> {now}", "solved" if whole else "")
+    assert name != "two-wrong" or was[1] == 1                       # two of other colours and the blue one that isn't flat
+    goal = {"twice": now[0] == 4, "from-right": now[:2] == (4, 4), "from-back": now[:2] == (4, 4), "out": now[:2] == (4, 4), "no-long": was[2] < 4 and now[2] == 4 and now[0] == 4}
+    assert goal.get(name, whole), name                              # a case of step 1 ends with the first end done, one of step 2 with the long edges
+print("ok  every case reaches its goal on the QA's engine")
