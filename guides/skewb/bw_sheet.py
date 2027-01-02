@@ -23,6 +23,7 @@ def main():
     rep('skewb/cheat-sheet.html">', 'skewb/cheat-sheet-bw.html">')                         # the canonical link
     rep('<a class="print-btn" href="cheat-sheet-bw.html">Black and white</a>',
         '<a class="print-btn" href="cheat-sheet.html">In colour</a>')
+    rep("logo-round-96.png", "logo-round-gray-96.png")
     rep("<h1>Skewb cheat sheet</h1>", "<h1>Skewb cheat sheet <small>(black and white)</small></h1>")
     rep("<strong>Orange outline</strong> = the piece to look at. <strong>Grey</strong> = doesn't matter yet.",
         "<strong>Letters are colours:</strong> <b>Y</b> yellow, <b>W</b> white, <b>B</b> blue, <b>G</b> green, <b>R</b> "

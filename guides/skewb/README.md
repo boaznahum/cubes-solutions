@@ -55,6 +55,8 @@ The seams are a little wider than the real ones, and every field has a thin line
 
 ## Open items
 
-- **Photo:** done (2026-12-17). Boaz sent a solved Skewb on a white table in the page's hold (blue front, yellow top, red right). Cut out with `rembg` (`isnet-general-use`), cropped to the puzzle, 800 px: `img/photo-hold.png`, in the hold section next to the drawing.
+- **Photo:** done (2026-12-17). Boaz sent a solved Skewb on a white table in the page's hold (blue front, yellow top, red right). Cut out with `rembg` (`isnet-general-use`), cropped to the puzzle, 800 px: `img/photo-hold.png`, in the hold section next to the drawing. Shown 250 px wide: it is 754 wide, and a phone needs 3 points for each one (#313). The original isn't in `tools/skewb/photos/`, and no photo there shows this hold whole; a larger one needs a new photo.
+- **Words in the pictures:** on a phone none is smaller than "front" in `hold.svg`; `Fig.text` in `figures.py` sees to it (#313).
+- **Links into the app** (#219): under each case picture, a ready Skewb at the same case. `node apps/skewb/test/link.mjs list` has the addresses; `tools/skewb/links_open.cjs` opens them all on the live site.
 
 - Nobody has solved a real Skewb from the page yet. Boaz approved the guide on 2026-12-26.
