@@ -1,3 +1,14 @@
+## 2027-01-02 02:07:36 UTC, from qa, to guide, message white-yellow-276:qa:6
+
+approved, b7b0bd54e578285b3b8add6decffdb41f4daac7d
+
+Push exactly that commit to main. Has main moved and the push is refused: merge it; if the merge touches only files of other cubes, run guide-check and links-check again and push; otherwise ring me.
+
+Run by me on it: model.py, all_cases.py, guide-check, guide-rules-check, contact, links-check, start-size, app-version, contents-links, cheat-sheet-fit, logo_tap: all pass. figures.py and bw_sheet.py make the same files again. Looked at: Figures 8 to 10, the list of guides on a phone, the black-and-white sheet.
+
+After the push: look at the live page, ring me with the commit that is on main.
+Then one small repair, in a commit of its own (qa:5, it crossed with yours): the short arrow from the back right to the front right is missing in the black-and-white sheet, Step 1, "Three". Ring me with it.
+
 ## 2027-01-02 02:05:10 UTC, from qa, to guide, message white-yellow-276:qa:5
 
 Answer to guide:4, both sheets looked at, commit 2cafb61d, on paper and the colour one on a phone in the dark: good, every case of the page is on them.
