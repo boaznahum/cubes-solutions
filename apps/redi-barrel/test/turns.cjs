@@ -15,7 +15,7 @@ server.listen(0, async () => {
   if (dir) {
     fs.mkdirSync(dir, { recursive: true });
     for (const colorScheme of ['light', 'dark']) for (const end of ['U', 'D']) { const p = await open('#' + end, { colorScheme, deviceScaleFactor: 2 }); await p.screenshot({ path: path.join(dir, `turns-${end === 'U' ? 'top' : 'bottom'}-${colorScheme}.png`), fullPage: true }); await p.close(); }
-    for (const colorScheme of ['light', 'dark']) { const p = await open('#sides', { colorScheme, deviceScaleFactor: 2 }); await p.screenshot({ path: path.join(dir, `sides-${colorScheme}.png`), fullPage: true }); await p.close(); }
+    for (const what of ['sides', 'whole']) for (const colorScheme of ['light', 'dark']) { const p = await open('#' + what, { colorScheme, deviceScaleFactor: 2 }); await p.screenshot({ path: path.join(dir, `${what}-${colorScheme}.png`), fullPage: true }); await p.close(); }
   }
   for (const f of faults) console.log('ERROR ' + f);
   await browser.close(); server.close(); process.exit(bad || faults.length ? 1 : 0);

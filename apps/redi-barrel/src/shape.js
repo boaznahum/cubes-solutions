@@ -4,8 +4,8 @@
 import { PLACE, kind } from './barrel.js';
 
 const DEG = Math.PI / 180, H = Math.PI / 2;
-/** One half of an end edge, from its point to the rim. END: on the flat end; SIDE: on the side. DROP: half of the widest place of a long edge. */
-export const END = [[0, .028], [.381, .405], [Math.sin(.3443), Math.cos(.3443)]], SIDE = [[0, .0222], [.463, .53], [.3443, 1]], DROP = .34, POWER = 2.2;
+/** One half of an end edge, from its point to the rim; there it is a little wider on the side than on the flat end. END: on the flat end; SIDE: on the side. DROP: half of the widest place of a long edge. */
+export const END = [[0, .048], [.364, .405], [Math.sin(.3169), Math.cos(.3169)]], SIDE = [[0, .08], [.4782, .53], [.3543, 1]], DROP = .34, POWER = 2.2;
 /** A wall has the piece's colour down to here; below it is black. */
 export const DEEP = .62;
 export const drop = a => DROP * (1 - Math.abs(Math.min(Math.abs(a), H) / (H / 2) - 1) ** POWER);
@@ -13,21 +13,26 @@ export const drop = a => DROP * (1 - Math.abs(Math.min(Math.abs(a), H) / (H / 2)
 const onEnd = ([x, z]) => [x, 1, z], onSide = ([a, h]) => [Math.sin(a), h, Math.cos(a)];
 const row = (n, f) => Array.from({ length: n + 1 }, (_, i) => f(i / n)), other = l => l.map(([x, z]) => [z, x]).reverse(), left = l => l.map(([x, y]) => [-x, y]).reverse(), beyond = l => l.map(([a, h]) => [H - a, h]).reverse();
 const rim = (from, to) => row(Math.ceil(Math.abs(to - from) / (3 * DEG)), t => { const a = from + (to - from) * t; return [Math.sin(a), Math.cos(a)]; }).slice(1, -1);
-const curve = row(36, t => [t * H, drop(t * H)]), A = SIDE[2][0], DOWN = [...SIDE].reverse();
+const curve = row(36, t => [t * H, drop(t * H)]), A = .3169, DOWN = [...SIDE].reverse();
 /** The fields, each on the flat end and on the side; and the line round both together. */
 const FIELDS = {
-  corner: { end: [[0, 0], ...END, ...rim(A, H - A), ...other(END)], side: [...DOWN, [0, 0], ...curve.slice(1, -1), [H, 0], ...beyond(DOWN)], round: [[0, 1, 0], ...END.map(onEnd), ...DOWN.slice(1).map(onSide), ...curve.map(onSide), ...beyond(DOWN).slice(0, -1).map(onSide), ...other(END).map(onEnd)] },
-  'end edge': { end: [...END, ...rim(A, -A), ...left(END).slice(0, -1)], side: [...DOWN, ...left(DOWN).slice(1)], round: [...END.map(onEnd), ...DOWN.slice(1).map(onSide), ...left(DOWN).slice(1, -1).map(onSide), ...left(END).slice(0, -1).map(onEnd)] },
+  corner: { end: [[0, 0], ...END, ...rim(A, H - A), ...other(END)], side: [...DOWN, [0, 0], ...curve.slice(1, -1), [H, 0], ...beyond(DOWN)], round: [[0, 1, 0], ...END.map(onEnd), ...DOWN.map(onSide), ...curve.map(onSide), ...beyond(DOWN).map(onSide), ...other(END).map(onEnd)] },
+  'end edge': { end: [...END, ...rim(A, -A), ...left(END).slice(0, -1)], side: [...DOWN, ...left(DOWN).slice(1)], round: [...END.map(onEnd), ...DOWN.map(onSide), ...left(DOWN).slice(1).map(onSide), ...left(END).slice(0, -1).map(onEnd)] },
   'long edge': { end: [], side: [...curve, ...curve.slice(1, -1).map(([a, h]) => [a, -h]).reverse()], round: [...curve, ...curve.slice(1, -1).map(([a, h]) => [a, -h]).reverse()].map(onSide) },
 };
 /** A field in triangles: cut into narrow strips from left to right, each strip into pieces with four corners. So a round side stays round. */
 function strips(field, width) {
   const edges = field.map((p, i) => [p, field[(i + 1) % field.length]]).filter(([p, q]) => Math.abs(p[0] - q[0]) > 1e-9), xs = field.map(p => p[0]), lo = Math.min(...xs), hi = Math.max(...xs), out = [];
   const n = Math.ceil((hi - lo) / width), cuts = [...xs, ...row(n, t => lo + (hi - lo) * t)].sort((a, b) => a - b).filter((x, i, l) => !i || x - l[i - 1] > 1e-7);
-  const at = ([p, q], x) => p[1] + (q[1] - p[1]) * (x - p[0]) / (q[0] - p[0]);
+  const at = ([p, q], x) => Math.round((p[1] + (q[1] - p[1]) * (x - p[0]) / (q[0] - p[0])) * 1e6) / 1e6;
+  const quads = [], on = new Map(cuts.map(x => [x, []]));             // on each cut all corners of both strips: else light falls through where only one of them has a corner
   for (let i = 1; i < cuts.length; i++) {
     const [l, r] = [cuts[i - 1], cuts[i]], m = (l + r) / 2, over = edges.filter(([p, q]) => (p[0] < m) !== (q[0] < m)).sort((a, b) => at(a, m) - at(b, m));
-    for (let k = 0; k + 1 < over.length; k += 2) { const q = [[l, at(over[k], l)], [r, at(over[k], r)], [r, at(over[k + 1], r)], [l, at(over[k + 1], l)]]; out.push(q[0], q[1], q[2], q[0], q[2], q[3]); }
+    for (let k = 0; k + 1 < over.length; k += 2) { const q = [[l, at(over[k], l), at(over[k + 1], l)], [r, at(over[k], r), at(over[k + 1], r)]]; quads.push(q); for (const [x, lo_, hi_] of q) on.get(x).push(lo_, hi_); }
+  }
+  for (const q of quads) {
+    const [L, R] = q.map(([x, a, b]) => [a, ...on.get(x).filter(y => y > a + 1e-7 && y < b - 1e-7).sort((u, v) => u - v).filter((y, i, l) => !i || y - l[i - 1] > 1e-7), b].map(y => [x, y]));
+    for (let i = 0, j = 0; i < L.length - 1 || j < R.length - 1;) { const up = j === R.length - 1 || i < L.length - 1 && L[i + 1][1] <= R[j + 1][1]; out.push(L[i], R[j], up ? L[i + 1] : R[j + 1]); if (up) i++; else j++; }
   }
   return out;
 }

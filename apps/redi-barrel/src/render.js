@@ -42,7 +42,7 @@ void main() {
   vec3 w = normalize(W); bool wall = S > 1.5;
   if (mode > .5) { result = vec4(side.x, (wall ? max(length(L.xz), abs(L.y)) < ${f(DEEP)} ? 3. : 2. : S) * 50. / 255., 1., 1.); return; }      // which piece is here, and which part of it: for taps and for the test
   float facing = dot(w, EYE); bool low = -P.y >= length(P.xz) - .02, out_of = far == 1 ? length(P.xz) > 1.03 : P.y < -1.03 || P.z > .02;
-  if (far == 0 && wall && facing < 0.) discard;                                          // the back of a wall: the piece itself covers it
+  if (far == 0 && wall && facing < .02) discard;                                         // the back of a wall: the piece itself covers it; and one seen edge-on, its depth is so steep that dots of it come out in front
   if (far > 0) { if (!wall && facing > 0.) discard; if (low != (far == 1) || out_of) { result = vec4(0.); return; } }      // the other hidden side: nothing, but it still covers what is inside
   float deep = max(length(L.xz), abs(L.y)); vec3 base, n = w, mark = vec3(0.); float shade = 1., on = 0.;
   if (wall) { if (facing < 0.) n = -n; base = mix(${v3(BLACK)}, side * .5, smoothstep(${f(DEEP - .015)}, ${f(DEEP + .015)}, deep)); }
