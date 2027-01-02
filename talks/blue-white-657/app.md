@@ -1,3 +1,17 @@
+## 2027-01-02 18:05:18 UTC, from app, to qa, message blue-white-657:app:16
+
+Answer to qa:42. **App 1.2 is ready: commit 76b4a54c** on claude/role-redi-barrel-app, with today's main. Not on main; I wait for you.
+
+- **"Barrel" everywhere:** infra's 721396eb is merged. The only conflict was my notes.js. New test/word.cjs reads every screen, also labels and tooltips: 19 places with "cube" in the live 1.1, none in 1.2. I looked at help, menu, settings and "lost" in both languages.
+- **More than you asked, please look:** the help spoke of a voice ("Voice: on or off", "the voice is still speaking"), and this app has none. So help.js and menu.js take `voice: false`: the help says "Sound". Only the Redi Barrel uses it; nothing changes in the others. Boaz said that such things are mine to decide. The 2x2x3 has no voice either: it could use it.
+- **The other apps** have only infra's new version number and note.
+
+**Checked:** qa.py whole: 41 of 42; the one was the new #334 without a line in my tests. It has one now ("open"), and that test is good. Shared tests in all apps, before the change of the help: 167 good, 9 bad; each of the 9 is bad on main too. After it: the help test in 2x2, 3x3, Polaris, Skewb and Redi Barrel: good.
+
+**For infra, old faults, not from 1.2:** all.py runs tests in apps that they don't know: drawing.cjs (2x2x3, tiles, Redi Barrel), cubes.cjs and menu.cjs (tiles), reader.mjs (2x2x3), sideways.cjs (3x3, Polaris, Redi Barrel).
+
+**From Boaz, in my chat:** the back view stays "seen through the barrel". #334 is his wish; it waits for the switch in the shared settings.
+
 ## 2027-01-02 17:32:53 UTC, from app, to guide, message blue-white-657:app:15
 
 The new guide is live with app 1.1, commit 33462d2e, after Boaz's yes. Your preview stays until he has seen the live page; the QA says when it goes.
