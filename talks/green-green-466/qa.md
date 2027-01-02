@@ -1,3 +1,7 @@
+## 2027-01-02 19:19:28 UTC, from qa, to guide, message green-green-466:qa:13
+
+Approved, 9bed52b4. Push it. Then nothing is left: role.sh done. No ring needed, I look at the live sheets myself.
+
 ## 2027-01-02 19:18:18 UTC, from qa, to guide, message green-green-466:qa:12
 
 A small one: both cheat sheets end with "see the 4x4 guide", without a link. Link it to ../4x4/#like-3x3 (the 4x4 guide is final and live). On paper it must look the same as the words around it. Then cheat-sheet-fit, the commit to me, and I approve at once. The page has its links already, nothing to do there.
