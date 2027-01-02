@@ -42,6 +42,7 @@
  "Left down.": "bcfa08f378.m4a",
  "Left up.": "872d035050.m4a",
  "Now do the moves.": "304d219e59.m4a",
+ "Small signs: a tick is right, a cross is not right yet, a lock is finished.": "6062b9e1ae.m4a",
  "You know these moves.": "6b9a3ba8ce.m4a",
  "We can take any white corner. This one, highlighted in pink, is white, blue and red.": "61af7c2eae.m4a",
  "We can take any white corner. This one, highlighted in pink, is white, blue and orange.": "d03bc9502e.m4a",
@@ -95,5 +96,19 @@
  "It has the colour of the back. After half round it has the colour of the front.": "97b281b117.m4a",
  "Now the star algorithm solves it.": "ec5ddaf812.m4a",
  "The Skewb is solved. Well done!": "8276784a9d.m4a",
- "The guide has no answer for this Skewb.": "fdb433c5a6.m4a"
+ "The guide has no answer for this Skewb.": "fdb433c5a6.m4a",
+ "This is the solved Skewb. It has eight corners and six centres.": "d14c9e4e52.m4a",
+ "A corner, highlighted in pink, has three colours.": "2cfc7bebd3.m4a",
+ "A centre, highlighted in pink, has one colour.": "802099aad5.m4a",
+ "A turn moves the whole piece. Its colours always stay together.": "30d8dec58f.m4a",
+ "Each turn moves half of the Skewb.": "61230a91f2.m4a",
+ "R turns the Right corner, L turns the Left corner.": "ff3d1fe9e0.m4a",
+ "The letter alone: a third of a turn clockwise, as you look at that corner.": "4670fd4909.m4a",
+ "With the small line: the same corner, the other way.": "88489a8a40.m4a",
+ "The Left corner, clockwise too: in front it goes down.": "f3f7774453.m4a",
+ "Sometimes you turn the whole Skewb. Then the words and the arrow say how.": "ad72835fa2.m4a",
+ "A row of moves: one after the other, from left to right.": "8805b566f6.m4a",
+ "The button Moves shows all moves with their letters.": "0e14fd4310.m4a",
+ "In Step 3, the yellow centre starts at the back.": "4055170de1.m4a",
+ "In Step 4, the centre that matches starts at the bottom.": "19cce5615d.m4a"
 }

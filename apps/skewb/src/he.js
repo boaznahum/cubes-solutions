@@ -77,5 +77,13 @@ export function he(t) { if (HE[t]) return HE[t]; for (const [like, make] of LIKE
 
 /** What the voice gets: only these points, each on a word that can be read in two ways. All points sound awful in this voice, a few are the best (2026-12-25, the 3x3 app). */
 const ONLY = { 'פונה': 'פונֶה', 'שלה': 'שלָהּ', 'אותה': 'אותָהּ', 'סובבו': 'סובְבו', 'עשו': 'עֲשו', 'צבע': 'צֶבע', 'שם': 'שָם', 'אלה': 'אֵלה', 'מהן': 'מֵהן' };
+// Said in the same words by another app: with all its points, so that it is the same clip.
+const SAID = Object.fromEntries([
+  'סִימָנִים קְטַנִּים: וִי, נָכוֹן. אִיקְס, עוֹד לֹא נָכוֹן. מַנְעוּל, גָּמוּר.',
+  'לַפִּינָה, שֶׁמְּסוּמֶּנֶת בְּוָורוֹד, יֵשׁ שְׁלוֹשָׁה צְבָעִים.',
+  'סִיבּוּב מֵזִיז אֶת כָּל הַחֵלֶק. הַצְּבָעִים שֶׁלּוֹ תָּמִיד נִשְׁאָרִים יַחַד.',
+  'שׁוּרָה שֶׁל סִיבּוּבִים: אֶחָד אַחֲרֵי הַשֵּׁנִי, מִשְּׂמֹאל לְיָמִין.',
+  'הַכַּפְתּוֹר סִיבּוּבִים מַרְאֶה אֶת כָּל הַסִּיבּוּבִים עִם הָאוֹתִיּוֹת שֶׁלָּהֶם.',
+].map(t => [t.replace(/[\u0591-\u05c7]/g, ''), t]));
 /** As it is spoken: the points of ONLY, also after "and", "the", "to"; no hyphens. */
-export const spoken = t => t.replace(/(?<![א-ת])(וה|ש?ה|ו|ל|מ)?([א-ת]+)/g, (w, a = '', b) => (w === 'האלה' ? w : ONLY[w] || (ONLY[b] ? a + ONLY[b] : w))).replace(/-/g, ' ');
+export const spoken = t => SAID[t] || t.replace(/(?<![א-ת])(וה|ש?ה|ו|ל|מ)?([א-ת]+)/g, (w, a = '', b) => (w === 'האלה' ? w : ONLY[w] || (ONLY[b] ? a + ONLY[b] : w))).replace(/-/g, ' ');
