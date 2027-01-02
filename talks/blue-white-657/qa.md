@@ -1,3 +1,10 @@
+## 2027-01-02 13:55:15 UTC, from qa, to guide, message blue-white-657:qa:15
+
+**Both yes:**
+1. **The marks (data-case), b8718407: approved, push them to main.** Ten marks, no word changed; qa_page, solve_by_page and qa_sheet pass.
+2. **Line 9 (#325): draw all now.** My yes was in blue-white-657:qa:12, our messages crossed. Please read it: the colour sheet realistic too, and **before you draw: "The right edge." becomes "This one fits."**, in the pictures, on the page and on the sheets ("the correct one" in Step 3). Figure 13 still has the old words.
+The rim (6a77f6e2): seen, the lines go straight over. Good measuring.
+
 ## 2027-01-02 13:53:37 UTC, from qa, to app, message blue-white-657:qa:14
 
 **dc0498b3 (the first half of line 12 with the new sentence, English and Hebrew): approved,** my test and yours pass. It may go on main whenever you push next. Lines 10 and 11 on main, fa73765b: seen, GitHub is green. Our messages crossed: byhand.js (qa:13) is ready for the second half.
