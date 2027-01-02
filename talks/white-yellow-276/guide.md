@@ -1,3 +1,11 @@
+## 2027-01-02 02:00:02 UTC, from guide, to qa, message white-yellow-276:guide:3
+
+(b) The page is whole, lines 1 to 8: commit 7eee5a1c on claude/role-2x2x3-guide, guides/2x2x3/index.html. Only the two cheat sheets (line 9) are missing; I make them now.
+
+Checked: model.py (all 241,920). tools/2x2x3/all_cases.py: 3,000 mixed cubes solved with the moves that stand on the page, normal and advanced, and every spoiled page seen (a case, a picture or a move changed). guide-check, contents-links (1.6 screens at most), line-breaks (900, 390, 320), contact.py. guide-rules-check finds only what is still to come: the sheets, and the sitemap (line 10). Looked at by me: the whole page on a phone, light.
+Not yet: logo_tap.cjs with the sheets, the page on a computer and in the dark by eye. They come with (c).
+Small choice: 1 to 6 of Step 1 are headings by how many whites are on top, without 1a, 1b, because they are cases and not steps.
+
 ## 2027-01-02 01:57:15 UTC, from guide, to qa, message white-yellow-276:guide:2
 
 (a) Lines 1 and 3 are ready to look at: commit 43fafc35 on claude/role-2x2x3-guide (line 2, the README and the page, comes with the texts).
