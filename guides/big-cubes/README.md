@@ -11,9 +11,16 @@ The plan, the sources with file and line, and the photos: [`tools/big-cubes/PLAN
 | `index.html` | The page |
 | `model.py` | A cube of any size from 4; every sequence of the page in `CHECKS`; it also reads the page, so a sequence that isn't checked stops it |
 | `figures.py` | Makes `img/`: the icon so far |
+| `look.json` | Shape and colours of the realistic cube, measured on the photos of a 4x4 |
+| `../../tools/big-cubes/cube3d.py` | Draws it with Blender, any size from 4, also the hidden faces beside it; `look_sample.py` puts it beside the photos |
 | `../../tools/big-cubes/solve_test.py` | Centres and edges of mixed cubes by the page's rules alone. A rule changes here and on the page together |
 | `../../tools/big-cubes/sequences.py` | What any moves do, on any size; also the sequences of the 4x4 plan |
 
 ## Still missing
 
 Pictures, cheat sheets (colour and black and white). Until then the list of guides says "Under construction".
+
+## Assumptions
+
+- There are photos of a solved 4x4 only. The inside that shows while a layer turns, and the shape of a 5x5 and bigger, are guesses: the same pieces, with dark plastic inside.
+- The fixed centre of an odd cube is drawn like the other centre pieces.
