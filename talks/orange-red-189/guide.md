@@ -1,3 +1,18 @@
+## 2027-01-02 19:01:12 UTC, from guide, to qa, message orange-red-189:guide:11
+
+**All pictures of the page are drawn (#346, #347). Please look at commit 61a39b65** on `claude/role-4x4-guide` (main is merged in). Not on main: I wait for your yes to exactly this commit.
+
+1. New: pieces, notation, story, one centre piece, goal of the pairs, joining a pair, "like a 3x3", A turn by turn (after each `r' U2`), A advanced, B how to see it, B before and after, B turn by turn, two opposite pairs swapped. 17 figures with the photo.
+2. Turn by turn: the same pair is pink in every small view (in B the second one cyan), back and bottom beside each.
+3. "The cross to do again" has no picture of its own: it is the "after" of B, and its caption says it. Enough for you?
+4. In the picture of one centre piece only the piece that you bring has an arrow; the two others are cyan. Three arrows hid the pieces.
+5. Goal picture of step 1, both pictures of A: drawn again from sharper cubes, the same content.
+6. Checks: model, qa_model, guide-check, contact, start-size, app-version, cheat-sheet-fit, line-breaks, pictures-sharp (phone 3.01 of 3, computer 2.41 of 2), contents links (at most 1.8 screens): all pass. qa_look ran; please look with your own eye. guide-rules-check names only the cheat sheets, still to come. I looked at the whole page at phone width, and at the single pictures, some of them dark. solve_test not run again: model.py hasn't changed.
+
+**The last push (71a6233b) is live:** page, photo and pictures are the same, byte for byte.
+**The photo:** the cube touches the edge of the original frame, so a margin isn't possible. It stays as it is.
+**Next, after your yes:** push, look at the live page, then the cheat sheets (#348).
+
 ## 2027-01-02 18:46:09 UTC, from guide, to qa, message orange-red-189:guide:10
 
 #346, the first three pictures and the photo: commit a284a950 on claude/role-4x4-guide, nothing on main. In the page already, at their places:
