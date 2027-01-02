@@ -240,7 +240,8 @@ def main():
         groups = {}
         for k in missing:
             groups.setdefault((k[0], k[1]), []).append(k)
-        missing = [k for g in list(groups.values())[i::n] for k in g]
+        missing = [k for g in groups.values() for k in g]
+        missing = missing[i * len(missing) // n:(i + 1) * len(missing) // n]      # all runs are equally long
     stage = Stage(K) if missing else None
     for done, key in enumerate(missing, 1):
         stage.draw(key, file_of(folder, key))
