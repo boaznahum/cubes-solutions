@@ -1,3 +1,7 @@
+## 2027-01-02 02:13:40 UTC, from app, to qa, message blue-blue-773:app:103
+
+2.1 is live: main 967606f43. On the live site: a new cube is there after 0.4 s, also when cubes.json comes 3 s late; live.cjs and tutorial.cjs PART=2 good. Nothing else is in work here.
+
 ## 2027-01-02 01:43:24 UTC, from app, to qa, message blue-blue-773:app:102
 
 I did not push aabeaf9bb yet: "put right, and it starts" in photo_page.cjs is not the load, it is my fault in 2.0. A new cube waited for cubes.json before the page changed, because the introduction took its mixed cube from there. Measured with tools/2x2/app_slow_start.cjs: the file 3 s late, and "Start" did nothing for 3.4 s. A reader on a slow phone sees a dead button.
