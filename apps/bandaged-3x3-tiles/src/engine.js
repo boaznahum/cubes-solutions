@@ -16,7 +16,7 @@ export const LAYER = { loop: "F R U F R' F2 U'", back: "U2 L U' F' L' U' F", fro
 export const TO_ORANGE = "y' x'", TO_WHITE = 'x y';
 const [WGR, WGO, YGR, YGO, YBR, YBO, WBR] = ['white-green-red', 'white-green-orange', 'yellow-green-red', 'yellow-green-orange', 'yellow-blue-red', 'yellow-blue-orange', 'white-blue-red'];
 export const PAIRS = [WGR, WGO, YGR, YGO, YBR, YBO, WBR];
-/** A corner after the other: {sub, pair, by: what brings it on, goal: whose home is its home gate (the place from which one move takes it home), or its own home: it needs no gate, last: the way home from the gate} */
+/** A corner after the other: {sub, pair, by: what brings it on, goal: whose home is its launch position (the place from which one move takes it home), or its own home: it needs none, last: the way home from there} */
 export const PLAN = [
   { stage: 'bottom', sub: '2.1', pair: YGR, by: 'loop', goal: WGO, last: 'back' }, { stage: 'bottom', sub: '2.2', pair: WBR, by: 'loop', goal: WGR, last: 'front' }, { stage: 'bottom', sub: '2.3', pair: YBR, by: 'loop', goal: YBR },
   { stage: 'bottom', sub: '2.4', pair: WGR, by: 'top', goal: YGO, last: 'swap' }, { stage: 'top', sub: '3', pair: WGO, by: 'top', goal: WGO }];

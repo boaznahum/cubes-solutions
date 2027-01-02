@@ -15,9 +15,9 @@ Comments, fixes or ideas to make this better? Write to me: boaznahumcubes@gmail.
 
 Chapters
 0:00 Step 3: the yellow centre
-0:17 Yellow goes to the back
-0:41 The star algorithm
-1:19 Step 3 is done
+0:16 Yellow goes to the back
+0:37 The star algorithm
+1:13 Step 3 is done
 
 The other videos in this series
 Video 1: the whole solution in short

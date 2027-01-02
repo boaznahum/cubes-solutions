@@ -1,4 +1,4 @@
-# Lines of the YouTube descriptions: English, and under it the Hebrew. A draft (#314): nobody has gone over it yet.
+# Lines of the YouTube descriptions: English, and under it the Hebrew. Gone over once more on 2 January 2027 (#315).
 
 TAGS
 סקיוב, איך פותרים סקיוב, פתרון סקיוב, קוביית סקיוב, הפטיש, סקיוב למתחילים
@@ -124,7 +124,7 @@ The star algorithm brings the yellow centre to the top: the sledgehammer, half r
 אלגוריתם הכוכב מביא את המרכז הצהוב למעלה: הפטיש, חצי סיבוב, ושוב הפטיש. הוא מזיז שלושה מרכזים ואף פינה לא.
 
 Yellow goes to the back
-הצהוב עובר לאחור
+הצהוב עובר אחורה
 
 The star algorithm
 אלגוריתם הכוכב
